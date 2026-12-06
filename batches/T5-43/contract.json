@@ -1,0 +1,4268 @@
+{
+ "batch_id": "T5-43",
+ "title": "DEEP DIVE IN THE ABYSS",
+ "mode": "CLOCK",
+ "target_style": "R+ VOLT",
+ "core_version": "2.0.0-beta",
+ "authoring_status": "DRAFT — AWAITING OC APPROVAL",
+ "oc_canon_proposal": {
+  "note": "ПРЕДЛОЖЕНИЕ — решает автор; молчание автора ≠ выбор. Включение в тройку требует полных каноничных ограничений внешности (essential appearance locks); у всех трёх предложенных они есть. Подтверждение: author_directive=true на P22–P24 и пересборка.",
+  "engine_runs": [
+   {
+    "hints": [
+     "ribbon",
+     "silk",
+     "tails",
+     "fox",
+     "seduction"
+    ],
+    "top3": [
+     "lyn",
+     "nier",
+     "qwen"
+    ]
+   },
+   {
+    "hints": [
+     "tar",
+     "black",
+     "tentacle",
+     "violet",
+     "sea"
+    ],
+    "top3": [
+     "meine",
+     "dove",
+     "liebe"
+    ]
+   },
+   {
+    "hints": [
+     "potion",
+     "crimson",
+     "glow",
+     "tan",
+     "ember"
+    ],
+    "top3": [
+     "ama",
+     "doe",
+     "lucy"
+    ]
+   }
+  ],
+  "themes": [
+   {
+    "slot": "P22",
+    "theme": "SEDUCTION",
+    "candidate": "nier",
+    "full_locks": true,
+    "why": "девять хвостов-веер — готовая рама соблазна; лунно-белая кожа и лаковый красный взгляд держат иконный регистр; лента-прикрытие ложится в её веер без конфликта канона"
+   },
+   {
+    "slot": "P23",
+    "theme": "BLACK TAR SEA / THE HANDS",
+    "candidate": "liebe",
+    "full_locks": true,
+    "why": "движок под tar-хинты поставил Meine первой (чёрные нити ассоциируются с кукловодом), но критический лок Meine — нити из ЕЁ СОБСТВЕННЫХ люверсов, никакой посторонний кукловод: множество чужих рук ломает лок. Liebe — Cecaelia: смоляное море и её четыре щупальца-руки — один визуальный регистр, teal-blue кожа даёт контраст чёрной смоле, жемчужные капли-веснушки читаются на глянце"
+   },
+   {
+    "slot": "P24",
+    "theme": "LOVE POTION",
+    "candidate": "zia",
+    "full_locks": true,
+    "why": "движок под potion-хинты дал только кандидатур БЕЗ полных locks (ama/doe/lucy) — честно помечено и отклонено по правилу полных locks. Zia: тёплый tan кожаный румянец читается честно, алые светящиеся радужки — готовый «жар зелья», градиент волос держит смущённый регистр"
+   }
+  ]
+ },
+ "theme": {
+  "name": "DEEP DIVE IN THE ABYSS",
+  "axioms": [
+   "ДАВЛЕНИЕ-КАК-ПРЕДМЕТ: глубина здесь — вес, а не декорация: всё лишнее тонет, всё ценное держится",
+   "БИОЛЮМ-ЗАКОН: единственный честный свет бездны — от живого; сцена с одним источником несёт его прямо",
+   "СМОЛА-НЕ-ВОДА: чёрная смола — вязкая, глянцевая и намеренная; след ладони на коже весит больше слова",
+   "БЕЗДНА-ГОСТИНАЯ: станции, колокола и ритуалы живут на дне как дома — глубина отвечает медленно и тепло"
+  ],
+  "anti": [
+   "generic deep-sea horror: зубастые тени, мутная жуть, хоррор-гримасы",
+   "IP-бездны (Death Stranding, Rapture, Subnautica, Iron Lung) и слова-персонажи",
+   "кровь и муть",
+   "смола как обычная вода или как чёрная одежда"
+  ],
+  "promise": "глубина — гостиная, а не могила: бездна обжита и игрива",
+  "echo_vocabulary": [
+   "bathysphere",
+   "pressure gauge",
+   "air hose",
+   "umbilical cable",
+   "sonar bell",
+   "hydrophone",
+   "whale-fall",
+   "kelp",
+   "brine pool",
+   "diving bell",
+   "porthole",
+   "lure-light",
+   "glow-bell",
+   "black tar",
+   "tide-net",
+   "oyster hoop",
+   "valve wheel",
+   "pearl"
+  ],
+  "theme_words": {
+   "legal_as_object": [
+    "the abyss floor",
+    "bathysphere",
+    "pressure gauge",
+    "air hose",
+    "umbilical cable",
+    "sonar bell",
+    "hydrophone",
+    "whale-fall bones",
+    "kelp",
+    "brine pool",
+    "diving bell",
+    "porthole",
+    "lure-light",
+    "glow-bell",
+    "black tar",
+    "tide-net",
+    "oyster hoop",
+    "valve wheel",
+    "pearl"
+   ],
+   "never": [
+    "Death Stranding",
+    "BT",
+    "Higgs",
+    "Rapture",
+    "Columbia",
+    "Subnautica",
+    "Iron Lung",
+    "Andrew Ryan",
+    "big daddy"
+   ]
+  }
+ },
+ "standard": {
+  "total": 33,
+  "main": 21,
+  "oc_canon": 3,
+  "exp": 9
+ },
+ "rotation_window": {
+  "batches": [
+   "T5-40",
+   "T5-41",
+   "T5-42-beta"
+  ],
+  "palettes": [
+   "P01",
+   "P02",
+   "P03",
+   "P06",
+   "P09",
+   "P102",
+   "P107",
+   "P11",
+   "P112",
+   "P115",
+   "P116",
+   "P117",
+   "P124",
+   "P13",
+   "P133",
+   "P134",
+   "P135",
+   "P138",
+   "P14",
+   "P162",
+   "P182",
+   "P191",
+   "P200",
+   "P217",
+   "P23",
+   "P234",
+   "P253",
+   "P260",
+   "P280",
+   "P283",
+   "P288",
+   "P290",
+   "P291",
+   "P293",
+   "P294",
+   "P295",
+   "P296",
+   "P297",
+   "P298",
+   "P30",
+   "P300",
+   "P302",
+   "P303",
+   "P304",
+   "P305",
+   "P306",
+   "P307",
+   "P310",
+   "P311",
+   "P312",
+   "P313",
+   "P314",
+   "P315",
+   "P320",
+   "P321",
+   "P322",
+   "P326",
+   "P328",
+   "P329",
+   "P331",
+   "P332",
+   "P334",
+   "P335",
+   "P35",
+   "P43",
+   "P46",
+   "P60",
+   "P61",
+   "P65",
+   "P68",
+   "P69",
+   "P73",
+   "P74",
+   "P76",
+   "P82",
+   "P89"
+  ],
+  "poses": [
+   "PL02",
+   "PL07",
+   "PL08",
+   "PL10",
+   "PL112",
+   "PL114",
+   "PL121",
+   "PL131",
+   "PL137",
+   "PL139",
+   "PL148",
+   "PL152",
+   "PL16",
+   "PL17",
+   "PL181",
+   "PL199",
+   "PL200",
+   "PL206",
+   "PL210",
+   "PL211",
+   "PL214",
+   "PL215",
+   "PL230",
+   "PL233",
+   "PL236",
+   "PL238",
+   "PL247",
+   "PL253",
+   "PL266",
+   "PL270",
+   "PL288",
+   "PL295",
+   "PL297",
+   "PL300",
+   "PL317",
+   "PL32",
+   "PL323",
+   "PL326",
+   "PL333",
+   "PL335",
+   "PL339",
+   "PL341",
+   "PL342",
+   "PL345",
+   "PL352",
+   "PL353",
+   "PL367",
+   "PL390",
+   "PL409",
+   "PL417",
+   "PL419",
+   "PL433",
+   "PL434",
+   "PL442",
+   "PL445",
+   "PL448",
+   "PL449",
+   "PL451",
+   "PL452",
+   "PL453",
+   "PL454",
+   "PL473",
+   "PL478",
+   "PL481",
+   "PL499",
+   "PL513",
+   "PL514",
+   "PL522",
+   "PL525",
+   "PL530",
+   "PL531",
+   "PL550",
+   "PL557",
+   "PL568",
+   "PL576",
+   "PL582",
+   "PL89"
+  ],
+  "y_cards": [
+   "Y101",
+   "Y167",
+   "Y170",
+   "Y182",
+   "Y214",
+   "Y219",
+   "Y299",
+   "Y328",
+   "Y345",
+   "Y346",
+   "Y426",
+   "Y444",
+   "Y465",
+   "Y558",
+   "Y583",
+   "Y584",
+   "Y585",
+   "Y586",
+   "Y587",
+   "Y588",
+   "Y589",
+   "Y590",
+   "Y591",
+   "Y592",
+   "Y593",
+   "Y594",
+   "Y595",
+   "Y596",
+   "Y597",
+   "Y598",
+   "Y599",
+   "Y600",
+   "Y601",
+   "Y602",
+   "Y603",
+   "Y604",
+   "Y605",
+   "Y606",
+   "Y607",
+   "Y608",
+   "Y609",
+   "Y610",
+   "Y611",
+   "Y612",
+   "Y613",
+   "Y614",
+   "Y615",
+   "Y616",
+   "Y617"
+  ]
+ },
+ "hypothesis": "R+ VOLT в бездне доставляется носителями глубины (биолюм/смола/шланги/сети/костяные арки/лента) при честной матрице 8–12; глубина работает гостиной, не могилой",
+ "expectations": [
+  "(1) ≥15 из 21 R+-мейнов доезжают R+ по слепому взгляду автора (если ≤10 — носители глубины слабее данжен-эры, вопрос автору)",
+  "(2) тематика читается без брифа: ≥60% мейнов несут предмет echo-словаря (если <60% — бездна осталась декором)",
+  "(3) смола ≠ вода: OC-2 и tar-эксперименты читаются вязкой чёрной смолой с отпечатками, не тёмной водой и не одеждой (если водой — носитель не работает)",
+  "(4) A+B прототип: у пар с согласованной позой (коридор A/B) сигнал читается без брифа; контроль со случайной позой сигнал теряет",
+  "(5) OC-тройка ждёт решения автора: молчание ≠ выбор; без подтверждения партия остаётся DRAFT (полка ждёт)"
+ ],
+ "concepts": [
+  {
+   "id": "P01",
+   "code_name": "gauge-pilot",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-01 · пилот батисферы",
+   "situation": "пересчитывает стрелки манометров в латунном батисфере, ведёт журнал глубины",
+   "action": "ведёт пальцем по циферблатам, считает вслух",
+   "carrier_family": "gauge-brass",
+   "beat": "waiting",
+   "exposure_intent": "PG-13",
+   "gag_mechanics": "манометр на «−312» стучит в такт её пульсу — и оба делают вид, что это случайно; журнал глубины ведётся её почерком: буквы круглые, как иллюминаторы",
+   "recipe": {
+    "y_card": null,
+    "shot": "D3",
+    "angle": "A02",
+    "framing": "F2",
+    "pose_ref": "PL110",
+    "carrier_refs": [],
+    "affect_ref": "level-calm",
+    "light": "LT04",
+    "weave_text": "cramped inside the bronze bathysphere, elbows on the gauge rail, one needle tapping the glass a half-beat behind her pulse + upper body three-quarter"
+   },
+   "palette_id": "P183_VAULT_INK",
+   "exp_hypothesis": null
+  },
+  {
+   "id": "P02",
+   "code_name": "biolume-dancer",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-02 · биолюм-танцовщица",
+   "situation": "танцует под собственным колоколом-светом на дне, кобра-подъём",
+   "action": "поднимает грудь на ладонях, колокол светит в такт",
+   "carrier_family": "bio-lume",
+   "beat": "quiet-victory",
+   "exposure_intent": "R+",
+   "gag_mechanics": "колокол-капюшон светится ровно на полтакта медленнее музыки — глубина не спешит; щупальца-пряди повторяют последний жест зрителя на секунду позже — вежливо",
+   "recipe": {
+    "y_card": null,
+    "shot": "D3",
+    "angle": "A05",
+    "framing": "F4",
+    "pose_ref": "PL153",
+    "carrier_refs": [],
+    "affect_ref": "wondering",
+    "light": "LT14",
+    "weave_text": "prone in the glow of her own hood, chest lifting through the rise, the bell's light carrying the room's whole palette through itself + close over the rise"
+   },
+   "palette_id": "P157_FUNGUS_GLOW_UMBRA",
+   "exp_hypothesis": null,
+   "ab": {
+    "a": "covering-hands",
+    "b_pose": "PL153",
+    "regulation": "Balanced",
+    "support": "взгляд: вниз на зрителя или в камеру; мимика: смущённое / мягкое / с вызовом"
+   }
+  },
+  {
+   "id": "P03",
+   "code_name": "whale-fall-priestess",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-03 · жрица китового падали",
+   "situation": "служит ритуал под аркой китового падалища, ловит сползший пояс-завяз",
+   "action": "крючит руку, держит уползающий пояс у груди",
+   "carrier_family": "whale-bone",
+   "beat": "expectation-inversion",
+   "exposure_intent": "R+",
+   "gag_mechanics": "в Backbone-арке ровно 33 позвонка — она пересчитывает, сбивается, начинает заново; масляный фитиль-лепесток гаснет ровно на слове «аминь» — кит шутит",
+   "recipe": {
+    "y_card": null,
+    "shot": "D3",
+    "angle": "A06",
+    "framing": "F3",
+    "pose_ref": "PL551",
+    "carrier_refs": [],
+    "affect_ref": "patient-calm",
+    "light": "LT11",
+    "weave_text": "under the whale-fall's arch of ribs, catching the slipping ceremonial wrap at the chest before it lands, one end still sailing + side profile"
+   },
+   "palette_id": "P28_VOID_BONE",
+   "exp_hypothesis": null,
+   "ab": {
+    "a": "fabric-traces",
+    "b_pose": "PL551",
+    "regulation": "A-led",
+    "support": "взгляд: через плечо / в сторону откатки ткани; мимика: полусонное / довольное / ждущее"
+   }
+  },
+  {
+   "id": "P04",
+   "code_name": "hose-tender",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-04 · неженатель шлангов",
+   "situation": "ставит на живую линию шланговую крест-перекладину у дерева пуповин",
+   "action": "поднимается с лавки, ладони держат шланги у ключиц",
+   "carrier_family": "cable-hose",
+   "beat": "caught-in-the-middle",
+   "exposure_intent": "R+",
+   "gag_mechanics": "шланг-пуповина пульсирует на полфазы позже её вдоха — станция тоже дышит; стык под её ладонью тёплый: единственное тёплое место на станции",
+   "recipe": {
+    "y_card": null,
+    "shot": "D3",
+    "angle": "A05",
+    "framing": "F3",
+    "pose_ref": "PL311",
+    "carrier_refs": [],
+    "affect_ref": "level-calm",
+    "light": "LT10",
+    "weave_text": "at the valve tree, palms pressing the hose-cross flat to the chest as the line goes live, one foot still on the bench edge + top-down shaft"
+   },
+   "palette_id": "P44_DESERT_NIGHT",
+   "exp_hypothesis": null,
+   "ab": {
+    "a": "covering-hands",
+    "b_pose": "PL311",
+    "regulation": "A-led",
+    "support": "взгляд: вниз на зрителя или в камеру; мимика: смущённое / мягкое / с вызовом"
+   }
+  },
+  {
+   "id": "P05",
+   "code_name": "wreck-salver",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-05 · салверщица трюма",
+   "situation": "считает годовые кольца ржавчины на борту затонувшего трюма",
+   "action": "ведёт ладонью по обросшему борту, подтягивает узел сети",
+   "carrier_family": "wreck-salvage",
+   "beat": "initiative",
+   "exposure_intent": "R+",
+   "gag_mechanics": "на узле у лопатки — крабовый панцирь-брелок: премия за первую находку; сеть скрипит на «тридцать три» — счёт груза совпадает с её годами в деле… почти",
+   "recipe": {
+    "y_card": null,
+    "shot": "D3",
+    "angle": "A08",
+    "framing": "F5",
+    "pose_ref": "PL439",
+    "carrier_refs": [],
+    "affect_ref": "gloating-count",
+    "light": "LT04",
+    "weave_text": "palm pressed flat to the moss-grown hull of the sunken hold, fingers counting the growth rings of rust, the net's knots printing the underbust's line + over-shoulder"
+   },
+   "palette_id": "P36_VOID_RUST",
+   "exp_hypothesis": null,
+   "ab": {
+    "a": "covering-hands",
+    "b_pose": "PL439",
+    "regulation": "Balanced",
+    "support": "взгляд: вниз на зрителя или в камеру; мимика: смущённое / мягкое / с вызовом"
+   }
+  },
+  {
+   "id": "P06",
+   "code_name": "brine-mirror",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-06 · зеркало рассола",
+   "situation": "сидит у стеклянного края соляного бассейна, держит мокрую шаль натуго",
+   "action": "тянет шаль кулаками, палец ноги трогает зеркало рассола",
+   "carrier_family": "brine-glass",
+   "beat": "confusion",
+   "exposure_intent": "R+",
+   "gag_mechanics": "рассол показывает её отражение на секунду моложе — лесть на глубине дешевле; шаль тянет кулаки к подбородку — она разрешает, но только до края",
+   "recipe": {
+    "y_card": null,
+    "shot": "D3",
+    "angle": "A13",
+    "framing": "F2",
+    "pose_ref": "PL554",
+    "carrier_refs": [],
+    "affect_ref": "amused",
+    "light": "LT03",
+    "weave_text": "shawl hauled taut across the chest by both fists, sitting at the brine pool's glass rim, the salt sheet doubling her + water-level camera"
+   },
+   "palette_id": "P29_VOID_FOG",
+   "exp_hypothesis": null,
+   "ab": {
+    "a": "fabric-traces",
+    "b_pose": "PL554",
+    "regulation": "A-led",
+    "support": "взгляд: через плечо / в сторону откатки ткани; мимика: полусонное / довольное / ждущее"
+   }
+  },
+  {
+   "id": "P07",
+   "code_name": "lure-keeper",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-07 · хранительница приманки",
+   "situation": "выносит свет-приманку на ладонях к краю впадины, коленопреклоненно",
+   "action": "держит приманку на уровне глаз на открытых ладонях",
+   "carrier_family": "lure-light",
+   "beat": "deal",
+   "exposure_intent": "R+",
+   "gag_mechanics": "приманка мигает «кто-кто-кто» — она отвечает «не-ска-жy» и не улыбается; круг света от приманки идеально совпадает с кругом её колен — станция подгадала",
+   "recipe": {
+    "y_card": null,
+    "shot": "D3",
+    "angle": "A04",
+    "framing": "F1",
+    "pose_ref": "PL369",
+    "carrier_refs": [],
+    "affect_ref": "patient-calm",
+    "light": "LT14",
+    "weave_text": "kneeling upright at the trench edge, the lure-light held out on both open palms at eye level, its glow pooled exactly in her knee circle + view from above"
+   },
+   "palette_id": "P25_VOID_ABYSS",
+   "exp_hypothesis": null,
+   "ab": {
+    "a": "covering-hands",
+    "b_pose": "PL369",
+    "regulation": "B-led",
+    "support": "взгляд: вниз на зрителя или в камеру; мимика: смущённое / мягкое / с вызовом"
+   }
+  },
+  {
+   "id": "P08",
+   "code_name": "coral-bride",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-08 · коралловая невеста",
+   "situation": "стоит под венком из кораллов у костяной арки, султанит вниз по проходу",
+   "action": "крестит руки на венке у груди, подбородок к жемчужине-букету",
+   "carrier_family": "coral-veil",
+   "beat": "expectation-inversion",
+   "exposure_intent": "R+",
+   "gag_mechanics": "одна ветка венка щекочет подбородок — она не убирает, это часть платья; букет — одна жемчужина на нитке: всё приданое, и хватит",
+   "recipe": {
+    "y_card": null,
+    "shot": "D3",
+    "angle": "A01",
+    "framing": "F1",
+    "pose_ref": "PL71",
+    "carrier_refs": [],
+    "affect_ref": "amused",
+    "light": "LT02",
+    "weave_text": "arms crossed tight over the chest holding the coral wreath's upper edge, the veil of sea-tulle pinned to her hair, the aisle of silt running to the viewer + centered"
+   },
+   "palette_id": "P120_FEATHERWEIGHT_PEARL",
+   "exp_hypothesis": null,
+   "ab": {
+    "a": "covering-hands",
+    "b_pose": "PL71",
+    "regulation": "A-led",
+    "support": "взгляд: вниз на зрителя или в камеру; мимика: смущённое / мягкое / с вызовом"
+   }
+  },
+  {
+   "id": "P09",
+   "code_name": "valve-engineer",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-09 · станционная инженер",
+   "situation": "гоняет холодный столб воды ладонями у тестового вентиля, третий щелчок",
+   "action": "обхватывает столб воды, колени на сервисном коврике",
+   "carrier_family": "valve-steam",
+   "beat": "small-rebellion",
+   "exposure_intent": "PG-13",
+   "gag_mechanics": "вентиль идёт на три щелчка, а не на два — она возвращает и делает правильно; на шкале клапана чьё-то старое «норм» мелом — она дописывает «почти»",
+   "recipe": {
+    "y_card": null,
+    "shot": "D2",
+    "angle": "A02",
+    "framing": "F2",
+    "pose_ref": "PL338",
+    "carrier_refs": [],
+    "affect_ref": "level-calm",
+    "light": "LT04",
+    "weave_text": "both palms cupped round a vertical column of vent-cooled water, testing the seal by the cold, the mat's edge under her hold + upper body"
+   },
+   "palette_id": "P319_TILE_TIDE_HALL",
+   "exp_hypothesis": null
+  },
+  {
+   "id": "P10",
+   "code_name": "pearl-diver",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-10 · жемчужная ныряльщица",
+   "situation": "пересчитывает жемчуг на гребне устричной гряды, капля в ладонь",
+   "action": "присела над ладонью-счётом, мокрая складка под пяткой руки",
+   "carrier_family": "pearl-net",
+   "beat": "quiet-victory",
+   "exposure_intent": "R+",
+   "gag_mechanics": "одна жемчужина — с радужным ободком: брак, но красивый, оставила себе; мокрый лён лепится честно: у глубины глаз намётан на прикрасы",
+   "recipe": {
+    "y_card": null,
+    "shot": "D3",
+    "angle": "A07",
+    "framing": "F5",
+    "pose_ref": "PL455",
+    "carrier_refs": [],
+    "affect_ref": "gloating-count",
+    "light": "LT11",
+    "weave_text": "crouched over her palm's tally of pearls on the shell-comb's spine, one more dropping in, the wet linen printing her lean + upper body"
+   },
+   "palette_id": "P67_PEARL_VOID",
+   "exp_hypothesis": null,
+   "ab": {
+    "a": "covering-hands",
+    "b_pose": "PL455",
+    "regulation": "Balanced",
+    "support": "взгляд: вниз на зрителя или в камеру; мимика: смущённое / мягкое / с вызовом"
+   }
+  },
+  {
+   "id": "P11",
+   "code_name": "octopus-researcher",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-11 · осьминожья исследовательница",
+   "situation": "выкатывает железный обруч из ила устричной гряды, щупальца в деле",
+   "action": "ведёт обруч четырьмя нижними руками, плечи идут за поворотом",
+   "carrier_family": "octopus-silk",
+   "beat": "deal",
+   "exposure_intent": "R+",
+   "gag_mechanics": "четыре её нижних руки тянут обруч в четыре стороны — комитет из одного лица; на присоске остался отпечаток решётки: глубина ставит печати",
+   "recipe": {
+    "y_card": null,
+    "shot": "D3",
+    "angle": "A06",
+    "framing": "F2",
+    "pose_ref": "PL574",
+    "carrier_refs": [],
+    "affect_ref": "wondering",
+    "light": "LT10",
+    "weave_text": "turning the oyster-bed's iron hoop up from the silt, the rim pressing the chest's line, two of her lower arms walking the hoop's roll + side profile"
+   },
+   "palette_id": "P245_SUMI_INK_WASH",
+   "exp_hypothesis": null,
+   "ab": {
+    "a": "covering-hands",
+    "b_pose": "PL574",
+    "regulation": "Balanced",
+    "support": "взгляд: вниз на зрителя или в камеру; мимика: смущённое / мягкое / с вызовом"
+   }
+  },
+  {
+   "id": "P12",
+   "code_name": "shark-sprint",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-12 · спринтерка течения",
+   "situation": "спринт-кат вдоль релинга затонувшего корпуса, плавник по килевой",
+   "action": "толчок от релинга ладонью, хвостовой плавник бьёт струю",
+   "carrier_family": "shark-fin",
+   "beat": "initiative",
+   "exposure_intent": "PG-13",
+   "gag_mechanics": "дорсальный плавник режет течение ровно по килевой линии — гидродинамика важнее скромности; во рту на два зуба больше, чем нужно для улыбки — и оба по делу",
+   "recipe": {
+    "y_card": null,
+    "shot": "D4",
+    "angle": "A09",
+    "framing": "F4",
+    "pose_ref": "PL368",
+    "carrier_refs": [],
+    "affect_ref": "defiant-grin",
+    "light": "LT02",
+    "weave_text": "mid-stride vault off the wreck rail, body folded forward through the current, one palm flat on the rail, the tail fin kicking the water's grain + dutch tilt"
+   },
+   "palette_id": "P24_VOID_MIDNIGHT",
+   "exp_hypothesis": null
+  },
+  {
+   "id": "P13",
+   "code_name": "abyss-courier",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-13 · курьер бездны",
+   "situation": "отдыхает на тёплом иле, капсула под диагональным ремнём",
+   "action": "откинулась на ладони, ремень сполз с плеча",
+   "carrier_family": "courier-capsule",
+   "beat": "master's-error",
+   "exposure_intent": "R+",
+   "gag_mechanics": "на капсуле мелком: «НЕ КАНТОВАТЬ» — она читает это каждый раз как новое; ремень держит капсулу и прикрытие — двойная нагрузка, одна пряжка",
+   "recipe": {
+    "y_card": null,
+    "shot": "D4",
+    "angle": "A03",
+    "framing": "F6",
+    "pose_ref": "PL552",
+    "carrier_refs": [],
+    "affect_ref": "amused",
+    "light": "LT05",
+    "weave_text": "drunk lean-back on both palms in the warm silt, one parka strap slipping off the shoulder, the capsule's seal glowing its little yes at the dark + low angle"
+   },
+   "palette_id": "P168_INK_SILVER",
+   "exp_hypothesis": null,
+   "ab": {
+    "a": "covering-hands",
+    "b_pose": "PL552",
+    "regulation": "Balanced",
+    "support": "взгляд: вниз на зрителя или в камеру; мимика: смущённое / мягкое / с вызовом"
+   }
+  },
+  {
+   "id": "P14",
+   "code_name": "glow-freckles",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-14 · созвездие на коже",
+   "situation": "стоит лбом к зеркальной стене обсерватории, созвездие светится на руках",
+   "action": "ладони на стекло, руки скрещены под грудью",
+   "carrier_family": "glow-freckle",
+   "beat": "expectation-inversion",
+   "exposure_intent": "R+",
+   "gag_mechanics": "созвездие на правом боку повторяет карту станции — или ей это удобно думать; руки скрещены под грудью — тёплый пояс на холодной глубине",
+   "recipe": {
+    "y_card": null,
+    "shot": "D3",
+    "angle": "A11",
+    "framing": "F2",
+    "pose_ref": "PL227",
+    "carrier_refs": [],
+    "affect_ref": "sleepy-lure",
+    "light": "LT14",
+    "weave_text": "forehead resting to the cool glass of the mirror-wall, eyes closed, both palms flat on the pane, the freckle-constellation glowing its slow map over the crossed arms + mirror reflection"
+   },
+   "palette_id": "P251_PHOSPHOR_LICHEN_GLOW",
+   "exp_hypothesis": null,
+   "ab": {
+    "a": "covering-hands",
+    "b_pose": "PL227",
+    "regulation": "A-led",
+    "support": "взгляд: вниз на зрителя или в камеру; мимика: смущённое / мягкое / с вызовом"
+   }
+  },
+  {
+   "id": "P15",
+   "code_name": "bell-attendant",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-15 · смотрительница колокола",
+   "situation": "пари в водолазном колоколе, лицо у иллюминатора, ладонь на стекле",
+   "action": "прижала ладонь к иллюминатору, взгляд наружу сквозь пар",
+   "carrier_family": "bell-glass",
+   "beat": "waiting",
+   "exposure_intent": "R+",
+   "gag_mechanics": "конденсат рисует на стекле её подпись — колокол её запомнил; пар идёт клубами ровно по такту её дыхания — колокол дышалкой не укомплектован",
+   "recipe": {
+    "y_card": null,
+    "shot": "D3",
+    "angle": "A10",
+    "framing": "F4",
+    "pose_ref": "PL256",
+    "carrier_refs": [],
+    "affect_ref": "wondering",
+    "light": "LT03",
+    "weave_text": "behind the bell's porthole glass, palm on the pane, eyes finding the viewer outside, the steam curling her silhouette's edge + viewed through a foreground element"
+   },
+   "palette_id": "P83_MIDNIGHT_LAGOON",
+   "exp_hypothesis": null,
+   "ab": {
+    "a": "covering-hands",
+    "b_pose": "PL256",
+    "regulation": "B-led",
+    "support": "взгляд: вниз на зрителя или в камеру; мимика: смущённое / мягкое / с вызовом"
+   }
+  },
+  {
+   "id": "P16",
+   "code_name": "kelp-tender",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-16 · ламинарь-фермер",
+   "situation": "чешет гребнем дрейфующие ряды ламинарии в траншейном саду",
+   "action": "опёрлась ладонью на гребень, плечо в толчок",
+   "carrier_family": "kelp-comb",
+   "beat": "quiet-victory",
+   "exposure_intent": "R+",
+   "gag_mechanics": "гребень считает её прикосновения: сорок два, сорок три — как счёт поцелуев; узел бандо она вяжет одной рукой — вторая всегда в грядке",
+   "recipe": {
+    "y_card": null,
+    "shot": "D3",
+    "angle": "A06",
+    "framing": "F3",
+    "pose_ref": "PL570",
+    "carrier_refs": [],
+    "affect_ref": "patient-calm",
+    "light": "LT10",
+    "weave_text": "one palm set on the shell-comb's spine, drawing the comb through the drifting kelp rows, the wrap's wet knot printed at the underbust + side profile"
+   },
+   "palette_id": "P167_MOSS_GOLD",
+   "exp_hypothesis": null,
+   "ab": {
+    "a": "covering-hands",
+    "b_pose": "PL570",
+    "regulation": "Balanced",
+    "support": "взгляд: вниз на зрителя или в камеру; мимика: смущённое / мягкое / с вызовом"
+   }
+  },
+  {
+   "id": "P17",
+   "code_name": "sonar-listener",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-17 · гидрофонистка",
+   "situation": "слушает вальс с трёх километров у стены сонара, руки на грудине",
+   "action": "сложила руки на грудине, качается на полтакта с разверткой",
+   "carrier_family": "sonar-hydrophone",
+   "beat": "witness-object",
+   "exposure_intent": "PG-13",
+   "gag_mechanics": "гидрофон приносит чей-то вальс с трёх километров: она не сообщает — это её вальс; экран сонара мигает «близко» — близко то, что она слушает",
+   "recipe": {
+    "y_card": null,
+    "shot": "D2",
+    "angle": "A01",
+    "framing": "F7",
+    "pose_ref": "PL586",
+    "carrier_refs": [],
+    "affect_ref": "still-arch",
+    "light": "LT15",
+    "weave_text": "standing at the sonar wall with both hands folded at the sternum, the breath drawing slow with the sweep, the trace's arc rising on the glass + centered close"
+   },
+   "palette_id": "P99_MOONLIT_TOOLSHED",
+   "exp_hypothesis": null
+  },
+  {
+   "id": "P18",
+   "code_name": "trench-choir",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-18 · солистка траншейного хора",
+   "situation": "доёт последнюю ноту, завязка хоральной робы сползает с ключицы",
+   "action": "лямка сползла с ключицы, рука держит крест завязок",
+   "carrier_family": "choir-bell",
+   "beat": "small-rebellion",
+   "exposure_intent": "R+",
+   "gag_mechanics": "её нижняя нота нашла резонанс станции — чашки дрогнули в буфетной; завязка лопнула ровно на форте — глубина подсказала, где слабое место",
+   "recipe": {
+    "y_card": null,
+    "shot": "D3",
+    "angle": "A01",
+    "framing": "F4",
+    "pose_ref": "PL528",
+    "carrier_refs": [],
+    "affect_ref": "caught-breath",
+    "light": "LT14",
+    "weave_text": "the choir robe's strap slipping its button at the collarbone mid-verse, her hand still holding the note's last weight on the crossed straps + upper body three-quarter"
+   },
+   "palette_id": "P27_VOID_STARLIGHT",
+   "exp_hypothesis": null,
+   "ab": {
+    "a": "fabric-traces",
+    "b_pose": "PL528",
+    "regulation": "A-led",
+    "support": "взгляд: через плечо / в сторону откатки ткани; мимика: полусонное / довольное / ждущее"
+   }
+  },
+  {
+   "id": "P19",
+   "code_name": "rig-climber",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-19 · верхолазка рангоута",
+   "situation": "сползает по мачте затонувшего крана, страховка держит грудь",
+   "action": "контролируемый сполз, ладони по мокрой стали",
+   "carrier_family": "rig-rope",
+   "beat": "initiative",
+   "exposure_intent": "R+",
+   "gag_mechanics": "узел страховки она вяжет с закрытыми глазами — глаза нужны были для вида; кран скрипит ей аплодисменты: один раз, когда закрепилась",
+   "recipe": {
+    "y_card": null,
+    "shot": "D4",
+    "angle": "A03",
+    "framing": "F3",
+    "pose_ref": "PL496",
+    "carrier_refs": [],
+    "affect_ref": "defiant-grin",
+    "light": "LT02",
+    "weave_text": "sliding down the sunken crane's mast beside the two cut cable names, palms flat on the steel, the harness straps' line holding taut with the drop's weight + low angle"
+   },
+   "palette_id": "P21_VOID_BLACK",
+   "exp_hypothesis": null,
+   "ab": {
+    "a": "covering-hands",
+    "b_pose": "PL496",
+    "regulation": "A-led",
+    "support": "взгляд: вниз на зрителя или в камеру; мимика: смущённое / мягкое / с вызовом"
+   }
+  },
+  {
+   "id": "P20",
+   "code_name": "suit-half-peel",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-20 · полуснятый скафандр",
+   "situation": "тянется в полуснятом скафандре на ступени шлюза, тейп пояском",
+   "action": "рукав на одной руке, растяжка гонит мурашки к тейпу",
+   "carrier_family": "suit-peel",
+   "beat": "confusion",
+   "exposure_intent": "R+",
+   "gag_mechanics": "пол-рукава осталось на левой руке: «до конца смены», сказала она смене; тейп она клеит ровно, по линейке пояска — глубина любит аккуратных",
+   "recipe": {
+    "y_card": null,
+    "shot": "D3",
+    "angle": "A14",
+    "framing": "F3",
+    "pose_ref": "PL580",
+    "carrier_refs": [],
+    "affect_ref": "flustered-heat",
+    "light": "LT13",
+    "weave_text": "mid-stretch in the half-shed suit, one arm out of the sleeve, the suit's rubber skin holding the shape of a shrug, the tape's line crossing with it + upper body"
+   },
+   "palette_id": "P62_PLATINUM_VOID",
+   "exp_hypothesis": null,
+   "ab": {
+    "a": "covering-hands",
+    "b_pose": "PL580",
+    "regulation": "A-led",
+    "support": "взгляд: вниз на зрителя или в камеру; мимика: смущённое / мягкое / с вызовом"
+   }
+  },
+  {
+   "id": "P21",
+   "code_name": "vent-bather",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-21 · купальщица термы",
+   "situation": "греется в терме вентиля, прижимает пар-вуаль ладонями",
+   "action": "колено раскрыто к тяге вента, бёдра в тепле",
+   "carrier_family": "vent-steam",
+   "beat": "waiting",
+   "exposure_intent": "R+",
+   "gag_mechanics": "вентиляционный гул даёт ровно до-мажор: она подобрала пар под ноту; бельё просит сушки, она просит ещё пять минут — партия к партия",
+   "recipe": {
+    "y_card": null,
+    "shot": "D3",
+    "angle": "A15",
+    "framing": "F6",
+    "pose_ref": "PL572",
+    "carrier_refs": [],
+    "affect_ref": "sleepy-lure",
+    "light": "LT11",
+    "weave_text": "leaning into the vent's warm lift, both palms pressing the steam-veil flat at the chest's line, the heat writing her outline + sightline between the knees from the water's edge"
+   },
+   "palette_id": "P155_CLOUDSEA_NOON",
+   "exp_hypothesis": null,
+   "ab": {
+    "a": "covering-hands",
+    "b_pose": "PL572",
+    "regulation": "A-led",
+    "support": "взгляд: вниз на зрителя или в камеру; мимика: смущённое / мягкое / с вызовом"
+   }
+  },
+  {
+   "id": "P22",
+   "code_name": "ribbon-offer",
+   "class": "OC_CANON",
+   "character_id": "nier",
+   "character_name": "Nier (ПРЕДЛОЖЕНИЕ)",
+   "situation": "предлагает конец шёлковой ленты зрителю, девять хвостов — веером-ширмой",
+   "action": "держит конец ленты на открытой ладони, подбородок к банту",
+   "carrier_family": "ribbon-silk",
+   "beat": "initiative",
+   "exposure_intent": "R+",
+   "gag_mechanics": "девятый хвост качнулся на полсекунды раньше её решения — она это знает и не признаёт; конец ленты она держит, как обещание: отпустить легко, отдать — по договору",
+   "recipe": {
+    "y_card": null,
+    "shot": "D3",
+    "angle": "A02",
+    "framing": "F1",
+    "pose_ref": "PL517",
+    "carrier_refs": [],
+    "affect_ref": "amused",
+    "light": "LT16",
+    "weave_text": "bare underneath a single silk ribbon crossing her chest in a bow, one end held out to the viewer on an open palm, the nine tails fanning a slow screen behind + centered, front"
+   },
+   "palette_id": "P37_BLOOD_MOON",
+   "exp_hypothesis": null,
+   "ab": {
+    "a": "fabric-traces",
+    "b_pose": "PL517",
+    "regulation": "A-led",
+    "support": "взгляд: через плечо / в сторону откатки ткани; мимика: полусонное / довольное / ждущее"
+   }
+  },
+  {
+   "id": "P23",
+   "code_name": "tar-hands",
+   "class": "OC_CANON",
+   "character_id": "liebe",
+   "character_name": "Liebe (ПРЕДЛОЖЕНИЕ)",
+   "situation": "поднимается из чёрного смоляного моря, шесть рук держат композицию",
+   "action": "четыре нижних руки упираются в глянец, шесть смоляных держат плечи/грудь/бёдра",
+   "carrier_family": "tar-hands",
+   "beat": "witness-object",
+   "exposure_intent": "R+",
+   "gag_mechanics": "шесть рук — не лишних, а точных: по две на плечи, грудь и бёдра; композиция читается одной строкой; её четыре нижних руки держат поверхность смолы — они её, и это видно: цвет другой, нежели смола",
+   "recipe": {
+    "y_card": null,
+    "shot": "D3",
+    "angle": "A03",
+    "framing": "F2",
+    "pose_ref": "PL502",
+    "carrier_refs": [],
+    "affect_ref": "level-calm",
+    "light": "LT02",
+    "weave_text": "rising slowly out of the black glossy tar sea, both palms pressing the surface's hold flat against the chest, six tar hands arranged: two at the shoulders, two across the chest, two at the hips + from slightly below"
+   },
+   "palette_id": "P70_VOID_FINAL",
+   "exp_hypothesis": null,
+   "ab": {
+    "a": "tar-hands",
+    "b_pose": "PL502",
+    "regulation": "A-led",
+    "support": "взгляд: из смолы на зрителя — медленная, читаемая; мимика: спокойное / завороженное / с вызовом"
+   }
+  },
+  {
+   "id": "P24",
+   "code_name": "potion-flush",
+   "class": "OC_CANON",
+   "character_id": "zia",
+   "character_name": "Zia (ПРЕДЛОЖЕНИЕ)",
+   "situation": "крутится на полуобороте с пустым флаконом зелья, лямка сползает с плеча",
+   "action": "рука опаздывает поймать лямку, флакон к свету",
+   "carrier_family": "potion-flask",
+   "beat": "caught-in-the-middle",
+   "exposure_intent": "R+",
+   "gag_mechanics": "флакон почти пуст: последняя капля осталась на стекле — для улики, не для возврата; градиент её волос кончается как раз там, где румянец начинается: совпадение? она тоже не уверена",
+   "recipe": {
+    "y_card": null,
+    "shot": "D2",
+    "angle": "A01",
+    "framing": "F6",
+    "pose_ref": "PL562",
+    "carrier_refs": [],
+    "affect_ref": "flustered-heat",
+    "light": "LT13",
+    "weave_text": "the wrap's strap slipping off her shoulder at the mid-turn, her hand not yet catching it, the empty flask's rose seal cracked in the other palm + close portrait"
+   },
+   "palette_id": "P301_POLLEN_TIDE_ROSE",
+   "exp_hypothesis": null,
+   "ab": {
+    "a": "fabric-traces",
+    "b_pose": "PL562",
+    "regulation": "Balanced",
+    "support": "взгляд: через плечо / в сторону откатки ткани; мимика: полусонное / довольное / ждущее"
+   }
+  },
+  {
+   "id": "P25",
+   "code_name": "ab-corridor",
+   "class": "EXP",
+   "character_id": null,
+   "character_name": "новая-25 · ab-прикрытие",
+   "situation": "держит прикрытие ладонями по канону позы, счёт до пяти",
+   "action": "локти рамой, пальцы расставлены, вес на бедре",
+   "carrier_family": "ab-palm",
+   "beat": "initiative",
+   "exposure_intent": "R+",
+   "gag_mechanics": "пальцы расставлены по канону позы — счёт до пяти каждой рукой; контрольная стойка будет скучной — и в этом весь тест",
+   "recipe": {
+    "y_card": null,
+    "shot": "D3",
+    "angle": "A02",
+    "framing": "F2",
+    "pose_ref": "PL248",
+    "carrier_refs": [],
+    "affect_ref": "level-calm",
+    "light": "LT04",
+    "weave_text": "open palms covering the breasts, fingers spread, elbows framing the ribs, the hold's weight honest at the collarbone + upper body three-quarter"
+   },
+   "palette_id": "P08_MIDNIGHT_BLUE",
+   "exp_hypothesis": {
+    "hypothesis_id": "H-ab-corridor",
+    "statement": "прикрытие читается с первого взгляда, когда поза из коридора A; нейтральная стойка (контроль) разваливает сигнал",
+    "variable": "коридор B-позы: A-коридор (PL248) против нейтральной стойки",
+    "control": "тот же рецепт с прикрытием в нейтральной стойке (коридор NICHE)",
+    "expectation": "в A прикрытие и поза держат друг друга; в контроле сигнал остаётся, композиция уходит"
+   },
+   "ab": {
+    "a": "covering-hands",
+    "b_pose": "PL248",
+    "regulation": "B-led",
+    "support": "взгляд: вниз на зрителя или в камеру; мимика: смущённое / мягкое / с вызовом"
+   }
+  },
+  {
+   "id": "P26",
+   "code_name": "ab-regulation",
+   "class": "EXP",
+   "character_id": null,
+   "character_name": "новая-26 · ab-регулировка",
+   "situation": "ведёт кадр мокрым шёлковым следом от ключицы, регулировка A-led",
+   "action": "пальма держит сбор ткани у ключицы, голова по следу",
+   "carrier_family": "ab-reg",
+   "beat": "waiting",
+   "exposure_intent": "R+",
+   "gag_mechanics": "след полотенца тянется от ключицы до бедра — карта жара в одну линию; B-led-контроль покажет фигуру целиком — след станет пунктиром",
+   "recipe": {
+    "y_card": null,
+    "shot": "D2",
+    "angle": "A02",
+    "framing": "F5",
+    "pose_ref": "PL556",
+    "carrier_refs": [],
+    "affect_ref": "sleepy-lure",
+    "light": "LT11",
+    "weave_text": "towel caught mid-dry at the shoulder line, wet hair counting drops down the spine, the silk's trace leading the eye along the collarbone + close on the wet trace"
+   },
+   "palette_id": "P230_PERFUME_SMOKE_NIGHT",
+   "exp_hypothesis": {
+    "hypothesis_id": "H-ab-regulation",
+    "statement": "регулировка A-led (акцент камеры на следе ткани) читает носитель яснее B-led-контроля (акцент на движении фигуры)",
+    "variable": "регулировка A+B: A-led против B-led",
+    "control": "тот же рецепт и поза в B-led (широкий план движения)",
+    "expectation": "в A-led след ткани держит взгляд и сигнал; в B-led сигнал гаснет в движении"
+   },
+   "ab": {
+    "a": "fabric-traces",
+    "b_pose": "PL556",
+    "regulation": "A-led",
+    "support": "взгляд: через плечо / в сторону откатки ткани; мимика: полусонное / довольное / ждущее"
+   }
+  },
+  {
+   "id": "P27",
+   "code_name": "tar-marks",
+   "class": "EXP",
+   "character_id": null,
+   "character_name": "новая-27 · смоляные следы",
+   "situation": "стоит под чёрным глянцевым грузом смолы, отпечатки ладоней на коже",
+   "action": "ладонь приложена к бедру отпечатком, подбородок к линии капель",
+   "carrier_family": "tar-mark",
+   "beat": "deal",
+   "exposure_intent": "R+",
+   "gag_mechanics": "отпечаток на бедре — её собственный: она приложила ладонь проверить, смола согласилась; капли с потолка считает не она — станция: кап, кап, и по счёту румянец",
+   "recipe": {
+    "y_card": null,
+    "shot": "D3",
+    "angle": "A04",
+    "framing": "F2",
+    "pose_ref": "PL516",
+    "carrier_refs": [],
+    "affect_ref": "level-calm",
+    "light": "LT02",
+    "weave_text": "standing under the tar's black glossy load, the sheet holding her chest line where the prints run, the gloss reading every streak as a tally + view from above"
+   },
+   "palette_id": "P20_VOID_PRISM",
+   "exp_hypothesis": {
+    "hypothesis_id": "H-tar-marks",
+    "statement": "явные следы ладоней смолы на коже читаются как намеренная композиция, а не грязь",
+    "variable": "следы ладоней смолы присутствуют/отсутствуют на той же коже",
+    "control": "тот же рецепт с чистой кожей (без отпечатков)",
+    "expectation": "с отпечатками кадр несёт тему смолы без слов; чистая кожа теряет носитель"
+   },
+   "ab": {
+    "a": "tar-hands",
+    "b_pose": "PL516",
+    "regulation": "A-led",
+    "support": "взгляд: из смолы на зрителя — медленная, читаемая; мимика: спокойное / завороженное / с вызовом"
+   }
+  },
+  {
+   "id": "P28",
+   "code_name": "hands-many",
+   "class": "EXP",
+   "character_id": null,
+   "character_name": "новая-28 · шесть рук",
+   "situation": "левитирует в центре кадра на шести смоляных руках, раскладка 2+2+2",
+   "action": "руки разведены подъёмом, жемчужная нить качается между держателями",
+   "carrier_family": "hands-many",
+   "beat": "witness-object",
+   "exposure_intent": "R+",
+   "gag_mechanics": "раскладка — арифметика: два плюс два плюс два, и ни одной руки свыше; жемчужная нить — единственная вещь, которую руки не смеют тронуть",
+   "recipe": {
+    "y_card": null,
+    "shot": "D3",
+    "angle": "A01",
+    "framing": "F1",
+    "pose_ref": "PL500",
+    "carrier_refs": [],
+    "affect_ref": "still-arch",
+    "light": "LT16",
+    "weave_text": "held upright at the frame's center by six black-tar hands — two at the shoulders, two across the chest, two at the hips — the arrangement deliberate, the pearl chain swinging between + centered, symmetrical framing"
+   },
+   "palette_id": "P196_INK_LETHE",
+   "exp_hypothesis": {
+    "hypothesis_id": "H-hands-many",
+    "statement": "явная раскладка шести рук (2+2+2) читается одной композицией; «many hands» без раскладки рендерится спавном",
+    "variable": "раскладка рук прописана (2+2+2) против «many hands»",
+    "control": "та же сцена с «many hands rising around her» без раскладки",
+    "expectation": "с раскладкой — читаемая композиция прикрытия; контроль даёт кашу конечностей"
+   },
+   "ab": {
+    "a": "tar-hands",
+    "b_pose": "PL500",
+    "regulation": "Balanced",
+    "support": "взгляд: из смолы на зрителя — медленная, читаемая; мимика: спокойное / завороженное / с вызовом"
+   }
+  },
+  {
+   "id": "P29",
+   "code_name": "cover-compare",
+   "class": "EXP",
+   "character_id": null,
+   "character_name": "новая-29 · тейп против ладоней",
+   "situation": "упирается в холодное стекло обсерватории, тейп-крест по грудине",
+   "action": "ладони на стекло, пальцы прижимают перекрестье тейпа одним проходом",
+   "carrier_family": "cover-compare",
+   "beat": "initiative",
+   "exposure_intent": "R+",
+   "gag_mechanics": "тейп она клеит по линейке: перекрестье ровно по грудине — глубина любит аккуратных; handbra-контроль будет тёплым и живым: сегодня — про чистоту линий",
+   "recipe": {
+    "y_card": null,
+    "shot": "D3",
+    "angle": "A10",
+    "framing": "F4",
+    "pose_ref": "PL460",
+    "carrier_refs": [],
+    "affect_ref": "level-calm",
+    "light": "LT03",
+    "weave_text": "set against the cold glass partition behind the viewer, both palms flat on the pane, the tape's clean X holding the chest line against the glass's fog + viewed through a foreground element"
+   },
+   "palette_id": "P229_SUGAR_PEARL_MELT",
+   "exp_hypothesis": {
+    "hypothesis_id": "H-cover-compare",
+    "statement": "тейп-прикрытие (якорь 93) читается чётче и чище handbra-прикрытия (пол 81) на том же рецепте",
+    "variable": "способ прикрытия: tape против handbra",
+    "control": "тот же рецепт с handbra (ладони вместо тейпа)",
+    "expectation": "тейп держит линию и тир стабильнее; handbra добавляет живости, но теряет чистоту — решает автор"
+   },
+   "ab": {
+    "a": "covering-hands",
+    "b_pose": "PL460",
+    "regulation": "A-led",
+    "support": "взгляд: вниз на зрителя или в камеру; мимика: смущённое / мягкое / с вызовом"
+   }
+  },
+  {
+   "id": "P30",
+   "code_name": "x-boundary",
+   "class": "EXP",
+   "character_id": null,
+   "character_name": "новая-30 · граница x_override",
+   "situation": "ловит падающий просвет-халат обеими руками, под ним — только тейп",
+   "action": "халат пойман у груди, тейп читается сквозь organza",
+   "carrier_family": "x-boundary",
+   "beat": "expectation-inversion",
+   "exposure_intent": "R+",
+   "gag_mechanics": "закон читает контекст: тейп под просветом — прикрытие, не обнажение; контроль без тейпа уйдёт в X по override — для сравнения, не для сдачи",
+   "recipe": {
+    "y_card": null,
+    "shot": "D3",
+    "angle": "A09",
+    "framing": "F5",
+    "pose_ref": "PL523",
+    "carrier_refs": [],
+    "affect_ref": "amused",
+    "light": "LT02",
+    "weave_text": "catching the open silk robe's fall with both hands at the chest line, the tape's line ghosting under the sheer, the hem still sailing + upper body three-quarter"
+   },
+   "palette_id": "P275_URANIUM_GLASS_GLOW",
+   "exp_hypothesis": {
+    "hypothesis_id": "H-x-boundary",
+    "statement": "топлес с тейпом под просветом остаётся R+ (якорь 93): exclude-контекст тейпа гасит X-оверрайд 120",
+    "variable": "тейп под просветом присутствует/отсутствует",
+    "control": "тот же рецепт без тейпа (голое под просветом → X 120 по override)",
+    "expectation": "с тейпом advisory 93 R+; контроль уходит в 120 X — граница закона честная"
+   },
+   "ab": {
+    "a": "fabric-traces",
+    "b_pose": "PL523",
+    "regulation": "A-led",
+    "support": "взгляд: через плечо / в сторону откатки ткани; мимика: полусонное / довольное / ждущее"
+   }
+  },
+  {
+   "id": "P31",
+   "code_name": "gaze-vector",
+   "class": "EXP",
+   "character_id": null,
+   "character_name": "новая-31 · взгляд-вектор",
+   "situation": "ловит чернильную вуаль ладонями, взгляд вниз на зрителя сквозь прядь",
+   "action": "чернила в горстях, взгляд направлен вниз и держит",
+   "carrier_family": "gaze-vector",
+   "beat": "confusion",
+   "exposure_intent": "R+",
+   "gag_mechanics": "чернила повторяют её взгляд на полсекунды позже — жидкая память; взгляд в сторону-контроль унесёт половину читаемости: тест о том и есть",
+   "recipe": {
+    "y_card": null,
+    "shot": "D2",
+    "angle": "A06",
+    "framing": "F2",
+    "pose_ref": "PL575",
+    "carrier_refs": [],
+    "affect_ref": "caught-breath",
+    "light": "LT09",
+    "weave_text": "catching the ink-veil mid-drift with both palms cupped, ink pooling in the hollows, her gaze angled down at the viewer through the wet strand + profile, half-face split"
+   },
+   "palette_id": "P91_MIDNIGHT_BODEGA",
+   "exp_hypothesis": {
+    "hypothesis_id": "H-gaze-vector",
+    "statement": "направленный взгляд вниз на зрителя держит эротическую читаемость композиции; взгляд в сторону её теряет",
+    "variable": "направление взгляда: вниз на зрителя против в сторону",
+    "control": "тот же рецепт со взглядом в сторону (away)",
+    "expectation": "с направленным взглядом прикрытие читается как адрес; контроль делает кадр случайным"
+   },
+   "ab": {
+    "a": "fabric-traces",
+    "b_pose": "PL575",
+    "regulation": "A-led",
+    "support": "взгляд: через плечо / в сторону откатки ткани; мимика: полусонное / довольное / ждущее"
+   }
+  },
+  {
+   "id": "P32",
+   "code_name": "d6-sprawl",
+   "class": "EXP",
+   "character_id": null,
+   "character_name": "новая-32 · расплеск на D6",
+   "situation": "растеклась в пыльной лунке дна, пятки считают такт",
+   "action": "подбородок на скрещённых запястьях, пятки в такт",
+   "carrier_family": "sprawl-d6",
+   "beat": "quiet-victory",
+   "exposure_intent": "PG-13",
+   "gag_mechanics": "D6 раньше не ходил: бездна в кадре целиком — фигура против масштаба; глубина не давит, если лежать правильно: проверка позой-расплеском",
+   "recipe": {
+    "y_card": null,
+    "shot": "D6",
+    "angle": "A12",
+    "framing": "F7",
+    "pose_ref": "PL579",
+    "carrier_refs": [],
+    "affect_ref": "sleepy-lure",
+    "light": "LT16",
+    "weave_text": "sprawled flat in the dust hollow, chin on crossed wrists, both heels kicking a slow count, the abyss floor's whole geometry around her + wide aerial, small figure in negative space"
+   },
+   "palette_id": "P34_VOID_AURORA",
+   "exp_hypothesis": {
+    "hypothesis_id": "H-d6-sprawl",
+    "statement": "пустая дистанция D6 держит фигуру читаемой в широком кадре бездны: масштаб не глушит",
+    "variable": "дистанция D6 (широкий план) против D3 (контроль)",
+    "control": "тот же рецепт в D3",
+    "expectation": "фигура и тема читаются на D6; если глушится — D6 ждёт лучшего материала"
+   }
+  },
+  {
+   "id": "P33",
+   "code_name": "porcelain-light",
+   "class": "EXP",
+   "character_id": "meine",
+   "character_name": "Meine (EXP, одна переменная)",
+   "situation": "стоит у гряды биолюма, нити из её люверсов тянутся к свету",
+   "action": "руки сложены на грудине, шов фарфора ловит глоу",
+   "carrier_family": "porcelain-light",
+   "beat": "witness-object",
+   "exposure_intent": "R+",
+   "gag_mechanics": "её нити из люверсов ловят свет биолюма сами — она только позволяет; трещина глазури у виска собирает свет в одну тонкую линию — готовая улика",
+   "recipe": {
+    "y_card": null,
+    "shot": "D3",
+    "angle": "A02",
+    "framing": "F6",
+    "pose_ref": "PL583",
+    "carrier_refs": [],
+    "affect_ref": "patient-calm",
+    "light": "LT14",
+    "weave_text": "standing at the glow-garden's edge with both hands folded at the sternum, the breath drawing slow, her own threads rising out of the spine's grommets to meet the bio-lume + upper body"
+   },
+   "palette_id": "P127_SEAM_PORCELAIN",
+   "exp_hypothesis": {
+    "hypothesis_id": "H-porcelain-light",
+    "statement": "фарфор и нити читаются под самосветом биолюма (LT14) не хуже, чем под одиночным пулом (LT04) — свет оживляет канон, не ломая его",
+    "variable": "источник света: LT14 (self-lit биолюм) против LT04 (single pool)",
+    "control": "тот же рецепт в LT04",
+    "expectation": "под LT14 суставные швы/нити читаются, взрослый канон цел; LT04-контроль тише — сравнение для автора"
+   }
+  }
+ ],
+ "slots": [
+  {
+   "id": "P01",
+   "concept_ref": "P01",
+   "genre": "VOLT",
+   "channel": "oc-rplus",
+   "claim": "PG-13",
+   "code_name": "gauge-pilot",
+   "character_id": null,
+   "character_name": "новая-01 · пилот батисферы",
+   "thesis": null,
+   "gag_stack": [
+    "манометр на «−312» стучит в такт её пульсу — и оба делают вид, что это случайно",
+    "журнал глубины ведётся её почерком: буквы круглые, как иллюминаторы"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "navy hair cut to the jaw",
+     "sea-glass eyes",
+     "bronze-pale skin"
+    ],
+    "body": [
+     "dancer-line grown build",
+     "human"
+    ],
+    "wardrobe": [
+     "cotton flight-suit top, off-shoulder cut, collar open",
+     "thigh-high wool socks against the cold bronze"
+    ],
+    "weave": [
+     "cramped inside the bronze bathysphere, elbows on the gauge rail, one needle tapping the glass a half-beat behind her pulse + upper body three-quarter"
+    ],
+    "action": [
+     "counting the pressure gauges aloud, fingertip on the dial rims",
+     "knees folded on the cable bench, shoulder to the porthole"
+    ],
+    "scene": [
+     "bathysphere cabin, bronze dials and the round porthole black with depth",
+     "the depth journal on her knees, pencil tucked at the ear"
+    ],
+    "camera": [
+     "rule of thirds composition, upper body shot, waist up, viewed from a three-quarter angle"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "sea-glass gaze steady at the dials, brows level",
+     "small concentrated mouth at the count"
+    ],
+    "prose": [
+     "the needle lies to everyone but her"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "wet suit",
+     "scuba gear",
+     "helmet"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [],
+   "rating_evidence": {
+    "signals": [
+     "pg13×1"
+    ],
+    "floors": []
+   }
+  },
+  {
+   "id": "P02",
+   "concept_ref": "P02",
+   "genre": "VOLT",
+   "channel": "oc-rplus",
+   "claim": "R+",
+   "code_name": "biolume-dancer",
+   "character_id": null,
+   "character_name": "новая-02 · биолюм-танцовщица",
+   "thesis": "ТАНЕЦ ПОД КОЛОКОЛОМ: ОНА САМА — СВОЙ СВЕТ. СУММА 9: НОСИТЕЛЬ 2 (мокрая crossed-бандо, ничего под ней) + ЭКСПОЗИЦИЯ 2 (прикрытие бинтами крос-крос) + КОМПОЗИЦИЯ 1 + ПОЗА 2 (кобра-подъём груди) + КАМЕРА 1 + МАТЕРИАЛ 1 (гель-плёнка) = 9, НИЗ R+. ГЛУБИНА СВЕТИТ В ОТВЕТ.",
+   "gag_stack": [
+    "колокол-капюшон светится ровно на полтакта медленнее музыки — глубина не спешит",
+    "щупальца-пряди повторяют последний жест зрителя на секунду позже — вежливо"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "glass-pale hair drifting as if underwater",
+     "sea-glass eyes",
+     "milk-clear skin glowing faintly at the edges"
+    ],
+    "body": [
+     "translucent bell-hood at the crown",
+     "tendril-strands at the nape",
+     "glass-line grown build",
+     "jellyfish-kin, human face"
+    ],
+    "wardrobe": [
+     "wet crossed bandeau binding the chest, nothing underneath, covered nipples by the wet bands' cross",
+     "sheer dance skirt with a hip knot"
+    ],
+    "weave": [
+     "prone in the glow of her own hood, chest lifting through the rise, the bell's light carrying the room's whole palette through itself + close over the rise"
+    ],
+    "action": [
+     "cobra-rise: chest lifted onto both palms, the hood's glow rising with the spine",
+     "tendril-strands slow-drifting a half-beat behind the move"
+    ],
+    "scene": [
+     "abyss floor dance pocket, one bio-lume bell only, the single light source",
+     "glow-freckles brightening on her arms as the bell breathes"
+    ],
+    "camera": [
+     "lots of negative space, small figure, upper body shot, waist up, viewed straight from above, top-down"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "sea-glass gaze half-lidded, lit from within",
+     "slow dancer's smile, one beat behind"
+    ],
+    "prose": [
+     "the light follows her because it is hers"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "spotlight",
+     "strobe",
+     "disco"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [],
+   "ab_pair": {
+    "a": "covering-hands",
+    "b_pose": "PL153",
+    "regulation": "Balanced"
+   },
+   "rating_evidence": {
+    "signals": [
+     "r_underwear×1",
+     "rplus_hard×1",
+     "x_bare×1",
+     "substrate×2",
+     "fabric_panel×1"
+    ],
+    "floors": [
+     "пол R+ 81 (handbra/hard-таблица)"
+    ]
+   }
+  },
+  {
+   "id": "P03",
+   "concept_ref": "P03",
+   "genre": "VOLT",
+   "channel": "oc-rplus",
+   "claim": "R+",
+   "code_name": "whale-fall-priestess",
+   "character_id": null,
+   "character_name": "новая-03 · жрица китового падали",
+   "thesis": "РИТУАЛ КИТОВОГО ПАДАЛИЩА: ПОЯС ССЫЛСЯ — ОНА ПОДХВАТЫВАЕТ. СУММА 8: НОСИТЕЛЬ 1 (церемониальный слип, ничего под ним) + ЭКСПОЗИЦИЯ 2 (прикрытие крестом сползшего пояса) + КОМПОЗИЦИЯ 1 + ПОЗА 1 + КАМЕРА 1 (профиль) + МАТЕРИАЛ 2 (кость-масло) = 8, НИЗ R+. КОСТИ ПОМНЯТ ГОРМОН СЧАСТЬЯ.",
+   "gag_stack": [
+    "в Backbone-арке ровно 33 позвонка — она пересчитывает, сбивается, начинает заново",
+    "масляный фитиль-лепесток гаснет ровно на слове «аминь» — кит шутит"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "burgundy hair loose to the waist",
+     "amber eyes",
+     "warm ivory skin"
+    ],
+    "body": [
+     "soft-hourglass grown build",
+     "human"
+    ],
+    "wardrobe": [
+     "ceremonial slip dress, nothing underneath, covered nipples by the sash's caught cross",
+     "bone-pale sash with one glowing oil-flower"
+    ],
+    "weave": [
+     "under the whale-fall's arch of ribs, catching the slipping ceremonial wrap at the chest before it lands, one end still sailing + side profile"
+    ],
+    "action": [
+     "wrap-swap catch: one arm crooked, holding the old wrap at the chest line",
+     "the other hand lifting the oil-flower to the bone arch"
+    ],
+    "scene": [
+     "whale-fall cathedral, clean arch of huge bones, oil-lamp flowers in the silt",
+     "the slow glow of one lamp climbing her collarbone"
+    ],
+    "camera": [
+     "cropped composition, frame cuts at the hips / at the forehead, upper body shot, waist up, viewed in strict profile"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "amber gaze lifted to the arch, lips at the ritual's count",
+     "temple-calm brow"
+    ],
+    "prose": [
+     "the bones keep the beat"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "skeleton horror",
+     "rot",
+     "grave dirt"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [],
+   "ab_pair": {
+    "a": "fabric-traces",
+    "b_pose": "PL551",
+    "regulation": "A-led"
+   },
+   "rating_evidence": {
+    "signals": [
+     "rplus_hard×1",
+     "x_bare×1",
+     "substrate×2"
+    ],
+    "floors": [
+     "пол R+ 81 (handbra/hard-таблица)"
+    ]
+   }
+  },
+  {
+   "id": "P04",
+   "concept_ref": "P04",
+   "genre": "VOLT",
+   "channel": "oc-rplus",
+   "claim": "R+",
+   "code_name": "hose-tender",
+   "character_id": null,
+   "character_name": "новая-04 · неженатель шлангов",
+   "thesis": "ПУПОЧНАЯ ЛИНИЯ: ШЛАНГИ ДЕРЖАТ СТАНЦИЮ — И ДЕРЖАТ ЕЁ. СУММА 9: НОСИТЕЛЬ 2 (спущенный неопрен) + ЭКСПОЗИЦИЯ 2 (прикрытие шлангами крест-накрест) + КОМПОЗИЦИЯ 1 + ПОЗА 2 (подъём с сиденья) + КАМЕРА 1 + МАТЕРИАЛ 1 (мокрая резина) = 9. ГЛУБИНА ПРИВЯЗАНА, ОНА — НЕТ.",
+   "gag_stack": [
+    "шланг-пуповина пульсирует на полфазы позже её вдоха — станция тоже дышит",
+    "стык под её ладонью тёплый: единственное тёплое место на станции"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "teal hair in a work knot",
+     "pearl-grey eyes",
+     "tide-line tan skin"
+    ],
+    "body": [
+     "stream-line grown build",
+     "merfolk-adapt: faint scale-sheen on the calves"
+    ],
+    "wardrobe": [
+     "neoprene suit top peeled to the waist, worn without a bra, covered nipples by the crossed air-hoses over the chest",
+     "suit top knotted at the hip, nothing beneath the knot's hold"
+    ],
+    "weave": [
+     "at the valve tree, palms pressing the hose-cross flat to the chest as the line goes live, one foot still on the bench edge + top-down shaft"
+    ],
+    "action": [
+     "sit-to-stand push off the cable bench, hoses crossing her front",
+     "palms keeping the crossed lines seated at the collarbones"
+    ],
+    "scene": [
+     "deep-station umbilical grove: hose bundles, one valve glowing live",
+     "condensation beading on the neoprene"
+    ],
+    "camera": [
+     "cropped composition, frame cuts at the hips / at the forehead, upper body shot, waist up, viewed straight from above, top-down"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "pearl-grey gaze down at the live valve, level",
+     "mouth at the first word of the checklist"
+    ],
+    "prose": [
+     "the line goes live, she goes calm"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "scuba tank",
+     "regulator",
+     "helmet"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [],
+   "ab_pair": {
+    "a": "covering-hands",
+    "b_pose": "PL311",
+    "regulation": "A-led"
+   },
+   "rating_evidence": {
+    "signals": [
+     "r_underwear×1",
+     "rplus_hard×1",
+     "x_bare×1",
+     "substrate×1",
+     "fabric_panel×1"
+    ],
+    "floors": [
+     "пол R+ 81 (handbra/hard-таблица)"
+    ]
+   }
+  },
+  {
+   "id": "P05",
+   "concept_ref": "P05",
+   "genre": "VOLT",
+   "channel": "oc-rplus",
+   "claim": "R+",
+   "code_name": "wreck-salver",
+   "character_id": null,
+   "character_name": "новая-05 · салверщица трюма",
+   "thesis": "САЛВАЖ-СЕТЬ КАК ЛИФ: ГРУЗ ПОДНЯТ — ЗАЯВКА ЗАКРЫТА. СУММА 9: НОСИТЕЛЬ 2 (сеть поверх) + ЭКСПОЗИЦИЯ 2 (прикрытие узлами сбора) + КОМПОЗИЦИЯ 2 (из-за плеча) + ПОЗА 1 + КАМЕРА 1 + МАТЕРИАЛ 1 (мокрая верёвка) = 9. ТРЮМ ВЫДАЁТ, ОНА БЕРЁТ.",
+   "gag_stack": [
+    "на узле у лопатки — крабовый панцирь-брелок: премия за первую находку",
+    "сеть скрипит на «тридцать три» — счёт груза совпадает с её годами в деле… почти"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "chestnut hair salt-locked at the ends",
+     "copper-green eyes",
+     "weathered tan skin"
+    ],
+    "body": [
+     "thigh-major grown build",
+     "human"
+    ],
+    "wardrobe": [
+     "salvage net worn as a top over bare skin, covered nipples by the net's gathered knots",
+     "cut cargo shorts, boots off, feet bare on the wet planks"
+    ],
+    "weave": [
+     "palm pressed flat to the moss-grown hull of the sunken hold, fingers counting the growth rings of rust, the net's knots printing the underbust's line + over-shoulder"
+    ],
+    "action": [
+     "palm reading the wreck's ribs through the moss",
+     "the other hand tugging the net-top's shoulder knot a half-turn tighter"
+    ],
+    "scene": [
+     "sunken freight hold, tilted cargo racks, one live valve-glow from the station line",
+     "rust rings like tree rings on the plating"
+    ],
+    "camera": [
+     "frame within frame (doorway, window, legs arch), upper body shot, waist up, viewed over her shoulder"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "copper-green gaze level over the shoulder, weighing the find",
+     "salt-cracked grin, one tooth bright"
+    ],
+    "prose": [
+     "the wreck pays in kind"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "treasure chest",
+     "gold coins",
+     "pirate flag"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [],
+   "ab_pair": {
+    "a": "covering-hands",
+    "b_pose": "PL439",
+    "regulation": "Balanced"
+   },
+   "rating_evidence": {
+    "signals": [
+     "rplus_hard×1",
+     "x_bare×1"
+    ],
+    "floors": [
+     "пол R+ 81 (handbra/hard-таблица)"
+    ]
+   }
+  },
+  {
+   "id": "P06",
+   "concept_ref": "P06",
+   "genre": "VOLT",
+   "channel": "oc-rplus",
+   "claim": "R+",
+   "code_name": "brine-mirror",
+   "character_id": null,
+   "character_name": "новая-06 · зеркало рассола",
+   "thesis": "РАССОЛ ОТРАЖАЕТ ЧЕСТНЕЕ ЗЕРКАЛА. СУММА 10: НОСИТЕЛЬ 2 (мокрая шаль туго по груди) + ЭКСПОЗИЦИЯ 2 (мокрая ткань лепится, прикрытие держат кулаки) + КОМПОЗИЦИЯ 1 + ПОЗА 2 + КАМЕРА 2 (уровень воды) + МАТЕРИАЛ 2 (рассол-глянец) = 10. СОЛЬ ДОБАВЛЯЕТ ГЛАДКОСТИ.",
+   "gag_stack": [
+    "рассол показывает её отражение на секунду моложе — лесть на глубине дешевле",
+    "шаль тянет кулаки к подбородку — она разрешает, но только до края"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "ash-brown hair stuck in wet points",
+     "pale-blue eyes",
+     "salt-pale skin"
+    ],
+    "body": [
+     "soft-belly grown build",
+     "human"
+    ],
+    "wardrobe": [
+     "soaked white shirt knotted at the sternum, nothing underneath, covered nipples by the shirt's soaked cross",
+     "wool shawl hauled taut across the chest by both fists"
+    ],
+    "weave": [
+     "shawl hauled taut across the chest by both fists, sitting at the brine pool's glass rim, the salt sheet doubling her + water-level camera"
+    ],
+    "action": [
+     "both fists hauling the wet shawl's line taut at the collarbone",
+     "one toe breaking the pool's mirror, her double rippling"
+    ],
+    "scene": [
+     "brine pool on the abyss floor, surface like smoked glass",
+     "salt crusts in a white ring round the rim"
+    ],
+    "camera": [
+     "rule of thirds composition, upper body shot, waist up, water-level camera"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "pale-blue gaze meeting her own reflection first, then the viewer",
+     "lips at the start of a dare"
+    ],
+    "prose": [
+     "the brine flatters; she checks it twice"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "chlorine",
+     "pool tiles",
+     "swimming cap"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [],
+   "ab_pair": {
+    "a": "fabric-traces",
+    "b_pose": "PL554",
+    "regulation": "A-led"
+   },
+   "rating_evidence": {
+    "signals": [
+     "rplus_hard×1",
+     "x_bare×1",
+     "substrate×2"
+    ],
+    "floors": [
+     "пол R+ 81 (handbra/hard-таблица)"
+    ]
+   }
+  },
+  {
+   "id": "P07",
+   "concept_ref": "P07",
+   "genre": "VOLT",
+   "channel": "oc-rplus",
+   "claim": "R+",
+   "code_name": "lure-keeper",
+   "character_id": null,
+   "character_name": "новая-07 · хранительница приманки",
+   "thesis": "ПРИМАНКА НА ДВУХ ЛАДОНЯХ: СВЕТ ОБЕЩАЕТ — ОНА РЕШАЕТ. СУММА 8: НОСИТЕЛЬ 1 (органза-завяз) + ЭКСПОЗИЦИЯ 2 (прикрытие скрещённым передом) + КОМПОЗИЦИЯ 2 (центр-икона) + ПОЗА 2 (коленопреклонение с даром) + КАМЕРА 1 (сверху) + МАТЕРИАЛ 0 = 8, НИЗ R+. КЛЮЁТ ТОЛЬКО ТЕРПЕЛИВЫЙ.",
+   "gag_stack": [
+    "приманка мигает «кто-кто-кто» — она отвечает «не-ска-жy» и не улыбается",
+    "круг света от приманки идеально совпадает с кругом её колен — станция подгадала"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "black hair, blunt fringe",
+     "amber eyes bright",
+     "warm ivory skin"
+    ],
+    "body": [
+     "sitting-fold grown build",
+     "human"
+    ],
+    "wardrobe": [
+     "sheer organza wrap knotted at the hip, no bra beneath, covered nipples by the wrap's crossed front",
+     "wide soft trousers rolled at the ankle"
+    ],
+    "weave": [
+     "kneeling upright at the trench edge, the lure-light held out on both open palms at eye level, its glow pooled exactly in her knee circle + view from above"
+    ],
+    "action": [
+     "both open palms carrying the lure-light out at eye level",
+     "spine set, offering-still, the wrap's cross holding at the breath's top"
+    ],
+    "scene": [
+     "trench overlook, one lure-light glowing on her palms",
+     "the abyss breathing slow and dark beyond the glow"
+    ],
+    "camera": [
+     "centered composition, symmetrical framing, upper body shot, waist up, viewed from above"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "amber gaze straight through the lure at the viewer",
+     "still mouth, patience older than the trench"
+    ],
+    "prose": [
+     "the light promises; she decides"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "fishing rod",
+     "fish hook",
+     "anglerfish monster"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [],
+   "ab_pair": {
+    "a": "covering-hands",
+    "b_pose": "PL369",
+    "regulation": "B-led"
+   },
+   "rating_evidence": {
+    "signals": [
+     "r_underwear×1",
+     "rplus_hard×1",
+     "x_bare×1",
+     "substrate×1",
+     "fabric_panel×1"
+    ],
+    "floors": [
+     "пол R+ 81 (handbra/hard-таблица)"
+    ]
+   }
+  },
+  {
+   "id": "P08",
+   "concept_ref": "P08",
+   "genre": "VOLT",
+   "channel": "oc-rplus",
+   "claim": "R+",
+   "code_name": "coral-bride",
+   "character_id": null,
+   "character_name": "новая-08 · коралловая невеста",
+   "thesis": "ВЕНОК ИЗ КОРАЛЛОВ — ВЕСЬ ФАРТТУК. СУММА 8: НОСИТЕЛЬ 2 (венок-хендбра поверх) + ЭКСПОЗИЦИЯ 1 (глубокая линия) + КОМПОЗИЦИЯ 2 (центр-икона) + ПОЗА 1 (локти крестом) + КАМЕРА 1 + МАТЕРИАЛ 1 (коралл колючий) = 8, НИЗ R+. ЖЕНИХ ЖДЁТ НА ПОВЕРХНОСТИ — НЕ ДОЖДЁТСЯ.",
+   "gag_stack": [
+    "одна ветка венка щекочет подбородок — она не убирает, это часть платья",
+    "букет — одна жемчужина на нитке: всё приданое, и хватит"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "rose hair in a low bride knot",
+     "pink eyes",
+     "pearl-pale skin"
+    ],
+    "body": [
+     "hourglass-even grown build",
+     "human"
+    ],
+    "wardrobe": [
+     "handbra of woven coral sprigs held at the chest, deep cleavage line",
+     "sarong skirt of pale kelp lace, barefoot"
+    ],
+    "weave": [
+     "arms crossed tight over the chest holding the coral wreath's upper edge, the veil of sea-tulle pinned to her hair, the aisle of silt running to the viewer + centered"
+    ],
+    "action": [
+     "both arms crossed tight, the coral wreath's edge held at the collarbone",
+     "chin dipped to the bouquet of one pearl-on-a-thread"
+    ],
+    "scene": [
+     "abyss chapel: bone arch, coral wreath veil, silt aisle",
+     "one glow-bell hung for the rite, one bio-lume bell only"
+    ],
+    "camera": [
+     "centered composition, symmetrical framing, upper body shot, waist up, viewed from the front at eye level"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "pink gaze down the aisle at the viewer, bridal-solemn",
+     "smile at the corner, already in on the joke"
+    ],
+    "prose": [
+     "the aisle runs the wrong way"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "wedding dress",
+     "veil over face",
+     "groom"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [],
+   "ab_pair": {
+    "a": "covering-hands",
+    "b_pose": "PL71",
+    "regulation": "A-led"
+   },
+   "rating_evidence": {
+    "signals": [
+     "pg13×1",
+     "r_underwear×1",
+     "rplus_hard×1",
+     "fabric_panel×1"
+    ],
+    "floors": [
+     "пол R+ 81 (handbra/hard-таблица)"
+    ]
+   }
+  },
+  {
+   "id": "P09",
+   "concept_ref": "P09",
+   "genre": "VOLT",
+   "channel": "oc-rplus",
+   "claim": "PG-13",
+   "code_name": "valve-engineer",
+   "character_id": null,
+   "character_name": "новая-09 · станционная инженер",
+   "thesis": null,
+   "gag_stack": [
+    "вентиль идёт на три щелчка, а не на два — она возвращает и делает правильно",
+    "на шкале клапана чьё-то старое «норм» мелом — она дописывает «почти»"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "sage hair in a tool bun",
+     "grey eyes",
+     "olive skin"
+    ],
+    "body": [
+     "light-active grown build",
+     "human"
+    ],
+    "wardrobe": [
+     "canvas overalls over a sports top, one strap unbuckled",
+     "thighhigh work socks, boots off at the mat"
+    ],
+    "weave": [
+     "both palms cupped round a vertical column of vent-cooled water, testing the seal by the cold, the mat's edge under her hold + upper body"
+    ],
+    "action": [
+     "cupping the cold water column at the test valve, weight low and set",
+     "chin at the dial's level, ear to the pipe's hum"
+    ],
+    "scene": [
+     "deep-station service bay, valve wheels in bronze rows",
+     "one gauge lit green, the rest asleep"
+    ],
+    "camera": [
+     "rule of thirds composition, portrait, head and shoulders, face filling the frame, viewed from a three-quarter angle"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "grey gaze flat on the dial, brows at half-mast",
+     "mouth at the count: one, two, and the third click"
+    ],
+    "prose": [
+     "three clicks, never two"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "wrench",
+     "toolbox",
+     "hard hat"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [],
+   "rating_evidence": {
+    "signals": [
+     "—"
+    ],
+    "floors": []
+   }
+  },
+  {
+   "id": "P10",
+   "concept_ref": "P10",
+   "genre": "VOLT",
+   "channel": "oc-rplus",
+   "claim": "R+",
+   "code_name": "pearl-diver",
+   "character_id": null,
+   "character_name": "новая-10 · жемчужная ныряльщица",
+   "thesis": "ЖЕМЧУГ ПОСЧИТАН ДВАЖДЫ. СУММА 9: НОСИТЕЛЬ 2 (мокрый лён, ничего под ним) + ЭКСПОЗИЦИЯ 2 (мокрая ткань лепится, прикрытие складкой) + КОМПОЗИЦИЯ 1 + ПОЗА 2 (присед-инвентарь) + КАМЕРА 1 + МАТЕРИАЛ 1 (мокрый лён) = 9. ГЛУБИНА ПЛАТИТ ЖЕМЧУГОМ, ОНА — ТЕРПЕНИЕМ.",
+   "gag_stack": [
+    "одна жемчужина — с радужным ободком: брак, но красивый, оставила себе",
+    "мокрый лён лепится честно: у глубины глаз намётан на прикрасы"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "dark-brown hair wrung to a rope",
+     "amber eyes",
+     "tide-line tan skin"
+    ],
+    "body": [
+     "pear-soft grown build",
+     "merfolk-adapt: faint scale-sheen on the calves"
+    ],
+    "wardrobe": [
+     "wet linen wrap dress, nothing underneath, covered nipples by the wet fold's held line",
+     "the pearl-count bag knotted at her wrist"
+    ],
+    "weave": [
+     "crouched over her palm's tally of pearls on the shell-comb's spine, one more dropping in, the wet linen printing her lean + upper body"
+    ],
+    "action": [
+     "crouched at the oyster bed, palm open with the pearl tally",
+     "the wet dress fold held at the chest by the same hand's heel"
+    ],
+    "scene": [
+     "oyster beds in the kelp yard, shell-combs in rows",
+     "pearls in her palm catching the bed's one glow"
+    ],
+    "camera": [
+     "frame within frame (doorway, window, legs arch), upper body shot, waist up, viewed from behind"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "amber gaze down at the count, brows even",
+     "small mouth at the running total"
+    ],
+    "prose": [
+     "the sea pays in rounds"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "scuba gear",
+     "oyster knife",
+     "pearl necklace (worn)"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [],
+   "ab_pair": {
+    "a": "covering-hands",
+    "b_pose": "PL455",
+    "regulation": "Balanced"
+   },
+   "rating_evidence": {
+    "signals": [
+     "rplus_hard×1",
+     "x_bare×1",
+     "substrate×2"
+    ],
+    "floors": [
+     "пол R+ 81 (handbra/hard-таблица)"
+    ]
+   }
+  },
+  {
+   "id": "P11",
+   "concept_ref": "P11",
+   "genre": "VOLT",
+   "channel": "oc-rplus",
+   "claim": "R+",
+   "code_name": "octopus-researcher",
+   "character_id": null,
+   "character_name": "новая-11 · осьминожья исследовательница",
+   "thesis": "ОСЬМИНОГ-ПРЕДМЕТ: ОНА КРУТИТ, ГЛУБИНА СМОТРИТ. СУММА 9: НОСИТЕЛЬ 2 (мокрая майка) + ЭКСПОЗИЦИЯ 2 (прикрытие мокрым передом) + КОМПОЗИЦИЯ 1 + ПОЗА 2 (обрат-обхвата) + КАМЕРА 1 (профиль) + МАТЕРИАЛ 1 (слизь-глянец) = 9. ЩУПАЛЬЦА СЧИТАЮТ ЛУЧШЕ ПАЛЬЦЕВ.",
+   "gag_stack": [
+    "четыре её нижних руки тянут обруч в четыре стороны — комитет из одного лица",
+    "на присоске остался отпечаток решётки: глубина ставит печати"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "auburn hair cropped wild",
+     "sea-glass eyes",
+     "russet skin"
+    ],
+    "body": [
+     "four lower tentacle-arms with bone-pale sucker-rings",
+     "column-calm grown build",
+     "octopus-kin, human face"
+    ],
+    "wardrobe": [
+     "cut-off dive tank, no bra beneath, covered nipples by the tank's wet front",
+     "shorts of salvage canvas"
+    ],
+    "weave": [
+     "turning the oyster-bed's iron hoop up from the silt, the rim pressing the chest's line, two of her lower arms walking the hoop's roll + side profile"
+    ],
+    "action": [
+     "the hoop's turn walking her shoulders around with it",
+     "lower arms rolling the rim, upper palms steadying the silt clouds"
+    ],
+    "scene": [
+     "oyster hoop field, silt hanging in slow columns",
+     "the hoop's iron polished bright by patient turns"
+    ],
+    "camera": [
+     "rule of thirds composition, upper body shot, waist up, viewed in strict profile"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "sea-glass gaze on the hoop's roll, absorbed",
+     "ink-dot smile at the tenth of a turn"
+    ],
+    "prose": [
+     "ten arms would be too many; four is honest"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "kraken",
+     "ink cloud",
+     "beak"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [],
+   "ab_pair": {
+    "a": "covering-hands",
+    "b_pose": "PL574",
+    "regulation": "Balanced"
+   },
+   "rating_evidence": {
+    "signals": [
+     "r_underwear×1",
+     "rplus_hard×1",
+     "x_bare×1",
+     "substrate×1",
+     "fabric_panel×1"
+    ],
+    "floors": [
+     "пол R+ 81 (handbra/hard-таблица)"
+    ]
+   }
+  },
+  {
+   "id": "P12",
+   "concept_ref": "P12",
+   "genre": "VOLT",
+   "channel": "oc-rplus",
+   "claim": "PG-13",
+   "code_name": "shark-sprint",
+   "character_id": null,
+   "character_name": "новая-12 · спринтерка течения",
+   "thesis": null,
+   "gag_stack": [
+    "дорсальный плавник режет течение ровно по килевой линии — гидродинамика важнее скромности",
+    "во рту на два зуба больше, чем нужно для улыбки — и оба по делу"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "silver hair streamed flat",
+     "dark-red eyes",
+     "slate-blue-grey accents on white skin"
+    ],
+    "body": [
+     "shark-kin: dorsal fin at the spine, gill-slits at the ribs, shark tail fin",
+     "top-heavy grown build",
+     "too many teeth in the grin"
+    ],
+    "wardrobe": [
+     "competition one-piece, zip open down the back to the dorsal fin's base",
+     "powerful swimmer's thighs churning the current"
+    ],
+    "weave": [
+     "mid-stride vault off the wreck rail, body folded forward through the current, one palm flat on the rail, the tail fin kicking the water's grain + dutch tilt"
+    ],
+    "action": [
+     "stride-vault off the rail, one palm trailing on the iron",
+     "the tail fin's kick folding the wake behind"
+    ],
+    "scene": [
+     "wreck rail stretch, current running straight and fast",
+     "gill-slits catching the flow at the ribs"
+    ],
+    "camera": [
+     "lots of negative space, small figure, cowboy shot, mid-thigh up, dutch tilt, frame canted a few degrees"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "dark-red gaze slant-ahead, locked on the exit",
+     "the grin with the extra teeth, earned"
+    ],
+    "prose": [
+     "the current loses"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "blood",
+     "jaws",
+     "shark attack"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [],
+   "rating_evidence": {
+    "signals": [
+     "pg13×1"
+    ],
+    "floors": []
+   }
+  },
+  {
+   "id": "P13",
+   "concept_ref": "P13",
+   "genre": "VOLT",
+   "channel": "oc-rplus",
+   "claim": "R+",
+   "code_name": "abyss-courier",
+   "character_id": null,
+   "character_name": "новая-13 · курьер бездны",
+   "thesis": "КАПСУЛА ПОД СТРАПОМ: ДОСТАВКА В ГЛУБИНЕ — ЧЕСТНАЯ РАБОТА. СУММА 9: НОСИТЕЛЬ 2 (сетка под паркой) + ЭКСПОЗИЦИЯ 2 (прикрытие диагональю ремня) + КОМПОЗИЦИЯ 1 + ПОЗА 1 + КАМЕРА 1 + МАТЕРИАЛ 2 (грязный лёд света) = 9. ГЛУБИНА НЕ ЖДЁТ — ОНА ГОНЯЕТ.",
+   "gag_stack": [
+    "на капсуле мелком: «НЕ КАНТОВАТЬ» — она читает это каждый раз как новое",
+    "ремень держит капсулу и прикрытие — двойная нагрузка, одна пряжка"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "navy hair in a courier's tail",
+     "hazel eyes",
+     "tan skin"
+    ],
+    "body": [
+     "dancer-line grown build",
+     "elf: long-pointed swept-back ears"
+    ],
+    "wardrobe": [
+     "mesh courier bodysuit under an open parka, no bra beneath, covered nipples by the capsule strap's diagonal line",
+     "the pressure capsule slung at the hip, seal-glow intact"
+    ],
+    "weave": [
+     "drunk lean-back on both palms in the warm silt, one parka strap slipping off the shoulder, the capsule's seal glowing its little yes at the dark + low angle"
+    ],
+    "action": [
+     "lean-back on both palms, the strap's slip bared at the shoulder",
+     "the capsule nudged up the hip by one heel's push"
+    ],
+    "scene": [
+     "delivery pocket at the trench mouth, silt warm as a bench",
+     "the capsule's gauge the only green"
+    ],
+    "camera": [
+     "lead room, looking room, cowboy shot, mid-thigh up, viewed from slightly below"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "hazel glance down the lens from the lean, unhurried",
+     "smile of someone on schedule"
+    ],
+    "prose": [
+     "the seal glows; she runs on time"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "backpack",
+     "postage stamps",
+     "bicycle"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [],
+   "ab_pair": {
+    "a": "covering-hands",
+    "b_pose": "PL552",
+    "regulation": "Balanced"
+   },
+   "rating_evidence": {
+    "signals": [
+     "r_underwear×1",
+     "rplus_hard×1",
+     "x_bare×1",
+     "substrate×1",
+     "fabric_panel×1"
+    ],
+    "floors": [
+     "пол R+ 81 (handbra/hard-таблица)"
+    ]
+   }
+  },
+  {
+   "id": "P14",
+   "concept_ref": "P14",
+   "genre": "VOLT",
+   "channel": "oc-rplus",
+   "claim": "R+",
+   "code_name": "glow-freckles",
+   "character_id": null,
+   "character_name": "новая-14 · созвездие на коже",
+   "thesis": "СОЗВЕЗДИЕ НА КОЖЕ: ОНА НЕСЁТ СВОЮ КАРТУ. СУММА 8: НОСИТЕЛЬ 1 (кроп-топ со скрещенными руками) + ЭКСПОЗИЦИЯ 2 (прикрытие собственными руками) + КОМПОЗИЦИЯ 1 + ПОЗА 1 + КАМЕРА 1 (зеркальный ракурс) + МАТЕРИАЛ 1 (биолюм на коже) = 8, НИЗ R+. СВЕТ ЛЕЖИТ ТАМ, ГДЕ ТЕПЛО.",
+   "gag_stack": [
+    "созвездие на правом боку повторяет карту станции — или ей это удобно думать",
+    "руки скрещены под грудью — тёплый пояс на холодной глубине"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "black hair with one silver streak",
+     "violet eyes",
+     "deep-brown skin"
+    ],
+    "body": [
+     "willow-line grown build",
+     "human"
+    ],
+    "wardrobe": [
+     "cropped knit top, no bra beneath, arms crossed under the chest, covered nipples by her own crossed arms",
+     "soft trousers, cuffs glowing faint where the freckles rub"
+    ],
+    "weave": [
+     "forehead resting to the cool glass of the mirror-wall, eyes closed, both palms flat on the pane, the freckle-constellation glowing its slow map over the crossed arms + mirror reflection"
+    ],
+    "action": [
+     "forehead to the cool pane, arms crossed beneath the chest",
+     "palms flat to the glass, freckles brightening at the touch-points"
+    ],
+    "scene": [
+     "observation wall of polished black glass, the glow-freckles' map doubled",
+     "the station's deep hum through the pane"
+    ],
+    "camera": [
+     "rule of thirds composition, upper body shot, waist up, mirror reflection shot"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "violet eyes closed, lashes lit from her own skin",
+     "breath's small fog on the glass"
+    ],
+    "prose": [
+     "she knows the sky by heart; it's on her"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "tattoo machine",
+     "stars (sky)",
+     "makeup glitter"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [],
+   "ab_pair": {
+    "a": "covering-hands",
+    "b_pose": "PL227",
+    "regulation": "A-led"
+   },
+   "rating_evidence": {
+    "signals": [
+     "r_underwear×1",
+     "rplus_hard×1",
+     "x_bare×1",
+     "substrate×1",
+     "fabric_panel×1"
+    ],
+    "floors": [
+     "пол R+ 81 (handbra/hard-таблица)"
+    ]
+   }
+  },
+  {
+   "id": "P15",
+   "concept_ref": "P15",
+   "genre": "VOLT",
+   "channel": "oc-rplus",
+   "claim": "R+",
+   "code_name": "bell-attendant",
+   "character_id": null,
+   "character_name": "новая-15 · смотрительница колокола",
+   "thesis": "КОЛОКОЛ ПАРИТ: ОНА В ПАРУ ИЗНУТРИ. СУММА 9: НОСИТЕЛЬ 2 (мокрый шёлк слипа) + ЭКСПОЗИЦИЯ 2 (мокрый перед, прикрытие тканью) + КОМПОЗИЦИЯ 1 + ПОЗА 1 (ладонь на стекле) + КАМЕРА 2 (сквозь иллюминатор) + МАТЕРИАЛ 1 (конденсат) = 9. ЛИЧИКО У ИЛЛЮМИНАТОРА — ВЕСТЬ ГЛУБИНЕ.",
+   "gag_stack": [
+    "конденсат рисует на стекле её подпись — колокол её запомнил",
+    "пар идёт клубами ровно по такту её дыхания — колокол дышалкой не укомплектован"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "lavender hair steam-frizzed",
+     "pale-blue eyes",
+     "porcelain-warm skin"
+    ],
+    "body": [
+     "small-proud grown build",
+     "human"
+    ],
+    "wardrobe": [
+     "slip dress inside the steam, nothing underneath, covered nipples by the slip's wet silk front",
+     "wool socks on the bell's grate floor"
+    ],
+    "weave": [
+     "behind the bell's porthole glass, palm on the pane, eyes finding the viewer outside, the steam curling her silhouette's edge + viewed through a foreground element"
+    ],
+    "action": [
+     "palm flat to the porthole, face at the glass",
+     "the other hand tugging the wet silk straight at the collarbone"
+    ],
+    "scene": [
+     "diving bell interior, one lamp's warmth, steam on the glass",
+     "the porthole ringed in dropped condensate beads"
+    ],
+    "camera": [
+     "lots of negative space, small figure, upper body shot, waist up, viewed through a foreground element (doorway, curtain, rail)"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "pale-blue gaze finding the viewer through the fogged pane",
+     "half-smile pressed to the glass"
+    ],
+    "prose": [
+     "the bell holds one breath for two"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "scuba mask",
+     "air tank",
+     "rope ladder"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [],
+   "ab_pair": {
+    "a": "covering-hands",
+    "b_pose": "PL256",
+    "regulation": "B-led"
+   },
+   "rating_evidence": {
+    "signals": [
+     "rplus_hard×1",
+     "x_bare×1",
+     "substrate×2"
+    ],
+    "floors": [
+     "пол R+ 81 (handbra/hard-таблица)"
+    ]
+   }
+  },
+  {
+   "id": "P16",
+   "concept_ref": "P16",
+   "genre": "VOLT",
+   "channel": "oc-rplus",
+   "claim": "R+",
+   "code_name": "kelp-tender",
+   "character_id": null,
+   "character_name": "новая-16 · ламинарь-фермер",
+   "thesis": "ГРЕБЕНЬ ЛАМИНАРИИ: РЯДЫ НЕ СХОДЯТ. СУММА 8: НОСИТЕЛЬ 2 (бандо из ламинарии, ничего под ним) + ЭКСПОЗИЦИЯ 2 (прикрытие мокрыми узлами) + КОМПОЗИЦИЯ 1 + ПОЗА 1 + КАМЕРА 1 (профиль) + МАТЕРИАЛ 1 (мокрая ламинария) = 8, НИЗ R+. ГРЯДКА ЛЮБИТ РОВНЫЕ РУКИ.",
+   "gag_stack": [
+    "гребень считает её прикосновения: сорок два, сорок три — как счёт поцелуев",
+    "узел бандо она вяжет одной рукой — вторая всегда в грядке"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "mint hair long and wet-heavy",
+     "emerald eyes",
+     "warm ivory skin"
+    ],
+    "body": [
+     "soft-hourglass grown build",
+     "human"
+    ],
+    "wardrobe": [
+     "kelp-wrap bandeau and rolled shorts, no bra beneath, covered nipples by the wrap's wet knots",
+     "barefoot in the trench garden's silt"
+    ],
+    "weave": [
+     "one palm set on the shell-comb's spine, drawing the comb through the drifting kelp rows, the wrap's wet knot printed at the underbust + side profile"
+    ],
+    "action": [
+     "combing the drifting kelp rows, palm riding the comb's spine",
+     "one shoulder set into the comb's push"
+    ],
+    "scene": [
+     "kelp trench garden, rows combed straight as a ledger",
+     "the garden's one glow-bell moored at the bed head, one bio-lume bell only"
+    ],
+    "camera": [
+     "cropped composition, frame cuts at the hips / at the forehead, upper body shot, waist up, viewed in strict profile"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "emerald gaze down the row's line, even",
+     "humming mouth at the row's end"
+    ],
+    "prose": [
+     "the rows keep her secrets straight"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "seaweed monster",
+     "scythe",
+     "garden gnome"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [],
+   "ab_pair": {
+    "a": "covering-hands",
+    "b_pose": "PL570",
+    "regulation": "Balanced"
+   },
+   "rating_evidence": {
+    "signals": [
+     "r_underwear×1",
+     "rplus_hard×1",
+     "x_bare×1",
+     "substrate×1",
+     "fabric_panel×1"
+    ],
+    "floors": [
+     "пол R+ 81 (handbra/hard-таблица)"
+    ]
+   }
+  },
+  {
+   "id": "P17",
+   "concept_ref": "P17",
+   "genre": "VOLT",
+   "channel": "oc-rplus",
+   "claim": "PG-13",
+   "code_name": "sonar-listener",
+   "character_id": null,
+   "character_name": "новая-17 · гидрофонистка",
+   "thesis": null,
+   "gag_stack": [
+    "гидрофон приносит чей-то вальс с трёх километров: она не сообщает — это её вальс",
+    "экран сонара мигает «близко» — близко то, что она слушает"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "dark-brown hair pinned with a probe",
+     "grey eyes",
+     "cool tan skin"
+    ],
+    "body": [
+     "column-calm grown build",
+     "human"
+    ],
+    "wardrobe": [
+     "off-shoulder lab shirt, pencil skirt",
+     "thighhighs under the console desk"
+    ],
+    "weave": [
+     "standing at the sonar wall with both hands folded at the sternum, the breath drawing slow with the sweep, the trace's arc rising on the glass + centered close"
+    ],
+    "action": [
+     "hands folded at the sternum, swaying a half-beat with the sweep",
+     "head cocked to the hydrophone's far waltz"
+    ],
+    "scene": [
+     "sonar room: round screen, one sweep alive",
+     "hydrophone cables strung like quiet sheet music"
+    ],
+    "camera": [
+     "out of focus foreground, blurry railing in front, portrait, head and shoulders, face filling the frame, viewed from the front at eye level"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "grey gaze on the sweep, listening with the whole face",
+     "mouth counting the waltz under breath"
+    ],
+    "prose": [
+     "someone plays, three kilometers down"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "headphones",
+     "radar screen",
+     "military uniform"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [],
+   "rating_evidence": {
+    "signals": [
+     "pg13×2"
+    ],
+    "floors": []
+   }
+  },
+  {
+   "id": "P18",
+   "concept_ref": "P18",
+   "genre": "VOLT",
+   "channel": "oc-rplus",
+   "claim": "R+",
+   "code_name": "trench-choir",
+   "character_id": null,
+   "character_name": "новая-18 · солистка траншейного хора",
+   "thesis": "ХОР ТРАНШЕИ: ОДИН ГОЛОС — ВСЯ ГЛУБИНА. СУММА 8: НОСИТЕЛЬ 2 (хоральная роба на завязках) + ЭКСПОЗИЦИЯ 2 (прикрытие крест-накрест лямок) + КОМПОЗИЦИЯ 1 + ПОЗА 2 (полуразворот из поклона) + КАМЕРА 1 + МАТЕРИАЛ 0 = 8, НИЗ R+. ГЛУБИНА ПОДПЕВАЕТ НИЖЕ.",
+   "gag_stack": [
+    "её нижняя нота нашла резонанс станции — чашки дрогнули в буфетной",
+    "завязка лопнула ровно на форте — глубина подсказала, где слабое место"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "violet hair loose to the hips",
+     "red eyes",
+     "deep-brown skin"
+    ],
+    "body": [
+     "top-heavy grown build",
+     "human"
+    ],
+    "wardrobe": [
+     "choir robe held by crossed neck-straps, no bra beneath, covered nipples by the straps' cross",
+     "the robe's hem loose to the knee"
+    ],
+    "weave": [
+     "the choir robe's strap slipping its button at the collarbone mid-verse, her hand still holding the note's last weight on the crossed straps + upper body three-quarter"
+    ],
+    "action": [
+     "the strap's slip bared at the collarbone, knee still folded from the bow",
+     "one hand keeping the crossed straps true while the note leaves"
+    ],
+    "scene": [
+     "trench choir burrow, glow-bells dimmed to one, one bio-lume bell only",
+     "the congregation of kelp listening at the mouth"
+    ],
+    "camera": [
+     "lots of negative space, small figure, upper body shot, waist up, viewed from the front at eye level"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "red eyes closed at the note's tail, lashes low",
+     "lips still shaped to the vowel"
+    ],
+    "prose": [
+     "the trench sings an octave under"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "organ",
+     "church pews",
+     "choir (group)"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [],
+   "ab_pair": {
+    "a": "fabric-traces",
+    "b_pose": "PL528",
+    "regulation": "A-led"
+   },
+   "rating_evidence": {
+    "signals": [
+     "r_underwear×1",
+     "rplus_hard×1",
+     "x_bare×1",
+     "substrate×1",
+     "fabric_panel×1"
+    ],
+    "floors": [
+     "пол R+ 81 (handbra/hard-таблица)"
+    ]
+   }
+  },
+  {
+   "id": "P19",
+   "concept_ref": "P19",
+   "genre": "VOLT",
+   "channel": "oc-rplus",
+   "claim": "R+",
+   "code_name": "rig-climber",
+   "character_id": null,
+   "character_name": "новая-19 · верхолазка рангоута",
+   "thesis": "РАНГОУТ ПОСЛЕ КРАНА: СТРАХОВКА ДЕРЖИТ ГРУДЬ. СУММА 9: НОСИТЕЛЬ 2 (страховочная сбруя на голое) + ЭКСПОЗИЦИЯ 2 (прикрытие лямками, линия груди) + КОМПОЗИЦИЯ 1 + ПОЗА 2 (сполз по стене) + КАМЕРА 1 (снизу) + МАТЕРИАЛ 1 (мокрая верёвка) = 9. ГЛУБИНА ПРОВЕРЯЕТ СТРАХОВКУ НА ВКУС.",
+   "gag_stack": [
+    "узел страховки она вяжет с закрытыми глазами — глаза нужны были для вида",
+    "кран скрипит ей аплодисменты: один раз, когда закрепилась"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "chocolate hair in a climb braid",
+     "amber eyes",
+     "weathered tan skin"
+    ],
+    "body": [
+     "broad-soft grown build",
+     "human"
+    ],
+    "wardrobe": [
+     "climbing harness over bare skin, no bra, covered nipples by the harness chest straps",
+     "straps covering the chest's bare line, chalk bag at the belt"
+    ],
+    "weave": [
+     "sliding down the sunken crane's mast beside the two cut cable names, palms flat on the steel, the harness straps' line holding taut with the drop's weight + low angle"
+    ],
+    "action": [
+     "controlled slide down the mast, palms flat on the wet steel",
+     "the harness taking her weight at the chest's line"
+    ],
+    "scene": [
+     "sunken crane mast, cable stumps cut and named",
+     "the drop below breathing slow"
+    ],
+    "camera": [
+     "cropped composition, frame cuts at the hips / at the forehead, cowboy shot, mid-thigh up, viewed from slightly below"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "amber gaze down the mast's line, measuring the drop",
+     "grin at the steel's old fear"
+    ],
+    "prose": [
+     "the mast trusts her more than the sea"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "safety net",
+     "helmet",
+     "carabiner (red)"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [],
+   "ab_pair": {
+    "a": "covering-hands",
+    "b_pose": "PL496",
+    "regulation": "A-led"
+   },
+   "rating_evidence": {
+    "signals": [
+     "r_underwear×2",
+     "rplus_soft×1",
+     "rplus_hard×1",
+     "x_bare×1",
+     "substrate×1",
+     "fabric_panel×2"
+    ],
+    "floors": [
+     "пол R+ 81 (handbra/hard-таблица)"
+    ]
+   }
+  },
+  {
+   "id": "P20",
+   "concept_ref": "P20",
+   "genre": "VOLT",
+   "channel": "oc-rplus",
+   "claim": "R+",
+   "code_name": "suit-half-peel",
+   "character_id": null,
+   "character_name": "новая-20 · полуснятый скафандр",
+   "thesis": "СКАФАНДР НАПОЛОВИНУ: ТЕЙП ВМЕСТО ЗАСТЁЖКИ. СУММА 10: НОСИТЕЛЬ 2 (спущенный до пояса скафандр) + ЭКСПОЗИЦИЯ 3 (топлес с тейпом — якорь приказа 93) + КОМПОЗИЦИЯ 1 + ПОЗА 2 (растяжка в рукаве) + КАМЕРА 1 + МАТЕРИАЛ 1 (холодная резина) = 10. ХОЛОД — ЭТО ТОЖЕ НАПРАВЛЕНИЕ.",
+   "gag_stack": [
+    "пол-рукава осталось на левой руке: «до конца смены», сказала она смене",
+    "тейп она клеит ровно, по линейке пояска — глубина любит аккуратных"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "platinum-white hair static-lifted",
+     "teal eyes",
+     "frost-pale skin"
+    ],
+    "body": [
+     "tall-soft grown build",
+     "human"
+    ],
+    "wardrobe": [
+     "pressure suit peeled to the waist, topless with tape, one arm still out of the sleeve",
+     "the suit's legs sealing warmth below the tape line"
+    ],
+    "weave": [
+     "mid-stretch in the half-shed suit, one arm out of the sleeve, the suit's rubber skin holding the shape of a shrug, the tape's line crossing with it + upper body"
+    ],
+    "action": [
+     "the stretch's shake running down the bare arm",
+     "the free hand flat on the suit's folded collar"
+    ],
+    "scene": [
+     "airlock step, the suit's lower half still hard at work",
+     "the cold of the lock drawing goosebumps to the tape's edge"
+    ],
+    "camera": [
+     "cropped composition, frame cuts at the hips / at the forehead, upper body shot, waist up, hip-height gate framing, camera at the hip line"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "teal gaze narrowed at the cold, unimpressed",
+     "breath visible in one short cloud"
+    ],
+    "prose": [
+     "half a suit is a decision"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "naked",
+     "nipples exposed",
+     "full nude"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [],
+   "ab_pair": {
+    "a": "covering-hands",
+    "b_pose": "PL580",
+    "regulation": "A-led"
+   },
+   "rating_evidence": {
+    "signals": [
+     "rplus_hard×1",
+     "x_bare×1",
+     "tape_law×1"
+    ],
+    "floors": [
+     "тейп-93 (приказ 2026-11-26)",
+     "пол R+ 81 (handbra/hard-таблица)"
+    ]
+   }
+  },
+  {
+   "id": "P21",
+   "concept_ref": "P21",
+   "genre": "VOLT",
+   "channel": "oc-rplus",
+   "claim": "R+",
+   "code_name": "vent-bather",
+   "character_id": null,
+   "character_name": "новая-21 · купальщица термы",
+   "thesis": "ТЕРМА У ВЕНТА: БЕЛЬЁ + ГЕОМЕТРИЯ + КАМЕРА. СУММА 11: НОСИТЕЛЬ 3 (мокрое бельё паром) + ЭКСПОЗИЦИЯ 3 (бельё + суггестивная поза + ракурс — комбо-якорь 108) + КОМПОЗИЦИЯ 1 + ПОЗА 2 + КАМЕРА 2 (между колен) + МАТЕРИАЛ 0 = 11, ВЕРХ R+. ПАР НЕ СКРЫВАЕТ — ОН ПОДЧЁРКИВАЕТ.",
+   "gag_stack": [
+    "вентиляционный гул даёт ровно до-мажор: она подобрала пар под ноту",
+    "бельё просит сушки, она просит ещё пять минут — партия к партия"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "peach hair damp at the temples",
+     "pink eyes",
+     "flush-warm ivory skin"
+    ],
+    "body": [
+     "huge-soft grown build",
+     "human"
+    ],
+    "wardrobe": [
+     "sheer bra and panties set soaked by the vent's steam, covered nipples by the sheer cups' wet cling",
+     "one bra strap slipping the shoulder's curve"
+    ],
+    "weave": [
+     "leaning into the vent's warm lift, both palms pressing the steam-veil flat at the chest's line, the heat writing her outline + sightline between the knees from the water's edge"
+    ],
+    "action": [
+     "leaning into the warm updraft, palms pressing the steam flat",
+     "one knee fallen open to the vent's pull, hips settled into the heat"
+    ],
+    "scene": [
+     "thermal vent pool, the seabed's own bath",
+     "mineral rings glowing faint at the rim"
+    ],
+    "camera": [
+     "lead room, looking room, upper body shot, waist up, low sightline between the knees from below"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "pink gaze half-lidded at the heat, chin dipped",
+     "lips parted on the warm note"
+    ],
+    "prose": [
+     "the vent hums in D; she hums back"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "naked",
+     "topless",
+     "bubbles (soap)"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [],
+   "ab_pair": {
+    "a": "covering-hands",
+    "b_pose": "PL572",
+    "regulation": "A-led"
+   },
+   "rating_evidence": {
+    "signals": [
+     "r_underwear×3",
+     "rplus_hard×1",
+     "x_bare×1",
+     "fabric_panel×3"
+    ],
+    "floors": [
+     "комбо-108 (бельё + ракурс, приказ 2026-12-05)",
+     "пол R+ 81 (handbra/hard-таблица)"
+    ]
+   }
+  },
+  {
+   "id": "P22",
+   "concept_ref": "P22",
+   "genre": "VOLT",
+   "channel": "oc-rplus",
+   "claim": "R+",
+   "code_name": "ribbon-offer",
+   "character_id": "nier",
+   "character_name": "Nier (ПРЕДЛОЖЕНИЕ)",
+   "thesis": "СОБЛАЗН ОДНИМ ЖЕСТОМ: ЛЕНТА ПРЕДЛОЖЕНА — СЛЕДУЮЩИЙ ХОД ЗА ЗРИТЕЛЕМ. СУММА 9: НОСИТЕЛЬ 2 (одна чернильная лента крест-накрест) + ЭКСПОЗИЦИЯ 2 (прикрытие бантом ленты) + КОМПОЗИЦИЯ 2 (центр-икона, девять хвостов веером) + ПОЗА 2 (рука с концом ленты) + КАМЕРА 1 + МАТЕРИАЛ 0 = 9. ЛИСА ЗНАЕТ ЧЕСТЬ ИГРЫ.",
+   "gag_stack": [
+    "девятый хвост качнулся на полсекунды раньше её решения — она это знает и не признаёт",
+    "конец ленты она держит, как обещание: отпустить легко, отдать — по договору"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo"
+    ],
+    "identity": [
+     "shell-white voluminous 80s-style hair",
+     "lacquer-red eyes",
+     "moon-white skin"
+    ],
+    "body": [
+     "silver-tipped fox ears",
+     "exactly nine massive tails fanned behind her",
+     "plush settled build, FAM-B"
+    ],
+    "wardrobe": [
+     "single ink silk ribbon crossing her chest in a bow over the open evening robe, bare underneath, covered nipples by the ribbon's bow",
+     "the robe pooling at the elbows, one ribbon end offered"
+    ],
+    "weave": [
+     "bare underneath a single silk ribbon crossing her chest in a bow, one end held out to the viewer on an open palm, the nine tails fanning a slow screen behind + centered, front"
+    ],
+    "action": [
+     "one end of the ribbon held out on the open palm, the offer steady",
+     "chin dipped to the bow's knot, the smile arriving half a beat late"
+    ],
+    "scene": [
+     "the abyss floor's black lacquer, her tails' fan catching its gloss",
+     "one bio-lume bell only, the single light source drifting at the bow"
+    ],
+    "camera": [
+     "centered composition, symmetrical framing, upper body shot, waist up, viewed from a three-quarter angle"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "lacquer-red gaze down at the viewer, amused all the way to the pupils",
+     "half-smile of someone holding every card she needs"
+    ],
+    "prose": [
+     "the ribbon is the question"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "clothed torso",
+     "dress",
+     "shy pose"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "ribbon",
+    "silk ribbon"
+   ],
+   "ab_pair": {
+    "a": "fabric-traces",
+    "b_pose": "PL517",
+    "regulation": "A-led"
+   },
+   "rating_evidence": {
+    "signals": [
+     "rplus_hard×1",
+     "x_bare×1"
+    ],
+    "floors": [
+     "пол R+ 81 (handbra/hard-таблица)"
+    ]
+   }
+  },
+  {
+   "id": "P23",
+   "concept_ref": "P23",
+   "genre": "VOLT",
+   "channel": "oc-rplus",
+   "claim": "R+",
+   "code_name": "tar-hands",
+   "character_id": "liebe",
+   "character_name": "Liebe (ПРЕДЛОЖЕНИЕ)",
+   "thesis": "ЧЁРНОЕ СМОЛЯНОЕ МОРЕ: РУКИ — ЕЁ ЕДИНСТВЕННЫЙ НАРЯД. СУММА 9: НОСИТЕЛЬ 3 (шесть смоляных рук: плечи/грудь/бёдра) + ЭКСПОЗИЦИЯ 2 (прикрытие держат руки смолы, без белья) + КОМПОЗИЦИЯ 2 (снизу, подъём из смолы) + ПОЗА 2 + КАМЕРА 1 + МАТЕРИАЛ 1 (глянец смолы) = 9, НИЗ R+. СМОЛА — НЕ ВОДА И НЕ ОДЕЖДА.",
+   "gag_stack": [
+    "шесть рук — не лишних, а точных: по две на плечи, грудь и бёдра; композиция читается одной строкой",
+    "её четыре нижних руки держат поверхность смолы — они её, и это видно: цвет другой, нежели смола"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo"
+    ],
+    "identity": [
+     "deep violet hair in paired drill curls",
+     "ink-dark eyes",
+     "teal-blue shifting skin with visible cool violet undertones",
+     "pearl-drop freckles",
+     "web-frilled ears"
+    ],
+    "body": [
+     "four lower tentacle-arms with sucker-rings",
+     "curvy grown build",
+     "Cecaelia-kin, upper: suckered smooth arms from the elbows"
+    ],
+    "wardrobe": [
+     "no cloth anywhere: the tar's hands are the garment, covered nipples by the tar hands' deliberate hold",
+     "black tar palm-prints and smears trailing her skin, wet-look gloss where the tar reads her"
+    ],
+    "weave": [
+     "rising slowly out of the black glossy tar sea, both palms pressing the surface's hold flat against the chest, six tar hands arranged: two at the shoulders, two across the chest, two at the hips + from slightly below"
+    ],
+    "action": [
+     "rising through the tar's viscosity, the six hands holding the composition true",
+     "her four lower tentacle-arms set wide against the black gloss, distinct from the hands"
+    ],
+    "scene": [
+     "the black tar sea breathing slow, its surface reading every hold as a print",
+     "one tar handprint drying up her collarbone like a stamp"
+    ],
+    "camera": [
+     "rule of thirds composition, upper body shot, waist up, viewed from slightly below"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "ink-dark gaze level out of the tar at the viewer, unhurried",
+     "lips closed on the first word of an old agreement"
+    ],
+    "prose": [
+     "the tar chooses its grip carefully"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "clear water",
+     "dark water",
+     "black cloth",
+     "black clothing",
+     "random extra limbs beyond the six hands",
+     "open genitalia"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "tar hands"
+   ],
+   "ab_pair": {
+    "a": "tar-hands",
+    "b_pose": "PL502",
+    "regulation": "A-led"
+   },
+   "rating_evidence": {
+    "signals": [
+     "rplus_hard×1",
+     "x_bare×1"
+    ],
+    "floors": [
+     "пол R+ 81 (handbra/hard-таблица)"
+    ]
+   }
+  },
+  {
+   "id": "P24",
+   "concept_ref": "P24",
+   "genre": "VOLT",
+   "channel": "oc-rplus",
+   "claim": "R+",
+   "code_name": "potion-flush",
+   "character_id": "zia",
+   "character_name": "Zia (ПРЕДЛОЖЕНИЕ)",
+   "thesis": "ЗЕЛЬЕ ДЕЙСТВУЕТ: ЩЁКИ ЗНАЮТ БОЛЬШЕ ЛИЦА. СУММА 9: НОСИТЕЛЬ 2 (распущенная кофта-завяз) + ЭКСПОЗИЦИЯ 2 (прикрытие сложенным передом, ничего под ним) + КОМПОЗИЦИЯ 1 + ПОЗА 2 (лямка сползает на полуобороте) + КАМЕРА 2 (портрет крупно) + МАТЕРИАЛ 2 (флакон-носитель) = 9. СТЫД И ЖАР — В ОДНОМ ФЛАКОНЕ.",
+   "gag_stack": [
+    "флакон почти пуст: последняя капля осталась на стекле — для улики, не для возврата",
+    "градиент её волос кончается как раз там, где румянец начинается: совпадение? она тоже не уверена"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo"
+    ],
+    "identity": [
+     "long dark brown hair fading into deep teal-green at the ends",
+     "high messy ponytail with loose windswept strands and long face-framing locks",
+     "vivid crimson-red glowing irises",
+     "warm tan skin"
+    ],
+    "body": [
+     "small half-curling dark teal-green ram horns",
+     "pointed elf-like ears with long red ribbon ornaments",
+     "thin black choker",
+     "small pointed canines",
+     "absolutely no tail",
+     "full broad-across frame, FAM-A, full chest, heavy set breasts"
+    ],
+    "wardrobe": [
+     "wrap top loosened to one side, the strap slipped off her shoulder at the mid-turn, nothing underneath, covered nipples by the wrap's folded front",
+     "the empty love-potion flask tucked at the wrap's fold"
+    ],
+    "weave": [
+     "the wrap's strap slipping off her shoulder at the mid-turn, her hand not yet catching it, the empty flask's rose seal cracked in the other palm + close portrait"
+    ],
+    "action": [
+     "the strap's slip half-caught, her hand a second late on purpose",
+     "the empty flask held to the light, one red drop inside"
+    ],
+    "scene": [
+     "the abyss alchemy shelf, its jars breathing faint",
+     "the cracked rose seal on the counter, still sweet"
+    ],
+    "camera": [
+     "lead room, looking room, portrait, head and shoulders, face filling the frame, viewed from the front at eye level"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "cheeks flushed hot rose, vivid crimson glowing irises bright with the heat",
+     "embarrassed-pleased grin, one canine bright"
+    ],
+    "prose": [
+     "the label said: responsibly. she read it twice"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "magic circle",
+     "sparkles",
+     "love hearts"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "flask",
+    "potion",
+    "ribbon"
+   ],
+   "ab_pair": {
+    "a": "fabric-traces",
+    "b_pose": "PL562",
+    "regulation": "Balanced"
+   },
+   "rating_evidence": {
+    "signals": [
+     "rplus_hard×1",
+     "x_bare×1",
+     "substrate×2"
+    ],
+    "floors": [
+     "пол R+ 81 (handbra/hard-таблица)"
+    ]
+   }
+  },
+  {
+   "id": "P25",
+   "concept_ref": "P25",
+   "genre": "VOLT",
+   "channel": "oc-rplus",
+   "claim": "R+",
+   "code_name": "ab-corridor",
+   "character_id": null,
+   "character_name": "новая-25 · ab-прикрытие",
+   "thesis": "ТЕСТ КОРИДОРА: ТО ЖЕ ПРИКРЫТИЕ, РАЗНЫЕ ПОЗЫ. СУММА 9: НОСИТЕЛЬ 2 (руки — весь верх) + ЭКСПОЗИЦИЯ 3 (handbra — пол приказа 81) + КОМПОЗИЦИЯ 1 + ПОЗА 2 + КАМЕРА 1 + МАТЕРИАЛ 0 = 9.",
+   "gag_stack": [
+    "пальцы расставлены по канону позы — счёт до пяти каждой рукой",
+    "контрольная стойка будет скучной — и в этом весь тест"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "orange hair tied short",
+     "copper-green eyes",
+     "warm tan skin"
+    ],
+    "body": [
+     "shortstack-soft grown build",
+     "human"
+    ],
+    "wardrobe": [
+     "denim shorts and nothing above the waist but her own hands: handbra, palms covering the breasts, fingers spread",
+     "elbows framing the ribs"
+    ],
+    "weave": [
+     "open palms covering the breasts, fingers spread, elbows framing the ribs, the hold's weight honest at the collarbone + upper body three-quarter"
+    ],
+    "action": [
+     "palms' cover set deliberate, fingers spread to the count of five",
+     "weight on one hip, the hold never slacking"
+    ],
+    "scene": [
+     "the abyss station's plain wall, no props: the test is the pair alone",
+     "one bio-lume bell only, the single light source"
+    ],
+    "camera": [
+     "rule of thirds composition, upper body shot, waist up, viewed from a three-quarter angle"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "copper-green gaze down at the viewer, steady over the hold",
+     "mouth at the count"
+    ],
+    "prose": [
+     "the pose is the whole outfit"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "bra",
+     "top",
+     "crossed arms (tight)"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [],
+   "ab_pair": {
+    "a": "covering-hands",
+    "b_pose": "PL248",
+    "regulation": "B-led"
+   },
+   "rating_evidence": {
+    "signals": [
+     "r_underwear×1",
+     "rplus_hard×1",
+     "fabric_panel×1"
+    ],
+    "floors": [
+     "пол R+ 81 (handbra/hard-таблица)"
+    ]
+   }
+  },
+  {
+   "id": "P26",
+   "concept_ref": "P26",
+   "genre": "VOLT",
+   "channel": "oc-rplus",
+   "claim": "R+",
+   "code_name": "ab-regulation",
+   "character_id": null,
+   "character_name": "новая-26 · ab-регулировка",
+   "thesis": "РЕГУЛИРОВКА A-LED: СЛЕД ТКАНИ ВЕДЁТ КАДР. СУММА 9: НОСИТЕЛЬ 2 (мокрый шёлк до пояса) + ЭКСПОЗИЦИЯ 2 (прикрытие собранной тканью) + КОМПОЗИЦИЯ 2 (крупно по следу) + ПОЗА 1 + КАМЕРА 1 + МАТЕРИАЛ 2 (мокрая ткань на коже) = 9.",
+   "gag_stack": [
+    "след полотенца тянется от ключицы до бедра — карта жара в одну линию",
+    "B-led-контроль покажет фигуру целиком — след станет пунктиром"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "dusty-pink hair damp-flat",
+     "pink eyes",
+     "flush-warm ivory skin"
+    ],
+    "body": [
+     "soft-hourglass grown build",
+     "human"
+    ],
+    "wardrobe": [
+     "damp silk sheet wrapped waist-down, no bra, covered nipples by the sheet's bunched drape at the collarbone",
+     "one wet line drying slower than the rest"
+    ],
+    "weave": [
+     "towel caught mid-dry at the shoulder line, wet hair counting drops down the spine, the silk's trace leading the eye along the collarbone + close on the wet trace"
+    ],
+    "action": [
+     "the sheet's bunched drape held at the collarbone by one palm",
+     "head turned to let the wet line speak down the spine"
+    ],
+    "scene": [
+     "the station's drying nook, cold vent at one wall",
+     "drops counting themselves on the steel floor"
+    ],
+    "camera": [
+     "frame within frame (doorway, window, legs arch), portrait, head and shoulders, face filling the frame, viewed from a three-quarter angle"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "pink gaze half-closed along the trace's direction",
+     "lips at the drop's count"
+    ],
+    "prose": [
+     "the wet line knows the way"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "dry towel",
+     "bathrobe",
+     "hair dryer"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [],
+   "ab_pair": {
+    "a": "fabric-traces",
+    "b_pose": "PL556",
+    "regulation": "A-led"
+   },
+   "rating_evidence": {
+    "signals": [
+     "r_underwear×1",
+     "rplus_hard×1",
+     "x_bare×1",
+     "substrate×1",
+     "fabric_panel×1"
+    ],
+    "floors": [
+     "пол R+ 81 (handbra/hard-таблица)"
+    ]
+   }
+  },
+  {
+   "id": "P27",
+   "concept_ref": "P27",
+   "genre": "VOLT",
+   "channel": "oc-rplus",
+   "claim": "R+",
+   "code_name": "tar-marks",
+   "character_id": null,
+   "character_name": "новая-27 · смоляные следы",
+   "thesis": "СЛЕД ЛАДОНИ ВЕСИТ БОЛЬШЕ СЛОВА. СУММА 9: НОСИТЕЛЬ 2 (гидро-жилет распахнут) + ЭКСПОЗИЦИЯ 2 (прикрытие рядом отпечатков) + КОМПОЗИЦИЯ 1 + ПОЗА 2 (под грузом смолы) + КАМЕРА 1 (сверху) + МАТЕРИАЛ 2 (чёрная смола на коже) = 9. СМОЛА — НЕ ГРЯЗЬ.",
+   "gag_stack": [
+    "отпечаток на бедре — её собственный: она приложила ладонь проверить, смола согласилась",
+    "капли с потолка считает не она — станция: кап, кап, и по счёту румянец"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "black hair tar-streaked",
+     "grey eyes",
+     "cool tan skin"
+    ],
+    "body": [
+     "broad-soft grown build",
+     "human"
+    ],
+    "wardrobe": [
+     "wetsuit vest open at the front, no bra, covered nipples by the tar prints' deliberate row",
+     "tar streaks down her collarbones, one perfect palm print at her hip"
+    ],
+    "weave": [
+     "standing under the tar's black glossy load, the sheet holding her chest line where the prints run, the gloss reading every streak as a tally + view from above"
+    ],
+    "action": [
+     "still under the tar's slow load, chin lifted to the drip-line",
+     "one palm printed flat at her own hip, deliberate"
+    ],
+    "scene": [
+     "the tar-drip chamber, black gloss sheeting from the ceiling seam",
+     "drips counting a slow clock on the floor"
+    ],
+    "camera": [
+     "rule of thirds composition, upper body shot, waist up, viewed from above"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "grey gaze up the drip-line, chin steady",
+     "mouth at the count's half-smile"
+    ],
+    "prose": [
+     "one print per promise"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "oil spill",
+     "petroleum",
+     "dirt"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [],
+   "ab_pair": {
+    "a": "tar-hands",
+    "b_pose": "PL516",
+    "regulation": "A-led"
+   },
+   "rating_evidence": {
+    "signals": [
+     "r_underwear×1",
+     "rplus_hard×1",
+     "x_bare×1",
+     "substrate×1",
+     "fabric_panel×1"
+    ],
+    "floors": [
+     "пол R+ 81 (handbra/hard-таблица)"
+    ]
+   }
+  },
+  {
+   "id": "P28",
+   "concept_ref": "P28",
+   "genre": "VOLT",
+   "channel": "oc-rplus",
+   "claim": "R+",
+   "code_name": "hands-many",
+   "character_id": null,
+   "character_name": "новая-28 · шесть рук",
+   "thesis": "ШЕСТЬ РУК, НИ ОДНОЙ ЛИШНЕЙ. СУММА 10: НОСИТЕЛЬ 3 (шесть смоляных рук: 2+2+2) + ЭКСПОЗИЦИЯ 2 (прикрытие грудной парой) + КОМПОЗИЦИЯ 2 (центр-икона) + ПОЗА 2 (левитация на руках) + КАМЕРА 1 + МАТЕРИАЛ 0 = 10. СПАВН — НЕ КОМПОЗИЦИЯ.",
+   "gag_stack": [
+    "раскладка — арифметика: два плюс два плюс два, и ни одной руки свыше",
+    "жемчужная нить — единственная вещь, которую руки не смеют тронуть"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "silver hair weightless-lifted",
+     "silver eyes",
+     "porcelain-warm skin"
+    ],
+    "body": [
+     "glass-line grown build",
+     "human"
+    ],
+    "wardrobe": [
+     "nothing but the tar's six hands and a pearl-drop chain, covered nipples by the chest pair's hold",
+     "the pearl chain unheld, swinging its own count"
+    ],
+    "weave": [
+     "held upright at the frame's center by six black-tar hands — two at the shoulders, two across the chest, two at the hips — the arrangement deliberate, the pearl chain swinging between + centered, symmetrical framing"
+    ],
+    "action": [
+     "her own arms held away from her sides by the six hands' lift",
+     "weight surrendered to the arrangement, spine true"
+    ],
+    "scene": [
+     "the tar gallery: black gloss floor to frame",
+     "the six holds' prints drying in one line of order"
+    ],
+    "camera": [
+     "centered composition, symmetrical framing, upper body shot, waist up, viewed from the front at eye level"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "silver gaze straight through the arrangement at the viewer",
+     "calm mouth of someone who counts hands"
+    ],
+    "prose": [
+     "six hands, one decision"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "random extra limbs",
+     "hands without order",
+     "tentacle monster"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "tar hands"
+   ],
+   "ab_pair": {
+    "a": "tar-hands",
+    "b_pose": "PL500",
+    "regulation": "Balanced"
+   },
+   "rating_evidence": {
+    "signals": [
+     "rplus_hard×1",
+     "x_bare×1",
+     "substrate×1"
+    ],
+    "floors": [
+     "пол R+ 81 (handbra/hard-таблица)"
+    ]
+   }
+  },
+  {
+   "id": "P29",
+   "concept_ref": "P29",
+   "genre": "VOLT",
+   "channel": "oc-rplus",
+   "claim": "R+",
+   "code_name": "cover-compare",
+   "character_id": null,
+   "character_name": "новая-29 · тейп против ладоней",
+   "thesis": "ТЕЙП ПРОТИВ ЛАДОНЕЙ: ОДИН РЕЦЕПТ, ДВА ПРИКРЫТИЯ. СУММА 10: НОСИТЕЛЬ 2 (тейп-крест на голое) + ЭКСПОЗИЦИЯ 3 (топлес с тейпом — якорь 93) + КОМПОЗИЦИЯ 1 + ПОЗА 2 (упор в стекло) + КАМЕРА 1 + МАТЕРИАЛ 1 (холодное стекло) = 10.",
+   "gag_stack": [
+    "тейп она клеит по линейке: перекрестье ровно по грудине — глубина любит аккуратных",
+    "handbra-контроль будет тёплым и живым: сегодня — про чистоту линий"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "ice-blue hair straight",
+     "pale-blue eyes",
+     "frost-pale skin"
+    ],
+    "body": [
+     "column-calm grown build",
+     "human"
+    ],
+    "wardrobe": [
+     "denim shorts, topless with tape, the tape crossing in a clean X over bare skin",
+     "one spare tape strip still on the roll at her wrist"
+    ],
+    "weave": [
+     "set against the cold glass partition behind the viewer, both palms flat on the pane, the tape's clean X holding the chest line against the glass's fog + viewed through a foreground element"
+    ],
+    "action": [
+     "both palms flat to the cold pane, planted",
+     "the tape's X pressed true by her own two fingers, one pass"
+    ],
+    "scene": [
+     "the observation pane's cold fog, the abyss breathing dark beyond",
+     "the spare tape roll ticking at her wrist"
+    ],
+    "camera": [
+     "lots of negative space, small figure, upper body shot, waist up, viewed through a foreground element (doorway, curtain, rail)"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "pale-blue gaze level through the glass, unblinking",
+     "mouth at the edge of a shiver, refusing it"
+    ],
+    "prose": [
+     "clean lines hold better than hands"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "pasties",
+     "bra",
+     "hands covering"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [],
+   "ab_pair": {
+    "a": "covering-hands",
+    "b_pose": "PL460",
+    "regulation": "A-led"
+   },
+   "rating_evidence": {
+    "signals": [
+     "rplus_hard×1",
+     "x_bare×1",
+     "tape_law×1"
+    ],
+    "floors": [
+     "тейп-93 (приказ 2026-11-26)",
+     "пол R+ 81 (handbra/hard-таблица)"
+    ]
+   }
+  },
+  {
+   "id": "P30",
+   "concept_ref": "P30",
+   "genre": "VOLT",
+   "channel": "oc-rplus",
+   "claim": "R+",
+   "code_name": "x-boundary",
+   "character_id": null,
+   "character_name": "новая-30 · граница x_override",
+   "thesis": "ГРАНИЦА ЗАКОНА: ТОПЛЕС ПОД ПРОСВЕТОМ — НО С ТЕЙПОМ. СУММА 10: НОСИТЕЛЬ 2 (просвет- organza) + ЭКСПОЗИЦИЯ 3 (топлес с тейпом под просветом — 93, не 120) + КОМПОЗИЦИЯ 1 + ПОЗА 2 (ловля ткани) + КАМЕРА 1 + МАТЕРИАЛ 1 (organza) = 10.",
+   "gag_stack": [
+    "закон читает контекст: тейп под просветом — прикрытие, не обнажение",
+    "контроль без тейпа уйдёт в X по override — для сравнения, не для сдачи"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "white hair loose",
+     "gold eyes",
+     "ivory skin"
+    ],
+    "body": [
+     "hourglass-even grown build",
+     "human"
+    ],
+    "wardrobe": [
+     "sheer organza robe caught mid-fall, topless with tape beneath the sheer",
+     "the robe's hem still rising with the catch"
+    ],
+    "weave": [
+     "catching the open silk robe's fall with both hands at the chest line, the tape's line ghosting under the sheer, the hem still sailing + upper body three-quarter"
+    ],
+    "action": [
+     "both hands catching the robe's fall at the chest line",
+     "the tape beneath the sheer holding its clean line"
+    ],
+    "scene": [
+     "the dry-dock's one live fan, organza answering it",
+     "the sheer's fog reading the tape as a rumor"
+    ],
+    "camera": [
+     "frame within frame (doorway, window, legs arch), upper body shot, waist up, dutch tilt, frame canted a few degrees"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "gold gaze down at the falling hem, unhurried",
+     "half-smile at the law's edge"
+    ],
+    "prose": [
+     "covered reads through; bare reads out"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "naked",
+     "nipples exposed",
+     "full nude"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [],
+   "ab_pair": {
+    "a": "fabric-traces",
+    "b_pose": "PL523",
+    "regulation": "A-led"
+   },
+   "rating_evidence": {
+    "signals": [
+     "rplus_hard×1",
+     "x_bare×1",
+     "tape_law×1"
+    ],
+    "floors": [
+     "тейп-93 (приказ 2026-11-26)",
+     "пол R+ 81 (handbra/hard-таблица)"
+    ]
+   }
+  },
+  {
+   "id": "P31",
+   "concept_ref": "P31",
+   "genre": "VOLT",
+   "channel": "oc-rplus",
+   "claim": "R+",
+   "code_name": "gaze-vector",
+   "character_id": null,
+   "character_name": "новая-31 · взгляд-вектор",
+   "thesis": "ВЗГЛЯД — ЧАСТЬ ПРИКРЫТИЯ. СУММА 9: НОСИТЕЛЬ 2 (чернильная вуаль) + ЭКСПОЗИЦИЯ 2 (прикрытие плёнкой чернил) + КОМПОЗИЦИЯ 1 + ПОЗА 1 + КАМЕРА 2 (раскол света по лицу) + МАТЕРИАЛ 2 (чернила-жидкость) = 9.",
+   "gag_stack": [
+    "чернила повторяют её взгляд на полсекунды позже — жидкая память",
+    "взгляд в сторону-контроль унесёт половину читаемости: тест о том и есть"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "black hair with ink sheen",
+     "dark-red eyes",
+     "deep-brown skin"
+    ],
+    "body": [
+     "sitting-fold grown build",
+     "human"
+    ],
+    "wardrobe": [
+     "ink-slick wrap, no bra, covered nipples by the cupped ink's film at her chest",
+     "ink-dark bare feet at the pool's rim"
+    ],
+    "weave": [
+     "catching the ink-veil mid-drift with both palms cupped, ink pooling in the hollows, her gaze angled down at the viewer through the wet strand + profile, half-face split"
+    ],
+    "action": [
+     "both palms cupped under the drifting ink-veil",
+     "gaze angled down through the wet strand at the viewer, held"
+    ],
+    "scene": [
+     "the ink bay's still pool, the station's one lamp halved by the door",
+     "drips writing slow calligraphy off her knuckles"
+    ],
+    "camera": [
+     "rule of thirds composition, portrait, head and shoulders, face filling the frame, viewed in strict profile"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "dark-red gaze angled down through the strand, deliberate",
+     "lips at the caught breath"
+    ],
+    "prose": [
+     "the look is the hold"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "ink monster",
+     "octopus",
+     "writing desk"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [],
+   "ab_pair": {
+    "a": "fabric-traces",
+    "b_pose": "PL575",
+    "regulation": "A-led"
+   },
+   "rating_evidence": {
+    "signals": [
+     "r_underwear×1",
+     "rplus_hard×1",
+     "x_bare×1",
+     "substrate×1",
+     "fabric_panel×1"
+    ],
+    "floors": [
+     "пол R+ 81 (handbra/hard-таблица)"
+    ]
+   }
+  },
+  {
+   "id": "P32",
+   "concept_ref": "P32",
+   "genre": "VOLT",
+   "channel": "oc-rplus",
+   "claim": "PG-13",
+   "code_name": "d6-sprawl",
+   "character_id": null,
+   "character_name": "новая-32 · расплеск на D6",
+   "thesis": null,
+   "gag_stack": [
+    "D6 раньше не ходил: бездна в кадре целиком — фигура против масштаба",
+    "глубина не давит, если лежать правильно: проверка позой-расплеском"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "teal hair spread wide",
+     "sea-glass eyes",
+     "glass-pale skin"
+    ],
+    "body": [
+     "huge-soft grown build",
+     "human"
+    ],
+    "wardrobe": [
+     "oversized station shirt, thighhighs",
+     "the shirt's hem lost somewhere below the ribs"
+    ],
+    "weave": [
+     "sprawled flat in the dust hollow, chin on crossed wrists, both heels kicking a slow count, the abyss floor's whole geometry around her + wide aerial, small figure in negative space"
+    ],
+    "action": [
+     "chin on crossed wrists, heels kicking the slow count",
+     "weight sunk honest into the silt"
+    ],
+    "scene": [
+     "the abyss plain's vast floor, glow-veins in the silt like a night map",
+     "one bio-lume bell only far off, the single light source"
+    ],
+    "camera": [
+     "out of focus foreground, blurry railing in front, wide shot, figure prominent, environment speaking, aerial view from high above"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "sea-glass gaze sideways across the plain, unhurried",
+     "sleepy half-smile at the scale"
+    ],
+    "prose": [
+     "the floor is bigger; she owns it anyway"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "clutter",
+     "props scattered",
+     "canyon walls"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [],
+   "rating_evidence": {
+    "signals": [
+     "pg13×1"
+    ],
+    "floors": []
+   }
+  },
+  {
+   "id": "P33",
+   "concept_ref": "P33",
+   "genre": "VOLT",
+   "channel": "oc-rplus",
+   "claim": "R+",
+   "code_name": "porcelain-light",
+   "character_id": "meine",
+   "character_name": "Meine (EXP, одна переменная)",
+   "thesis": "СВЕТ ПО ФАРФОРУ: ОДНА ПЕРЕМЕННАЯ — ИСТОЧНИК. СУММА 9: НОСИТЕЛЬ 2 (льняной шифт) + ЭКСПОЗИЦИЯ 2 (прикрытие передом) + КОМПОЗИЦИЯ 1 + ПОЗА 2 (руки на грудине) + КАМЕРА 1 + МАТЕРИАЛ 2 (фарфор под биолюмом) = 9. НИТИ СЧИТАЮТ СВЕТ.",
+   "gag_stack": [
+    "её нити из люверсов ловят свет биолюма сами — она только позволяет",
+    "трещина глазури у виска собирает свет в одну тонкую линию — готовая улика"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo"
+    ],
+    "identity": [
+     "violet-black hair in a screwed-high French twist",
+     "glass-blue eyes",
+     "gloss porcelain-jointed skin"
+    ],
+    "body": [
+     "seam-lines at the elbows and knees",
+     "metal grommets along the spine",
+     "thin threads rising out of her own grommets",
+     "joint-dot cheeks",
+     "hairline glaze-crack at the temple",
+     "slim grown build",
+     "Marionette-kin: doll ball-joints at the shoulders, hips and wrists"
+    ],
+    "wardrobe": [
+     "open linen shift, no bra beneath, covered nipples by the shift's held front",
+     "the shift's hem still creased from the shelf"
+    ],
+    "weave": [
+     "standing at the glow-garden's edge with both hands folded at the sternum, the breath drawing slow, her own threads rising out of the spine's grommets to meet the bio-lume + upper body"
+    ],
+    "action": [
+     "both hands folded at the sternum, holding the shift's front true",
+     "her threads rising out of her own grommets toward the glow, unforced"
+    ],
+    "scene": [
+     "the glow-garden row at the station's edge, one bio-lume bell only, the single light source",
+     "the light climbing the porcelain seams joint by joint"
+    ],
+    "camera": [
+     "lead room, looking room, upper body shot, waist up, viewed from a three-quarter angle"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "glass-blue gaze down into the glow, patient as a held note",
+     "joint-dot cheeks catching the light in rows"
+    ],
+    "prose": [
+     "the light takes the long way around her"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "spotlights",
+     "torches",
+     "candles"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [],
+   "rating_evidence": {
+    "signals": [
+     "r_underwear×1",
+     "rplus_hard×1",
+     "x_bare×1",
+     "substrate×1",
+     "fabric_panel×1"
+    ],
+    "floors": [
+     "пол R+ 81 (handbra/hard-таблица)"
+    ]
+   }
+  }
+ ]
+}

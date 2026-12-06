@@ -1,0 +1,9 @@
+{
+  "batch": "T5-43",
+  "date": "2026-12-06",
+  "fail": 1,
+  "warn": 0,
+  "sha256": "008ef51732aa8baa",
+  "verdict": "FAIL",
+  "authoring_status": "DRAFT — AWAITING OC APPROVAL"
+}
