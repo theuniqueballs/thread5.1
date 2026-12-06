@@ -141,6 +141,78 @@ def check_conflicts(slot: dict, theme: dict | None = None) -> list[str]:
     return problems
 
 
+# --------------------------------------- послерендерные уроки T5-42 (post-flight)
+
+# зоны тела для конфликта «камера × действие» (урок P03): слова ноги/стопы
+LEG_ZONE = re.compile(
+    r"\b(leg|legs|foot|feet|toe|toes|heel|ankle|calf|calves|thigh|thighs|"
+    r"knee|knees|stocking|stockings|sock|socks)\b", re.I)
+# камеры, НЕ покрывающие ноги (лицо/голова-плечи/верхний план)
+CLOSE_FACE = re.compile(
+    r"(head and shoulders|face filling the frame|extreme close-up on the face|"
+    r"portrait|face only|bust shot)", re.I)
+# действие в зоне лица — легально даже в макро (хвост у губ, кончик у рта)
+FACE_ZONE = re.compile(r"\b(lips|mouth|cheek|tongue|eye|eyes|face|gaze)\b", re.I)
+
+
+def check_camera_action_conflict(slot: dict) -> list[str]:
+    """Конфликт «камера × действие» (послерендерный урок P03, T5-42).
+
+    Действие с ногой/стопой/чулком требует, чтобы фрейминг ДЕРЖАЛ эту часть
+    тела в кадре. Если action/weave несут leg-zone действие, а camera —
+    лицо/голову-плечи (D1/D2/F-«лицо в кадре»), требование противоречиво.
+    Проверяется конкретный текст камеры и действия, не тематика.
+    Вызывается авторингом СЛЕДУЮЩИХ партий (замороженная T5-42 не
+    пересматривается задним числом).
+    """
+    pos = slot.get("pos") or {}
+    problems: list[str] = []
+    cam_units = [u for u in (pos.get("camera") or []) if u]
+    act_units = [u for u in (pos.get("action") or []) + (pos.get("weave") or []) if u]
+    if not cam_units or not act_units:
+        return problems
+    cam_text = ", ".join(cam_units)
+    close_face = bool(CLOSE_FACE.search(cam_text))
+    if not close_face:
+        return problems
+    for u in act_units:
+        # leg-действие, не смягчённое лицом в том же юните
+        if LEG_ZONE.search(u) and not FACE_ZONE.search(u):
+            problems.append(
+                f"камера «{cam_text}» не держит leg-действие юнита «{u}» — "
+                "фрейминг должен показывать часть тела, несущую действие "
+                "(урок P03)")
+    # конфликтующие формулировки в нескольких POS-полях
+    if close_face and any(LEG_ZONE.search(u) for u in (pos.get("scene") or [])):
+        problems.append(
+            f"scene описывает ноги при камере «{cam_text}» — не повторять "
+            "конфликтующие формулировки в нескольких POS-полях")
+    return problems
+
+
+def single_light_guards(source: str) -> dict:
+    """Условные гарды ОДНОГО источника света конкретной сцены
+    (послерендерный урок «лишние предметы освещения», T5-42).
+
+    Возвращает POS-формулировку одиночного источника («one wall torch only»)
+    и группу NEG-гардов против спавна дубликатов (extra torches, extra
+    candles, lamps, lanterns, chandeliers, duplicate light fixtures,
+    floating light sources). Гарды УСЛОВНЫЕ: активирует композитор слота,
+    когда концепция требует один источник; глобального запрета света нет.
+    Источник данных — data/negative-base.json scene_light_guards.
+    """
+    neg = _neg_base().get("scene_light_guards") or {}
+    pos_unit = (neg.get("single_source_pos") or {}).get(source)
+    if pos_unit is None:
+        raise ValueError(
+            f"источник света «{source}» не описан в scene_light_guards "
+            "(torch/candle/lamp/lantern)")
+    return {
+        "pos_unit": pos_unit,
+        "neg_guards": list(neg.get("guards") or []),
+    }
+
+
 def format_gate(slot: dict) -> list[str]:
     """Мягкие форматные проверки одного слота (formatGate+details, WARN)."""
     warns: list[str] = []

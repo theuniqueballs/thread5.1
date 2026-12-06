@@ -28,6 +28,7 @@ ROOT = Path(__file__).resolve().parent.parent          # thread5.1/
 LEGACY = ROOT / "thread5"                                # исторический снимок (read-only)
 CORE_FILE = ROOT / "data" / "characters.json"
 PROJ_FILE = ROOT / "data" / "characters.projections.json"
+LOCKS_FILE = ROOT / "data" / "appearance-locks.json"    # essential appearance locks (post-flight T5-42)
 
 KINDS = ("OC", "FRANCHISE_GUEST", "SO_GUEST", "BOT", "CANDIDATE")
 
@@ -53,6 +54,59 @@ def _as_list(v) -> list:
 
 def _read(rel: str) -> dict:
     return json.loads((LEGACY / rel).read_text(encoding="utf-8"))
+
+
+# ------------------------------------------------- essential appearance locks
+
+_LOCKS_CACHE: dict | None = None
+
+
+def _locks_data() -> dict:
+    """data/appearance-locks.json: обязательные признаки внешности
+    каноничных OC — отдельные POS-юниты, дословно (не компактизация).
+    Канон данных не трогает: полный legacy-текст в ядре без изменений."""
+    global _LOCKS_CACHE
+    if _LOCKS_CACHE is None:
+        _LOCKS_CACHE = json.loads(LOCKS_FILE.read_text(encoding="utf-8"))["characters"]
+    return _LOCKS_CACHE
+
+
+def appearance_locks(cid: str) -> dict | None:
+    """Locks персонажа или None. Юниты identity/body — ЦЕЛЫЕ строки:
+    цветовые переходы сохраняются целиком, строки не разворачиваются
+    в символы (инцидент Miyu — закон)."""
+    return _locks_data().get(cid)
+
+
+def locked_pos_units(cid: str) -> dict[str, list[str]]:
+    """POS-юниты essential locks: {'identity': [...], 'body': [...]}.
+    Для персонажа без locks — пустые списки (компактизация legacy тегов
+    по-прежнему возможна, но не обрезает обязательные признаки — см.
+    tools/build_t5_42.py compact(protect=...))."""
+    lk = appearance_locks(cid)
+    if not lk:
+        return {"identity": [], "body": []}
+    return {"identity": list(lk["identity_units"]),
+            "body": list(lk["body_units"])}
+
+
+def character_neg_guards(cid: str) -> list[str]:
+    """Персонажеский NEG из locks (складывается с базой-43 и тематическими
+    гардами слота при сборке)."""
+    lk = appearance_locks(cid)
+    return list(lk["neg_guards"]) if lk else []
+
+
+def no_pos_words(cid: str) -> list[str]:
+    """Слова, запрещённые в POS данного персонажа (Ruuj: 'young')."""
+    lk = appearance_locks(cid)
+    return list(lk.get("no_pos_words") or []) if lk else []
+
+
+def has_full_locks(cid: str) -> bool:
+    """Полные каноничные ограничения внешности есть? Требование к тройке
+    OC CANON (политика состава, data/cast-policy.json)."""
+    return appearance_locks(cid) is not None
 
 
 # ---------------------------------------------------------------- миграция
@@ -438,6 +492,23 @@ def _ui_card(c: dict) -> dict:
     }
 
 
+def _essential_locks(cid: str) -> dict | None:
+    """Проекция essential locks (Character Fidelity, post-flight T5-42):
+    обязательные признаки — отдельные POS-юниты + персонажеский NEG.
+    render_tags (legacy-проекция) не меняется."""
+    lk = appearance_locks(cid)
+    if not lk:
+        return None
+    return {
+        "pos_units": locked_pos_units(cid),
+        "neg_guards": character_neg_guards(cid),
+        "no_pos_words": no_pos_words(cid),
+        "adult_markers": list(lk.get("adult_markers") or []),
+        "critical_lock": lk.get("critical_lock"),
+        "identity_note": lk.get("identity_note"),
+    }
+
+
 def project() -> dict:
     """Генерация DERIVED-проекций characters.projections.json (равенство тестом)."""
     data = json.loads(CORE_FILE.read_text(encoding="utf-8"))
@@ -448,6 +519,7 @@ def project() -> dict:
             "chat_card": c.get("persona") if c["kind"] == "BOT" else None,
             "story_card": {"relations": c.get("relations", [])},
             "ui_card": _ui_card(c),
+            "essential_locks": _essential_locks(c["id"]),
         }
     PROJ_FILE.write_text(
         json.dumps({"version": data["version"], "projections": out},

@@ -1,0 +1,161 @@
+{
+ "version": "1.0.0",
+ "born": "2026-12-06, THREAD5.1 post-flight приказ по T5-42 (cast policy + character fidelity)",
+ "law": "ESSENTIAL APPEARANCE LOCKS — обязательные признаки внешности каноничных OC.\nПравила (приказ 2026-12-06):\n  1. locks — НЕ компактизация: каждый обязательный признак = ОТДЕЛЬНЫЙ POS-юнит, дословно;\n  2. цветовые переходы (градиенты) сохраняются ЦЕЛИКОМ в одном юните;\n  3. подписи конечностей и расовых признаков не теряются;\n  4. строки не разворачиваются в символы (инцидент Miyu — закон);\n  5. полный legacy-текст в data/characters.json остаётся без изменений —\n     locks не переписывают канон, они проектируют его в POS;\n  6. тесты сравнивают исходные обязательные признаки с итоговым POS юнит-в-юнит.\nno_pos_words — слова, запрещённые в POS данного персонажа (пример Ruuj: 'young').\nneg_guards — персонажеский NEG (складывается с базой-43 и тематическими гардами слота).\nadult_markers — взрослые маркеры, обязательные к POS (приказ по Ruuj: без числового возраста).",
+ "characters": {
+  "zia": {
+   "name": "Zia",
+   "source": "приказ 2026-12-06 (post-flight T5-42) + канон ядра (GRADIENT LOCK, hybrid v1.3.0)",
+   "identity_units": [
+    "long dark brown hair fading into deep teal-green at the ends",
+    "high messy ponytail with loose windswept strands and long face-framing locks",
+    "vivid crimson-red glowing irises",
+    "warm tan skin"
+   ],
+   "body_units": [
+    "small half-curling dark teal-green ram horns",
+    "pointed elf-like ears with long red ribbon ornaments",
+    "thin black choker",
+    "small pointed canines",
+    "absolutely no tail"
+   ],
+   "critical_lock": "градиент от тёмно-коричневых волос к глубокому teal-green на концах: юнит №1 identity — единое целое, обрезка = регрессия канона (однотонные тёмные волосы)",
+   "no_pos_words": [],
+   "adult_markers": [],
+   "neg_guards": [
+    "solid single-tone dark hair",
+    "fully teal hair",
+    "fully green hair",
+    "black hair",
+    "arbitrary blue hair ends",
+    "branching antler-like horns",
+    "deer-like antlers",
+    "full-curl horns",
+    "any tail",
+    "blue eyes",
+    "purple eyes"
+   ],
+   "identity_note": "не Lua / не Vae (у тех полные завитки рогов); рога — небольшие полузавитые бараньи, teal-green"
+  },
+  "liebe": {
+   "name": "Liebe",
+   "source": "приказ 2026-12-06 (post-flight T5-42) + ЛОК T5-16 P29 (рендер автора 2026-11-08)",
+   "identity_units": [
+    "deep violet hair in paired drill curls",
+    "ink-dark eyes",
+    "teal-blue shifting skin with visible cool violet undertones",
+    "pearl-drop freckles",
+    "web-frilled ears"
+   ],
+   "body_units": [
+    "four lower tentacle-arms with sucker-rings",
+    "curvy grown build"
+   ],
+   "critical_lock": "цвет кожи — самостоятельный визуальный признак: юнит №3 identity отдельный, голубовато-бирюзовая кожа с фиолетовыми переливами не прячется в длинной фразе",
+   "no_pos_words": [],
+   "adult_markers": [],
+   "neg_guards": [
+    "ordinary warm human skin",
+    "peach skin",
+    "tan human skin",
+    "missing tentacle-arms",
+    "human two-arm anatomy",
+    "ordinary two-leg anatomy without the tentacle structure"
+   ],
+   "identity_note": "не Meine (у той фарфор); кожа Liebe — живой teal-blue сдвиг с холодными фиолетовыми полутонами"
+  },
+  "meine": {
+   "name": "Meine",
+   "source": "приказ 2026-12-06 (post-flight T5-42) + ЛОК T5-16 P26 (рендер автора 2026-11-08)",
+   "identity_units": [
+    "violet-black hair in a screwed-high French twist",
+    "glass-blue eyes",
+    "gloss porcelain-jointed skin"
+   ],
+   "body_units": [
+    "seam-lines at the elbows and knees",
+    "metal grommets along the spine",
+    "thin threads rising out of her own grommets",
+    "joint-dot cheeks",
+    "hairline glaze-crack at the temple",
+    "slim grown build"
+   ],
+   "critical_lock": "нити растут из ЕЁ СОБСТВЕННЫХ люверсов на позвоночнике — никакого постороннего кукловода с нитями сверху",
+   "no_pos_words": [],
+   "adult_markers": [],
+   "neg_guards": [
+    "petite",
+    "child-like proportions",
+    "strings from above frame",
+    "external puppeteer",
+    "seamless skin",
+    "whole uncracked porcelain",
+    "ordinary human skin"
+   ],
+   "identity_note": "глазурная трещина у виска обязательна; фарфор не превращать в обычную человеческую кожу"
+  },
+  "ruuj": {
+   "name": "Ruuj",
+   "source": "приказ 2026-12-06 (post-flight T5-42) + ЛОК T5-21 P30 (вердикт 2026-11-13)",
+   "identity_units": [
+    "turquoise hair in dripping falls",
+    "pearl-blue eyes",
+    "water-pale skin with a pearl cast"
+   ],
+   "body_units": [
+    "three blush-pink gill-plumes each side of the head",
+    "feathered tail-fin low behind her",
+    "gentle settled build",
+    "adult woman",
+    "clearly adult facial proportions",
+    "mature adult appearance",
+    "adult body proportions"
+   ],
+   "critical_lock": "жабры — три пары blush-pink пёрышек по бокам ГОЛОВЫ (не шеи); хвост-плавник — отдельный обязательный юнит",
+   "no_pos_words": ["young"],
+   "adult_markers": [
+    "adult woman",
+    "clearly adult facial proportions",
+    "mature adult appearance",
+    "adult body proportions"
+   ],
+   "neg_guards": [
+    "child-like face",
+    "loli",
+    "schoolgirl appearance",
+    "child proportions",
+    "gills on the neck",
+    "fish muzzle",
+    "slit pupils",
+    "dry gills"
+   ],
+   "identity_note": "числовой возраст не указывать и не придумывать; канонное мягкое телосложение сохранено (gentle settled), но подача — однозначно взрослая; слово young в POS запрещено (может толкать рендерер к юному лицу)"
+  },
+  "nier": {
+   "name": "Nier",
+   "source": "приказ 2026-12-06 (post-flight T5-42) + ЛОК T5-23 P26 (PH-промпт автора, вердикт 2026-11-15)",
+   "identity_units": [
+    "shell-white voluminous 80s-style hair",
+    "lacquer-red eyes",
+    "moon-white skin"
+   ],
+   "body_units": [
+    "silver-tipped fox ears",
+    "exactly nine massive tails fanned behind her"
+   ],
+   "critical_lock": "ровно девять массивных хвостов веером за спиной; «exactly nine» — часть юнита",
+   "no_pos_words": [],
+   "adult_markers": [],
+   "neg_guards": [
+    "single tail",
+    "two tails",
+    "three tails",
+    "honey-blonde hair",
+    "smoke-grey tail",
+    "pink hair",
+    "tan skin"
+   ],
+   "identity_note": "Nier — девятихвостая; НЕ Qwen (у Qwen honey-blonde волосы и ОДИН smoke-grey хвост) — маркеры Qwen в NEG"
+  }
+ }
+}

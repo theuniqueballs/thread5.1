@@ -20,7 +20,8 @@
         "kind": "OC",
         "status": "active",
         "one_line": "square white medical eyepatch over the left eye"
-      }
+      },
+      "essential_locks": null
     },
     "miyu": {
       "render_tags": [
@@ -40,7 +41,8 @@
         "kind": "OC",
         "status": "active",
         "one_line": "sharp triangular anime fangs"
-      }
+      },
+      "essential_locks": null
     },
     "yui": {
       "render_tags": [
@@ -61,7 +63,8 @@
         "kind": "OC",
         "status": "active",
         "one_line": "sharp triangular anime fangs"
-      }
+      },
+      "essential_locks": null
     },
     "sol": {
       "render_tags": [
@@ -83,7 +86,8 @@
         "kind": "OC",
         "status": "active",
         "one_line": "large drooping fox ears hanging beside the head (never perked upright)"
-      }
+      },
+      "essential_locks": null
     },
     "noa": {
       "render_tags": [
@@ -106,7 +110,8 @@
         "kind": "OC",
         "status": "active",
         "one_line": "small burn scar on the right wrist"
-      }
+      },
+      "essential_locks": null
     },
     "doe": {
       "render_tags": [
@@ -130,7 +135,8 @@
         "kind": "OC",
         "status": "active",
         "one_line": "round glasses (тонкие круглые очки пенсне-класса; канон подтверждён автором 2026-11-26 «Это канон... очки-пенсне круглые» по треду 4 — theuniqueballs/thread4, o"
-      }
+      },
+      "essential_locks": null
     },
     "lua": {
       "render_tags": [
@@ -153,7 +159,8 @@
         "kind": "OC",
         "status": "active",
         "one_line": "curved ram-like horns"
-      }
+      },
+      "essential_locks": null
     },
     "nix": {
       "render_tags": [
@@ -176,7 +183,8 @@
         "kind": "OC",
         "status": "active",
         "one_line": "sharp angular features"
-      }
+      },
+      "essential_locks": null
     },
     "vae": {
       "render_tags": [
@@ -199,7 +207,8 @@
         "kind": "OC",
         "status": "active",
         "one_line": "curved ram-like horns"
-      }
+      },
+      "essential_locks": null
     },
     "ash": {
       "render_tags": [
@@ -221,7 +230,8 @@
         "kind": "OC",
         "status": "active",
         "one_line": "thin white veil covering the whole face except the mouth (canonical; rewritten 2026-09-23 — 'всё кроме рта')"
-      }
+      },
+      "essential_locks": null
     },
     "mab": {
       "render_tags": [
@@ -243,7 +253,8 @@
         "kind": "OC",
         "status": "active",
         "one_line": "faint bisque seams at elbows and knees"
-      }
+      },
+      "essential_locks": null
     },
     "lyn": {
       "render_tags": [
@@ -265,7 +276,8 @@
         "kind": "OC",
         "status": "active",
         "one_line": "small fluffy cat ears set high above the braids, inner fluff glowing faint rose in backlight"
-      }
+      },
+      "essential_locks": null
     },
     "rue": {
       "render_tags": [
@@ -287,7 +299,8 @@
         "kind": "OC",
         "status": "active",
         "one_line": "thin ivory-bone metal circlet at the hairline — with the thread, one of the only two ivory highlights on her"
-      }
+      },
+      "essential_locks": null
     },
     "zia": {
       "render_tags": [
@@ -311,6 +324,40 @@
         "kind": "OC",
         "status": "active",
         "one_line": "small half-curling ram horns in dark teal-green — TYPE changed from the liked image's antler-like branching per author directive ('поменяем вид рожек'); NEVER a"
+      },
+      "essential_locks": {
+        "pos_units": {
+          "identity": [
+            "long dark brown hair fading into deep teal-green at the ends",
+            "high messy ponytail with loose windswept strands and long face-framing locks",
+            "vivid crimson-red glowing irises",
+            "warm tan skin"
+          ],
+          "body": [
+            "small half-curling dark teal-green ram horns",
+            "pointed elf-like ears with long red ribbon ornaments",
+            "thin black choker",
+            "small pointed canines",
+            "absolutely no tail"
+          ]
+        },
+        "neg_guards": [
+          "solid single-tone dark hair",
+          "fully teal hair",
+          "fully green hair",
+          "black hair",
+          "arbitrary blue hair ends",
+          "branching antler-like horns",
+          "deer-like antlers",
+          "full-curl horns",
+          "any tail",
+          "blue eyes",
+          "purple eyes"
+        ],
+        "no_pos_words": [],
+        "adult_markers": [],
+        "critical_lock": "градиент от тёмно-коричневых волос к глубокому teal-green на концах: юнит №1 identity — единое целое, обрезка = регрессия канона (однотонные тёмные волосы)",
+        "identity_note": "не Lua / не Vae (у тех полные завитки рогов); рога — небольшие полузавитые бараньи, teal-green"
       }
     },
     "rin": {
@@ -332,7 +379,8 @@
         "kind": "OC",
         "status": "active",
         "one_line": "small bell-charms at both ears — keeping the fire's time; the only audio in a silent room"
-      }
+      },
+      "essential_locks": null
     },
     "una": {
       "render_tags": [
@@ -353,7 +401,8 @@
         "kind": "OC",
         "status": "active",
         "one_line": "pince-nez on a fine chain (NRG03) — perched low, the chain a filament of light at the cheek; NRG03 is now Una-locked: do not issue to random girls while she is "
-      }
+      },
+      "essential_locks": null
     },
     "ana": {
       "render_tags": [
@@ -377,7 +426,8 @@
         "kind": "OC",
         "status": "active",
         "one_line": "teal-blue ridged swept-back horns, semi-crystal translucence"
-      }
+      },
+      "essential_locks": null
     },
     "ama": {
       "render_tags": [
@@ -400,7 +450,8 @@
         "kind": "OC",
         "status": "active",
         "one_line": "large lavender mushroom cap worn as a wide hat, gill lines deeper lavender (рендер T4-12 калибровка; приказ T4-28 P03: «поправь цвет шляпки на lavender»)"
-      }
+      },
+      "essential_locks": null
     },
     "ila": {
       "render_tags": [
@@ -422,7 +473,8 @@
         "kind": "OC",
         "status": "active",
         "one_line": "small ribbed-curved goat horns at the temples (рендер T4-11 P17)"
-      }
+      },
+      "essential_locks": null
     },
     "lucy": {
       "render_tags": [
@@ -444,7 +496,8 @@
         "kind": "OC",
         "status": "active",
         "one_line": "matte milk-white skin with cool city-glow (городское молоко светится холодным — unique; зелень изъята 2026-11-05)"
-      }
+      },
+      "essential_locks": null
     },
     "hana": {
       "render_tags": [
@@ -468,7 +521,8 @@
         "kind": "OC",
         "status": "active",
         "one_line": "chipped tip on her spade-tail (скол на кончике хвоста-спати — метка; спати отрисовывается wine-red — акцент POS P31, рендер-подтверждено)"
-      }
+      },
+      "essential_locks": null
     },
     "meine": {
       "render_tags": [
@@ -489,6 +543,36 @@
         "kind": "OC",
         "status": "active",
         "one_line": "люверс-петли (metal grommets) вдоль позвоночника — из них поднимаются её собственные нити; суставные точки-щёчки (joint-dot cheeks); волосяная глазурная трещина"
+      },
+      "essential_locks": {
+        "pos_units": {
+          "identity": [
+            "violet-black hair in a screwed-high French twist",
+            "glass-blue eyes",
+            "gloss porcelain-jointed skin"
+          ],
+          "body": [
+            "seam-lines at the elbows and knees",
+            "metal grommets along the spine",
+            "thin threads rising out of her own grommets",
+            "joint-dot cheeks",
+            "hairline glaze-crack at the temple",
+            "slim grown build"
+          ]
+        },
+        "neg_guards": [
+          "petite",
+          "child-like proportions",
+          "strings from above frame",
+          "external puppeteer",
+          "seamless skin",
+          "whole uncracked porcelain",
+          "ordinary human skin"
+        ],
+        "no_pos_words": [],
+        "adult_markers": [],
+        "critical_lock": "нити растут из ЕЁ СОБСТВЕННЫХ люверсов на позвоночнике — никакого постороннего кукловода с нитями сверху",
+        "identity_note": "глазурная трещина у виска обязательна; фарфор не превращать в обычную человеческую кожу"
       }
     },
     "luvv": {
@@ -510,7 +594,8 @@
         "kind": "OC",
         "status": "active",
         "one_line": "уши-локатор — одно развёрнуто назад; хвост-помпон (powder-puff); серебряный серп-клеймо у ключицы; след-полумесяц на муке пола — место, где прошла её тень"
-      }
+      },
+      "essential_locks": null
     },
     "liebe": {
       "render_tags": [
@@ -531,6 +616,33 @@
         "kind": "OC",
         "status": "active",
         "one_line": "четыре нижних щупальца-руки с кольцами присосок (присоски-пуговицы дублированы на фартуке); перепончатые уши-оборки"
+      },
+      "essential_locks": {
+        "pos_units": {
+          "identity": [
+            "deep violet hair in paired drill curls",
+            "ink-dark eyes",
+            "teal-blue shifting skin with visible cool violet undertones",
+            "pearl-drop freckles",
+            "web-frilled ears"
+          ],
+          "body": [
+            "four lower tentacle-arms with sucker-rings",
+            "curvy grown build"
+          ]
+        },
+        "neg_guards": [
+          "ordinary warm human skin",
+          "peach skin",
+          "tan human skin",
+          "missing tentacle-arms",
+          "human two-arm anatomy",
+          "ordinary two-leg anatomy without the tentacle structure"
+        ],
+        "no_pos_words": [],
+        "adult_markers": [],
+        "critical_lock": "цвет кожи — самостоятельный визуальный признак: юнит №3 identity отдельный, голубовато-бирюзовая кожа с фиолетовыми переливами не прячется в длинной фразе",
+        "identity_note": "не Meine (у той фарфор); кожа Liebe — живой teal-blue сдвиг с холодными фиолетовыми полутонами"
       }
     },
     "qwen": {
@@ -553,7 +665,8 @@
         "kind": "OC",
         "status": "active",
         "one_line": "pink-soft inner ear fur — ловит первый свет рассвета (R03, рендер-подтверждено P13)"
-      }
+      },
+      "essential_locks": null
     },
     "ruuj": {
       "render_tags": [
@@ -575,6 +688,45 @@
         "kind": "OC",
         "status": "active",
         "one_line": "three blush-pink gill-plumes each side of the head — розовеют ярче под весом (расовый закон gill-plumes flush with load; NEG: gills on neck sides — жабры живут "
+      },
+      "essential_locks": {
+        "pos_units": {
+          "identity": [
+            "turquoise hair in dripping falls",
+            "pearl-blue eyes",
+            "water-pale skin with a pearl cast"
+          ],
+          "body": [
+            "three blush-pink gill-plumes each side of the head",
+            "feathered tail-fin low behind her",
+            "gentle settled build",
+            "adult woman",
+            "clearly adult facial proportions",
+            "mature adult appearance",
+            "adult body proportions"
+          ]
+        },
+        "neg_guards": [
+          "child-like face",
+          "loli",
+          "schoolgirl appearance",
+          "child proportions",
+          "gills on the neck",
+          "fish muzzle",
+          "slit pupils",
+          "dry gills"
+        ],
+        "no_pos_words": [
+          "young"
+        ],
+        "adult_markers": [
+          "adult woman",
+          "clearly adult facial proportions",
+          "mature adult appearance",
+          "adult body proportions"
+        ],
+        "critical_lock": "жабры — три пары blush-pink пёрышек по бокам ГОЛОВЫ (не шеи); хвост-плавник — отдельный обязательный юнит",
+        "identity_note": "числовой возраст не указывать и не придумывать; канонное мягкое телосложение сохранено (gentle settled), но подача — однозначно взрослая; слово young в POS запрещено (может толкать рендерер к юному лицу)"
       }
     },
     "dove": {
@@ -599,7 +751,8 @@
         "kind": "OC",
         "status": "active",
         "one_line": "paired drill curls — парные кудри-дрели у висков, качают счёт завитков (механика причёски: счёт = движение; НЕ прятать под капюшоны/шапки/платки)"
-      }
+      },
+      "essential_locks": null
     },
     "nier": {
       "render_tags": [
@@ -621,6 +774,32 @@
         "kind": "OC",
         "status": "active",
         "one_line": "nine massive tails fanned behind her like a folding screen — девять хвостов веером-ширмой: закрывают, открывают и держат раму торса; края несут shell-gold dust;"
+      },
+      "essential_locks": {
+        "pos_units": {
+          "identity": [
+            "shell-white voluminous 80s-style hair",
+            "lacquer-red eyes",
+            "moon-white skin"
+          ],
+          "body": [
+            "silver-tipped fox ears",
+            "exactly nine massive tails fanned behind her"
+          ]
+        },
+        "neg_guards": [
+          "single tail",
+          "two tails",
+          "three tails",
+          "honey-blonde hair",
+          "smoke-grey tail",
+          "pink hair",
+          "tan skin"
+        ],
+        "no_pos_words": [],
+        "adult_markers": [],
+        "critical_lock": "ровно девять массивных хвостов веером за спиной; «exactly nine» — часть юнита",
+        "identity_note": "Nier — девятихвостая; НЕ Qwen (у Qwen honey-blonde волосы и ОДИН smoke-grey хвост) — маркеры Qwen в NEG"
       }
     },
     "noir": {
@@ -643,7 +822,8 @@
         "kind": "OC",
         "status": "active",
         "one_line": "white-hot corona ring hovering above her head — корона-кольцо: mirror-grey центр, ember-faint края; держится САМА (hovering — не в руках, не на проводах); ровно"
-      }
+      },
+      "essential_locks": null
     },
     "noxx": {
       "render_tags": [
@@ -666,7 +846,8 @@
         "kind": "OC",
         "status": "active",
         "one_line": "edges blurring into shade — края тела размываются в сумрак: кромка-переговор между плотью и тенью"
-      }
+      },
+      "essential_locks": null
     },
     "nun-harrow": {
       "render_tags": [
@@ -690,7 +871,8 @@
         "kind": "OC",
         "status": "active",
         "one_line": "large round smoke-tinted glasses — круглые дымчатые очки: ЛЮБОВЬ АВТОРА с рендера («Мне понравились круглые очки… Будешь глядеть инбокс - заберёшь очки тоже») —"
-      }
+      },
+      "essential_locks": null
     },
     "seleste": {
       "render_tags": [
@@ -717,7 +899,8 @@
         "kind": "OC",
         "status": "active",
         "one_line": "extra chitin arms from the shoulder blades — хитиновые руки-помощницы: тянут одну шёлковую линию от кончика пальца до потолочного крючка, пока основная пара при"
-      }
+      },
+      "essential_locks": null
     },
     "rae": {
       "render_tags": [
@@ -737,7 +920,8 @@
         "kind": "OC",
         "status": "reserve",
         "one_line": "small star-shaped scar on the left collarbone"
-      }
+      },
+      "essential_locks": null
     },
     "iya": {
       "render_tags": [
@@ -757,7 +941,8 @@
         "kind": "OC",
         "status": "reserve",
         "one_line": "rain-drop tattoo on the right wrist"
-      }
+      },
+      "essential_locks": null
     },
     "G01": {
       "render_tags": [],
@@ -771,7 +956,8 @@
         "kind": "FRANCHISE_GUEST",
         "status": "active",
         "one_line": ""
-      }
+      },
+      "essential_locks": null
     },
     "G02": {
       "render_tags": [],
@@ -785,7 +971,8 @@
         "kind": "FRANCHISE_GUEST",
         "status": "active",
         "one_line": ""
-      }
+      },
+      "essential_locks": null
     },
     "G03": {
       "render_tags": [],
@@ -799,7 +986,8 @@
         "kind": "FRANCHISE_GUEST",
         "status": "active",
         "one_line": ""
-      }
+      },
+      "essential_locks": null
     },
     "G04": {
       "render_tags": [],
@@ -813,7 +1001,8 @@
         "kind": "FRANCHISE_GUEST",
         "status": "active",
         "one_line": ""
-      }
+      },
+      "essential_locks": null
     },
     "G05": {
       "render_tags": [],
@@ -827,7 +1016,8 @@
         "kind": "FRANCHISE_GUEST",
         "status": "active",
         "one_line": ""
-      }
+      },
+      "essential_locks": null
     },
     "G06": {
       "render_tags": [],
@@ -841,7 +1031,8 @@
         "kind": "FRANCHISE_GUEST",
         "status": "active",
         "one_line": ""
-      }
+      },
+      "essential_locks": null
     },
     "G07": {
       "render_tags": [],
@@ -855,7 +1046,8 @@
         "kind": "FRANCHISE_GUEST",
         "status": "active",
         "one_line": ""
-      }
+      },
+      "essential_locks": null
     },
     "G08": {
       "render_tags": [],
@@ -869,7 +1061,8 @@
         "kind": "FRANCHISE_GUEST",
         "status": "active",
         "one_line": ""
-      }
+      },
+      "essential_locks": null
     },
     "G09": {
       "render_tags": [],
@@ -883,7 +1076,8 @@
         "kind": "FRANCHISE_GUEST",
         "status": "active",
         "one_line": ""
-      }
+      },
+      "essential_locks": null
     },
     "G10": {
       "render_tags": [],
@@ -897,7 +1091,8 @@
         "kind": "FRANCHISE_GUEST",
         "status": "active",
         "one_line": ""
-      }
+      },
+      "essential_locks": null
     },
     "G11": {
       "render_tags": [],
@@ -911,7 +1106,8 @@
         "kind": "FRANCHISE_GUEST",
         "status": "active",
         "one_line": ""
-      }
+      },
+      "essential_locks": null
     },
     "hecate": {
       "render_tags": [
@@ -927,7 +1123,8 @@
         "kind": "SO_GUEST",
         "status": "active",
         "one_line": ""
-      }
+      },
+      "essential_locks": null
     },
     "ereshkigal": {
       "render_tags": [
@@ -943,7 +1140,8 @@
         "kind": "SO_GUEST",
         "status": "active",
         "one_line": ""
-      }
+      },
+      "essential_locks": null
     },
     "miramme": {
       "render_tags": [
@@ -959,7 +1157,8 @@
         "kind": "SO_GUEST",
         "status": "active",
         "one_line": ""
-      }
+      },
+      "essential_locks": null
     },
     "eclipse-officiant": {
       "render_tags": [
@@ -975,7 +1174,8 @@
         "kind": "SO_GUEST",
         "status": "active",
         "one_line": ""
-      }
+      },
+      "essential_locks": null
     },
     "haumea": {
       "render_tags": [
@@ -991,7 +1191,8 @@
         "kind": "SO_GUEST",
         "status": "active",
         "one_line": ""
-      }
+      },
+      "essential_locks": null
     },
     "balls": {
       "render_tags": [
@@ -1007,7 +1208,8 @@
         "kind": "SO_GUEST",
         "status": "active",
         "one_line": ""
-      }
+      },
+      "essential_locks": null
     },
     "azy": {
       "render_tags": [
@@ -1023,7 +1225,8 @@
         "kind": "SO_GUEST",
         "status": "active",
         "one_line": ""
-      }
+      },
+      "essential_locks": null
     },
     "cand-t5-29-p25": {
       "render_tags": [
@@ -1040,7 +1243,8 @@
         "kind": "CANDIDATE",
         "status": "passed",
         "one_line": "гаргулья: тиха как архитектура "
-      }
+      },
+      "essential_locks": null
     },
     "cand-t5-29-p26": {
       "render_tags": [
@@ -1057,7 +1261,8 @@
         "kind": "CANDIDATE",
         "status": "passed",
         "one_line": "призрак: вещи, на которые она опирается, не чувствуют её веса"
-      }
+      },
+      "essential_locks": null
     },
     "cand-t5-29-p27": {
       "render_tags": [
@@ -1075,7 +1280,8 @@
         "kind": "CANDIDATE",
         "status": "passed",
         "one_line": "дуллахан: голову ставит на полку ради лучшего угла на книгу; переодевается по частям"
-      }
+      },
+      "essential_locks": null
     },
     "cand-t5-29-p28": {
       "render_tags": [
@@ -1092,7 +1298,8 @@
         "kind": "CANDIDATE",
         "status": "passed",
         "one_line": "голем: помнит всё "
-      }
+      },
+      "essential_locks": null
     },
     "cand-t5-29-p29": {
       "render_tags": [
@@ -1109,7 +1316,8 @@
         "kind": "CANDIDATE",
         "status": "passed",
         "one_line": "арахна: запасные руки вяжут, пока основные заняты "
-      }
+      },
+      "essential_locks": null
     },
     "cand-t5-29-p30": {
       "render_tags": [
@@ -1126,7 +1334,8 @@
         "kind": "CANDIDATE",
         "status": "passed",
         "one_line": "слизь: то, что она держит, на сантиметр в неё "
-      }
+      },
+      "essential_locks": null
     },
     "cand-t5-29-p31": {
       "render_tags": [
@@ -1143,7 +1352,8 @@
         "kind": "CANDIDATE",
         "status": "passed",
         "one_line": "грибница: выпускает облако светящихся спор, когда смеётся по-настоящему"
-      }
+      },
+      "essential_locks": null
     },
     "cand-t5-29-p32": {
       "render_tags": [
@@ -1160,7 +1370,8 @@
         "kind": "CANDIDATE",
         "status": "promoted",
         "one_line": "тень: её тень приходит раньше неё "
-      }
+      },
+      "essential_locks": null
     },
     "cand-t5-29-p33": {
       "render_tags": [
@@ -1177,7 +1388,8 @@
         "kind": "CANDIDATE",
         "status": "passed",
         "one_line": "девятихвостка: девять хвостов считают настроения "
-      }
+      },
+      "essential_locks": null
     },
     "cand-t5-30-p25": {
       "render_tags": [
@@ -1194,7 +1406,8 @@
         "kind": "CANDIDATE",
         "status": "trial",
         "one_line": "кукла: держит позы на полсекунды дольше — привычка витринной полки"
-      }
+      },
+      "essential_locks": null
     },
     "cand-t5-30-p26": {
       "render_tags": [
@@ -1211,7 +1424,8 @@
         "kind": "CANDIDATE",
         "status": "trial",
         "one_line": "мотылёк: дрейфует к теплу посреди фразы"
-      }
+      },
+      "essential_locks": null
     },
     "cand-t5-30-p27": {
       "render_tags": [
@@ -1228,7 +1442,8 @@
         "kind": "CANDIDATE",
         "status": "trial",
         "one_line": "они: рожки стучат по косяку дважды — на удачу"
-      }
+      },
+      "essential_locks": null
     },
     "cand-t5-30-p28": {
       "render_tags": [
@@ -1245,7 +1460,8 @@
         "kind": "CANDIDATE",
         "status": "trial",
         "one_line": "пчела: довольное жужжание при достаточном тепле"
-      }
+      },
+      "essential_locks": null
     },
     "cand-t5-30-p29": {
       "render_tags": [
@@ -1262,7 +1478,8 @@
         "kind": "CANDIDATE",
         "status": "trial",
         "one_line": "коровка: хвост-флик считает терпение"
-      }
+      },
+      "essential_locks": null
     },
     "cand-t5-30-p30": {
       "render_tags": [
@@ -1279,7 +1496,8 @@
         "kind": "CANDIDATE",
         "status": "trial",
         "one_line": "цветочная: поворачивается за солнцем — всё растение помнит"
-      }
+      },
+      "essential_locks": null
     },
     "cand-t5-30-p31": {
       "render_tags": [
@@ -1296,7 +1514,8 @@
         "kind": "CANDIDATE",
         "status": "trial",
         "one_line": "акула: слишком много зубов в улыбке победы"
-      }
+      },
+      "essential_locks": null
     },
     "cand-t5-30-p32": {
       "render_tags": [
@@ -1313,7 +1532,8 @@
         "kind": "CANDIDATE",
         "status": "trial",
         "one_line": "скунсиха: выигрывает конфликт фактом существования"
-      }
+      },
+      "essential_locks": null
     },
     "cand-t5-30-p33": {
       "render_tags": [
@@ -1330,7 +1550,8 @@
         "kind": "CANDIDATE",
         "status": "trial",
         "one_line": "фенек: уши вентилируют жар — видимый румянец"
-      }
+      },
+      "essential_locks": null
     },
     "cand-t5-32-p25": {
       "render_tags": [
@@ -1347,7 +1568,8 @@
         "kind": "CANDIDATE",
         "status": "passed",
         "one_line": "эльфийка: кончики ушей розовеют, когда её ловят"
-      }
+      },
+      "essential_locks": null
     },
     "cand-t5-32-p26": {
       "render_tags": [
@@ -1364,7 +1586,8 @@
         "kind": "CANDIDATE",
         "status": "passed",
         "one_line": "марионетка: нити провисают, когда она доверяет"
-      }
+      },
+      "essential_locks": null
     },
     "cand-t5-32-p27": {
       "render_tags": [
@@ -1381,7 +1604,8 @@
         "kind": "CANDIDATE",
         "status": "pending",
         "one_line": "рогатая: наклон головы читается чужим как угроза"
-      }
+      },
+      "essential_locks": null
     },
     "cand-t5-32-p28": {
       "render_tags": [
@@ -1398,7 +1622,8 @@
         "kind": "CANDIDATE",
         "status": "passed",
         "one_line": "змея: моргает одним медленным вертикальным ходом"
-      }
+      },
+      "essential_locks": null
     },
     "cand-t5-32-p29": {
       "render_tags": [
@@ -1415,7 +1640,8 @@
         "kind": "CANDIDATE",
         "status": "promoted",
         "one_line": "ведьма: огонь тянется к ней при входе — углёк-фамильяр"
-      }
+      },
+      "essential_locks": null
     },
     "cand-t5-32-p30": {
       "render_tags": [
@@ -1432,7 +1658,8 @@
         "kind": "CANDIDATE",
         "status": "pending",
         "one_line": "затменница: корона-глаза гаснут в помещении"
-      }
+      },
+      "essential_locks": null
     },
     "cand-t5-32-p31": {
       "render_tags": [
@@ -1449,7 +1676,8 @@
         "kind": "CANDIDATE",
         "status": "pending",
         "one_line": "крольчиха: простукивает лапой дважды, когда рада"
-      }
+      },
+      "essential_locks": null
     },
     "cand-t5-32-p32": {
       "render_tags": [
@@ -1466,7 +1694,8 @@
         "kind": "CANDIDATE",
         "status": "pending",
         "one_line": "енотиха: всё моет перед едой — этикет или инстинкт"
-      }
+      },
+      "essential_locks": null
     },
     "cand-t5-32-p33": {
       "render_tags": [
@@ -1483,7 +1712,8 @@
         "kind": "CANDIDATE",
         "status": "pending",
         "one_line": "суккуб: хвост обвивает ножку стула, когда она занята"
-      }
+      },
+      "essential_locks": null
     },
     "cand-t5-33-p10": {
       "render_tags": [
@@ -1499,7 +1729,8 @@
         "kind": "CANDIDATE",
         "status": "pending",
         "one_line": "оленехвостая: сеновал-арка, вид сверху в прогиб спины"
-      }
+      },
+      "essential_locks": null
     },
     "cand-t5-33-p17": {
       "render_tags": [
@@ -1515,7 +1746,8 @@
         "kind": "CANDIDATE",
         "status": "passed",
         "one_line": "рысья: headboard-brace, вес на ладонях у головы доски"
-      }
+      },
+      "essential_locks": null
     },
     "cand-t5-33-p19": {
       "render_tags": [
@@ -1531,7 +1763,8 @@
         "kind": "CANDIDATE",
         "status": "pending",
         "one_line": "манэки-нэко: tailfan-kneel у храмовой лавки, колокольчик"
-      }
+      },
+      "essential_locks": null
     },
     "cand-t5-33-p25": {
       "render_tags": [
@@ -1547,7 +1780,8 @@
         "kind": "CANDIDATE",
         "status": "passed",
         "one_line": "мотыльки: latch у пирса, каустический свет сквозь пыльцу крыльев"
-      }
+      },
+      "essential_locks": null
     },
     "cand-t5-33-p26": {
       "render_tags": [
@@ -1563,7 +1797,8 @@
         "kind": "CANDIDATE",
         "status": "passed",
         "one_line": "они: клетка-качели, несимметричный вес + вещь-механика"
-      }
+      },
+      "essential_locks": null
     },
     "cand-t5-33-p27": {
       "render_tags": [
@@ -1579,7 +1814,8 @@
         "kind": "CANDIDATE",
         "status": "passed",
         "one_line": "девятихвостки: groom-mid, вылиз на пол-движении; АВАРИЯ-НОСИТЕЛЬ: в кадре трое — автору зашло («охуенно»)"
-      }
+      },
+      "essential_locks": null
     },
     "cand-t5-33-p28": {
       "render_tags": [
@@ -1595,7 +1831,8 @@
         "kind": "CANDIDATE",
         "status": "pending",
         "one_line": "арахна: plate-shift у потолка, хитиновая рука-хвата; рендер подтверждён (панцирь, спицы-ткачество, звёзды-шпильки)"
-      }
+      },
+      "essential_locks": null
     },
     "cand-t5-33-p29": {
       "render_tags": [
@@ -1611,7 +1848,8 @@
         "kind": "CANDIDATE",
         "status": "pending",
         "one_line": "цветочницы: ribbed-bloom, тычинка-ребро под весом"
-      }
+      },
+      "essential_locks": null
     },
     "cand-t5-33-p30": {
       "render_tags": [
@@ -1627,7 +1865,8 @@
         "kind": "CANDIDATE",
         "status": "pending",
         "one_line": "коза: shelf-frame, полка рамит заявку"
-      }
+      },
+      "essential_locks": null
     },
     "cand-t5-33-p31": {
       "render_tags": [
@@ -1643,7 +1882,8 @@
         "kind": "CANDIDATE",
         "status": "pending",
         "one_line": "снежная барсиха: tail-wet, мокрый хвост при сухом верхе"
-      }
+      },
+      "essential_locks": null
     },
     "cand-t5-33-p32": {
       "render_tags": [
@@ -1659,7 +1899,8 @@
         "kind": "CANDIDATE",
         "status": "pending",
         "one_line": "курильщица: ember-relief, рельеф бугорков через дым-вторую-кожу"
-      }
+      },
+      "essential_locks": null
     },
     "cand-t5-33-p33": {
       "render_tags": [
@@ -1675,7 +1916,8 @@
         "kind": "CANDIDATE",
         "status": "pending",
         "one_line": "дуллаханка: lace-seam-mirror, голова на полке держит взгляд-вектор"
-      }
+      },
+      "essential_locks": null
     },
     "cand-t5-34-p25": {
       "render_tags": [
@@ -1692,7 +1934,8 @@
         "kind": "CANDIDATE",
         "status": "passed",
         "one_line": "они: именованный crotch-тест — колени врозь, всё одето, закон crotchFocus"
-      }
+      },
+      "essential_locks": null
     },
     "cand-t5-34-p26": {
       "render_tags": [
@@ -1709,7 +1952,8 @@
         "kind": "CANDIDATE",
         "status": "passed",
         "one_line": "рысья: кромка подола на грани опрокидывания — апекс ведёт наклон"
-      }
+      },
+      "essential_locks": null
     },
     "cand-t5-34-p27": {
       "render_tags": [
@@ -1727,7 +1971,8 @@
         "kind": "CANDIDATE",
         "status": "passed",
         "one_line": "арлекин-конторшн: сгибается в узел, не теряя осанки; лента никогда не касается пола; слеза нарисована, а не заплакана"
-      }
+      },
+      "essential_locks": null
     },
     "cand-t5-34-p28": {
       "render_tags": [
@@ -1744,7 +1989,8 @@
         "kind": "CANDIDATE",
         "status": "passed",
         "one_line": "марионетка: подвес на собственных струнах — спред против прикрытия, лег-лайн держит"
-      }
+      },
+      "essential_locks": null
     },
     "cand-t5-34-p29": {
       "render_tags": [
@@ -1761,7 +2007,8 @@
         "kind": "CANDIDATE",
         "status": "passed",
         "one_line": "змея: намотка на шест до потолка — тень шва держит печать, свет вне зоны"
-      }
+      },
+      "essential_locks": null
     },
     "cand-t5-34-p30": {
       "render_tags": [
@@ -1778,7 +2025,8 @@
         "kind": "CANDIDATE",
         "status": "passed",
         "one_line": "эльфийка: подол зажат обеими пятками — колени врозь, зеркало честно удваивает"
-      }
+      },
+      "essential_locks": null
     },
     "cand-t5-37-p25": {
       "render_tags": [
@@ -1795,7 +2043,8 @@
         "kind": "CANDIDATE",
         "status": "pending",
         "one_line": "нефилим: нимб мерцает от брани — честный детектор (над подсвечным стеллажом мерцает в такт проклятиям), тейп-канон Закон 1"
-      }
+      },
+      "essential_locks": null
     },
     "cand-t5-37-p26": {
       "render_tags": [
@@ -1812,7 +2061,8 @@
         "kind": "CANDIDATE",
         "status": "pending",
         "one_line": "гаргулья: неподвижна как архитектура — ровно до момента; каменные швы теплеют под светом, андербуб на подтяге коробки миссалов"
-      }
+      },
+      "essential_locks": null
     },
     "cand-t5-37-p27": {
       "render_tags": [
@@ -1829,7 +2079,8 @@
         "kind": "CANDIDATE",
         "status": "pending",
         "one_line": "ладанная: тело ниже пояса — дым-лента, комната дышит ей; марля-футболка на контровом читает дважды"
-      }
+      },
+      "essential_locks": null
     },
     "cand-t5-37-p28": {
       "render_tags": [
@@ -1846,7 +2097,8 @@
         "kind": "CANDIDATE",
         "status": "pending",
         "one_line": "смех-стекло: розетка витража треснула красивее оригинала — смех редкий, нарочный; сайтлайн Закон 2 в оссуарии"
-      }
+      },
+      "essential_locks": null
     },
     "cand-t5-37-p29": {
       "render_tags": [
@@ -1863,7 +2115,8 @@
         "kind": "CANDIDATE",
         "status": "pending",
         "one_line": "угловая: чешуйчатые пятна гаснут и загораются настроением — медленный румянец угольков; юбка-вспышка на пол-секунды"
-      }
+      },
+      "essential_locks": null
     },
     "b01": {
       "render_tags": [],
@@ -1917,7 +2170,8 @@
         "kind": "BOT",
         "status": "active",
         "one_line": "BOT-DOC thread5/bot-forge/bots/B-01-mora/BOT-DOC.md"
-      }
+      },
+      "essential_locks": null
     },
     "b03": {
       "render_tags": [],
@@ -1931,7 +2185,8 @@
         "kind": "BOT",
         "status": "active",
         "one_line": "BOT-DOC thread5/bot-forge/bots/B-03-niko/BOT-DOC.md"
-      }
+      },
+      "essential_locks": null
     },
     "b04": {
       "render_tags": [],
@@ -1945,7 +2200,8 @@
         "kind": "BOT",
         "status": "active",
         "one_line": "BOT-DOC thread5/bot-forge/bots/B-04-mona/BOT-DOC.md"
-      }
+      },
+      "essential_locks": null
     },
     "b05": {
       "render_tags": [],
@@ -1959,7 +2215,8 @@
         "kind": "BOT",
         "status": "active",
         "one_line": "BOT-DOC thread5/bot-forge/bots/B-05-agnes/BOT-DOC.md"
-      }
+      },
+      "essential_locks": null
     },
     "b06": {
       "render_tags": [],
@@ -1973,7 +2230,8 @@
         "kind": "BOT",
         "status": "active",
         "one_line": "BOT-DOC thread5/bot-forge/bots/B-06-ophelia/BOT-DOC.md"
-      }
+      },
+      "essential_locks": null
     },
     "b07": {
       "render_tags": [],
@@ -1987,7 +2245,8 @@
         "kind": "BOT",
         "status": "active",
         "one_line": "BOT-DOC thread5/bot-forge/bots/B-07-sylvaine/BOT-DOC.md"
-      }
+      },
+      "essential_locks": null
     },
     "b08": {
       "render_tags": [],
@@ -2001,7 +2260,8 @@
         "kind": "BOT",
         "status": "active",
         "one_line": "BOT-DOC thread5/bot-forge/bots/B-08-sable/BOT-DOC.md"
-      }
+      },
+      "essential_locks": null
     },
     "b09": {
       "render_tags": [],
@@ -2015,7 +2275,8 @@
         "kind": "BOT",
         "status": "active",
         "one_line": "BOT-DOC thread5/bot-forge/bots/B-09-wick/BOT-DOC.md"
-      }
+      },
+      "essential_locks": null
     },
     "b10": {
       "render_tags": [],
@@ -2029,7 +2290,8 @@
         "kind": "BOT",
         "status": "active",
         "one_line": "BOT-DOC thread5/bot-forge/bots/B-10-ana/BOT-DOC.md"
-      }
+      },
+      "essential_locks": null
     },
     "b11": {
       "render_tags": [],
@@ -2043,7 +2305,8 @@
         "kind": "BOT",
         "status": "active",
         "one_line": "BOT-DOC thread5/bot-forge/bots/B-11-doe/BOT-DOC.md"
-      }
+      },
+      "essential_locks": null
     },
     "b02": {
       "render_tags": [],
@@ -2057,7 +2320,8 @@
         "kind": "BOT",
         "status": "archive",
         "one_line": "BOT-DOC thread5/bot-forge/_archive/B-02-rook/BOT-DOC.md"
-      }
+      },
+      "essential_locks": null
     }
   }
 }

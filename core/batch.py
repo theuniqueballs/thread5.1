@@ -5,6 +5,13 @@ QUALITY (гейты + квитанция) → RENDER LIST → VERDICT CAPTURE.
 
 Стандарт 33 = 21 MAIN + 3 OC_CANON + 9 EXP — свят (инвариант).
 Контракт читают гейты — «гейт проверяет контракт, а не пересказ писца».
+
+FROZEN (post-flight 2026-12-06, приказ по T5-42): замороженная партия
+НЕ пересобирается и не переписывается. build() для замороженной партии
+работает в режиме verify-only: всё считается в памяти, сверяется с
+диском байт-в-байт (receipt — кроме даты), файлы не трогаются.
+Расхождение = кто-то изменил контракт или гейты — это громкий FAIL,
+а не тихая перезапись истории.
 """
 from __future__ import annotations
 
@@ -22,6 +29,15 @@ from . import visual as vv
 ROOT = Path(__file__).resolve().parent.parent
 BATCHES = ROOT / "batches"
 
+# Замороженные партии: пост-флайт приказ 2026-12-06 по T5-42 — партия
+# получилась удачной по общему визуальному результату, несмотря на
+# дефекты; дефекты задокументированы политикой, никакой пересборки
+# задним числом.
+FROZEN = {
+    "T5-42-beta": ("post-flight freeze 2026-12-06: рендеры и вердикты автора — "
+                   "история; состав MAIN и компактизация — задокументированные "
+                   "дефекты против новой политики, не повод для пересборки"),
+}
 FIELD_TITLES = {
     "quality": "качество", "subject": "субъект", "identity": "идентичность",
     "body": "тело", "wardrobe": "одежда", "weave": "клеймо (1:1)",
@@ -31,7 +47,11 @@ FIELD_TITLES = {
 
 
 def build(batch_id: str) -> dict:
-    """Собрать партию из контракта: T5-NN.md + concepts.md + gate-report.md."""
+    """Собрать партию из контракта: T5-NN.md + concepts.md + gate-report.md.
+
+    Замороженная партия (FROZEN) — verify-only: артефакты пересчитываются
+    в памяти и сверяются с диском; НИ ОДИН файл партии не переписывается.
+    """
     bdir = BATCHES / batch_id
     contract = json.loads((bdir / "contract.json").read_text(encoding="utf-8"))
     chars = cc.load_core()
@@ -71,10 +91,12 @@ def build(batch_id: str) -> dict:
             hits.append(f"{c['id']}: поза {r['pose_ref']} в окне ротации")
     gates["fail"] += hits
 
-    # --- артефакты
-    (bdir / "T5-42.md").write_text(render_batch_md(contract, gates), encoding="utf-8")
-    (bdir / "concepts.md").write_text(cn.render_concepts_md(contract), encoding="utf-8")
-    (bdir / "gate-report.md").write_text(render_gate_report(contract, gates), encoding="utf-8")
+    # --- артефакты: запись или (для замороженных) сверка без записи
+    artifacts = {
+        "T5-42.md": render_batch_md(contract, gates),
+        "concepts.md": cn.render_concepts_md(contract),
+        "gate-report.md": render_gate_report(contract, gates),
+    }
     receipt = {
         "batch": contract["batch_id"], "date": date.today().isoformat(),
         "fail": len(gates["fail"]), "warn": len(gates["warn"]),
@@ -82,10 +104,46 @@ def build(batch_id: str) -> dict:
             json.dumps(contract, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:16],
         "verdict": "PASS" if not gates["fail"] else "FAIL",
     }
+    if batch_id in FROZEN:
+        return _verify_frozen(batch_id, bdir, artifacts, receipt, gates)
+    for name, text in artifacts.items():
+        (bdir / name).write_text(text, encoding="utf-8")
     (bdir / "receipt.json").write_text(
         json.dumps(receipt, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8", newline="\n")
     return {"receipt": receipt, "gates": gates}
+
+
+def _verify_frozen(batch_id: str, bdir: Path, artifacts: dict,
+                   receipt: dict, gates: dict) -> dict:
+    """Verify-only для замороженной партии: сверка с диском, записи нет.
+
+    T5-42.md / concepts.md / gate-report.md — байт-в-байт; receipt — по
+    стабильным полям (batch/fail/warn/sha256/verdict; дата — летучее поле
+    и не сравнивается). Расхождение — громкий FAIL: кто-то изменил
+    контракт или гейты замороженной партии.
+    """
+    problems: list[str] = []
+    for name, text in artifacts.items():
+        disk = (bdir / name).read_text(encoding="utf-8") if (bdir / name).exists() else None
+        if disk != text:
+            problems.append(
+                f"{batch_id}/{name}: пересчёт не совпал с замороженным файлом "
+                "(контракт или гейты изменились?) — перезапись запрещена")
+    disk_receipt = json.loads((bdir / "receipt.json").read_text(encoding="utf-8"))
+    for field in ("batch", "fail", "warn", "sha256", "verdict"):
+        if disk_receipt.get(field) != receipt[field]:
+            problems.append(
+                f"{batch_id}/receipt.json: поле {field}: диск «{disk_receipt.get(field)}» "
+                f"≠ пересчёт «{receipt[field]}» — замороженная квитанция разошлась")
+    if problems:
+        raise RuntimeError(
+            "FROZEN «" + batch_id + "» не воспроизводится: "
+            + "; ".join(problems)
+            + ". Перезапись замороженной партии запрещена (post-flight 2026-12-06)."
+            + FROZEN.get(batch_id, ""))
+    return {"receipt": disk_receipt, "gates": gates, "frozen": True,
+            "frozen_reason": FROZEN[batch_id]}
 
 
 # ------------------------------------------------------------- T5-NN.md

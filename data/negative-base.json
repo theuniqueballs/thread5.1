@@ -386,5 +386,25 @@
     ],
     "reason": "тематические гарды слота: противоречат носителю/теме кадра"
   },
-  "conflict_gate": "POS-поля × гарды × THEME-SPEC: гард с истинным condition НЕ попадает в NEG; сигнал гарда, найденный в POS — FAIL конфликта"
+  "conflict_gate": "POS-поля × гарды × THEME-SPEC: гард с истинным condition НЕ попадает в NEG; сигнал гарда, найденный в POS — FAIL конфликта",
+  "scene_light_guards": {
+    "born": "2026-12-06, post-flight T5-42 (послерендерные уроки композиции)",
+    "law": "Условные гарды количества источников света конкретной сцены — НЕ глобальный запрет источников света. Активирует композитор слота, когда концепция требует ОДИН источник: POS прямо указывает одиночный источник («one wall torch only»), NEG получает группу гардов против спавна дубликатов (прецедент T5-31 спавн связок, H-dd-waxclaim).",
+    "single_source_pos": {
+      "torch": "one wall torch only",
+      "candle": "one candle only",
+      "lamp": "one lamp only",
+      "lantern": "one lantern only"
+    },
+    "guards": [
+      "extra torches",
+      "extra candles",
+      "lamps",
+      "lanterns",
+      "chandeliers",
+      "duplicate light fixtures",
+      "floating light sources"
+    ],
+    "note": "Свет описывается как освещение (light/lighting), а не добавлением нескольких светящихся предметов. Проверять конфликт POS×NEG×THEME: одиночный источник в POS не должен гаситься собственным гардом."
+  }
 }

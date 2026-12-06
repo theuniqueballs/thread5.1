@@ -73,6 +73,9 @@ def cmd_signals(batch: str) -> int:
 def cmd_build(batch: str) -> int:
     res = cb.build(batch)
     r, g = res["receipt"], res["gates"]
+    if res.get("frozen"):
+        print(f"FROZEN · {batch}: партия заморожена (post-flight 2026-12-06) — "
+              "verify-only, файлы не перезаписаны; пересчёт совпал с диском")
     print(f"{r['batch']}: {r['verdict']} · FAIL {r['fail']} · WARN {r['warn']} · sha {r['sha256']}")
     for f in g["fail"][:20]:
         print("  FAIL:", f)
@@ -86,8 +89,45 @@ def cmd_build(batch: str) -> int:
 
 
 def cmd_lab(batch: str) -> int:
-    p = lab.write_verdict_template(batch)
+    try:
+        p = lab.write_verdict_template(batch)
+    except RuntimeError as e:
+        print(f"ВЕРДИКТЫ НЕ ТРОНУТЫ: {e}")
+        return 1
     print(f"шаблон вердиктов: {p.relative_to(ROOT)}")
+    return 0
+
+
+def cmd_policy() -> int:
+    """Политика состава (post-flight T5-42) + предложение тройки OC CANON."""
+    from core import policy as cp
+    pol = cp.load()
+    print(json.dumps(pol["standard"], ensure_ascii=False))
+    print("MAIN:", pol["main"]["source_description"])
+    print("БАН:", pol["main"]["ban_reason"])
+    print("OC CANON:", pol["oc_canon"]["if_author_silent_rule"])
+    print("EXP:", pol["exp"]["whole_canon_dump_ban"])
+    prop = cp.propose_oc_trio()
+    print("ПРЕДЛОЖЕНИЕ ТРОЙКИ (решает автор):",
+          json.dumps(prop["proposal"], ensure_ascii=False))
+    return 0
+
+
+def cmd_locks(cid: str | None = None) -> int:
+    """Essential appearance locks персонажа(ей)."""
+    from core import characters as ccmod
+    ids = [cid] if cid else sorted(ccmod._locks_data())
+    for i in ids:
+        lk = ccmod.appearance_locks(i)
+        if not lk:
+            print(f"{i}: без locks")
+            continue
+        print(f"{i} ({lk.get('name')}): критический лок — {lk.get('critical_lock')}")
+        for u in lk["identity_units"]:
+            print(f"  identity: {u}")
+        for u in lk["body_units"]:
+            print(f"  body: {u}")
+        print("  NEG:", ", ".join(lk["neg_guards"]))
     return 0
 
 
@@ -107,12 +147,16 @@ def main() -> int:
     p_bld = sub.add_parser("build"); p_bld.add_argument("batch")
     p_lab = sub.add_parser("lab"); p_lab.add_argument("batch")
     sub.add_parser("fund")
+    sub.add_parser("policy")
+    p_lk = sub.add_parser("locks"); p_lk.add_argument("cid", nargs="?")
     args = ap.parse_args()
     return {
         "migrate": cmd_migrate, "validate": cmd_validate,
         "characters": cmd_characters, "signals": cmd_signals,
         "build": cmd_build, "lab": cmd_lab, "fund": cmd_fund,
-    }[args.cmd](*( [args.batch] if hasattr(args, "batch") else [] ))
+        "policy": cmd_policy, "locks": cmd_locks,
+    }[args.cmd](*( [args.batch] if hasattr(args, "batch") else
+                    ([args.cid] if hasattr(args, "cid") else []) ))
 
 
 if __name__ == "__main__":

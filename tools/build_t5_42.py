@@ -6,6 +6,18 @@ EXECUTION MODE §4: первый реальный результат — пол�
 Тема: DUNGEON DUNGEON · режим CLOCK · целевой стиль R+ VOLT.
 Состав: 21 MAIN + 3 OC CANON + 9 EXP = 33.
 
+FROZEN (post-flight 2026-12-06): партия T5-42 заморожена приказом автора
+после рендеров — этот скрипт БОЛЬШЕ НЕ ПИШЕТ batches/T5-42-beta/contract.json.
+Он остаётся справочником авторинга и носителем фиксов пост-флайта:
+  · compact(protect=...) — компактизация не обрезает обязательные признаки
+    внешности (essential appearance locks) — цветовые переходы и подписи
+    конечностей сохраняются ЦЕЛИКОМ;
+  · oc_identity/oc_body — для персонажа с locks юниты идут ДОСЛОВНО из
+    data/appearance-locks.json (каждый признак — отдельный POS-юнит);
+  · будущие партии: состав MAIN — из визуального фонда, не из активных
+    OC CANON (data/cast-policy.json, core/policy.py validate_cast); перед
+    сборкой — policy.validate_future_contract (камера×действие и др.).
+
 Weave: legacy Y-карты — дословно из фонда (клеймо 1:1, вычитается в рантайме);
 новые рецепты — авторские тексты в пустых направлениях фонда (A09/A13/A14/F4/F5…).
 Каждая концепция: ситуация-глагол + драм-бит + носитель-семья + клетка D×A×F.
@@ -82,14 +94,36 @@ _STRIP_TAIL = {"into", "with", "at", "the", "of", "in", "on", "to", "a", "an",
                "turning", "reading", "worn", "held", "caught", "long"}
 
 
-def compact(tags, limit=7):
+def compact(tags, limit=7, protect=()):
     """Компактизация канон-тега: провенанс в скобках вырезается, хвост после
     тире срезается, предел limit слов; висячие предлоги/обрывки и неполные
-    запятые-сегменты обрубаются (полный тег — в ядре)."""
+    запятые-сегменты обрубаются (полный тег — в ядре).
+
+    protect (post-flight T5-42): фразы, которые НЕЛЬЗЯ обрезать —
+    обязательные признаки внешности (essential appearance locks).
+    Юнит, содержащий защищённую фразу, выпускает её ОТДЕЛЬНЫМ POS-юнитом
+    дословно (цветовые переходы сохраняются целиком), остаток юнита
+    компактизируется как обычно. Хвост после тире не срезается, если
+    задевает защищённую фразу.
+    """
+    protect = [p for p in protect if p]
     out = []
     for t in tags:
+        hit = next((p for p in protect if p.lower() in t.lower()), None)
+        if hit:
+            # обязательный признак — отдельным юнитом, ДОСЛОВНО и ЦЕЛИКОМ
+            out.append(hit)
+            # остаток — обычная компактизация (без защищённой фразы)
+            rest = re.sub(re.escape(hit), " ", t, flags=re.I)
+            rest = re.sub(r"\s{2,}", " ", rest).strip(" ,;")
+            rest_words = rest.split()
+            if len(rest_words) >= 3:  # обрывки короче трёх слов — мусор
+                out.extend(compact([rest], limit))
+            continue
         t = re.sub(r"\([^)]*\)", " ", t)
-        t = t.split("—")[0]
+        # хвост после тире срезается, только если не задевает защищённую фразу
+        if "—" in t and not any(p.lower() in t.split("—", 1)[1].lower() for p in protect):
+            t = t.split("—")[0]
         words = [w for w in t.split() if w not in {",", ";", ":"}]
         truncated = len(words) > limit
         words = words[:limit]
@@ -102,14 +136,28 @@ def compact(tags, limit=7):
                 segs.pop()
             phrase = ",".join(segs).strip(", ")
         out.append(phrase)
-    return out
+    return [u for u in out if u]  # пустых юнитов нет: обрывок ≠ юнит
 
 
 def oc_identity(cid):
+    """Identity-юниты POS. Персонаж с essential locks (post-flight T5-42):
+    юниты идут ДОСЛОВНО из data/appearance-locks.json — каждый обязательный
+    признак отдельным юнитом, БЕЗ компактизации (обрезка канона = регрессия).
+    Персонаж без locks — компактизация legacy-тегов как раньше."""
+    locks = cc.appearance_locks(cid)
+    if locks:
+        return list(locks["identity_units"])
     return compact(render_tags(cid)[:3])
 
 
 def oc_body(cid, limit=6):
+    """Body-юниты POS. С locks — дословно (подписи конечностей и расовых
+    признаков не теряются); без locks — компактизация legacy-тегов как
+    раньше (обязательных locks у персонажа нет — protect применяется
+    композитором будущего слота из данных партии)."""
+    locks = cc.appearance_locks(cid)
+    if locks:
+        return list(locks["body_units"])
     return compact(render_tags(cid)[3:], limit)
 
 
@@ -889,6 +937,13 @@ slot("P33", "cand-t5-29-p33", "EXP", "PG-13", "tail-lips-macro",
 # ================================================================= контракт
 
 def main() -> None:
+    if BDIR.name in __import__("core.batch", fromlist=["FROZEN"]).FROZEN:
+        raise SystemExit(
+            "T5-42-beta ЗАМОРОЖЕН (post-flight приказ 2026-12-06): контракт,\n"
+            "слоты, рендеры и вердикты не пересобираются. Скрипт остаётся\n"
+            "справочником авторинга; фиксы пост-флайта (compact(protect),\n"
+            "locks, cast-policy) живут здесь и в core/ — для СЛЕДУЮЩИХ партий.\n"
+            "Проверка замороженной партии без записи: python3 tools/t5.py build T5-42-beta")
     assert len(concepts) == 33, f"концептов {len(concepts)}"
     assert len(slots) == 33, f"слотов {len(slots)}"
     contract = {

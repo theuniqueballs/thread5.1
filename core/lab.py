@@ -57,8 +57,19 @@ def verdict_template(batch_id: str) -> str:
 
 def write_verdict_template(batch_id: str) -> Path:
     p = BATCHES / batch_id / "verdicts.md"
+    if batch_id in _FROZEN():
+        raise RuntimeError(
+            f"{batch_id}: вердикты заморожены (post-flight 2026-12-06) — "
+            "результаты рендеров и вердикты автора не перезаписываются: "
+            + _FROZEN()[batch_id])
     p.write_text(verdict_template(batch_id), encoding="utf-8")
     return p
+
+
+def _FROZEN() -> dict:
+    """Замороженные партии (без циклического импорта core.batch)."""
+    from .batch import FROZEN
+    return FROZEN
 
 
 def anchor_from_verdict(slot_id: str, claim: str, delivered: bool,
