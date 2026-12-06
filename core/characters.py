@@ -38,6 +38,19 @@ def _slug(name: str) -> str:
     return s or "unnamed"
 
 
+def _as_list(v) -> list:
+    """Нормализация списочных полей: одна строка — ОДИН элемент списка,
+    а не массив символов (инцидент Miyu 2026-12-06: строковые
+    signature_marks разворачивались по буквам через tags.extend →
+    render_tags из отдельных букв, ui_card.one_line = «s»).
+    None → []; список/кортеж/множество → без None-элементов; прочее → один элемент."""
+    if v is None:
+        return []
+    if isinstance(v, (list, tuple, set, frozenset)):
+        return [x for x in v if x is not None]
+    return [v]
+
+
 def _read(rel: str) -> dict:
     return json.loads((LEGACY / rel).read_text(encoding="utf-8"))
 
@@ -64,11 +77,11 @@ def _migrate_oc(rec: dict, name: str) -> dict:
             "skin": rec.get("skin"),
             "build": rec.get("body_type"),
             "kin_race": rec.get("race"),
-            "signature_marks": rec.get("signature_marks") or [],
-            "locks": rec.get("appearance_lock") or [],
+            "signature_marks": _as_list(rec.get("signature_marks")),
+            "locks": _as_list(rec.get("appearance_lock")),
             "wardrobe": rec.get("canonical_garment"),
             "wardrobe_policy": rec.get("wardrobe_policy"),
-            "allowed_variations": rec.get("allowed_variations") or [],
+            "allowed_variations": _as_list(rec.get("allowed_variations")),
             "appearance_run": None,
             "canon_run": None,
         },
@@ -403,16 +416,17 @@ def _render_tags(c: dict) -> list[str]:
         return []  # внешность через oc_ref (b10/b11) или BOT-DOC (остальные)
     tags = []
     for f in (a.get("hair"), a.get("eyes"), a.get("skin"), a.get("build"), a.get("kin_race")):
-        if f:
+        if f and f != "—":   # «—» — пустой маркер легаси-реестров, не тег
             tags.append(f)
-    tags.extend(a.get("signature_marks") or [])
+    # строка здесь — ОДИН тег, не буквы (инцидент Miyu)
+    tags.extend(_as_list(a.get("signature_marks")))
     return tags
 
 
 def _ui_card(c: dict) -> dict:
     one = ""
     if c["kind"] == "OC":
-        m = c["appearance"].get("signature_marks") or []
+        m = _as_list(c["appearance"].get("signature_marks"))
         one = m[0] if m else (c["appearance"].get("hair") or "")
     elif c["kind"] == "CANDIDATE":
         one = c["legacy"].get("gimmick") or ""

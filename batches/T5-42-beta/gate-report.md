@@ -1,13 +1,12 @@
 # GATE REPORT — T5-42 (V2 diet, II-08 §3.4)
 
-FAIL: **0** · WARN: **2** (бюджет 60; полный список — здесь, цензуры нет)
+FAIL: **0** · WARN: **0** (бюджет 60; полный список — здесь, цензуры нет)
 
 ## FAIL (HARD)
 - пусто
 
 ## WARN (SOFT, гипотезы до вердикт-статистики)
-- P17 format: строка POS > 400 знаков (469)
-- P29 format: POS-бюджет 223 слов > hard 220
+- пусто
 
 ## REPORT (метрики, не гейтят)
 - драм-биты: 10 — {'quiet-victory': 4, 'small-rebellion': 2, 'waiting': 4, 'caught-in-the-middle': 3, 'expectation-inversion': 4, 'confusion': 2, 'witness-object': 4, 'initiative': 4, 'deal': 4, "master's-error": 2}

@@ -106,7 +106,9 @@
         "skin": "warm light tan",
         "build": "slim elegant body, FAM-B (B3): soft natural-set breasts",
         "kin_race": null,
-        "signature_marks": "sharp triangular anime fangs",
+        "signature_marks": [
+          "sharp triangular anime fangs"
+        ],
         "locks": [],
         "wardrobe": null,
         "wardrobe_policy": null,
@@ -1008,7 +1010,9 @@
           "single drop earring at her right ear (asymmetric)",
           "a single white cotton thread held between her fingers — one bright filament (canonical presentation per PH rewrite; the ring-finger tie from the violet room is the alternate, both allowed)"
         ],
-        "locks": "PH-REWRITE 2026-09-04 — author-validated PromptHero rewrite of her N13 intro; supersedes the N13 'fair porcelain warm rose' skin fix. THIS is the canonical Rue now.",
+        "locks": [
+          "PH-REWRITE 2026-09-04 — author-validated PromptHero rewrite of her N13 intro; supersedes the N13 'fair porcelain warm rose' skin fix. THIS is the canonical Rue now."
+        ],
         "wardrobe": "loose linen shirt + work apron, all stained monochrome violet — the dye-work default (PH rewrite); the shirt pulls smooth across her hips when she leans over the pattern table",
         "wardrobe_policy": null,
         "allowed_variations": [],
@@ -1260,7 +1264,9 @@
           "pince-nez on a fine chain (NRG03) — perched low, the chain a filament of light at the cheek; NRG03 is now Una-locked: do not issue to random girls while she is active",
           "thin pale scar threading the left eyebrow (NRM04) — like a ruled line someone drew and then disputed"
         ],
-        "locks": "PH-REWRITE 2026-09-05 — the author quoted his PH-rewrite of her N15-P10 prompt as the canon reference ('PH Rewritten (сразу)'). Supersedes the P10 POS wording where the two differ. THIS is the canonical Una now (renamed from Vera 2026-09-05 per author directive).",
+        "locks": [
+          "PH-REWRITE 2026-09-05 — the author quoted his PH-rewrite of her N15-P10 prompt as the canon reference ('PH Rewritten (сразу)'). Supersedes the P10 POS wording where the two differ. THIS is the canonical Una now (renamed from Vera 2026-09-05 per author directive)."
+        ],
         "wardrobe": "platinum-pale faille verdict gown (default; pressed, geometric)",
         "wardrobe_policy": null,
         "allowed_variations": [],
@@ -1705,7 +1711,9 @@
           "tiny bat-wing frags at the small of the back (закреплено рендером 2026-11-01; в промпте P31 было shoulder line)",
           "heart-shaped pupils (канон: рендер-подтверждено 2026-11-01)"
         ],
-        "locks": "ЛОК по канону VERBATIM промпта T5-09 P31 + закрепление рендером 2026-11-01 (прецедент Ana/Lucy: канон = рендер): small curved satin-black horns; long wavy pale ash-blonde hair (канон = рендер); slim spade-tail with one chipped tip, spade-tip wine-red (акцент POS P31 отрисовался красным спати); tiny bat-wing frags — в закреплённом рендере сидят на пояснице (small of the back; в POS P31 было shoulder line — с T5-10 ставить small-of-the-back); heart-shaped pupils in wine-red eyes (рендер-подтверждено, не option); warm satin skin; tall curvy build, heavy soft breasts — FAM-A (B5-B7); белый сатиновый слип с выносом бедра (рендер)",
+        "locks": [
+          "ЛОК по канону VERBATIM промпта T5-09 P31 + закрепление рендером 2026-11-01 (прецедент Ana/Lucy: канон = рендер): small curved satin-black horns; long wavy pale ash-blonde hair (канон = рендер); slim spade-tail with one chipped tip, spade-tip wine-red (акцент POS P31 отрисовался красным спати); tiny bat-wing frags — в закреплённом рендере сидят на пояснице (small of the back; в POS P31 было shoulder line — с T5-10 ставить small-of-the-back); heart-shaped pupils in wine-red eyes (рендер-подтверждено, не option); warm satin skin; tall curvy build, heavy soft breasts — FAM-A (B5-B7); белый сатиновый слип с выносом бедра (рендер)"
+        ],
         "wardrobe": null,
         "wardrobe_policy": "signature: tail-slit MANDATORY (раса R37 — платье/юбка с продуманным выходом хвоста, wrap-closures вместо back-zip); деловой шик гроссбуха: tailored slit gown, латунная фурнитура",
         "allowed_variations": [],
@@ -1793,8 +1801,12 @@
         "skin": "gloss porcelain-jointed, seam-lines at elbows/knees, hairline glaze-crack at the temple",
         "build": "slim grown build",
         "kin_race": "R44 Marionette-kin (races.json: doll ball-joints at shoulders, hips and wrists; porcelain-pale skin with satin sheen; tar-black strings от колосника — у Мейне нити СВОИ: из люверсов позвоночника, без кукловода)",
-        "signature_marks": "люверс-петли (metal grommets) вдоль позвоночника — из них поднимаются её собственные нити; суставные точки-щёчки (joint-dot cheeks); волосяная глазурная трещина у виска",
-        "locks": "ЛОК по канону VERBATIM промпта T5-16 P26 + закрепление рендером автора 2026-11-08 (прецедент Ana/Lucy: канон = рендер): gloss porcelain-jointed skin with seam-lines at the elbows and knees; metal grommets along the spine with thin threads rising out of them; joint-dot cheeks; hairline glaze-crack at the temple; violet-black hair in a screwed-high french twist; glass-blue eyes; slim grown build",
+        "signature_marks": [
+          "люверс-петли (metal grommets) вдоль позвоночника — из них поднимаются её собственные нити; суставные точки-щёчки (joint-dot cheeks); волосяная глазурная трещина у виска"
+        ],
+        "locks": [
+          "ЛОК по канону VERBATIM промпта T5-16 P26 + закрепление рендером автора 2026-11-08 (прецедент Ana/Lucy: канон = рендер): gloss porcelain-jointed skin with seam-lines at the elbows and knees; metal grommets along the spine with thin threads rising out of them; joint-dot cheeks; hairline glaze-crack at the temple; violet-black hair in a screwed-high french twist; glass-blue eyes; slim grown build"
+        ],
         "wardrobe": null,
         "wardrobe_policy": "signature: corset-as-threads (шнуровка корсета = вторые нити, повторяет люверсы); сценический репетиционный износ: performance corset and shorts worn rehearsal-soft, striped knee socks — одна подтянута нитью",
         "allowed_variations": [],
@@ -1879,8 +1891,12 @@
         "skin": "flour-pearl glow (chroma-veil), мука на предплечьях как пудра",
         "build": "plush grown build, soft-set breasts",
         "kin_race": "R42 Moon-rabbit-kin (races.json: rabbit ears long-hinged with pink inner; round puff tail; star-dust motes at the heels; sickle-moon glint in the iris — у Лувв серп живёт КЛЕЙМОМ у ключицы и следом на муке)",
-        "signature_marks": "уши-локатор — одно развёрнуто назад; хвост-помпон (powder-puff); серебряный серп-клеймо у ключицы; след-полумесяц на муке пола — место, где прошла её тень",
-        "locks": "ЛОК по канону VERBATIM промпта T5-16 P28 + закрепление рендером автора 2026-11-08: long moon-white rabbit ears with one turned back; powder-puff tail; silver crescent marking at the collarbone; ruby eyes; snow-white hair crowned in braids; flour dust on the forearms; plush grown build, soft-set breasts",
+        "signature_marks": [
+          "уши-локатор — одно развёрнуто назад; хвост-помпон (powder-puff); серебряный серп-клеймо у ключицы; след-полумесяц на муке пола — место, где прошла её тень"
+        ],
+        "locks": [
+          "ЛОК по канону VERBATIM промпта T5-16 P28 + закрепление рендером автора 2026-11-08: long moon-white rabbit ears with one turned back; powder-puff tail; silver crescent marking at the collarbone; ruby eyes; snow-white hair crowned in braids; flour dust on the forearms; plush grown build, soft-set breasts"
+        ],
         "wardrobe": null,
         "wardrobe_policy": "signature: пекарский трикотаж с честным каналом R+: knit tube top flour-dusted at the band (nipples a soft honest press through the knit, nothing underneath), suspender skirt with a flour hem",
         "allowed_variations": [],
@@ -1965,8 +1981,12 @@
         "skin": "teal-shift, pearl-drop freckles, web-frilled ears",
         "build": "curvy grown build",
         "kin_race": "R19 Cecaelia (upper) (races.json: suckered smooth arms from the elbow; mantle-cape at the back; skin reef-warm — у Либе низ переработан каноном слота: ЧЕТЫРЕ нижних щупальца-руки с кольцами присосок держат опору, мантия не ношена — фартук вместо неё)",
-        "signature_marks": "четыре нижних щупальца-руки с кольцами присосок (присоски-пуговицы дублированы на фартуке); перепончатые уши-оборки",
-        "locks": "ЛОК по канону VERBATIM промпта T5-16 P29 + закрепление рендером автора 2026-11-08: four lower tentacle-arms with sucker-rings; teal-shift skin with pearl-drop freckles; web-frilled ears; deep violet hair in paired drill curls; ink-dark eyes; curvy grown build",
+        "signature_marks": [
+          "четыре нижних щупальца-руки с кольцами присосок (присоски-пуговицы дублированы на фартуке); перепончатые уши-оборки"
+        ],
+        "locks": [
+          "ЛОК по канону VERBATIM промпта T5-16 P29 + закрепление рендером автора 2026-11-08: four lower tentacle-arms with sucker-rings; teal-shift skin with pearl-drop freckles; web-frilled ears; deep violet hair in paired drill curls; ink-dark eyes; curvy grown build"
+        ],
         "wardrobe": null,
         "wardrobe_policy": "signature: barista uniform с честной анатомией: tie-collar blouse with barista-rolled sleeves; sucker-button apron hanging honest — фартук пристёгнут присосками, мантия-кейп не ношена (R19-канон уступает фартуку)",
         "allowed_variations": [],
@@ -2055,7 +2075,9 @@
           "pink-soft inner ear fur — ловит первый свет рассвета (R03, рендер-подтверждено P13)",
           "ровные ряды золотой нити, намотанные на правое запястье (ряд не сходит; в кадрах без нити — слабый золотистый блеск-каллюс внутри запястья)"
         ],
-        "locks": "PH-REWRITE 2026-11-13 — PH-промпт автора P13 дословно (ниже) = канон; суперсет над POS T5-19 P13, где расходятся — канон = PH (прецедент Una). ТЕКСТ PH: «A three-quarter medium shot from chest height features a young woman with a supple build, positioned centrally as she interacts with a glowing golden thread. She has honey-blonde hair tied in loose high pigtails, amber fox-patient eyes, and perked fox ears with soft pink inner fur. She wears a tie-front blouse knotted at the sternum over a flowing satin skirt; a slip beneath clings to her skin due to the thread's static charge. Her smoke-grey fox tail acts as a counterweight, balancing her posture as she reels gold thread onto her wrist in tight, even rows. The line of gold thread arrives from a dawn-lit slit in a nearby curtain. The scene is bathed in a warm palette of honey, amber, and dawn-cream, with the golden thread providing a bright accent. The lighting is soft morning light, causing her pigtails to flick slightly. The style is a high-quality 2D anime illustration with a serene, patient mood.»",
+        "locks": [
+          "PH-REWRITE 2026-11-13 — PH-промпт автора P13 дословно (ниже) = канон; суперсет над POS T5-19 P13, где расходятся — канон = PH (прецедент Una). ТЕКСТ PH: «A three-quarter medium shot from chest height features a young woman with a supple build, positioned centrally as she interacts with a glowing golden thread. She has honey-blonde hair tied in loose high pigtails, amber fox-patient eyes, and perked fox ears with soft pink inner fur. She wears a tie-front blouse knotted at the sternum over a flowing satin skirt; a slip beneath clings to her skin due to the thread's static charge. Her smoke-grey fox tail acts as a counterweight, balancing her posture as she reels gold thread onto her wrist in tight, even rows. The line of gold thread arrives from a dawn-lit slit in a nearby curtain. The scene is bathed in a warm palette of honey, amber, and dawn-cream, with the golden thread providing a bright accent. The lighting is soft morning light, causing her pigtails to flick slightly. The style is a high-quality 2D anime illustration with a serene, patient mood.»"
+        ],
         "wardrobe": "tie-front blouse knotted at the sternum over a flowing satin skirt, slip beneath (PH VERBATIM) — утренний регистр: статику несёт подклад, не декор",
         "wardrobe_policy": "signature: завязка блузы на узел у грудины + сатиновая юбка поверх подклада (PH VERBATIM); утренне-домашний регистр — ткань держит статику; хвост R03 не рвёт юбку (tail-hem по реестру: скрытая прореха или хвост поверх ткани)",
         "allowed_variations": [],
@@ -2144,7 +2166,9 @@
           "three blush-pink gill-plumes each side of the head — розовеют ярче под весом (расовый закон gill-plumes flush with load; NEG: gills on neck sides — жабры живут на ГОЛОВЕ)",
           "feathered tail-fin low за спиной — держит баланс посадки"
         ],
-        "locks": "ЛОК по канону VERBATIM промпта T5-21 P30 + вербатим-вердикт 2026-11-13 (прецедент Meine/Luvv/Liebe: канон = рендер): turquoise hair in dripping falls (HS46 Dripping Aquamarine Fall); three blush-pink gill-plumes each side of the head; water-pale skin with a pearl cast; feathered tail-fin low; pearl-blue eyes; young gentle build.",
+        "locks": [
+          "ЛОК по канону VERBATIM промпта T5-21 P30 + вербатим-вердикт 2026-11-13 (прецедент Meine/Luvv/Liebe: канон = рендер): turquoise hair in dripping falls (HS46 Dripping Aquamarine Fall); three blush-pink gill-plumes each side of the head; water-pale skin with a pearl cast; feathered tail-fin low; pearl-blue eyes; young gentle build."
+        ],
         "wardrobe": "long black dress with one thigh-slit (CL-DR-08, канон-рендер P30) — тяжёлая ткань зажимается посадкой честно; жабры открыты (волосы не прячут)",
         "wardrobe_policy": "signature: длинное чёрное платье с одним разрезом (CL-DR-08) — посадка зажимает ткань честно; жабры-пёрышки открыты и розовеют по весу; хвост-плавник низко за спиной",
         "allowed_variations": [],
@@ -2237,7 +2261,9 @@
           "pink round glasses — розовые круглые очки: витринная рамка взгляда (канон-приказ 2026-12-05: «я давно хотел и забыл»)",
           "heart-shaped earrings — серьги-сердечки: пара сердец под жвачными кудрями-дрелями (тот же приказ)"
         ],
-        "locks": "ЛОК по канону VERBATIM промпта T5-22 P16 + вербатим-вердикт 2026-11-14 (прецедент Meine/Luvv/Liebe/Ruuj: канон = рендер): bubblegum-pink hair in paired drill curls (HS23 Drill Curls, Paired); candy-red eyes; peach-cream skin; young slight build, pink round glasses, small heart-shaped earrings (канон-приказ 2026-12-05, вербатим: «Возьми Dove на щупальца. Еще прикол, добавишь ей в промпт и в ОС канон - розовые очки и серьги-сердечки, я давно хотел и забыл»)",
+        "locks": [
+          "ЛОК по канону VERBATIM промпта T5-22 P16 + вербатим-вердикт 2026-11-14 (прецедент Meine/Luvv/Liebe/Ruuj: канон = рендер): bubblegum-pink hair in paired drill curls (HS23 Drill Curls, Paired); candy-red eyes; peach-cream skin; young slight build, pink round glasses, small heart-shaped earrings (канон-приказ 2026-12-05, вербатим: «Возьми Dove на щупальца. Еще прикол, добавишь ей в промпт и в ОС канон - розовые очки и серьги-сердечки, я давно хотел и забыл»)"
+        ],
         "wardrobe": "wet-look vinyl top (CL-TS-13) + frayed denim mini (CL-SK-03, канон-рендер P16) — винил натягивается до стеклянного блика ровно там, где наклон тянет; ценник на розовом шнурке — реквизит кадра, не канон.",
         "wardrobe_policy": "signature: wet-look vinyl top (CL-TS-13) + frayed denim mini (CL-SK-03) — винил тянет блик по наклону, шнурок ценника петляет по лодыжке; кудри-дрели всегда открыты (чешутся счётом завитков); поверх канон-вещи гардероб свободен по кодам CL, канон-цвета VERBATIM",
         "allowed_variations": [],
@@ -2332,7 +2358,9 @@
           "nine massive tails fanned behind her like a folding screen — девять хвостов веером-ширмой: закрывают, открывают и держат раму торса; края несут shell-gold dust; веер = счёт кадров, НЕ прятать под плащ/сиденье",
           "silver-tipped fox ears + lacquer-red gaze — серебро кончиков против лака глаз"
         ],
-        "locks": "ЛОК по канону VERBATIM PH-промпта автора (T5-23 P26, вердикт 2026-11-15; прецедент канон = рендер + PH): moon-white skin, plush young build, voluminous 80s-style shell-white hair, silver-tipped fox ears, lacquer-red anime eyes, quiet calm expression, traditional wrap + apron with a nacreous shell-dust sheen, nine massive tails arc behind with shell-gold dust edges.",
+        "locks": [
+          "ЛОК по канону VERBATIM PH-промпта автора (T5-23 P26, вердикт 2026-11-15; прецедент канон = рендер + PH): moon-white skin, plush young build, voluminous 80s-style shell-white hair, silver-tipped fox ears, lacquer-red anime eyes, quiet calm expression, traditional wrap + apron with a nacreous shell-dust sheen, nine massive tails arc behind with shell-gold dust edges."
+        ],
         "wardrobe": "traditional wrap + apron with a nacreous shell-dust sheen — фартук с перламутровой ракушечной пылью поверх традиционного wrap'а (канон-рендер P26: «лунная пыльца оседает на фартуке»); подол прижат весом голеней — честный kneel-settle.",
         "wardrobe_policy": "signature: traditional wrap + apron (nacreous shell-dust sheen) — пыльца оседает на фартуке, хвосты всегда открыты веером (веер = рама торса); подол честно прижимается весом голеней; поверх канон-вещи гардероб свободен по кодам CL, канон-цвета VERBATIM: urushi lacquer-red over lacquer-black, один мокрый блик лака (wet-resin highlight).",
         "allowed_variations": [],
@@ -2423,7 +2451,9 @@
           "white-hot corona ring hovering above her head — корона-кольцо: mirror-grey центр, ember-faint края; держится САМА (hovering — не в руках, не на проводах); ровность кольца = ровность её",
           "micro-fringe ruling the brow line — микрочёлка правит бровь ровно"
         ],
-        "locks": "ЛОК по канону VERBATIM PH-промпта автора (T5-23 P27, вердикт 2026-11-15): eclipse-dusk skin, long straight ash-lilac hair with a micro-fringe that precisely rules her brow line, umbral-purple eyes wide and calm, small nose, small quiet mouth, cardigan jacket sliding off one shoulder with the sleeve caught at the elbow fold, goosebumps across the bare shoulder from the cold draft, white-hot corona ring with a mirror-grey center and ember-faint edges hovering above her head.",
+        "locks": [
+          "ЛОК по канону VERBATIM PH-промпта автора (T5-23 P27, вердикт 2026-11-15): eclipse-dusk skin, long straight ash-lilac hair with a micro-fringe that precisely rules her brow line, umbral-purple eyes wide and calm, small nose, small quiet mouth, cardigan jacket sliding off one shoulder with the sleeve caught at the elbow fold, goosebumps across the bare shoulder from the cold draft, white-hot corona ring with a mirror-grey center and ember-faint edges hovering above her head."
+        ],
         "wardrobe": "cardigan jacket (sliding off one shoulder, sleeve caught at the elbow fold) — кардиган сползает в медленном наклоне, рукав пойман сгибом локтя (канон-рендер P27); гусиная кожа на голом плече от сквозняка открытой двери.",
         "wardrobe_policy": "signature: cardigan jacket sliding off one shoulder — сползание честное (рукав зацеп за сгиб локтя, гусиная кожа от сквозняка); корона всегда над головой и всегда ровно (hovering); канон-цвета VERBATIM: niello-black over engraved-silver lines.",
         "allowed_variations": [],
@@ -2515,7 +2545,9 @@
           "её тень приходит раньше и уходит позже — эскорт у стены (her shadow already waiting at the wall)",
           "star-glow flecks на чёрной коже — созвездие, которое она носит собой"
         ],
-        "locks": "ЛОК по канону VERBATIM PH-промпта автора (T5-29 P32, вердикт 2026-11-22, полный текст — поле ph_prompt_verbatim): depth-black hair in a ghost-layer shag, pale glowing face and silver-grey eyes, black skin with soft star-glow flecks, edges blurring into shade, human face, small high-set chest, slim waist; виниловый плащ просветом, мохер спущен к локтям мягким серым тюком, футболка узлом у рёбер, кружевные перчатки у линии запястий; её тень уже ждёт у стены.",
+        "locks": [
+          "ЛОК по канону VERBATIM PH-промпта автора (T5-29 P32, вердикт 2026-11-22, полный текст — поле ph_prompt_verbatim): depth-black hair in a ghost-layer shag, pale glowing face and silver-grey eyes, black skin with soft star-glow flecks, edges blurring into shade, human face, small high-set chest, slim waist; виниловый плащ просветом, мохер спущен к локтям мягким серым тюком, футболка узлом у рёбер, кружевные перчатки у линии запястий; её тень уже ждёт у стены."
+        ],
         "wardrobe": "clear vinyl raincoat (gloss planes) + oversized mohair pushed to both elbows + slim cotton tee knotted at the ribs + lace elbow gloves — слои дипломатии: прозрачный винил делает её видимой, мохер — мягкий серый тюк у локтей, узел футболки держит линию рёбер (канон-рендер P32, Y9 strap slipped off the shoulder's slope).",
         "wardrobe_policy": "signature: clear vinyl raincoat + mohair at elbows + knotted tee — винил просветом (SHEER-пара), мохер пучком у локтей, узел у рёбер; звёздная пыль кожи видима всегда, когда зона в кадре; канон-цвета VERBATIM: dusk-bind-violet over corridor-stone, seam-light-teal, star-fleck-pale (Dusk Binding, волна 13 «свет подземелья» — trial палитра подтверждена промоцией).",
         "allowed_variations": [],
@@ -2610,7 +2642,9 @@
           "red leather psalter — алый псалтырь в коже под рукой: книга счёта глубины, носимый реквизит-подпись (не джанк: named в POS всегда)",
           "coif + veil frame — монашеская рама лица; вуаль может сниматься в R+ регистре — волны остаются"
         ],
-        "locks": "ЛОК по рендеру T5-32 P29 (инбокс-файл id 7ac52f38af5e; автор-вердикт 2026-11-25): raven-black hair in low finger waves tucked under a black-and-white nun coif and veil, large round smoke-tinted glasses, black crescent moon mark on the forehead, warm light skin, human face, hourglass build, medium breasts; белое облачение с высоким воротом распахнуто у груди и собрано чёрной круглой брошью-полумесяцем, золотая цепь на шее, алый псалтырь в коже под рукой.",
+        "locks": [
+          "ЛОК по рендеру T5-32 P29 (инбокс-файл id 7ac52f38af5e; автор-вердикт 2026-11-25): raven-black hair in low finger waves tucked under a black-and-white nun coif and veil, large round smoke-tinted glasses, black crescent moon mark on the forehead, warm light skin, human face, hourglass build, medium breasts; белое облачение с высоким воротом распахнуто у груди и собрано чёрной круглой брошью-полумесяцем, золотая цепь на шее, алый псалтырь в коже под рукой."
+        ],
         "wardrobe": "black-and-white nun habit (coif + veil + white gown) opened at the chest, gathered by a black crescent brooch + gold chain necklace + red leather psalter — КОМПЛЕКТ ДЛЯ ОС по приказу автора: облачение распахнуто у груди и собрано брошью-полумесяцем (прикрытие = ткань облачения; R+ форма — В44: минимум покрытия + честная линия + вахта-регистр); очки постоянные; псалтырь — реквизит-подпись.",
         "wardrobe_policy": "signature: habit opened at the chest + crescent brooch + round smoke glasses — облачение как комбо-основа (прикрытие = ткань облачения, R+ через распах); вуаль/coif снимаются в R+ — волны и очки остаются всегда; канон-цвета по рендеру: black veil + white coif/gown на тепле красной плитки, золотая цепь, алый псалтырь; палитра клетки (CANARY_SIGNAL) НЕ канон — рендер заменил её тоном часовни.",
         "allowed_variations": [],
@@ -2708,7 +2742,9 @@
           "beaded/bound tips on braids — кончики кос с бисером/завязками: качаются в такт работе",
           "thigh strap with ring hardware — бедренный ремень с кольцами, держит tool-loop: ткачиха всегда при своей нити"
         ],
-        "locks": "ЛОК по канону VERBATIM промпта T5-39 P13 + ЗАКРЕПЛЕНИЕ РЕНДЕРОМ автора (инбокс-файл id 201269f80f84, слот-зрение high; вердикт автора 2026-12-02): black hair in long braids with bound tips (рендер: коса с завязанными кончиками + свободная масса волос у лица), gold anime eyes tracking thread, fair skin, human face, extra chitin arms from the shoulder blades (рендер: хитиновое предплечье с глянцем blue-black specular и янтарной линзой-глинтом на локте), small closed spider eyes at the temples, chitin plating across the shoulder (рендер-лок: сегментная хитиновая пластина на плече/шее — honeycomb-sheen), slender body, small breasts, slim hips, flat stomach, spinneret glint at the small of the back, thigh strap with ring hardware holding the tool-loop, white tube top with a SPIDER EMBLEM printed on the chest (рендер-лок: паучья эмблема на топе), flowing white satin skirt.",
+        "locks": [
+          "ЛОК по канону VERBATIM промпта T5-39 P13 + ЗАКРЕПЛЕНИЕ РЕНДЕРОМ автора (инбокс-файл id 201269f80f84, слот-зрение high; вердикт автора 2026-12-02): black hair in long braids with bound tips (рендер: коса с завязанными кончиками + свободная масса волос у лица), gold anime eyes tracking thread, fair skin, human face, extra chitin arms from the shoulder blades (рендер: хитиновое предплечье с глянцем blue-black specular и янтарной линзой-глинтом на локте), small closed spider eyes at the temples, chitin plating across the shoulder (рендер-лок: сегментная хитиновая пластина на плече/шее — honeycomb-sheen), slender body, small breasts, slim hips, flat stomach, spinneret glint at the small of the back, thigh strap with ring hardware holding the tool-loop, white tube top with a SPIDER EMBLEM printed on the chest (рендер-лок: паучья эмблема на топе), flowing white satin skirt."
+        ],
         "wardrobe": "flowing satin skirt + tube top honest at the ribs + thigh strap tool-loop — шёлк как гардероб по ноте расы (CL-SK-02 + CL-TS-05 в клетке P13); R+ регистр: сатин-юбка биллоуит против встречного тепла, трубка честна у рёбер («the billow is the claim, wind-made» — физика P13); для ОС-слотов канон VERBATIM из appearance_lock + signature_prompt_tokens.",
         "wardrobe_policy": "signature: ткачиха одевается своей работой — tube top + сатин-юбка + tool-loop; шёлк её рук — не джанк, а материал; канон-цвета по POS P13: bile-green-deep rafters, shell-violet-shift secondary, silk-white accent, dust-gold glint (палитра клетки P158 НЕ канон — тон чердачного сумрака).",
         "allowed_variations": [],

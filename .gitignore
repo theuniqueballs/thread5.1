@@ -1,0 +1,14 @@
+# runtime-дерево прилавка (мост V2 → legacy UI) — генерируется tools/run_ui.sh
+.runtime-ui/
+
+# секреты не хранятся в репозитории (PAT живёт вне репо, scripts/.pat-store)
+.env
+.env.*
+
+# python-кэш
+__pycache__/
+*.pyc
+
+# bun-мусор аудита phase2
+tools/audit_docx/node_modules/
+tool-results/

@@ -237,6 +237,24 @@ class TestBatchT542(unittest.TestCase):
         for n in named_41:
             self.assertNotIn(n, core)
 
+    def test_main_all_volt_rplus(self):
+        """Заказ THREAD5.1 (2026-12-06, UI-bridge): 21 MAIN — все VOLT и R+."""
+        main = [s for s in self.contract["slots"] if int(s["id"][1:]) <= 21]
+        self.assertEqual(len(main), 21)
+        for s in main:
+            self.assertEqual(s["genre"], "VOLT", f"{s['id']}: жанр MAIN не VOLT")
+            self.assertEqual(s["claim"], "R+", f"{s['id']}: claim MAIN не R+")
+
+    def test_no_garbage_units_in_pos(self):
+        """Ни один юнит POS всех 33 слотов не буква-обрывок
+        (инцидент Miyu: строковые signature_marks по буквам)."""
+        for s in self.contract["slots"]:
+            for field, units in s["pos"].items():
+                for u in units:
+                    self.assertGreater(
+                        len(u.strip()), 2,
+                        f"{s['id']} {field}: мусорный юнит {u!r}")
+
     def test_exp_hypotheses_single_variable(self):
         exps = [c for c in self.contract["concepts"] if c["class"] == "EXP"]
         self.assertEqual(len(exps), 9)
@@ -270,6 +288,56 @@ class TestBatchT542(unittest.TestCase):
             resources.append((s["$id"], referencing.jsonschema.DRAFT7.create_resource(s)))
         registry = referencing.Registry().with_resources(resources)
         Draft7Validator(main, registry=registry).validate(self.contract)
+
+
+class TestProjectionNormalization(unittest.TestCase):
+    """Инцидент Miyu (2026-12-06): строковые signature_marks разворачивались
+    в списки БУКВ через tags.extend → render_tags из «s», «h», «a»…,
+    ui_card.one_line = «s», мусор в POS. Ловится на всех записях и проекциях."""
+
+    def test_string_signature_marks_not_split(self):
+        """Одна строка = ОДИН элемент списка, не массив символов."""
+        core = cc.load_core()
+        for cid in ("miyu", "meine", "luvv", "liebe"):
+            sm = core[cid]["appearance"]["signature_marks"]
+            self.assertIsInstance(sm, list, f"{cid}: signature_marks не список")
+            self.assertTrue(all(isinstance(m, str) and len(m.strip()) > 3 for m in sm),
+                            f"{cid}: signature_marks содержит обрывки")
+        # оригинал доступен дословно в legacy (без потерь)
+        self.assertEqual(core["miyu"]["legacy"]["signature_marks"],
+                         "sharp triangular anime fangs")
+
+    def test_no_single_letters_in_render_tags(self):
+        proj = json.loads(cc.PROJ_FILE.read_text(encoding="utf-8"))["projections"]
+        for cid, p in proj.items():
+            for tag in p["render_tags"]:
+                self.assertGreater(len(tag.strip()), 2,
+                                   f"{cid}: мусорный render_tag {tag!r}")
+
+    def test_one_line_full_phrase(self):
+        proj = json.loads(cc.PROJ_FILE.read_text(encoding="utf-8"))["projections"]
+        for cid, p in proj.items():
+            one = p["ui_card"]["one_line"]
+            if one:
+                self.assertGreater(len(one.strip()), 2,
+                                   f"{cid}: one_line-обрывок {one!r}")
+        self.assertEqual(proj["miyu"]["ui_card"]["one_line"],
+                         "sharp triangular anime fangs")
+
+    def test_as_list_normalization(self):
+        self.assertEqual(cc._as_list(None), [])
+        self.assertEqual(cc._as_list("fangs"), ["fangs"])
+        self.assertEqual(cc._as_list(["a", None, "b"]), ["a", "b"])
+        self.assertEqual(cc._as_list(("x",)), ["x"])
+
+    def test_pos_assembly_not_corrupted(self):
+        """Сборка POS из проекций Character Core не несёт юниты-буквы."""
+        proj = json.loads(cc.PROJ_FILE.read_text(encoding="utf-8"))["projections"]
+        for cid, p in proj.items():
+            pos = pp.assemble_pos({"body": list(p["render_tags"])})
+            units = [u.strip() for u in pos.replace("\n", ",").split(",")]
+            garbage = [u for u in units if 0 < len(u) <= 2]
+            self.assertEqual(garbage, [], f"{cid}: юниты-буквы в POS: {garbage}")
 
 
 class TestConcepts(unittest.TestCase):
