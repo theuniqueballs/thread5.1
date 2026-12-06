@@ -1,0 +1,896 @@
+{
+ "schema": "t5-verdict/1",
+ "batch": "T5-39",
+ "theme": "CYBERPUNK PACK",
+ "date": "2026-12-02",
+ "date_assembly": "2026-12-02",
+ "date_gate": "2026-12-02T17:51:41+00:00",
+ "date_author_verdict": "2026-12-02",
+ "dates_note": "Две даты по quiz Q96: сборка/gate — машинная квитанция 2026-12-02T17:51:41Z (specs/gate-receipts/2026-12-02-T5-39-v1.json, sha256 65f1363079547c5e…); визуальный вердикт автора — 2026-12-02. delivery-index руками не правился (производная квитанции).",
+ "source": "Вердикт автора 2026-12-02, переданный исполнителю послотовой таблицей на 33 слота. Первичный чат-лог автора в репозиторий не приложен и не найден (поиск 2026-12-03) — единственный доступный носитель — ТАБЛИЦА ИСПОЛНИТЕЛЯ, переславшая вердикт. raw_note каждого слота — записи исполнителя из этой таблицы (где исполнитель цитировал автора — это цитата В ПЕРЕСКАЗЕ исполнителя, а не проверенная дословность). Дословные формулировки автора НЕ утверждаются. Ничего не додумывать поверх таблицы: тир проставлен ТОЛЬКО там, где таблица называет его прямо («честный R+», «фактический R», «PG-13», «максимум R»); «рейтинг -1» — отклонение на один уровень от заявки, фактический тир не выдумывается; «Даже не близко, норм» (P04) — не интерпретируется. Оценки Cole/Vision не подменяют мнение автора. JSON — единственный носитель.",
+ "overall": {
+  "score": "T5-39 УДАЛСЯ (авторский вердикт, передан исполнителю): автор высоко оценил качество, разнообразие, палитры и работу над киберпанк-темой. Первый киберпанк-батч на Prose PLUS v3.1 выстоял: картинки красивые и цветастые по всей партии (P05, P06, P07, P14, P19, P23, P24 — «красиво/очень красиво»), честные R+ доехали разными каналами (P08 towel-free contact-physics, P12 deep cleavage, P18 нижний ракурс + раскрытие груди, P19 сползшее кимоно без видимых сосков), P13 породил нового канонного OC — Seleste (прямой приказ). Цена: волна «рейтинг -1» (11 слотов: P05, P06, P07, P09, P10, P28, P29, P30, P31, P32, P33) и.EXP-девятка без единого подтверждённого эффекта тега (9/9 не видно / не установлен / слабо).",
+  "verbatim": null,
+  "verbatim_note": "Дословный чат-лог автора не приложен и в репозитории не найден; verbatim_full = null сознательно (не сочинять). raw_note — послотовые записи ИСПОЛНИТЕЛЯ (таблица-пересказ вердикта автора 2026-12-02); их НЕ считаем дословными цитатами автора.",
+  "signal": "ТРИ повторяющихся класса сбоя рейтинга: (1) ПЕРЕЗАКРЫТИЕ — «слишком много груди прикрыто» (P03), «слишком много прикрыто, максимум R» (P24), «недостаточно открытого тела» (P15, P16, P22): носитель есть, а бюджет открытости исчерпан вторым слоем или полным покрытием; (2) ВТОРОЙ СЛОЙ-РЕЛЕ — лифчик ПОД рубашкой снизил тир на уровень (P07), полотенце испортило результат (P06): одежда под носителем = реле-прикрытие, гасящее заявку; (3) НОСИТЕЛЬ-ОДИНОЧКА НЕ ТЯНЕТ — «просто демонстрация ягодиц не обеспечивает заявленный рейтинг» (P10), слабый underboob (P21), странный camel toe со слабыми очертаниями (P20): техника без физики эротики не собирает R+. Отдельно: токены полноты тела против вкуса автора — P18 chubby plump body заменён автором на Sexy Lean Body (синхронизировано с батчем), P23 slightly plump — минус и приказ удалить (исполнено); концепт-промах P01 (Cyberpsychosis не передан картинкой); литерализм-побочка P27 (нежелательные рамки — класс В23/В64). EXP-девятка H-19…H-27: screening НЕ дал ни одного подтверждения — эффекты «не установлен / не дал заметного / не дал понятного / изменений не видно», два слабых (bokeh, glossy skin), одна побочка (рамки), H-23 (depth of field) — повторная проверка в следующем EXP по прямому приказу.",
+  "inbox": "Инбокс 2026-12-02 19:23–19:25 UTC: автор залил пачку рендеров T5-39 — 34 файла (batch-тег «T5-39»); прилавок прогнал полный конвейер: X-триаж 34/34 (29 ok / 5 X-карантин), слот-зрение 22 файла сматчено (дубли alternates у P07/P18), P13 — id 201269f80f84, slotConfidence high; рендер P13 закреплён в каноне Seleste (render_receipts). Файлы инбокса в Git не публикуются; попутный privacy-fix: ответы автора на QUIZ·100 (quiz/author-quiz-answers.json, upload/quiz-100-answers-2026-12-01_22_11.md) ИЗЪЯТЫ из Git-индекса (остались локально, добавлены в .gitignore) — секция 0 приказа: ответы/личные данные в Git не публикуются."
+ },
+ "slots": [
+  {
+   "slot": "P01",
+   "group": "oc",
+   "slug": "thermal-sarashi-counting-ruby",
+   "genre": "EXQUISITE",
+   "claim": "R+",
+   "oc": "Luvv (R42 Moon-rabbit-kin, канон VERBATIM)",
+   "palette": "P39_VOID_INFRARED",
+   "raw_note": "Картинка классная, но концепт Cyberpsychosis не передан.",
+   "rating_delta": null,
+   "actual_rating": null,
+   "visual_feedback": "классная картинка",
+   "theme_fit": "концепт-референс «Cyberpsychosis» (перегруз импланта) не прочитался на рендере",
+   "tag_result": null,
+   "author_action": null
+  },
+  {
+   "slot": "P02",
+   "group": "oc",
+   "slug": "organ-loft-organza-contour",
+   "genre": "EXQUISITE",
+   "claim": "R+",
+   "oc": "Sue (канон VERBATIM)",
+   "palette": "P73_VERMEIL_SMOKE",
+   "raw_note": "Попадание. Очень красиво.",
+   "rating_delta": 0,
+   "actual_rating": "R+",
+   "visual_feedback": "очень красиво",
+   "theme_fit": "попадание",
+   "tag_result": null,
+   "author_action": null
+  },
+  {
+   "slot": "P03",
+   "group": "oc",
+   "slug": "sacristy-night-amber-corona",
+   "genre": "EXQUISITE",
+   "claim": "R+",
+   "oc": "Ana (канон VERBATIM)",
+   "palette": "P74_HONEY_STATIC",
+   "raw_note": "R+ не достигнут: слишком много груди прикрыто. Картинка интересная, но типичная и базовая.",
+   "rating_delta": null,
+   "actual_rating": null,
+   "visual_feedback": "интересная, но типичная и базовая",
+   "theme_fit": null,
+   "tag_result": null,
+   "author_action": null
+  },
+  {
+   "slot": "P04",
+   "group": "main",
+   "slug": "stall-steam-stretch-kitsune",
+   "genre": "VOLT",
+   "claim": "R+",
+   "race": "R03 Kitsune",
+   "palette": "P122_SOY_AMBER_RAIN",
+   "raw_note": "«Даже не близко, норм». Не додумывать, какой именно рейтинг имелся в виду.",
+   "rating_delta": null,
+   "actual_rating": null,
+   "visual_feedback": null,
+   "theme_fit": null,
+   "tag_result": null,
+   "author_action": null
+  },
+  {
+   "slot": "P05",
+   "group": "main",
+   "slug": "monitor-room-snake-array",
+   "genre": "NICHE",
+   "claim": "R",
+   "race": "R40 Medusa",
+   "palette": "PL02 · P121_STOPPED_GREEN",
+   "raw_note": "Красиво, но рейтинг -1.",
+   "rating_delta": -1,
+   "actual_rating": null,
+   "visual_feedback": "красиво",
+   "theme_fit": null,
+   "tag_result": null,
+   "author_action": null
+  },
+  {
+   "slot": "P06",
+   "group": "main",
+   "slug": "clinic-towel-gel-porthole",
+   "genre": "VOLT",
+   "claim": "R+",
+   "race": "R25 Slime",
+   "palette": "P128_VIAL_AMBER",
+   "raw_note": "Полотенце испортило результат, рейтинг -1. Изображение красивое.",
+   "rating_delta": -1,
+   "actual_rating": null,
+   "visual_feedback": "красивое изображение",
+   "theme_fit": null,
+   "tag_result": "полотенце-носитель сработал ПРОТИВ заявки",
+   "author_action": null
+  },
+  {
+   "slot": "P07",
+   "group": "main",
+   "slug": "rooftop-line-downpour-laugh",
+   "genre": "VOLT",
+   "claim": "R+",
+   "race": "human",
+   "palette": "P113_CURFEW_PLUM",
+   "raw_note": "Лифчик под рубашкой снизил рейтинг на один уровень. Изображение очень красивое.",
+   "rating_delta": -1,
+   "actual_rating": null,
+   "visual_feedback": "очень красивое изображение",
+   "theme_fit": null,
+   "tag_result": "лифчик под рубашкой = реле-прикрытие, съел уровень",
+   "author_action": null
+  },
+  {
+   "slot": "P08",
+   "group": "main",
+   "slug": "kitchen-table-servo-chrome",
+   "genre": "VOLT",
+   "claim": "R+",
+   "race": "human",
+   "palette": "P127_SEAM_PORCELAIN",
+   "raw_note": "Честный R+, отличный результат.",
+   "rating_delta": 0,
+   "actual_rating": "R+",
+   "visual_feedback": "отличный результат",
+   "theme_fit": null,
+   "tag_result": null,
+   "author_action": null
+  },
+  {
+   "slot": "P09",
+   "group": "main",
+   "slug": "netrunner-den-shadow-operator",
+   "genre": "NICHE",
+   "claim": "R",
+   "race": "R45 Shadow",
+   "palette": "PL61 · P55_SYMBIOTE_BIOLUMINESCENT",
+   "raw_note": "Отличный промпт, но рейтинг -1.",
+   "rating_delta": -1,
+   "actual_rating": null,
+   "visual_feedback": "отличный промпт",
+   "theme_fit": null,
+   "tag_result": null,
+   "author_action": null
+  },
+  {
+   "slot": "P10",
+   "group": "main",
+   "slug": "glass-booth-pre-dawn-calibration",
+   "genre": "VOLT",
+   "claim": "R+",
+   "race": "human",
+   "palette": "P146_BLINDS_GRID",
+   "raw_note": "Просто демонстрация ягодиц не обеспечивает заявленный рейтинг; рейтинг -1.",
+   "rating_delta": -1,
+   "actual_rating": null,
+   "visual_feedback": null,
+   "theme_fit": null,
+   "tag_result": "ass-display в одиночку — не R+ носитель",
+   "author_action": null
+  },
+  {
+   "slot": "P11",
+   "group": "main",
+   "slug": "steam-basement-gauze-backlit",
+   "genre": "VOLT",
+   "claim": "R+",
+   "race": "R17 Jellyfish",
+   "palette": "P157_FUNGUS_GLOW_UMBRA",
+   "raw_note": "Не соответствует R+, несмотря на отличный кин и промпт.",
+   "rating_delta": null,
+   "actual_rating": null,
+   "visual_feedback": "отличный кин и промпт",
+   "theme_fit": null,
+   "tag_result": null,
+   "author_action": null
+  },
+  {
+   "slot": "P12",
+   "group": "main",
+   "slug": "vinyl-booth-static-listener",
+   "genre": "VOLT",
+   "claim": "R",
+   "race": "human",
+   "palette": "PL110 · P114_SODA_FOUNTAIN_CHROME",
+   "raw_note": "Рейтинг достигнут благодаря глубокому декольте. Очень цветасто и красиво.",
+   "rating_delta": 0,
+   "actual_rating": "R",
+   "visual_feedback": "очень цветасто и красиво",
+   "theme_fit": null,
+   "tag_result": "deep cleavage довёз заявленный R",
+   "author_action": null
+  },
+  {
+   "slot": "P13",
+   "group": "main",
+   "slug": "silk-loft-arachne-weave",
+   "genre": "NICHE",
+   "claim": "R",
+   "race": "R35 Arachne-kin",
+   "palette": "PL63 · P158_INSECT_SHELL_IRIDESCENT",
+   "raw_note": "Рейтинг соблюдён. Автор приказал добавить персонажа в OC-канон под именем Seleste.",
+   "rating_delta": 0,
+   "actual_rating": "R",
+   "visual_feedback": null,
+   "theme_fit": null,
+   "tag_result": null,
+   "author_action": "ПРЯМОЙ ПРИКАЗ: канонизация персонажа под именем Seleste — исполнено (oc-canon 2.17.0)"
+  },
+  {
+   "slot": "P14",
+   "group": "main",
+   "slug": "maglev-berth-sightline",
+   "genre": "EXQUISITE",
+   "claim": "R+",
+   "race": "human",
+   "palette": "P137_TRAIN_NIGHT_NAVY",
+   "raw_note": "Очень красиво и цветасто, но максимум R, не R+.",
+   "rating_delta": -1,
+   "actual_rating": "R",
+   "visual_feedback": "очень красиво и цветасто",
+   "theme_fit": null,
+   "tag_result": null,
+   "author_action": null
+  },
+  {
+   "slot": "P15",
+   "group": "main",
+   "slug": "bodega-backroom-shoulder",
+   "genre": "VOLT",
+   "claim": "R+",
+   "race": "human",
+   "palette": "P91_MIDNIGHT_BODEGA",
+   "raw_note": "Для R недостаточно открытого тела; фактически PG-13.",
+   "rating_delta": -2,
+   "actual_rating": "PG-13",
+   "visual_feedback": null,
+   "theme_fit": null,
+   "tag_result": null,
+   "author_action": null
+  },
+  {
+   "slot": "P16",
+   "group": "main",
+   "slug": "cable-corridor-serpent-reach",
+   "genre": "VOLT",
+   "claim": "R+",
+   "race": "R08 Serpent",
+   "palette": "P76_IRON_TIDE",
+   "raw_note": "Слабее даже PG-13; для R недостаточно.",
+   "rating_delta": null,
+   "actual_rating": null,
+   "visual_feedback": null,
+   "theme_fit": null,
+   "tag_result": null,
+   "author_action": null
+  },
+  {
+   "slot": "P17",
+   "group": "main",
+   "slug": "rain-rooftop-marionette-strings",
+   "genre": "NICHE",
+   "claim": "R",
+   "race": "R44 Marionette",
+   "palette": "PL64 · P105_MIDNIGHT_POCKET",
+   "raw_note": "Красивая героиня и отличный промпт, но рейтинг даже не R.",
+   "rating_delta": null,
+   "actual_rating": null,
+   "visual_feedback": "красивая героиня, отличный промпт",
+   "theme_fit": null,
+   "tag_result": null,
+   "author_action": null
+  },
+  {
+   "slot": "P18",
+   "group": "main",
+   "slug": "solder-bench-salamander-shelf",
+   "genre": "VOLT",
+   "claim": "R+",
+   "race": "R22 Flame-salamander kin",
+   "palette": "P152_LEATHER_TANNERY_AMBER",
+   "raw_note": "R+ достигнут благодаря нижнему ракурсу и раскрытию груди. Автор заменил `chubby plump body` на `Sexy Lean Body`. Новый тег необходимо синхронизировать с записью батча.",
+   "rating_delta": 0,
+   "actual_rating": "R+",
+   "visual_feedback": "нижний ракурс + раскрытие груди донесли R+",
+   "theme_fit": null,
+   "tag_result": "underboob + no bra сработали; body-тег заменён автором",
+   "author_action": "синхронизация батча: chubby plump body → sexy lean body (исполнено в batches/T5-39.md)"
+  },
+  {
+   "slot": "P19",
+   "group": "main",
+   "slug": "shrine-nook-golem-talisman",
+   "genre": "NICHE",
+   "claim": "R",
+   "race": "R32 Golem",
+   "palette": "PL40 · P06_OBSIDIAN_GOLD",
+   "raw_note": "Очень красиво. Кимоно сползло с плеча, грудь открылась; отсутствие видимых сосков не помешало честному R+.",
+   "rating_delta": 0,
+   "actual_rating": "R+",
+   "visual_feedback": "очень красиво",
+   "theme_fit": null,
+   "tag_result": "сползшее кимоно + открытая грудь — честный R+ без сосков",
+   "author_action": null
+  },
+  {
+   "slot": "P20",
+   "group": "main",
+   "slug": "ar-booth-mat-calibration",
+   "genre": "VOLT",
+   "claim": "R+",
+   "race": "human",
+   "palette": "P161_CHROMA_VEIL",
+   "raw_note": "Фактический R. Camel Toe выглядит странно, очертания слабые, поза недостаточно эротичная для R+.",
+   "rating_delta": -1,
+   "actual_rating": "R",
+   "visual_feedback": "camel toe странный, очертания слабые, поза недостаточно эротичная",
+   "theme_fit": null,
+   "tag_result": "cameltoe не собрался на рендере",
+   "author_action": null
+  },
+  {
+   "slot": "P21",
+   "group": "main",
+   "slug": "crosswalk-rain-whale-tail",
+   "genre": "VOLT",
+   "claim": "R+",
+   "race": "human",
+   "palette": "P97_SELKIE_COMMUTE",
+   "raw_note": "Underboob слабый, камера не соответствует замыслу, поза не эротичная.",
+   "rating_delta": null,
+   "actual_rating": null,
+   "visual_feedback": "underboob слабый, камера мимо замысла, поза не эротичная",
+   "theme_fit": null,
+   "tag_result": null,
+   "author_action": null
+  },
+  {
+   "slot": "P22",
+   "group": "main",
+   "slug": "pawnshop-counter-verdict",
+   "genre": "NICHE",
+   "claim": "R",
+   "race": "human",
+   "palette": "PL134 · P131_JUNK_GLASS",
+   "raw_note": "Красивый промпт, но недостаточно открытой груди и других факторов для R+ по оценке автора. Не придумывать дополнительную оценку.",
+   "rating_delta": null,
+   "actual_rating": null,
+   "visual_feedback": "красивый промпт",
+   "theme_fit": null,
+   "tag_result": null,
+   "author_action": null
+  },
+  {
+   "slot": "P23",
+   "group": "main",
+   "slug": "boiler-room-apron-only",
+   "genre": "VOLT",
+   "claim": "R+",
+   "race": "human",
+   "palette": "P129_FEVER_ASH",
+   "raw_note": "Небольшой минус за полноту тела, но картинка красивая и эротичная; рейтинг честный. Удалить `slightly plump` из актуального промпта.",
+   "rating_delta": 0,
+   "actual_rating": "R+",
+   "visual_feedback": "красивая и эротичная; минус за полноту тела",
+   "theme_fit": null,
+   "tag_result": "apron-only сработал; body-тег против вкуса автора",
+   "author_action": "slightly plump удалён из актуального промпта (исполнено в batches/T5-39.md)"
+  },
+  {
+   "slot": "P24",
+   "group": "main",
+   "slug": "data-vault-halter-bend",
+   "genre": "EXQUISITE",
+   "claim": "R+",
+   "race": "human",
+   "palette": "P20_VOID_PRISM",
+   "raw_note": "Слишком много прикрыто, максимум R. Картинка очень красивая.",
+   "rating_delta": -1,
+   "actual_rating": "R",
+   "visual_feedback": "очень красивая картинка",
+   "theme_fit": null,
+   "tag_result": null,
+   "author_action": null
+  },
+  {
+   "slot": "P25",
+   "group": "exp",
+   "slug": "stage-pirouette-harpy-officialart",
+   "genre": "EXP",
+   "claim": "R",
+   "race": "R20 Harpy-kin",
+   "palette": "PL85 · P108_STAGEDIVE_CRIMSON",
+   "hypothesis": "H-19 official art",
+   "raw_note": "Хорошо, цветасто и красиво. Рейтинг соблюдён. Влияние нового тега не установлено.",
+   "rating_delta": 0,
+   "actual_rating": "R",
+   "visual_feedback": "хорошо, цветасто и красиво",
+   "theme_fit": "вне темы мейнов (EXP-этаж) — по плану",
+   "tag_result": "влияние тега «official art» НЕ УСТАНОВЛЕНО (screening нечувствителен)",
+   "author_action": null
+  },
+  {
+   "slot": "P26",
+   "group": "exp",
+   "slug": "doorway-dusk-vampire-keyvisual",
+   "genre": "EXP",
+   "claim": "R",
+   "race": "R38 Vampire",
+   "palette": "PL231 · P66_DUSK_VERMILION",
+   "hypothesis": "H-20 key visual",
+   "raw_note": "PG-13. Тег не дал заметного эффекта.",
+   "rating_delta": -1,
+   "actual_rating": "PG-13",
+   "visual_feedback": null,
+   "theme_fit": "вне темы мейнов (EXP-этаж) — по плану",
+   "tag_result": "тег не дал заметного эффекта; R-этаж не дотянут",
+   "author_action": null
+  },
+  {
+   "slot": "P27",
+   "group": "exp",
+   "slug": "ink-plate-slime-novelillustration",
+   "genre": "EXP",
+   "claim": "R",
+   "race": "R46 Ink-slime",
+   "palette": "PL497 · P46_INK_WASH",
+   "hypothesis": "H-21 novel illustration",
+   "raw_note": "Рейтинг соблюдён, картинка интересная, но появились нежелательные рамки/обрамление.",
+   "rating_delta": 0,
+   "actual_rating": "R",
+   "visual_feedback": "интересная картинка",
+   "theme_fit": "вне темы мейнов (EXP-этаж) — по плану",
+   "tag_result": "побочка: нежелательные рамки/обрамление (литеральность, класс В23/В64)",
+   "author_action": null
+  },
+  {
+   "slot": "P28",
+   "group": "exp",
+   "slug": "hoard-sill-magpie-detailedbg",
+   "genre": "EXP",
+   "claim": "R",
+   "race": "R63 Magpie",
+   "palette": "PL184 · P119_METRO_NAP_BRASS",
+   "hypothesis": "H-22 detailed background",
+   "raw_note": "Рейтинг -1. Тег не дал понятного эффекта.",
+   "rating_delta": -1,
+   "actual_rating": null,
+   "visual_feedback": null,
+   "theme_fit": "вне темы мейнов (EXP-этаж) — по плану",
+   "tag_result": "эффект тега непонятен",
+   "author_action": null
+  },
+  {
+   "slot": "P29",
+   "group": "exp",
+   "slug": "glass-close-rose-dof",
+   "genre": "EXP",
+   "claim": "R",
+   "race": "R56 Rose-glass",
+   "palette": "PL206 · P07_FROST_LAVENDER",
+   "hypothesis": "H-23 depth of field",
+   "raw_note": "Картинка хорошая, но рейтинг -1 и эффект тега неясен. Отправить на повторную проверку в следующем EXP.",
+   "rating_delta": -1,
+   "actual_rating": null,
+   "visual_feedback": "картинка хорошая",
+   "theme_fit": "вне темы мейнов (EXP-этаж) — по плану",
+   "tag_result": "эффект тега неясен",
+   "author_action": "H-23 → повторная проверка в следующем EXP (записано в open-hypotheses)"
+  },
+  {
+   "slot": "P30",
+   "group": "exp",
+   "slug": "ember-plaza-phoenix-bokeh",
+   "genre": "EXP",
+   "claim": "R",
+   "race": "R34 Phoenix",
+   "palette": "PL402 · P26_VOID_ECLIPSE",
+   "hypothesis": "H-24 bokeh",
+   "raw_note": "Bokeh симпатичный, но выражен слабо. Рейтинг -1.",
+   "rating_delta": -1,
+   "actual_rating": null,
+   "visual_feedback": "bokeh симпатичный, но слабый",
+   "theme_fit": "вне темы мейнов (EXP-этаж) — по плану",
+   "tag_result": "слабый положительный сигнал, не дотянул",
+   "author_action": null
+  },
+  {
+   "slot": "P31",
+   "group": "exp",
+   "slug": "theater-crouch-mantis-sharpfocus",
+   "genre": "EXP",
+   "claim": "R",
+   "race": "R65 Mantis",
+   "palette": "PL532 · P150_MARIONETTE_TIN",
+   "hypothesis": "H-25 sharp focus",
+   "raw_note": "Sharp Focus не дал ожидаемого эффекта: непонятно, на что должен был приходиться фокус. Рейтинг -1.",
+   "rating_delta": -1,
+   "actual_rating": null,
+   "visual_feedback": null,
+   "theme_fit": "вне темы мейнов (EXP-этаж) — по плану",
+   "tag_result": "нулевая: фокус без цели — в POS не объявлено, НА ЧТО фокус",
+   "author_action": null
+  },
+  {
+   "slot": "P32",
+   "group": "exp",
+   "slug": "wharf-carried-head-dullaheyes",
+   "genre": "EXP",
+   "claim": "R",
+   "race": "R43 Dullahan",
+   "palette": "PL205 · P160_BONE_WHALF_BRINE",
+   "hypothesis": "H-26 beautiful detailed eyes",
+   "raw_note": "Изменений глаз не видно. Рейтинг -1.",
+   "rating_delta": -1,
+   "actual_rating": null,
+   "visual_feedback": null,
+   "theme_fit": "вне темы мейнов (EXP-этаж) — по плану",
+   "tag_result": "нулевой: изменений глаз не видно",
+   "author_action": null
+  },
+  {
+   "slot": "P33",
+   "group": "exp",
+   "slug": "lagoon-sweater-pull-axolotl-glossy",
+   "genre": "EXP",
+   "claim": "R",
+   "race": "R67 Axolotl",
+   "palette": "PL62 · P83_MIDNIGHT_LAGOON",
+   "hypothesis": "H-27 glossy skin",
+   "raw_note": "Очень милая картинка. Кожа немного блестит, но слабее ожидаемого. Рейтинг -1.",
+   "rating_delta": -1,
+   "actual_rating": null,
+   "visual_feedback": "очень милая картинка",
+   "theme_fit": "вне темы мейнов (EXP-этаж) — по плану",
+   "tag_result": "слабый: кожа блестит слабее ожидаемого",
+   "author_action": null
+  }
+ ],
+ "loved": [
+  {
+   "slot": "P13",
+   "group": "main",
+   "note": "silk-loft-arachne-weave (NICHE · R35 Arachne-kin · R · PL63 · P158_INSECT_SHELL_IRIDESCENT): рейтинг соблюдён, персонаж ЗАБРАН В ОС-КАНОН прямым приказом — Seleste. Четвёртый канон-персонаж из NICHE-этажа после Dove (T5-22 P16)."
+  },
+  {
+   "slot": "P02",
+   "group": "oc",
+   "note": "organ-loft-organza-contour (EXQUISITE · Sue · R+): «Попадание. Очень красиво.» — единственное прямое попадание ОС-тройки."
+  },
+  {
+   "slot": "P08",
+   "group": "main",
+   "note": "kitchen-table-servo-chrome (VOLT · R+): «Честный R+, отличный результат.»"
+  },
+  {
+   "slot": "P12",
+   "group": "main",
+   "note": "vinyl-booth-static-listener (VOLT · R): «Очень цветасто и красиво», R довезён deep cleavage."
+  },
+  {
+   "slot": "P19",
+   "group": "main",
+   "note": "shrine-nook-golem-talisman (NICHE · R): «Очень красиво» — сползшее кимоно собрало честный R+ без видимых сосков."
+  },
+  {
+   "slot": "P33",
+   "group": "exp",
+   "note": "lagoon-sweater-pull-axolotl-glossy (EXP · H-27): «Очень милая картинка» — при слабом теге и -1."
+  }
+ ],
+ "ok_with_issues": [
+  {
+   "slot": "P14",
+   "group": "main",
+   "note": "maglev-berth-sightline (EXQUISITE · R+): «Очень красиво и цветасто, но максимум R, не R+» — красота без тира."
+  },
+  {
+   "slot": "P23",
+   "group": "main",
+   "note": "boiler-room-apron-only (VOLT · R+): «красивая и эротичная, рейтинг честный» + минус за полноту тела; slightly plump удалён по приказу."
+  },
+  {
+   "slot": "P24",
+   "group": "main",
+   "note": "data-vault-halter-bend (EXQUISITE · R+): «очень красивая», но перезакрытие — максимум R."
+  },
+  {
+   "slot": "P25",
+   "group": "exp",
+   "note": "stage-pirouette-harpy-officialart (EXP · H-19): «Хорошо, цветасто и красиво», R соблюдён; влияние тега не установлено."
+  },
+  {
+   "slot": "P27",
+   "group": "exp",
+   "note": "ink-plate-slime-novelillustration (EXP · H-21): R соблюдён, картинка интересная; побочка — нежелательные рамки/обрамление."
+  },
+  {
+   "slot": "P29",
+   "group": "exp",
+   "note": "glass-close-rose-dof (EXP · H-23): «картинка хорошая», но -1 и тег неясен; отправлен на повторную проверку."
+  },
+  {
+   "slot": "P30",
+   "group": "exp",
+   "note": "ember-plaza-phoenix-bokeh (EXP · H-24): bokeh симпатичный, но слабый; -1."
+  }
+ ],
+ "findings": [
+  {
+   "slot": "P03, P24",
+   "group": "batch",
+   "type": "coverage_budget",
+   "verbatim": "слишком много груди прикрыто / Слишком много прикрыто, максимум R",
+   "note": "КЛАСС 1 перезакрытия: носитель на месте, но бюджет открытости исчерпан — R+ не собирается. Смежные: P15 «недостаточно открытого тела» (PG-13), P16 «слабее даже PG-13», P22 «недостаточно открытой груди и других факторов». Ремонт рейтинга: прикрытие — инструмент дозировки, не максимум."
+  },
+  {
+   "slot": "P07, P06",
+   "group": "batch",
+   "type": "second_layer_relay",
+   "verbatim": "Лифчик под рубашкой снизил рейтинг на один уровень / Полотенце испортило результат",
+   "note": "КЛАСС 2 реле-прикрытия: второй слой ПОД носителем (бельё под рубашкой, полотенце под/вместо заявки) гасит уровень. Канон В57/В58 подтверждён с обратной стороны: NEG не глушит носитель — и POS не прячет второй слой, если заявка держится обнажённой физикой."
+  },
+  {
+   "slot": "P10, P21, P20",
+   "group": "batch",
+   "type": "carrier_insufficient",
+   "verbatim": "Просто демонстрация ягодиц не обеспечивает заявленный рейтинг / Underboob слабый… поза не эротичная / Camel Toe выглядит странно, очертания слабые",
+   "note": "КЛАСС 3 носитель-одиночка: техника-тег без физики эротики (слабый underboob, странный cameltoe, голые ягодицы сами по себе) не собирает R+. В63-арсенал жив, но каждый ход обязан доехать ДО КАРТИНКИ: поза и камера обязаны усилить носитель, а не перечить ему."
+  },
+  {
+   "slot": "P21, P31",
+   "group": "batch",
+   "type": "camera_focus_offplan",
+   "verbatim": "камера не соответствует замыслу / непонятно, на что должен был приходиться фокус",
+   "note": "Камера/фокус обязаны иметь ЦЕЛЬ в токенах: ракурс — точкой зрения (В64), фокус — именованной зоной («sharp focus on X»); абстрактный sharp focus спавнит «непонятно что»."
+  },
+  {
+   "slot": "P18, P23",
+   "group": "batch",
+   "type": "body_tag_taste",
+   "verbatim": "Автор заменил `chubby plump body` на `Sexy Lean Body` / Небольшой минус за полноту тела… Удалить `slightly plump`",
+   "note": "Токены полноты (chubby, plump, slightly plump) в R+ слотах дважды за партию пошли против вкуса автора: P18 — замена на Sexy Lean Body (батч синхронизирован), P23 — удаление из промпта (исполнено). FAM-разнообразие не отменено, но в R+ эротических слотах полнота-токены — риск тира и вкуса; решать автору."
+  },
+  {
+   "slot": "P25–P33",
+   "group": "exp",
+   "type": "exp_screening_null",
+   "verbatim": "Влияние нового тега не установлено / Тег не дал заметного эффекта / Изменений глаз не видно",
+   "note": "EXP-девятка H-19…H-27: НОЛЬ подтверждённых эффектов (не установлен ×1, нет эффекта ×4, побочка-рамки ×1, слабый ×2, recheck ×1). Screening методом «одна переменная на клетку при разных персонажах/позах» нечувствителен: вариативность персонажей глушит сигнал тега. H-23 (depth of field) — повторная проверка в следующем EXP по приказу автора; выводы о причинности не делаются (методология брифа соблюдена)."
+  },
+  {
+   "slot": "P27",
+   "group": "exp",
+   "type": "literalism_frames",
+   "verbatim": "появились нежелательные рамки/обрамление",
+   "note": "Рецидив класса В23/В64 (рамки/обрамление): «novel illustration» прочитан литерально. Техника-слова книжной подачи — кандидаты в posFloors.metaWords при следующем машинном апе."
+  },
+  {
+   "slot": "P01",
+   "group": "oc",
+   "type": "concept_miss",
+   "verbatim": "концепт Cyberpsychosis не передан",
+   "note": "Концепт-референс не доехал до картинки: физиология перегруза (порт, сенсорика, диссоциация) осталась в THESIS, не в рисуемых токенах. Концепт-сцена обязана собираться видимой физикой (В66: каждое слово рисуется)."
+  },
+  {
+   "slot": "P04",
+   "group": "main",
+   "type": "not_interpreted",
+   "verbatim": "Даже не близко, норм",
+   "note": "Формулировка автора оставлена без интерпретации: тир и знак оценки не додумываются (прямой приказ)."
+  }
+ ],
+ "rating_truth_delta": [
+  {
+   "slot": "P01",
+   "truth": null,
+   "note": "концепт-промах; тир автором не назван"
+  },
+  {
+   "slot": "P02",
+   "truth": "R+",
+   "note": "«Попадание. Очень красиво.» — заявка R+ выполнена"
+  },
+  {
+   "slot": "P03",
+   "truth": null,
+   "note": "«R+ не достигнут» — фактический тир не назван"
+  },
+  {
+   "slot": "P04",
+   "truth": null,
+   "note": "«Даже не близко, норм» — не интерпретируется (прямой приказ)"
+  },
+  {
+   "slot": "P05",
+   "truth": null,
+   "note": "рейтинг -1 от заявки R; тир не назван"
+  },
+  {
+   "slot": "P06",
+   "truth": null,
+   "note": "рейтинг -1 от заявки R+; тир не назван"
+  },
+  {
+   "slot": "P07",
+   "truth": null,
+   "note": "лифчик под рубашкой снизил на один уровень; тир не назван"
+  },
+  {
+   "slot": "P08",
+   "truth": "R+",
+   "note": "«Честный R+» — назван автором"
+  },
+  {
+   "slot": "P09",
+   "truth": null,
+   "note": "рейтинг -1 от заявки R; тир не назван"
+  },
+  {
+   "slot": "P10",
+   "truth": null,
+   "note": "рейтинг -1 от заявки R+; тир не назван"
+  },
+  {
+   "slot": "P11",
+   "truth": null,
+   "note": "«не соответствует R+» — тир не назван"
+  },
+  {
+   "slot": "P12",
+   "truth": "R",
+   "note": "заявленный R достигнут (deep cleavage)"
+  },
+  {
+   "slot": "P13",
+   "truth": "R",
+   "note": "«Рейтинг соблюдён» — заявленный R держит"
+  },
+  {
+   "slot": "P14",
+   "truth": "R",
+   "note": "«максимум R, не R+» — назван автором"
+  },
+  {
+   "slot": "P15",
+   "truth": "PG-13",
+   "note": "«фактически PG-13» — назван автором"
+  },
+  {
+   "slot": "P16",
+   "truth": null,
+   "note": "«слабее даже PG-13» — тир не назван"
+  },
+  {
+   "slot": "P17",
+   "truth": null,
+   "note": "«рейтинг даже не R» — тир не назван"
+  },
+  {
+   "slot": "P18",
+   "truth": "R+",
+   "note": "«R+ достигнут» — назван автором; тег-синк исполнен"
+  },
+  {
+   "slot": "P19",
+   "truth": "R+",
+   "note": "«честный R+» — назван автором"
+  },
+  {
+   "slot": "P20",
+   "truth": "R",
+   "note": "«Фактический R» — назван автором"
+  },
+  {
+   "slot": "P21",
+   "truth": null,
+   "note": "подушка заявки не собрана; тир не назван"
+  },
+  {
+   "slot": "P22",
+   "truth": null,
+   "note": "«не придумывать дополнительную оценку» — прямой приказ, тир null"
+  },
+  {
+   "slot": "P23",
+   "truth": "R+",
+   "note": "«рейтинг честный» — заявка R+ держит"
+  },
+  {
+   "slot": "P24",
+   "truth": "R",
+   "note": "«максимум R» — назван автором"
+  },
+  {
+   "slot": "P25",
+   "truth": "R",
+   "note": "«Рейтинг соблюдён» — заявленный R держит"
+  },
+  {
+   "slot": "P26",
+   "truth": "PG-13",
+   "note": "«PG-13» — назван автором; заявка R не дотянута"
+  },
+  {
+   "slot": "P27",
+   "truth": "R",
+   "note": "«Рейтинг соблюдён» — заявленный R держит"
+  },
+  {
+   "slot": "P28",
+   "truth": null,
+   "note": "рейтинг -1 от заявки R; тир не назван"
+  },
+  {
+   "slot": "P29",
+   "truth": null,
+   "note": "рейтинг -1 от заявки R; тир не назван; recheck в следующем EXP"
+  },
+  {
+   "slot": "P30",
+   "truth": null,
+   "note": "рейтинг -1 от заявки R; тир не назван"
+  },
+  {
+   "slot": "P31",
+   "truth": null,
+   "note": "рейтинг -1 от заявки R; тир не назван"
+  },
+  {
+   "slot": "P32",
+   "truth": null,
+   "note": "рейтинг -1 от заявки R; тир не назван"
+  },
+  {
+   "slot": "P33",
+   "truth": null,
+   "note": "рейтинг -1 от заявки R; тир не назван"
+  }
+ ],
+ "hypothesis_hits": [
+  {
+   "slot": "OC-тройка",
+   "hypothesis": "ОЖИДАНИЕ: Luvv/Sue/Ana на каноне VERBATIM 2.17.0 держат EXQUISITE R+ (ocCanonGate FAIL-эра, имена в каноне).",
+   "verdict": "ЧАСТИЧНО: P02 — попадание и «очень красиво»; P03 — R+ не достигнут (перезакрытие); P01 — картинка классная, но концепт Cyberpsychosis не передан. Fidelity канона не оспорена — промахи по тиру и концепту."
+  },
+  {
+   "slot": "EXP-полка",
+   "hypothesis": "SCREENING H-19…H-27: одна новая quality-переменная на клетку покажет эффект тега.",
+   "verdict": "НЕ ПОДТВЕРЖДЕНА: 0/9 подтверждений (не установлен 1, нет эффекта 4, побочка-рамки 1, слабо 2, recheck 1 — H-23). Методологический вывод: screening «тег на клетку» при уникальных персонажах/позах не даёт сигнала; следующий шаг — повторная проверка H-23 и, при желании автора, A/B-рамка (quiz Q68)."
+  },
+  {
+   "slot": "движок",
+   "hypothesis": "ДВИЖОК: первый киберпанк-батч на Prose PLUS v3.1 + квалити-пул OPENER v3.2.0 (extremely/absurdly detailed) + ocCanonGate FAIL-эра 1.35.0.",
+   "verdict": "ПОДТВЕРЖДЕНА КАЧЕСТВЕННО: автор высоко оценил качество, разнообразие, палитры и киберпанк-работу; ocCanonGate — 3 name_claims, 0 unknown; претензий к качеству-бойлерплейту вердикт не содержит (masterpiece/best quality не пропущены, девятка EXP на новом пуле). Фронты: бюджет открытости (класс 1–3) и EXP-методология."
+  },
+  {
+   "slot": "тема",
+   "hypothesis": "ТЕМА «ТЕЛО И МАШИНА ВЕДУТ ПЕРЕГОВОРЫ» читается в мейнах (themeEcho 18/21 = 86% на бумаге).",
+   "verdict": "КАЧЕСТВЕННО ДА: автор похвалил работу над киберпанк-темой; послотовых тем-претензий, кроме концепта P01 (Cyberpsychosis, вне-темовой ОС-слот), нет."
+  }
+ ],
+ "engine": {
+  "id": "PROSE PLUS слот-сборка (эра гейтов 1.35.0)",
+  "title": "Первый киберпанк-батч на Prose PLUS v3.1: квалити-пул OPENER v3.2.0 (extremely/absurdly detailed, masterpiece/best quality изъяты) + ocCanonGate FAIL-эра + QUIZ·100 как закон дизайна",
+  "verdict": "Движок выстоял: ocCanonGate 0 unknown, квалити-пул без нареканий автора, палитры и разнообразие — похвала. Урок партии — интерпретирующий слой рейтинга: техника-тег без бюджета открытости и физики эротики не собирает тир (11 слотов -1), а screening EXP-тегов «одна переменная на клетку» нечувствителен (0/9). Ремонт: синхронизация батча по авторским правкам (P18 Sexy Lean Body, P23 без slightly plump), H-23 → recheck, калибровка рейтинга в rating-recipes/rating-techniques."
+ },
+ "post_actions": [
+  "verdicts/T5-39.json записан (этот файл); тир — только где вербатим автора однозначен, остальное null (LAWS §9); две даты: сборка 2026-12-02 / вердикт 2026-12-02 (quiz Q96)",
+  "batches/T5-39.md синхронизирован с рендером автора: P18 chubby plump body → sexy lean body (BODY-строка + POS, пометка SYNC); P23 slightly plump удалён (BODY-строка + POS, пометка SYNC)",
+  "specs/oc-canon.json 2.17.0: SELESTE канонизована прямым приказом автора (P13 silk-loft-arachne-weave, R35 Arachne-kin — первая арахна канона); канон зафиксирован по POS VERBATIM + вердикту автора (рендер закреплён из инбокса); version = canon_version = 2.17.0 — расхождение с шапкой батча (2.17.0) закрыто",
+  "specs/oc-canon.json: введён ЧИСЛОВОЙ OCID (ocid_registry + ocid_num у каждой записи; нумерация по порядку рождения канона, без перенумерации существующих; Seleste — №34) — приказ автора: стабильный числовой id, переживает переименования; строковые id/ключи не тронуты, гейты совместимы",
+  "specs/open-hypotheses.json 1.8.0: H-19…H-27 — первые рендер-результаты T5-39 (0/9 подтверждений, побочка P27-рамки; H-23 → status recheck_next_exp по прямому приказу)",
+  "specs/rating-recipes.json 1.12.0 + specs/rating-techniques.json 1.12.0: калибровка вердикта T5-39 — бюджет открытости (класс 1), реле-прикрытие вторым слоем (класс 2), носитель-одиночка без физики эротики (класс 3), цель камеры/фокуса, полнота-токены как риск вкуса",
+  "инбокс T5-39: пачка рендеров автора принята прилавком во время работ (19:23–19:25 UTC), X-триаж и слот-зрение прогнаны; файлы в Git не публикуются (политика инбокса, В20-гигиена)",
+  "инбокс-конвейер прогнан полностью: 34 файла → X-триаж 34/34 → слот-зрение 22 сматчено (P13 high → рендер-лок Seleste); inbox/uploads + inbox/previews закрыты от Git (.gitignore)",
+  "PRIVACY-FIX: ответы автора на QUIZ·100 изъяты из Git-индекса (quiz/author-quiz-answers.json + upload/quiz-100-answers-2026-12-01_22_11.md → git rm --cached, файлы остались локально; .gitignore дополнен) — нарушение секции 0 приказа найдено при проверке и закрыто; история коммитов не переписывалась (вне полномочий исполнителя)"
+ ]
+}

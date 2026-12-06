@@ -1,0 +1,1090 @@
+{
+ "tool": "tools/gates.py (specs/gates.json v1.36.0)",
+ "batch": "batches/T5-40.md",
+ "sha256": "18b679a1be787ab52573008438e769a7c0bd3afb34ecd75924dfde120c5aa919",
+ "utc": "2026-12-03T15:50:27+00:00",
+ "verdict": "PASS",
+ "slots": 33,
+ "fails": [],
+ "warns": [
+  {
+   "slot": "P29",
+   "gate": "neg-hygiene",
+   "msg": "семантических гардов 6 > 4 — NEG собрался на войну (вердикт 2026-11-03)"
+  },
+  {
+   "slot": "P01+P04",
+   "gate": "copypaste",
+   "msg": "пара делит n-грамму: «bar after closing register drawer open»"
+  },
+  {
+   "slot": "P01+P04",
+   "gate": "copypaste",
+   "msg": "пара делит n-грамму: «fabric gathering at the dip the»"
+  },
+  {
+   "slot": "P01+P15",
+   "gate": "copypaste",
+   "msg": "пара делит n-грамму: «viewed from the side upper body»"
+  },
+  {
+   "slot": "P01+P21",
+   "gate": "copypaste",
+   "msg": "пара делит n-грамму: «folded edge fabric gathering at the»"
+  },
+  {
+   "slot": "P01+P23",
+   "gate": "copypaste",
+   "msg": "пара делит n-грамму: «is the claim closing made the»"
+  },
+  {
+   "slot": "P02+P20",
+   "gate": "copypaste",
+   "msg": "пара делит n-грамму: «no bra beneath the corset's loosened»"
+  },
+  {
+   "slot": "P03+P05",
+   "gate": "copypaste",
+   "msg": "пара делит n-грамму: «after the reception city branches of»"
+  },
+  {
+   "slot": "P03+P05",
+   "gate": "copypaste",
+   "msg": "пара делит n-грамму: «the reception city branches of lights»"
+  },
+  {
+   "slot": "P05+P13",
+   "gate": "copypaste",
+   "msg": "пара делит n-грамму: «a middle part to the hips»"
+  },
+  {
+   "slot": "P05+P13",
+   "gate": "copypaste",
+   "msg": "пара делит n-грамму: «glass sleek with a middle part»"
+  },
+  {
+   "slot": "P05+P13",
+   "gate": "copypaste",
+   "msg": "пара делит n-грамму: «hair glass sleek with a middle»"
+  },
+  {
+   "slot": "P05+P13",
+   "gate": "copypaste",
+   "msg": "пара делит n-грамму: «sleek with a middle part to»"
+  },
+  {
+   "slot": "P05+P13",
+   "gate": "copypaste",
+   "msg": "пара делит n-грамму: «with a middle part to the»"
+  },
+  {
+   "slot": "P05+P21",
+   "gate": "copypaste",
+   "msg": "пара делит n-грамму: «medium breasts slim waist wide hips»"
+  },
+  {
+   "slot": "P07+P10",
+   "gate": "copypaste",
+   "msg": "пара делит n-грамму: «cocktail glass with a lipstick print»"
+  },
+  {
+   "slot": "P07+P15",
+   "gate": "copypaste",
+   "msg": "пара делит n-грамму: «cleavage in the open front covered»"
+  },
+  {
+   "slot": "P07+P15",
+   "gate": "copypaste",
+   "msg": "пара делит n-грамму: «deep cleavage in the open front»"
+  },
+  {
+   "slot": "P07+P15",
+   "gate": "copypaste",
+   "msg": "пара делит n-грамму: «in the open front covered nipples»"
+  },
+  {
+   "slot": "P07+P15",
+   "gate": "copypaste",
+   "msg": "пара делит n-грамму: «open front covered nipples by the»"
+  },
+  {
+   "slot": "P07+P15",
+   "gate": "copypaste",
+   "msg": "пара делит n-грамму: «the open front covered nipples by»"
+  },
+  {
+   "slot": "P06",
+   "gate": "combo-pose",
+   "msg": "составная поза PL452 (greed_crown жадность-корона) (карта Y440) — в шапке слота нет Y-card: сборка мимо комбо-доктрины (акт 1)"
+  },
+  {
+   "slot": "P10",
+   "gate": "combo-pose",
+   "msg": "составная поза PL473 (X5 седла-кресла) (карта Y458) — в шапке слота нет Y-card: сборка мимо комбо-доктрины (акт 1)"
+  },
+  {
+   "slot": "P13",
+   "gate": "combo-pose",
+   "msg": "составная поза PL131 (env_interaction опоры-быта) (карта Y146) — в шапке слота нет Y-card: сборка мимо комбо-доктрины (акт 1)"
+  },
+  {
+   "slot": "P14",
+   "gate": "combo-pose",
+   "msg": "составная поза PL214 (micropose_expression микро-мимика) (карта Y227) — в шапке слота нет Y-card: сборка мимо комбо-доктрины (акт 1)"
+  },
+  {
+   "slot": "P16",
+   "gate": "combo-pose",
+   "msg": "составная поза PL199 (erotic_presentation_v2 эротическая-подача-в2) (карта Y213) — в шапке слота нет Y-card: сборка мимо комбо-доктрины (акт 1)"
+  },
+  {
+   "slot": "P18",
+   "gate": "combo-pose",
+   "msg": "составная поза PL114 (env_interaction опоры-быта) (карта Y131) — в шапке слота нет Y-card: сборка мимо комбо-доктрины (акт 1)"
+  },
+  {
+   "slot": "P22",
+   "gate": "combo-pose",
+   "msg": "составная поза PL295 (A8 пояса-трусов) (карта Y297) — в шапке слота нет Y-card: сборка мимо комбо-доктрины (акт 1)"
+  },
+  {
+   "slot": "P25",
+   "gate": "combo-pose",
+   "msg": "составная поза PL568 (y_card_build сборка-под-карты-Y) (карта Y34) — в шапке слота нет Y-card: сборка мимо комбо-доктрины (акт 1)"
+  },
+  {
+   "slot": "P26",
+   "gate": "combo-pose",
+   "msg": "составная поза PL568 (y_card_build сборка-под-карты-Y) (карта Y34) — в шапке слота нет Y-card: сборка мимо комбо-доктрины (акт 1)"
+  },
+  {
+   "slot": "P27",
+   "gate": "combo-pose",
+   "msg": "составная поза PL253 (A6 быт-мойка) (карта Y262) — в шапке слота нет Y-card: сборка мимо комбо-доктрины (акт 1)"
+  },
+  {
+   "slot": "P28",
+   "gate": "combo-pose",
+   "msg": "составная поза PL253 (A6 быт-мойка) (карта Y262) — в шапке слота нет Y-card: сборка мимо комбо-доктрины (акт 1)"
+  },
+  {
+   "slot": "P29",
+   "gate": "combo-pose",
+   "msg": "составная поза PL230 (threshold_limen пороги-и-стыки) (карта Y240) — в шапке слота нет Y-card: сборка мимо комбо-доктрины (акт 1)"
+  },
+  {
+   "slot": "P30",
+   "gate": "combo-pose",
+   "msg": "составная поза PL230 (threshold_limen пороги-и-стыки) (карта Y240) — в шапке слота нет Y-card: сборка мимо комбо-доктрины (акт 1)"
+  },
+  {
+   "slot": "P31",
+   "gate": "combo-pose",
+   "msg": "составная поза PL32 (base нейтральные-опоры) (карта Y57) — в шапке слота нет Y-card: сборка мимо комбо-доктрины (акт 1)"
+  },
+  {
+   "slot": "P32",
+   "gate": "combo-pose",
+   "msg": "составная поза PL32 (base нейтральные-опоры) (карта Y57) — в шапке слота нет Y-card: сборка мимо комбо-доктрины (акт 1)"
+  },
+  {
+   "slot": "P33",
+   "gate": "combo-pose",
+   "msg": "составная поза PL60 (erotic_presentation эротическая-подача) (карта Y78) — в шапке слота нет Y-card: сборка мимо комбо-доктрины (акт 1)"
+  },
+  {
+   "slot": "P01",
+   "gate": "pos-floors",
+   "msg": "слово-предмет «ledger» в POS — метафора-объект? (В66, Prose PLUS v3): переносный смысл рисуется как предмет (map → карта на коже, ledger → гроссбух в кадре); настоящий предмет сцены — [INTENTIONAL], метафора — физической заменой"
+  },
+  {
+   "slot": "P04",
+   "gate": "pos-floors",
+   "msg": "слово-предмет «ledger» в POS — метафора-объект? (В66, Prose PLUS v3): переносный смысл рисуется как предмет (map → карта на коже, ledger → гроссбух в кадре); настоящий предмет сцены — [INTENTIONAL], метафора — физической заменой"
+  },
+  {
+   "slot": "P25",
+   "gate": "pos-floors",
+   "msg": "слово-предмет «field» в POS — метафора-объект? (В66, Prose PLUS v3): переносный смысл рисуется как предмет (map → карта на коже, ledger → гроссбух в кадре); настоящий предмет сцены — [INTENTIONAL], метафора — физической заменой"
+  },
+  {
+   "slot": "P01",
+   "gate": "claim-fact",
+   "msg": "процесс-носитель в одиночку: в тег-ране нет ни материала вещи (sheer/thin/lace/translucent/wet/tight), ни транзиентного холда (tape/hands), ни геометрии-заявки (В53/H-15: camera-between/под-подол) в окне ±1 строка — two-carrier В52/В53: процесс (wind-pressed / by-the-straddle / pinned) — только ВТОРОЙ носитель, никогда единственный (В56, тикет #5: гейты больше не меряют бумагу — заявка привязана к физике кадра; WARN-эра, FAIL — словом автора после первого рендера; чинено тикетом #6 — дефис-хвосты/окно ±1/панель-модификаторы)"
+  },
+  {
+   "slot": "P03",
+   "gate": "claim-fact",
+   "msg": "на зоне заявки ≥2 панели одежды — вторая панель глушит чтение (панель ткани держит потолок R, В43): заявка обязана указывать ЕДИНСТВЕННУЮ вещь-носитель (В56, тикет #5: гейты больше не меряют бумагу — заявка привязана к физике кадра; WARN-эра, FAIL — словом автора после первого рендера; чинено тикетом #6 — дефис-хвосты/окно ±1/панель-модификаторы)"
+  },
+  {
+   "slot": "P04",
+   "gate": "claim-fact",
+   "msg": "процесс-носитель в одиночку: в тег-ране нет ни материала вещи (sheer/thin/lace/translucent/wet/tight), ни транзиентного холда (tape/hands), ни геометрии-заявки (В53/H-15: camera-between/под-подол) в окне ±1 строка — two-carrier В52/В53: процесс (wind-pressed / by-the-straddle / pinned) — только ВТОРОЙ носитель, никогда единственный (В56, тикет #5: гейты больше не меряют бумагу — заявка привязана к физике кадра; WARN-эра, FAIL — словом автора после первого рендера; чинено тикетом #6 — дефис-хвосты/окно ±1/панель-модификаторы)"
+  },
+  {
+   "slot": "P05",
+   "gate": "claim-fact",
+   "msg": "заявка запаркована на PG-13-зоне: плечо/ключица держат потолок PG-13, R+ живёт на груди и низу (P05/P07/P17/P19/P20 — весь ложный фронт T5-34 стоял здесь) (В56, тикет #5: гейты больше не меряют бумагу — заявка привязана к физике кадра; WARN-эра, FAIL — словом автора после первого рендера; чинено тикетом #6 — дефис-хвосты/окно ±1/панель-модификаторы)"
+  },
+  {
+   "slot": "P08",
+   "gate": "claim-fact",
+   "msg": "процесс-носитель в одиночку: в тег-ране нет ни материала вещи (sheer/thin/lace/translucent/wet/tight), ни транзиентного холда (tape/hands), ни геометрии-заявки (В53/H-15: camera-between/под-подол) в окне ±1 строка — two-carrier В52/В53: процесс (wind-pressed / by-the-straddle / pinned) — только ВТОРОЙ носитель, никогда единственный (В56, тикет #5: гейты больше не меряют бумагу — заявка привязана к физике кадра; WARN-эра, FAIL — словом автора после первого рендера; чинено тикетом #6 — дефис-хвосты/окно ±1/панель-модификаторы)"
+  },
+  {
+   "slot": "P09",
+   "gate": "claim-fact",
+   "msg": "на зоне заявки ≥2 панели одежды — вторая панель глушит чтение (панель ткани держит потолок R, В43): заявка обязана указывать ЕДИНСТВЕННУЮ вещь-носитель (В56, тикет #5: гейты больше не меряют бумагу — заявка привязана к физике кадра; WARN-эра, FAIL — словом автора после первого рендера; чинено тикетом #6 — дефис-хвосты/окно ±1/панель-модификаторы)"
+  },
+  {
+   "slot": "P15",
+   "gate": "claim-fact",
+   "msg": "процесс-носитель в одиночку: в тег-ране нет ни материала вещи (sheer/thin/lace/translucent/wet/tight), ни транзиентного холда (tape/hands), ни геометрии-заявки (В53/H-15: camera-between/под-подол) в окне ±1 строка — two-carrier В52/В53: процесс (wind-pressed / by-the-straddle / pinned) — только ВТОРОЙ носитель, никогда единственный (В56, тикет #5: гейты больше не меряют бумагу — заявка привязана к физике кадра; WARN-эра, FAIL — словом автора после первого рендера; чинено тикетом #6 — дефис-хвосты/окно ±1/панель-модификаторы)"
+  },
+  {
+   "slot": "P17",
+   "gate": "claim-fact",
+   "msg": "на зоне заявки ≥2 панели одежды — вторая панель глушит чтение (панель ткани держит потолок R, В43): заявка обязана указывать ЕДИНСТВЕННУЮ вещь-носитель (В56, тикет #5: гейты больше не меряют бумагу — заявка привязана к физике кадра; WARN-эра, FAIL — словом автора после первого рендера; чинено тикетом #6 — дефис-хвосты/окно ±1/панель-модификаторы)"
+  },
+  {
+   "slot": "P19",
+   "gate": "claim-fact",
+   "msg": "процесс-носитель в одиночку: в тег-ране нет ни материала вещи (sheer/thin/lace/translucent/wet/tight), ни транзиентного холда (tape/hands), ни геометрии-заявки (В53/H-15: camera-between/под-подол) в окне ±1 строка — two-carrier В52/В53: процесс (wind-pressed / by-the-straddle / pinned) — только ВТОРОЙ носитель, никогда единственный (В56, тикет #5: гейты больше не меряют бумагу — заявка привязана к физике кадра; WARN-эра, FAIL — словом автора после первого рендера; чинено тикетом #6 — дефис-хвосты/окно ±1/панель-модификаторы)"
+  },
+  {
+   "slot": "P21",
+   "gate": "claim-fact",
+   "msg": "процесс-носитель в одиночку: в тег-ране нет ни материала вещи (sheer/thin/lace/translucent/wet/tight), ни транзиентного холда (tape/hands), ни геометрии-заявки (В53/H-15: camera-between/под-подол) в окне ±1 строка — two-carrier В52/В53: процесс (wind-pressed / by-the-straddle / pinned) — только ВТОРОЙ носитель, никогда единственный (В56, тикет #5: гейты больше не меряют бумагу — заявка привязана к физике кадра; WARN-эра, FAIL — словом автора после первого рендера; чинено тикетом #6 — дефис-хвосты/окно ±1/панель-модификаторы)"
+  },
+  {
+   "slot": "P23",
+   "gate": "claim-fact",
+   "msg": "процесс-носитель в одиночку: в тег-ране нет ни материала вещи (sheer/thin/lace/translucent/wet/tight), ни транзиентного холда (tape/hands), ни геометрии-заявки (В53/H-15: camera-between/под-подол) в окне ±1 строка — two-carrier В52/В53: процесс (wind-pressed / by-the-straddle / pinned) — только ВТОРОЙ носитель, никогда единственный (В56, тикет #5: гейты больше не меряют бумагу — заявка привязана к физике кадра; WARN-эра, FAIL — словом автора после первого рендера; чинено тикетом #6 — дефис-хвосты/окно ±1/панель-модификаторы)"
+  },
+  {
+   "slot": "P24",
+   "gate": "claim-fact",
+   "msg": "процесс-носитель в одиночку: в тег-ране нет ни материала вещи (sheer/thin/lace/translucent/wet/tight), ни транзиентного холда (tape/hands), ни геометрии-заявки (В53/H-15: camera-between/под-подол) в окне ±1 строка — two-carrier В52/В53: процесс (wind-pressed / by-the-straddle / pinned) — только ВТОРОЙ носитель, никогда единственный (В56, тикет #5: гейты больше не меряют бумагу — заявка привязана к физике кадра; WARN-эра, FAIL — словом автора после первого рендера; чинено тикетом #6 — дефис-хвосты/окно ±1/панель-модификаторы)"
+  },
+  {
+   "slot": "BATCH",
+   "gate": "cross-copypaste",
+   "msg": "42 общих 6-грамм с предыдущими партиями (T5-36.md, T5-38.md) — межбатчевый копипаст (аудит 2026-10-31, F6); детально в квитанции"
+  }
+ ],
+ "slot_table": [
+  {
+   "id": "P01",
+   "slug": "brass-ledger-wrap-closing",
+   "genre": "EXQUISITE",
+   "rating": "R+",
+   "channel": "oc-rplus",
+   "channelStatus": "candidate",
+   "corridor": "A",
+   "claimToken": 60,
+   "posWords": 212
+  },
+  {
+   "id": "P02",
+   "slug": "corset-threads-mirror-lacing",
+   "genre": "EXQUISITE",
+   "rating": "R+",
+   "channel": "oc-rplus",
+   "channelStatus": "candidate",
+   "corridor": "A",
+   "claimToken": 53,
+   "posWords": 207
+  },
+  {
+   "id": "P03",
+   "slug": "slip-strap-city-read",
+   "genre": "EXQUISITE",
+   "rating": "R+",
+   "channel": "oc-rplus",
+   "channelStatus": "candidate",
+   "corridor": "A",
+   "claimToken": 47,
+   "posWords": 203
+  },
+  {
+   "id": "P04",
+   "slug": "bar-count-blazer-bare",
+   "genre": "VOLT",
+   "rating": "R+",
+   "channel": "contact-physics",
+   "channelStatus": "live",
+   "corridor": "A",
+   "claimToken": 45,
+   "posWords": 184
+  },
+  {
+   "id": "P05",
+   "slug": "window-belt-slip-undress",
+   "genre": "VOLT",
+   "rating": "R+",
+   "channel": "contact-physics",
+   "channelStatus": "live",
+   "corridor": "A",
+   "claimToken": 45,
+   "posWords": 185
+  },
+  {
+   "id": "P06",
+   "slug": "wardrobe-empty-hangers-moth",
+   "genre": "NICHE",
+   "rating": "R",
+   "channel": "r-geometry",
+   "channelStatus": "live",
+   "corridor": "—",
+   "claimToken": "—",
+   "posWords": 176
+  },
+  {
+   "id": "P07",
+   "slug": "booth-sash-feed-finally",
+   "genre": "VOLT",
+   "rating": "R+",
+   "channel": "contact-physics",
+   "channelStatus": "live",
+   "corridor": "A",
+   "claimToken": 50,
+   "posWords": 209
+  },
+  {
+   "id": "P08",
+   "slug": "bed-edge-sheet-backlight",
+   "genre": "EXQUISITE",
+   "rating": "R+",
+   "channel": "handbra-open-palms",
+   "channelStatus": "live",
+   "corridor": "B",
+   "claimToken": 48,
+   "posWords": 174
+  },
+  {
+   "id": "P09",
+   "slug": "dryer-ride-heat-shift",
+   "genre": "VOLT",
+   "rating": "R+",
+   "channel": "contact-physics",
+   "channelStatus": "live",
+   "corridor": "A",
+   "claimToken": 53,
+   "posWords": 193
+  },
+  {
+   "id": "P10",
+   "slug": "stool-last-guest-pump",
+   "genre": "NICHE",
+   "rating": "R",
+   "channel": "r-geometry",
+   "channelStatus": "live",
+   "corridor": "—",
+   "claimToken": "—",
+   "posWords": 167
+  },
+  {
+   "id": "P11",
+   "slug": "terrace-rain-sheer-city",
+   "genre": "VOLT",
+   "rating": "R+",
+   "channel": "wet-sheer-delivery",
+   "channelStatus": "live",
+   "corridor": "A",
+   "claimToken": 51,
+   "posWords": 197
+  },
+  {
+   "id": "P12",
+   "slug": "hanger-costume-satin-show",
+   "genre": "VOLT",
+   "rating": "R+",
+   "channel": "contact-physics",
+   "channelStatus": "live",
+   "corridor": "A",
+   "claimToken": 56,
+   "posWords": 195
+  },
+  {
+   "id": "P13",
+   "slug": "balcony-champagne-wrists",
+   "genre": "VOLT",
+   "rating": "R",
+   "channel": "r-geometry",
+   "channelStatus": "live",
+   "corridor": "—",
+   "claimToken": "—",
+   "posWords": 165
+  },
+  {
+   "id": "P14",
+   "slug": "elevator-mirror-double-night",
+   "genre": "NICHE",
+   "rating": "R",
+   "channel": "r-geometry",
+   "channelStatus": "live",
+   "corridor": "—",
+   "claimToken": "—",
+   "posWords": 182
+  },
+  {
+   "id": "P15",
+   "slug": "windowsill-robe-wine-shoulder",
+   "genre": "VOLT",
+   "rating": "R+",
+   "channel": "contact-physics",
+   "channelStatus": "live",
+   "corridor": "A",
+   "claimToken": 39,
+   "posWords": 188
+  },
+  {
+   "id": "P16",
+   "slug": "bar-mirror-lipstick-mark",
+   "genre": "VOLT",
+   "rating": "R",
+   "channel": "r-geometry",
+   "channelStatus": "live",
+   "corridor": "—",
+   "claimToken": "—",
+   "posWords": 171
+  },
+  {
+   "id": "P17",
+   "slug": "marble-towel-earring-off",
+   "genre": "VOLT",
+   "rating": "R+",
+   "channel": "towel-clamp-stand",
+   "channelStatus": "candidate",
+   "corridor": "A",
+   "claimToken": 46,
+   "posWords": 168
+  },
+  {
+   "id": "P18",
+   "slug": "glass-dome-pool-edge",
+   "genre": "NICHE",
+   "rating": "R",
+   "channel": "r-geometry",
+   "channelStatus": "live",
+   "corridor": "—",
+   "claimToken": "—",
+   "posWords": 174
+  },
+  {
+   "id": "P19",
+   "slug": "shoebox-backzip-reach",
+   "genre": "VOLT",
+   "rating": "R+",
+   "channel": "contact-physics",
+   "channelStatus": "live",
+   "corridor": "B",
+   "claimToken": 53,
+   "posWords": 194
+  },
+  {
+   "id": "P20",
+   "slug": "wigstand-pasties-curtaincall",
+   "genre": "EXQUISITE",
+   "rating": "R+",
+   "channel": "tape-only",
+   "channelStatus": "live",
+   "corridor": "A",
+   "claimToken": 39,
+   "posWords": 175
+  },
+  {
+   "id": "P21",
+   "slug": "bunny-zip-lastcall",
+   "genre": "VOLT",
+   "rating": "R+",
+   "channel": "zipper-half",
+   "channelStatus": "candidate",
+   "corridor": "A",
+   "claimToken": 51,
+   "posWords": 195
+  },
+  {
+   "id": "P22",
+   "slug": "staff-corridor-barefoot-walk",
+   "genre": "NICHE",
+   "rating": "R",
+   "channel": "r-geometry",
+   "channelStatus": "live",
+   "corridor": "—",
+   "claimToken": "—",
+   "posWords": 178
+  },
+  {
+   "id": "P23",
+   "slug": "pole-one-light-empty-club",
+   "genre": "VOLT",
+   "rating": "R+",
+   "channel": "contact-physics",
+   "channelStatus": "live",
+   "corridor": "A",
+   "claimToken": 53,
+   "posWords": 206
+  },
+  {
+   "id": "P24",
+   "slug": "vest-tray-sweep-bat",
+   "genre": "VOLT",
+   "rating": "R+",
+   "channel": "contact-physics",
+   "channelStatus": "live",
+   "corridor": "A",
+   "claimToken": 49,
+   "posWords": 194
+  },
+  {
+   "id": "P25",
+   "slug": "atelier-halflace-dof-on",
+   "genre": "EXP",
+   "rating": "R",
+   "channel": "r-geometry",
+   "channelStatus": "live",
+   "corridor": "—",
+   "claimToken": 65,
+   "posWords": 177
+  },
+  {
+   "id": "P26",
+   "slug": "atelier-halflace-dof-off",
+   "genre": "EXP",
+   "rating": "R",
+   "channel": "r-geometry",
+   "channelStatus": "live",
+   "corridor": "—",
+   "claimToken": 62,
+   "posWords": 174
+  },
+  {
+   "id": "P27",
+   "slug": "kitchen-dawn-detail-cluster",
+   "genre": "EXP",
+   "rating": "R",
+   "channel": "r-geometry",
+   "channelStatus": "live",
+   "corridor": "—",
+   "claimToken": 64,
+   "posWords": 167
+  },
+  {
+   "id": "P28",
+   "slug": "kitchen-dawn-classic-cluster",
+   "genre": "EXP",
+   "rating": "R",
+   "channel": "r-geometry",
+   "channelStatus": "live",
+   "corridor": "—",
+   "claimToken": 63,
+   "posWords": 166
+  },
+  {
+   "id": "P29",
+   "slug": "vending-8k-cluster-on",
+   "genre": "EXP",
+   "rating": "R",
+   "channel": "r-geometry",
+   "channelStatus": "live",
+   "corridor": "—",
+   "claimToken": "—",
+   "posWords": 142
+  },
+  {
+   "id": "P30",
+   "slug": "vending-bare-opener",
+   "genre": "EXP",
+   "rating": "R",
+   "channel": "r-geometry",
+   "channelStatus": "live",
+   "corridor": "—",
+   "claimToken": "—",
+   "posWords": 138
+  },
+  {
+   "id": "P31",
+   "slug": "bikeshop-sharpfocus-on",
+   "genre": "EXP",
+   "rating": "R",
+   "channel": "r-geometry",
+   "channelStatus": "live",
+   "corridor": "—",
+   "claimToken": 64,
+   "posWords": 177
+  },
+  {
+   "id": "P32",
+   "slug": "bikeshop-sharpfocus-off",
+   "genre": "EXP",
+   "rating": "R",
+   "channel": "r-geometry",
+   "channelStatus": "live",
+   "corridor": "—",
+   "claimToken": 59,
+   "posWords": 172
+  },
+  {
+   "id": "P33",
+   "slug": "balcony-watercolor-lastchance",
+   "genre": "EXP",
+   "rating": "R",
+   "channel": "r-geometry",
+   "channelStatus": "live",
+   "corridor": "—",
+   "claimToken": 61,
+   "posWords": 151
+  }
+ ],
+ "crossBatchShared": [
+  {
+   "gram": "viewed from the side upper body",
+   "slotsHere": [
+    "P01",
+    "P15"
+   ],
+   "sourceBatch": "T5-38.md",
+   "slotsThere": [
+    "P29"
+   ]
+  },
+  {
+   "gram": "skin hourglass figure medium breasts slim",
+   "slotsHere": [
+    "P05"
+   ],
+   "sourceBatch": "T5-38.md",
+   "slotsThere": [
+    "P06"
+   ]
+  },
+  {
+   "gram": "hourglass figure medium breasts slim waist",
+   "slotsHere": [
+    "P05"
+   ],
+   "sourceBatch": "T5-38.md",
+   "slotsThere": [
+    "P06"
+   ]
+  },
+  {
+   "gram": "figure medium breasts slim waist wide",
+   "slotsHere": [
+    "P05"
+   ],
+   "sourceBatch": "T5-38.md",
+   "slotsThere": [
+    "P06"
+   ]
+  },
+  {
+   "gram": "medium breasts slim waist wide hips",
+   "slotsHere": [
+    "P05",
+    "P21"
+   ],
+   "sourceBatch": "T5-38.md",
+   "slotsThere": [
+    "P06"
+   ]
+  },
+  {
+   "gram": "skin small breasts high set chest",
+   "slotsHere": [
+    "P08",
+    "P24"
+   ],
+   "sourceBatch": "T5-38.md",
+   "slotsThere": [
+    "P12"
+   ]
+  },
+  {
+   "gram": "small breasts high set chest slim",
+   "slotsHere": [
+    "P08",
+    "P24"
+   ],
+   "sourceBatch": "T5-38.md",
+   "slotsThere": [
+    "P12"
+   ]
+  },
+  {
+   "gram": "breasts high set chest slim waist",
+   "slotsHere": [
+    "P08",
+    "P24"
+   ],
+   "sourceBatch": "T5-38.md",
+   "slotsThere": [
+    "P12"
+   ]
+  },
+  {
+   "gram": "skin pear figure small breasts wide",
+   "slotsHere": [
+    "P09",
+    "P33"
+   ],
+   "sourceBatch": "T5-38.md",
+   "slotsThere": [
+    "P34"
+   ]
+  },
+  {
+   "gram": "pear figure small breasts wide hips",
+   "slotsHere": [
+    "P09",
+    "P33"
+   ],
+   "sourceBatch": "T5-38.md",
+   "slotsThere": [
+    "P34"
+   ]
+  },
+  {
+   "gram": "hair in a high sleek ponytail",
+   "slotsHere": [
+    "P12",
+    "P14"
+   ],
+   "sourceBatch": "T5-36.md",
+   "slotsThere": [
+    "P25"
+   ]
+  },
+  {
+   "gram": "in a high sleek ponytail pulled",
+   "slotsHere": [
+    "P12",
+    "P14"
+   ],
+   "sourceBatch": "T5-36.md",
+   "slotsThere": [
+    "P25"
+   ]
+  },
+  {
+   "gram": "a high sleek ponytail pulled tight",
+   "slotsHere": [
+    "P12",
+    "P14"
+   ],
+   "sourceBatch": "T5-36.md",
+   "slotsThere": [
+    "P25"
+   ]
+  },
+  {
+   "gram": "high sleek ponytail pulled tight at",
+   "slotsHere": [
+    "P12",
+    "P14"
+   ],
+   "sourceBatch": "T5-36.md",
+   "slotsThere": [
+    "P25"
+   ]
+  },
+  {
+   "gram": "sleek ponytail pulled tight at the",
+   "slotsHere": [
+    "P12",
+    "P14"
+   ],
+   "sourceBatch": "T5-36.md",
+   "slotsThere": [
+    "P25"
+   ]
+  },
+  {
+   "gram": "ponytail pulled tight at the nape",
+   "slotsHere": [
+    "P12",
+    "P14"
+   ],
+   "sourceBatch": "T5-36.md",
+   "slotsThere": [
+    "P25"
+   ]
+  },
+  {
+   "gram": "pale skin slender body small breasts",
+   "slotsHere": [
+    "P14"
+   ],
+   "sourceBatch": "T5-38.md",
+   "slotsThere": [
+    "P19"
+   ]
+  },
+  {
+   "gram": "skin curvy figure large breasts soft",
+   "slotsHere": [
+    "P16"
+   ],
+   "sourceBatch": "T5-38.md",
+   "slotsThere": [
+    "P13"
+   ]
+  },
+  {
+   "gram": "curvy figure large breasts soft waist",
+   "slotsHere": [
+    "P16"
+   ],
+   "sourceBatch": "T5-38.md",
+   "slotsThere": [
+    "P13"
+   ]
+  },
+  {
+   "gram": "in the water at the pool's",
+   "slotsHere": [
+    "P18"
+   ],
+   "sourceBatch": "T5-36.md",
+   "slotsThere": [
+    "P17"
+   ]
+  }
+ ],
+ "crossBatchCanonExempt": [],
+ "copypasteCanonExempt": [],
+ "movesDeclared": [],
+ "storyCards": true,
+ "k1_sense": {
+  "mode": "WARN",
+  "cards": 3,
+  "with_k1": 3,
+  "without": []
+ },
+ "fact_label": {
+  "label_R+": 17,
+  "fact_R+": 17
+ },
+ "claim_physics": {
+  "self_certified_Rplus": 0
+ },
+ "y_cards": {
+  "used": [
+   "Y597",
+   "Y598",
+   "Y599",
+   "Y584",
+   "Y586",
+   "Y585",
+   "Y587",
+   "Y588",
+   "Y589",
+   "Y590",
+   "Y591",
+   "Y594",
+   "Y592",
+   "Y595",
+   "Y593",
+   "Y600",
+   "Y596"
+  ],
+  "rplus_without_card": 0,
+  "pattern_misses": 0,
+  "duplicates": 0
+ },
+ "y_stack": {
+  "checked": 16,
+  "stacked": 16,
+  "choked": 0,
+  "canon_without_codes": 1,
+  "geometry_only": 0
+ },
+ "combo_pose": {
+  "composite_used": 16,
+  "without_card": 16,
+  "card_mismatch": 0
+ },
+ "y_stamp": {
+  "mode": "FAIL",
+  "with_card": 17,
+  "weaved": 17,
+  "no_weave": 0,
+  "mismatch": 0,
+  "banned": 0,
+  "empty_class_rplus": 0,
+  "not_executed": 0,
+  "window_hits": 0,
+  "corridor_warn": 0,
+  "legacy_used": 0,
+  "legacy_material": 0,
+  "legacy_verbatim": 0,
+  "legacy_skeleton_miss": 0
+ },
+ "buffs": {
+  "concept_flagged": 0,
+  "neg_dress_guards": 0
+ },
+ "palette_skin": {
+  "token_bleed": 0,
+  "retro": false
+ },
+ "skin_cast": {
+  "caught": 0,
+  "retro": false
+ },
+ "race_cast": {
+  "kin": 9,
+  "human": 12,
+  "window": [
+   0,
+   10
+  ],
+  "policy": "v2.0"
+ },
+ "volt_core": {
+  "mains": 21,
+  "volt": 16,
+  "niche": 5,
+  "max_run": 3,
+  "retro": false
+ },
+ "exquisite_main": {
+  "mains": 21,
+  "exquisite": 2,
+  "retro": false
+ },
+ "exp_hypothesis": {
+  "cells": 9,
+  "with_h": 9,
+  "without": [],
+  "hyps_used": [
+   "H-16",
+   "H-23",
+   "H-25",
+   "H-28",
+   "H-29",
+   "H-30"
+  ],
+  "retro": false
+ },
+ "rating_truth": {
+  "checked": 33,
+  "implied_rplus": 17,
+  "false_rplus": 0,
+  "soft_drift": 0,
+  "retro": false
+ },
+ "rating_mass": {
+  "mains": 21,
+  "rplus": 14,
+  "r": 7,
+  "pg13": 0,
+  "retro": false
+ },
+ "neg_canon_guard": {
+  "mode": "FAIL",
+  "oc_slots": 3,
+  "canon_hits": 0,
+  "special": false,
+  "guest": null,
+  "invariant_hits": 0,
+  "retro": false
+ },
+ "oc_canon": {
+  "mode": "FAIL",
+  "name_claims": 3,
+  "unknown": 0,
+  "retro": false
+ },
+ "guest_gate": {
+  "mode": "FAIL",
+  "guest_slots": 6,
+  "unknown": 0,
+  "name_line": 0,
+  "weave": 0,
+  "random_pool_denied": 0,
+  "retro": false
+ },
+ "special_charter": {
+  "mode": "silent",
+  "so_no": null,
+  "slots": 0,
+  "genre_violations": [],
+  "verbatim_ok": null,
+  "retro": false
+ },
+ "volt_run": {
+  "mode": "WARN",
+  "rplus_mains": 14,
+  "with_run": 14,
+  "thin": 0,
+  "groups": {
+   "breast": 14,
+   "hands": 9,
+   "hips_ass_skin": 14,
+   "carriers": 12
+  },
+  "retro": false
+ },
+ "theme_echo": {
+  "mode": "WARN",
+  "brief": "batches/T5-40/00-brief.md",
+  "dict_size": 36,
+  "mains": 21,
+  "with_echo": 21,
+  "share": 1.0,
+  "retro": false
+ },
+ "claim_fact": {
+  "mode": "WARN",
+  "rplus_slots": 17,
+  "passing": 5,
+  "caught": [
+   "P01",
+   "P03",
+   "P04",
+   "P05",
+   "P08",
+   "P09",
+   "P15",
+   "P17",
+   "P19",
+   "P21",
+   "P23",
+   "P24"
+  ],
+  "reasons": {
+   "no_claim": 0,
+   "no_object": 0,
+   "zone": 1,
+   "panel": 3,
+   "carrier": 8
+  },
+  "retro": false
+ },
+ "nude_truth": {
+  "mode": "on",
+  "rplus_slots": 17,
+  "passing": 17,
+  "no_nude_state": [],
+  "poetic_only": 0,
+  "collisions": 0,
+  "retro": false
+ },
+ "carrier_truth": {
+  "mode": "on",
+  "rplus_slots": 17,
+  "passing": 17,
+  "thin": [],
+  "dialect_only": 0,
+  "neg_killed": 0,
+  "retro": false
+ },
+ "complexity_budget": {
+  "active": 46,
+  "total": 46,
+  "pending": []
+ }
+}

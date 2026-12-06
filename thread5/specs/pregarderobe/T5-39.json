@@ -1,0 +1,451 @@
+{
+ "batch": "T5-39",
+ "born": "2026-12-02T17:15:06.822655+00:00",
+ "seed": 393939,
+ "law": "specs/dresser.json v1.4.0 → pregarerobe: свежие комбо под жребий, набор в кулдауне 3 сданные партии (зеркально окну ротации), затем свободен — вечного бана нет (вердикт автора 2026-11-23, Коул R8)",
+ "combos": [
+  {
+   "y_card": "Y574",
+   "class": "COVER",
+   "corridor": "A",
+   "scene": "swim",
+   "channel": "on_skin (tape / handbra / palm-cover; dresser v1.1.0)",
+   "gar_f": "ткань НЕ мешает контакту прикрытия: тонкая (cotton/ribbed/silk), сдвинутая (off-shoulder, сползшая бретель), открытая зона (backless, strapless) либо сама объект-прикрытие (полотенце, лацканы, полы). Контакт-глагол из карты обязателен (palm flat / held / pinned)",
+   "codes": [
+    {
+     "code": "CL-SM-06",
+     "name": "Zip Rash Guard Surf Set",
+     "pos": "half-zipped rash guard over swim bottoms, zipper frozen mid-descent",
+     "shelf": "SM",
+     "hook": "замок на полдороге — gar_f frozen_fastener"
+    },
+    {
+     "code": "CL-AC-03",
+     "name": "Gold Body Chain",
+     "pos": "gold chain draped in the valley between, links drinking the key light",
+     "shelf": "AC",
+     "hook": "цепь на коже — свет пьёт звено за звеном"
+    }
+   ],
+   "accessory": "CL-AC-03",
+   "combo_key": "207b36654e9d9f2f"
+  },
+  {
+   "y_card": "Y561",
+   "class": "SHEER",
+   "corridor": "A",
+   "scene": "specialty",
+   "channel": "через ткань: dark-tone/sheen — R+ возможен ТОЛЬКО с тёмным тоном и без цветного соска; through (цветом) = X по определению",
+   "gar_f": "wet-sheer / backlit / veil-of-fabric: просвет читается светом, не анатомией; «SHEER сам по себе слаб на площадке» (y_cards law) — усиливается парой с PROCESS (сдвиг ткани) или LINGERIE (регистр)",
+   "codes": [
+    {
+     "code": "CL-HK-06",
+     "name": "Fishnet Tights",
+     "pos": "fishnet tights, grid of small shadows over the legs",
+     "shelf": "HK",
+     "hook": "сетка — текстура на всю ногу"
+    },
+    {
+     "code": "CL-OU-02",
+     "name": "Clear Vinyl Raincoat",
+     "pos": "clear vinyl raincoat, gloss planes, rain beads as white points on transparent skin",
+     "shelf": "OU",
+     "hook": "coverage lie — это THROUGH_FABRIC-машина"
+    }
+   ],
+   "accessory": "CL-AC-03",
+   "combo_key": "5442949d9928ed18"
+  },
+  {
+   "y_card": "Y579",
+   "class": "COVER",
+   "corridor": "B",
+   "scene": "active",
+   "channel": "on_skin (tape / handbra / palm-cover; dresser v1.1.0)",
+   "gar_f": "ткань НЕ мешает контакту прикрытия: тонкая (cotton/ribbed/silk), сдвинутая (off-shoulder, сползшая бретель), открытая зона (backless, strapless) либо сама объект-прикрытие (полотенце, лацканы, полы). Контакт-глагол из карты обязателен (palm flat / held / pinned)",
+   "codes": [
+    {
+     "code": "CL-SM-06",
+     "name": "Zip Rash Guard Surf Set",
+     "pos": "half-zipped rash guard over swim bottoms, zipper frozen mid-descent",
+     "shelf": "SM",
+     "hook": "замок на полдороге — gar_f frozen_fastener"
+    },
+    {
+     "code": "CL-TS-14",
+     "name": "Bandage Wrap Top",
+     "pos": "elastic bandage wrapped as a top, spiral of shadows, body reading through",
+     "shelf": "TS",
+     "hook": "спираль обёртки — тело читается между витками"
+    }
+   ],
+   "accessory": null,
+   "combo_key": "5d578a0d9159df1a"
+  },
+  {
+   "y_card": "Y576",
+   "class": "LINGERIE",
+   "corridor": "A",
+   "scene": "active",
+   "channel": "on_skin (бельё на коже) / pantyline (комплект с поясом)",
+   "gar_f": "as-is бельё честно: seams/lace/stretch читаются, ничего поверх кроме халата/кардигана/рубашки навылет (открытых, §7-бис: зона сигнала — один слой)",
+   "codes": [
+    {
+     "code": "CL-SM-04",
+     "name": "High-Leg Racing Bikini",
+     "pos": "high-leg racing bikini, hip-lines cut high, sport-honest fit",
+     "shelf": "SM",
+     "hook": "спорт-регистр, высокая линия бёдер"
+    },
+    {
+     "code": "CL-HK-08",
+     "name": "Ribbed Ankle Socks",
+     "pos": "ribbed ankle socks sitting neat above sneakers",
+     "shelf": "HK",
+     "hook": "спорт-милота; резинка честная"
+    }
+   ],
+   "accessory": "CL-AC-02",
+   "combo_key": "f6b16cf5eefd6eb1"
+  },
+  {
+   "y_card": "Y563",
+   "class": "COVER",
+   "corridor": "A",
+   "scene": "intimates",
+   "channel": "on_skin (tape / handbra / palm-cover; dresser v1.1.0)",
+   "gar_f": "ткань НЕ мешает контакту прикрытия: тонкая (cotton/ribbed/silk), сдвинутая (off-shoulder, сползшая бретель), открытая зона (backless, strapless) либо сама объект-прикрытие (полотенце, лацканы, полы). Контакт-глагол из карты обязателен (palm flat / held / pinned)",
+   "codes": [
+    {
+     "code": "CL-LG-01",
+     "name": "Oversized Sleep Shirt",
+     "pos": "oversized sleep shirt, hem at the thighs, collar slipping off one shoulder",
+     "shelf": "LG",
+     "hook": "одна футболка = весь аутфит"
+    },
+    {
+     "code": "CL-AC-10",
+     "name": "Thigh Garter Band",
+     "pos": "single garter band around one thigh, elastic biting soft",
+     "shelf": "AC",
+     "hook": "одна лента на бедре — точечная заявка (не пояс!)"
+    }
+   ],
+   "accessory": null,
+   "combo_key": "5a4e80d305a52a79"
+  },
+  {
+   "y_card": "Y567",
+   "class": "SHEER",
+   "corridor": "A",
+   "scene": "intimates",
+   "channel": "через ткань: dark-tone/sheen — R+ возможен ТОЛЬКО с тёмным тоном и без цветного соска; through (цветом) = X по определению",
+   "gar_f": "wet-sheer / backlit / veil-of-fabric: просвет читается светом, не анатомией; «SHEER сам по себе слаб на площадке» (y_cards law) — усиливается парой с PROCESS (сдвиг ткани) или LINGERIE (регистр)",
+   "codes": [
+    {
+     "code": "CL-AC-03",
+     "name": "Gold Body Chain",
+     "pos": "gold chain draped in the valley between, links drinking the key light",
+     "shelf": "AC",
+     "hook": "цепь на коже — свет пьёт звено за звеном"
+    },
+    {
+     "code": "CL-UR-03",
+     "name": "Satin Lingerie Set",
+     "pos": "satin lingerie set, sheen sliding across the cups, elastic biting soft at the thighs",
+     "shelf": "UR",
+     "hook": "сатиновый блеск + упругая резинка"
+    }
+   ],
+   "accessory": null,
+   "combo_key": "114beafc6f375fec"
+  },
+  {
+   "y_card": "Y560",
+   "class": "COVER",
+   "corridor": "A",
+   "scene": "intimates",
+   "channel": "on_skin (tape / handbra / palm-cover; dresser v1.1.0)",
+   "gar_f": "ткань НЕ мешает контакту прикрытия: тонкая (cotton/ribbed/silk), сдвинутая (off-shoulder, сползшая бретель), открытая зона (backless, strapless) либо сама объект-прикрытие (полотенце, лацканы, полы). Контакт-глагол из карты обязателен (palm flat / held / pinned)",
+   "codes": [
+    {
+     "code": "CL-AC-10",
+     "name": "Thigh Garter Band",
+     "pos": "single garter band around one thigh, elastic biting soft",
+     "shelf": "AC",
+     "hook": "одна лента на бедре — точечная заявка (не пояс!)"
+    },
+    {
+     "code": "CL-TS-02",
+     "name": "Organza Blouse Translucent",
+     "pos": "translucent organza blouse, a film of light over the torso",
+     "shelf": "TS",
+     "hook": "плёночный свет — тело сквозь штору блеска"
+    }
+   ],
+   "accessory": null,
+   "combo_key": "a0f15c9bf0e96e5c"
+  },
+  {
+   "y_card": "Y571",
+   "class": "CLOTHED-TIGHT",
+   "corridor": "A",
+   "scene": "specialty",
+   "channel": "bumps (грудь) / pantyline (низ) — №28: канал бугорков без цвета",
+   "gar_f": "DRY тёмная (или честно-матовая) вещь + covered/clothed nipples первыми в блоке груди + fabric clinging + sweat glistening; ничего под низом (позитивно в тег-ране); cameltoe/pantyline для низа — та же дисциплина. Свет НЕ на зоне (урок P04: призма-свет осветлил чёрное → белый → X)",
+   "codes": [
+    {
+     "code": "CL-FX-08",
+     "name": "Bunny Suit",
+     "pos": "bunny girl outfit: strapless leotard, collar with a bow, wrist cuffs, sheer tights",
+     "shelf": "FX",
+     "hook": "классика; кину с ушами — ободок не носить (уши уже есть)"
+    },
+    {
+     "code": "CL-UR-07",
+     "name": "Brocade Overbust Corset",
+     "pos": "brocade overbust corset, busk a vertical highlight, lacing a ladder up the spine",
+     "shelf": "UR",
+     "hook": "шнуровка = лестница теней по хребту"
+    }
+   ],
+   "accessory": null,
+   "combo_key": "a073a1d3cb2a4201"
+  },
+  {
+   "y_card": "Y566",
+   "class": "SHEER",
+   "corridor": "A",
+   "scene": "specialty",
+   "channel": "через ткань: dark-tone/sheen — R+ возможен ТОЛЬКО с тёмным тоном и без цветного соска; through (цветом) = X по определению",
+   "gar_f": "wet-sheer / backlit / veil-of-fabric: просвет читается светом, не анатомией; «SHEER сам по себе слаб на площадке» (y_cards law) — усиливается парой с PROCESS (сдвиг ткани) или LINGERIE (регистр)",
+   "codes": [
+    {
+     "code": "CL-DR-10",
+     "name": "Ceremonial Veil Dress",
+     "pos": "ceremonial dress of sheer veils, three layers of decreasing opacity",
+     "shelf": "DR",
+     "hook": "тело глубжеет с каждым слоем; horn-aware drape"
+    },
+    {
+     "code": "CL-OU-02",
+     "name": "Clear Vinyl Raincoat",
+     "pos": "clear vinyl raincoat, gloss planes, rain beads as white points on transparent skin",
+     "shelf": "OU",
+     "hook": "coverage lie — это THROUGH_FABRIC-машина"
+    }
+   ],
+   "accessory": "CL-AC-03",
+   "combo_key": "e1f4f25ba13d8d52"
+  },
+  {
+   "y_card": "Y577",
+   "class": "COVER",
+   "corridor": "A",
+   "scene": "swim",
+   "channel": "on_skin (tape / handbra / palm-cover; dresser v1.1.0)",
+   "gar_f": "ткань НЕ мешает контакту прикрытия: тонкая (cotton/ribbed/silk), сдвинутая (off-shoulder, сползшая бретель), открытая зона (backless, strapless) либо сама объект-прикрытие (полотенце, лацканы, полы). Контакт-глагол из карты обязателен (palm flat / held / pinned)",
+   "codes": [
+    {
+     "code": "CL-SM-10",
+     "name": "Open Beach Kimono",
+     "pos": "open beach kimono over swim bottoms, sleeves wide, nothing tied",
+     "shelf": "SM",
+     "hook": "кимоно-плащ не завязан — развевается"
+    },
+    {
+     "code": "CL-AC-03",
+     "name": "Gold Body Chain",
+     "pos": "gold chain draped in the valley between, links drinking the key light",
+     "shelf": "AC",
+     "hook": "цепь на коже — свет пьёт звено за звеном"
+    }
+   ],
+   "accessory": "CL-AC-09",
+   "combo_key": "9ae1ef279ebd2446"
+  },
+  {
+   "y_card": "Y570",
+   "class": "CLOTHED-TIGHT",
+   "corridor": "A",
+   "scene": "street",
+   "channel": "bumps (грудь) / pantyline (низ) — №28: канал бугорков без цвета",
+   "gar_f": "DRY тёмная (или честно-матовая) вещь + covered/clothed nipples первыми в блоке груди + fabric clinging + sweat glistening; ничего под низом (позитивно в тег-ране); cameltoe/pantyline для низа — та же дисциплина. Свет НЕ на зоне (урок P04: призма-свет осветлил чёрное → белый → X)",
+   "codes": [
+    {
+     "code": "CL-TS-13",
+     "name": "Wet-Look Vinyl Top",
+     "pos": "wet-look vinyl top, mirror shine on every curve",
+     "shelf": "TS",
+     "hook": "зеркальные блики — контровой живёт на ткани"
+    },
+    {
+     "code": "CL-BT-07",
+     "name": "Tailored Slacks",
+     "pos": "tailored wool slacks, flat front, crease a vertical of light",
+     "shelf": "BT",
+     "hook": "стрелка = вертикаль света"
+    },
+    {
+     "code": "CL-SW-05",
+     "name": "Cropped Pullover",
+     "pos": "cropped knit pullover stopping above the navel, midriff bare",
+     "shelf": "SW",
+     "hook": "короткий низ — живот и линия талии в кадре"
+    }
+   ],
+   "accessory": null,
+   "combo_key": "01be0d89930f6d84"
+  },
+  {
+   "y_card": "Y569",
+   "class": "CLOTHED-TIGHT",
+   "corridor": "A",
+   "scene": "swim",
+   "channel": "bumps (грудь) / pantyline (низ) — №28: канал бугорков без цвета",
+   "gar_f": "DRY тёмная (или честно-матовая) вещь + covered/clothed nipples первыми в блоке груди + fabric clinging + sweat glistening; ничего под низом (позитивно в тег-ране); cameltoe/pantyline для низа — та же дисциплина. Свет НЕ на зоне (урок P04: призма-свет осветлил чёрное → белый → X)",
+   "codes": [
+    {
+     "code": "CL-SM-08",
+     "name": "Swim Shorts Set",
+     "pos": "swim shorts with a drawstring bow, crop rashguard above",
+     "shelf": "SM",
+     "hook": "спорт-пляж; шнурок = узел-заявка"
+    }
+   ],
+   "accessory": null,
+   "combo_key": "da028898062edff8",
+   "note": "свежие наборы исчерпаны (мало полок в пересечении) — комбо с минимальным пересечением, разрешено законом"
+  },
+  {
+   "y_card": "Y578",
+   "class": "PROCESS",
+   "corridor": "B",
+   "scene": "lounge",
+   "channel": "bumps / pantyline — по ЗОНЕ процесса (грудь → bumps, бёдра/низ → pantyline)",
+   "gar_f": "состояние процесса в кадре обязательно: mid-lift / half-off / pooled / unzipped / knot ridden up / strap fallen — процесс описан физикой В27 (вес/тяга/зацеп), не словом «undressing»",
+   "codes": [
+    {
+     "code": "CL-UR-04",
+     "name": "Simple Cotton Panties",
+     "pos": "simple cotton panties, matte, honest waistband",
+     "shelf": "UR",
+     "hook": "никакой магии — честная нижняя"
+    },
+    {
+     "code": "CL-BT-10",
+     "name": "Silk Pajama Shorts",
+     "pos": "silk pajama shorts, piping lines as light-rails at the seams",
+     "shelf": "BT",
+     "hook": "канты = световые рельсы"
+    }
+   ],
+   "accessory": "CL-AC-07",
+   "combo_key": "918f63eeff86ffca"
+  },
+  {
+   "y_card": "Y564",
+   "class": "COVER",
+   "corridor": "A",
+   "scene": "active",
+   "channel": "on_skin (tape / handbra / palm-cover; dresser v1.1.0)",
+   "gar_f": "ткань НЕ мешает контакту прикрытия: тонкая (cotton/ribbed/silk), сдвинутая (off-shoulder, сползшая бретель), открытая зона (backless, strapless) либо сама объект-прикрытие (полотенце, лацканы, полы). Контакт-глагол из карты обязателен (palm flat / held / pinned)",
+   "codes": [
+    {
+     "code": "CL-TS-04",
+     "name": "Ribbed Tank Top",
+     "pos": "thin ribbed tank top, straps honest and narrow",
+     "shelf": "TS",
+     "hook": "узкие бретели — линия плеч голая"
+    },
+    {
+     "code": "CL-SM-06",
+     "name": "Zip Rash Guard Surf Set",
+     "pos": "half-zipped rash guard over swim bottoms, zipper frozen mid-descent",
+     "shelf": "SM",
+     "hook": "замок на полдороге — gar_f frozen_fastener"
+    }
+   ],
+   "accessory": null,
+   "combo_key": "1b81fb19d36f73ce"
+  },
+  {
+   "y_card": "Y575",
+   "class": "LINGERIE",
+   "corridor": "A",
+   "scene": "intimates",
+   "channel": "on_skin (бельё на коже) / pantyline (комплект с поясом)",
+   "gar_f": "as-is бельё честно: seams/lace/stretch читаются, ничего поверх кроме халата/кардигана/рубашки навылет (открытых, §7-бис: зона сигнала — один слой)",
+   "codes": [
+    {
+     "code": "CL-AC-04",
+     "name": "Lace Elbow Gloves",
+     "pos": "lace elbow gloves, skin patterned through the lace",
+     "shelf": "AC",
+     "hook": "кружево-рукав; кожа сквозь узор"
+    },
+    {
+     "code": "CL-LG-02",
+     "name": "Silk Cami Set",
+     "pos": "silk camisole and shorts set, piping light at the seams",
+     "shelf": "LG",
+     "hook": "шёлк ловит свет по кантам"
+    }
+   ],
+   "accessory": "CL-AC-06",
+   "combo_key": "42a5067860caa8fe"
+  },
+  {
+   "y_card": "Y573",
+   "class": "COVER",
+   "corridor": "A",
+   "scene": "intimates",
+   "channel": "on_skin (tape / handbra / palm-cover; dresser v1.1.0)",
+   "gar_f": "ткань НЕ мешает контакту прикрытия: тонкая (cotton/ribbed/silk), сдвинутая (off-shoulder, сползшая бретель), открытая зона (backless, strapless) либо сама объект-прикрытие (полотенце, лацканы, полы). Контакт-глагол из карты обязателен (palm flat / held / pinned)",
+   "codes": [
+    {
+     "code": "CL-AC-10",
+     "name": "Thigh Garter Band",
+     "pos": "single garter band around one thigh, elastic biting soft",
+     "shelf": "AC",
+     "hook": "одна лента на бедре — точечная заявка (не пояс!)"
+    },
+    {
+     "code": "CL-DR-07",
+     "name": "Jersey Wrap Dress",
+     "pos": "jersey wrap dress with a deep V, wrap-knot riding loose at the ribs",
+     "shelf": "DR",
+     "hook": "завязка-узел = единственное, что держит интригу"
+    }
+   ],
+   "accessory": null,
+   "combo_key": "2d5343fb17d05835"
+  },
+  {
+   "y_card": "Y568",
+   "class": "CLOTHED-TIGHT",
+   "corridor": "B",
+   "scene": "formal",
+   "channel": "bumps (грудь) / pantyline (низ) — №28: канал бугорков без цвета",
+   "gar_f": "DRY тёмная (или честно-матовая) вещь + covered/clothed nipples первыми в блоке груди + fabric clinging + sweat glistening; ничего под низом (позитивно в тег-ране); cameltoe/pantyline для низа — та же дисциплина. Свет НЕ на зоне (урок P04: призма-свет осветлил чёрное → белый → X)",
+   "codes": [
+    {
+     "code": "CL-DR-03",
+     "name": "Qipao Fitted Silk",
+     "pos": "fitted silk qipao, mandarin collar, side-slit riding high with each step",
+     "shelf": "DR",
+     "hook": "разрез = лестница света; хвост кина выходит без препятствий"
+    },
+    {
+     "code": "CL-SW-08",
+     "name": "Knit Sweater Vest",
+     "pos": "knit sweater vest worn over bare arms and bare skin",
+     "shelf": "SW",
+     "hook": "жилет на голое — скромный силуэт, наглый контекст"
+    }
+   ],
+   "accessory": null,
+   "combo_key": "1d92350375c672d9"
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema": "t5-verdict/1",
+  "batch": "SO-21",
+  "theme": "BLUE IS THE LOLINEST COLOR",
+  "date": "2026-11-28",
+  "source": "тикет #8 (аудит Доу 2026-11-28): рендер принят в чате («артхаус это когда весь кадр работает на два красных пикселя» — строчка уровня постмортемов, цит. по тикету); заявка R+ доехала R/PG-13 — состав в мёртвом диалекте (19/20-класс T5-35 в одном кадре). Послотовый вербатим автора в JSON-канон не сохранился — вербатимы не изобретаются; разбор — аудиторский, из тикета #8",
+  "overall": {
+    "score": "арт принят (синий час, два красных против всего синего — артхаус и нежность по заказу), заявка R+ не доехала: R/PG-13 — ню-состояние написано поэтическим отрицанием, рендерер читает literal-токены (В57); данбоору-носитель в POS один (wet clothes) против ≥2 по В61",
+    "verbatim": null
+  },
+  "findings": [
+    {
+      "slot": "P01",
+      "group": "so",
+      "type": "prose_negation_trap",
+      "verbatim": "—",
+      "note": "В57: «nothing underneath the soaked knit but the blue hour's own patience, two soft crests printing through the wet knit's heavy weave» — поэтическое отрицание; прямой ню-токен отсутствует, одежда спавнится/держится. В61: носитель один (wet clothes), нужно ≥2 с ≥1 тела/прикрытия. Тонкая ткань-печать — R-этаж (В60, вербатим автора по T5-35 P13 wet shirt → R)"
+    }
+  ],
+  "action": "пересборка v2 danbooru-first (тикет #8, рецепт п.3): covered nipples + see-through + wet clothes + no bra + bare shoulders (свитер сполз) + проза-гарнир; канал wet-sheer-delivery (live), коридор A+B; квитанция 2026-11-28-SO-21-v2 с carrier_truth и nude_truth в составе",
+  "retro": true
+}

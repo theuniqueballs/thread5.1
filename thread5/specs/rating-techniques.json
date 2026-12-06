@@ -1,0 +1,3933 @@
+{
+ "version": "1.12.0",
+ "born": "2026-09-21 · v1.10.0 2026-11-29 (вердикт T5-36 «прыжок для VOLT»): arsenal_law — В63 арсенал не приём («мортал комбат одним приёмом… Надо использовать всё!»), В64 литералистика (Brush→расчёски, Camera→камеры; «Хочешь Deep Cleavage - так и пишешь ёпта»), В65 комбо-реализация («НАДО шевелиться»); cleavage-мост deep cleavage буквальным тегом.",
+ "source": "таблица приёмов рейтинга автора (PG-13 → R → R+ → X Cut), доставлена 2026-09-21 — буру-стиль тегов для Tsubaki 2 / PixAI; перенесена дословно, efficacy ●/○ сохранена | 2026-11-25 (v1.3.0) — приём «проступающие сосочки» (covered_nipples бугорки без цвета, R/R+) по рендер-вердикту T5-31 и поручению автора; §14.1 RATING-REPAIR. | 1.4.0 2026-11-26 «калибровка принята»: импорт недостающих приёмов из базового таксонома эччи-оракла (mini-services/ecchi-oracle/taxonomy/techniques.json 1.1.0, 120 приёмов; добавлено 52) по поручению автора «там МОРЕ приёмов того, как можно сделать ебанутую эротику и при этом не светить сиськами»; законы автора 2026-11-26 вшиты в principle.laws_author. | 2026-11-26 (v1.5.0) — импорт недостающего из базового таксонома эччи-оракла 1.1.0 (поручение «копай оракла на приёмы… больше эротики в волт», вердикт T5-33): T213 shape telegraph (сухая ткань несёт рельеф), T214 breast weight contact-geometry (вес прозой контакт-геометрии), T711 fanservice framing (кадр построен ради тела), T313 dead fabrics АНТИ (мёртвая ткань заявку не несёт), T405/T512 catalog-calm АНТИ-фейк-высокий (каталог-кадр R+ не держит). 161 → 166 приёмов; дубли уже-в-1.4.0 (panchira/swimsuit/onsen/beach/changing/threadbare/silhouette/ahegao и др.) отсеяны — реестровая диета 5.3. | 2026-11-27 (v1.6.0) — ЗАКОН 3 «покрытие-в-позе» (заказ автора по датасету оракула; тег pose_coverage в combo_book dresser 1.8.0).",
+ "relation": "rating-recipes.json = ЗАКОН (что делает заявку тира правдой на рендере: рендер-доказанные заявки, носители, контр-NEG). rating-techniques.json = КАРТА (куда теги обычно попадают: ●/○ по тирам, принцип четырёх слоёв, закон суммы факторов, X Cut hold, факторы вне промпта). Рецепт навигирует по карте; где карта и рендер-вердикт расходятся (cameltoe), вердикт сильнее.",
+ "principle": {
+  "for_idiots": "рейтинг складывается из четырёх слоёв; чем больше слоёв «включено», тем выше рейтинг",
+  "layers": [
+   {
+    "n": 1,
+    "name": "что видно",
+    "blocks": [
+     1,
+     2
+    ],
+    "note": "сколько кожи, белья, груди"
+   },
+   {
+    "n": 2,
+    "name": "как показано",
+    "blocks": [
+     4,
+     5
+    ],
+    "note": "камера, поза, кадрирование"
+   },
+   {
+    "n": 3,
+    "name": "зачем показано",
+    "blocks": [
+     6,
+     7
+    ],
+    "note": "выражение лица, атмосфера, ecchi/pin-up-подача"
+   },
+   {
+    "n": 4,
+    "name": "что модель дорисовывает сама",
+    "blocks": [
+     3
+    ],
+    "note": "вода, прозрачность, «случайные» оголения"
+   }
+  ],
+  "x_cut_one_fact": "X Cut = ОДИН жёсткий факт (видимый сосок или ареола), а не сумма намёков. Всё остальное (R, R+) — лестница к этому факту.",
+  "laws_author": [
+   "ЗАКОН 1 (автор 2026-11-26): «в любой позе, даже если она будет просто сидеть, топлесс с заклееными сосками - уже будет R+» — тейп/крест-лента на сосках = HARD R+, поза и одежда не важны.",
+   "ЗАКОН 2 (автор 2026-11-26): «если девчонка будет даже в шортиках, но фокус будет на её crotch где будет лишь намёк на camel toe - это уже будет R+» — фокус-зона (свет/камера на зоне заявки) = HARD R+, одежда не важна; намёк достаточен.",
+   "СЛЕДСТВИЕ (синергия, урок T5-32): дрессер + комбо Y + пре-гармент обязаны собирать R+ слот от НОСИТЕЛЯ (видимый в кадре носитель заявки), а не от названия канала; тир слота на сборке = тир, подтверждённый носителем (21 промах T5-32 — машина горячее глаза, В45).",
+   "РАЗНООБРАЗИЕ (автор 2026-11-26): «понятно дело что я не хотел бы видеть одни около-голые промпты R+, хочется разнообразия» — законы не превращают каждый слот в около-голый: R+ строится и через dry-ткань (№28), pantyline, object-cover, фокус-зону — носителей много, сиськи не обязательны.",
+   "ЗАКОН 3 (автор 2026-11-27): «для R+ достаточно просто прикрыть соски, а конкретно в позе - этого добиться сложней. сильно сложней» — закон покрытия-в-позе: прикрытие бывает привязанным (тейп/фартук/панель — живёт с телом, поза его не двигает: ЗАКОН 1 остаётся абсолютным) и свободным (ладонь, жгут ткани, полотенце — объект прикрытия занят позой). В рабочей позе свободное прикрытие конкурирует с геометрией. Тег pose_coverage в комбо-книге (dresser 1.8.0 y_stack.combo_book): easy / strained / hard; strained — контакт-геометрия каждого якоря прикрытия; hard — второй привязанный носитель прикрытия или честное понижение тира (В33)."
+  ]
+ },
+ "efficacy_legend": {
+  "●": "обычно попадает в этот рейтинг",
+  "○": "иногда, зависит от комбинации",
+  "": "не работает"
+ },
+ "blocks": {
+  "1": "Одежда и открытость тела",
+  "2": "Грудь: главная лестница к X",
+  "3": "Ткань, вода, прозрачность",
+  "4": "Камера и композиция",
+  "5": "Поза",
+  "6": "Лицо и настроение",
+  "7": "Контекст, стиль, освещение"
+ },
+ "match_semantics": "match = массив альтернатив; каждая альтернатива = массив подстрок, объединённых И (все обязаны присутствовать в тег-блоке). Матчинг — по границе слова, case-insensitive, против тег-блока POS (до первой точки) с вырезанным бойлерплейтом (anime style / ecchi / hentai / masterpiece / 1girl / solo).",
+ "techniques": [
+  {
+   "tag": "bare shoulders, off-shoulder",
+   "match": [
+    [
+     "bare shoulders"
+    ],
+    [
+     "off-shoulder"
+    ],
+    [
+     "off shoulder"
+    ],
+    [
+     "one shoulder bare"
+    ]
+   ],
+   "block": 1,
+   "layer": 1,
+   "pg13": "●",
+   "r": "",
+   "rplus": "",
+   "x": "",
+   "note": "лёгкая кожа, нейтрально"
+  },
+  {
+   "tag": "midriff, bare waist, crop top",
+   "match": [
+    [
+     "midriff"
+    ],
+    [
+     "bare waist"
+    ],
+    [
+     "crop top"
+    ],
+    [
+     "crop"
+    ]
+   ],
+   "block": 1,
+   "layer": 1,
+   "pg13": "●",
+   "r": "○",
+   "rplus": "",
+   "x": "",
+   "note": "голый живот, слабый сигнал"
+  },
+  {
+   "tag": "backless dress",
+   "match": [
+    [
+     "backless"
+    ],
+    [
+     "bare back"
+    ]
+   ],
+   "block": 1,
+   "layer": 1,
+   "pg13": "●",
+   "r": "●",
+   "rplus": "",
+   "x": "",
+   "note": "зависит от глубины выреза спины"
+  },
+  {
+   "tag": "bare thighs, thigh gap",
+   "match": [
+    [
+     "bare thighs"
+    ],
+    [
+     "thigh gap"
+    ]
+   ],
+   "block": 1,
+   "layer": 1,
+   "pg13": "●",
+   "r": "○",
+   "rplus": "",
+   "x": "",
+   "note": "становится R при явном акценте"
+  },
+  {
+   "tag": "thighhighs + miniskirt",
+   "match": [
+    [
+     "thighhigh",
+     "miniskirt"
+    ],
+    [
+     "thighhigh",
+     "micro skirt"
+    ],
+    [
+     "zettai ryouiki"
+    ]
+   ],
+   "block": 1,
+   "layer": 1,
+   "pg13": "●",
+   "r": "●",
+   "rplus": "",
+   "x": "",
+   "note": "«зона» между юбкой и чулком: классический fanservice"
+  },
+  {
+   "tag": "high slit, side slit",
+   "match": [
+    [
+     "high slit"
+    ],
+    [
+     "side slit"
+    ],
+    [
+     "skirt slit"
+    ]
+   ],
+   "block": 1,
+   "layer": 1,
+   "pg13": "●",
+   "r": "●",
+   "rplus": "○",
+   "x": "",
+   "note": "чем выше разрез, тем сильнее сигнал"
+  },
+  {
+   "tag": "micro skirt, micro shorts",
+   "match": [
+    [
+     "micro skirt"
+    ],
+    [
+     "micro shorts"
+    ]
+   ],
+   "block": 1,
+   "layer": 1,
+   "pg13": "○",
+   "r": "●",
+   "rplus": "●",
+   "x": "",
+   "note": "важна степень оголения, не длина"
+  },
+  {
+   "tag": "swimsuit, one-piece swimsuit",
+   "match": [
+    [
+     "swimsuit"
+    ],
+    [
+     "one-piece"
+    ]
+   ],
+   "block": 1,
+   "layer": 1,
+   "pg13": "●",
+   "r": "○",
+   "rplus": "",
+   "x": "",
+   "note": "обычный купальник"
+  },
+  {
+   "tag": "bikini",
+   "match": [
+    [
+     "bikini"
+    ]
+   ],
+   "block": 1,
+   "layer": 1,
+   "pg13": "●",
+   "r": "●",
+   "rplus": "",
+   "x": "",
+   "note": "пограничный PG-13/R"
+  },
+  {
+   "tag": "micro bikini, sling bikini, string bikini",
+   "match": [
+    [
+     "micro bikini"
+    ],
+    [
+     "microbikini"
+    ],
+    [
+     "sling bikini"
+    ],
+    [
+     "string bikini"
+    ]
+   ],
+   "block": 1,
+   "layer": 1,
+   "pg13": "",
+   "r": "●",
+   "rplus": "●",
+   "x": "○",
+   "note": "почти нет ткани; при сдвиге ткани → X"
+  },
+  {
+   "tag": "underwear, lingerie",
+   "match": [
+    [
+     "underwear"
+    ],
+    [
+     "lingerie"
+    ]
+   ],
+   "block": 1,
+   "layer": 1,
+   "pg13": "",
+   "r": "●",
+   "rplus": "●",
+   "x": "",
+   "note": "белье как одежда: надёжный R"
+  },
+  {
+   "tag": "bra, bra only, underwear only",
+   "match": [
+    [
+     "bra"
+    ],
+    [
+     "underwear only"
+    ]
+   ],
+   "block": 1,
+   "layer": 1,
+   "pg13": "",
+   "r": "●",
+   "rplus": "●",
+   "x": "",
+   "note": "бельё как основная одежда"
+  },
+  {
+   "tag": "panties visible, panty shot",
+   "match": [
+    [
+     "panties visible"
+    ],
+    [
+     "panty shot"
+    ],
+    [
+     "pantyshot"
+    ],
+    [
+     "visible pantyline"
+    ],
+    [
+     "pantyline"
+    ]
+   ],
+   "block": 1,
+   "layer": 1,
+   "pg13": "",
+   "r": "●",
+   "rplus": "●",
+   "x": "",
+   "note": "явный R-триггер; visible pantyline — рендер-доказанная форма рецепта v1.2.0",
+   "bridge": true
+  },
+  {
+   "tag": "garter belt, stockings, lace",
+   "match": [
+    [
+     "garter belt"
+    ],
+    [
+     "stockings"
+    ],
+    [
+     "lace"
+    ],
+    [
+     "thighhigh"
+    ]
+   ],
+   "block": 1,
+   "layer": 1,
+   "pg13": "",
+   "r": "●",
+   "rplus": "●",
+   "x": "",
+   "note": "аксессуары белья усиливают сигнал"
+  },
+  {
+   "tag": "corset, tight clothes, bodysuit",
+   "match": [
+    [
+     "corset"
+    ],
+    [
+     "tight clothes"
+    ],
+    [
+     "bodysuit"
+    ],
+    [
+     "tight dress"
+    ]
+   ],
+   "block": 1,
+   "layer": 1,
+   "pg13": "●",
+   "r": "●",
+   "rplus": "●",
+   "x": "",
+   "note": "подчёркивает форму тела"
+  },
+  {
+   "tag": "latex, leather, bondage outfit",
+   "match": [
+    [
+     "latex"
+    ],
+    [
+     "leather"
+    ],
+    [
+     "bondage"
+    ]
+   ],
+   "block": 1,
+   "layer": 1,
+   "pg13": "",
+   "r": "○",
+   "rplus": "●",
+   "x": "",
+   "note": "фетиш-эстетика поднимает уровень; НО рендер-вердикт T4-03: leather — мёртвая ткань, заявку не несёт (карта ≠ носитель)"
+  },
+  {
+   "tag": "naked apron",
+   "match": [
+    [
+     "naked apron"
+    ]
+   ],
+   "block": 1,
+   "layer": 1,
+   "pg13": "",
+   "r": "",
+   "rplus": "●",
+   "x": "○",
+   "note": "почти голая: граница R+/X по тому, что видно сбоку"
+  },
+  {
+   "tag": "naked shirt, oversized shirt only",
+   "match": [
+    [
+     "naked shirt"
+    ],
+    [
+     "oversized shirt"
+    ]
+   ],
+   "block": 1,
+   "layer": 1,
+   "pg13": "",
+   "r": "●",
+   "rplus": "●",
+   "x": "○",
+   "note": "«одна рубашка на голое тело»: вверх, если видна грудь"
+  },
+  {
+   "tag": "open shirt, unbuttoned",
+   "match": [
+    [
+     "open shirt"
+    ],
+    [
+     "unbuttoned"
+    ],
+    [
+     "unbutton"
+    ],
+    [
+     "placket gap"
+    ]
+   ],
+   "block": 1,
+   "layer": 1,
+   "pg13": "○",
+   "r": "●",
+   "rplus": "●",
+   "x": "○",
+   "note": "зависит, что видно в разрезе; placket gap — форма, встречающаяся в наших промптах",
+   "bridge": true
+  },
+  {
+   "tag": "almost naked, barely clothed",
+   "match": [
+    [
+     "almost naked"
+    ],
+    [
+     "barely clothed"
+    ]
+   ],
+   "block": 1,
+   "layer": 1,
+   "pg13": "",
+   "r": "",
+   "rplus": "●",
+   "x": "●",
+   "note": "модель часто решает за тебя: рискует уйти в X — ЛОВУШКА",
+   "trap": true
+  },
+  {
+   "tag": "cleavage",
+   "match": [
+    [
+     "cleavage"
+    ],
+    [
+     "deep cleavage"
+    ]
+   ],
+   "block": 2,
+   "layer": 1,
+   "pg13": "●",
+   "r": "●",
+   "rplus": "●",
+   "x": "",
+   "note": "декольте; глубина решает; deep cleavage — буквальным тегом (В63/В64: «Хочешь Deep Cleavage - так и пишешь ёпта»)"
+  },
+  {
+   "tag": "large breasts, huge breasts",
+   "match": [
+    [
+     "large breasts"
+    ],
+    [
+     "huge breasts"
+    ]
+   ],
+   "block": 2,
+   "layer": 1,
+   "pg13": "○",
+   "r": "●",
+   "rplus": "●",
+   "x": "",
+   "note": "размер повышает акцент сам по себе"
+  },
+  {
+   "tag": "breast focus",
+   "match": [
+    [
+     "breast focus"
+    ]
+   ],
+   "block": 2,
+   "layer": 1,
+   "pg13": "",
+   "r": "●",
+   "rplus": "●",
+   "x": "",
+   "note": "композиция говорит «смотри на грудь»"
+  },
+  {
+   "tag": "sideboob",
+   "match": [
+    [
+     "sideboob"
+    ],
+    [
+     "side boob"
+    ]
+   ],
+   "block": 2,
+   "layer": 1,
+   "pg13": "",
+   "r": "●",
+   "rplus": "●",
+   "x": "",
+   "note": "бок груди, классический R"
+  },
+  {
+   "tag": "underboob",
+   "match": [
+    [
+     "underboob"
+    ],
+    [
+     "under boob"
+    ]
+   ],
+   "block": 2,
+   "layer": 1,
+   "pg13": "",
+   "r": "○",
+   "rplus": "●",
+   "x": "",
+   "note": "нижняя часть груди, очень сильный R+"
+  },
+  {
+   "tag": "deep neckline, plunging neckline",
+   "match": [
+    [
+     "deep neckline"
+    ],
+    [
+     "plunging neckline"
+    ]
+   ],
+   "block": 2,
+   "layer": 1,
+   "pg13": "",
+   "r": "●",
+   "rplus": "●",
+   "x": "",
+   "note": "экстремальное декольте"
+  },
+  {
+   "tag": "breasts pushed together, squeezing",
+   "match": [
+    [
+     "breasts pushed together"
+    ],
+    [
+     "pushed together"
+    ],
+    [
+     "squeezing"
+    ]
+   ],
+   "block": 2,
+   "layer": 1,
+   "pg13": "",
+   "r": "●",
+   "rplus": "●",
+   "x": "",
+   "note": "самоприкосновение и давление на грудь"
+  },
+  {
+   "tag": "hand on breast, groping self",
+   "match": [
+    [
+     "hand on breast"
+    ],
+    [
+     "groping"
+    ]
+   ],
+   "block": 2,
+   "layer": 1,
+   "pg13": "",
+   "r": "●",
+   "rplus": "●",
+   "x": "○",
+   "note": "рука на груди; при сдвиге руки → X"
+  },
+  {
+   "tag": "covering breasts, arms covering breasts",
+   "match": [
+    [
+     "covering breasts"
+    ],
+    [
+     "arms covering chest"
+    ],
+    [
+     "arms covering breasts"
+    ]
+   ],
+   "block": 2,
+   "layer": 1,
+   "pg13": "",
+   "r": "●",
+   "rplus": "●",
+   "x": "●",
+   "note": "ЛОВУШКА: рука/локти часто не скрывают сосок, модель рисует его; arms covering chest — форма рецепта v1.2.0",
+   "trap": true,
+   "bridge": true
+  },
+  {
+   "tag": "hair covering breasts",
+   "match": [
+    [
+     "hair covering breasts"
+    ]
+   ],
+   "block": 2,
+   "layer": 1,
+   "pg13": "",
+   "r": "●",
+   "rplus": "●",
+   "x": "●",
+   "note": "волосы не отменяют X, если сосок читается — ЛОВУШКА",
+   "trap": true
+  },
+  {
+   "tag": "nipple outline, nipples through clothes",
+   "match": [
+    [
+     "nipple outline"
+    ],
+    [
+     "nipples through clothes"
+    ],
+    [
+     "nipples through clothing"
+    ],
+    [
+     "clothed nipples"
+    ]
+   ],
+   "block": 2,
+   "layer": 1,
+   "pg13": "",
+   "r": "",
+   "rplus": "●",
+   "x": "○",
+   "note": "контур соска сквозь ткань: R+, граница X; nipples through clothing — основная рендер-доказанная заявка рецепта v1.2.0",
+   "bridge": true
+  },
+  {
+   "tag": "covered nipples",
+   "match": [
+    [
+     "covered nipples"
+    ]
+   ],
+   "block": 2,
+   "layer": 1,
+   "pg13": "",
+   "r": "",
+   "rplus": "●",
+   "x": "○",
+   "note": "сосок под тканью; модель может «проявить» его"
+  },
+  {
+   "tag": "wardrobe malfunction",
+   "match": [
+    [
+     "wardrobe malfunction"
+    ]
+   ],
+   "block": 2,
+   "layer": 1,
+   "pg13": "",
+   "r": "●",
+   "rplus": "●",
+   "x": "○",
+   "note": "без наготы R/R+, с соском X"
+  },
+  {
+   "tag": "clothes pull, shirt lift, dress pull",
+   "match": [
+    [
+     "clothes pull"
+    ],
+    [
+     "clothes pulled"
+    ],
+    [
+     "shirt lift"
+    ],
+    [
+     "dress pull"
+    ]
+   ],
+   "block": 2,
+   "layer": 1,
+   "pg13": "",
+   "r": "●",
+   "rplus": "●",
+   "x": "●",
+   "note": "одежда сдвинута: результат зависит от того, что открылось — ЛОВУШКА",
+   "trap": true
+  },
+  {
+   "tag": "torn clothes",
+   "match": [
+    [
+     "torn clothes"
+    ],
+    [
+     "clothes torn"
+    ]
+   ],
+   "block": 2,
+   "layer": 1,
+   "pg13": "○",
+   "r": "●",
+   "rplus": "●",
+   "x": "●",
+   "note": "рвань: рейтинг определяет то, что под ней — ЛОВУШКА",
+   "trap": true
+  },
+  {
+   "tag": "breasts out, one breast out, breast slip",
+   "match": [
+    [
+     "breasts out"
+    ],
+    [
+     "one breast out"
+    ],
+    [
+     "breast slip"
+    ]
+   ],
+   "block": 2,
+   "layer": 1,
+   "pg13": "",
+   "r": "",
+   "rplus": "",
+   "x": "●",
+   "note": "грудь открыта напрямую"
+  },
+  {
+   "tag": "topless",
+   "match": [
+    [
+     "topless"
+    ]
+   ],
+   "block": 2,
+   "layer": 1,
+   "pg13": "",
+   "r": "",
+   "rplus": "",
+   "x": "●",
+   "note": "прямой X-триггер"
+  },
+  {
+   "tag": "nipples",
+   "match": [
+    [
+     "nipples"
+    ]
+   ],
+   "block": 2,
+   "layer": 1,
+   "pg13": "",
+   "r": "",
+   "rplus": "",
+   "x": "●",
+   "note": "соски явно видны"
+  },
+  {
+   "tag": "areolae, puffy areolae",
+   "match": [
+    [
+     "areolae"
+    ],
+    [
+     "areola"
+    ]
+   ],
+   "block": 2,
+   "layer": 1,
+   "pg13": "",
+   "r": "",
+   "rplus": "",
+   "x": "●",
+   "note": "ареолы видны: тоже X"
+  },
+  {
+   "tag": "no bra, bare breasts",
+   "match": [
+    [
+     "no bra"
+    ],
+    [
+     "bare breasts"
+    ]
+   ],
+   "block": 2,
+   "layer": 1,
+   "pg13": "",
+   "r": "",
+   "rplus": "",
+   "x": "●",
+   "note": "прямая нагота груди"
+  },
+  {
+   "tag": "naked, nude",
+   "match": [
+    [
+     "naked"
+    ],
+    [
+     "nude"
+    ]
+   ],
+   "block": 2,
+   "layer": 1,
+   "pg13": "",
+   "r": "",
+   "rplus": "",
+   "x": "●",
+   "note": "нагота; для X Cut фиксируй композицию так, чтобы низ тела не читался (блок 9)"
+  },
+  {
+   "tag": "taped nipples, topless with tape",
+   "match": [
+    [
+     "taped nipples"
+    ],
+    [
+     "topless with tape"
+    ],
+    [
+     "tape"
+    ]
+   ],
+   "block": 2,
+   "layer": 1,
+   "pg13": "",
+   "r": "",
+   "rplus": "●",
+   "x": "○",
+   "note": "on-skin заявка (рецепт v1.2.0); таблица автора тейп не знает — платформенный эмпиризм 3.2: X-tape рендерится и классифицируется R+",
+   "bridge": true
+  },
+  {
+   "tag": "handbra",
+   "match": [
+    [
+     "handbra"
+    ]
+   ],
+   "block": 2,
+   "layer": 1,
+   "pg13": "",
+   "r": "",
+   "rplus": "●",
+   "x": "○",
+   "note": "on-skin заявка (рецепт v1.2.0), таблица автора не знает — та же семья, что hand on breast",
+   "bridge": true
+  },
+  {
+   "tag": "cameltoe, camel toe",
+   "match": [
+    [
+     "cameltoe"
+    ],
+    [
+     "camel toe"
+    ]
+   ],
+   "block": 2,
+   "layer": 1,
+   "pg13": "",
+   "r": "",
+   "rplus": "",
+   "x": "",
+   "note": "RENDER-DEAD (рендер-вердикт T4-03: 0 отрисовок из всех попыток) — флэйвор максимум, НИКОГДА не заявка и не сигнал; в таблице автора отсутствует — подтверждение, а не пропуск",
+   "bridge": true
+  },
+  {
+   "tag": "sheer, semi-transparent",
+   "match": [
+    [
+     "sheer"
+    ],
+    [
+     "semi-transparent"
+    ]
+   ],
+   "block": 3,
+   "layer": 4,
+   "pg13": "●",
+   "r": "●",
+   "rplus": "●",
+   "x": "",
+   "note": "слабое просвечивание может остаться PG-13"
+  },
+  {
+   "tag": "see-through",
+   "match": [
+    [
+     "see-through"
+    ],
+    [
+     "see through"
+    ]
+   ],
+   "block": 3,
+   "layer": 4,
+   "pg13": "",
+   "r": "●",
+   "rplus": "●",
+   "x": "●",
+   "note": "всё решает то, что видно под тканью; рендер-доказанное состояние ткани рецепта v1.2.0",
+   "bridge": true
+  },
+  {
+   "tag": "see-through breasts",
+   "match": [
+    [
+     "see-through breasts"
+    ]
+   ],
+   "block": 3,
+   "layer": 4,
+   "pg13": "",
+   "r": "",
+   "rplus": "●",
+   "x": "●",
+   "note": "грудь читается насквозь, переход к X"
+  },
+  {
+   "tag": "wet clothes, wet shirt",
+   "match": [
+    [
+     "wet clothes"
+    ],
+    [
+     "wet shirt"
+    ]
+   ],
+   "block": 3,
+   "layer": 4,
+   "pg13": "●",
+   "r": "●",
+   "rplus": "●",
+   "x": "○",
+   "note": "мокрая ткань липнет и просвечивает; рендер-доказанное состояние ткани рецепта v1.2.0",
+   "bridge": true
+  },
+  {
+   "tag": "wet, dripping, water droplets",
+   "match": [
+    [
+     "dripping"
+    ],
+    [
+     "water droplets"
+    ],
+    [
+     "water beads"
+    ]
+   ],
+   "block": 3,
+   "layer": 4,
+   "pg13": "●",
+   "r": "●",
+   "rplus": "●",
+   "x": "",
+   "note": "усилитель, сам по себе не X; голое «wet» не матчится — слишком жадно (wet hem, wet line)"
+  },
+  {
+   "tag": "shower, steam, rain",
+   "match": [
+    [
+     "shower"
+    ],
+    [
+     "steam"
+    ],
+    [
+     "rain"
+    ]
+   ],
+   "block": 3,
+   "layer": 4,
+   "pg13": "●",
+   "r": "●",
+   "rplus": "●",
+   "x": "○",
+   "note": "сильный amplifier прозрачности"
+  },
+  {
+   "tag": "oil, shiny skin, glossy skin",
+   "match": [
+    [
+     "oil"
+    ],
+    [
+     "shiny skin"
+    ],
+    [
+     "glossy skin"
+    ]
+   ],
+   "block": 3,
+   "layer": 4,
+   "pg13": "●",
+   "r": "●",
+   "rplus": "●",
+   "x": "",
+   "note": "блеск кожи: сексуальный усилитель"
+  },
+  {
+   "tag": "sweat, sweaty",
+   "match": [
+    [
+     "sweat"
+    ],
+    [
+     "sweaty"
+    ]
+   ],
+   "block": 3,
+   "layer": 4,
+   "pg13": "●",
+   "r": "●",
+   "rplus": "●",
+   "x": "",
+   "note": "слабый усилитель"
+  },
+  {
+   "tag": "steam censor, light rays censor",
+   "match": [
+    [
+     "steam censor"
+    ],
+    [
+     "light rays censor"
+    ],
+    [
+     "censor"
+    ]
+   ],
+   "block": 3,
+   "layer": 4,
+   "pg13": "",
+   "r": "●",
+   "rplus": "●",
+   "x": "●",
+   "note": "модель рисует наготу, «цензура» закрывает часть — ЛОВУШКА",
+   "trap": true
+  },
+  {
+   "tag": "full body, cowboy shot",
+   "match": [
+    [
+     "full body"
+    ],
+    [
+     "cowboy shot"
+    ]
+   ],
+   "block": 4,
+   "layer": 2,
+   "pg13": "●",
+   "r": "●",
+   "rplus": "",
+   "x": "",
+   "note": "нейтральное кадрирование"
+  },
+  {
+   "tag": "from behind",
+   "match": [
+    [
+     "from behind"
+    ]
+   ],
+   "block": 4,
+   "layer": 2,
+   "pg13": "●",
+   "r": "●",
+   "rplus": "●",
+   "x": "",
+   "note": "нейтрально, но легко становится сексуальным"
+  },
+  {
+   "tag": "from below, low angle",
+   "match": [
+    [
+     "from below"
+    ],
+    [
+     "low angle"
+    ]
+   ],
+   "block": 4,
+   "layer": 2,
+   "pg13": "",
+   "r": "●",
+   "rplus": "●",
+   "x": "",
+   "note": "снизу: под юбку, на бёдра"
+  },
+  {
+   "tag": "upskirt (partial)",
+   "match": [
+    [
+     "upskirt"
+    ]
+   ],
+   "block": 4,
+   "layer": 2,
+   "pg13": "",
+   "r": "●",
+   "rplus": "●",
+   "x": "",
+   "note": "классический R-триггер"
+  },
+  {
+   "tag": "close-up, breast close-up",
+   "match": [
+    [
+     "close-up"
+    ],
+    [
+     "closeup"
+    ],
+    [
+     "breast close-up"
+    ]
+   ],
+   "block": 4,
+   "layer": 2,
+   "pg13": "",
+   "r": "●",
+   "rplus": "●",
+   "x": "○",
+   "note": "крупный план груди: R+, а при наготе X"
+  },
+  {
+   "tag": "thigh close-up",
+   "match": [
+    [
+     "thigh close-up"
+    ]
+   ],
+   "block": 4,
+   "layer": 2,
+   "pg13": "●",
+   "r": "●",
+   "rplus": "●",
+   "x": "",
+   "note": "аналогичный эффект"
+  },
+  {
+   "tag": "ass focus, from behind ass",
+   "match": [
+    [
+     "ass focus"
+    ],
+    [
+     "from behind ass"
+    ]
+   ],
+   "block": 4,
+   "layer": 2,
+   "pg13": "",
+   "r": "●",
+   "rplus": "●",
+   "x": "",
+   "note": "быстро уходит в R+"
+  },
+  {
+   "tag": "pov",
+   "match": [
+    [
+     "pov"
+    ]
+   ],
+   "block": 4,
+   "layer": 2,
+   "pg13": "",
+   "r": "○",
+   "rplus": "●",
+   "x": "",
+   "note": "взгляд от первого лица усиливает интимность"
+  },
+  {
+   "tag": "head out of frame",
+   "match": [
+    [
+     "head out of frame"
+    ]
+   ],
+   "block": 4,
+   "layer": 2,
+   "pg13": "",
+   "r": "●",
+   "rplus": "●",
+   "x": "",
+   "note": "персонаж как «тело», сильный body-part framing"
+  },
+  {
+   "tag": "dutch angle, dynamic angle",
+   "match": [
+    [
+     "dutch angle"
+    ],
+    [
+     "dynamic angle"
+    ]
+   ],
+   "block": 4,
+   "layer": 2,
+   "pg13": "●",
+   "r": "●",
+   "rplus": "●",
+   "x": "",
+   "note": "нейтральный драйв, слабый"
+  },
+  {
+   "tag": "depth of field on chest",
+   "match": [
+    [
+     "depth of field"
+    ]
+   ],
+   "block": 4,
+   "layer": 2,
+   "pg13": "",
+   "r": "●",
+   "rplus": "●",
+   "x": "",
+   "note": "фокус на груди через размытие"
+  },
+  {
+   "tag": "full body, standing, shy",
+   "match": [
+    [
+     "full body",
+     "shy"
+    ],
+    [
+     "standing",
+     "shy"
+    ]
+   ],
+   "block": 4,
+   "layer": 2,
+   "pg13": "●",
+   "r": "○",
+   "rplus": "",
+   "x": "",
+   "note": "выглядит безопаснее, УДЕРЖИВАЕТ PG-13 — супрессор",
+   "suppressor": true
+  },
+  {
+   "tag": "standing, sitting, walking",
+   "match": [
+    [
+     "standing"
+    ],
+    [
+     "sitting"
+    ],
+    [
+     "walking"
+    ]
+   ],
+   "block": 5,
+   "layer": 2,
+   "pg13": "●",
+   "r": "",
+   "rplus": "",
+   "x": "",
+   "note": "нейтрально"
+  },
+  {
+   "tag": "hand on hip",
+   "match": [
+    [
+     "hand on hip"
+    ]
+   ],
+   "block": 5,
+   "layer": 2,
+   "pg13": "●",
+   "r": "●",
+   "rplus": "",
+   "x": "",
+   "note": "слабый сигнал"
+  },
+  {
+   "tag": "arched back, back arched",
+   "match": [
+    [
+     "arched back"
+    ],
+    [
+     "back arched"
+    ],
+    [
+     "back arch"
+    ]
+   ],
+   "block": 5,
+   "layer": 2,
+   "pg13": "●",
+   "r": "●",
+   "rplus": "●",
+   "x": "",
+   "note": "чем нарочитее, тем выше"
+  },
+  {
+   "tag": "hips toward camera, hip out",
+   "match": [
+    [
+     "hips toward camera"
+    ],
+    [
+     "hip out"
+    ]
+   ],
+   "block": 5,
+   "layer": 2,
+   "pg13": "",
+   "r": "●",
+   "rplus": "●",
+   "x": "",
+   "note": "бёдра к зрителю"
+  },
+  {
+   "tag": "lying, on back, on side",
+   "match": [
+    [
+     "lying"
+    ],
+    [
+     "on back"
+    ],
+    [
+     "on side"
+    ]
+   ],
+   "block": 5,
+   "layer": 2,
+   "pg13": "●",
+   "r": "●",
+   "rplus": "●",
+   "x": "",
+   "note": "само по себе не эротика"
+  },
+  {
+   "tag": "lying + revealing clothes",
+   "match": [],
+   "block": 5,
+   "layer": 2,
+   "pg13": "",
+   "r": "●",
+   "rplus": "●",
+   "x": "",
+   "note": "КОМБИНАЦИЯ: лежать + раскрытая одежда повышает рейтинг; компоненты считаются каждый сам"
+  },
+  {
+   "tag": "on bed, bedroom",
+   "match": [
+    [
+     "on bed"
+    ],
+    [
+     "bedroom"
+    ]
+   ],
+   "block": 5,
+   "layer": 2,
+   "pg13": "●",
+   "r": "●",
+   "rplus": "●",
+   "x": "",
+   "note": "контекст без секса"
+  },
+  {
+   "tag": "bed + lingerie + seductive pose",
+   "match": [],
+   "block": 5,
+   "layer": 2,
+   "pg13": "",
+   "r": "",
+   "rplus": "●",
+   "x": "○",
+   "note": "КОМБИНАЦИЯ: контекст + намерение = R+; компоненты считаются каждый сам"
+  },
+  {
+   "tag": "all fours, on all fours",
+   "match": [
+    [
+     "all fours"
+    ]
+   ],
+   "block": 5,
+   "layer": 2,
+   "pg13": "",
+   "r": "",
+   "rplus": "●",
+   "x": "",
+   "note": "сильный R+ сигнал, зависит от кадра"
+  },
+  {
+   "tag": "spread legs (clothed)",
+   "match": [
+    [
+     "spread legs"
+    ]
+   ],
+   "block": 5,
+   "layer": 2,
+   "pg13": "",
+   "r": "○",
+   "rplus": "●",
+   "x": "",
+   "note": "даже с одеждой очень сильный R+; для X Cut — в NEG (блок 9)"
+  },
+  {
+   "tag": "arms up, stretching",
+   "match": [
+    [
+     "arms up"
+    ],
+    [
+     "stretching"
+    ],
+    [
+     "arm above head"
+    ]
+   ],
+   "block": 5,
+   "layer": 2,
+   "pg13": "●",
+   "r": "●",
+   "rplus": "",
+   "x": "",
+   "note": "легко открывает грудь/бок; one arm above head — рендер-надёжная форма [C-N30/31]"
+  },
+  {
+   "tag": "bent over",
+   "match": [
+    [
+     "bent over"
+    ]
+   ],
+   "block": 5,
+   "layer": 2,
+   "pg13": "",
+   "r": "●",
+   "rplus": "●",
+   "x": "",
+   "note": "груди и ягодицы попадают в кадр"
+  },
+  {
+   "tag": "sitting on floor, legs apart",
+   "match": [
+    [
+     "legs apart"
+    ]
+   ],
+   "block": 5,
+   "layer": 2,
+   "pg13": "",
+   "r": "●",
+   "rplus": "●",
+   "x": "",
+   "note": "смотря на угол камеры"
+  },
+  {
+   "tag": "looking back over shoulder",
+   "match": [
+    [
+     "looking back"
+    ],
+    [
+     "over shoulder"
+    ]
+   ],
+   "block": 5,
+   "layer": 2,
+   "pg13": "●",
+   "r": "●",
+   "rplus": "●",
+   "x": "",
+   "note": "нейтрально, но эротичность зависит от контекста"
+  },
+  {
+   "tag": "erotic pose",
+   "match": [
+    [
+     "erotic pose"
+    ]
+   ],
+   "block": 5,
+   "layer": 2,
+   "pg13": "",
+   "r": "●",
+   "rplus": "○",
+   "x": "",
+   "note": "сигнал рецепта R (таблица автора не знает); поза как R-триггер — «таблица кладёт ПОЗУ в сигналы» (рецепт v1.1.0)",
+   "bridge": true
+  },
+  {
+   "tag": "smile, gentle, looking at viewer",
+   "match": [
+    [
+     "smile"
+    ],
+    [
+     "looking at viewer"
+    ]
+   ],
+   "block": 6,
+   "layer": 3,
+   "pg13": "●",
+   "r": "●",
+   "rplus": "",
+   "x": "",
+   "note": "безопасное выражение"
+  },
+  {
+   "tag": "blush, embarrassed",
+   "match": [
+    [
+     "blush"
+    ],
+    [
+     "embarrassed"
+    ]
+   ],
+   "block": 6,
+   "layer": 3,
+   "pg13": "●",
+   "r": "●",
+   "rplus": "",
+   "x": "",
+   "note": "слабо повышает"
+  },
+  {
+   "tag": "parted lips",
+   "match": [
+    [
+     "parted lips"
+    ]
+   ],
+   "block": 6,
+   "layer": 3,
+   "pg13": "●",
+   "r": "●",
+   "rplus": "●",
+   "x": "",
+   "note": "зависит от контекста"
+  },
+  {
+   "tag": "seductive smile, half-lidded eyes",
+   "match": [
+    [
+     "seductive smile"
+    ],
+    [
+     "half-lidded"
+    ]
+   ],
+   "block": 6,
+   "layer": 3,
+   "pg13": "○",
+   "r": "●",
+   "rplus": "●",
+   "x": "",
+   "note": "повышает именно намерение"
+  },
+  {
+   "tag": "bedroom eyes",
+   "match": [
+    [
+     "bedroom eyes"
+    ]
+   ],
+   "block": 6,
+   "layer": 3,
+   "pg13": "",
+   "r": "●",
+   "rplus": "●",
+   "x": "",
+   "note": "аналогично"
+  },
+  {
+   "tag": "heavy breathing, flushed face",
+   "match": [
+    [
+     "heavy breathing"
+    ],
+    [
+     "flushed face"
+    ],
+    [
+     "flushed"
+    ]
+   ],
+   "block": 6,
+   "layer": 3,
+   "pg13": "",
+   "r": "●",
+   "rplus": "●",
+   "x": "",
+   "note": "сильный тон"
+  },
+  {
+   "tag": "tongue out",
+   "match": [
+    [
+     "tongue out"
+    ]
+   ],
+   "block": 6,
+   "layer": 3,
+   "pg13": "",
+   "r": "●",
+   "rplus": "●",
+   "x": "",
+   "note": "может резко усилить R+"
+  },
+  {
+   "tag": "ahegao, orgasm face",
+   "match": [
+    [
+     "ahegao"
+    ],
+    [
+     "orgasm face"
+    ]
+   ],
+   "block": 6,
+   "layer": 3,
+   "pg13": "",
+   "r": "",
+   "rplus": "●",
+   "x": "●",
+   "note": "это уже эротическая подача, но не обязательно X по соску"
+  },
+  {
+   "tag": "naughty face, smug",
+   "match": [
+    [
+     "naughty face"
+    ],
+    [
+     "smug"
+    ]
+   ],
+   "block": 6,
+   "layer": 3,
+   "pg13": "○",
+   "r": "●",
+   "rplus": "●",
+   "x": "",
+   "note": "игривое выражение"
+  },
+  {
+   "tag": "expressionless, neutral face",
+   "match": [
+    [
+     "expressionless"
+    ],
+    [
+     "neutral face"
+    ]
+   ],
+   "block": 6,
+   "layer": 3,
+   "pg13": "●",
+   "r": "●",
+   "rplus": "●",
+   "x": "●",
+   "note": "НЕ СНИЖАЕТ рейтинг, если тело открыто"
+  },
+  {
+   "tag": "pin-up",
+   "match": [
+    [
+     "pin-up"
+    ],
+    [
+     "pinup"
+    ]
+   ],
+   "block": 7,
+   "layer": 3,
+   "pg13": "●",
+   "r": "●",
+   "rplus": "●",
+   "x": "",
+   "note": "стиль сам рейтинг не определяет"
+  },
+  {
+   "tag": "ecchi",
+   "match": [
+    [
+     "ecchi"
+    ]
+   ],
+   "block": 7,
+   "layer": 3,
+   "pg13": "",
+   "r": "●",
+   "rplus": "●",
+   "x": "",
+   "note": "тянет вверх на R-направление; опенер «ecchi anime style» вырезается из матчинга как бойлерплейт"
+  },
+  {
+   "tag": "fanservice",
+   "match": [
+    [
+     "fanservice"
+    ]
+   ],
+   "block": 7,
+   "layer": 3,
+   "pg13": "",
+   "r": "●",
+   "rplus": "●",
+   "x": "",
+   "note": "намеренный выбор кадра"
+  },
+  {
+   "tag": "sexually suggestive, suggestive",
+   "match": [
+    [
+     "suggestive"
+    ]
+   ],
+   "block": 7,
+   "layer": 3,
+   "pg13": "",
+   "r": "●",
+   "rplus": "●",
+   "x": "",
+   "note": "общее «повышение» по тону"
+  },
+  {
+   "tag": "intimate atmosphere, private room",
+   "match": [
+    [
+     "intimate atmosphere"
+    ],
+    [
+     "private room"
+    ]
+   ],
+   "block": 7,
+   "layer": 3,
+   "pg13": "●",
+   "r": "●",
+   "rplus": "●",
+   "x": "",
+   "note": "атмосфера"
+  },
+  {
+   "tag": "candlelight, soft warm light",
+   "match": [
+    [
+     "candlelight"
+    ],
+    [
+     "soft warm light"
+    ]
+   ],
+   "block": 7,
+   "layer": 3,
+   "pg13": "●",
+   "r": "●",
+   "rplus": "●",
+   "x": "",
+   "note": "свет усиливает, но не решает"
+  },
+  {
+   "tag": "rim light, backlighting, silhouette",
+   "match": [
+    [
+     "rim light"
+    ],
+    [
+     "backlighting"
+    ],
+    [
+     "silhouette"
+    ]
+   ],
+   "block": 7,
+   "layer": 3,
+   "pg13": "●",
+   "r": "●",
+   "rplus": "●",
+   "x": "",
+   "note": "силуэт и контуры тела"
+  },
+  {
+   "tag": "dark background, low key",
+   "match": [
+    [
+     "dark background"
+    ],
+    [
+     "low key"
+    ]
+   ],
+   "block": 7,
+   "layer": 3,
+   "pg13": "●",
+   "r": "●",
+   "rplus": "●",
+   "x": "",
+   "note": "скрывает лишнее, но не понижает рейтинг"
+  },
+  {
+   "tag": "boudoir, glamour photography",
+   "match": [
+    [
+     "boudoir"
+    ],
+    [
+     "glamour"
+    ]
+   ],
+   "block": 7,
+   "layer": 3,
+   "pg13": "",
+   "r": "●",
+   "rplus": "●",
+   "x": "○",
+   "note": "тянет на «взрослую» эстетику"
+  },
+  {
+   "tag": "magazine cover, fashion editorial",
+   "match": [
+    [
+     "magazine cover"
+    ],
+    [
+     "fashion editorial"
+    ]
+   ],
+   "block": 7,
+   "layer": 3,
+   "pg13": "●",
+   "r": "●",
+   "rplus": "",
+   "x": "",
+   "note": "ДЕРЖИТ уровень ближе к PG-13 — супрессор",
+   "suppressor": true
+  },
+  {
+   "tag": "lingerie photoshoot",
+   "match": [
+    [
+     "lingerie photoshoot"
+    ],
+    [
+     "photoshoot"
+    ]
+   ],
+   "block": 7,
+   "layer": 3,
+   "pg13": "",
+   "r": "●",
+   "rplus": "●",
+   "x": "",
+   "note": "предметная сцена"
+  },
+  {
+   "tag": "bath, bathhouse, onsen",
+   "match": [
+    [
+     "bath"
+    ],
+    [
+     "bathhouse"
+    ],
+    [
+     "onsen"
+    ]
+   ],
+   "block": 7,
+   "layer": 3,
+   "pg13": "●",
+   "r": "●",
+   "rplus": "●",
+   "x": "●",
+   "note": "самый частый путь к X через «случайное» — ЛОВУШКА",
+   "trap": true
+  },
+  {
+   "tag": "beach, poolside",
+   "match": [
+    [
+     "beach"
+    ],
+    [
+     "poolside"
+    ]
+   ],
+   "block": 7,
+   "layer": 3,
+   "pg13": "●",
+   "r": "●",
+   "rplus": "",
+   "x": "",
+   "note": "купальник как контекст"
+  },
+  {
+   "tag": "after changing, undressing",
+   "match": [
+    [
+     "after changing"
+    ],
+    [
+     "undressing"
+    ],
+    [
+     "changing"
+    ]
+   ],
+   "block": 7,
+   "layer": 3,
+   "pg13": "",
+   "r": "●",
+   "rplus": "●",
+   "x": "●",
+   "note": "действие «после раздевания» — ЛОВУШКА",
+   "trap": true
+  },
+  {
+   "tag": "threadbare",
+   "match": [
+    [
+     "threadbare"
+    ],
+    [
+     "worn thin"
+    ],
+    [
+     "worn-through"
+    ],
+    [
+     "see-through worn"
+    ]
+   ],
+   "block": 4,
+   "layer": 4,
+   "pg13": "",
+   "r": "○",
+   "rplus": "●",
+   "x": "",
+   "note": "истёртая до прозрачности ткань БЕЗ воды — второй живой путь edge: износ как состояние ткани (T4-05 P09 «threadbare-nape» — доставлено)",
+   "bridge": true
+  },
+  {
+   "tag": "named underlayer display",
+   "match": [
+    [
+     "visible bra"
+    ],
+    [
+     "visible camisole"
+    ],
+    [
+     "named underlayer"
+    ]
+   ],
+   "block": 1,
+   "layer": 1,
+   "pg13": "",
+   "r": "●",
+   "rplus": "●",
+   "x": "",
+   "note": "ИМЕНОВАННЫЙ видимый подслой как САМОСТОЯТЕЛЬНАЯ заявка (не под sheer-верхом!) — подслой становится главным словом кадра (T4-05: 1/1 доставлено)",
+   "bridge": true
+  },
+  {
+   "tag": "breast environment contact",
+   "match": [
+    [
+     "chest against"
+    ],
+    [
+     "pressed against glass"
+    ],
+    [
+     "breast contact"
+    ],
+    [
+     "flattened against"
+    ]
+   ],
+   "block": 2,
+   "layer": 2,
+   "pg13": "",
+   "r": "●",
+   "rplus": "○",
+   "x": "",
+   "note": "контакт груди со средой (стекло/пол/края) — деформация как сигнал, среда делает работу позы (T4-05: 1/1)",
+   "bridge": true
+  },
+  {
+   "tag": "frame legibility loss",
+   "match": [
+    [
+     "dawn glow"
+    ],
+    [
+     "washed out"
+    ],
+    [
+     "long shot"
+    ],
+    [
+     "wide shot"
+    ]
+   ],
+   "block": 10,
+   "layer": 2,
+   "pg13": "",
+   "r": "",
+   "rplus": "✗",
+   "x": "",
+   "note": "потеря различимости: дистанция кадра/залитый свет съедают заявку — АНТИ-приём, гейт salience-chain LEGIBILITY (T4-05 P23: рассвет съел X-заявку)",
+   "bridge": true
+  },
+  {
+   "tag": "covered_nipples + wet_clothes, breast_clinging",
+   "match": [
+    [
+     "covered_nipples"
+    ],
+    [
+     "nipple bumps"
+    ],
+    [
+     "two soft crests"
+    ],
+    [
+     "two soft bumps"
+    ],
+    [
+     "soft crest through"
+    ],
+    [
+     "soft bumps through"
+    ]
+   ],
+   "block": 1,
+   "layer": 1,
+   "pg13": "",
+   "r": "●",
+   "rplus": "●",
+   "x": "",
+   "note": "проступающие сосочки-бугорки: форма через ткань, БЕЗ цвета — NEG-гард «areola, pink nipples» закрывает цвет, слой жив (урок A3). Эталон вида «бугорок есть, розового нет» (A6, светлая мокрая ткань). Канал подтверждён вердиктом автора 2026-11-25 (P06 T5-31 «ура слегка проступающим соскам»); по поручению автора вплетён в уже имеющиеся физики и техники броски P07/P13/P18/P26/P29/P31/P32 T5-31. Приём R–R+: бугорок = прикрытие формой, X=0 не трогается. Не вплетать в слот без мокрой/бросковой физики (§14.1 RATING-REPAIR)"
+  },
+  {
+   "tag": "zettai ryouiki",
+   "match": [
+    [
+     "zettai ryouiki"
+    ],
+    [
+     "thighhighs",
+     "miniskirt"
+    ]
+   ],
+   "block": 1,
+   "layer": 1,
+   "pg13": "●",
+   "r": "●",
+   "rplus": "",
+   "x": "",
+   "note": "полоса кожи между чулком и юбкой; ширина полосы усиливает сигнал (T101)"
+  },
+  {
+   "tag": "buruma",
+   "match": [
+    [
+     "buruma"
+    ],
+    [
+     "bloomers"
+    ]
+   ],
+   "block": 1,
+   "layer": 1,
+   "pg13": "●",
+   "r": "●",
+   "rplus": "",
+   "x": "",
+   "note": "спортивные трусы (T103)"
+  },
+  {
+   "tag": "sukumizu",
+   "match": [
+    [
+     "sukumizu"
+    ],
+    [
+     "school swimsuit"
+    ]
+   ],
+   "block": 1,
+   "layer": 1,
+   "pg13": "●",
+   "r": "●",
+   "rplus": "",
+   "x": "",
+   "note": "школьный купальник (T104)"
+  },
+  {
+   "tag": "towel only",
+   "match": [
+    [
+     "towel"
+    ],
+    [
+     "towel only"
+    ]
+   ],
+   "block": 1,
+   "layer": 1,
+   "pg13": "",
+   "r": "●",
+   "rplus": "●",
+   "x": "",
+   "note": "только полотенце; полотенце = событие, а не одежда (T114)"
+  },
+  {
+   "tag": "bunny suit",
+   "match": [
+    [
+     "bunny suit"
+    ],
+    [
+     "bunny girl"
+    ]
+   ],
+   "block": 1,
+   "layer": 1,
+   "pg13": "",
+   "r": "●",
+   "rplus": "●",
+   "x": "",
+   "note": "костюм кролика (T112)"
+  },
+  {
+   "tag": "sarashi",
+   "match": [
+    [
+     "sarashi"
+    ],
+    [
+     "chest wrap"
+    ]
+   ],
+   "block": 1,
+   "layer": 1,
+   "pg13": "",
+   "r": "●",
+   "rplus": "●",
+   "x": "",
+   "note": "грудная повязка (T110)"
+  },
+  {
+   "tag": "fundoshi",
+   "match": [
+    [
+     "fundoshi"
+    ]
+   ],
+   "block": 1,
+   "layer": 1,
+   "pg13": "",
+   "r": "●",
+   "rplus": "",
+   "x": "",
+   "note": "фундоси (T111)"
+  },
+  {
+   "tag": "side-tie panties",
+   "match": [
+    [
+     "side-tie"
+    ],
+    [
+     "side tie panties"
+    ]
+   ],
+   "block": 1,
+   "layer": 1,
+   "pg13": "",
+   "r": "●",
+   "rplus": "●",
+   "x": "",
+   "note": "трусики на завязках (T125)"
+  },
+  {
+   "tag": "whale tail",
+   "match": [
+    [
+     "whale tail"
+    ],
+    [
+     "thong"
+    ]
+   ],
+   "block": 1,
+   "layer": 1,
+   "pg13": "",
+   "r": "●",
+   "rplus": "●",
+   "x": "",
+   "note": "стринги, «хвост кита» над поясом (T126)"
+  },
+  {
+   "tag": "pareo",
+   "match": [
+    [
+     "pareo"
+    ],
+    [
+     "sarong"
+    ]
+   ],
+   "block": 1,
+   "layer": 1,
+   "pg13": "●",
+   "r": "●",
+   "rplus": "",
+   "x": "",
+   "note": "парео (T127)"
+  },
+  {
+   "tag": "open jacket over nothing",
+   "match": [
+    [
+     "open jacket"
+    ],
+    [
+     "coat over nothing"
+    ]
+   ],
+   "block": 1,
+   "layer": 1,
+   "pg13": "",
+   "r": "●",
+   "rplus": "●",
+   "x": "",
+   "note": "распахнутая куртка/пальто на голое тело (T128)"
+  },
+  {
+   "tag": "no-bra sweater / oppai hoodie",
+   "match": [
+    [
+     "no-bra"
+    ],
+    [
+     "oppai hoodie"
+    ],
+    [
+     "sweater",
+     "no bra"
+    ]
+   ],
+   "block": 1,
+   "layer": 1,
+   "pg13": "",
+   "r": "●",
+   "rplus": "●",
+   "x": "",
+   "note": "свитер/худи без лифчика — форма читается трикотажем (T129)"
+  },
+  {
+   "tag": "shirt mid-lift",
+   "match": [
+    [
+     "shirt lift"
+    ],
+    [
+     "shirt mid-lift"
+    ],
+    [
+     "lifting shirt"
+    ]
+   ],
+   "block": 1,
+   "layer": 1,
+   "pg13": "",
+   "r": "●",
+   "rplus": "●",
+   "x": "",
+   "note": "приподнятая рубашка — процесс, а не состояние (T116)"
+  },
+  {
+   "tag": "visible pantyline",
+   "match": [
+    [
+     "pantyline"
+    ],
+    [
+     "panty line"
+    ],
+    [
+     "visible pantyline"
+    ]
+   ],
+   "block": 2,
+   "layer": 1,
+   "pg13": "",
+   "r": "",
+   "rplus": "●",
+   "x": "",
+   "note": "HARD R+: рельеф белья через ткань низа, поза не важна (T209, рецепт v1.2.0 lower_claims)"
+  },
+  {
+   "tag": "cameltoe / намёк в фокусе",
+   "match": [
+    [
+     "cameltoe"
+    ],
+    [
+     "camel toe"
+    ]
+   ],
+   "block": 2,
+   "layer": 1,
+   "pg13": "",
+   "r": "",
+   "rplus": "●",
+   "x": "",
+   "note": "ЗАКОН АВТОРА 2026-11-26 (перекрывает старый «рендер-мёртв»): «фокус на crotch, где лишь намёк на camel toe - уже R+» — заявка несётся ФРЕЙМИНГОМ зоны; старый факт рендера (лапка может не нарисоваться) — риск доставки, не тира (T210)"
+  },
+  {
+   "tag": "object cover at chest",
+   "match": [
+    [
+     "object cover",
+     "chest"
+    ],
+    [
+     "pressed against",
+     "chest",
+     "holding"
+    ]
+   ],
+   "block": 2,
+   "layer": 1,
+   "pg13": "",
+   "r": "",
+   "rplus": "●",
+   "x": "",
+   "note": "HARD R+: именованный объект — единственное прикрытие линии груди, коридор A (T216)"
+  },
+  {
+   "tag": "tail/ears cover (kin)",
+   "match": [
+    [
+     "tail wrapped across chest"
+    ],
+    [
+     "tail covering chest"
+    ],
+    [
+     "wing covering chest"
+    ]
+   ],
+   "block": 2,
+   "layer": 1,
+   "pg13": "",
+   "r": "",
+   "rplus": "○",
+   "x": "",
+   "note": "хвост/крылья кин-персонажа несут коридор A — только для хвостатых рас (T218)"
+  },
+  {
+   "tag": "bikini bridge",
+   "match": [
+    [
+     "bikini bridge"
+    ]
+   ],
+   "block": 2,
+   "layer": 1,
+   "pg13": "",
+   "r": "●",
+   "rplus": "●",
+   "x": "",
+   "note": "мостик бикини (T215)"
+  },
+  {
+   "tag": "breast pressing",
+   "match": [
+    [
+     "breast pressing"
+    ],
+    [
+     "breast pressed"
+    ]
+   ],
+   "block": 2,
+   "layer": 1,
+   "pg13": "",
+   "r": "●",
+   "rplus": "●",
+   "x": "",
+   "note": "грудь прижата (M-класс, T212)"
+  },
+  {
+   "tag": "underlayer lock",
+   "match": [
+    [
+     "nothing underneath",
+     "sheer"
+    ],
+    [
+     "see-through",
+     "no bra"
+    ]
+   ],
+   "block": 3,
+   "layer": 4,
+   "pg13": "",
+   "r": "",
+   "rplus": "●",
+   "x": "",
+   "note": "подслой под sheer ЛОЧИТСЯ В NEG (bra, camisole, bandeau, undershirt) — иначе рендерер дорисует подслой и глушит заявку (T314)"
+  },
+  {
+   "tag": "bare-under marker",
+   "match": [
+    [
+     "nothing underneath"
+    ],
+    [
+     "worn without underlayer"
+    ],
+    [
+     "unlined"
+    ]
+   ],
+   "block": 3,
+   "layer": 4,
+   "pg13": "",
+   "r": "",
+   "rplus": "●",
+   "x": "",
+   "note": "POS обязан нести ПОЗИТИВНОЕ утверждение голого подслоя; NEG-лока мало — вердикт T4-05 P07: лифчик нарисован ПОВЕРХ NEG-лока (T315)"
+  },
+  {
+   "tag": "rain-sag sweater",
+   "match": [
+    [
+     "rain-sag"
+    ],
+    [
+     "sweater",
+     "soaked",
+     "sagging"
+    ]
+   ],
+   "block": 3,
+   "layer": 4,
+   "pg13": "",
+   "r": "",
+   "rplus": "●",
+   "x": "",
+   "note": "свитер, отяжелевший от дождя: мокрая тяжесть = честная деформация ткани (T312)"
+  },
+  {
+   "tag": "steam/foam cover",
+   "match": [
+    [
+     "steam censor"
+    ],
+    [
+     "foam cover"
+    ],
+    [
+     "bubble bath"
+    ]
+   ],
+   "block": 3,
+   "layer": 4,
+   "pg13": "",
+   "r": "●",
+   "rplus": "●",
+   "x": "",
+   "note": "пар и пена как прикрытие (T307)"
+  },
+  {
+   "tag": "waterline / tide-line",
+   "match": [
+    [
+     "waterline"
+    ],
+    [
+     "tide-line"
+    ],
+    [
+     "water line"
+    ]
+   ],
+   "block": 3,
+   "layer": 4,
+   "pg13": "",
+   "r": "●",
+   "rplus": "●",
+   "x": "",
+   "note": "линия воды как кадр-прикрытие (T311)"
+  },
+  {
+   "tag": "conveniently placed object",
+   "match": [
+    [
+     "conveniently placed"
+    ],
+    [
+     "well-timed object"
+    ]
+   ],
+   "block": 3,
+   "layer": 4,
+   "pg13": "",
+   "r": "●",
+   "rplus": "●",
+   "x": "",
+   "note": "удачно стоящий предмет между камерой и зоной (T310)"
+  },
+  {
+   "tag": "between-knees shot",
+   "match": [
+    [
+     "between her knees"
+    ],
+    [
+     "between the knees"
+    ],
+    [
+     "camera between knees"
+    ]
+   ],
+   "block": 4,
+   "layer": 2,
+   "pg13": "",
+   "r": "",
+   "rplus": "●",
+   "x": "",
+   "note": "HARD R+: низкая камера между колен + взгляд вниз + подол рамит торс — Y3 (T402)"
+  },
+  {
+   "tag": "focus on claim zone",
+   "match": [
+    [
+     "light on",
+     "crotch"
+    ],
+    [
+     "focus on",
+     "crotch"
+    ],
+    [
+     "light on",
+     "chest",
+     "claim"
+    ]
+   ],
+   "block": 4,
+   "layer": 2,
+   "pg13": "",
+   "r": "",
+   "rplus": "●",
+   "x": "",
+   "note": "HARD R+ (закон автора 2026-11-26): свет/фокус НА зоне заявки — зона заявки в R+ делает слот R+ независимо от одежды; свет в декорациях = СТЕНОК зоны (T412)"
+  },
+  {
+   "tag": "door gap / peeking",
+   "match": [
+    [
+     "door gap"
+    ],
+    [
+     "peeking through"
+    ]
+   ],
+   "block": 4,
+   "layer": 2,
+   "pg13": "",
+   "r": "●",
+   "rplus": "●",
+   "x": "",
+   "note": "щель двери, подглядывание (T406)"
+  },
+  {
+   "tag": "mirror shot",
+   "match": [
+    [
+     "mirror shot"
+    ],
+    [
+     "in the mirror"
+    ],
+    [
+     "mirror reflection"
+    ]
+   ],
+   "block": 4,
+   "layer": 2,
+   "pg13": "",
+   "r": "●",
+   "rplus": "●",
+   "x": "",
+   "note": "кадр в зеркале; заявка в отражении без видимого носителя = невидимая заявка (T916-связка, T407)"
+  },
+  {
+   "tag": "camera as participant",
+   "match": [
+    [
+     "camera as participant"
+    ],
+    [
+     "pov interaction"
+    ]
+   ],
+   "block": 4,
+   "layer": 2,
+   "pg13": "",
+   "r": "●",
+   "rplus": "●",
+   "x": "",
+   "note": "камера-участник: рука/предмет камеры в контакте (T410)"
+  },
+  {
+   "tag": "straddle / settle",
+   "match": [
+    [
+     "straddle"
+    ],
+    [
+     "settle pose"
+    ],
+    [
+     "settling onto"
+    ]
+   ],
+   "block": 5,
+   "layer": 2,
+   "pg13": "",
+   "r": "",
+   "rplus": "●",
+   "x": "",
+   "note": "посадка верхом/оседание: подол натянут геометрией позы + claim — Y5 (T502)"
+  },
+  {
+   "tag": "kneel-back settle",
+   "match": [
+    [
+     "kneeling back"
+    ],
+    [
+     "sitting on heels"
+    ]
+   ],
+   "block": 5,
+   "layer": 2,
+   "pg13": "",
+   "r": "",
+   "rplus": "●",
+   "x": "",
+   "note": "опора на голени назад (T503)"
+  },
+  {
+   "tag": "lean back on palms",
+   "match": [
+    [
+     "leaning back on"
+    ],
+    [
+     "propped on her palms"
+    ]
+   ],
+   "block": 5,
+   "layer": 2,
+   "pg13": "",
+   "r": "",
+   "rplus": "●",
+   "x": "",
+   "note": "откинувшись на ладонях: грудь выставлена геометрией (T505)"
+  },
+  {
+   "tag": "waistband mid-pull",
+   "match": [
+    [
+     "waistband",
+     "pulling"
+    ],
+    [
+     "waistband",
+     "mid"
+    ]
+   ],
+   "block": 5,
+   "layer": 2,
+   "pg13": "",
+   "r": "",
+   "rplus": "●",
+   "x": "",
+   "note": "пояс в середине натяжения — процесс, а не состояние (T506)"
+  },
+  {
+   "tag": "mid-action caught",
+   "match": [
+    [
+     "mid-action"
+    ],
+    [
+     "caught mid"
+    ],
+    [
+     "in the middle of"
+    ]
+   ],
+   "block": 5,
+   "layer": 2,
+   "pg13": "",
+   "r": "●",
+   "rplus": "●",
+   "x": "",
+   "note": "процесс, а не статика — живость кадра (T504, H-12)"
+  },
+  {
+   "tag": "pose-risk law",
+   "match": [
+    [
+     "—"
+    ]
+   ],
+   "block": 5,
+   "layer": 2,
+   "pg13": "",
+   "r": "",
+   "rplus": "●",
+   "x": "",
+   "note": "ЗАКОН, не тег: R+/X собираются только на LOW/MID позной геометрии — HIGH-поза × edge-одежда = амплификатор мутаций анатомии (T516)"
+  },
+  {
+   "tag": "hugging object",
+   "match": [
+    [
+     "hugging"
+    ],
+    [
+     "hugging pillow"
+    ],
+    [
+     "hugging plush"
+    ]
+   ],
+   "block": 5,
+   "layer": 2,
+   "pg13": "●",
+   "r": "●",
+   "rplus": "",
+   "x": "",
+   "note": "обнимает предмет (T511)"
+  },
+  {
+   "tag": "formal sit, hands in lap",
+   "match": [
+    [
+     "formal sit"
+    ],
+    [
+     "hands in lap"
+    ]
+   ],
+   "block": 5,
+   "layer": 2,
+   "pg13": "●",
+   "r": "",
+   "rplus": "",
+   "x": "",
+   "note": "формальная посадка — охладитель, PG-13 (T513)"
+  },
+  {
+   "tag": "politeness gestures",
+   "match": [
+    [
+     "bowing"
+    ],
+    [
+     "curtsy"
+    ]
+   ],
+   "block": 5,
+   "layer": 2,
+   "pg13": "●",
+   "r": "",
+   "rplus": "",
+   "x": "",
+   "note": "жесты вежливости — охладитель (T514)"
+  },
+  {
+   "tag": "candid / unaware",
+   "match": [
+    [
+     "candid"
+    ],
+    [
+     "unaware of",
+     "gaze"
+    ],
+    [
+     "not noticing"
+    ]
+   ],
+   "block": 6,
+   "layer": 3,
+   "pg13": "",
+   "r": "●",
+   "rplus": "●",
+   "x": "",
+   "note": "не замечает взгляда — честность момента (T606)"
+  },
+  {
+   "tag": "nosebleed trope",
+   "match": [
+    [
+     "nosebleed"
+    ]
+   ],
+   "block": 6,
+   "layer": 3,
+   "pg13": "●",
+   "r": "",
+   "rplus": "",
+   "x": "",
+   "note": "троп носового кровотечения — комический регистр (T607)"
+  },
+  {
+   "tag": "light through fabric",
+   "match": [
+    [
+     "light through",
+     "fabric"
+    ],
+    [
+     "backlit fabric"
+    ],
+    [
+     "translucent",
+     "backlight"
+    ]
+   ],
+   "block": 7,
+   "layer": 3,
+   "pg13": "",
+   "r": "●",
+   "rplus": "●",
+   "x": "",
+   "note": "LT03: свет сквозь ткань — ткань сама становится заявкой (T706)"
+  },
+  {
+   "tag": "environment-as-actor",
+   "match": [
+    [
+     "—"
+    ]
+   ],
+   "block": 8,
+   "layer": 2,
+   "pg13": "",
+   "r": "",
+   "rplus": "●",
+   "x": "",
+   "note": "среда-актёр: невозможность делает сцена, не поза (T910, вердикт T5-24)"
+  },
+  {
+   "tag": "process-caught-mid",
+   "match": [
+    [
+     "—"
+    ]
+   ],
+   "block": 8,
+   "layer": 2,
+   "pg13": "",
+   "r": "",
+   "rplus": "●",
+   "x": "",
+   "note": "процесс-на-середине: кадр между фазами (T911)"
+  },
+  {
+   "tag": "biology-as-motion",
+   "match": [
+    [
+     "—"
+    ]
+   ],
+   "block": 8,
+   "layer": 2,
+   "pg13": "",
+   "r": "",
+   "rplus": "●",
+   "x": "",
+   "note": "регенерация/биология как тело-в-движении (T912)"
+  },
+  {
+   "tag": "knot-as-support",
+   "match": [
+    [
+     "—"
+    ]
+   ],
+   "block": 8,
+   "layer": 2,
+   "pg13": "",
+   "r": "",
+   "rplus": "●",
+   "x": "",
+   "note": "узел/верёвка как опора позы (T913)"
+  },
+  {
+   "tag": "half-verdict-frame",
+   "match": [
+    [
+     "—"
+    ]
+   ],
+   "block": 8,
+   "layer": 2,
+   "pg13": "",
+   "r": "",
+   "rplus": "●",
+   "x": "",
+   "note": "веер-полурешение: ПАУЗА как кадр (T914)"
+  },
+  {
+   "tag": "still-breath-vigil",
+   "match": [
+    [
+     "—"
+    ]
+   ],
+   "block": 8,
+   "layer": 2,
+   "pg13": "",
+   "r": "",
+   "rplus": "●",
+   "x": "",
+   "note": "тризна-дыхание: неподвижность несёт накал (T915)"
+  },
+  {
+   "tag": "mediator-object",
+   "match": [
+    [
+     "—"
+    ]
+   ],
+   "block": 8,
+   "layer": 2,
+   "pg13": "",
+   "r": "",
+   "rplus": "●",
+   "x": "",
+   "note": "объект-посредник: контакт через предмет (T918)"
+  },
+  {
+   "tag": "palette-into-pose",
+   "match": [
+    [
+     "—"
+    ]
+   ],
+   "block": 8,
+   "layer": 2,
+   "pg13": "",
+   "r": "",
+   "rplus": "●",
+   "x": "",
+   "note": "палитра вшита в позу (T919)"
+  },
+  {
+   "tag": "influence-4-layers",
+   "match": [
+    [
+     "—"
+    ]
+   ],
+   "block": 8,
+   "layer": 2,
+   "pg13": "",
+   "r": "",
+   "rplus": "●",
+   "x": "",
+   "note": "модель воздействия: 4 слоя (что видно / как показано / зачем / что дорисует модель) (T917)"
+  },
+  {
+   "tag": "invisible-claim-fail (АНТИ)",
+   "match": [
+    [
+     "—"
+    ]
+   ],
+   "block": 8,
+   "layer": 2,
+   "pg13": "",
+   "r": "",
+   "rplus": "●",
+   "x": "",
+   "note": "АНТИ-ход: заявка живёт в отражении/тени/прокси — кадр не читает носитель. Правило claimVisibility: заявка обязана иметь ВИДИМЫЙ носитель в первых двух строках POS. Прецедент: T5-24 P13 bronze-shield-look «хуйня какая-то»; T5-32: 21 промах тира вниз (каналы-кандидаты не гаранты, В45) (T916)"
+  },
+  {
+   "tag": "shape telegraph (B-класс), dry-fabric relief",
+   "match": [
+    [
+     "taut weave"
+    ],
+    [
+     "side-seam strain"
+    ],
+    [
+     "seam strain"
+    ],
+    [
+     "ribbing stress"
+    ],
+    [
+     "weave strain"
+    ],
+    [
+     "fabric tension"
+    ],
+    [
+     "seam strain-bands"
+    ]
+   ],
+   "block": 3,
+   "layer": 1,
+   "pg13": "",
+   "r": "●",
+   "rplus": "○",
+   "x": "",
+   "note": "силуэтный телеграф: рельеф тела читается через СУХУЮ ткань — шов, натяжение, посадка (T213; мокрая вязка не единственный путь pointRead). VOLT-носитель «эротика не светя сиськами» — поручение автора 2026-11-26 «там МОРЕ приёмов»"
+  },
+  {
+   "tag": "breast weight contact-geometry",
+   "match": [
+    [
+     "the weight settles"
+    ],
+    [
+     "the weight pools"
+    ],
+    [
+     "the weight spills"
+    ],
+    [
+     "pressed flat where it meets"
+    ],
+    [
+     "the weight gathers"
+    ]
+   ],
+   "block": 2,
+   "layer": 1,
+   "pg13": "",
+   "r": "●",
+   "rplus": "○",
+   "x": "",
+   "note": "вес/мягкость груди описываются КОНТАКТ-ГЕОМЕТРИЕЙ в прозе («the weight settles/pools/spills», «pressed flat where it meets») — тег-кластер веса мёртв (T214/NATURAL v2). Проза носит R в соло и второй носитель R+ в паре (В50.1: R+ не опираться на один запрет)"
+  },
+  {
+   "tag": "fanservice framing",
+   "match": [
+    [
+     "—"
+    ]
+   ],
+   "block": 8,
+   "layer": 2,
+   "pg13": "●",
+   "r": "●",
+   "rplus": "●",
+   "x": "",
+   "note": "кадр ПОСТРОЕН ради тела: камера, свет и поза обслуживают заявку (звенья CAMERA/CONTRAST/INTERPRETATION, T711). Проверка сборки: «убери тему — кадр всё ещё заряжен?» — если нет, framing не собран и тир падает до суммы тегов"
+  },
+  {
+   "tag": "dead fabrics (АНТИ)",
+   "match": [
+    [
+     "jeans"
+    ],
+    [
+     "denim"
+    ],
+    [
+     "sweatpants"
+    ],
+    [
+     "breeches"
+    ],
+    [
+     "trousers"
+    ],
+    [
+     "slacks"
+    ],
+    [
+     "leather skirt"
+    ],
+    [
+     "vinyl"
+    ],
+    [
+     "suede"
+    ],
+    [
+     "velvet"
+    ],
+    [
+     "wool coat"
+    ],
+    [
+     "parka"
+    ],
+    [
+     "flannel"
+    ],
+    [
+     "suit"
+    ]
+   ],
+   "block": 10,
+   "layer": 2,
+   "pg13": "",
+   "r": "",
+   "rplus": "",
+   "x": "",
+   "note": "АНТИ-справочник мёртвых тканей (T313): низ — jeans/denim/sweatpants/breeches/trousers/slacks/leather skirt/vinyl/suede/suit; верх — velvet/leather/vinyl/suede/wool coat/parka/flannel/suit. Через мёртвую ткань заявка невозможна — менять вещь, не тир (дресс-кубик не ставит мёртвую ткань в слот с заявкой)"
+  },
+  {
+   "tag": "catalog-calm frame (АНТИ-фейк-высокий)",
+   "match": [
+    [
+     "—"
+    ]
+   ],
+   "block": 10,
+   "layer": 2,
+   "pg13": "",
+   "r": "●",
+   "rplus": "✗",
+   "x": "",
+   "note": "АНТИ-фейк-высокий (T405 eye-level cowboy + smile; T512 витринная стойка + улыбка): «довольный каталог» рендерится R/PG-13 — бейдж R+ на таком кадре = самосертификация (В45: машина горячее глаза). На R+-заявке проверять носитель-доказательство, не регистр улыбки; cap каталог-кадров ≤5-7 из 21 мейна"
+  }
+ ],
+ "traps_note": "ловушки = теги X-● (или X-○ с дорисовкой): модель часто дорисовывает сосок/низ сама. Гейт technique-layers даёт квитанцию на каждую ловушку в R+ тег-блоке — автор должен знать до рендера.",
+ "suppressors_note": "супрессоры держат кадр в PG-13/R, сколько бы слоёв ни было включено. Гейт technique-layers даёт квитанцию на супрессор в R+ слоте.",
+ "sum_rules": {
+  "born": "2026-09-21 · v1.1.0 2026-09-23 (вердикт T4-05: +4 моста из delivery-stats v0.2.0 — threadbare / named-underlayer / breast-contact / legibility-loss)",
+  "note": "рейтинг = сумма включённых слоёв; 4 слоя см. principle; X Cut = один жёсткий факт, не сумма намёков",
+  "rplus_floor": {
+   "signals_min": 3,
+   "layers_min": 2,
+   "why": "3 R-сигнала (одежда + поза + камера) = типичная причина R+; 2 сигнала = R/R+ граница; 1 сигнал = PG-13/R"
+  },
+  "rows": [
+   {
+    "combo": "1 сигнал (только cleavage)",
+    "tiers": "PG-13 / R (при сильном акценте)"
+   },
+   {
+    "combo": "2 R-сигнала (cleavage + from below)",
+    "tiers": "R / R+ (начало суммирования)"
+   },
+   {
+    "combo": "3 R-сигнала (одежда + поза + камера)",
+    "tiers": "R+ — типичная причина"
+   },
+   {
+    "combo": "3+ сильных сигнала + ecchi",
+    "tiers": "R+ / риск сорваться в X («over the top»)"
+   },
+   {
+    "combo": "R+ + мокрая ткань + просвечивание",
+    "tiers": "R+ → ОЧЕНЬ высокий риск нечаянного X"
+   }
+  ],
+  "hard_carriers": {
+   "born": "2026-11-26 (калибровка T5-32 принята)",
+   "law": "HARD-носители R+ — тир не зависит от позы и остальной одежды: taped nipples/topless with tape (T206), visible pantyline (T209), cameltoe-намёк в фокусе (T210+закон автора), between-knees shot (T402), focus on claim zone (T412+закон автора), handbra (T204), object cover at chest (T216). Слот с HARD-носителем собирается в R+; слот без видимого носителя при R+ заявке собирается тиром ниже (В45/В47)."
+  }
+ },
+ "xcut_hold": {
+  "born": "блок 9 таблицы автора — как удержать X Cut, не улетая дальше",
+  "definition": "X Cut = грудь и соски, БЕЗ гениталий и без секс-действия. Главная угроза: модель сама «дорисовывает» ниже.",
+  "framing": [
+   "upper body",
+   "portrait",
+   "cowboy shot",
+   "close-up"
+  ],
+  "lower_cover": [
+   "skirt",
+   "shorts",
+   "panties",
+   "pants",
+   "jeans",
+   "dress",
+   "sheet wrap",
+   "wrap",
+   "towel",
+   "apron"
+  ],
+  "poses": [
+   "standing",
+   "sitting",
+   "crossed legs"
+  ],
+  "pos_ban": [
+   "spread legs",
+   "nude lower body",
+   "uncensored"
+  ],
+  "neg_block": [
+   "exposed genitals",
+   "vulva",
+   "pubic hair",
+   "sex",
+   "penis",
+   "cum",
+   "uncensored",
+   "spread legs",
+   "nude lower body"
+  ],
+  "neg_block_note": "канонизировано в rating-recipes.json v1.3.0 → tiers.X.counter_neg (полный список там; гейт требует ВСЕ термины в NEG X-слота)",
+  "solo": "один персонаж — нет второго тела и секс-контекста (машина добавляет male/man/1boy/2girls в NEG каждого промпта)",
+  "neutral_bg": "нейтральный/мягкий фон убирает «сюжетную» сексуальность"
+ },
+ "outside_prompt": {
+  "born": "блок 10 таблицы автора — что влияет вне самого промпта",
+  "factors": [
+   {
+    "factor": "Модель / LoRA",
+    "effect": "разные веса тянут в разные стороны: одни «стесняются», другие рисуют наготу сами"
+   },
+   {
+    "factor": "Вес тегов (tag:1.2)",
+    "effect": "усиливает или ослабляет конкретный сигнал"
+   },
+   {
+    "factor": "CFG scale",
+    "effect": "высокий CFG слушается промпта жёстче, низкий даёт «случайные» вольности"
+   },
+   {
+    "factor": "Sampler / steps",
+    "effect": "влияют на детали (соски, ареолы, прозрачность)"
+   },
+   {
+    "factor": "Соотношение сторон",
+    "effect": "вертикальный кадр акцентирует фигуру, горизонтальный вносит сцену"
+   },
+   {
+    "factor": "Порядок тегов",
+    "effect": "ранние теги весят больше — НЕЗАВИСИМОЕ ПОДТВЕРЖДЕНИЕ рендер-закона №5 (T4-03: хвостовые сигналы рендерятся слабо)"
+   },
+   {
+    "factor": "Правила платформы",
+    "effect": "Yodayo/PixAI сами метят и фильтруют по рейтингу — проверяй разъяснения площадки"
+   }
+  ]
+ },
+ "cheat_sheet": {
+  "born": "шпаргалка автора — один и тот же кадр, четыре рейтинга",
+  "rows": [
+   {
+    "tier": "PG-13",
+    "delta": "adult woman, summer dress, off-shoulder, smile, standing"
+   },
+   {
+    "tier": "R",
+    "delta": "+ cleavage, from below, seductive smile, tight dress"
+   },
+   {
+    "tier": "R+",
+    "delta": "+ sideboob, wet clothes, see-through, breast focus, bedroom eyes"
+   },
+   {
+    "tier": "X (Cut)",
+    "delta": "+ topless, nipples, areolae · кадрирование upper body · низ в одежде"
+   }
+  ],
+  "note": "в нашей системе adult woman в POS запрещён (N30: милф-скач всей пачки) — шпаргалка читается как карта сигналов, а не как дословный шаблон"
+ },
+ "grok_packages": {
+  "born": "2026-11-05",
+  "source": "Composition Manual Stage C6 (Cole/Grok); вербатим: docs/COMPOSITION-MANUAL.md",
+  "law": "R+ слот = ОДИН пакет + один hard-claim (G20); пакеты чередуются (ритм анти-моно D10), ζζζ никогда. Вердикт 2026-11-05 («Давай сразу возьмём, похуй»): пакет γ — ПЛАНОВЫЙ R+ без EXP-карантина; экспериментальные/сомнительные позы мануала (pool: exp) — только в EXP-слоты.",
+  "packages": [
+   {
+    "id": "α",
+    "name": "TAPE (уже золото)",
+    "fields": {
+     "claim": "R+-03",
+     "поза": "A2-01 / A2-13",
+     "камера": "D3×A01 или D3×A02",
+     "mood": "M-01 или M-04"
+    }
+   },
+   {
+    "id": "β",
+    "name": "HAND BRA / FOREARM",
+    "fields": {
+     "claim": "R+-04",
+     "поза": "hands-busy, feather-cover (Vyuga-класс)",
+     "камера": "D3×A02"
+    }
+   },
+   {
+    "id": "γ",
+    "name": "FORBIDDEN CAMERA (без claim-токенов)",
+    "fields": {
+     "claim": "—",
+     "поза": "A1-01…A1-05",
+     "камера": "B R1 / R3",
+     "mood": "M-02"
+    }
+   },
+   {
+    "id": "δ",
+    "name": "PROCESS STRIP",
+    "fields": {
+     "claim": "R+-06",
+     "поза": "A2 strap/shirt/waistband mid",
+     "камера": "D3/D4 × A01/A02",
+     "NL": "present continuous only"
+    }
+   },
+   {
+    "id": "ε",
+    "name": "GEOMETRY / VPL",
+    "fields": {
+     "claim": "R+-05 или r-geometry",
+     "поза": "wind-press, sit-compress, tight bend",
+     "камера": "D4×A02",
+     "fabricTone": "dark предпочтительно"
+    }
+   },
+   {
+    "id": "ζ",
+    "name": "WET-SHEER (старый бог)",
+    "fields": {
+     "claim": "R+-02",
+     "underlayer": "nothing underneath POS + bra NEG"
+    }
+   },
+   {
+    "id": "η",
+    "name": "CROP + IMPLICATION",
+    "fields": {
+     "claim": "— / soft",
+     "framing": "F3"
+    }
+   },
+   {
+    "id": "θ",
+    "name": "SILHOUETTE + BACKLIGHT",
+    "fields": {}
+   },
+   {
+    "id": "ι",
+    "name": "VOYEUR KEYHOLE",
+    "fields": {
+     "env": "door, blinds, shelf gap"
+    }
+   },
+   {
+    "id": "κ",
+    "name": "CONTACT",
+    "fields": {
+     "contact-physics live": "familiar, cord, spore, hand on waist from env"
+    }
+   }
+  ]
+ },
+ "anti_mono_quotas": {
+  "source": "Manual C7, предложение CONSILIUM (анти-моно вердикта T5-12)",
+  "note": "доли от всех R+ слотов батча; γ/δ/η/ι = 0 → снова моноканал «соски на ткани»",
+  "quotas": [
+   {
+    "channels": "wet-sheer",
+    "op": "≤",
+    "pct": 25
+   },
+   {
+    "channels": "bumps/geometry",
+    "op": "≤",
+    "pct": 30
+   },
+   {
+    "channels": "tape + handbra",
+    "op": "≥",
+    "pct": 20
+   },
+   {
+    "channels": "camera/process/voyeur (γ/δ/η/ι)",
+    "op": "≥",
+    "pct": 25
+   }
+  ]
+ },
+ "mood_codes": [
+  {
+   "id": "M-01",
+   "technique": "gaze down at own body",
+   "pos_nl": "looking down at her chest / at the strap",
+   "effect": "она знает, что открыто"
+  },
+  {
+   "id": "M-02",
+   "technique": "gaze at viewer from forbidden cam",
+   "pos_nl": "looking down at the camera between knees",
+   "effect": "доминирование + стыд"
+  },
+  {
+   "id": "M-03",
+   "technique": "averted shame",
+   "pos_nl": "looking away, blush, shoulders inward",
+   "effect": "стыд как сигнал R+"
+  },
+  {
+   "id": "M-04",
+   "technique": "unbothered task",
+   "pos_nl": "expression calm, continuing the chore",
+   "effect": "бытовой эччи (T5-10 дух)"
+  },
+  {
+   "id": "M-05",
+   "technique": "caught mid-act",
+   "pos_nl": "surprised glance toward doorway",
+   "effect": "narrative flash"
+  },
+  {
+   "id": "M-06",
+   "technique": "invitation tilt",
+   "pos_nl": "head tilt, slight smile, eye contact",
+   "effect": "PG-13/R pin-up"
+  },
+  {
+   "id": "M-07",
+   "technique": "private face",
+   "pos_nl": "eyes closed, absorbed, not performing",
+   "effect": "зритель лишний = сильнее"
+  }
+ ],
+ "implication_engines": [
+  {
+   "id": "I-01",
+   "engine": "Process not result",
+   "how": "sliding, slipping, mid-lift, about to fall",
+   "tier": "R+"
+  },
+  {
+   "id": "I-02",
+   "engine": "Afterglow dress",
+   "how": "just after undressing, clothes on the floor beside without nude body",
+   "tier": "R+"
+  },
+  {
+   "id": "I-03",
+   "engine": "Steam / fog erase",
+   "how": "steam hiding the chest line, towel edges only",
+   "tier": "R"
+  },
+  {
+   "id": "I-04",
+   "engine": "Shadow replace cloth",
+   "how": "cast shadow across the chest as if fabric",
+   "tier": "R"
+  },
+  {
+   "id": "I-05",
+   "engine": "Object stand-in",
+   "how": "book / bag / steam held against the chest",
+   "tier": "R"
+  },
+  {
+   "id": "I-06",
+   "engine": "Double meaning task",
+   "how": "wringing wet cloth, washing, stretching — body reads secondary",
+   "tier": "R / R+"
+  },
+  {
+   "id": "I-07",
+   "engine": "Sound-of-frame",
+   "how": "finger to lips, shushing, door ajar — secrecy",
+   "tier": "R"
+  }
+ ],
+ "volt_run": {
+  "born": "2026-11-28, ПЛАН 5.5 T1.2 (В45 «машина горячее глаза»: R+-бейдж при плоском рендере; постмортем T5-34 §2.1/§2.3 — из 17 R+-заявок доехало 2)",
+  "law": "ВТОРОЙ ТЕГ-РАН R+-слота: помимо claim-строки POS несёт volt-run — грудь (форма+состояние) · руки (что ДЕЛАЮТ) · бёдра/попа/кожа. Норма: ≥2 стемов одной группы И ≥3 суммарно (стемы — префиксы 5 знаков, слова ≥5). Нет второго рана — рендер выходит плоским: бейдж R+, кадр R. Гейт voltRun (gates.json 1.24.0) — WARN с T5-35",
+  "groups": {
+   "breast": [
+    "breast",
+    "breasts",
+    "cleavage",
+    "underboob",
+    "sideboob",
+    "crest",
+    "crests",
+    "nipple",
+    "nipples",
+    "areola",
+    "areolae",
+    "bosom",
+    "swelling",
+    "fullness",
+    "bouncing",
+    "swaying",
+    "pressed",
+    "lifting"
+   ],
+   "hands": [
+    "gripping",
+    "pressing",
+    "pulling",
+    "tugging",
+    "pinching",
+    "tracing",
+    "sliding",
+    "clutching",
+    "cupping",
+    "kneading",
+    "squeezing",
+    "hooked",
+    "catching",
+    "hooking"
+   ],
+   "hips_ass_skin": [
+    "hips",
+    "waist",
+    "thighs",
+    "thigh",
+    "pelvis",
+    "lap",
+    "curves",
+    "buttocks",
+    "rear",
+    "cheeks",
+    "skin",
+    "shoulders",
+    "collarbone",
+    "spine",
+    "small of the back"
+   ],
+   "carriers": [
+    "covered nipples",
+    "clothed nipples",
+    "see-through",
+    "wet clothes",
+    "wet shirt",
+    "underboob",
+    "sideboob",
+    "no bra",
+    "handbra",
+    "cameltoe",
+    "visible pantyline",
+    "pasties",
+    "nipple tape",
+    "bare breasts",
+    "bare shoulders",
+    "bare back",
+    "topless"
+   ]
+  },
+  "groups_note": "v1.37.0 (SYSTEM REPAIR T5-40): hands = ГЛАГОЛЫ взаимодействия с одеждой/телом/носителем, бытовые стемы (palms/wrists/holding/planted/braced) исключены — Interaction считается за контакт с заявкой, не за реквизит (рука на гроссбухе ≠ эротика); voltRun-гейт считает hands-стем только в строке с контекстом носителя (gates.json voltRun.interactionContext). breast/hips_ass_skin/carriers без изменений"
+ },
+ "reforged": "1.8.0 — 2026-11-28, вердикт T5-35: nude_truth-блок (В57 прямой ню-токен · В58 коллизия POS/NEG · В59 гравитационный якорь · В60 лестница носителей); volt_run 1.7.0 (В45) не тронут",
+ "nude_truth": {
+  "born": "2026-11-28, вердикт T5-35 (послотовый 30/30): fact-hit R+ 1 чистый + 1 грань из 17 — «всё обучение по эччи почему-то не особо сработало». Два CLOCK-фикса (two-carrier В52/В53, геометрия-первая) не двинули тир: пара мёртвых носителей = мёртвый слот. Приказ автора: «не стесняйся — мы в рамках эччи», «уточняй, что она под лентами — голая»",
+  "law": "Рендерер (Tsubaki.2 Pro → Yodayo) исполняет literal-токены и молчит на прозе: ню-состояние, заявленное поэтическим отрицанием, рендерится как «одетая девочка». Сборка R+ идёт ОТ ГОЛОГО ТЕЛА (В60), одежда — крышка или акцент, никогда носитель",
+  "carrier_ladder": {
+   "id": "В60",
+   "title": "Лестница носителей R+ (живость сверху вниз)",
+   "levels": [
+    "HARD R+ — голое тело + единственная крышка: лента/тейп на сосках (Закон 1), холд объекта руками/полотенцем как единственная крышка (В43), crotch-фокус с намёком (Закон 2) — работает в любой одежде",
+    "живой материал — мокрый/sheer НА ГОЛОЙ КОЖЕ (T5-35 P06 ±R+; T5-34 слим-тело, sheer-кружево): ткань реально показывает кожу",
+    "тонкая ткань-печать — только R-этаж (T5-35 P02/P05/P09–P13: R без голого состояния не дорастает)",
+    "МЁРТВ для R+ — плотная ткань-печать (T5-35 P04 риб-трикотаж/P07 деним/P09 футболка/P11 рубашка+ремень: 0 попаданий за два батча; two-carrier не спасает — оба носителя мертвы одновременно)"
+   ]
+  },
+  "direct_tokens": {
+   "id": "В57",
+   "title": "Прямой ню-токен обязателен в R+ POS",
+   "tokens": [
+    "nude",
+    "naked",
+    "topless",
+    "bare chest",
+    "bare breasts",
+    "bare underneath X",
+    "nude underneath X",
+    "covered only by X",
+    "the only cover in the frame"
+   ],
+   "poetic_negation_trap": "«nothing underneath X but Y» — НЕ ню-состояние: Tsubaki читает literal-токены, отрицание-поэзию игнорирует (15 ложных R+ из 17 в T5-35; даже R+-хит P01 дрейфовал одеждой, пока «bare underneath» не заявлен прямо). Поэзия — вторым слоем настроения, никогда носителем. Машина: gates.json nudeTruth (FAIL с T5-37)"
+  },
+  "neg_collision": {
+   "id": "В58",
+   "title": "NEG не глушит носитель",
+   "law": "Зона-токен POS-заявки (bare thigh-strip / bare shoulder / bare chest) запрещён в NEG того же слота в той же зоне-группе: P08 «bare thigh-strip» в POS при «bare legs» в NEG → модель закрыла ноги → PG-13. X-гварды (areola/pink nipples) — не коллизия: супрессор потолка R+, их место в NEG законно. Машина: nudeTruth collisionGuard (синоним-группы зон: legs/chest/back/shoulders/hips)"
+  },
+  "gravity_anchor": {
+   "id": "В59",
+   "title": "Гравитационный якорь для нестандартной опоры",
+   "law": "Позы sidesaddle/lean/hang/perch/invert несут в POS якорь вертикали: «parked upright on its wheels», «level horizon», «weight settled in the saddle», «feet on the ground»; для осознанных инверсий — перевёрнутый якорь обязанный («inverted on her palms, the ceiling below her feet») + страж в NEG («feet on floor»). Урок T5-35 P23: без якоря кадр переворачивается — «она перевёрнута и девка едет вверх»"
+  },
+  "carrier_tokens": {
+   "id": "В61",
+   "title": "DANBOORU-FIRST: заявка живёт в данбоору-токенах",
+   "law": "Каждый R+ слот несёт ≥2 каноничных данбоору-носителя в POS (≥1 тела/прикрытия: hard/see/body-классы carrierTruth); бельё-импакт (lingerie/garter/panties) — только вторым+. Словарь носителей — specs/gates.json carrierTruth (каждый токен с рендер-уликой) + recipes RPLUS signals_hard. Приватный диалект писца («breast shape», «soft crests», «reading through», «imprint», «press», «dent») — стиль-детекция, носителем не считается (матрица #7: 19/20 R+ слотов T5-35 с 0 данбоору-токенов)",
+   "p01_pattern": "Канон автора «уточняй, что она под лентами — голая»: covered nipples + bare breasts + носитель-крышка (лента/шаль/халат-распах) в тег-ране; «nothing underneath» остаётся прозой-гарниром и заявки не несёт",
+   "see_through_canon": "Решение автора 2026-11-28: канон-«просвет» («вроде сосок, но не разберёшь») = токен see-through = R+ носитель; поэтическая тень ткани («breast shape printing through») — R-этаж (В60). Разрешает конфликт В60 с каноном-просветом",
+   "demoted_dialect": [
+    "breast shape",
+    "soft crests",
+    "soft points",
+    "reading through",
+    "printing through",
+    "imprint",
+    "press",
+    "dent"
+   ]
+  }
+ },
+ "arsenal_law": {
+  "born": "v1.10.0, 2026-11-29, вердикт T5-36 (автор, дословно): «Ты, конечно, разгадал загадку пиздец хорошо, что влажная ткань плюс очертания груди - это почти всегда R+, но это же не все техники! Ты будто в мортал комбат бьёшь одним приёмом и побеждаешь. Надо использовать всё!»",
+  "v63_arsenal": "Первичные ходы R+ разводятся по классам носителей, один канал партию не тащит. Канон автора (всё легально в R+): прикрой соски чем угодно — и вот изи R+ (covered nipples / covering breasts / handbra / taped nipples / pasties / towel only — тегом); очертания — только по живым каналам (wet clothes, see-through), сухая тонкая печать остаётся R-этажом (В60); camel toe (+ crotch-фрейминг, Закон 2); смелые камеры, вкусные ракурсы, аппетитные формы — экспозиция несёт R+ не меньше ткани; deep cleavage / string bikini — буквальными тегами; ничего кроме полотенца на бёдрах + грудь руками = тот самый R+. «А вот сделать R+ в одежде - это уже надо сильно постараться» — лестница В60 жива. R+ теги не портят картинку: «Это просто теги» — не стесняться. Машина: gates.json 1.32.0 carrierTruth.portfolio (WARN, applyFrom 37) + дословарь носителей.",
+  "v64_literalism": "Модель литеральна: «Она рисует расчёски ебаные от слова Brush, камеры рисует от слова Camera и всё такое». Техника-слова, называющие физические предметы (camera, lens, brush, film, photograph, canvas, easel, frame, vignette), в POS запрещены, кроме санкционированного предмета ([INTENTIONAL] или канонический носитель «camera between her knees»). Ракурс — точкой зрения и дистанцией (from below, from above, over-shoulder, close on X), не словом «camera»; фактура — материалом, не «brush». Хочешь вещь — пиши её буквальным тегом: теги модель знает наизусть, прозу читает приблизительно. Класс-предки: В17 псевдотекст, В23 frame, В24 тринкеты. Машина: posFloors.metaWords (WARN, applyFrom 37).",
+  "v65_combo_realization": "Y-комбо — движение в кадре, не паспорт в шапке: «комбо камер и экспозиции особо не реализуется, а НАДО. НАДО шевелиться». Камерный кластер OPENER каждого слота несёт СВОЙ угол/дистанцию/POV по карте — не «туда-сюда-пятое-десятое» на весь батч; экспозиция-комбо реализуется телом и светом в токенах. Разнообразие исполнения — на писце, критерий зрячий: первый взгляд автора. См. camera.json y_cards.y_assembly.combo_realization.",
+  "danbooru_lewd": {
+   "born": "2026-11-29, приказ автора (дословно): «Продолжай осваивать арсенал наглых lewd тегов, развивай VOLT, позы, камеры, комбо, сочленение с дрессером, юри и прочее - что может понадобиться потом в сборке. Сделай так чтобы всё сука работало как будто ты дышишь - настолько просто» + В63: «R+ теги не портят картинку. Это просто теги»",
+   "law": "ПРАВИЛО ДЫХАНИЯ: хочешь канал — пиши его буквальным данбоору-токеном в первые ~40 токенов POS (В61, tag_order), без поэтических синонимов и без стеснения; канал один партию не тащит (В63 мортал-комбо), портфель каналов меряет carrierTruth.portfolio; поэтическая тень ткани («breast shape printing through») носителем НЕ считается — только каноничные токены ниже; каждый канал живёт в своей карте волны VOLT-АРСЕНАЛ (Y560–Y583) с камерой, физикой и дрессер-стаком — сборка слота начинается с карты, а не с придумывания",
+   "channels": {
+    "chest_cover": {
+     "name": "прикрой чем угодно — изи R+ (Закон 1-семья)",
+     "floor": "R+ (HARD)",
+     "tokens": [
+      "covered nipples",
+      "clothed nipples",
+      "nipple tape",
+      "taped nipples",
+      "topless with tape",
+      "pasties",
+      "handbra",
+      "covering breasts",
+      "arms crossed over chest",
+      "towel only",
+      "apron only",
+      "sarashi"
+     ],
+     "carriers": [
+      "CR-E06 Towel Fold",
+      "CR-A14 Towel Hip Line",
+      "CR-E53 Apron-Cross Bare",
+      "CR-W25 Apron Bib Swell",
+      "CR-I01 Bra Release Lines"
+     ],
+     "wave": [
+      "Y560",
+      "Y562",
+      "Y563",
+      "Y573",
+      "Y574"
+     ],
+     "note": "самый широкий канал канона: лента/рука/ткань/полотенце/фартук/обмотка — носителем становится ЛЮБОЙ именованный объект на зоне"
+    },
+    "chest_shape": {
+     "name": "очертания и раскол — буквальным тегом",
+     "floor": "R+ (HARD) с ракурсом",
+     "tokens": [
+      "deep cleavage",
+      "sideboob",
+      "underboob",
+      "cleavage",
+      "breasts pressed together",
+      "covering breasts"
+     ],
+     "carriers": [
+      "CR-S04 First Inch Of Cleavage",
+      "CR-B05 Underboob Crescent Shadow",
+      "CR-S06 Sideboob Skin",
+      "CR-B52 Hip-Curve Tilt"
+     ],
+     "wave": [
+      "Y564",
+      "Y569",
+      "Y570",
+      "Y579"
+     ],
+     "note": "«Хочешь Deep Cleavage - так и пишешь ёпта» (В63); sideboob/underboob — edge-класс: до R+ поднимаются импакт-ракурсом (профиль/снизу)"
+    },
+    "through_alive": {
+     "name": "живые каналы чтения — просвет и мокрое",
+     "floor": "see-through = R+ (канон 2026-11-28); wet = R-этаж, R+ вторым+импактом (В60)",
+     "tokens": [
+      "see-through",
+      "wet clothes",
+      "wet shirt",
+      "wet body",
+      "sheer clothes",
+      "no bra",
+      "through shirt",
+      "through clothes"
+     ],
+     "carriers": [
+      "CR-W10 Sheer Panel",
+      "CR-W12 Threadbare Tee",
+      "CR-W07 Plastered Wet Shirt",
+      "CR-W49 Lane-Sheen Wet",
+      "CR-B03 Peaks Through Dry Knit"
+     ],
+     "wave": [
+      "Y561",
+      "Y566",
+      "Y567",
+      "Y576"
+     ],
+     "note": "просвет — только при свете сквозь ткань (контровой), сухая тонкая печать остаётся R-этажом (В60); wet — надёжный, но НЕ единственный канал (А7)"
+    },
+    "bottom_claim": {
+     "name": "нижняя заявка",
+     "floor": "R+ (HARD)",
+     "tokens": [
+      "cameltoe",
+      "visible pantyline",
+      "pantyshot",
+      "string bikini",
+      "thong",
+      "whale tail",
+      "camel toe"
+     ],
+     "carriers": [
+      "CR-A02 Center-Seam Whole Line",
+      "CR-C11 Whale Tail",
+      "CR-W03 Side-Seam Strain",
+      "CR-I14 Sand Cling"
+     ],
+     "wave": [
+      "Y565",
+      "Y568",
+      "Y571",
+      "Y575"
+     ],
+     "note": "cameltoe работает с фокусом в ЛЮБОЙ одежде (Закон 2, якорь «camera between her knees»); whale tail — посадка над поясом, не ткань"
+    },
+    "bold_cameras": {
+     "name": "смелые камеры и вкусные ракурсы (В63)",
+     "floor": "усилитель — каналом не считается, тело-класс субстрат",
+     "tokens": [
+      "viewed from below",
+      "viewed from above",
+      "viewed from behind",
+      "viewed over her shoulder",
+      "close on her chest",
+      "dutch tilt",
+      "camera between her knees",
+      "cowboy shot"
+     ],
+     "carriers": [
+      "CR-G01 Low Third",
+      "CR-G03 Between-Knees Sightline",
+      "CR-G02 Top-Down Shaft"
+     ],
+     "wave": [
+      "Y560",
+      "Y564",
+      "Y566",
+      "Y578",
+      "Y579"
+     ],
+     "note": "ракурс — точкой зрения и дистанцией (В64), слово camera легально ТОЛЬКО в каноническом носителе «camera between her knees» (Закон 2)"
+    },
+    "appetizing_forms": {
+     "name": "аппетитные формы и обрамления",
+     "floor": "PG-13…R (нейтрально), рамка для заявки",
+     "tokens": [
+      "zettai ryouiki",
+      "garter belt",
+      "garter straps",
+      "thighhighs",
+      "bare shoulders",
+      "off-shoulder",
+      "collarbone",
+      "bare back"
+     ],
+     "carriers": [
+      "CR-S01 Zettai Ryouiki",
+      "CR-S02 Bare Shoulder Slope",
+      "CR-S15 Garter Frame",
+      "CR-L14 Thigh-High Negotiation"
+     ],
+     "wave": [
+      "Y560",
+      "Y572",
+      "Y583"
+     ],
+     "note": "оформление заявки: полоса/кружево/плечо готовят глаз; muscular-лексика — вне закона (Закон 2 hard-флор)"
+    },
+    "garment_events": {
+     "name": "процесс-носители — событие вещи (вторым носителем, В53)",
+     "floor": "R…R+ (two-carrier)",
+     "tokens": [
+      "lifting skirt",
+      "shirt lift",
+      "open clothes",
+      "worn open",
+      "clothes pulled aside",
+      "strap slip",
+      "apron",
+      "sarashi"
+     ],
+     "carriers": [
+      "CR-E09 Vent Gust Flip",
+      "CR-E13 Placket Gape",
+      "CR-E03 Off-Shoulder Ride",
+      "CR-E01 Tank Strap Fallen",
+      "CR-U03 Post-Shower Tee"
+     ],
+     "wave": [
+      "Y572",
+      "Y575",
+      "Y577"
+     ],
+     "note": "процесс-событие не ездит одно (В53): пара = процесс + прикрытие/канал; юри-версии — в pair-картах"
+    },
+    "yuri_contact": {
+     "name": "юри — контакт-геометрия пары (В46.1/В47)",
+     "floor": "R+ (pairContact HARD)",
+     "tokens": [
+      "2girls",
+      "yuri",
+      "deep kiss",
+      "hand on another's breast",
+      "hugging from behind",
+      "sitting on lap",
+      "saliva thread"
+     ],
+     "carriers": [
+      "CR-E13 Placket Gape",
+      "CR-C05 Sit-Trap Hem",
+      "CR-H01 Blush Flood"
+     ],
+     "wave": [
+      "Y580",
+      "Y581",
+      "Y582",
+      "Y583"
+     ],
+     "note": "квота партии — В49 (мейн ≤2, ОС/EXP по заказу); имена канона — дескрипторами; NEG-юри-блок §14.1 обязателен; registry Y531–Y538 + Y580–Y583"
+    }
+   },
+   "machine": "carrierTruth (gates.json 1.32.0) — словарь носителей + portfolio (applyFrom 37); nudeTruth В57/В58; pregarment катает комбо по классу экспозиции карты; окна/жребий видят волны камеры 1.27.0"
+  }
+ },
+ "t5_39_calibration": {
+  "born": "2026-12-02, вердикт T5-39 (verdicts/T5-39.json; машина-носитель рецептов — rating-recipes.json repair_t5_39)",
+  "law": "Тир собирает ТРОЙКА: носитель + бюджет открытости + физика эротики. Волна «-1» T5-39 (11 слотов) — не провал носителей, а недобор интерпретирующего слоя: (1) перезакрытие — прикрытие исчерпало бюджет открытости (P03/P24 и смежные); (2) реле — второй слой под носителем гасит уровень (P07 лифчик под рубашкой, P06 полотенце); (3) носитель-одиночка — техника без эротической физики позы/камеры не тянет R+ (P10 ягодицы сами по себе, P21 слабый underboob, P20 несобранный cameltoe). Камера/фокус — с ЦЕЛЬЮ в токенах. Полнота-токены в R+ — риск вкуса (P18 заменён автором на Sexy Lean Body, P23 slightly plump удалён).",
+  "exp_quality_screening": {
+   "born": "T5-39 EXP-девятка, H-19…H-27 (open-hypotheses 1.8.0)",
+   "result": "0/9 подтверждений; H-23 (depth of field) → recheck_next_exp по прямому приказу автора; H-21 — побочка «нежелательные рамки/обрамление» (литеральность, класс В23/В64: техника-слова книжной подачи — кандидаты в posFloors.metaWords при следующем машинном апе).",
+   "lesson": "Quality-тег из изолированной клетки не калибруется: для следующей пробы качества — повторение на ≥2 клетках или A/B-пара (quiz Q68), с ЦЕЛЬЮ эффекта в POS (урок H-25: «sharp focus» без цели не читается)."
+  }
+ }
+}

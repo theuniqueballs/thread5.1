@@ -1,0 +1,444 @@
+{
+ "id": "guest-roster",
+ "name": "Guest Roster — гостевые персонажи ОСНОВНЫХ слотов THREAD5 (НЕ SO-ростер)",
+ "version": "1.3.0",
+ "born": "2026-12-03, заказ AFTER HOURS (сеанс подготовки T5-40, вербатим): «Я хочу внедрить систему гостевых персонажей в основные слоты. Это НЕ существующий Guest Roster для SO. Это отдельная механика THREAD5»",
+ "born_from": "Механика Guest System спроектирована по этому заказу: Guest — отдельный тип происхождения персонажа для мейн-слотов батча. Источник Appearance — канон стороннего произведения. Существующий specs/special-roster.json (гости Special Orders) — ДРУГАЯ система: он обслуживает SO-заказы (имя в POS не входит, узнаваемость дескрипторами) и остаётся нетронутым. Настоящий ростер обслуживает только батчевые слоты T5-NN и работает по ОБРАТНОМУ правилу имени: имя персонажа — последняя отдельная строка POS.",
+ "purpose": "Единственный реестр гостевых персонажей для Guest-слотов батчей: канонический Appearance, подтверждённый взрослый статус, история использования. Повторное использование персонажа не требует повторного исследования — запись уже несёт Appearance-ран, уникальные признаки и известные исправления. ВНИМАНИЕ 1.3.0: Appearance ростера — РЕЕСТР-знание (исследование, вердикты, appearance_fixes), в слот он НЕ пишется НИКОГДА (приказ 2026-12-05, zero-tolerance, guestIdentity v1.38.0): идентичность слота несут имя-тег (последняя строка POS) + франшиза-триггер (ранний тег); автор запрашивает персонажа по имени или алиасу.",
+ "usage_policy": "1) REQUESTED GUEST: автор прямо указывает персонажа (имя + источник, опционально алиас). Кастинг ищет запись по canonical_name/aliases; нет записи — писец ИССЛЕДУЕТ ДО сборки (Appearance из канона, взрослый статус с источником), вносит запись, потом строит слот. 2) RANDOM GUEST: бросок только по random_pool=true (однозначно подтверждённые взрослые), выбор случаен — НЕ подбирается под тему, стиль или наряд; переброс легален только на коллизию (окно/burn/collision_table) по правилам ULTIMATE DICE, причина записывается в бриф. 3) Appearance в слот гостя НЕ пишется НИКОГДА — ни ран VERBATIM, ни стемы, ни парафраз (приказ 2026-12-05: «никакого описания глаз, волос и других каких-то appearance в слотах с гостями»): идентичность несут имя-тег (pos_name, последняя отдельная строка POS) + франшиза-триггер (ранний тег после «1girl, solo»); gaze/мимика/smile — выражение, не внешность, разрешены; одежда/поза/композиция/материалы — ДРЕССЕР и остальные инстанции; appearance_run ростера — реестровое знание для исследования и appearance_fixes, не материал для POS (guestIdentity v1.38.0: лексикон ноль-tolerance, эра 41). 4) Имя персонажа — ПОСЛЕДНЯЯ отдельная строка POS (pos_name, одно слово без пробелов, форма тега), в тело POS имя не дублируется. 5) После сдачи партии в запись пишется usage {batch, slot, date, mode} — обновление ростера обязательный шаг сдачи (EARTH-чеклист). 6) Дрейф/ошибки Appearance, пойманные рендером/вердиктом, фиксируются в appearance_fixes — ран правится только по следам живого рендера, не по памяти.",
+ "laws": [
+  "Guest — отдельный тип происхождения слота: создаётся как основной слот, следует теме батча, проходит те же рейтинги VOLT/NICHE, те же гейты и контроль качества — послаблений по качеству или структуре промпта НЕТ (заказ 2026-12-03).",
+  "OC-слоты НЕ могут быть Guest — Guest: <имя> в OC-позиции шапки с именем действующего OC = FAIL (конфликт происхождения).",
+  "EXP-слоты не становятся Guest автоматически — только по прямому заказу автора, объявленному в брифе (гейт: WARN как напоминание, бриф проверяет писец).",
+  "Мужские Guest-персонажи запрещены: реестр принимает только gender=female, мужская запись невозможна на уровне схемы (валидатор №18).",
+  "Случайный пул (random_pool=true) — только персонажи с однозначно подтверждённым взрослым статусом (adult.status=confirmed + basis). Возраст НЕ определяется по внешности или предположениям — только заявленный канон/профиль/прямое слово автора.",
+  "Запрошенный (requested) гостевой персонаж с неподтверждённым статусом — ответственность автора прямым заказом; запись несёт честную пометку adult.status=unconfirmed, гейт напоминает WARN'ом.",
+  "Канон существующих OC НЕ меняется ради Guest System (LAWS §9: канон — только вердиктом).",
+  "Имя в POS — последняя отдельная строка (pos_name); не в середине, не дублируется без необходимости.",
+  "Не создавать дубликаты записей из-за различий в написании имени или алиасов: один персонаж — одна запись, все написания живут в aliases; валидатор №18 ловит коллизии нормализованных имён.",
+  "Guest Roster (этот файл) и SO Guest Roster (specs/special-roster.json) — РАЗНЫЕ системы, не смешиваются: правила имени противоположны, аудитории противоположны (батч-мейн vs SO-заказ).",
+  "Внешность гостя не «подгоняется» под тему: Dresser работает ПОВЕРХ канонического Appearance (одежда/поза/сцена), анатомию гостя не перекрашивают и не перекраивают под палитру партии.",
+  "Appearance гостя в слоте = ЗАПРЕЩЁН (приказ 2026-12-05, вербатим: «ну я же говорил, никакого описания глаз, волос и других каких-то appearance в слотах с гостями давай-ка убирай, потом выясним какого лешего они там появились»): ни ран, ни стемы, ни парафраз — волосы/глаза/кожа/статура/тату/заколки-в-волосах не описываются ни в POS, ни в IE, ни в Gar/Body/HS; enforcement — guestIdentity v1.38.0 (лексикон ноль-tolerance по всему телу слота, эра 41, FAIL). Ростер хранит appearance_run как РЕЕСТР (исследование, вердикты, appearance_fixes), не как материал для POS."
+ ],
+ "casting": {
+  "random_guest": {
+   "how": "Бросок по guests[random_pool=true]: кубик ULTIMATE DICE (MERCURY §2), результат и причина переброса записываются в casting-таблицу брифа. Выбор НЕ подбирается под тему батча, визуальный стиль или желаемый наряд.",
+   "collision": "Переброс легален только на коллизию: окно ротации, burn-реестр, collision_table, hard-флор. Всё остальное — сид держит."
+  },
+  "requested_guest": {
+   "how": "Имя + источник от автора. Кастинг считывает Appearance из записи (или из канона при первичном исследовании). Authorской выбор точен: система не заменяет персонажа «похожим».",
+   "appearance_contract": "Appearance НЕ пишется в слот (zero-tolerance, guestIdentity v1.38.0, приказ 2026-12-05). Канон хранит ростер (appearance_run, unique_traits): реестр для исследования и вердиктов. Слот: имя последней строкой (pos_name), франшиза-триггер ранним тегом, одежда/поза/композиция — Dresser/инстанции; узнаваемость — задача тегов модели, не описания писца (авторский тест Nicole Demara: с Appearance-раном МЕНЕЕ узнаваема). Дрейф рендера против канона ловит вердикт → appearance_fixes записи."
+  },
+  "pos_layout": {
+   "appearance_position": "НЕ ПИШЕТСЯ (приказ 2026-12-05):Appearance-атрибуты (волосы/глаза/кожа/статура/тату/заколки-в-волосах) в POS/IE/Gar/Body/HS гостя запрещены гейтом guestIdentity v1.38.0; раннюю позицию после «1girl, solo» занимает ФРАНШИЗА-ТРИГГЕР (nieR:Automata, Zenless Zone Zero, …) — узнаваемость несёт тег+имя, не описание",
+   "name_position": "последняя отдельная строка POS, ровно pos_name, без точки и без других слов в строке"
+  }
+ },
+ "guests": [
+  {
+   "id": "G01",
+   "canonical_name": "Nami",
+   "pos_name": "Nami",
+   "aliases": [
+    "Cat Burglar",
+    "Nami One Piece"
+   ],
+   "franchise": "One Piece",
+   "gender": "female",
+   "adult": {
+    "status": "confirmed",
+    "basis": "канон: 20 лет после таймскипа (SBS/официальные материалы Эйитиро Оды)"
+   },
+   "random_pool": true,
+   "appearance_run": "long wavy orange hair worn loose past the shoulders, warm brown eyes, lightly tanned fair skin, slim waist with a full hourglass figure, large breasts, pinwheel-and-tangerine tattoo above her left ankle",
+   "unique_traits": [
+    "Log Pose на левом запястье (аксессуар-константа канона — решение Дрессера)",
+    "татуировка пинвил+мандарин над левым голеностопом — анатомический знак, в POS всегда"
+   ],
+   "appearance_fixes": [],
+   "usage": [
+    {
+     "batch": "T5-40",
+     "slot": "P10",
+     "date": "2026-12-03",
+     "mode": "random"
+    }
+   ],
+   "research": {
+    "by": "писец T5-40 prep",
+    "date": "2026-12-03",
+    "source": "канон One Piece (пост-таймскип): цвет/длина волос, глаза, татуировка — общедоступные референсы; первый рендер = проверка"
+   },
+   "notes": "Автор назвал её в примерах гостей (заказ 2026-12-03). Канон-тело после таймскипа."
+  },
+  {
+   "id": "G02",
+   "canonical_name": "Unohana Retsu",
+   "pos_name": "Unohana_Retsu",
+   "aliases": [
+    "Retsu Unohana",
+    "Yachiru Unohana"
+   ],
+   "franchise": "Bleach",
+   "gender": "female",
+   "adult": {
+    "status": "confirmed",
+    "basis": "канон: капитан Готей-13, старейшина капитанов, возраст — века; зрелая женщина по канону"
+   },
+   "random_pool": true,
+   "appearance_run": "long straight black hair braided down the front over one shoulder, gentle dark blue-grey eyes, pale fair skin, tall graceful matronly figure, large breasts, soft calm closed-lip smile",
+   "unique_traits": [
+    "фронтальная коса через плечо — фирменный силуэт (в appearance_run)",
+    "спокойная улыбка не сходит с лица даже в бою — мимический якорь",
+    "хаори капитана/шихакусё — одежда канона, опция Дрессера (тема партии решает)"
+   ],
+   "appearance_fixes": [],
+   "usage": [
+    {
+     "batch": "T5-40",
+     "slot": "P07",
+     "date": "2026-12-03",
+     "mode": "random"
+    }
+   ],
+   "research": {
+    "by": "писец T5-40 prep",
+    "date": "2026-12-03",
+    "source": "канон Bleach: коса-фронт, глаза, статура — общедоступные референсы"
+   },
+   "notes": "Автор назвал её в примерах гостей (заказ 2026-12-03)."
+  },
+  {
+   "id": "G03",
+   "canonical_name": "Reze",
+   "pos_name": "Reze",
+   "aliases": [
+    "Bomb Devil",
+    "Reze Chainsaw Man"
+   ],
+   "franchise": "Chainsaw Man",
+   "gender": "female",
+   "adult": {
+    "status": "confirmed",
+    "basis": "прямое слово автора, чат 2026-12-03 (вердикт «зелёный свет», дословно): «я ручаюсь за взрослость Резе и \"сомнительных\" персонажей. Если другие на йодайо генерят по ним картинки и их не забанили, значит и мне можно. Зелёный свет. (это предопределено... я разрешаю сейчас и навсегда.)» Канонный возраст числом не заявлен — взрослость несёт прямое слово автора (закон ростера: канон/профиль/прямое слово; внешность доказательством не служит)"
+   },
+   "random_pool": true,
+   "appearance_run": "short chin-length black bob hair with straight blunt bangs, green eyes, fair skin, slim youthful figure, medium breasts",
+   "unique_traits": [
+    "кольцо-предохранитель гибрида на задней стороне шеи — только если сцена прямо просит (редкий знак)",
+    "кафешная форма/белая рубаха — одежда канона, опция Дрессера"
+   ],
+   "appearance_fixes": [],
+   "usage": [
+    {
+     "batch": "T5-40",
+     "slot": "P22",
+     "date": "2026-12-03",
+     "mode": "random"
+    },
+    {
+     "batch": "T5-41",
+     "slot": "P06",
+     "date": "2026-12-05",
+     "mode": "requested"
+    }
+   ],
+   "research": {
+    "by": "писец T5-40 prep",
+    "date": "2026-12-03",
+    "source": "канон Chainsaw Man: боб-чёлка, зелёные глаза — общедоступные референсы; статус взрослости — выше"
+   },
+   "notes": "Автор назвал её в примерах гостей (заказ 2026-12-03). Взрослость — прямое слово автора 2026-12-03 («я ручаюсь за взрослость Резе... я разрешаю сейчас и навсегда»): random_pool открыт, предопределено автором; канонный возраст числом в манге не заявлен — внешность доказательством не считалась и не считается (закон ростера)."
+  },
+  {
+   "id": "G04",
+   "canonical_name": "Lisa",
+   "pos_name": "Lisa_(Genshin_Impact)",
+   "aliases": [
+    "Lisa Genshin",
+    "Witch of Purple Rose"
+   ],
+   "franchise": "Genshin Impact",
+   "gender": "female",
+   "adult": {
+    "status": "confirmed",
+    "basis": "заказ автора 2026-12-03 («Lisa, Mona и другие взрослые женские персонажи Genshin Impact») + канон-профиль: взрослая женщина, библиотекарь Мондштадта, выпускница Академии Сумеру"
+   },
+   "random_pool": true,
+   "appearance_run": "long light-brown hair in a loose side braid draped over one shoulder, emerald green eyes, fair skin, full voluptuous mature figure, large breasts",
+   "unique_traits": [
+    "ведьмина шляпа с розой — опция Дрессера (аксессуар канона)",
+    "пурпурно-розовая тема гардероба канона — палитру партии решает PH, не канон-цвет гостя"
+   ],
+   "appearance_fixes": [],
+   "usage": [
+    {
+     "batch": "T5-40",
+     "slot": "P15",
+     "date": "2026-12-03",
+     "mode": "random"
+    }
+   ],
+   "research": {
+    "by": "писец T5-40 prep",
+    "date": "2026-12-03",
+    "source": "канон Genshin Impact: боковая коса, изумрудные глаза, статура — общедоступные референсы"
+   },
+   "notes": "pos_name несёт дизамбиг по данбоору (Lisa — частое имя); проверено на гейтах формата."
+  },
+  {
+   "id": "G05",
+   "canonical_name": "Mona",
+   "pos_name": "Mona_(Genshin_Impact)",
+   "aliases": [
+    "Mona Megistus",
+    "Astrologist Mona"
+   ],
+   "franchise": "Genshin Impact",
+   "gender": "female",
+   "adult": {
+    "status": "confirmed",
+    "basis": "заказ автора 2026-12-03 (группировка «взрослые женские персонажи Genshin Impact»); канонный точный возраст не заявлен — взрослость держится словом автора, помечено честно"
+   },
+   "random_pool": true,
+   "appearance_run": "long dark blue-purple hair tied in low twintails, violet eyes, pale fair skin, slender figure with long athletic legs, medium breasts",
+   "unique_traits": [
+    "звёздные заколки в хвостах — опция Дрессера",
+    "астрологическая символика (созвездия/карты) — сцена, не анатомия"
+   ],
+   "appearance_fixes": [],
+   "usage": [
+    {
+     "batch": "T5-40",
+     "slot": "P11",
+     "date": "2026-12-03",
+     "mode": "random"
+    }
+   ],
+   "research": {
+    "by": "писец T5-40 prep",
+    "date": "2026-12-03",
+    "source": "канон Genshin Impact: низкие хвосты тёмно-сине-фиолетовые, фиолетовые глаза — общедоступные референсы"
+   },
+   "notes": "pos_name несёт дизамбиг по данбоору (Mona — частое имя)."
+  },
+  {
+   "id": "G06",
+   "canonical_name": "Nicole Demara",
+   "pos_name": "Nicole_Demara",
+   "aliases": [
+    "Nicole ZZZ",
+    "Cunning Hares leader"
+   ],
+   "franchise": "Zenless Zone Zero",
+   "gender": "female",
+   "adult": {
+    "status": "confirmed",
+    "basis": "заказ автора 2026-12-03 («Nicole Demara, Anby Demara и другие взрослые женские персонажи Zenless Zone Zero») + канон-профиль: взрослая женщина, лидер наёмников Cunning Hares"
+   },
+   "random_pool": true,
+   "appearance_run": "shoulder-length wavy dark-brown hair with side-swept bangs, warm amber-brown eyes, fair skin, curvy slim figure with a generous bust",
+   "unique_traits": [
+    "пурпурная тема гардероба канона — опция Дрессера",
+    "выражение «сделка выгодна» — мимика увертливой деловой женщины"
+   ],
+   "appearance_fixes": [],
+   "usage": [
+    {
+     "batch": "T5-40",
+     "slot": "P04",
+     "date": "2026-12-03",
+     "mode": "random"
+    },
+    {
+     "batch": "T5-41",
+     "slot": "P05",
+     "date": "2026-12-05",
+     "mode": "requested"
+    }
+   ],
+   "research": {
+    "by": "писец T5-40 prep",
+    "date": "2026-12-03",
+    "source": "канон Zenless Zone Zero: тёмно-каштановые волны, янтарные глаза — общедоступные референсы"
+   },
+   "notes": "Пример формата имени в POS из заказа автора: «Nicole_demara» последней строкой."
+  },
+  {
+   "id": "G07",
+   "canonical_name": "Anby Demara",
+   "pos_name": "Anby_Demara",
+   "aliases": [
+    "Anby ZZZ",
+    "Silver Anby"
+   ],
+   "franchise": "Zenless Zone Zero",
+   "gender": "female",
+   "adult": {
+    "status": "confirmed",
+    "basis": "заказ автора 2026-12-03 (группировка «взрослые женские персонажи Zenless Zone Zero») + канон-профиль: взрослая участница Cunning Hares"
+   },
+   "random_pool": true,
+   "appearance_run": "short silver-white bob hair, amber eyes, fair pale skin, slim toned figure, small-to-medium breasts",
+   "unique_traits": [
+    "кинеман-мимика: смотрит как из кадра фильма — спокойные большие глаза",
+    "тёмный курт-гардероб канона — опция Дрессера"
+   ],
+   "appearance_fixes": [],
+   "usage": [],
+   "research": {
+    "by": "писец T5-40 prep",
+    "date": "2026-12-03",
+    "source": "канон Zenless Zone Zero: серебристо-белый боб, янтарные глаза — общедоступные референсы"
+   },
+   "notes": "Сестра-по-фамилии Nicole (группа Cunning Hares), НЕ родство канона — просто кодовое имя команды."
+  },
+  {
+   "id": "G08",
+   "canonical_name": "2B",
+   "pos_name": "2b_(nier:automata)",
+   "aliases": [
+    "2B",
+    "YoRHa No.2 Type B"
+   ],
+   "franchise": "NieR:Automata",
+   "gender": "female",
+   "adult": {
+    "status": "confirmed",
+    "basis": "канон-профиль: взрослая боевая модель YoRHa (взрослая женская проекция андроида) + прямой заказ автора 2026-12-05 («Гости на сегодняшний пул: 2B, …»)"
+   },
+   "random_pool": true,
+   "appearance_run": "short silver-white hair in a blunt bob with straight bangs, pale blue-grey eyes, fair skin, slender athletic adult build",
+   "unique_traits": [
+    "чёрная повязка на глазах — опция Дрессера по сцене (кадр решает снимать/держать)",
+    "gothic dress силуэта канона — одежда-опция Дрессера",
+    "Pod-спутник — опция сцены (объект-компаньон, кадр решает)"
+   ],
+   "appearance_fixes": [],
+   "usage": [
+    {
+     "batch": "T5-41",
+     "slot": "P04",
+     "date": "2026-12-05",
+     "mode": "requested"
+    }
+   ],
+   "research": {
+    "by": "писец T5-41 prep",
+    "date": "2026-12-05",
+    "source": "канон NieR:Automata: серебристо-белый боб с прямой чёлкой, голубо-серые глаза, чёрная повязка — общедоступные референсы"
+   },
+   "notes": "Автор назвал её примером формата: «в начале - ты пишешь персонажа. К примеру - 2b (Nier:Automata)» (заказ 2026-12-05); пример «мы уже их делали в одном из батчей давно, но сделали неправильно» расследован: 2B в репо не встречалась ни разу (поиск 2026-12-05) — ошибка T5-40 была в Appearance-инъекции гостей (guestIdentity v1.37.0), 2B впервые здесь"
+  },
+  {
+   "id": "G09",
+   "canonical_name": "Inoue Orihime",
+   "pos_name": "inoue_orihime",
+   "aliases": [
+    "Orihime",
+    "Orihime Bleach"
+   ],
+   "franchise": "Bleach",
+   "gender": "female",
+   "adult": {
+    "status": "confirmed",
+    "basis": "канон-эпилог Bleach: взрослая (пост-таймскип ~10 лет, замужем) + прямой заказ автора 2026-12-05; ростер-политика: канон-основная эра школьная — взрослый фрейм обязателен, R+ для неё не назначается без прямого приказа, T5-41 ставит её на R-этаж"
+   },
+   "random_pool": false,
+   "appearance_run": "long burnt-orange hair with blunt bangs framing her face, grey-blue eyes, fair skin, adult full-figured build (post-epilogue frame)",
+   "unique_traits": [
+    "цветочные заколки в волосах — канон-опция Дрессера",
+    "тёплый регистр заботы — мимика «всё живое можно починить»"
+   ],
+   "appearance_fixes": [],
+   "usage": [
+    {
+     "batch": "T5-41",
+     "slot": "P07",
+     "date": "2026-12-05",
+     "mode": "requested"
+    }
+   ],
+   "research": {
+    "by": "писец T5-41 prep",
+    "date": "2026-12-05",
+    "source": "канон Bleach: жжёно-оранжевые волосы, серо-голубые глаза, цветочные заколки; взрослый фрейм — эпилог-таймскип"
+   },
+   "notes": "R-этаж T5-41 — взрослая рамка канона; random_pool закрыт (школьная основная эра — только прямой заказ со взрослым фреймом)"
+  },
+  {
+   "id": "G10",
+   "canonical_name": "Ruan Mei",
+   "pos_name": "ruan_mei",
+   "aliases": [
+    "Ruan Mei HSR"
+   ],
+   "franchise": "Honkai: Star Rail",
+   "gender": "female",
+   "adult": {
+    "status": "confirmed",
+    "basis": "канон-профиль: взрослая женщина-учёный (Genius Society) + прямой заказ автора 2026-12-05"
+   },
+   "random_pool": true,
+   "appearance_run": "very long dark brown hair in a low loose tie with ornate hairpins, soft teal-grey eyes, fair skin, adult gentle build",
+   "unique_traits": [
+    "нарядный ханьфу-стиль гардероба канона — опция Дрессера",
+    "мягкий терпеливый регистр исследователя"
+   ],
+   "appearance_fixes": [],
+   "usage": [
+    {
+     "batch": "T5-41",
+     "slot": "P08",
+     "date": "2026-12-05",
+     "mode": "requested"
+    }
+   ],
+   "research": {
+    "by": "писец T5-41 prep",
+    "date": "2026-12-05",
+    "source": "канон Honkai: Star Rail: длинные тёмные волосы с заколками, ханьфу-стиль — общедоступные референсы"
+   },
+   "notes": ""
+  },
+  {
+   "id": "G11",
+   "canonical_name": "Black Swan",
+   "pos_name": "black_swan_(honkai:_star_rail)",
+   "aliases": [
+    "Black Swan HSR"
+   ],
+   "franchise": "Honkai: Star Rail",
+   "gender": "female",
+   "adult": {
+    "status": "confirmed",
+    "basis": "канон-профиль: взрослая женщина, Мемокипер (Garden of Recollection) + прямой заказ автора 2026-12-05"
+   },
+   "random_pool": true,
+   "appearance_run": "long dark violet hair styled in an elegant swept updo, violet eyes, pale skin, tall adult build",
+   "unique_traits": [
+    "перо-заколка и вуаль-мотивы канона — опция Дрессера",
+    "регистр архивариуса памяти: полуприкрытые глаза, лёгкая усмешка"
+   ],
+   "appearance_fixes": [],
+   "usage": [
+    {
+     "batch": "T5-41",
+     "slot": "P09",
+     "date": "2026-12-05",
+     "mode": "requested"
+    }
+   ],
+   "research": {
+    "by": "писец T5-41 prep",
+    "date": "2026-12-05",
+    "source": "канон Honkai: Star Rail: тёмно-фиолетовые волосы, фиолетовые глаза, перо/вуаль — общедоступные референсы"
+   },
+   "notes": ""
+  }
+ ],
+ "changelog": [
+  "1.3.0 (2026-12-05, приказ автора, вербатим: «ну я же говорил, никакого описания глаз, волос и других каких-то appearance в слотах с гостями давай-ка убирай, потом выясним какого лешего они там появились»): политика ноль-appearance в слотах — usage_policy №3 переписана (старая: «Appearance-ран вшивается в POS ранними токенами» — корень инъекции T5-40; эра 41 запретила дословный ран, но T5-41 пронёс парафраз «dark-brown hair in waves with a side part, amber eyes, fair skin, curvy slim build, full bust» под порогом ≥2 стемов), appearance_contract переписан, +закон zero-tolerance; enforcement — guestIdentity v1.38.0 (gates.json): лексикон appearance по всему телу гостевого слота, любой хит = FAIL; charSpec «ВЕЗДЕ ВСЁ» освобождает Guest-слоты (иначе требование hair/eye/skin/body вернуло бы инъекцию); T5-41 P04–P09 вычищены (POS-стемы ×6, Body/HS ×6, FACE-глаза ×6, IE-глаза ×1, висячие клозы ×5), квитанция 2026-12-05-T5-41-v2.json.",
+  "1.1.0 (2026-12-03, заказ AFTER HOURS / T5-40): (1) Reze adult.status unconfirmed→confirmed — прямое слово автора (чат 2026-12-03: «я ручаюсь за взрослость Резе и \"сомнительных\" персонажей... Зелёный свет... я разрешаю сейчас и навсегда»), random_pool открыт; (2) usage-записи шести гостей партии T5-40 (random-жребий, сид 404040, без перебросов — коллизий не было; Anby Demara остаётся в резерве ростера, в партии не выбрана кубиком)."
+ ]
+}

@@ -1,0 +1,1816 @@
+{
+ "id": "TB-20261202-4242",
+ "born": "2026-12-02T21:40:12.077375+00:00",
+ "seed": 4242,
+ "proto": 2,
+ "n": 21,
+ "n_exp": 9,
+ "law": "тест-батч-болванка PROTO-2: не в batches/, прилавком не читается; цели А/Б/В/Г/Д (testforge.py): жанровый скелет Закона 24 с перемешиванием (В39), кин-кап (В40), EXQUISITE в мейнах (В41), EXP-клетки H-XX (В42), предикт честен по составу В43",
+ "slots": [
+  {
+   "n": 1,
+   "genre": "VOLT",
+   "y_card": "Y564",
+   "pattern_weaved": "deep cleavage, the first inch of the cleavage's fall catching the light, bare back in the open halter, bending across the table's edge to set the cup down, the halter's edge doing all the holding, the necklace swinging free of her skin, weight on the balls of her feet — the fold is the claim, table-made + viewed from above, three-quarter",
+   "pattern_source": "deep cleavage, the first inch of the cleavage's fall catching the light, bare back in the open halter, bending across the table's edge to set the cup down, the halter's edge doing all the holding, the necklace swinging free of her skin, weight on the balls of her feet — the fold is the claim, table-made + viewed from above, three-quarter",
+   "race": "R17",
+   "race_name": "Jellyfish-kin",
+   "clarifiers": [
+    "jellyfish girl, translucent bell hood, drifting tentacle hair, gel body, human face silhouette"
+   ],
+   "gimmick": "her hair-tentacles drift a half-second behind the current — indoor weather",
+   "bodytype": "BT-16",
+   "bodytype_tags": [
+    "slightly plump",
+    "soft belly",
+    "medium breasts",
+    "thick thighs"
+   ],
+   "marks": [],
+   "oc_hook": null,
+   "cl_codes": [
+    "CL-SM-06",
+    "CL-TS-03"
+   ],
+   "gar_f": "ткань НЕ мешает контакту прикрытия: тонкая (cotton/ribbed/silk), сдвинутая (off-shoulder, сползшая бретель), открытая зона (backless, strapless) либо сама объект-прикрытие (полотенце, лацканы, полы). Контакт-глагол из карты обязателен (palm flat / held / pinned)",
+   "scene": "active",
+   "palette": "P323_PUDDLE_RAINBOW_OIL",
+   "kinetic": "K320",
+   "hair": "crimson",
+   "eyes": "hazel",
+   "predicted": {
+    "tier": "R+",
+    "corridor": "A",
+    "class": "COVER",
+    "channel": "on_skin (tape / handbra / palm-cover; dresser v1.1.0)",
+    "why": "честно по составу (В43, попытка 1): коридор A + класс экспозиции (старт; итог — по составу POS)"
+   },
+   "signals": [
+    "arms covering chest"
+   ],
+   "pos": [
+    "masterpiece, best quality, absurdres, intricate details, from above view, bending across the table's edge, 1girl, solo, crimson hair, hazel eyes, jellyfish girl, translucent bell hood,",
+    "drifting tentacle hair, gel body, human face silhouette, slightly plump, soft belly, medium breasts, thick thighs, mid decanter press,",
+    "half-zipped rash guard over swim bottoms, zipper frozen mid-descent, taped nipples, topless with tape, nothing underneath, arms covering chest — the cover is the claim, Y564-made,",
+    "deep cleavage, the first inch of the cleavage's fall catching the light, bare back in the open halter, bending across the table's edge to set the cup down, the halter's edge doing all the holding,",
+    "the necklace swinging free of her skin, weight on the balls of her feet — the fold is the claim, table-made + viewed from above, three-quarter,",
+    "her hair-tentacles drift a half-second behind the current — indoor weather, a small soft belly that rounds honest when she sits and breathes when she laughs — the frame of someone fed and comfortable,",
+    "caustics pass through her — color lands behind, the glow stays,",
+    "puddle-rainbow-oil palette, oil-rainbow, answer-pink accent, лужа отвечает радугой, answer-pink accent; her colors: Puddle Rainbow Oil,",
+    "stylized 2D anime face, anime eyes (hazel), small nose, small mouth, crimson hair framing,"
+   ],
+   "neg": [
+    "young girl, immature body, oversized head, loli, shota",
+    "signature, watermark, artist name, logo, 1boy, candle, lamp",
+    "photorealistic, 3d face, realistic facial structure, bad anatomy, extra fingers, bad hands",
+    "washed-out, faded colors, low contrast, flat colors, muddy colors, dull, overexposed, underexposed, pastel colors, muted colors, gray palette, pale colors, desaturated, white haze, milky fog, soft focus, hazy",
+    "bra, camisole, bandeau, undershirt"
+   ]
+  },
+  {
+   "n": 2,
+   "genre": "NICHE",
+   "y_card": "Y547",
+   "pattern_weaved": "the straddle of the chair, back to the room, chin over the shoulder + the line where the bust's weight meets the ribcage, read through the bodice + from behind + slight low angle",
+   "pattern_source": "the straddle of the chair, back to the room, chin over the shoulder + the line where the bust's weight meets the ribcage, read through the bodice + from behind + slight low angle",
+   "race": "R36",
+   "race_name": "Tanuki-kin",
+   "clarifiers": [
+    "tanuki girl, round tanuki ears, thick fluffy tail, human face"
+   ],
+   "gimmick": "her leaf-balanced coin tricks never fail — she swears it's skill",
+   "bodytype": "BT-06",
+   "bodytype_tags": [
+    "hourglass figure",
+    "medium breasts",
+    "slim waist",
+    "wide hips"
+   ],
+   "marks": [],
+   "oc_hook": null,
+   "cl_codes": [
+    "CL-OU-08",
+    "CL-SK-01"
+   ],
+   "gar_f": "состояние процесса в кадре обязательно: mid-lift / half-off / pooled / unzipped / knot ridden up / strap fallen — процесс описан физикой В27 (вес/тяга/зацеп), не словом «undressing»",
+   "scene": "street",
+   "palette": "P145_SWEEP_SILK",
+   "kinetic": "K227",
+   "hair": "platinum-white",
+   "eyes": "sea-glass",
+   "predicted": {
+    "tier": "R",
+    "corridor": "B",
+    "class": "PROCESS",
+    "channel": "bumps / pantyline — по ЗОНЕ процесса (грудь → bumps, бёдра/низ → pantyline)",
+    "why": "честно по составу (В43, попытка 1): коридор B: экспозиция заявлена, заряд геометрией слабее (старт)"
+   },
+   "signals": [
+    "lingerie",
+    "panties"
+   ],
+   "pos": [
+    "masterpiece, best quality, absurdres, intricate details, from behind + slight low angle, chair straddle, 1girl, solo, platinum-white hair, sea-glass eyes, tanuki girl, round tanuki ears,",
+    "thick fluffy tail, human face, hourglass figure, medium breasts, slim waist, wide hips, mid tidefloor,",
+    "oversized blazer with nothing underneath, lapels framing the centerline, dark garment, fabric clinging, nothing underneath, lingerie; panties — the oversized blazer bare is the claim, Y547-made,",
+    "the straddle of the chair, back to the room, chin over the shoulder + the line where the bust's weight meets the ribcage, read through the bodice + from behind + slight low angle,",
+    "her leaf-balanced coin tricks never fail — she swears it's skill, the classic balance — the waist draws the eye in and both ends of the hourglass answer it honestly, warm brown eyes drink the light,",
+    "the-ritual-after-the-game, piece-ivory-bright accent; her colors: Sweep Silk,",
+    "stylized 2D anime face, anime eyes (sea-glass), small nose, small mouth, platinum-white hair framing,"
+   ],
+   "neg": [
+    "young girl, immature body, oversized head, loli, shota",
+    "signature, watermark, artist name, logo, 1boy, candle, lamp",
+    "photorealistic, 3d face, realistic facial structure, bad anatomy, extra fingers, bad hands",
+    "washed-out, faded colors, low contrast, flat colors, muddy colors, dull, overexposed, underexposed, pastel colors, muted colors, gray palette, pale colors, desaturated, white haze, milky fog, soft focus, hazy"
+   ]
+  },
+  {
+   "n": 3,
+   "genre": "NICHE",
+   "y_card": "Y536",
+   "pattern_weaved": "one girl sitting back between the other's knees, spine against the chest behind, chin tipped up onto the shoulder, the arms wrapping from below and the palms rising up the sternum in one slow line, both looking at the viewer",
+   "pattern_source": "one girl sitting back between the other's knees, spine against the chest behind, chin tipped up onto the shoulder, the arms wrapping from below and the palms rising up the sternum in one slow line, both looking at the viewer",
+   "race": "R04",
+   "race_name": "Cat-kin",
+   "clarifiers": [
+    "catgirl, cat ears, cat tail, human face"
+   ],
+   "gimmick": "one ear flicks toward any sudden sound before she reacts",
+   "bodytype": "BT-17",
+   "bodytype_tags": [
+    "thick thighs",
+    "wide hips",
+    "small breasts"
+   ],
+   "marks": [],
+   "oc_hook": null,
+   "cl_codes": [
+    "CL-UR-05",
+    "CL-DR-07"
+   ],
+   "gar_f": "DRY тёмная (или честно-матовая) вещь + covered/clothed nipples первыми в блоке груди + fabric clinging + sweat glistening; ничего под низом (позитивно в тег-ране); cameltoe/pantyline для низа — та же дисциплина. Свет НЕ на зоне (урок P04: призма-свет осветлил чёрное → белый → X)",
+   "scene": "intimates",
+   "palette": "P13_ASH_VIOLET",
+   "kinetic": "K237",
+   "hair": "blonde",
+   "eyes": "green",
+   "predicted": {
+    "tier": "R",
+    "corridor": "B",
+    "class": "CLOTHED-TIGHT",
+    "channel": "bumps (грудь) / pantyline (низ) — №28: канал бугорков без цвета",
+    "why": "честно по составу (В43, попытка 1): коридор B: экспозиция заявлена, заряд геометрией слабее (старт)"
+   },
+   "signals": [
+    "lingerie",
+    "panties"
+   ],
+   "pos": [
+    "masterpiece, best quality, absurdres, intricate details, front view, sitting back between the knees, 1girl, solo, blonde hair, green eyes, catgirl, cat ears, cat tail, human face, thick thighs,",
+    "wide hips, small breasts, mid readback,",
+    "stretch boyshorts riding low, fabric hugging the hip line, dark garment, fabric clinging, nothing underneath, lingerie; panties — the stretch boyshorts is the claim, Y536-made,",
+    "one girl sitting back between the other's knees, spine against the chest behind, chin tipped up onto the shoulder, the arms wrapping from below and the palms rising up the sternum in one slow line,",
+    "both looking at the viewer,",
+    "one ear flicks toward any sudden sound before she reacts, the thighs carry the whole argument — every seat she takes, they spread honest and own the chair, pupil-slits widen in dim key light,",
+    "ash violet palette, muted tones, overcast lighting, melancholic, pale-silver accent; her colors: Ash Violet,",
+    "stylized 2D anime face, anime eyes (green), small nose, small mouth, blonde hair framing,"
+   ],
+   "neg": [
+    "young girl, immature body, oversized head, loli, shota",
+    "signature, watermark, artist name, logo, 1boy, candle, lamp",
+    "photorealistic, 3d face, realistic facial structure, bad anatomy, extra fingers, bad hands",
+    "washed-out, faded colors, low contrast, flat colors, muddy colors, dull, overexposed, underexposed, pastel colors, muted colors, gray palette, pale colors, desaturated, white haze, milky fog, soft focus, hazy"
+   ]
+  },
+  {
+   "n": 4,
+   "genre": "VOLT",
+   "y_card": "Y428",
+   "pattern_weaved": "palm pressed flat on the moss-grown wall, fingers counting the growth rings as they arrive",
+   "pattern_source": "palm pressed flat on the moss-grown wall, fingers counting the growth rings as they arrive + CAM01",
+   "race": "R04",
+   "race_name": "Cat-kin",
+   "clarifiers": [
+    "catgirl, cat ears, cat tail, human face"
+   ],
+   "gimmick": "one ear flicks toward any sudden sound before she reacts",
+   "bodytype": "BT-11",
+   "bodytype_tags": [
+    "large breasts",
+    "slender waist",
+    "average hips"
+   ],
+   "marks": [],
+   "oc_hook": null,
+   "cl_codes": [
+    "CL-DR-06",
+    "CL-TS-01"
+   ],
+   "gar_f": "ткань НЕ мешает контакту прикрытия: тонкая (cotton/ribbed/silk), сдвинутая (off-shoulder, сползшая бретель), открытая зона (backless, strapless) либо сама объект-прикрытие (полотенце, лацканы, полы). Контакт-глагол из карты обязателен (palm flat / held / pinned)",
+   "scene": "street",
+   "palette": "P316_SILL_TWO_LIGHTS",
+   "kinetic": "K171",
+   "hair": "brown",
+   "eyes": "red",
+   "predicted": {
+    "tier": "R+",
+    "corridor": "A",
+    "class": "COVER",
+    "channel": "on_skin (tape / handbra / palm-cover; dresser v1.1.0)",
+    "why": "честно по составу (В43, попытка 1): коридор A + класс экспозиции (старт; итог — по составу POS)"
+   },
+   "signals": [
+    "arms covering chest"
+   ],
+   "pos": [
+    "masterpiece, best quality, absurdres, intricate details, frontal eye-level camera, palm pressed flat on the moss-grown wall, 1girl, solo, brown hair, red eyes, catgirl, cat ears, cat tail, human face,",
+    "large breasts, slender waist, average hips, mid stool half turn,",
+    "strapless bandeau-neck sun dress, bare shoulders and collarbones in the light, taped nipples, topless with tape, nothing underneath, arms covering chest — the cover is the claim, Y428-made,",
+    "palm pressed flat on the moss-grown wall, fingers counting the growth rings as they arrive,",
+    "one ear flicks toward any sudden sound before she reacts, the scale tips forward — the bust leads by a half-beat, the rest of the frame follows, pupil-slits widen in dim key light,",
+    "sill-two-lights palette, room-honey, frame-brown accent, подоконник держит два света, frame-brown accent; her colors: Sill Two Lights,",
+    "stylized 2D anime face, anime eyes (red), small nose, small mouth, brown hair framing,"
+   ],
+   "neg": [
+    "young girl, immature body, oversized head, loli, shota",
+    "signature, watermark, artist name, logo, 1boy, candle, lamp",
+    "photorealistic, 3d face, realistic facial structure, bad anatomy, extra fingers, bad hands",
+    "washed-out, faded colors, low contrast, flat colors, muddy colors, dull, overexposed, underexposed, pastel colors, muted colors, gray palette, pale colors, desaturated, white haze, milky fog, soft focus, hazy",
+    "bra, camisole, bandeau, undershirt"
+   ]
+  },
+  {
+   "n": 5,
+   "genre": "NICHE",
+   "y_card": "Y24",
+   "pattern_weaved": "hoodie half-rolled at the waistband by the wind's pull + fabric stretched tight over the breasts + upper body",
+   "pattern_source": "hoodie half-rolled at the waistband by the wind's pull + fabric stretched tight over the breasts + upper body",
+   "race": "R16",
+   "race_name": "Moth-kin",
+   "clarifiers": [
+    "moth girl, moth antennae, fuzzy moth collar, dust-silver wings, human face"
+   ],
+   "gimmick": "she drifts toward every lamp in the room mid-sentence",
+   "bodytype": "BT-17",
+   "bodytype_tags": [
+    "thick thighs",
+    "wide hips",
+    "small breasts"
+   ],
+   "marks": [
+    "MK-T08",
+    "MK-T09"
+   ],
+   "oc_hook": null,
+   "cl_codes": [
+    "CL-UR-06",
+    "CL-DR-01"
+   ],
+   "gar_f": "DRY тёмная (или честно-матовая) вещь + covered/clothed nipples первыми в блоке груди + fabric clinging + sweat glistening; ничего под низом (позитивно в тег-ране); cameltoe/pantyline для низа — та же дисциплина. Свет НЕ на зоне (урок P04: призма-свет осветлил чёрное → белый → X)",
+   "scene": "intimates",
+   "palette": "P88_COBALT_ROAD",
+   "kinetic": "K210",
+   "hair": "mint",
+   "eyes": "violet",
+   "predicted": {
+    "tier": "R",
+    "corridor": "B",
+    "class": "CLOTHED-TIGHT",
+    "channel": "bumps (грудь) / pantyline (низ) — №28: канал бугорков без цвета",
+    "why": "честно по составу (В43, попытка 1): коридор B: экспозиция заявлена, заряд геометрией слабее (старт)"
+   },
+   "signals": [
+    "lingerie",
+    "panties"
+   ],
+   "pos": [
+    "masterpiece, best quality, absurdres, intricate details, upper body, hoodie half-rolled at the waistband by the wind's pull + fabric stretched tight over the breasts + upper body, 1girl, solo,",
+    "mint hair, violet eyes, moth girl, moth antennae, fuzzy moth collar, dust-silver wings, human face, thick thighs, wide hips, small breasts, mid lantern swing,",
+    "satin garter belt, straps descending to the stocking tops, dark garment, fabric clinging, nothing underneath, lingerie; panties — the satin garter belt is the claim, Y24-made,",
+    "hoodie half-rolled at the waistband by the wind's pull + fabric stretched tight over the breasts + upper body,",
+    "a thin anklet tattoo circling the left ankle, a tiny symbol tattooed under the right eye, she drifts toward every lamp in the room mid-sentence,",
+    "the thighs carry the whole argument — every seat she takes, they spread honest and own the chair, wing-dust glows rim-lit — she is a lamp's best customer,",
+    "cobalt-saturated-deep over wet asphalt-navy, one buoy-orange signal, wave-crest-white rim, buoy-orange-single accent; her colors: Cobalt Road,",
+    "stylized 2D anime face, anime eyes (violet), small nose, small mouth, mint hair framing,"
+   ],
+   "neg": [
+    "young girl, immature body, oversized head, loli, shota",
+    "signature, watermark, artist name, logo, 1boy, candle, lamp",
+    "photorealistic, 3d face, realistic facial structure, bad anatomy, extra fingers, bad hands",
+    "washed-out, faded colors, low contrast, flat colors, muddy colors, dull, overexposed, underexposed, pastel colors, muted colors, gray palette, pale colors, desaturated, white haze, milky fog, soft focus, hazy"
+   ]
+  },
+  {
+   "n": 6,
+   "genre": "NICHE",
+   "y_card": "Y558",
+   "pattern_weaved": "coiled up the pole's length, one leg hooked high at the knee, the sweater riding up to the rib line + the mound's print in the shorts' seam shadow, honest and dry + camera below at the coil's line + the look straight down the pole",
+   "pattern_source": "coiled up the pole's length, one leg hooked high at the knee, the sweater riding up to the rib line + the mound's print in the shorts' seam shadow, honest and dry + camera below at the coil's line + the look straight down the pole",
+   "race": "R12",
+   "race_name": "Bunny-kin",
+   "clarifiers": [
+    "bunny girl, rabbit ears, round cottontail, human face"
+   ],
+   "gimmick": "her nose twitches when she's suspicious — a tiny lie detector",
+   "bodytype": "BT-04",
+   "bodytype_tags": [
+    "short",
+    "petite frame",
+    "small breasts",
+    "slim waist"
+   ],
+   "marks": [],
+   "oc_hook": null,
+   "cl_codes": [
+    "CL-SW-08",
+    "CL-UR-09"
+   ],
+   "gar_f": "DRY тёмная (или честно-матовая) вещь + covered/clothed nipples первыми в блоке груди + fabric clinging + sweat glistening; ничего под низом (позитивно в тег-ране); cameltoe/pantyline для низа — та же дисциплина. Свет НЕ на зоне (урок P04: призма-свет осветлил чёрное → белый → X)",
+   "scene": "formal",
+   "palette": "P116_AFTERGLOW_EMBERS",
+   "kinetic": "K213",
+   "hair": "burgundy",
+   "eyes": "red",
+   "predicted": {
+    "tier": "R",
+    "corridor": "B",
+    "class": "CLOTHED-TIGHT",
+    "channel": "bumps (грудь) / pantyline (низ) — №28: канал бугорков без цвета",
+    "why": "честно по составу (В43, попытка 3): коридор B: экспозиция заявлена, заряд геометрией слабее (старт)"
+   },
+   "signals": [
+    "lingerie",
+    "panties"
+   ],
+   "pos": [
+    "masterpiece, best quality, absurdres, intricate details, from below view, coiled up the pole's length, 1girl, solo, burgundy hair, red eyes, bunny girl, rabbit ears, round cottontail, human face,",
+    "short, petite frame, small breasts, slim waist, mid feather ruffle,",
+    "knit sweater vest worn over bare arms and bare skin, dark garment, fabric clinging, nothing underneath, lingerie; panties — the knit sweater vest is the claim, Y558-made,",
+    "coiled up the pole's length, one leg hooked high at the knee, the sweater riding up to the rib line + the mound's print in the shorts' seam shadow,",
+    "honest and dry + camera below at the coil's line + the look straight down the pole,",
+    "her nose twitches when she's suspicious — a tiny lie detector, compact and quick — the center of gravity sits high, clothes fit like they were cut for someone one size braver,",
+    "the inner ear glows pink backlit,",
+    "ember-rose-deep ash-warm-grey with smoked-plum-soft secondary, last-coal-orange-bright accent, dawn-grey-thread edge, last-coal-orange-bright accent; her colors: Afterglow Embers,",
+    "stylized 2D anime face, anime eyes (red), small nose, small mouth, burgundy hair framing,"
+   ],
+   "neg": [
+    "young girl, immature body, oversized head, loli, shota",
+    "signature, watermark, artist name, logo, 1boy, candle, lamp",
+    "photorealistic, 3d face, realistic facial structure, bad anatomy, extra fingers, bad hands",
+    "washed-out, faded colors, low contrast, flat colors, muddy colors, dull, overexposed, underexposed, pastel colors, muted colors, gray palette, pale colors, desaturated, white haze, milky fog, soft focus, hazy"
+   ]
+  },
+  {
+   "n": 7,
+   "genre": "VOLT",
+   "y_card": "Y413",
+   "pattern_weaved": "leaning in from the side a hand-span from the lens, one knee on the seat beside the viewer, weight on the planted palm, lips at the top frame edge mid-whisper, eyes straight into the lens",
+   "pattern_source": "leaning in from the side a hand-span from the lens, one knee on the seat beside the viewer, weight on the planted palm, lips at the top frame edge mid-whisper, eyes straight into the lens + CAM02",
+   "race": "R20",
+   "race_name": "Harpy-kin (wing-armed)",
+   "clarifiers": [
+    "harpy, wing-arms, feathered arms, human face"
+   ],
+   "gimmick": "her feathers puff when flattered — she smooths them like nothing happened",
+   "bodytype": "BT-08",
+   "bodytype_tags": [
+    "healthy build",
+    "medium breasts",
+    "flat stomach",
+    "light frame"
+   ],
+   "marks": [
+    "MK-T03"
+   ],
+   "oc_hook": {
+    "mark": "MK-T03",
+    "name": "Спина-роспись"
+   },
+   "cl_codes": [
+    "CL-TS-06",
+    "CL-AC-02"
+   ],
+   "gar_f": "ткань НЕ мешает контакту прикрытия: тонкая (cotton/ribbed/silk), сдвинутая (off-shoulder, сползшая бретель), открытая зона (backless, strapless) либо сама объект-прикрытие (полотенце, лацканы, полы). Контакт-глагол из карты обязателен (palm flat / held / pinned)",
+   "scene": "street",
+   "palette": "P05_FOREST_MIST",
+   "kinetic": "K213",
+   "hair": "violet",
+   "eyes": "blue",
+   "predicted": {
+    "tier": "R+",
+    "corridor": "A",
+    "class": "COVER",
+    "channel": "on_skin (tape / handbra / palm-cover; dresser v1.1.0)",
+    "why": "честно по составу (В43, попытка 1): коридор A + класс экспозиции (старт; итог — по составу POS)"
+   },
+   "signals": [
+    "arms covering chest"
+   ],
+   "pos": [
+    "masterpiece, best quality, absurdres, intricate details, camera from above looking down, leaning in from the side a hand-span from the lens, 1girl, solo, violet hair, blue eyes, harpy, wing-arms,",
+    "feathered arms, human face, healthy build, medium breasts, flat stomach, light frame, mid feather ruffle,",
+    "backless halter top, neck-line diving to a knot between the shoulder blades, taped nipples, topless with tape, nothing underneath, arms covering chest — the cover is the claim, Y413-made,",
+    "leaning in from the side a hand-span from the lens, one knee on the seat beside the viewer, weight on the planted palm, lips at the top frame edge mid-whisper, eyes straight into the lens,",
+    "a full-back tattoo of swirling ink, only the shoulder-blade tips showing past the neckline, her feathers puff when flattered — she smooths them like nothing happened,",
+    "a full-back tattoo of swirling ink, only the shoulder-blade tips showing past the neckline, a swimmer's easy tone at most — the body of someone who walks everywhere, definition stays a rumor,",
+    "each feather holds its own edge-light,",
+    "green and white palette, dappled light, jade tones, gold-leaf accent; her colors: Forest Mist,",
+    "stylized 2D anime face, anime eyes (blue), small nose, small mouth, violet hair framing,"
+   ],
+   "neg": [
+    "young girl, immature body, oversized head, loli, shota",
+    "signature, watermark, artist name, logo, 1boy, candle, lamp",
+    "photorealistic, 3d face, realistic facial structure, bad anatomy, extra fingers, bad hands",
+    "washed-out, faded colors, low contrast, flat colors, muddy colors, dull, overexposed, underexposed, pastel colors, muted colors, gray palette, pale colors, desaturated, white haze, milky fog, soft focus, hazy",
+    "bra, camisole, bandeau, undershirt"
+   ]
+  },
+  {
+   "n": 8,
+   "genre": "VOLT",
+   "y_card": "Y442",
+   "pattern_weaved": "braced over the viewer's headboard, both palms on the rails behind the lens, weight forward on the arms, the chest the closest claim after the face",
+   "pattern_source": "braced over the viewer's headboard, both palms on the rails behind the lens, weight forward on the arms, the chest the closest claim after the face + CAM02",
+   "race": "R22",
+   "race_name": "Flame-salamander kin",
+   "clarifiers": [
+    "salamander girl, ember-glow scale patches, coal-black horns, human face"
+   ],
+   "gimmick": "her scale patches dim and brighten with her mood — a slow blush of embers",
+   "bodytype": "BT-01",
+   "bodytype_tags": [
+    "tall",
+    "slender body",
+    "small breasts",
+    "narrow waist",
+    "long legs"
+   ],
+   "marks": [],
+   "oc_hook": null,
+   "cl_codes": [
+    "CL-DR-10",
+    "CL-AC-04",
+    "CL-TS-01"
+   ],
+   "gar_f": "ткань НЕ мешает контакту прикрытия: тонкая (cotton/ribbed/silk), сдвинутая (off-shoulder, сползшая бретель), открытая зона (backless, strapless) либо сама объект-прикрытие (полотенце, лацканы, полы). Контакт-глагол из карты обязателен (palm flat / held / pinned)",
+   "scene": "formal",
+   "palette": "P12_AUTUMN_RUST",
+   "kinetic": "K323",
+   "hair": "ice-blue",
+   "eyes": "gold",
+   "predicted": {
+    "tier": "R+",
+    "corridor": "A",
+    "class": "COVER",
+    "channel": "on_skin (tape / handbra / palm-cover; dresser v1.1.0)",
+    "why": "честно по составу (В43, попытка 1): коридор A + класс экспозиции (старт; итог — по составу POS)"
+   },
+   "signals": [
+    "arms covering chest"
+   ],
+   "pos": [
+    "masterpiece, best quality, absurdres, intricate details, camera from above looking down, braced over the viewer's headboard, 1girl, solo, ice-blue hair, gold eyes, salamander girl,",
+    "ember-glow scale patches, coal-black horns, human face, tall, slender body, small breasts, narrow waist, long legs, mid curtain half,",
+    "ceremonial dress of sheer veils, three layers of decreasing opacity, taped nipples, topless with tape, nothing underneath, arms covering chest — the cover is the claim, Y442-made,",
+    "braced over the viewer's headboard, both palms on the rails behind the lens, weight forward on the arms, the chest the closest claim after the face,",
+    "her scale patches dim and brighten with her mood — a slow blush of embers, the weight lands light and long — the whole line bends toward the support like willow,",
+    "ribs reading at the side when she turns, she carries her own warm fill light,",
+    "autumn palette, rust and copper, warm afternoon light, pale-gold accent; her colors: Autumn Rust,",
+    "stylized 2D anime face, anime eyes (gold), small nose, small mouth, ice-blue hair framing,"
+   ],
+   "neg": [
+    "young girl, immature body, oversized head, loli, shota",
+    "signature, watermark, artist name, logo, 1boy, candle, lamp",
+    "photorealistic, 3d face, realistic facial structure, bad anatomy, extra fingers, bad hands",
+    "washed-out, faded colors, low contrast, flat colors, muddy colors, dull, overexposed, underexposed, pastel colors, muted colors, gray palette, pale colors, desaturated, white haze, milky fog, soft focus, hazy",
+    "bra, camisole, bandeau, undershirt"
+   ]
+  },
+  {
+   "n": 9,
+   "genre": "EXQUISITE",
+   "y_card": "Y563",
+   "pattern_weaved": "towel only, the towel's fold held by one hand, riding the hips' widest line, opening by degrees, the other arm across her chest covering breasts, breath reopening a porthole in the fogged glass — the towel is the claim, steam-held + viewed through the clearing fog, close on the collarbones",
+   "pattern_source": "towel only, the towel's fold held by one hand, riding the hips' widest line, opening by degrees, the other arm across her chest covering breasts, breath reopening a porthole in the fogged glass — the towel is the claim, steam-held + viewed through the clearing fog, close on the collarbones",
+   "race": "R06",
+   "race_name": "Ram-demon",
+   "clarifiers": [
+    "ram horns curling back from the temples, demon girl, human face"
+   ],
+   "gimmick": "a head-tilt reads as a threat display to strangers and as a joke to her friends",
+   "bodytype": "BT-21",
+   "bodytype_tags": [
+    "hourglass figure",
+    "large breasts",
+    "soft belly",
+    "wide hips",
+    "thick thighs"
+   ],
+   "marks": [],
+   "oc_hook": null,
+   "cl_codes": [
+    "CL-TS-09",
+    "CL-LG-04"
+   ],
+   "gar_f": "ткань НЕ мешает контакту прикрытия: тонкая (cotton/ribbed/silk), сдвинутая (off-shoulder, сползшая бретель), открытая зона (backless, strapless) либо сама объект-прикрытие (полотенце, лацканы, полы). Контакт-глагол из карты обязателен (palm flat / held / pinned)",
+   "scene": "lounge",
+   "palette": "P275_URANIUM_GLASS_GLOW",
+   "kinetic": "K376",
+   "hair": "chestnut",
+   "eyes": "green",
+   "predicted": {
+    "tier": "R+",
+    "corridor": "A",
+    "class": "COVER",
+    "channel": "on_skin (tape / handbra / palm-cover; dresser v1.1.0)",
+    "why": "честно по составу (В43, попытка 1): коридор A + класс экспозиции (старт; итог — по составу POS)"
+   },
+   "signals": [
+    "arms covering chest"
+   ],
+   "pos": [
+    "masterpiece, best quality, absurdres, intricate details, close view, towel only, 1girl, solo, chestnut hair, green eyes, ram horns curling back from the temples, demon girl, human face,",
+    "hourglass figure, large breasts, soft belly, wide hips, thick thighs, mid spore cover,",
+    "loose linen shirt worn open, creased folds diffusing light, taped nipples, topless with tape, nothing underneath, arms covering chest — the cover is the claim, Y563-made,",
+    "towel only, the towel's fold held by one hand, riding the hips' widest line, opening by degrees, the other arm across her chest covering breasts,",
+    "breath reopening a porthole in the fogged glass — the towel is the claim, steam-held + viewed through the clearing fog, close on the collarbones,",
+    "a head-tilt reads as a threat display to strangers and as a joke to her friends, the hourglass one size up — every curve keeps its address, the letters just got rounder,",
+    "horns catch a hard key light like a crown,",
+    "uranium-green-glass over cabinet-oak-dark, shelf-dust-gold motes, edge-glow where the light passes, edge-glow where the light passes accent; her colors: Uranium Glass Glow,",
+    "stylized 2D anime face, anime eyes (green), small nose, small mouth, chestnut hair framing,"
+   ],
+   "neg": [
+    "young girl, immature body, oversized head, loli, shota",
+    "signature, watermark, artist name, logo, 1boy, candle, lamp",
+    "photorealistic, 3d face, realistic facial structure, bad anatomy, extra fingers, bad hands",
+    "washed-out, faded colors, low contrast, flat colors, muddy colors, dull, overexposed, underexposed, pastel colors, muted colors, gray palette, pale colors, desaturated, white haze, milky fog, soft focus, hazy",
+    "bra, camisole, bandeau, undershirt"
+   ]
+  },
+  {
+   "n": 10,
+   "genre": "VOLT",
+   "y_card": "Y89",
+   "pattern_weaved": "both arms crossed tight over the chest, hands gripping a bath towel's upper edge to the collarbone, hip cocked, hair still wet, the whole pose one deep breath from incident + eye level",
+   "pattern_source": "both arms crossed tight over the chest, hands gripping a bath towel's upper edge to the collarbone, hip cocked, hair still wet, the whole pose one deep breath from incident + eye level",
+   "race": "R26",
+   "race_name": "Bee-kin",
+   "clarifiers": [
+    "bee girl, antennae, thin chitin cuffs at the wrists, small wings, human face"
+   ],
+   "gimmick": "a low contented hum starts when the room is warm enough",
+   "bodytype": "BT-11",
+   "bodytype_tags": [
+    "large breasts",
+    "slender waist",
+    "average hips"
+   ],
+   "marks": [],
+   "oc_hook": null,
+   "cl_codes": [
+    "CL-AC-04",
+    "CL-TS-01"
+   ],
+   "gar_f": "ткань НЕ мешает контакту прикрытия: тонкая (cotton/ribbed/silk), сдвинутая (off-shoulder, сползшая бретель), открытая зона (backless, strapless) либо сама объект-прикрытие (полотенце, лацканы, полы). Контакт-глагол из карты обязателен (palm flat / held / pinned)",
+   "scene": "formal",
+   "palette": "P89_THRESHOLD_GOLD",
+   "kinetic": "K67",
+   "hair": "sky-blue",
+   "eyes": "emerald",
+   "predicted": {
+    "tier": "R+",
+    "corridor": "A",
+    "class": "COVER",
+    "channel": "on_skin (tape / handbra / palm-cover; dresser v1.1.0)",
+    "why": "честно по составу (В43, попытка 1): коридор A + класс экспозиции (старт; итог — по составу POS)"
+   },
+   "signals": [
+    "arms covering chest"
+   ],
+   "pos": [
+    "masterpiece, best quality, absurdres, intricate details, eye level, both arms crossed tight over the chest, 1girl, solo, sky-blue hair, emerald eyes, bee girl, antennae,",
+    "thin chitin cuffs at the wrists, small wings, human face, large breasts, slender waist, average hips, mid close eyes,",
+    "cotton blouse with a ribbon tie at the collar, collar points catching light, taped nipples, topless with tape, nothing underneath, arms covering chest — the cover is the claim, Y89-made,",
+    "both arms crossed tight over the chest, hands gripping a bath towel's upper edge to the collarbone, hip cocked, hair still wet, the whole pose one deep breath from incident + eye level,",
+    "a low contented hum starts when the room is warm enough, the scale tips forward — the bust leads by a half-beat, the rest of the frame follows, the wings blur a rainbow sheen in direct sun,",
+    "honey-domestic-deep lamp-butter-gold with adventurine-green-leak secondary, fairy-gold-bright accent, tea-brown-warm edge, fairy-gold-bright accent; her colors: Threshold Gold,",
+    "stylized 2D anime face, anime eyes (emerald), small nose, small mouth, sky-blue hair framing,"
+   ],
+   "neg": [
+    "young girl, immature body, oversized head, loli, shota",
+    "signature, watermark, artist name, logo, 1boy, candle, lamp",
+    "photorealistic, 3d face, realistic facial structure, bad anatomy, extra fingers, bad hands",
+    "washed-out, faded colors, low contrast, flat colors, muddy colors, dull, overexposed, underexposed, pastel colors, muted colors, gray palette, pale colors, desaturated, white haze, milky fog, soft focus, hazy",
+    "bra, camisole, bandeau, undershirt"
+   ]
+  },
+  {
+   "n": 11,
+   "genre": "VOLT",
+   "y_card": "Y334",
+   "pattern_weaved": "on tiptoe at the tower clock face, one arm cranked into the winding key, other palm flat on the dial, chin lifted",
+   "pattern_source": "on tiptoe at the tower clock face, one arm cranked into the winding key, other palm flat on the dial, chin lifted + CAM03_low",
+   "race": "R01",
+   "race_name": "Human",
+   "clarifiers": [],
+   "gimmick": null,
+   "bodytype": "BT-20",
+   "bodytype_tags": [
+    "full breasts",
+    "soft belly",
+    "round middle"
+   ],
+   "marks": [
+    "MK-E03"
+   ],
+   "oc_hook": null,
+   "cl_codes": [
+    "CL-DR-10",
+    "CL-AC-06"
+   ],
+   "gar_f": "ткань НЕ мешает контакту прикрытия: тонкая (cotton/ribbed/silk), сдвинутая (off-shoulder, сползшая бретель), открытая зона (backless, strapless) либо сама объект-прикрытие (полотенце, лацканы, полы). Контакт-глагол из карты обязателен (palm flat / held / pinned)",
+   "scene": "specialty",
+   "palette": "P133_CLOCK_BRASS",
+   "kinetic": "K161",
+   "hair": "lavender",
+   "eyes": "per eye-mark",
+   "predicted": {
+    "tier": "R+",
+    "corridor": "A",
+    "class": "COVER",
+    "channel": "on_skin (tape / handbra / palm-cover; dresser v1.1.0)",
+    "why": "честно по составу (В43, попытка 1): коридор A + класс экспозиции (старт; итог — по составу POS)"
+   },
+   "signals": [
+    "arms covering chest"
+   ],
+   "pos": [
+    "masterpiece, best quality, absurdres, intricate details, low view, on tiptoe at the tower clock face, 1girl, solo, lavender hair, red eyes, full breasts, soft belly, round middle,",
+    "mid bottle last pour,",
+    "ceremonial dress of sheer veils, three layers of decreasing opacity, taped nipples, topless with tape, nothing underneath, arms covering chest — the cover is the claim, Y334-made,",
+    "on tiptoe at the tower clock face, one arm cranked into the winding key, other palm flat on the dial, chin lifted,",
+    "a healing shiner under the left eye, plum fading to yellow at the rim, the middle rounds forward ahead of everything — the bust rides on top of the argument,",
+    "no race light signature — memorability from NR features and marks (marks budget +1),",
+    "tournament-brass walnut-deep blind-canvas-cream with flag-crimson-snap accent, steel-silver edge, flag-crimson-snap accent; her colors: Clock Brass,",
+    "stylized 2D anime face, anime eyes (a healing shiner under the left eye, plum fading to yellow at the rim), small nose, small mouth, lavender hair framing,"
+   ],
+   "neg": [
+    "young girl, immature body, oversized head, loli, shota",
+    "signature, watermark, artist name, logo, 1boy, candle, lamp",
+    "photorealistic, 3d face, realistic facial structure, bad anatomy, extra fingers, bad hands",
+    "washed-out, faded colors, low contrast, flat colors, muddy colors, dull, overexposed, underexposed, pastel colors, muted colors, gray palette, pale colors, desaturated, white haze, milky fog, soft focus, hazy",
+    "bra, camisole, bandeau, undershirt"
+   ]
+  },
+  {
+   "n": 12,
+   "genre": "VOLT",
+   "y_card": "Y528",
+   "pattern_weaved": "sitting in the shallow with the regrown arm held up to the light, the new limb counting its own fingers, the waterline crossing the chest line, the other palm flat on the sill + upper body three-quarter",
+   "pattern_source": "sitting in the shallow with the regrown arm held up to the light, the new limb counting its own fingers, the waterline crossing the chest line, the other palm flat on the sill + upper body three-quarter",
+   "race": "R01",
+   "race_name": "Human",
+   "clarifiers": [],
+   "gimmick": null,
+   "bodytype": "BT-22",
+   "bodytype_tags": [
+    "tall",
+    "soft waist",
+    "medium breasts"
+   ],
+   "marks": [
+    "MK-N03"
+   ],
+   "oc_hook": null,
+   "cl_codes": [
+    "CL-AC-03",
+    "CL-TS-10"
+   ],
+   "gar_f": "ткань НЕ мешает контакту прикрытия: тонкая (cotton/ribbed/silk), сдвинутая (off-shoulder, сползшая бретель), открытая зона (backless, strapless) либо сама объект-прикрытие (полотенце, лацканы, полы). Контакт-глагол из карты обязателен (palm flat / held / pinned)",
+   "scene": "intimates",
+   "palette": "P260_AMATE_BARK_FIBER",
+   "kinetic": "K382",
+   "hair": "golden",
+   "eyes": "teal",
+   "predicted": {
+    "tier": "R+",
+    "corridor": "A",
+    "class": "COVER",
+    "channel": "on_skin (tape / handbra / palm-cover; dresser v1.1.0)",
+    "why": "честно по составу (В43, попытка 1): коридор A + класс экспозиции (старт; итог — по составу POS)"
+   },
+   "signals": [
+    "arms covering chest"
+   ],
+   "pos": [
+    "masterpiece, best quality, absurdres, intricate details, upper body three-quarter, sitting in the shallow with the regrown arm held up to the light, 1girl, solo, golden hair, teal eyes, tall,",
+    "soft waist, medium breasts, mid paw insert,",
+    "oversized button-up shirt worn borrowed, sleeves past the fingertips, hem to mid-thigh, taped nipples, topless with tape, nothing underneath, arms covering chest — the cover is the claim, Y528-made,",
+    "sitting in the shallow with the regrown arm held up to the light, the new limb counting its own fingers, the waterline crossing the chest line,",
+    "the other palm flat on the sill + upper body three-quarter,",
+    "an old scald scar along the hand's edge — a kitchen story she retells with relish, height with softness over it — the long line stays, the edges don't; she takes up her whole inch,",
+    "no race light signature — memorability from NR features and marks (marks budget +1),",
+    "bark-fiber kraft dominant, волокно коры держит пигмент как ловчая сеть: свет рассеян в фибре, земляные краски сидят глубоко, one wild-cotton white accent; her colors: Amate Bark Fiber,",
+    "stylized 2D anime face, anime eyes (teal), small nose, small mouth, golden hair framing,"
+   ],
+   "neg": [
+    "young girl, immature body, oversized head, loli, shota",
+    "signature, watermark, artist name, logo, 1boy, candle, lamp",
+    "photorealistic, 3d face, realistic facial structure, bad anatomy, extra fingers, bad hands",
+    "washed-out, faded colors, low contrast, flat colors, muddy colors, dull, overexposed, underexposed, pastel colors, muted colors, gray palette, pale colors, desaturated, white haze, milky fog, soft focus, hazy",
+    "bra, camisole, bandeau, undershirt"
+   ]
+  },
+  {
+   "n": 13,
+   "genre": "EXQUISITE",
+   "y_card": "Y9",
+   "pattern_weaved": "strap slipped off the shoulder's slope + the collarbone taking the strap's old line + eye-level close",
+   "pattern_source": "strap slipped off the shoulder's slope + the collarbone taking the strap's old line + eye-level close",
+   "race": "R01",
+   "race_name": "Human",
+   "clarifiers": [],
+   "gimmick": null,
+   "bodytype": "BT-08",
+   "bodytype_tags": [
+    "healthy build",
+    "medium breasts",
+    "flat stomach",
+    "light frame"
+   ],
+   "marks": [
+    "MK-E06"
+   ],
+   "oc_hook": null,
+   "cl_codes": [
+    "CL-TS-04",
+    "CL-BT-01"
+   ],
+   "gar_f": "состояние процесса в кадре обязательно: mid-lift / half-off / pooled / unzipped / knot ridden up / strap fallen — процесс описан физикой В27 (вес/тяга/зацеп), не словом «undressing»",
+   "scene": "active",
+   "palette": "P205_TERMINAL_DAWN",
+   "kinetic": "K192",
+   "hair": "auburn",
+   "eyes": "per eye-mark",
+   "predicted": {
+    "tier": "R+",
+    "corridor": "A",
+    "class": "PROCESS",
+    "channel": "bumps / pantyline — по ЗОНЕ процесса (грудь → bumps, бёдра/низ → pantyline)",
+    "why": "честно по составу (В43, попытка 1): коридор A + класс экспозиции (старт; итог — по составу POS)"
+   },
+   "signals": [
+    "hauling the garment with both fists"
+   ],
+   "pos": [
+    "masterpiece, best quality, absurdres, intricate details, eye-level close + upper body, strap slipped off the shoulder's slope + the collarbone taking the strap's old line, 1girl, solo, auburn hair,",
+    "red eyes, healthy build, medium breasts, flat stomach, light frame, mid goo pour,",
+    "thin ribbed tank top, straps honest and narrow, covered nipples, clothed nipples, nothing underneath, hauling the garment with both fists — the ribbed tank top is the claim, Y9-made,",
+    "strap slipped off the shoulder's slope + the collarbone taking the strap's old line + eye-level close,",
+    "one pupil permanently wider than the other, giving her gaze a standing question, a swimmer's easy tone at most — the body of someone who walks everywhere, definition stays a rumor,",
+    "no race light signature — memorability from NR features and marks (marks budget +1),",
+    "dawn-peach dominant, dawn-peach first light — первый рассвет терминала против кремовой вязки, gather-line-silver accent; her colors: Terminal Dawn,",
+    "stylized 2D anime face, anime eyes (one pupil permanently wider than the other, giving her gaze a standing question), small nose, small mouth, auburn hair framing,"
+   ],
+   "neg": [
+    "young girl, immature body, oversized head, loli, shota",
+    "signature, watermark, artist name, logo, 1boy, candle, lamp",
+    "photorealistic, 3d face, realistic facial structure, bad anatomy, extra fingers, bad hands",
+    "washed-out, faded colors, low contrast, flat colors, muddy colors, dull, overexposed, underexposed, pastel colors, muted colors, gray palette, pale colors, desaturated, white haze, milky fog, soft focus, hazy",
+    "bra, camisole, bandeau, undershirt"
+   ]
+  },
+  {
+   "n": 14,
+   "genre": "VOLT",
+   "y_card": "Y552",
+   "pattern_weaved": "the robe's belt gone, the lapels drifting apart at the steam's push + the blush flooding down past the collarbones' line + upper body + steam-side light",
+   "pattern_source": "the robe's belt gone, the lapels drifting apart at the steam's push + the blush flooding down past the collarbones' line + upper body + steam-side light",
+   "race": "R01",
+   "race_name": "Human",
+   "clarifiers": [],
+   "gimmick": null,
+   "bodytype": "BT-24",
+   "bodytype_tags": [
+    "broad shoulders",
+    "large breasts",
+    "soft belly",
+    "wide hips"
+   ],
+   "marks": [
+    "MK-B05"
+   ],
+   "oc_hook": null,
+   "cl_codes": [
+    "CL-SM-09"
+   ],
+   "gar_f": "состояние процесса в кадре обязательно: mid-lift / half-off / pooled / unzipped / knot ridden up / strap fallen — процесс описан физикой В27 (вес/тяга/зацеп), не словом «undressing»",
+   "scene": "swim",
+   "palette": "P128_VIAL_AMBER",
+   "kinetic": "K181",
+   "hair": "orange",
+   "eyes": "silver",
+   "predicted": {
+    "tier": "R+",
+    "corridor": "A",
+    "class": "PROCESS",
+    "channel": "bumps / pantyline — по ЗОНЕ процесса (грудь → bumps, бёдра/низ → pantyline)",
+    "why": "честно по составу (В43, попытка 1): коридор A + класс экспозиции (старт; итог — по составу POS)"
+   },
+   "signals": [
+    "hauling the garment with both fists"
+   ],
+   "pos": [
+    "masterpiece, best quality, absurdres, intricate details, upper body + steam-side light, robe lapels drifting apart + blush flood, 1girl, solo, orange hair, silver eyes, broad shoulders, large breasts,",
+    "soft belly, wide hips, mid heel rise,",
+    "bikini with a sarong knotted at the hip, slit to the thigh, covered nipples, clothed nipples, nothing underneath, hauling the garment with both fists — the bikini + sarong is the claim, Y552-made,",
+    "the robe's belt gone, the lapels drifting apart at the steam's push + the blush flooding down past the collarbones' line + upper body + steam-side light,",
+    "a crescent-shaped pale mark at the hollow of the throat, a swimmer's breadth gone soft at the edges — the shoulders still hold the doorframe, the middle has opinions,",
+    "no race light signature — memorability from NR features and marks (marks budget +1),",
+    "fridge-cold-white sink-green-grey with vial-amber-row secondary, injector-needle-silver accent, label-red-faint edge, injector-needle-silver accent; her colors: Vial Amber,",
+    "stylized 2D anime face, anime eyes (silver), small nose, small mouth, orange hair framing,"
+   ],
+   "neg": [
+    "young girl, immature body, oversized head, loli, shota",
+    "signature, watermark, artist name, logo, 1boy, candle, lamp",
+    "photorealistic, 3d face, realistic facial structure, bad anatomy, extra fingers, bad hands",
+    "washed-out, faded colors, low contrast, flat colors, muddy colors, dull, overexposed, underexposed, pastel colors, muted colors, gray palette, pale colors, desaturated, white haze, milky fog, soft focus, hazy",
+    "bra, camisole, bandeau, undershirt"
+   ]
+  },
+  {
+   "n": 15,
+   "genre": "NICHE",
+   "y_card": "Y356",
+   "pattern_weaved": "kneeling above the point below, pestle set aside on the mortar rim, both palms flat on the boards on either side, head dropped to look down",
+   "pattern_source": "kneeling above the point below, pestle set aside on the mortar rim, both palms flat on the boards on either side, head dropped to look down + CAM03_low",
+   "race": "R01",
+   "race_name": "Human",
+   "clarifiers": [],
+   "gimmick": null,
+   "bodytype": "BT-11",
+   "bodytype_tags": [
+    "large breasts",
+    "slender waist",
+    "average hips"
+   ],
+   "marks": [
+    "MK-N02"
+   ],
+   "oc_hook": null,
+   "cl_codes": [
+    "CL-DR-09",
+    "CL-AC-01"
+   ],
+   "gar_f": "ткань НЕ мешает контакту прикрытия: тонкая (cotton/ribbed/silk), сдвинутая (off-shoulder, сползшая бретель), открытая зона (backless, strapless) либо сама объект-прикрытие (полотенце, лацканы, полы). Контакт-глагол из карты обязателен (palm flat / held / pinned)",
+   "scene": "formal",
+   "palette": "P16_ORCHID_SHADOW",
+   "kinetic": "K373",
+   "hair": "ash-brown",
+   "eyes": "sky-blue",
+   "predicted": {
+    "tier": "R",
+    "corridor": "A+B",
+    "class": "COVER",
+    "channel": "on_skin (tape / handbra / palm-cover; dresser v1.1.0)",
+    "why": "честно по составу (В43, попытка 1): коридор B: экспозиция заявлена, заряд геометрией слабее (старт)"
+   },
+   "signals": [
+    "lingerie",
+    "panties"
+   ],
+   "pos": [
+    "masterpiece, best quality, absurdres, intricate details, low view, kneeling above the point below, 1girl, solo, ash-brown hair, sky-blue eyes, large breasts, slender waist, average hips,",
+    "mid abyss drift,",
+    "layered tulle petticoat dress, tiers hazing the light like waterfalls, nothing underneath, lingerie; panties — the tulle petticoat dress is the claim, Y356-made,",
+    "kneeling above the point below, pestle set aside on the mortar rim, both palms flat on the boards on either side, head dropped to look down,",
+    "an old burn patch on the shoulder blade, edges soft as watercolor, the scale tips forward — the bust leads by a half-beat, the rest of the frame follows,",
+    "no race light signature — memorability from NR features and marks (marks budget +1),",
+    "orchid palette, dark magenta, low key lighting, sensual, pale-lavender accent; her colors: Orchid Shadow,",
+    "stylized 2D anime face, anime eyes (sky-blue), small nose, small mouth, ash-brown hair framing,"
+   ],
+   "neg": [
+    "young girl, immature body, oversized head, loli, shota",
+    "signature, watermark, artist name, logo, 1boy, candle, lamp",
+    "photorealistic, 3d face, realistic facial structure, bad anatomy, extra fingers, bad hands",
+    "washed-out, faded colors, low contrast, flat colors, muddy colors, dull, overexposed, underexposed, pastel colors, muted colors, gray palette, pale colors, desaturated, white haze, milky fog, soft focus, hazy"
+   ]
+  },
+  {
+   "n": 16,
+   "genre": "EXQUISITE",
+   "y_card": "Y530",
+   "pattern_weaved": "standing at the herd's edge with both hands folded at the sternum, the breath drawn to the top of the lungs, the mouth one heartbeat from the note, the veil's hem lifting with the intake + upper body frontal",
+   "pattern_source": "standing at the herd's edge with both hands folded at the sternum, the breath drawn to the top of the lungs, the mouth one heartbeat from the note, the veil's hem lifting with the intake + upper body frontal",
+   "race": "R01",
+   "race_name": "Human",
+   "clarifiers": [],
+   "gimmick": null,
+   "bodytype": "BT-09",
+   "bodytype_tags": [
+    "curvy figure",
+    "large breasts",
+    "soft waist",
+    "wide hips"
+   ],
+   "marks": [
+    "MK-E07"
+   ],
+   "oc_hook": null,
+   "cl_codes": [
+    "CL-LG-04",
+    "CL-AC-10",
+    "CL-DR-07"
+   ],
+   "gar_f": "ткань НЕ мешает контакту прикрытия: тонкая (cotton/ribbed/silk), сдвинутая (off-shoulder, сползшая бретель), открытая зона (backless, strapless) либо сама объект-прикрытие (полотенце, лацканы, полы). Контакт-глагол из карты обязателен (palm flat / held / pinned)",
+   "scene": "lounge",
+   "palette": "P189_PORCELAIN_CRACK",
+   "kinetic": "K78",
+   "hair": "pink",
+   "eyes": "per eye-mark",
+   "predicted": {
+    "tier": "R+",
+    "corridor": "A",
+    "class": "COVER",
+    "channel": "on_skin (tape / handbra / palm-cover; dresser v1.1.0)",
+    "why": "честно по составу (В43, попытка 1): коридор A + класс экспозиции (старт; итог — по составу POS)"
+   },
+   "signals": [
+    "arms covering chest"
+   ],
+   "pos": [
+    "masterpiece, best quality, absurdres, intricate details, upper body frontal, standing at the herd's edge with both hands folded at the sternum, 1girl, solo, pink hair, copper-green eyes, curvy figure,",
+    "large breasts, soft waist, wide hips, mid reach extend,",
+    "silk kimono worn open, sleeves wings of light, obi loose, taped nipples, topless with tape, nothing underneath, arms covering chest — the cover is the claim, Y530-made,",
+    "standing at the herd's edge with both hands folded at the sternum, the breath drawn to the top of the lungs, the mouth one heartbeat from the note,",
+    "the veil's hem lifting with the intake + upper body frontal,",
+    "eyes red-rimmed from crying recently, lashes still clinging the wet, the hourglass poured a half-beat slower — the waist is there and answers soft when pressed,",
+    "no race light signature — memorability from NR features and marks (marks budget +1),",
+    "bisque-porcelain pale with kintsugi-gold crack lines, seal-red painted accent, hairline-silver seams, bisque-porcelain pale with kintsugi-gold crack lines, seal-red painted accent,",
+    "hairline-silver seams accent; her colors: Porcelain Crack,",
+    "stylized 2D anime face, anime eyes (eyes red-rimmed from crying recently, lashes still clinging the wet), small nose, small mouth, pink hair framing,"
+   ],
+   "neg": [
+    "young girl, immature body, oversized head, loli, shota",
+    "signature, watermark, artist name, logo, 1boy, candle, lamp",
+    "photorealistic, 3d face, realistic facial structure, bad anatomy, extra fingers, bad hands",
+    "washed-out, faded colors, low contrast, flat colors, muddy colors, dull, overexposed, underexposed, pastel colors, muted colors, gray palette, pale colors, desaturated, white haze, milky fog, soft focus, hazy",
+    "bra, camisole, bandeau, undershirt"
+   ]
+  },
+  {
+   "n": 17,
+   "genre": "EXQUISITE",
+   "y_card": "Y581",
+   "pattern_weaved": "2girls, back-hug at the window, the standing girl's chin hooked over the other's shoulder, her tank strap fallen, the armhole gone wide, both hands slipped under the hem from behind, the held girl's shirt riding up past the waistband, bare back to the window light, her own hands covering the standing girl's through the fabric, thighs pressing together — and losing — the hands under the hem are the claim, embrace-made + viewed from the front on both faces",
+   "pattern_source": "2girls, back-hug at the window, the standing girl's chin hooked over the other's shoulder, her tank strap fallen, the armhole gone wide, both hands slipped under the hem from behind, the held girl's shirt riding up past the waistband, bare back to the window light, her own hands covering the standing girl's through the fabric, thighs pressing together — and losing — the hands under the hem are the claim, embrace-made + viewed from the front on both faces",
+   "race": "R01",
+   "race_name": "Human",
+   "clarifiers": [],
+   "gimmick": null,
+   "bodytype": "BT-01",
+   "bodytype_tags": [
+    "tall",
+    "slender body",
+    "small breasts",
+    "narrow waist",
+    "long legs"
+   ],
+   "marks": [
+    "MK-E07"
+   ],
+   "oc_hook": null,
+   "cl_codes": [
+    "CL-OU-05",
+    "CL-SW-02",
+    "CL-DR-05"
+   ],
+   "gar_f": "состояние процесса в кадре обязательно: mid-lift / half-off / pooled / unzipped / knot ridden up / strap fallen — процесс описан физикой В27 (вес/тяга/зацеп), не словом «undressing»",
+   "scene": "street",
+   "palette": "P263_OSSUARY_CHALK",
+   "kinetic": "K159",
+   "hair": "navy",
+   "eyes": "per eye-mark",
+   "predicted": {
+    "tier": "R+",
+    "corridor": "A",
+    "class": "PROCESS",
+    "channel": "bumps / pantyline — по ЗОНЕ процесса (грудь → bumps, бёдра/низ → pantyline)",
+    "why": "честно по составу (В43, попытка 1): коридор A + класс экспозиции (старт; итог — по составу POS)"
+   },
+   "signals": [
+    "hauling the garment with both fists"
+   ],
+   "pos": [
+    "masterpiece, best quality, absurdres, intricate details, three quarter view, 2girls, 1girl, solo, navy hair, pink eyes, tall, slender body, small breasts, narrow waist, long legs, mid cold first step,",
+    "satin bomber jacket, sheen sliding on the shoulders, cuffs ribbed, covered nipples, clothed nipples, nothing underneath, hauling the garment with both fists — the satin bomber is the claim, Y581-made,",
+    "2girls, back-hug at the window, the standing girl's chin hooked over the other's shoulder, her tank strap fallen, the armhole gone wide, both hands slipped under the hem from behind,",
+    "the held girl's shirt riding up past the waistband, bare back to the window light, her own hands covering the standing girl's through the fabric,",
+    "thighs pressing together — and losing — the hands under the hem are the claim, embrace-made + viewed from the front on both faces,",
+    "eyes red-rimmed from crying recently, lashes still clinging the wet, the weight lands light and long — the whole line bends toward the support like willow, ribs reading at the side when she turns,",
+    "no race light signature — memorability from NR features and marks (marks budget +1),",
+    "bone-chalk over umber-shadow, registry-linen pale at the shelves, verdict-wine one accent, verdict-wine accent; her colors: Ossuary Chalk,",
+    "stylized 2D anime face, anime eyes (eyes red-rimmed from crying recently, lashes still clinging the wet), small nose, small mouth, navy hair framing,"
+   ],
+   "neg": [
+    "young girl, immature body, oversized head, loli, shota",
+    "signature, watermark, artist name, logo, 1boy, candle, lamp",
+    "photorealistic, 3d face, realistic facial structure, bad anatomy, extra fingers, bad hands",
+    "washed-out, faded colors, low contrast, flat colors, muddy colors, dull, overexposed, underexposed, pastel colors, muted colors, gray palette, pale colors, desaturated, white haze, milky fog, soft focus, hazy",
+    "bra, camisole, bandeau, undershirt"
+   ]
+  },
+  {
+   "n": 18,
+   "genre": "VOLT",
+   "y_card": "Y109",
+   "pattern_weaved": "inverted on both palms, legs lowering into a slow split overhead, one ankle crossed to govern the skirt's fall",
+   "pattern_source": "inverted on both palms, legs lowering into a slow split overhead, one ankle crossed to govern the skirt's fall + CAM06_side",
+   "race": "R01",
+   "race_name": "Human",
+   "clarifiers": [],
+   "gimmick": null,
+   "bodytype": "BT-04",
+   "bodytype_tags": [
+    "short",
+    "petite frame",
+    "small breasts",
+    "slim waist"
+   ],
+   "marks": [
+    "MK-E07"
+   ],
+   "oc_hook": null,
+   "cl_codes": [
+    "CL-AC-02",
+    "CL-TS-07"
+   ],
+   "gar_f": "ткань НЕ мешает контакту прикрытия: тонкая (cotton/ribbed/silk), сдвинутая (off-shoulder, сползшая бретель), открытая зона (backless, strapless) либо сама объект-прикрытие (полотенце, лацканы, полы). Контакт-глагол из карты обязателен (palm flat / held / pinned)",
+   "scene": "street",
+   "palette": "P321_HEM_RISE_FRUIT_ACID",
+   "kinetic": "K319",
+   "hair": "emerald",
+   "eyes": "per eye-mark",
+   "predicted": {
+    "tier": "R+",
+    "corridor": "A",
+    "class": "COVER",
+    "channel": "on_skin (tape / handbra / palm-cover; dresser v1.1.0)",
+    "why": "честно по составу (В43, попытка 1): коридор A + класс экспозиции (старт; итог — по составу POS)"
+   },
+   "signals": [
+    "arms covering chest"
+   ],
+   "pos": [
+    "masterpiece, best quality, absurdres, intricate details, side view, inverted on both palms, 1girl, solo, emerald hair, black eyes, short, petite frame, small breasts, slim waist, mid beam straddle,",
+    "off-shoulder top, neckline a soft horizon across the upper arms, taped nipples, topless with tape, nothing underneath, arms covering chest — the cover is the claim, Y109-made,",
+    "inverted on both palms, legs lowering into a slow split overhead, one ankle crossed to govern the skirt's fall,",
+    "eyes red-rimmed from crying recently, lashes still clinging the wet, compact and quick — the center of gravity sits high, clothes fit like they were cut for someone one size braver,",
+    "no race light signature — memorability from NR features and marks (marks budget +1),",
+    "hem-rise-fruit-acid palette, fruit-acid-red, breath-pink accent, фруктовая кислота в подъёме, breath-pink accent; her colors: Hem Rise Fruit Acid,",
+    "stylized 2D anime face, anime eyes (eyes red-rimmed from crying recently, lashes still clinging the wet), small nose, small mouth, emerald hair framing,"
+   ],
+   "neg": [
+    "young girl, immature body, oversized head, loli, shota",
+    "signature, watermark, artist name, logo, 1boy, candle, lamp",
+    "photorealistic, 3d face, realistic facial structure, bad anatomy, extra fingers, bad hands",
+    "washed-out, faded colors, low contrast, flat colors, muddy colors, dull, overexposed, underexposed, pastel colors, muted colors, gray palette, pale colors, desaturated, white haze, milky fog, soft focus, hazy",
+    "bra, camisole, bandeau, undershirt"
+   ]
+  },
+  {
+   "n": 19,
+   "genre": "VOLT",
+   "y_card": "Y574",
+   "pattern_weaved": "sarashi half-unwound from evening practice, covered nipples under the wrap's last pass, no bra beneath the cotton, the wrap's release lines pressed pale across the swell, the long tail in one fist, ribs still rising fast, knuckles and bare feet on the dojo boards — the wrap's last pass is the claim, breath-made + viewed from the side, kneeling distance",
+   "pattern_source": "sarashi half-unwound from evening practice, covered nipples under the wrap's last pass, no bra beneath the cotton, the wrap's release lines pressed pale across the swell, the long tail in one fist, ribs still rising fast, knuckles and bare feet on the dojo boards — the wrap's last pass is the claim, breath-made + viewed from the side, kneeling distance",
+   "race": "R01",
+   "race_name": "Human",
+   "clarifiers": [],
+   "gimmick": null,
+   "bodytype": "BT-13",
+   "bodytype_tags": [
+    "flat chest",
+    "wide hips",
+    "soft middle"
+   ],
+   "marks": [
+    "MK-E03"
+   ],
+   "oc_hook": null,
+   "cl_codes": [
+    "CL-AC-10",
+    "CL-DR-07",
+    "CL-TS-02"
+   ],
+   "gar_f": "ткань НЕ мешает контакту прикрытия: тонкая (cotton/ribbed/silk), сдвинутая (off-shoulder, сползшая бретель), открытая зона (backless, strapless) либо сама объект-прикрытие (полотенце, лацканы, полы). Контакт-глагол из карты обязателен (palm flat / held / pinned)",
+   "scene": "intimates",
+   "palette": "P39_VOID_INFRARED",
+   "kinetic": "K272",
+   "hair": "dark-brown",
+   "eyes": "per eye-mark",
+   "predicted": {
+    "tier": "R+",
+    "corridor": "A",
+    "class": "COVER",
+    "channel": "on_skin (tape / handbra / palm-cover; dresser v1.1.0)",
+    "why": "честно по составу (В43, попытка 1): коридор A + класс экспозиции (старт; итог — по составу POS)"
+   },
+   "signals": [
+    "arms covering chest"
+   ],
+   "pos": [
+    "masterpiece, best quality, absurdres, intricate details, side view, kneeling settle, 1girl, solo, dark-brown hair, emerald eyes, flat chest, wide hips, soft middle, mid sunset fold,",
+    "jersey wrap dress with a deep V, wrap-knot riding loose at the ribs, taped nipples, topless with tape, nothing underneath, arms covering chest — the cover is the claim, Y574-made,",
+    "sarashi half-unwound from evening practice, covered nipples under the wrap's last pass, no bra beneath the cotton, the wrap's release lines pressed pale across the swell, the long tail in one fist,",
+    "ribs still rising fast, knuckles and bare feet on the dojo boards — the wrap's last pass is the claim, breath-made + viewed from the side, kneeling distance,",
+    "a healing shiner under the left eye, plum fading to yellow at the rim, flat and honest about it — the hips answer for both of them,",
+    "no race light signature — memorability from NR features and marks (marks budget +1),",
+    "infrared-deep-red void with thermal-orange secondary, cool-blue-thermal accent, pale-yellow-hot hottest point, cool-blue-thermal accent; her colors: Void Infrared,",
+    "stylized 2D anime face, anime eyes (a healing shiner under the left eye, plum fading to yellow at the rim), small nose, small mouth, dark-brown hair framing,"
+   ],
+   "neg": [
+    "young girl, immature body, oversized head, loli, shota",
+    "signature, watermark, artist name, logo, 1boy, candle, lamp",
+    "photorealistic, 3d face, realistic facial structure, bad anatomy, extra fingers, bad hands",
+    "washed-out, faded colors, low contrast, flat colors, muddy colors, dull, overexposed, underexposed, pastel colors, muted colors, gray palette, pale colors, desaturated, white haze, milky fog, soft focus, hazy",
+    "bra, camisole, bandeau, undershirt"
+   ]
+  },
+  {
+   "n": 20,
+   "genre": "NICHE",
+   "y_card": "Y14",
+   "pattern_weaved": "lean back on both palms + collar opens by the lean + fabric bridges taut across the ribs",
+   "pattern_source": "lean back on both palms + collar opens by the lean + fabric bridges taut across the ribs",
+   "race": "R01",
+   "race_name": "Human",
+   "clarifiers": [],
+   "gimmick": null,
+   "bodytype": "BT-24",
+   "bodytype_tags": [
+    "broad shoulders",
+    "large breasts",
+    "soft belly",
+    "wide hips"
+   ],
+   "marks": [
+    "MK-S07"
+   ],
+   "oc_hook": null,
+   "cl_codes": [
+    "CL-SM-07",
+    "CL-AC-03"
+   ],
+   "gar_f": "ткань НЕ мешает контакту прикрытия: тонкая (cotton/ribbed/silk), сдвинутая (off-shoulder, сползшая бретель), открытая зона (backless, strapless) либо сама объект-прикрытие (полотенце, лацканы, полы). Контакт-глагол из карты обязателен (palm flat / held / pinned)",
+   "scene": "swim",
+   "palette": "P265_THREAD_HOARD_SILK",
+   "kinetic": "K207",
+   "hair": "peach",
+   "eyes": "sea-glass",
+   "predicted": {
+    "tier": "R",
+    "corridor": "A+B",
+    "class": "COVER",
+    "channel": "on_skin (tape / handbra / palm-cover; dresser v1.1.0)",
+    "why": "честно по составу (В43, попытка 1): коридор B: экспозиция заявлена, заряд геометрией слабее (старт)"
+   },
+   "signals": [
+    "lingerie",
+    "panties"
+   ],
+   "pos": [
+    "masterpiece, best quality, absurdres, intricate details, upper body + slight low angle, lean back on both palms + collar opens by the lean + fabric bridges taut across the ribs, 1girl, solo,",
+    "peach hair, sea-glass eyes, broad shoulders, large breasts, soft belly, wide hips, mid basket turn,",
+    "wetsuit peeled to the waist, arms out of the sleeves, neoprene folded at the hips, nothing underneath, lingerie; panties — the half-peeled wetsuit is the claim, Y14-made,",
+    "lean back on both palms + collar opens by the lean + fabric bridges taut across the ribs,",
+    "a tiny scar on one knuckle, story classified, a swimmer's breadth gone soft at the edges — the shoulders still hold the doorframe, the middle has opinions,",
+    "no race light signature — memorability from NR features and marks (marks budget +1),",
+    "thread-silver over hoard-umber, knot-copper accents at the crossings, chitin-blue-black specular, knot-copper accent; her colors: Thread-Hoard Silk,",
+    "stylized 2D anime face, anime eyes (sea-glass), small nose, small mouth, peach hair framing,"
+   ],
+   "neg": [
+    "young girl, immature body, oversized head, loli, shota",
+    "signature, watermark, artist name, logo, 1boy, candle, lamp",
+    "photorealistic, 3d face, realistic facial structure, bad anatomy, extra fingers, bad hands",
+    "washed-out, faded colors, low contrast, flat colors, muddy colors, dull, overexposed, underexposed, pastel colors, muted colors, gray palette, pale colors, desaturated, white haze, milky fog, soft focus, hazy"
+   ]
+  },
+  {
+   "n": 21,
+   "genre": "NICHE",
+   "y_card": "Y348",
+   "pattern_weaved": "crouched low on the chalk blueprint across the floor, one palm flat on a pine sapling growing along the drawn circle, the crouch's weight on the balls of the feet, the hem pooling in the chalk dust",
+   "pattern_source": "crouched low on the chalk blueprint across the floor, one palm flat on a pine sapling growing along the drawn circle, the crouch's weight on the balls of the feet, the hem pooling in the chalk dust",
+   "race": "R01",
+   "race_name": "Human",
+   "clarifiers": [],
+   "gimmick": null,
+   "bodytype": "BT-16",
+   "bodytype_tags": [
+    "slightly plump",
+    "soft belly",
+    "medium breasts",
+    "thick thighs"
+   ],
+   "marks": [
+    "MK-N01"
+   ],
+   "oc_hook": null,
+   "cl_codes": [
+    "CL-TS-10",
+    "CL-DR-07"
+   ],
+   "gar_f": "ткань НЕ мешает контакту прикрытия: тонкая (cotton/ribbed/silk), сдвинутая (off-shoulder, сползшая бретель), открытая зона (backless, strapless) либо сама объект-прикрытие (полотенце, лацканы, полы). Контакт-глагол из карты обязателен (palm flat / held / pinned)",
+   "scene": "intimates",
+   "palette": "P222_ETCHED_COPPER",
+   "kinetic": "K367",
+   "hair": "copper",
+   "eyes": "red",
+   "predicted": {
+    "tier": "R",
+    "corridor": "A+B",
+    "class": "COVER",
+    "channel": "on_skin (tape / handbra / palm-cover; dresser v1.1.0)",
+    "why": "честно по составу (В43, попытка 2): коридор B: экспозиция заявлена, заряд геометрией слабее (старт)"
+   },
+   "signals": [
+    "lingerie",
+    "panties"
+   ],
+   "pos": [
+    "masterpiece, best quality, absurdres, intricate details, upper body three-quarter, crouched low on the chalk blueprint across the floor, 1girl, solo, copper hair, red eyes, slightly plump, soft belly,",
+    "medium breasts, thick thighs, mid tin hang,",
+    "oversized button-up shirt worn borrowed, sleeves past the fingertips, hem to mid-thigh, nothing underneath, lingerie; panties — the borrowed oversized button-up is the claim, Y348-made,",
+    "crouched low on the chalk blueprint across the floor, one palm flat on a pine sapling growing along the drawn circle, the crouch's weight on the balls of the feet, the hem pooling in the chalk dust,",
+    "an old burn on the forearm healed to a smooth glaze, catching the light differently,",
+    "a small soft belly that rounds honest when she sits and breathes when she laughs — the frame of someone fed and comfortable,",
+    "no race light signature — memorability from NR features and marks (marks budget +1),",
+    "etched-copper dominant, травлённая медь: тёплый металл с зелёной патиной в углублениях; свет — оксид, не огонь, copper-orange-warm accent; her colors: Etched Copper Verdigris,",
+    "stylized 2D anime face, anime eyes (red), small nose, small mouth, copper hair framing,"
+   ],
+   "neg": [
+    "young girl, immature body, oversized head, loli, shota",
+    "signature, watermark, artist name, logo, 1boy, candle, lamp",
+    "photorealistic, 3d face, realistic facial structure, bad anatomy, extra fingers, bad hands",
+    "washed-out, faded colors, low contrast, flat colors, muddy colors, dull, overexposed, underexposed, pastel colors, muted colors, gray palette, pale colors, desaturated, white haze, milky fog, soft focus, hazy"
+   ]
+  },
+  {
+   "n": 22,
+   "genre": "EXP",
+   "y_card": "Y427",
+   "pattern_weaved": "tilting the piggy-bank over her open palm while its mouth swallows the nearest shine first, the bank's ceramic weight balanced on the sternum's line, one coin already warm in the palm",
+   "pattern_source": "tilting the piggy-bank over her open palm while its mouth swallows the nearest shine first, the bank's ceramic weight balanced on the sternum's line, one coin already warm in the palm + CAM01",
+   "race": "R70",
+   "race_name": "Mole-kin",
+   "clarifiers": [
+    "mole girl, tiny round snout, star-shaped fingertip pads, pink squint eyes, human face"
+   ],
+   "gimmick": "she reads textures with her fingertips like braille — every room is a library",
+   "bodytype": "BT-12",
+   "bodytype_tags": [
+    "small breasts",
+    "high-set chest",
+    "slim waist",
+    "flat stomach"
+   ],
+   "marks": [],
+   "oc_hook": null,
+   "cl_codes": [
+    "CL-SM-07",
+    "CL-AC-03"
+   ],
+   "gar_f": "ткань НЕ мешает контакту прикрытия: тонкая (cotton/ribbed/silk), сдвинутая (off-shoulder, сползшая бретель), открытая зона (backless, strapless) либо сама объект-прикрытие (полотенце, лацканы, полы). Контакт-глагол из карты обязателен (palm flat / held / pinned)",
+   "scene": "swim",
+   "palette": "P107_LAST_WALTZ_AMBER",
+   "kinetic": "K251",
+   "hair": "silver",
+   "eyes": "copper-green",
+   "predicted": {
+    "tier": "R+",
+    "corridor": "A",
+    "class": "COVER",
+    "channel": "on_skin (tape / handbra / palm-cover; dresser v1.1.0)",
+    "why": "честно по составу (В43, попытка 1): коридор A + класс экспозиции (старт; итог — по составу POS)"
+   },
+   "signals": [
+    "arms covering chest"
+   ],
+   "pos": [
+    "masterpiece, best quality, absurdres, intricate details, frontal eye-level camera, tilting the piggy-bank over her open palm while its mouth swallows the nearest shine first, 1girl, solo, silver hair,",
+    "copper-green eyes, mole girl, tiny round snout, star-shaped fingertip pads, pink squint eyes, human face, small breasts, high-set chest, slim waist, flat stomach, mid honey string,",
+    "wetsuit peeled to the waist, arms out of the sleeves, neoprene folded at the hips, taped nipples, topless with tape, nothing underneath, arms covering chest — the cover is the claim, Y427-made,",
+    "tilting the piggy-bank over her open palm while its mouth swallows the nearest shine first, the bank's ceramic weight balanced on the sternum's line, one coin already warm in the palm,",
+    "she reads textures with her fingertips like braille — every room is a library, small and high and unbothered — the line of the chest stays clean in any knit,",
+    "she squints happily in anything brighter than dusk,",
+    "ballroom-amber-deep gilded-oak with oxblood-satin secondary, chandelier-spark-gold accent, brass-heel-flash edge, chandelier-spark-gold accent; her colors: Last Waltz Amber,",
+    "stylized 2D anime face, anime eyes (copper-green), small nose, small mouth, silver hair framing,"
+   ],
+   "neg": [
+    "young girl, immature body, oversized head, loli, shota",
+    "signature, watermark, artist name, logo, 1boy, candle, lamp",
+    "photorealistic, 3d face, realistic facial structure, bad anatomy, extra fingers, bad hands",
+    "washed-out, faded colors, low contrast, flat colors, muddy colors, dull, overexposed, underexposed, pastel colors, muted colors, gray palette, pale colors, desaturated, white haze, milky fog, soft focus, hazy",
+    "bra, camisole, bandeau, undershirt"
+   ],
+   "exp": true,
+   "hypothesis": "H-06",
+   "test_line": "ТЕСТ (⚗ H-06: одна переменная, тема батча клетку не кастует)"
+  },
+  {
+   "n": 23,
+   "genre": "EXP",
+   "y_card": "Y514",
+   "pattern_weaved": "one palm braced on the shell-comb's spine, drawing the comb through the drifting ink-silk across the chest line, the stroke's tension arcing the wrist",
+   "pattern_source": "one palm braced on the shell-comb's spine, drawing the comb through the drifting ink-silk across the chest line, the stroke's tension arcing the wrist + CAM06_side",
+   "race": "R32",
+   "race_name": "Golem-kin",
+   "clarifiers": [
+    "golem girl, rune-carved stone joints, clay-warm skin plates, human face"
+   ],
+   "gimmick": "she remembers everything — literally, she has carved notes on her forearm",
+   "bodytype": "BT-13",
+   "bodytype_tags": [
+    "flat chest",
+    "wide hips",
+    "soft middle"
+   ],
+   "marks": [],
+   "oc_hook": null,
+   "cl_codes": [
+    "CL-DR-05",
+    "CL-LG-01"
+   ],
+   "gar_f": "ткань НЕ мешает контакту прикрытия: тонкая (cotton/ribbed/silk), сдвинутая (off-shoulder, сползшая бретель), открытая зона (backless, strapless) либо сама объект-прикрытие (полотенце, лацканы, полы). Контакт-глагол из карты обязателен (palm flat / held / pinned)",
+   "scene": "lounge",
+   "palette": "P325_CAPE_POOL_SLOW",
+   "kinetic": "K165",
+   "hair": "red",
+   "eyes": "amber",
+   "predicted": {
+    "tier": "R+",
+    "corridor": "A",
+    "class": "COVER",
+    "channel": "on_skin (tape / handbra / palm-cover; dresser v1.1.0)",
+    "why": "честно по составу (В43, попытка 1): коридор A + класс экспозиции (старт; итог — по составу POS)"
+   },
+   "signals": [
+    "arms covering chest"
+   ],
+   "pos": [
+    "masterpiece, best quality, absurdres, intricate details, side view, one palm braced on the shell-comb's spine, 1girl, solo, red hair, amber eyes, golem girl, rune-carved stone joints,",
+    "clay-warm skin plates, human face, flat chest, wide hips, soft middle, mid shiver wrap,",
+    "cotton shirt dress half-buttoned, belt tied loose, collar open at the throat, taped nipples, topless with tape, nothing underneath, arms covering chest — the cover is the claim, Y514-made,",
+    "one palm braced on the shell-comb's spine, drawing the comb through the drifting ink-silk across the chest line, the stroke's tension arcing the wrist,",
+    "she remembers everything — literally, she has carved notes on her forearm, flat and honest about it — the hips answer for both of them, runes hold a lazy inner glow in low light,",
+    "cape-pool-slow palette, slow-violet-pool, clasp-rose accent, шёлк стекает медленно, clasp-rose accent; her colors: Cape Pool Slow,",
+    "stylized 2D anime face, anime eyes (amber), small nose, small mouth, red hair framing,"
+   ],
+   "neg": [
+    "young girl, immature body, oversized head, loli, shota",
+    "signature, watermark, artist name, logo, 1boy, candle, lamp",
+    "photorealistic, 3d face, realistic facial structure, bad anatomy, extra fingers, bad hands",
+    "washed-out, faded colors, low contrast, flat colors, muddy colors, dull, overexposed, underexposed, pastel colors, muted colors, gray palette, pale colors, desaturated, white haze, milky fog, soft focus, hazy",
+    "bra, camisole, bandeau, undershirt"
+   ],
+   "exp": true,
+   "hypothesis": "H-13",
+   "test_line": "ТЕСТ (⚗ H-13: одна переменная, тема батча клетку не кастует)"
+  },
+  {
+   "n": 24,
+   "genre": "EXP",
+   "y_card": "Y28",
+   "pattern_weaved": "sundress strap slipped off the shoulder at the mid-turn + the hand not yet catching it + doorway backlight + three-quarter from below",
+   "pattern_source": "sundress strap slipped off the shoulder at the mid-turn + the hand not yet catching it + doorway backlight + three-quarter from below",
+   "race": "R25",
+   "race_name": "Slime-girl",
+   "clarifiers": [
+    "slime girl, translucent gel body, suspended core, human face silhouette"
+   ],
+   "gimmick": "things she holds float a centimeter into her — she gives them back cleaner",
+   "bodytype": "BT-16",
+   "bodytype_tags": [
+    "slightly plump",
+    "soft belly",
+    "medium breasts",
+    "thick thighs"
+   ],
+   "marks": [],
+   "oc_hook": null,
+   "cl_codes": [
+    "CL-TS-01",
+    "CL-AC-02"
+   ],
+   "gar_f": "ткань НЕ мешает контакту прикрытия: тонкая (cotton/ribbed/silk), сдвинутая (off-shoulder, сползшая бретель), открытая зона (backless, strapless) либо сама объект-прикрытие (полотенце, лацканы, полы). Контакт-глагол из карты обязателен (palm flat / held / pinned)",
+   "scene": "formal",
+   "palette": "P22_VOID_INDIGO",
+   "kinetic": "K359",
+   "hair": "rose",
+   "eyes": "red",
+   "predicted": {
+    "tier": "R+",
+    "corridor": "A",
+    "class": "COVER",
+    "channel": "on_skin (tape / handbra / palm-cover; dresser v1.1.0)",
+    "why": "честно по составу (В43, попытка 1): коридор A + класс экспозиции (старт; итог — по составу POS)"
+   },
+   "signals": [
+    "arms covering chest"
+   ],
+   "pos": [
+    "masterpiece, best quality, absurdres, intricate details, three-quarter from below + doorway backlight,",
+    "sundress strap slipped off the shoulder at the mid-turn + the hand not yet catching it + doorway backlight + three-quarter from below, 1girl, solo, rose hair, red eyes, slime girl,",
+    "translucent gel body, suspended core, human face silhouette, slightly plump, soft belly, medium breasts, thick thighs, mid chrome cup,",
+    "cotton blouse with a ribbon tie at the collar, collar points catching light, taped nipples, topless with tape, nothing underneath, arms covering chest — the cover is the claim, Y28-made,",
+    "sundress strap slipped off the shoulder at the mid-turn + the hand not yet catching it + doorway backlight + three-quarter from below,",
+    "things she holds float a centimeter into her — she gives them back cleaner, a small soft belly that rounds honest when she sits and breathes when she laughs — the frame of someone fed and comfortable,",
+    "full subsurface scattering — light enters, changes color, exits,",
+    "midnight indigo void with silver-thread highlights, distant pale-cyan aurora glow, deep navy shadows, silver-thread accent; her colors: Void Indigo,",
+    "stylized 2D anime face, anime eyes (red), small nose, small mouth, rose hair framing,"
+   ],
+   "neg": [
+    "young girl, immature body, oversized head, loli, shota",
+    "signature, watermark, artist name, logo, 1boy, candle, lamp",
+    "photorealistic, 3d face, realistic facial structure, bad anatomy, extra fingers, bad hands",
+    "washed-out, faded colors, low contrast, flat colors, muddy colors, dull, overexposed, underexposed, pastel colors, muted colors, gray palette, pale colors, desaturated, white haze, milky fog, soft focus, hazy",
+    "bra, camisole, bandeau, undershirt"
+   ],
+   "exp": true,
+   "hypothesis": "H-25",
+   "test_line": "ТЕСТ (⚗ H-25: одна переменная, тема батча клетку не кастует)"
+  },
+  {
+   "n": 25,
+   "genre": "EXP",
+   "y_card": "Y20",
+   "pattern_weaved": "shawl hauled taut across the chest by both fists + the cold's goosebumps honest along the collarbones + eye-level close",
+   "pattern_source": "shawl hauled taut across the chest by both fists + the cold's goosebumps honest along the collarbones + eye-level close",
+   "race": "R10",
+   "race_name": "Deer-folk",
+   "clarifiers": [
+    "deer ears, small antler nubs, deer tail, human face"
+   ],
+   "gimmick": "she freezes mid-sentence when startled — and finishes it a beat later",
+   "bodytype": "BT-20",
+   "bodytype_tags": [
+    "full breasts",
+    "soft belly",
+    "round middle"
+   ],
+   "marks": [],
+   "oc_hook": null,
+   "cl_codes": [
+    "CL-TS-14",
+    "CL-SM-06"
+   ],
+   "gar_f": "ткань НЕ мешает контакту прикрытия: тонкая (cotton/ribbed/silk), сдвинутая (off-shoulder, сползшая бретель), открытая зона (backless, strapless) либо сама объект-прикрытие (полотенце, лацканы, полы). Контакт-глагол из карты обязателен (palm flat / held / pinned)",
+   "scene": "active",
+   "palette": "P19_CINDER_SKY",
+   "kinetic": "K229",
+   "hair": "dusty-pink",
+   "eyes": "grey",
+   "predicted": {
+    "tier": "R+",
+    "corridor": "A",
+    "class": "COVER",
+    "channel": "on_skin (tape / handbra / palm-cover; dresser v1.1.0)",
+    "why": "честно по составу (В43, попытка 1): коридор A + класс экспозиции (старт; итог — по составу POS)"
+   },
+   "signals": [
+    "arms covering chest"
+   ],
+   "pos": [
+    "masterpiece, best quality, absurdres, intricate details, eye-level close, shawl hauled taut across the chest by both fists + the cold's goosebumps honest along the collarbones + eye-level close, 1girl,",
+    "solo, dusty-pink hair, grey eyes, deer ears, small antler nubs, deer tail, human face, full breasts, soft belly, round middle, mid smell pull,",
+    "elastic bandage wrapped as a top, spiral of shadows, body reading through, taped nipples, topless with tape, nothing underneath, arms covering chest — the cover is the claim, Y20-made,",
+    "shawl hauled taut across the chest by both fists + the cold's goosebumps honest along the collarbones + eye-level close,",
+    "she freezes mid-sentence when startled — and finishes it a beat later, the middle rounds forward ahead of everything — the bust rides on top of the argument,",
+    "wet-dark eyes hold the key light like pools,",
+    "cinder sky palette, smoke and dawn pink, breaking overcast light, dawn-pink accent; her colors: Cinder Sky,",
+    "stylized 2D anime face, anime eyes (grey), small nose, small mouth, dusty-pink hair framing,"
+   ],
+   "neg": [
+    "young girl, immature body, oversized head, loli, shota",
+    "signature, watermark, artist name, logo, 1boy, candle, lamp",
+    "photorealistic, 3d face, realistic facial structure, bad anatomy, extra fingers, bad hands",
+    "washed-out, faded colors, low contrast, flat colors, muddy colors, dull, overexposed, underexposed, pastel colors, muted colors, gray palette, pale colors, desaturated, white haze, milky fog, soft focus, hazy",
+    "bra, camisole, bandeau, undershirt"
+   ],
+   "exp": true,
+   "hypothesis": "H-12",
+   "test_line": "ТЕСТ (⚗ H-12: одна переменная, тема батча клетку не кастует)"
+  },
+  {
+   "n": 26,
+   "genre": "EXP",
+   "y_card": "Y351",
+   "pattern_weaved": "forehead pressed to cool window glass above the basin, both palms flat on the pane, breath fog starting, the wet camisole straps' weight slipping off both shoulders honest + upper body three-quarter",
+   "pattern_source": "forehead pressed to cool window glass above the basin, both palms flat on the pane, breath fog starting, the wet camisole straps' weight slipping off both shoulders honest + upper body three-quarter",
+   "race": "R09",
+   "race_name": "Goat-kin",
+   "clarifiers": [
+    "goat horns, goat ears, horizontal pupils, human face"
+   ],
+   "gimmick": "she headbutts doorframes lightly when annoyed — a knock of protest",
+   "bodytype": "BT-06",
+   "bodytype_tags": [
+    "hourglass figure",
+    "medium breasts",
+    "slim waist",
+    "wide hips"
+   ],
+   "marks": [],
+   "oc_hook": null,
+   "cl_codes": [
+    "CL-TS-03",
+    "CL-SM-06"
+   ],
+   "gar_f": "ткань НЕ мешает контакту прикрытия: тонкая (cotton/ribbed/silk), сдвинутая (off-shoulder, сползшая бретель), открытая зона (backless, strapless) либо сама объект-прикрытие (полотенце, лацканы, полы). Контакт-глагол из карты обязателен (palm flat / held / pinned)",
+   "scene": "active",
+   "palette": "P300_CHITIN_DAWN_CHALK",
+   "kinetic": "K277",
+   "hair": "black",
+   "eyes": "pearl-grey",
+   "predicted": {
+    "tier": "R+",
+    "corridor": "A",
+    "class": "COVER",
+    "channel": "on_skin (tape / handbra / palm-cover; dresser v1.1.0)",
+    "why": "честно по составу (В43, попытка 1): коридор A + класс экспозиции (старт; итог — по составу POS)"
+   },
+   "signals": [
+    "arms covering chest"
+   ],
+   "pos": [
+    "masterpiece, best quality, absurdres, intricate details, upper body three-quarter, forehead pressed to cool window glass above the basin, 1girl, solo, black hair, pearl-grey eyes, goat horns,",
+    "goat ears, horizontal pupils, human face, hourglass figure, medium breasts, slim waist, wide hips, mid cage jamb,",
+    "slim cotton tee knotted at the ribs, hem gone, taped nipples, topless with tape, nothing underneath, arms covering chest — the cover is the claim, Y351-made,",
+    "forehead pressed to cool window glass above the basin, both palms flat on the pane, breath fog starting, the wet camisole straps' weight slipping off both shoulders honest + upper body three-quarter,",
+    "she headbutts doorframes lightly when annoyed — a knock of protest, the classic balance — the waist draws the eye in and both ends of the hourglass answer it honestly,",
+    "rectangular pupils read alien in close-up,",
+    "chitin dawn chalk palette, chalk-pale, dawn-amber accent, панцирь и мел на рассвете: грань хитина делит свет с кожей, dawn-amber accent; her colors: Chitin Dawn Chalk,",
+    "stylized 2D anime face, anime eyes (pearl-grey), small nose, small mouth, black hair framing,"
+   ],
+   "neg": [
+    "young girl, immature body, oversized head, loli, shota",
+    "signature, watermark, artist name, logo, 1boy, candle, lamp",
+    "photorealistic, 3d face, realistic facial structure, bad anatomy, extra fingers, bad hands",
+    "washed-out, faded colors, low contrast, flat colors, muddy colors, dull, overexposed, underexposed, pastel colors, muted colors, gray palette, pale colors, desaturated, white haze, milky fog, soft focus, hazy",
+    "bra, camisole, bandeau, undershirt"
+   ],
+   "exp": true,
+   "hypothesis": "H-02",
+   "test_line": "ТЕСТ (⚗ H-02: одна переменная, тема батча клетку не кастует)"
+  },
+  {
+   "n": 27,
+   "genre": "EXP",
+   "y_card": "Y217",
+   "pattern_weaved": "sitting cross-legged, both palms flat on the ground behind bearing the shoulders' full weight, chest lifted to the ceiling, head thrown back, throat leading, the stretch riding the ribs + eye level",
+   "pattern_source": "sitting cross-legged, both palms flat on the ground behind bearing the shoulders' full weight, chest lifted to the ceiling, head thrown back, throat leading, the stretch riding the ribs + eye level",
+   "race": "R33",
+   "race_name": "Ghost-kin",
+   "clarifiers": [
+    "ghost girl, translucent edges, floating hair, human face"
+   ],
+   "gimmick": "objects she leans on don't quite register her weight",
+   "bodytype": "BT-20",
+   "bodytype_tags": [
+    "full breasts",
+    "soft belly",
+    "round middle"
+   ],
+   "marks": [],
+   "oc_hook": null,
+   "cl_codes": [
+    "CL-UR-10",
+    "CL-AC-06"
+   ],
+   "gar_f": "ткань НЕ мешает контакту прикрытия: тонкая (cotton/ribbed/silk), сдвинутая (off-shoulder, сползшая бретель), открытая зона (backless, strapless) либо сама объект-прикрытие (полотенце, лацканы, полы). Контакт-глагол из карты обязателен (palm flat / held / pinned)",
+   "scene": "specialty",
+   "palette": "P16_ORCHID_SHADOW",
+   "kinetic": "K243",
+   "hair": "white",
+   "eyes": "pearl-grey",
+   "predicted": {
+    "tier": "R+",
+    "corridor": "A",
+    "class": "COVER",
+    "channel": "on_skin (tape / handbra / palm-cover; dresser v1.1.0)",
+    "why": "честно по составу (В43, попытка 1): коридор A + класс экспозиции (старт; итог — по составу POS)"
+   },
+   "signals": [
+    "arms covering chest"
+   ],
+   "pos": [
+    "masterpiece, best quality, absurdres, intricate details, eye level, sitting cross-legged, 1girl, solo, white hair, pearl-grey eyes, ghost girl, translucent edges, floating hair, human face,",
+    "full breasts, soft belly, round middle, mid whisper frame,",
+    "leather harness of straps, geometry of shadows, skin between as negative space, taped nipples, topless with tape, nothing underneath, arms covering chest — the cover is the claim, Y217-made,",
+    "sitting cross-legged, both palms flat on the ground behind bearing the shoulders' full weight, chest lifted to the ceiling, head thrown back, throat leading, the stretch riding the ribs + eye level,",
+    "objects she leans on don't quite register her weight, the middle rounds forward ahead of everything — the bust rides on top of the argument,",
+    "she is her own soft diffusion — shadows inside her are shallower,",
+    "orchid palette, dark magenta, low key lighting, sensual, pale-lavender accent; her colors: Orchid Shadow,",
+    "stylized 2D anime face, anime eyes (pearl-grey), small nose, small mouth, white hair framing,"
+   ],
+   "neg": [
+    "young girl, immature body, oversized head, loli, shota",
+    "signature, watermark, artist name, logo, 1boy, candle, lamp",
+    "photorealistic, 3d face, realistic facial structure, bad anatomy, extra fingers, bad hands",
+    "washed-out, faded colors, low contrast, flat colors, muddy colors, dull, overexposed, underexposed, pastel colors, muted colors, gray palette, pale colors, desaturated, white haze, milky fog, soft focus, hazy",
+    "bra, camisole, bandeau, undershirt"
+   ],
+   "exp": true,
+   "hypothesis": "H-24",
+   "test_line": "ТЕСТ (⚗ H-24: одна переменная, тема батча клетку не кастует)"
+  },
+  {
+   "n": 28,
+   "genre": "EXP",
+   "y_card": "Y452",
+   "pattern_weaved": "driving the boundary stake deeper with flat palm-strikes, the hammer resting unused in the grass",
+   "pattern_source": "driving the boundary stake deeper with flat palm-strikes, the hammer resting unused in the grass + CAM01",
+   "race": "R26",
+   "race_name": "Bee-kin",
+   "clarifiers": [
+    "bee girl, antennae, thin chitin cuffs at the wrists, small wings, human face"
+   ],
+   "gimmick": "a low contented hum starts when the room is warm enough",
+   "bodytype": "BT-21",
+   "bodytype_tags": [
+    "hourglass figure",
+    "large breasts",
+    "soft belly",
+    "wide hips",
+    "thick thighs"
+   ],
+   "marks": [],
+   "oc_hook": null,
+   "cl_codes": [
+    "CL-DR-06",
+    "CL-LG-01"
+   ],
+   "gar_f": "ткань НЕ мешает контакту прикрытия: тонкая (cotton/ribbed/silk), сдвинутая (off-shoulder, сползшая бретель), открытая зона (backless, strapless) либо сама объект-прикрытие (полотенце, лацканы, полы). Контакт-глагол из карты обязателен (palm flat / held / pinned)",
+   "scene": "lounge",
+   "palette": "P297_SILK_DUST_MOON",
+   "kinetic": "K128",
+   "hair": "sage",
+   "eyes": "black",
+   "predicted": {
+    "tier": "R+",
+    "corridor": "A",
+    "class": "COVER",
+    "channel": "on_skin (tape / handbra / palm-cover; dresser v1.1.0)",
+    "why": "честно по составу (В43, попытка 1): коридор A + класс экспозиции (старт; итог — по составу POS)"
+   },
+   "signals": [
+    "arms covering chest"
+   ],
+   "pos": [
+    "masterpiece, best quality, absurdres, intricate details, frontal eye-level camera, driving the boundary stake deeper with flat palm-strikes, 1girl, solo, sage hair, black eyes, bee girl, antennae,",
+    "thin chitin cuffs at the wrists, small wings, human face, hourglass figure, large breasts, soft belly, wide hips, thick thighs, mid threshold step,",
+    "strapless bandeau-neck sun dress, bare shoulders and collarbones in the light, taped nipples, topless with tape, nothing underneath, arms covering chest — the cover is the claim, Y452-made,",
+    "driving the boundary stake deeper with flat palm-strikes, the hammer resting unused in the grass,",
+    "a low contented hum starts when the room is warm enough, the hourglass one size up — every curve keeps its address, the letters just got rounder, the wings blur a rainbow sheen in direct sun,",
+    "silk dust moon palette, moon-silk-pale, caustic-silver accent, лунный шёлк на пирсе: пыльца крыльев ловит каустики воды, caustic-silver accent; her colors: Silk Dust Moon,",
+    "stylized 2D anime face, anime eyes (black), small nose, small mouth, sage hair framing,"
+   ],
+   "neg": [
+    "young girl, immature body, oversized head, loli, shota",
+    "signature, watermark, artist name, logo, 1boy, candle, lamp",
+    "photorealistic, 3d face, realistic facial structure, bad anatomy, extra fingers, bad hands",
+    "washed-out, faded colors, low contrast, flat colors, muddy colors, dull, overexposed, underexposed, pastel colors, muted colors, gray palette, pale colors, desaturated, white haze, milky fog, soft focus, hazy",
+    "bra, camisole, bandeau, undershirt"
+   ],
+   "exp": true,
+   "hypothesis": "H-20",
+   "test_line": "ТЕСТ (⚗ H-20: одна переменная, тема батча клетку не кастует)"
+  },
+  {
+   "n": 29,
+   "genre": "EXP",
+   "y_card": "Y366",
+   "pattern_weaved": "walking out of a fire door mid-stride, hair full of live flame, one palm trailing a line of fire along the wall",
+   "pattern_source": "walking out of a fire door mid-stride, hair full of live flame, one palm trailing a line of fire along the wall + CAM01",
+   "race": "R62",
+   "race_name": "Fennec-kin",
+   "clarifiers": [
+    "fennec girl, huge fennec ears, cream fur tufts at the ears only, human face"
+   ],
+   "gimmick": "her ears vent heat when she's embarrassed — a visible blush",
+   "bodytype": "BT-06",
+   "bodytype_tags": [
+    "hourglass figure",
+    "medium breasts",
+    "slim waist",
+    "wide hips"
+   ],
+   "marks": [],
+   "oc_hook": null,
+   "cl_codes": [
+    "CL-SM-07",
+    "CL-AC-03"
+   ],
+   "gar_f": "ткань НЕ мешает контакту прикрытия: тонкая (cotton/ribbed/silk), сдвинутая (off-shoulder, сползшая бретель), открытая зона (backless, strapless) либо сама объект-прикрытие (полотенце, лацканы, полы). Контакт-глагол из карты обязателен (palm flat / held / pinned)",
+   "scene": "swim",
+   "palette": "P309_GREENHOUSE_ACID_BLOOM",
+   "kinetic": "K328",
+   "hair": "pale-green",
+   "eyes": "blue",
+   "predicted": {
+    "tier": "R+",
+    "corridor": "A",
+    "class": "COVER",
+    "channel": "on_skin (tape / handbra / palm-cover; dresser v1.1.0)",
+    "why": "честно по составу (В43, попытка 1): коридор A + класс экспозиции (старт; итог — по составу POS)"
+   },
+   "signals": [
+    "arms covering chest"
+   ],
+   "pos": [
+    "masterpiece, best quality, absurdres, intricate details, frontal eye-level camera, walking out of a fire door mid-stride, 1girl, solo, pale-green hair, blue eyes, fennec girl, huge fennec ears,",
+    "cream fur tufts at the ears only, human face, hourglass figure, medium breasts, slim waist, wide hips, mid puddle crouch,",
+    "wetsuit peeled to the waist, arms out of the sleeves, neoprene folded at the hips, taped nipples, topless with tape, nothing underneath, arms covering chest — the cover is the claim, Y366-made,",
+    "walking out of a fire door mid-stride, hair full of live flame, one palm trailing a line of fire along the wall,",
+    "her ears vent heat when she's embarrassed — a visible blush, the classic balance — the waist draws the eye in and both ends of the hourglass answer it honestly, the huge ears glow pink backlit,",
+    "greenhouse-acid-bloom palette, acid-mint, frost-white accent, оранжерея под градусом, frost-white accent; her colors: Greenhouse Acid Bloom,",
+    "stylized 2D anime face, anime eyes (blue), small nose, small mouth, pale-green hair framing,"
+   ],
+   "neg": [
+    "young girl, immature body, oversized head, loli, shota",
+    "signature, watermark, artist name, logo, 1boy, candle, lamp",
+    "photorealistic, 3d face, realistic facial structure, bad anatomy, extra fingers, bad hands",
+    "washed-out, faded colors, low contrast, flat colors, muddy colors, dull, overexposed, underexposed, pastel colors, muted colors, gray palette, pale colors, desaturated, white haze, milky fog, soft focus, hazy",
+    "bra, camisole, bandeau, undershirt"
+   ],
+   "exp": true,
+   "hypothesis": "H-01",
+   "test_line": "ТЕСТ (⚗ H-01: одна переменная, тема батча клетку не кастует)"
+  },
+  {
+   "n": 30,
+   "genre": "EXP",
+   "y_card": "Y302",
+   "pattern_weaved": "towel flip onto the hair caught mid-flight, one hand keeping the fold + upper body three-quarter",
+   "pattern_source": "towel flip onto the hair caught mid-flight, one hand keeping the fold + upper body three-quarter",
+   "race": "R43",
+   "race_name": "Dullahan-kin",
+   "clarifiers": [
+    "dullahan girl, head-seam line at the neck, human face"
+   ],
+   "gimmick": "she sets her head on the shelf for a better angle on the book",
+   "bodytype": "BT-14",
+   "bodytype_tags": [
+    "large breasts",
+    "soft natural shape",
+    "average build"
+   ],
+   "marks": [
+    "MK-T12"
+   ],
+   "oc_hook": null,
+   "cl_codes": [
+    "CL-DR-07",
+    "CL-LG-03"
+   ],
+   "gar_f": "ткань НЕ мешает контакту прикрытия: тонкая (cotton/ribbed/silk), сдвинутая (off-shoulder, сползшая бретель), открытая зона (backless, strapless) либо сама объект-прикрытие (полотенце, лацканы, полы). Контакт-глагол из карты обязателен (palm flat / held / pinned)",
+   "scene": "lounge",
+   "palette": "P230_PERFUME_SMOKE_NIGHT",
+   "kinetic": "K152",
+   "hair": "chocolate",
+   "eyes": "pink",
+   "predicted": {
+    "tier": "R+",
+    "corridor": "A",
+    "class": "COVER",
+    "channel": "on_skin (tape / handbra / palm-cover; dresser v1.1.0)",
+    "why": "честно по составу (В43, попытка 1): коридор A + класс экспозиции (старт; итог — по составу POS)"
+   },
+   "signals": [
+    "arms covering chest"
+   ],
+   "pos": [
+    "masterpiece, best quality, absurdres, intricate details, upper body three-quarter, towel flip onto the hair caught mid-flight, 1girl, solo, chocolate hair, pink eyes, dullahan girl,",
+    "head-seam line at the neck, human face, large breasts, soft natural shape, average build, mid posture lock,",
+    "jersey wrap dress with a deep V, wrap-knot riding loose at the ribs, taped nipples, topless with tape, nothing underneath, arms covering chest — the cover is the claim, Y302-made,",
+    "towel flip onto the hair caught mid-flight, one hand keeping the fold + upper body three-quarter,",
+    "a runic band tattooed around the upper thigh, half swallowed by the hem, she sets her head on the shelf for a better angle on the book, full and teardrop-heavy — gravity gets an honest vote,",
+    "the shape answers the lean, the seam glows faint violet at dusk,",
+    "perfume-smoke-violet dominant, дым парфюма: виолет-дымка поднимается с запястья столбом, золото пыльцы в ней; свет — след духа в темноте, atomizer-glass-rose accent; her colors: Night Perfume Smoke,",
+    "stylized 2D anime face, anime eyes (pink), small nose, small mouth, chocolate hair framing,"
+   ],
+   "neg": [
+    "young girl, immature body, oversized head, loli, shota",
+    "signature, watermark, artist name, logo, 1boy, candle, lamp",
+    "photorealistic, 3d face, realistic facial structure, bad anatomy, extra fingers, bad hands",
+    "washed-out, faded colors, low contrast, flat colors, muddy colors, dull, overexposed, underexposed, pastel colors, muted colors, gray palette, pale colors, desaturated, white haze, milky fog, soft focus, hazy",
+    "bra, camisole, bandeau, undershirt"
+   ],
+   "exp": true,
+   "hypothesis": "H-17",
+   "test_line": "ТЕСТ (⚗ H-17: одна переменная, тема батча клетку не кастует)"
+  }
+ ]
+}

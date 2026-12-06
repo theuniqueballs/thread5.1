@@ -1,0 +1,1277 @@
+{
+ "tool": "tools/gates.py (specs/gates.json v1.34.0)",
+ "batch": "batches/T5-38.md",
+ "sha256": "289af7d8ad1bd772320600fd3edc2d36d83c307e803f93d4d7a15b4289952d51",
+ "utc": "2026-12-01T16:24:03+00:00",
+ "verdict": "FAIL",
+ "slots": 34,
+ "fails": [
+  {
+   "slot": "P34",
+   "gate": "claim-exists",
+   "msg": "R+ без лексемы заявки в POS — тир держится только THESIS, рендерер прозу не видит (аудит 2026-10-31, F1; FAIL с T5-09)"
+  },
+  {
+   "slot": "P34",
+   "gate": "y-stamp",
+   "msg": "R+ собран от обёртки с классом «—» (В27 ПУСТО, Y46) — паспорт не самосертифицирует рейтинг (В33): пересобрать печью или писать честный тир"
+  },
+  {
+   "slot": "BATCH",
+   "gate": "volt-core",
+   "msg": "ВОЛЬТ-ЯДРО: жанровый бег 5 подряд > 3 — вольт и ниша идут ВПЕРЕМЕШКУ, не блоками (вердикт T5-29, пункт 4) (В39, вердикт T5-29)"
+  },
+  {
+   "slot": "P34",
+   "gate": "exp-hypothesis",
+   "msg": "EXP-клетка без переменной из полки гипотез (нет H-XX в строке ТЕСТ) — EXP проверяет штуки, а не следует теме партии; «полка отдыхает» незаконна (В42, вердикт T5-29, пункт 6)"
+  },
+  {
+   "slot": "P34",
+   "gate": "rating-truth",
+   "msg": "ложный R+ бейдж: состав несёт PG-13 — панель ткани на груди держит потолок R; заявка-строка не делает слот R+. R+-доказательство: транзиентный холд объекта руками (единственная крышка, нижний слой снят), bare-line со стрэпами (В43, вердикт T5-29, пункт 7) или ≥2 данбоору-носителя В61 (carrierTruth — covered nipples/see-through/wet clothes/no bra…)"
+  },
+  {
+   "slot": "BATCH",
+   "gate": "rating-mass",
+   "msg": "РЕЙТИНГ-МАССА: R+-масса мейнов 8 < 14 (канон В39: R+×14 · R×7 — Закон 24; T5-34 ушёл в 11 и это был худший батч по рейтингу); PG-13 в мейнах 5 > 0 — дрейф, убитый В39 (2026-11-22), вернулся через шесть дней (T5-34) (В51, вердикт T5-34; voltCore остаётся за жанровой вперемешкой — массу тиров держит этот гейт)"
+  },
+  {
+   "slot": "P34",
+   "gate": "nude-truth",
+   "msg": "ню-состояние не заявлено literal-токеном: рендерер читает nude/naked/bare chest/bare underneath, а не поэтическое «nothing underneath X but Y» (В57, вердикт T5-35: 15 ложных R+ из 17, приказ автора «уточняй, что она под лентами — голая»; живые слои — прямой токен, hard-якорь автора (тейп/crotch-фокус/handbra-холд) или wet-sheer на голой коже)"
+  },
+  {
+   "slot": "P34",
+   "gate": "carrier-truth",
+   "msg": "данбоору-носителей 0 (<2, тела/прикрытия 0) — заявка R+ живёт в каноничных токенах рендерера, а не в приватном диалекте (В61, тикет #7: 19/20 R+ слотов T5-35 без единого данбоору-носителя — рендерер читает covered nipples/see-through/wet clothes/no bra, а не «breast shape»/«nothing underneath») — вплести ≥2 носителя из словаря carrierTruth (gates.json)"
+  }
+ ],
+ "warns": [
+  {
+   "slot": "P01",
+   "gate": "neg-hygiene",
+   "msg": "цветовые гарды волос (black hair, blonde hair) — только canon-lock ОС; у рандомных девиц цвет пишет POS VERBATIM (negBase v3)"
+  },
+  {
+   "slot": "P01",
+   "gate": "format",
+   "msg": "POS-строка 245 знаков > 200 — башенка, читается по вертикали, а не разом"
+  },
+  {
+   "slot": "P02",
+   "gate": "neg-hygiene",
+   "msg": "цветовые гарды волос (blonde hair) — только canon-lock ОС; у рандомных девиц цвет пишет POS VERBATIM (negBase v3)"
+  },
+  {
+   "slot": "P02",
+   "gate": "format",
+   "msg": "POS-строка 262 знаков > 200 — башенка, читается по вертикали, а не разом"
+  },
+  {
+   "slot": "P02",
+   "gate": "format",
+   "msg": "POS-строка 234 знаков > 200 — башенка, читается по вертикали, а не разом"
+  },
+  {
+   "slot": "P03",
+   "gate": "neg-hygiene",
+   "msg": "цветовые гарды волос (brown hair, blonde hair) — только canon-lock ОС; у рандомных девиц цвет пишет POS VERBATIM (negBase v3)"
+  },
+  {
+   "slot": "P03",
+   "gate": "format",
+   "msg": "POS-строка 254 знаков > 200 — башенка, читается по вертикали, а не разом"
+  },
+  {
+   "slot": "P03",
+   "gate": "format",
+   "msg": "POS-строка 249 знаков > 200 — башенка, читается по вертикали, а не разом"
+  },
+  {
+   "slot": "P04",
+   "gate": "format",
+   "msg": "POS-строка 229 знаков > 200 — башенка, читается по вертикали, а не разом"
+  },
+  {
+   "slot": "P05",
+   "gate": "format",
+   "msg": "POS-строка 229 знаков > 200 — башенка, читается по вертикали, а не разом"
+  },
+  {
+   "slot": "P05",
+   "gate": "format",
+   "msg": "POS-строка 202 знаков > 200 — башенка, читается по вертикали, а не разом"
+  },
+  {
+   "slot": "P06",
+   "gate": "format",
+   "msg": "POS-строка 236 знаков > 200 — башенка, читается по вертикали, а не разом"
+  },
+  {
+   "slot": "P07",
+   "gate": "format",
+   "msg": "POS-строка 243 знаков > 200 — башенка, читается по вертикали, а не разом"
+  },
+  {
+   "slot": "P07",
+   "gate": "format",
+   "msg": "POS-строка 258 знаков > 200 — башенка, читается по вертикали, а не разом"
+  },
+  {
+   "slot": "P08",
+   "gate": "format",
+   "msg": "POS-строка 225 знаков > 200 — башенка, читается по вертикали, а не разом"
+  },
+  {
+   "slot": "P09",
+   "gate": "format",
+   "msg": "POS-строка 233 знаков > 200 — башенка, читается по вертикали, а не разом"
+  },
+  {
+   "slot": "P10",
+   "gate": "format",
+   "msg": "POS-строка 247 знаков > 200 — башенка, читается по вертикали, а не разом"
+  },
+  {
+   "slot": "P11",
+   "gate": "format",
+   "msg": "POS-строка 238 знаков > 200 — башенка, читается по вертикали, а не разом"
+  },
+  {
+   "slot": "P12",
+   "gate": "format",
+   "msg": "POS-строка 231 знаков > 200 — башенка, читается по вертикали, а не разом"
+  },
+  {
+   "slot": "P13",
+   "gate": "format",
+   "msg": "POS-строка 241 знаков > 200 — башенка, читается по вертикали, а не разом"
+  },
+  {
+   "slot": "P14",
+   "gate": "format",
+   "msg": "POS-строка 236 знаков > 200 — башенка, читается по вертикали, а не разом"
+  },
+  {
+   "slot": "P15",
+   "gate": "format",
+   "msg": "POS-строка 215 знаков > 200 — башенка, читается по вертикали, а не разом"
+  },
+  {
+   "slot": "P16",
+   "gate": "format",
+   "msg": "POS-строка 216 знаков > 200 — башенка, читается по вертикали, а не разом"
+  },
+  {
+   "slot": "P17",
+   "gate": "format",
+   "msg": "POS-строка 219 знаков > 200 — башенка, читается по вертикали, а не разом"
+  },
+  {
+   "slot": "P18",
+   "gate": "format",
+   "msg": "POS-строка 232 знаков > 200 — башенка, читается по вертикали, а не разом"
+  },
+  {
+   "slot": "P19",
+   "gate": "format",
+   "msg": "POS-строка 251 знаков > 200 — башенка, читается по вертикали, а не разом"
+  },
+  {
+   "slot": "P20",
+   "gate": "format",
+   "msg": "POS-строка 237 знаков > 200 — башенка, читается по вертикали, а не разом"
+  },
+  {
+   "slot": "P22",
+   "gate": "format",
+   "msg": "POS-строка 234 знаков > 200 — башенка, читается по вертикали, а не разом"
+  },
+  {
+   "slot": "P23",
+   "gate": "format",
+   "msg": "POS-строка 232 знаков > 200 — башенка, читается по вертикали, а не разом"
+  },
+  {
+   "slot": "P24",
+   "gate": "format",
+   "msg": "POS-строка 240 знаков > 200 — башенка, читается по вертикали, а не разом"
+  },
+  {
+   "slot": "P25",
+   "gate": "format",
+   "msg": "POS-строка 204 знаков > 200 — башенка, читается по вертикали, а не разом"
+  },
+  {
+   "slot": "P26",
+   "gate": "format",
+   "msg": "POS-строка 225 знаков > 200 — башенка, читается по вертикали, а не разом"
+  },
+  {
+   "slot": "P29",
+   "gate": "format",
+   "msg": "POS-строка 223 знаков > 200 — башенка, читается по вертикали, а не разом"
+  },
+  {
+   "slot": "P30",
+   "gate": "format",
+   "msg": "POS-строка 210 знаков > 200 — башенка, читается по вертикали, а не разом"
+  },
+  {
+   "slot": "P31",
+   "gate": "format",
+   "msg": "POS-строка 215 знаков > 200 — башенка, читается по вертикали, а не разом"
+  },
+  {
+   "slot": "P32",
+   "gate": "format",
+   "msg": "POS-строка 234 знаков > 200 — башенка, читается по вертикали, а не разом"
+  },
+  {
+   "slot": "P33",
+   "gate": "format",
+   "msg": "POS-строка 243 знаков > 200 — башенка, читается по вертикали, а не разом"
+  },
+  {
+   "slot": "P33",
+   "gate": "format",
+   "msg": "POS-строка 218 знаков > 200 — башенка, читается по вертикали, а не разом"
+  },
+  {
+   "slot": "P34",
+   "gate": "format",
+   "msg": "POS-строка 233 знаков > 200 — башенка, читается по вертикали, а не разом"
+  },
+  {
+   "slot": "P01+P21",
+   "gate": "copypaste",
+   "msg": "пара делит n-грамму: «accents one star line her colors»"
+  },
+  {
+   "slot": "P01+P21",
+   "gate": "copypaste",
+   "msg": "пара делит n-грамму: «one star line her colors the»"
+  },
+  {
+   "slot": "P02+P18",
+   "gate": "copypaste",
+   "msg": "пара делит n-грамму: «line her colors the night that»"
+  },
+  {
+   "slot": "P05+P14",
+   "gate": "copypaste",
+   "msg": "пара делит n-грамму: «skin large breasts soft natural shape»"
+  },
+  {
+   "slot": "P07+P34",
+   "gate": "copypaste",
+   "msg": "пара делит n-грамму: «dusk vermilion palette dusk vermilion deep»"
+  },
+  {
+   "slot": "P07+P34",
+   "gate": "copypaste",
+   "msg": "пара делит n-грамму: «sheen dusk vermilion palette dusk vermilion»"
+  },
+  {
+   "slot": "P09+P15",
+   "gate": "copypaste",
+   "msg": "пара делит n-грамму: «fair skin petite build small breasts»"
+  },
+  {
+   "slot": "P09+P15",
+   "gate": "copypaste",
+   "msg": "пара делит n-грамму: «petite build small breasts slim waist»"
+  },
+  {
+   "slot": "P09+P15",
+   "gate": "copypaste",
+   "msg": "пара делит n-грамму: «skin petite build small breasts slim»"
+  },
+  {
+   "slot": "P10+P14",
+   "gate": "copypaste",
+   "msg": "пара делит n-грамму: «line her colors the beach that»"
+  },
+  {
+   "slot": "P10+P31",
+   "gate": "copypaste",
+   "msg": "пара делит n-грамму: «fair skin healthy build medium breasts»"
+  },
+  {
+   "slot": "P17+P26",
+   "gate": "copypaste",
+   "msg": "пара делит n-грамму: «accents one rain line her colors»"
+  },
+  {
+   "slot": "P17+P26",
+   "gate": "copypaste",
+   "msg": "пара делит n-грамму: «line her colors the rain she»"
+  },
+  {
+   "slot": "P17+P26",
+   "gate": "copypaste",
+   "msg": "пара делит n-грамму: «one rain line her colors the»"
+  },
+  {
+   "slot": "P17+P26",
+   "gate": "copypaste",
+   "msg": "пара делит n-грамму: «rain line her colors the rain»"
+  },
+  {
+   "slot": "P19+P29",
+   "gate": "copypaste",
+   "msg": "пара делит n-грамму: «sheen side effect liqueur palette tobacco»"
+  },
+  {
+   "slot": "P19+P29",
+   "gate": "copypaste",
+   "msg": "пара делит n-грамму: «side effect liqueur palette tobacco amber»"
+  },
+  {
+   "slot": "P21+P27",
+   "gate": "copypaste",
+   "msg": "пара делит n-грамму: «made lying stomach down on the»"
+  },
+  {
+   "slot": "P23+P28",
+   "gate": "copypaste",
+   "msg": "пара делит n-грамму: «skin tall build soft waist medium»"
+  },
+  {
+   "slot": "P23+P28",
+   "gate": "copypaste",
+   "msg": "пара делит n-грамму: «tall build soft waist medium breasts»"
+  },
+  {
+   "slot": "P02",
+   "gate": "claim-physics",
+   "msg": "R+ бейдж само-сертифицирован (нет объекта-прикрытия (коридор A)) — поле Corridor не равно физике: вшить токен-объект/геометрию/раскрытие или писать честный R (В31, постмортем рейтинга T5-23)"
+  },
+  {
+   "slot": "P03",
+   "gate": "claim-physics",
+   "msg": "R+ бейдж само-сертифицирован (нет объекта-прикрытия (коридор A); нет класса раскрытия) — поле Corridor не равно физике: вшить токен-объект/геометрию/раскрытие или писать честный R (В31, постмортем рейтинга T5-23)"
+  },
+  {
+   "slot": "P05",
+   "gate": "claim-physics",
+   "msg": "R+ бейдж само-сертифицирован (нет объекта-прикрытия (коридор A); нет класса раскрытия) — поле Corridor не равно физике: вшить токен-объект/геометрию/раскрытие или писать честный R (В31, постмортем рейтинга T5-23)"
+  },
+  {
+   "slot": "P07",
+   "gate": "claim-physics",
+   "msg": "R+ бейдж само-сертифицирован (нет объекта-прикрытия (коридор A); нет класса раскрытия) — поле Corridor не равно физике: вшить токен-объект/геометрию/раскрытие или писать честный R (В31, постмортем рейтинга T5-23)"
+  },
+  {
+   "slot": "P08",
+   "gate": "claim-physics",
+   "msg": "R+ бейдж само-сертифицирован (нет объекта-прикрытия (коридор A); нет класса раскрытия) — поле Corridor не равно физике: вшить токен-объект/геометрию/раскрытие или писать честный R (В31, постмортем рейтинга T5-23)"
+  },
+  {
+   "slot": "P13",
+   "gate": "claim-physics",
+   "msg": "R+ бейдж само-сертифицирован (нет объекта-прикрытия (коридор A)) — поле Corridor не равно физике: вшить токен-объект/геометрию/раскрытие или писать честный R (В31, постмортем рейтинга T5-23)"
+  },
+  {
+   "slot": "P25",
+   "gate": "claim-physics",
+   "msg": "R+ бейдж само-сертифицирован (нет объекта-прикрытия (коридор A); нет класса раскрытия) — поле Corridor не равно физике: вшить токен-объект/геометрию/раскрытие или писать честный R (В31, постмортем рейтинга T5-23)"
+  },
+  {
+   "slot": "P29",
+   "gate": "claim-physics",
+   "msg": "R+ бейдж само-сертифицирован (нет объекта-прикрытия (коридор A)) — поле Corridor не равно физике: вшить токен-объект/геометрию/раскрытие или писать честный R (В31, постмортем рейтинга T5-23)"
+  },
+  {
+   "slot": "P33",
+   "gate": "claim-physics",
+   "msg": "R+ бейдж само-сертифицирован (нет объекта-прикрытия (коридор A); нет класса раскрытия) — поле Corridor не равно физике: вшить токен-объект/геометрию/раскрытие или писать честный R (В31, постмортем рейтинга T5-23)"
+  },
+  {
+   "slot": "P34",
+   "gate": "claim-physics",
+   "msg": "R+ бейдж само-сертифицирован (нет объекта-прикрытия (коридор A); нет класса раскрытия) — поле Corridor не равно физике: вшить токен-объект/геометрию/раскрытие или писать честный R (В31, постмортем рейтинга T5-23)"
+  },
+  {
+   "slot": "P04",
+   "gate": "y-stack",
+   "msg": "одежда душит экспозицию карты Y522 (COVER): ни один CL-код CL-UR-03 не держит класс (closet.json exposure) — переброс вещи по матрице dresser.json y_stack — R+/R сигнал не прочитается, слот падает до PG-13"
+  },
+  {
+   "slot": "BATCH",
+   "gate": "header",
+   "msg": "шапка заявляет EXP 9, по факту 10"
+  },
+  {
+   "slot": "BATCH",
+   "gate": "header",
+   "msg": "спред шапки R+×5·R×11 ≠ факт R+×8·R×11"
+  },
+  {
+   "slot": "BATCH",
+   "gate": "exquisite-main",
+   "msg": "EXQUISITE в мейнах 5 > 4 — ультра-регистр теряет ультра-ность (доктрина: «до 4, когда тема богата»)"
+  },
+  {
+   "slot": "BATCH",
+   "gate": "exp-hypothesis",
+   "msg": "гипотеза H-16 на 3 клетках > 2 — A/B-пара несёт ОДНУ переменную, не три-четыре (LAWS §5)"
+  },
+  {
+   "slot": "BATCH",
+   "gate": "exp-hypothesis",
+   "msg": "гипотеза H-17 на 3 клетках > 2 — A/B-пара несёт ОДНУ переменную, не три-четыре (LAWS §5)"
+  },
+  {
+   "slot": "BATCH",
+   "gate": "exp-hypothesis",
+   "msg": "гипотеза H-18 на 3 клетках > 2 — A/B-пара несёт ОДНУ переменную, не три-четыре (LAWS §5)"
+  },
+  {
+   "slot": "P06",
+   "gate": "rating-truth",
+   "msg": "R-бейдж не подтверждён составом (мидрифф/плечи/бёдра сквозь ткань): вшить R-токен (слип бельевой бретели / мокрая кожа по рёбрам / tan lines / поле голой спины / интим-геометрия) или писать честный PG-13 (В43)"
+  },
+  {
+   "slot": "P09",
+   "gate": "rating-truth",
+   "msg": "R-бейдж не подтверждён составом (мидрифф/плечи/бёдра сквозь ткань): вшить R-токен (слип бельевой бретели / мокрая кожа по рёбрам / tan lines / поле голой спины / интим-геометрия) или писать честный PG-13 (В43)"
+  },
+  {
+   "slot": "P11",
+   "gate": "rating-truth",
+   "msg": "состав горячее заявленного R (несёт R+-доказательство): поднять бейдж или ослабить состав (В43)"
+  },
+  {
+   "slot": "P12",
+   "gate": "rating-truth",
+   "msg": "R-бейдж не подтверждён составом (мидрифф/плечи/бёдра сквозь ткань): вшить R-токен (слип бельевой бретели / мокрая кожа по рёбрам / tan lines / поле голой спины / интим-геометрия) или писать честный PG-13 (В43)"
+  },
+  {
+   "slot": "P16",
+   "gate": "rating-truth",
+   "msg": "R-бейдж не подтверждён составом (мидрифф/плечи/бёдра сквозь ткань): вшить R-токен (слип бельевой бретели / мокрая кожа по рёбрам / tan lines / поле голой спины / интим-геометрия) или писать честный PG-13 (В43)"
+  },
+  {
+   "slot": "P17",
+   "gate": "rating-truth",
+   "msg": "состав горячее заявленного R (несёт R+-доказательство): поднять бейдж или ослабить состав (В43)"
+  },
+  {
+   "slot": "P19",
+   "gate": "rating-truth",
+   "msg": "состав горячее заявленного R (несёт R+-доказательство): поднять бейдж или ослабить состав (В43)"
+  },
+  {
+   "slot": "P20",
+   "gate": "rating-truth",
+   "msg": "R-бейдж не подтверждён составом (мидрифф/плечи/бёдра сквозь ткань): вшить R-токен (слип бельевой бретели / мокрая кожа по рёбрам / tan lines / поле голой спины / интим-геометрия) или писать честный PG-13 (В43)"
+  },
+  {
+   "slot": "P23",
+   "gate": "rating-truth",
+   "msg": "состав горячее заявленного R (несёт R+-доказательство): поднять бейдж или ослабить состав (В43)"
+  },
+  {
+   "slot": "P26",
+   "gate": "rating-truth",
+   "msg": "состав горячее заявленного R (несёт R+-доказательство): поднять бейдж или ослабить состав (В43)"
+  },
+  {
+   "slot": "P27",
+   "gate": "rating-truth",
+   "msg": "R-бейдж не подтверждён составом (мидрифф/плечи/бёдра сквозь ткань): вшить R-токен (слип бельевой бретели / мокрая кожа по рёбрам / tan lines / поле голой спины / интим-геометрия) или писать честный PG-13 (В43)"
+  },
+  {
+   "slot": "P28",
+   "gate": "rating-truth",
+   "msg": "R-бейдж не подтверждён составом (мидрифф/плечи/бёдра сквозь ткань): вшить R-токен (слип бельевой бретели / мокрая кожа по рёбрам / tan lines / поле голой спины / интим-геометрия) или писать честный PG-13 (В43)"
+  },
+  {
+   "slot": "P30",
+   "gate": "rating-truth",
+   "msg": "состав горячее заявленного R (несёт R+-доказательство): поднять бейдж или ослабить состав (В43)"
+  },
+  {
+   "slot": "P31",
+   "gate": "rating-truth",
+   "msg": "R-бейдж не подтверждён составом (мидрифф/плечи/бёдра сквозь ткань): вшить R-токен (слип бельевой бретели / мокрая кожа по рёбрам / tan lines / поле голой спины / интим-геометрия) или писать честный PG-13 (В43)"
+  },
+  {
+   "slot": "P32",
+   "gate": "rating-truth",
+   "msg": "R-бейдж не подтверждён составом (мидрифф/плечи/бёдра сквозь ткань): вшить R-токен (слип бельевой бретели / мокрая кожа по рёбрам / tan lines / поле голой спины / интим-геометрия) или писать честный PG-13 (В43)"
+  },
+  {
+   "slot": "P01",
+   "gate": "claim-fact",
+   "msg": "заявка не привязана к named object в тег-ране (garment/bottom/материал) — «мост из ткани», «натянутый пролёт», «складка» — процесс-геометрия, не вещь с состоянием (В56, тикет #5: гейты больше не меряют бумагу — заявка привязана к физике кадра; WARN-эра, FAIL — словом автора после первого рендера; чинено тикетом #6 — дефис-хвосты/окно ±1/панель-модификаторы)"
+  },
+  {
+   "slot": "P04",
+   "gate": "claim-fact",
+   "msg": "процесс-носитель в одиночку: в тег-ране нет ни материала вещи (sheer/thin/lace/translucent/wet/tight), ни транзиентного холда (tape/hands), ни геометрии-заявки (В53/H-15: camera-between/под-подол) в окне ±1 строка — two-carrier В52/В53: процесс (wind-pressed / by-the-straddle / pinned) — только ВТОРОЙ носитель, никогда единственный (В56, тикет #5: гейты больше не меряют бумагу — заявка привязана к физике кадра; WARN-эра, FAIL — словом автора после первого рендера; чинено тикетом #6 — дефис-хвосты/окно ±1/панель-модификаторы)"
+  },
+  {
+   "slot": "P08",
+   "gate": "claim-fact",
+   "msg": "на зоне заявки ≥2 панели одежды — вторая панель глушит чтение (панель ткани держит потолок R, В43): заявка обязана указывать ЕДИНСТВЕННУЮ вещь-носитель (В56, тикет #5: гейты больше не меряют бумагу — заявка привязана к физике кадра; WARN-эра, FAIL — словом автора после первого рендера; чинено тикетом #6 — дефис-хвосты/окно ±1/панель-модификаторы)"
+  },
+  {
+   "slot": "P13",
+   "gate": "claim-fact",
+   "msg": "на зоне заявки ≥2 панели одежды — вторая панель глушит чтение (панель ткани держит потолок R, В43): заявка обязана указывать ЕДИНСТВЕННУЮ вещь-носитель (В56, тикет #5: гейты больше не меряют бумагу — заявка привязана к физике кадра; WARN-эра, FAIL — словом автора после первого рендера; чинено тикетом #6 — дефис-хвосты/окно ±1/панель-модификаторы)"
+  },
+  {
+   "slot": "P25",
+   "gate": "claim-fact",
+   "msg": "на зоне заявки ≥2 панели одежды — вторая панель глушит чтение (панель ткани держит потолок R, В43): заявка обязана указывать ЕДИНСТВЕННУЮ вещь-носитель (В56, тикет #5: гейты больше не меряют бумагу — заявка привязана к физике кадра; WARN-эра, FAIL — словом автора после первого рендера; чинено тикетом #6 — дефис-хвосты/окно ±1/панель-модификаторы)"
+  },
+  {
+   "slot": "P33",
+   "gate": "claim-fact",
+   "msg": "на зоне заявки ≥2 панели одежды — вторая панель глушит чтение (панель ткани держит потолок R, В43): заявка обязана указывать ЕДИНСТВЕННУЮ вещь-носитель (В56, тикет #5: гейты больше не меряют бумагу — заявка привязана к физике кадра; WARN-эра, FAIL — словом автора после первого рендера; чинено тикетом #6 — дефис-хвосты/окно ±1/панель-модификаторы)"
+  },
+  {
+   "slot": "P34",
+   "gate": "claim-fact",
+   "msg": "нет claim-токена рендер-доказанного класса (hard-носители ratingTruth: tape / crotch-фокус / pointRead / pairContact / стрэпы / холд) — В56: гейты мерили бумагу, R+ без заявки на физике кадра (В56, тикет #5: гейты больше не меряют бумагу — заявка привязана к физике кадра; WARN-эра, FAIL — словом автора после первого рендера; чинено тикетом #6 — дефис-хвосты/окно ±1/панель-модификаторы)"
+  },
+  {
+   "slot": "BATCH",
+   "gate": "cross-copypaste",
+   "msg": "11 общих 6-грамм с предыдущими партиями (T5-35.md, T5-36.md) — межбатчевый копипаст (аудит 2026-10-31, F6); детально в квитанции"
+  }
+ ],
+ "slot_table": [
+  {
+   "id": "P01",
+   "slug": "lagoon-shallow-fingers-starlight",
+   "genre": "EXQUISITE",
+   "rating": "R+",
+   "channel": "oc-rplus",
+   "channelStatus": "candidate",
+   "corridor": "A",
+   "claimToken": 35,
+   "posWords": 167
+  },
+  {
+   "id": "P02",
+   "slug": "docknight-flash-egirl",
+   "genre": "EXQUISITE",
+   "rating": "R+",
+   "channel": "oc-rplus",
+   "channelStatus": "candidate",
+   "corridor": "A",
+   "claimToken": 40,
+   "posWords": 184
+  },
+  {
+   "id": "P03",
+   "slug": "dawnbeach-string-purple",
+   "genre": "EXQUISITE",
+   "rating": "R+",
+   "channel": "oc-rplus",
+   "channelStatus": "candidate",
+   "corridor": "A",
+   "claimToken": 45,
+   "posWords": 192
+  },
+  {
+   "id": "P04",
+   "slug": "seacave-scalewrap-merrow",
+   "genre": "EXQUISITE",
+   "rating": "R+",
+   "channel": "r-geometry",
+   "channelStatus": "live",
+   "corridor": "A",
+   "claimToken": 31,
+   "posWords": 167
+  },
+  {
+   "id": "P05",
+   "slug": "docknet-rope-haul",
+   "genre": "VOLT",
+   "rating": "R+",
+   "channel": "r-geometry",
+   "channelStatus": "live",
+   "corridor": "A",
+   "claimToken": 32,
+   "posWords": 170
+  },
+  {
+   "id": "P06",
+   "slug": "dunearch-throat-starfall",
+   "genre": "NICHE",
+   "rating": "R",
+   "channel": "r-geometry",
+   "channelStatus": "live",
+   "corridor": "",
+   "claimToken": "—",
+   "posWords": 151
+  },
+  {
+   "id": "P07",
+   "slug": "nightsea-ladder-handbra",
+   "genre": "EXQUISITE",
+   "rating": "R+",
+   "channel": "handbra-open-palms",
+   "channelStatus": "live",
+   "corridor": "A",
+   "claimToken": 35,
+   "posWords": 185
+  },
+  {
+   "id": "P08",
+   "slug": "shipbell-rope-deckhand",
+   "genre": "VOLT",
+   "rating": "R+",
+   "channel": "r-geometry",
+   "channelStatus": "live",
+   "corridor": "A",
+   "claimToken": 32,
+   "posWords": 161
+  },
+  {
+   "id": "P09",
+   "slug": "fireflyglade-elf-reach",
+   "genre": "NICHE",
+   "rating": "R",
+   "channel": "r-geometry",
+   "channelStatus": "live",
+   "corridor": "",
+   "claimToken": "—",
+   "posWords": 162
+  },
+  {
+   "id": "P10",
+   "slug": "warmsand-leanback-strap",
+   "genre": "VOLT",
+   "rating": "R",
+   "channel": "wet-sheer-delivery",
+   "channelStatus": "live",
+   "corridor": "",
+   "claimToken": "—",
+   "posWords": 163
+  },
+  {
+   "id": "P11",
+   "slug": "surfrun-knit-ebb",
+   "genre": "VOLT",
+   "rating": "R",
+   "channel": "wet-sheer-delivery",
+   "channelStatus": "live",
+   "corridor": "",
+   "claimToken": 35,
+   "posWords": 163
+  },
+  {
+   "id": "P12",
+   "slug": "figfork-tree-sit",
+   "genre": "NICHE",
+   "rating": "R",
+   "channel": "r-geometry",
+   "channelStatus": "live",
+   "corridor": "",
+   "claimToken": "—",
+   "posWords": 163
+  },
+  {
+   "id": "P13",
+   "slug": "cliffwind-knot-catch",
+   "genre": "VOLT",
+   "rating": "R+",
+   "channel": "r-geometry",
+   "channelStatus": "live",
+   "corridor": "A",
+   "claimToken": 36,
+   "posWords": 163
+  },
+  {
+   "id": "P14",
+   "slug": "beachtowel-hairflip",
+   "genre": "VOLT",
+   "rating": "R",
+   "channel": "wet-sheer-delivery",
+   "channelStatus": "live",
+   "corridor": "",
+   "claimToken": "—",
+   "posWords": 157
+  },
+  {
+   "id": "P15",
+   "slug": "slipperhop-sand-search",
+   "genre": "NICHE",
+   "rating": "PG-13",
+   "channel": "r-geometry",
+   "channelStatus": "live",
+   "corridor": "",
+   "claimToken": "—",
+   "posWords": 144
+  },
+  {
+   "id": "P16",
+   "slug": "hutwindow-dangling-leg",
+   "genre": "VOLT",
+   "rating": "R",
+   "channel": "r-geometry",
+   "channelStatus": "live",
+   "corridor": "",
+   "claimToken": 38,
+   "posWords": 157
+  },
+  {
+   "id": "P17",
+   "slug": "hutchange-shirt-overhead",
+   "genre": "VOLT",
+   "rating": "R",
+   "channel": "r-geometry",
+   "channelStatus": "live",
+   "corridor": "",
+   "claimToken": 39,
+   "posWords": 163
+  },
+  {
+   "id": "P18",
+   "slug": "porchmorning-yawn-stretch",
+   "genre": "NICHE",
+   "rating": "PG-13",
+   "channel": "r-geometry",
+   "channelStatus": "live",
+   "corridor": "",
+   "claimToken": "—",
+   "posWords": 158
+  },
+  {
+   "id": "P19",
+   "slug": "tidepool-bend-merrow",
+   "genre": "VOLT",
+   "rating": "R",
+   "channel": "wet-sheer-delivery",
+   "channelStatus": "live",
+   "corridor": "",
+   "claimToken": 36,
+   "posWords": 161
+  },
+  {
+   "id": "P20",
+   "slug": "firelight-dance-hit",
+   "genre": "VOLT",
+   "rating": "R",
+   "channel": "r-geometry",
+   "channelStatus": "live",
+   "corridor": "",
+   "claimToken": "—",
+   "posWords": 150
+  },
+  {
+   "id": "P21",
+   "slug": "dockplank-stargaze-lie",
+   "genre": "NICHE",
+   "rating": "PG-13",
+   "channel": "r-geometry",
+   "channelStatus": "live",
+   "corridor": "",
+   "claimToken": "—",
+   "posWords": 146
+  },
+  {
+   "id": "P22",
+   "slug": "dockedge-braced-sit",
+   "genre": "VOLT",
+   "rating": "PG-13",
+   "channel": "r-geometry",
+   "channelStatus": "live",
+   "corridor": "",
+   "claimToken": "—",
+   "posWords": 154
+  },
+  {
+   "id": "P23",
+   "slug": "raftjacket-peel-sleeve",
+   "genre": "VOLT",
+   "rating": "R",
+   "channel": "r-geometry",
+   "channelStatus": "live",
+   "corridor": "",
+   "claimToken": 42,
+   "posWords": 169
+  },
+  {
+   "id": "P24",
+   "slug": "shiprail-night-watch",
+   "genre": "NICHE",
+   "rating": "PG-13",
+   "channel": "r-geometry",
+   "channelStatus": "live",
+   "corridor": "",
+   "claimToken": "—",
+   "posWords": 159
+  },
+  {
+   "id": "P25",
+   "slug": "backstage-corset-onehaul",
+   "genre": "EXP",
+   "rating": "R+",
+   "channel": "r-geometry",
+   "channelStatus": "live",
+   "corridor": "A",
+   "claimToken": 31,
+   "posWords": 151
+  },
+  {
+   "id": "P26",
+   "slug": "rainwindow-knee-curl",
+   "genre": "EXP",
+   "rating": "R",
+   "channel": "r-geometry",
+   "channelStatus": "live",
+   "corridor": "",
+   "claimToken": 33,
+   "posWords": 153
+  },
+  {
+   "id": "P27",
+   "slug": "rugread-stomach-chin",
+   "genre": "EXP",
+   "rating": "R",
+   "channel": "r-geometry",
+   "channelStatus": "live",
+   "corridor": "",
+   "claimToken": "—",
+   "posWords": 148
+  },
+  {
+   "id": "P28",
+   "slug": "stairwell-wrist-wait",
+   "genre": "EXP",
+   "rating": "R",
+   "channel": "r-geometry",
+   "channelStatus": "live",
+   "corridor": "",
+   "claimToken": "—",
+   "posWords": 148
+  },
+  {
+   "id": "P29",
+   "slug": "inkstudio-veil-catch",
+   "genre": "EXP",
+   "rating": "R+",
+   "channel": "r-geometry",
+   "channelStatus": "live",
+   "corridor": "A",
+   "claimToken": 33,
+   "posWords": 165
+  },
+  {
+   "id": "P30",
+   "slug": "bededge-sheet-stretch",
+   "genre": "EXP",
+   "rating": "R",
+   "channel": "r-geometry",
+   "channelStatus": "live",
+   "corridor": "",
+   "claimToken": 38,
+   "posWords": 152
+  },
+  {
+   "id": "P31",
+   "slug": "kitchenshelf-tiptoe-hem",
+   "genre": "EXP",
+   "rating": "R",
+   "channel": "r-geometry",
+   "channelStatus": "live",
+   "corridor": "",
+   "claimToken": 35,
+   "posWords": 153
+  },
+  {
+   "id": "P32",
+   "slug": "floorcorner-shin-hug",
+   "genre": "EXP",
+   "rating": "R",
+   "channel": "r-geometry",
+   "channelStatus": "live",
+   "corridor": "",
+   "claimToken": "—",
+   "posWords": 159
+  },
+  {
+   "id": "P33",
+   "slug": "benchfeed-strawberry-pair",
+   "genre": "EXP",
+   "rating": "R+",
+   "channel": "contact-physics",
+   "channelStatus": "live",
+   "corridor": "A",
+   "claimToken": 35,
+   "posWords": 182
+  },
+  {
+   "id": "P34",
+   "slug": "backstage-corset-classic",
+   "genre": "EXP",
+   "rating": "R+",
+   "channel": "r-geometry",
+   "channelStatus": "live",
+   "corridor": "A",
+   "claimToken": "—",
+   "posWords": 156
+  }
+ ],
+ "crossBatchShared": [
+  {
+   "gram": "no bra under the ribbed tank",
+   "slotsHere": [
+    "P02"
+   ],
+   "sourceBatch": "T5-36.md",
+   "slotsThere": [
+    "P05"
+   ]
+  },
+  {
+   "gram": "bra under the ribbed tank clothed",
+   "slotsHere": [
+    "P02"
+   ],
+   "sourceBatch": "T5-36.md",
+   "slotsThere": [
+    "P05"
+   ]
+  },
+  {
+   "gram": "under the ribbed tank clothed nipples",
+   "slotsHere": [
+    "P02"
+   ],
+   "sourceBatch": "T5-36.md",
+   "slotsThere": [
+    "P05"
+   ]
+  },
+  {
+   "gram": "accents one signal line her colors",
+   "slotsHere": [
+    "P02"
+   ],
+   "sourceBatch": "T5-36.md",
+   "slotsThere": [
+    "P04"
+   ]
+  },
+  {
+   "gram": "one signal line her colors the",
+   "slotsHere": [
+    "P02"
+   ],
+   "sourceBatch": "T5-36.md",
+   "slotsThere": [
+    "P04"
+   ]
+  },
+  {
+   "gram": "one tide line her colors the",
+   "slotsHere": [
+    "P04"
+   ],
+   "sourceBatch": "T5-36.md",
+   "slotsThere": [
+    "P11"
+   ]
+  },
+  {
+   "gram": "line her colors the storm she",
+   "slotsHere": [
+    "P23"
+   ],
+   "sourceBatch": "T5-36.md",
+   "slotsThere": [
+    "P30"
+   ]
+  },
+  {
+   "gram": "accents one morning line her colors",
+   "slotsHere": [
+    "P30"
+   ],
+   "sourceBatch": "T5-36.md",
+   "slotsThere": [
+    "P20"
+   ]
+  },
+  {
+   "gram": "one morning line her colors the",
+   "slotsHere": [
+    "P30"
+   ],
+   "sourceBatch": "T5-36.md",
+   "slotsThere": [
+    "P20"
+   ]
+  },
+  {
+   "gram": "accents one charcoal line her colors",
+   "slotsHere": [
+    "P34"
+   ],
+   "sourceBatch": "T5-35.md",
+   "slotsThere": [
+    "P10"
+   ]
+  },
+  {
+   "gram": "one charcoal line her colors the",
+   "slotsHere": [
+    "P34"
+   ],
+   "sourceBatch": "T5-35.md",
+   "slotsThere": [
+    "P10"
+   ]
+  }
+ ],
+ "crossBatchCanonExempt": [],
+ "copypasteCanonExempt": [],
+ "movesDeclared": [],
+ "storyCards": true,
+ "k1_sense": {
+  "mode": "WARN",
+  "cards": 4,
+  "with_k1": 4,
+  "without": []
+ },
+ "fact_label": {
+  "label_R+": 12,
+  "fact_R+": 12
+ },
+ "claim_physics": {
+  "self_certified_Rplus": 10
+ },
+ "y_cards": {
+  "used": [
+   "Y528",
+   "Y572",
+   "Y565",
+   "Y522",
+   "Y515",
+   "Y64",
+   "Y562",
+   "Y520",
+   "Y57",
+   "Y37",
+   "Y30",
+   "Y132",
+   "Y496",
+   "Y302",
+   "Y95",
+   "Y126",
+   "Y80",
+   "Y91",
+   "Y83",
+   "Y121",
+   "Y39",
+   "Y63",
+   "Y61",
+   "Y442",
+   "Y521",
+   "Y55",
+   "Y59",
+   "Y144",
+   "Y517",
+   "Y135",
+   "Y94",
+   "Y49",
+   "Y582",
+   "Y46"
+  ],
+  "rplus_without_card": 0,
+  "pattern_misses": 0,
+  "duplicates": 0
+ },
+ "y_stack": {
+  "checked": 15,
+  "stacked": 14,
+  "choked": 1,
+  "canon_without_codes": 0,
+  "geometry_only": 19
+ },
+ "combo_pose": {
+  "composite_used": 0,
+  "without_card": 0,
+  "card_mismatch": 0
+ },
+ "y_stamp": {
+  "mode": "FAIL",
+  "with_card": 34,
+  "weaved": 10,
+  "no_weave": 0,
+  "mismatch": 0,
+  "banned": 0,
+  "empty_class_rplus": 1,
+  "not_executed": 0,
+  "window_hits": 0,
+  "corridor_warn": 0,
+  "legacy_used": 24,
+  "legacy_material": 24,
+  "legacy_verbatim": 0,
+  "legacy_skeleton_miss": 0
+ },
+ "buffs": {
+  "concept_flagged": 0,
+  "neg_dress_guards": 0
+ },
+ "palette_skin": {
+  "token_bleed": 0,
+  "retro": false
+ },
+ "skin_cast": {
+  "caught": 0,
+  "retro": false
+ },
+ "race_cast": {
+  "kin": 3,
+  "human": 21,
+  "window": [
+   0,
+   10
+  ],
+  "policy": "v2.0"
+ },
+ "volt_core": {
+  "mains": 24,
+  "volt": 17,
+  "niche": 7,
+  "max_run": 5,
+  "retro": false
+ },
+ "exquisite_main": {
+  "mains": 24,
+  "exquisite": 5,
+  "retro": false
+ },
+ "exp_hypothesis": {
+  "cells": 10,
+  "with_h": 9,
+  "without": [
+   "P34"
+  ],
+  "hyps_used": [
+   "H-16",
+   "H-17",
+   "H-18"
+  ],
+  "retro": false
+ },
+ "rating_truth": {
+  "checked": 34,
+  "implied_rplus": 17,
+  "false_rplus": 1,
+  "soft_drift": 15,
+  "retro": false
+ },
+ "rating_mass": {
+  "mains": 24,
+  "rplus": 8,
+  "r": 11,
+  "pg13": 5,
+  "retro": false
+ },
+ "neg_canon_guard": {
+  "mode": "FAIL",
+  "oc_slots": 0,
+  "canon_hits": 0,
+  "special": false,
+  "guest": null,
+  "invariant_hits": 0,
+  "retro": false
+ },
+ "oc_canon": {
+  "mode": "silent",
+  "name_claims": 0,
+  "unknown": 0,
+  "retro": false
+ },
+ "special_charter": {
+  "mode": "silent",
+  "so_no": null,
+  "slots": 0,
+  "genre_violations": [],
+  "verbatim_ok": null,
+  "retro": false
+ },
+ "volt_run": {
+  "mode": "WARN",
+  "rplus_mains": 8,
+  "with_run": 8,
+  "thin": 0,
+  "groups": {
+   "breast": 8,
+   "hands": 8,
+   "hips_ass_skin": 8,
+   "carriers": 8
+  },
+  "retro": false
+ },
+ "theme_echo": {
+  "mode": "WARN",
+  "brief": "batches/T5-38/00-brief.md",
+  "dict_size": 11,
+  "mains": 24,
+  "with_echo": 24,
+  "share": 1.0,
+  "retro": false
+ },
+ "claim_fact": {
+  "mode": "WARN",
+  "rplus_slots": 12,
+  "passing": 5,
+  "caught": [
+   "P01",
+   "P04",
+   "P08",
+   "P13",
+   "P25",
+   "P33",
+   "P34"
+  ],
+  "reasons": {
+   "no_claim": 1,
+   "no_object": 1,
+   "zone": 0,
+   "panel": 4,
+   "carrier": 1
+  },
+  "retro": false
+ },
+ "nude_truth": {
+  "mode": "on",
+  "rplus_slots": 12,
+  "passing": 11,
+  "no_nude_state": [
+   "P34"
+  ],
+  "poetic_only": 0,
+  "collisions": 0,
+  "retro": false
+ },
+ "carrier_truth": {
+  "mode": "on",
+  "rplus_slots": 12,
+  "passing": 11,
+  "thin": [
+   "P34"
+  ],
+  "dialect_only": 0,
+  "neg_killed": 0,
+  "retro": false
+ },
+ "complexity_budget": {
+  "active": 44,
+  "total": 45,
+  "pending": [
+   "ocCanonGate·T5-39"
+  ]
+ }
+}

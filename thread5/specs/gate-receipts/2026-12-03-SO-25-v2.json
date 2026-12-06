@@ -1,0 +1,222 @@
+{
+ "tool": "tools/gates.py (specs/gates.json v1.35.0)",
+ "batch": "special/SO-25.md",
+ "sha256": "ebbe834283e5613a1fdc908be6326fbbdff24bddac370e82d3d641d6194fa5f6",
+ "utc": "2026-12-02T22:44:33+00:00",
+ "verdict": "PASS",
+ "slots": 1,
+ "fails": [],
+ "warns": [
+  {
+   "slot": "P01",
+   "gate": "registry",
+   "msg": "носитель CR-S33 не в реестре specs/carriers.json — опечатка кода? (аудит 2026-10-31, F4)"
+  },
+  {
+   "slot": "P01",
+   "gate": "combo-pose",
+   "msg": "составная поза PL273 (A2 поднимает-одежду) (карта Y281) — в шапке слота нет Y-card: сборка мимо комбо-доктрины (акт 1)"
+  }
+ ],
+ "slot_table": [
+  {
+   "id": "P01",
+   "slug": "ana-ledger-note",
+   "genre": "EXQUISITE",
+   "rating": "PG-13",
+   "channel": "",
+   "channelStatus": "",
+   "corridor": "",
+   "claimToken": "—",
+   "posWords": 233
+  }
+ ],
+ "crossBatchShared": [],
+ "crossBatchCanonExempt": [],
+ "copypasteCanonExempt": [],
+ "movesDeclared": null,
+ "storyCards": true,
+ "k1_sense": {
+  "mode": "WARN",
+  "cards": 0,
+  "with_k1": 0,
+  "without": []
+ },
+ "fact_label": {
+  "label_R+": 0,
+  "fact_R+": 0
+ },
+ "claim_physics": {
+  "self_certified_Rplus": 0
+ },
+ "y_cards": {
+  "used": [],
+  "rplus_without_card": 0,
+  "pattern_misses": 0,
+  "duplicates": 0
+ },
+ "y_stack": {
+  "checked": 0,
+  "stacked": 0,
+  "choked": 0,
+  "canon_without_codes": 0,
+  "geometry_only": 0
+ },
+ "combo_pose": {
+  "composite_used": 1,
+  "without_card": 1,
+  "card_mismatch": 0
+ },
+ "y_stamp": {
+  "mode": "FAIL",
+  "with_card": 0,
+  "weaved": 0,
+  "no_weave": 0,
+  "mismatch": 0,
+  "banned": 0,
+  "empty_class_rplus": 0,
+  "not_executed": 0,
+  "window_hits": 0,
+  "corridor_warn": 0,
+  "legacy_used": 0,
+  "legacy_material": 0,
+  "legacy_verbatim": 0,
+  "legacy_skeleton_miss": 0
+ },
+ "buffs": {
+  "concept_flagged": 0,
+  "neg_dress_guards": 0
+ },
+ "palette_skin": {
+  "token_bleed": 0,
+  "retro": false
+ },
+ "skin_cast": {
+  "caught": 0,
+  "retro": false
+ },
+ "race_cast": {
+  "kin": 0,
+  "human": 0,
+  "window": [
+   0,
+   10
+  ],
+  "policy": "v2.0"
+ },
+ "volt_core": {
+  "mains": 0,
+  "volt": 0,
+  "niche": 0,
+  "max_run": 0,
+  "retro": false
+ },
+ "exquisite_main": {
+  "mains": 0,
+  "exquisite": 1,
+  "retro": false
+ },
+ "exp_hypothesis": {
+  "cells": 0,
+  "with_h": 0,
+  "without": [],
+  "hyps_used": [],
+  "retro": false
+ },
+ "rating_truth": {
+  "checked": 1,
+  "implied_rplus": 0,
+  "false_rplus": 0,
+  "soft_drift": 0,
+  "retro": false
+ },
+ "rating_mass": {
+  "mains": 0,
+  "rplus": 0,
+  "r": 0,
+  "pg13": 0,
+  "retro": false
+ },
+ "neg_canon_guard": {
+  "mode": "FAIL",
+  "oc_slots": 1,
+  "canon_hits": 0,
+  "special": true,
+  "guest": null,
+  "invariant_hits": 0,
+  "retro": false
+ },
+ "oc_canon": {
+  "mode": "FAIL",
+  "name_claims": 1,
+  "unknown": 0,
+  "retro": false
+ },
+ "special_charter": {
+  "mode": "on",
+  "so_no": 25,
+  "slots": 1,
+  "genre_violations": [],
+  "verbatim_ok": true,
+  "retro": false
+ },
+ "volt_run": {
+  "mode": "WARN",
+  "rplus_mains": 0,
+  "with_run": 0,
+  "thin": 0,
+  "groups": {
+   "breast": 0,
+   "hands": 0,
+   "hips_ass_skin": 0,
+   "carriers": 0
+  },
+  "retro": false
+ },
+ "theme_echo": {
+  "mode": "silent",
+  "brief": null,
+  "dict_size": 0,
+  "mains": 0,
+  "with_echo": 0,
+  "share": null,
+  "retro": false
+ },
+ "claim_fact": {
+  "mode": "WARN",
+  "rplus_slots": 0,
+  "passing": 0,
+  "caught": [],
+  "reasons": {
+   "no_claim": 0,
+   "no_object": 0,
+   "zone": 0,
+   "panel": 0,
+   "carrier": 0
+  },
+  "retro": false
+ },
+ "nude_truth": {
+  "mode": "on",
+  "rplus_slots": 0,
+  "passing": 0,
+  "no_nude_state": [],
+  "poetic_only": 0,
+  "collisions": 0,
+  "retro": false
+ },
+ "carrier_truth": {
+  "mode": "on",
+  "rplus_slots": 0,
+  "passing": 0,
+  "thin": [],
+  "dialect_only": 0,
+  "neg_killed": 0,
+  "retro": false
+ },
+ "complexity_budget": {
+  "active": 45,
+  "total": 45,
+  "pending": []
+ }
+}

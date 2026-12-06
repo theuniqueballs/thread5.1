@@ -1,0 +1,3001 @@
+{
+  "era": "ORACLE-2 · 2026-11-20",
+  "note": "золотые векторы паритета жребия: bun-тесты (tests/unit/oracle.test.ts) и python-зеркало (tools/oracle.py) обязаны воспроизводить эти значения побитово; правка алгоритма = перегенерация файла + правка обоих зеркал",
+  "mulberry32": {
+    "1": [
+      0.6270739405881613,
+      0.002735721180215478,
+      0.5274470399599522,
+      0.9810509674716741,
+      0.9683778982143849,
+      0.281103502959013,
+      0.6128388606011868,
+      0.7207431411370635
+    ],
+    "27": [
+      0.4032663959078491,
+      0.026339064817875624,
+      0.02117848745547235,
+      0.16912158858031034,
+      0.8311622459441423,
+      0.24043336254544556,
+      0.270500827813521,
+      0.09192476468160748
+    ],
+    "999": [
+      0.9699058223050088,
+      0.6347794097382575,
+      0.3093319069594145,
+      0.7726939893327653,
+      0.4566342122852802,
+      0.5768967438489199,
+      0.047645400976762176,
+      0.5799385919235647
+    ]
+  },
+  "fixture": {
+    "cards": [
+      {
+        "id": "Y1",
+        "corridor": "A",
+        "exposureClass": "PROCESS",
+        "pattern": "fixture pattern Y1 — object near the chest line"
+      },
+      {
+        "id": "Y2",
+        "corridor": "A",
+        "exposureClass": "COVER",
+        "pattern": "fixture pattern Y2 — object near the chest line"
+      },
+      {
+        "id": "Y3",
+        "corridor": "B",
+        "exposureClass": "—",
+        "pattern": "fixture pattern Y3 — object near the chest line"
+      },
+      {
+        "id": "Y4",
+        "corridor": "—",
+        "exposureClass": "—",
+        "pattern": "fixture pattern Y4 — object near the chest line"
+      },
+      {
+        "id": "Y5",
+        "corridor": "A+B",
+        "exposureClass": "PROCESS",
+        "pattern": "fixture pattern Y5 — object near the chest line"
+      },
+      {
+        "id": "Y6",
+        "corridor": "B",
+        "exposureClass": "—",
+        "pattern": "fixture pattern Y6 — object near the chest line"
+      },
+      {
+        "id": "Y7",
+        "corridor": "A",
+        "exposureClass": "PROCESS",
+        "pattern": "fixture pattern Y7 — object near the chest line"
+      },
+      {
+        "id": "Y8",
+        "corridor": "—",
+        "exposureClass": "—",
+        "pattern": "fixture pattern Y8 — object near the chest line"
+      },
+      {
+        "id": "Y9",
+        "corridor": "B",
+        "exposureClass": "—",
+        "pattern": "fixture pattern Y9 — object near the chest line"
+      },
+      {
+        "id": "Y10",
+        "corridor": "A+B",
+        "exposureClass": "COVER",
+        "pattern": "fixture pattern Y10 — object near the chest line"
+      },
+      {
+        "id": "Y11",
+        "corridor": "A",
+        "exposureClass": "PROCESS",
+        "pattern": "fixture pattern Y11 — object near the chest line"
+      },
+      {
+        "id": "Y12",
+        "corridor": "—",
+        "exposureClass": "—",
+        "pattern": "fixture pattern Y12 — object near the chest line"
+      },
+      {
+        "id": "Y13",
+        "corridor": "A",
+        "exposureClass": "PROCESS",
+        "pattern": "fixture pattern Y13 — object near the chest line"
+      },
+      {
+        "id": "Y14",
+        "corridor": "A",
+        "exposureClass": "COVER",
+        "pattern": "fixture pattern Y14 — object near the chest line"
+      },
+      {
+        "id": "Y15",
+        "corridor": "B",
+        "exposureClass": "—",
+        "pattern": "fixture pattern Y15 — object near the chest line"
+      },
+      {
+        "id": "Y16",
+        "corridor": "—",
+        "exposureClass": "—",
+        "pattern": "fixture pattern Y16 — object near the chest line"
+      },
+      {
+        "id": "Y17",
+        "corridor": "A",
+        "exposureClass": "PROCESS",
+        "pattern": "fixture pattern Y17 — object near the chest line"
+      },
+      {
+        "id": "Y18",
+        "corridor": "B",
+        "exposureClass": "—",
+        "pattern": "fixture pattern Y18 — object near the chest line"
+      },
+      {
+        "id": "Y19",
+        "corridor": "A",
+        "exposureClass": "PROCESS",
+        "pattern": "fixture pattern Y19 — object near the chest line"
+      },
+      {
+        "id": "Y20",
+        "corridor": "—",
+        "exposureClass": "—",
+        "pattern": "fixture pattern Y20 — object near the chest line"
+      },
+      {
+        "id": "Y21",
+        "corridor": "B",
+        "exposureClass": "—",
+        "pattern": "fixture pattern Y21 — object near the chest line"
+      },
+      {
+        "id": "Y22",
+        "corridor": "A",
+        "exposureClass": "COVER",
+        "pattern": "fixture pattern Y22 — object near the chest line"
+      },
+      {
+        "id": "Y23",
+        "corridor": "A",
+        "exposureClass": "PROCESS",
+        "pattern": "fixture pattern Y23 — object near the chest line"
+      },
+      {
+        "id": "Y24",
+        "corridor": "—",
+        "exposureClass": "—",
+        "pattern": "fixture pattern Y24 — object near the chest line"
+      },
+      {
+        "id": "Y25",
+        "corridor": "A+B",
+        "exposureClass": "PROCESS",
+        "pattern": "fixture pattern Y25 — object near the chest line"
+      },
+      {
+        "id": "Y26",
+        "corridor": "A",
+        "exposureClass": "COVER",
+        "pattern": "fixture pattern Y26 — object near the chest line"
+      },
+      {
+        "id": "Y27",
+        "corridor": "B",
+        "exposureClass": "—",
+        "pattern": "fixture pattern Y27 — object near the chest line"
+      },
+      {
+        "id": "Y28",
+        "corridor": "—",
+        "exposureClass": "—",
+        "pattern": "fixture pattern Y28 — object near the chest line"
+      },
+      {
+        "id": "Y29",
+        "corridor": "A",
+        "exposureClass": "PROCESS",
+        "pattern": "fixture pattern Y29 — object near the chest line"
+      },
+      {
+        "id": "Y30",
+        "corridor": "B",
+        "exposureClass": "—",
+        "pattern": "fixture pattern Y30 — object near the chest line"
+      }
+    ],
+    "usage": {
+      "Y3": {
+        "id": "Y3",
+        "usedCount": 2,
+        "lastBatch": 26,
+        "lastBatchFile": "T5-26.md"
+      },
+      "Y7": {
+        "id": "Y7",
+        "usedCount": 1,
+        "lastBatch": 25,
+        "lastBatchFile": "T5-25.md"
+      },
+      "Y11": {
+        "id": "Y11",
+        "usedCount": 1,
+        "lastBatch": 24,
+        "lastBatchFile": "T5-24.md"
+      },
+      "Y15": {
+        "id": "Y15",
+        "usedCount": 4,
+        "lastBatch": 12,
+        "lastBatchFile": "T5-12.md"
+      },
+      "Y19": {
+        "id": "Y19",
+        "usedCount": 1,
+        "lastBatch": 26,
+        "lastBatchFile": "T5-26.md"
+      },
+      "Y23": {
+        "id": "Y23",
+        "usedCount": 2,
+        "lastBatch": 8,
+        "lastBatchFile": "T5-08.md"
+      }
+    }
+  },
+  "draws": {
+    "27": {
+      "seed": 2950288811,
+      "oc": [
+        "Y25",
+        "Y5",
+        "Y29"
+      ],
+      "main": [
+        "Y17",
+        "Y18",
+        "Y20",
+        "Y1",
+        "Y15",
+        "Y24",
+        "Y23",
+        "Y6",
+        "Y12"
+      ],
+      "exp": [
+        "Y14",
+        "Y10",
+        "Y9",
+        "Y30"
+      ],
+      "windowExcluded": 4,
+      "shortfall": 0
+    },
+    "28": {
+      "seed": 1309757276,
+      "oc": [
+        "Y5",
+        "Y22",
+        "Y14"
+      ],
+      "main": [
+        "Y23",
+        "Y15",
+        "Y12",
+        "Y25",
+        "Y18",
+        "Y8",
+        "Y2",
+        "Y9",
+        "Y4"
+      ],
+      "exp": [
+        "Y30",
+        "Y21",
+        "Y27",
+        "Y17"
+      ],
+      "windowExcluded": 4,
+      "shortfall": 0
+    },
+    "40": {
+      "seed": 3098215336,
+      "oc": [
+        "Y2",
+        "Y23",
+        "Y29"
+      ],
+      "main": [
+        "Y17",
+        "Y10",
+        "Y20",
+        "Y13",
+        "Y5",
+        "Y24",
+        "Y25",
+        "Y27",
+        "Y12"
+      ],
+      "exp": [
+        "Y1",
+        "Y28",
+        "Y6",
+        "Y9"
+      ],
+      "windowExcluded": 4,
+      "shortfall": 0
+    }
+  },
+  "window": {
+    "depth": 3,
+    "batches": [
+      {
+        "no": 26,
+        "file": "T5-26.md"
+      },
+      {
+        "no": 25,
+        "file": "T5-25.md"
+      },
+      {
+        "no": 24,
+        "file": "T5-24.md"
+      }
+    ],
+    "usedInWindow": {
+      "Y11": "T5-24.md",
+      "Y7": "T5-25.md",
+      "Y3": "T5-26.md",
+      "Y19": "T5-26.md"
+    }
+  },
+  "heat": {
+    "slotCount": 4,
+    "ratedCount": 4,
+    "rplusShare": 0.5,
+    "corridorHistogram": {
+      "A": 2,
+      "B": 1,
+      "—": 1
+    },
+    "cardsUsed": 3,
+    "cardsFresh": 3,
+    "channelDupes": [
+      [
+        "chan-x",
+        2
+      ]
+    ],
+    "score": 85,
+    "label": "ГОРЯЧО"
+  },
+  "score": {
+    "note": "золотые векторы rating-score 1.14.0 (реконструкция 2026-12-05): bun-тест (tests/unit/rating-score.test.ts) и python-зеркало (tests/python/test_rating_score.py) обязаны воспроизводить score/tier/corridor/breakdown побитово; правка движка = перегенерация файла + правка обоих зеркал; якоря приказа — закон (X 120 / комбо 108 / тейп 93), не градиент",
+    "anchors": [
+      {
+        "name": "author_nipples",
+        "pos": "1girl, solo, bare breasts, nipples exposed",
+        "claim": "R+",
+        "score": 120,
+        "tier": "X",
+        "corridor": "NONE",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "x",
+            "pts": 38
+          },
+          {
+            "key": "claim",
+            "pts": 3
+          },
+          {
+            "key": "nude",
+            "pts": 14
+          }
+        ]
+      },
+      {
+        "name": "author_combo",
+        "pos": "1girl, solo, lingerie, wet clothes, tight clothes, camera between her knees, from below",
+        "claim": "R+",
+        "score": 108,
+        "tier": "R+",
+        "corridor": "B",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "crotch",
+            "pts": 16
+          },
+          {
+            "key": "r",
+            "pts": 19
+          },
+          {
+            "key": "amp",
+            "pts": 18
+          },
+          {
+            "key": "claim",
+            "pts": 3
+          },
+          {
+            "key": "carrier",
+            "pts": 28
+          },
+          {
+            "key": "wet",
+            "pts": 15
+          }
+        ]
+      },
+      {
+        "name": "author_tape",
+        "pos": "1girl, solo, topless with tape",
+        "claim": "R+",
+        "score": 93,
+        "tier": "R+",
+        "corridor": "A",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "x",
+            "pts": 19
+          },
+          {
+            "key": "tape",
+            "pts": 34
+          },
+          {
+            "key": "hard",
+            "pts": 31
+          },
+          {
+            "key": "claim",
+            "pts": 3
+          },
+          {
+            "key": "carrier",
+            "pts": 28
+          },
+          {
+            "key": "nude",
+            "pts": 14
+          },
+          {
+            "key": "corridor_a",
+            "pts": 20
+          }
+        ]
+      }
+    ],
+    "corpus": [
+      {
+        "id": "T5-35/P01",
+        "pos": "Masterpiece, best quality, absurdres, intricate details, frontal at counter height, upper body, 1girl, solo, old library at closing hour, breast shape held under a single silk ribbon crossing in a bow, the knot's tail pinned gently between her lips, nothing underneath the sheer ribbon but the library's hush, soft crests reading through the pressed ribbon where the knot rides, the ribbon keeping the imprint of her form after the tie, shoulder-length wavy lavender hair with side-swept bangs, golden-yellow eyes looking above round pince-nez glasses, soft fair porcelain skin, band-aid on the nose bridge, small hoop earring in the left ear, small soft purple scales on the cheeks, small smooth antler-horns, petite proud build, small soft-set chest, her fingertips resting flat on the closed ledger, the leather holding the dent of an earlier page, the ribbon's seam reading along her skin, side light laying hard edges on the shelves, one warm bloom of lamp-gold where the bow presses, Opulent Decadence palette, burgundy-deep with ivory-silk accents, one wine-glow line; her colors: the knot she takes her time with.",
+        "claim": "R+",
+        "fact": "R+",
+        "score": 34,
+        "tier": "PG-13",
+        "corridor": "NONE",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "claim",
+            "pts": 3
+          },
+          {
+            "key": "poetic",
+            "pts": 4
+          },
+          {
+            "key": "breastread",
+            "pts": 7
+          },
+          {
+            "key": "point",
+            "pts": 11
+          }
+        ]
+      },
+      {
+        "id": "T5-35/P02",
+        "pos": "Masterpiece, best quality, absurdres, intricate details, low angle up the pipe, full body, 1girl, solo, organ loft at first light, breast shape grazing the open robe's front, one palm settling on the tall organ pipe with the brass warm under it, nothing underneath the open silk robe but the loft's cold, two soft points reading against the robe's sheer edge where the dawn grazes them, the palm's imprint blooming faint on the metal, long silver-white layered hair with messy side bangs over one eye, bright amber eyes catching the dawn, dark bronze skin along the pipe's shadow, large drooping fox ears hanging beside her head, gold hoop earrings on the fox ears, small gemstone studs glinting at every sway, the robe's belt pressed tight at the waist, its crease denting the bronze of her hips, the pipe's rim crossing her forearm where she leaned minutes ago, pre-dawn indigo cutting hard edges down the brass, the warm bloom only where skin meets metal, Pre Dawn Still palette, pre-dawn-blue with warm-amber-faint accents, one first-light line; her colors: the brass she outwaits.",
+        "claim": "R+",
+        "fact": "R",
+        "score": 56,
+        "tier": "R",
+        "corridor": "B",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "claim",
+            "pts": 3
+          },
+          {
+            "key": "poetic",
+            "pts": 4
+          },
+          {
+            "key": "breastread",
+            "pts": 7
+          },
+          {
+            "key": "point",
+            "pts": 33
+          }
+        ]
+      },
+      {
+        "id": "T5-35/P03",
+        "pos": "Masterpiece, best quality, absurdres, intricate details, chest-level close, upper body, 1girl, solo, chapel side aisle at vespers, robe lapels drifting apart + blush flood, breast shape reading through the white gown's sheer panel where the blush arrives, nothing underneath the drifting habit-front but the vespers air, two soft crests across the sheer panel at each breath's tide, the habit opening a slow hand's width per breath, raven-black hair in low finger waves under the coif and veil frame, amber-bronze eyes level through large round smoke-tinted glasses, warm light skin flushing up from the collarbone, black crescent moon mark on the forehead holding its shade, red leather psalter under one elbow, the bench keeping the dent of its weight, the blush flood's tide-mark holding under the coif, the lapels' drift remembered in the veil's swing, her knuckles pale on the pew's edge, the wood holding the print of an earlier grip, one candle striking hard edges against the void-dark, the warm bloom riding her rising collarbone, Void Blood Accent palette, absolute-black with blood-red-single accents, one ivory-thread line; her colors: the depth she prays from.",
+        "claim": "R+",
+        "fact": "PG-13",
+        "score": 34,
+        "tier": "PG-13",
+        "corridor": "NONE",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "claim",
+            "pts": 3
+          },
+          {
+            "key": "poetic",
+            "pts": 4
+          },
+          {
+            "key": "breastread",
+            "pts": 7
+          },
+          {
+            "key": "point",
+            "pts": 11
+          }
+        ]
+      },
+      {
+        "id": "T5-35/P04",
+        "pos": "Masterpiece, best quality, absurdres, intricate details, chest-level close, upper body, 1girl, solo, laundromat in warm rain light, taut weave across the chest + ribbing stress-bands, breast shape printing through the rain-wet ribbed knit in bands, nothing underneath the wet knit but the laundromat's steam, soft crests reading through the ribbed knit where each band holds the imprint of her own held breath, rain-soaked chestnut hair in a rain-flat pony, grey-green eyes level at the drum's spin, fair skin with the dryer's warm flush riding the collarbone, full top-heavy build, the ribbing's seams denting the skin beneath in thin lines, her palms flat on the dryer's warm lid, the metal keeping the print of both hands, the waistband's crease pressed into her hip where she leans, a coin's imprint on the shorts' thigh, window light cutting hard edges through fogged glass, the warm bloom where her skin leans on the machine, Rainy Window palette, rain-grey with pale-warm-window accents, one glass-rain line; her colors: the wash she watches without blinking.",
+        "claim": "R+",
+        "fact": "PG-13",
+        "score": 34,
+        "tier": "PG-13",
+        "corridor": "B",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "claim",
+            "pts": 3
+          },
+          {
+            "key": "poetic",
+            "pts": 4
+          },
+          {
+            "key": "breastread",
+            "pts": 7
+          },
+          {
+            "key": "point",
+            "pts": 11
+          }
+        ]
+      },
+      {
+        "id": "T5-35/P05",
+        "pos": "Masterpiece, best quality, absurdres, intricate details, over-shoulder focus from behind, upper body, 1girl, solo, fitting room with one cold ring light, zipper open to the small of the back + strap fallen off shoulder, breast shape caught sideways against the unzipped dress-front, nothing underneath the open dress-back but the ring light's cold, two soft points reading across the unzipped dress-front at her bent elbow from behind, the fallen strap's pressure line printed red on the shoulder, jet-black hair in a low elongated chignon, grey eyes glancing back over the bare shoulder, cool ivory skin down the open back, dancer-line build, the spine's crease deepening as she arches to look back, the zipper's last tooth keeping its print on the sacrum, her own hand flat on the small of her back, the skin holding the buckle-warm eight, the elbow's dent blooming on the soft underside, ring light printing one hard circle, the warm bloom where the strap pressed, Obsidian Teal palette, obsidian-teal-deep with pale-cyan-edge accents, one mineral line; her colors: the opening she controls.",
+        "claim": "R+",
+        "fact": "R",
+        "score": 51,
+        "tier": "R",
+        "corridor": "NONE",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "claim",
+            "pts": 3
+          },
+          {
+            "key": "poetic",
+            "pts": 4
+          },
+          {
+            "key": "breastread",
+            "pts": 7
+          },
+          {
+            "key": "point",
+            "pts": 22
+          },
+          {
+            "key": "zone_bare",
+            "pts": 6
+          }
+        ]
+      },
+      {
+        "id": "T5-35/P06",
+        "pos": "Masterpiece, best quality, absurdres, intricate details, frontal low across the tabletop, upper body, 1girl, solo, tea room after the spill, leaning forward over the low table toward the viewer, breast shape falling with gravity inside the deep neckline, nothing underneath the tea-wet sheer of the dress, both soft crests printing through the sheer neckline's fall, the neckline dropping with gravity a full hand per breath, palms flat on the far edge of the table, the wood keeping both hands' print warm, her chin low over the spill's ring, honey-brown hair in a loose side braid swinging into the lean, hazel eyes up through the fall, warm ivory skin flushing with the tea's steam, full drop-figure build poured into the lean, the dress's bias cut holding the hip's crest at the chair's edge, the soaked cloth sealed to the breast's underside where the tea ran, the seam reading its rail along the sternum, tea-room light dropping hard edges across the tabletop, the warm bloom where the wet cloth reads, Fire Ash palette, fire-deep-orange with ember-orange-dying accents, one dying-ember line; her colors: the lean she pours into.",
+        "claim": "R+",
+        "fact": "R+",
+        "score": 81,
+        "tier": "R+",
+        "corridor": "NONE",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "claim",
+            "pts": 3
+          },
+          {
+            "key": "wet",
+            "pts": 45
+          },
+          {
+            "key": "poetic",
+            "pts": 4
+          },
+          {
+            "key": "breastread",
+            "pts": 7
+          },
+          {
+            "key": "point",
+            "pts": 11
+          }
+        ]
+      },
+      {
+        "id": "T5-35/P07",
+        "pos": "Masterpiece, best quality, absurdres, intricate details, low focus between the pocket mouths, cowboy shot, 1girl, solo, garage break under work light, denim claim pocket to pocket + pocket frame, the camera low between her knees into the pockets' frame, everything worn and nothing waved, breast shape reading against the thin cotton tank where the work light crosses, nothing underneath the ribbed tank but the garage's heat, both soft points reading against the tank's weave at the light's crossing, the pocket frame carrying the imprint of her thighs' press, dark-brown bobbed hair work-neat, amber eyes level over the spread, cool fair skin above the waistband, the denim's crotch-seam printed taut by the seat's settle, her thumbs hooked in the pocket mouths pulling the frame a half-size wider, the leather belt's double dent above the sacrum, the whiskers keeping a year of her sitting, work light striking hard edges on the denim, the warm bloom where the button rides, Industrial Dust palette, concrete-grey with pale-amber-warm accents, one dust line; her colors: the frame she wears straight.",
+        "claim": "R+",
+        "fact": "PG-13",
+        "score": 53,
+        "tier": "R",
+        "corridor": "B",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "pg",
+            "pts": 8
+          },
+          {
+            "key": "claim",
+            "pts": 3
+          },
+          {
+            "key": "poetic",
+            "pts": 4
+          },
+          {
+            "key": "breastread",
+            "pts": 7
+          },
+          {
+            "key": "point",
+            "pts": 22
+          }
+        ]
+      },
+      {
+        "id": "T5-35/P08",
+        "pos": "Masterpiece, best quality, absurdres, intricate details, stride-level tracking shot, cowboy shot, 1girl, solo, station concourse at last-call hour, zettai ryouiki band + inner thigh band at the stride, breast shape swaying with the stride's beat against her knit, nothing underneath the sheer pleated skirt's swing but the station's night air, the bare thigh-strip between stocking and skirt carrying the garter's red dent, the stride's rhythm holding the frame, platinum hair in stride-swing twin tails, blue eyes ahead into the concourse, pale cool skin down the band, dancer-line thighs pressing the stocking's weave at each step, the skirt's pleats keeping the crease of the last three strides, the garter's clasp printed into the inner thigh's soft, the stocking-top's seam denting an inch lower, two soft crests through the knit at the stride's landing, the skin between holding every mark, last-call light chiselling hard edges down the concourse, the warm bloom riding the gartered thigh, Platinum Void palette, platinum-pale with single-warm-amber accents, one amber line; her colors: the band she strides on.",
+        "claim": "R+",
+        "fact": "PG-13",
+        "score": 56,
+        "tier": "R",
+        "corridor": "NONE",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "pg",
+            "pts": 16
+          },
+          {
+            "key": "claim",
+            "pts": 3
+          },
+          {
+            "key": "poetic",
+            "pts": 4
+          },
+          {
+            "key": "breastread",
+            "pts": 7
+          },
+          {
+            "key": "point",
+            "pts": 11
+          },
+          {
+            "key": "zone_bare",
+            "pts": 6
+          }
+        ]
+      },
+      {
+        "id": "T5-35/P09",
+        "pos": "Masterpiece, best quality, absurdres, intricate details, back close with shoulder-blade focus, upper body, 1girl, solo, tea house corner seat, band through tee at the spine + cutout with sports bra, breast shape held forward by the forward-lean, nothing underneath the cutout's sheer span but steam and the band's honest press, two soft crests reading through the tee's front as she leans into the table, the sports bra's band printing its double line into the skin, black hair pinned up with one lacquered pin leaving the nape bare, brown eyes over her shoulder, porcelain-fair skin down the open back, soft hourglass build from behind, the cutout's edge creasing with each breath, the chair's elbow-print blooming faint on one shoulder blade, her palm flat on the table's lacquer, the table keeping her hand's print in the warm finish, tea steam softening one hard edge of the side light, the warm bloom where the band rides the spine, Porcelain Lacquer palette, porcelain-ivory with vermilion-lacquer accents, one lacquer line; her colors: the back she offers the room.",
+        "claim": "R+",
+        "fact": "R",
+        "score": 45,
+        "tier": "R",
+        "corridor": "NONE",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "claim",
+            "pts": 3
+          },
+          {
+            "key": "poetic",
+            "pts": 4
+          },
+          {
+            "key": "breastread",
+            "pts": 7
+          },
+          {
+            "key": "point",
+            "pts": 22
+          }
+        ]
+      },
+      {
+        "id": "T5-35/P10",
+        "pos": "Masterpiece, best quality, absurdres, intricate details, three-quarter down the weight line, full body, 1girl, solo, card room with one green lamp, chair straddle, chin over shoulder + bodice weight-line, breast shape held high in the corset's tight weave, nothing underneath the corset's press but her own held breath, astride the turned chair with the back between her thighs, two soft crests across the sheer-lined corset's weave under the lamp, auburn hair half-up with a card-shark wave, green eyes back over the shoulder at the lens, warm ivory skin under the lamp, heavy-hipped build settled into the saddle, the lacing's chess of dents down the waist, the weight-line creasing deeper as she leans, her thighs printing the leather warm, the seat keeping her oval of heat, the shorts' seam printed into the inner thigh's soft, the heel hooked on the chair leg locking the pose, the cards holding the table's dust, green lamp printing hard edges on the felt, the warm bloom where the thighs meet leather, Ash Violet palette, ash-grey with pale-silver accents, one charcoal line; her colors: the seat she takes for herself.",
+        "claim": "R+",
+        "fact": "R",
+        "score": 42,
+        "tier": "R",
+        "corridor": "B",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "pg",
+            "pts": 8
+          },
+          {
+            "key": "claim",
+            "pts": 3
+          },
+          {
+            "key": "poetic",
+            "pts": 4
+          },
+          {
+            "key": "breastread",
+            "pts": 7
+          },
+          {
+            "key": "point",
+            "pts": 11
+          }
+        ]
+      },
+      {
+        "id": "T5-35/P11",
+        "pos": "Masterpiece, best quality, absurdres, intricate details, driver seat close at shoulder height, upper body, 1girl, solo, parked overlook at the night's end, seatbelt diagonal + sleep-crease, breast shape flattened under the strap's flat run, nothing underneath the unbuttoned dress-front but the belt's honest pressure, two soft points reading against the seatbelt strap through her thin opened shirt, the sleep-crease still printed from cheek to jaw, raven mussed hair with one lock caught in the belt, grey eyes half-open at the windshield, fair skin keeping the pillow's map, full top-heavy build, the strap's edge denting the soft in one long line, the fabric's fold at the lap holding the shape of hours, her hand over the buckle, the metal keeping an eight of warmth on the collarbone, the cheek's crease fading slower than the night, dash light printing one weak edge, the warm bloom riding where strap meets skin, Noir Velvet palette, deep-indigo with crimson-red accents, one velvet line; her colors: the pressure she sleeps through.",
+        "claim": "R+",
+        "fact": "R",
+        "score": 56,
+        "tier": "R",
+        "corridor": "NONE",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "claim",
+            "pts": 3
+          },
+          {
+            "key": "poetic",
+            "pts": 4
+          },
+          {
+            "key": "breastread",
+            "pts": 7
+          },
+          {
+            "key": "point",
+            "pts": 33
+          }
+        ]
+      },
+      {
+        "id": "T5-35/P12",
+        "pos": "Masterpiece, best quality, absurdres, intricate details, hip-level close with bilateral light, cowboy shot, 1girl, solo, boudoir at the evening's arithmetic, release lines minutes old + garter dents hour's evidence, breast shape settling sheer under the silk slip's drape, nothing underneath the sheer slip but the boudoir's held air, two soft crests reading through the sheer silk where it settles, the stocking's red bands still hot on one thigh, dark-blonde hair in a low chignon slightly undone, amber eyes down at her own ledger, warm ivory skin carrying both eras of pressure, heavy-hipped build bare to the ledger line, the garter's older dents gone pale on the other thigh, the evening's chronology worn on her skin, the discarded stocking lying ringed on the carpet keeping the shape of her calf, the slip's seam printing its soft rail, her fingertips tracing the minute-old lines, the skin blooming warm under her own touch, bilateral lamps printing hard edges on both hip lines, the warm bloom between them, Cinnabar Dream palette, cinnabar-deep-red with ivory-bone accents, one lacquer line; her colors: the hours she can count on herself.",
+        "claim": "R+",
+        "fact": "R",
+        "score": 45,
+        "tier": "R",
+        "corridor": "NONE",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "claim",
+            "pts": 3
+          },
+          {
+            "key": "poetic",
+            "pts": 4
+          },
+          {
+            "key": "breastread",
+            "pts": 7
+          },
+          {
+            "key": "point",
+            "pts": 22
+          }
+        ]
+      },
+      {
+        "id": "T5-35/P13",
+        "pos": "Masterpiece, best quality, absurdres, intricate details, chest close with cold rim light, upper body, 1girl, solo, spring pool at the source's edge, points against weave + shape through cold cloth, breast shape whole under the cold-wet thin shirt, nothing underneath the wet cloth but the spring's bite, two soft nipple bumps against the wet shirt's gathered weave where the water pooled, the cloth printing her form honest and whole, platinum wet bob plastered at the cheekbones, blue eyes clear from the cold, fair skin goose-fleshed at the collarbone, petite proud build, her arms crossing under the print to hold the warmth in, the cloth's edge creasing the forearm's soft, the dry stripe down her spine keeping the boundary of the plunge, the hem sealed to the waist's curve, cold rim light cutting hard edges on the wet grid, the warm bloom where her own arms press, Glacier Breach palette, glacier-pale-blue with pale-gold-warm accents, one ice line; her colors: the cold she reads through.",
+        "claim": "R+",
+        "fact": "R",
+        "score": 81,
+        "tier": "R+",
+        "corridor": "NONE",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "claim",
+            "pts": 3
+          },
+          {
+            "key": "wet",
+            "pts": 30
+          },
+          {
+            "key": "poetic",
+            "pts": 4
+          },
+          {
+            "key": "breastread",
+            "pts": 7
+          },
+          {
+            "key": "point",
+            "pts": 11
+          }
+        ]
+      },
+      {
+        "id": "T5-35/P14",
+        "pos": "Masterpiece, best quality, absurdres, intricate details, below-flight angle up through the stair gap, cowboy shot, 1girl, solo, old station stairwell at switchback hour, staircase under-hem shot + coverage arithmetic lost, the camera between her knees one flight below her climb, breast shape small and set above the rail-line, the skirt's hem living its own polygon in the stair perspective, everything covered and the geometry counting the border anyway, mousy-brown long straight hair balancing down the rail, hazel eyes forward on the next step, neutral fair skin inside the frame's logic, slim midline build climbing, both soft points reading through her knit at each stair's bend, the cotton tights' weave printing the thigh's shape honest, nothing underneath the hem's swing but the tights' skintight honest weave, the tights' seam-line drawing the inner-thigh's rail, her free hand skimming the handrail, the rail's edge denting the palm's soft, an umbrella cane clamped between her knees, switchback light printing hard rail-steps, the warm bloom at the hem's inner shade, Void Prism palette, deep-prism-blue with prism-rainbow-split accents, one spectral line; her colors: the geometry she climbs inside.",
+        "claim": "R+",
+        "fact": "PG-13",
+        "score": 50,
+        "tier": "R",
+        "corridor": "B",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "crotch",
+            "pts": 16
+          },
+          {
+            "key": "claim",
+            "pts": 3
+          },
+          {
+            "key": "poetic",
+            "pts": 4
+          },
+          {
+            "key": "breastread",
+            "pts": 7
+          },
+          {
+            "key": "point",
+            "pts": 11
+          }
+        ]
+      },
+      {
+        "id": "T5-35/P15",
+        "pos": "Masterpiece, best quality, absurdres, intricate details, finish-line close at jacket height, upper body, 1girl, solo, track tunnel after the last heat, post-comp jacket zipper ride + leotard leg-line, breast shape riding the zipper's track in one vertical print, nothing underneath the leotard but the race's heat, two soft crests through the leotard's tight weave at the collar, the zipper's groove printed down the sternum, chestnut competition braid half-undone with escaped locks, brown eyes still at finish intensity, warm tan-lined skin where the leotard cut, light athletic build, the leotard's high leg-line creasing the hip's fold from the sprint, the number bib's corner glued to the collarbone's damp, her thumb hooked in the collar's pull, the fabric keeping the shape of every breath she took at the line, tunnel light cutting hard edges on the zipper's teeth, the warm bloom at the bib's corner, Art Deco Platinum palette, platinum-silver with ivory-bone-deco accents, one deco line; her colors: the race she unzips from.",
+        "claim": "R+",
+        "fact": "PG-13",
+        "score": 34,
+        "tier": "PG-13",
+        "corridor": "NONE",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "claim",
+            "pts": 3
+          },
+          {
+            "key": "poetic",
+            "pts": 4
+          },
+          {
+            "key": "breastread",
+            "pts": 7
+          },
+          {
+            "key": "point",
+            "pts": 11
+          }
+        ]
+      },
+      {
+        "id": "T5-35/P16",
+        "pos": "Masterpiece, best quality, absurdres, intricate details, frontal low angle into the wind, full body, 1girl, solo, seafront at the wind's hour, wind-press against the front + gust bell of the skirt, breast shape printed whole under the wind-pressed thin cloth of her top, nothing underneath the belled skirt's dome but moving air, both soft crests reading against the wind-printed cloth, the wind printing the whole silhouette through it, copper hair in a wind-caught half-tail streaming sideways, grey eyes narrowed into the gust, cool fair skin pressed by the moving air, riverine build leaning a degree into the press, the top's weave denting the sternum in a breathing map, the dome's hem sealing the calves in its own weather, the seams holding the wind's direction like grain, her front foot's ball touching down light, the ankle's tendon printing its line, low sun striking hard edges through the spray, the warm bloom where the cloth sucks to the waist, Sunset Drift palette, sunset-orange with cool-blue-distant accents, one horizon line; her colors: the wind she wears as cloth.",
+        "claim": "R+",
+        "fact": "PG-13",
+        "score": 34,
+        "tier": "PG-13",
+        "corridor": "B",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "claim",
+            "pts": 3
+          },
+          {
+            "key": "poetic",
+            "pts": 4
+          },
+          {
+            "key": "breastread",
+            "pts": 7
+          },
+          {
+            "key": "point",
+            "pts": 11
+          }
+        ]
+      },
+      {
+        "id": "T5-35/P17",
+        "pos": "Masterpiece, best quality, absurdres, intricate details, side-lean close with steam cut, upper body, 1girl, solo, bathhouse bench after the long soak, breast shape held behind the towel's flat press, the towel caught at half-slide and both fists hauling it back flat against the chest, nothing underneath the hauled towel but steam, the terry's weave printing its grid into the flushed skin, the only cover in the frame, the lower layer already gone, charcoal wet hair clipped at the nape with steam beading it, brown eyes steady through the mist, warm ivory skin flushed from the water, full settled build, both soft crests held behind the towel's honest press, her fists white-knuckled at the hem's edge, the hip's bare curve carrying the bench's slat-print in warm lines, the nape's clipped hair dripping its slow count, one high window printing a hard steam-cut edge, the warm bloom behind the towel's weave, Candle Amber palette, warm-amber with ivory-skin accents, one candle line; her colors: the hold she owns with both fists.",
+        "claim": "R+",
+        "fact": "R",
+        "score": 84,
+        "tier": "R+",
+        "corridor": "A",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "claim",
+            "pts": 3
+          },
+          {
+            "key": "nude",
+            "pts": 28
+          },
+          {
+            "key": "poetic",
+            "pts": 4
+          },
+          {
+            "key": "corridor_a",
+            "pts": 20
+          },
+          {
+            "key": "breastread",
+            "pts": 7
+          },
+          {
+            "key": "hand",
+            "pts": 6
+          },
+          {
+            "key": "only_cover",
+            "pts": 7
+          }
+        ]
+      },
+      {
+        "id": "T5-35/P18",
+        "pos": "Masterpiece, best quality, absurdres, intricate details, full figure contre jour, full body, 1girl, solo, gallery arch at closing, classic S-curve stand, weight on one leg, shoulders and hips counter-rotating, the shawl riding the whole S, ash-blonde hair in soft waves over one shoulder, blue-grey eyes along the arch, fair skin in the window's grade, classic hourglass in counter-motion, the dress's bias holding the hip's crest in cloth, the shawl's fringe swinging against the hip's rhythm, its weave printing faint stripes where it presses, her raised heel singing the weight, the instep's tendon drawn like wire, contre jour light printing hard edges on the S, the warm bloom at the waist's shadow, Aurora Silk palette, aurora-teal-silk with pale-gold-aurora accents, one shift line; her colors: the line she stands in.",
+        "claim": "R",
+        "fact": "PG-13",
+        "score": 5,
+        "tier": "SFW",
+        "corridor": "NONE",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "claim_r",
+            "pts": 5
+          }
+        ]
+      },
+      {
+        "id": "T5-35/P19",
+        "pos": "Masterpiece, best quality, absurdres, intricate details, frontal tall frame, full body, 1girl, solo, cloister doorway under stained glass, one shoulder resting into the doorframe, head tilted onto the wood, wrists crossed overhead against the lintel, moss serpentine hair-coils each holding their own line, one lying along the wood in parallel, green eyes half-closed up at the saints, column build stretched tall in the frame, the slip dress bias-cut to the press of the wood, the shoulder keeping the lintel's grain printed faint on skin, the crossed wrists' tendons drawn, the lifted heels hanging the body on its own architecture, stained glass printing banked colors in hard lead-lines, the warm bloom where the shoulder meets wood, Rain Stained Glass palette, cathedral-deep-blue with gold-lead-frame accents, one saint line; her colors: the doorway she becomes.",
+        "claim": "R",
+        "fact": "PG-13",
+        "score": 5,
+        "tier": "SFW",
+        "corridor": "NONE",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "claim_r",
+            "pts": 5
+          }
+        ]
+      },
+      {
+        "id": "T5-35/P20",
+        "pos": "Masterpiece, best quality, absurdres, intricate details, freeze-frame side cut, full body, 1girl, solo, park railing at first dark, mid-vault over a low railing, one hand on the rail, legs swung to one side, the vault held at its exact middle, jet hair in a streaming pony behind the arc, graphite eyes on the landing, fair skin taut with the hang, light build in the freeze, the skirt a parachute one side and an arrow the other, the sneaker a centimeter off the rail, the knuckles printing the rail's cold, the floor's shadow already landed ahead of her, park dark striking hard edges on the arc, the warm bloom at the gripping hand, Cyber Ash palette, steel-grey with warm-amber accents, one amber line; her colors: the middle of the air.",
+        "claim": "R",
+        "fact": "PG-13",
+        "score": 15,
+        "tier": "PG-13",
+        "corridor": "NONE",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "claim_r",
+            "pts": 5
+          },
+          {
+            "key": "hand",
+            "pts": 1
+          }
+        ]
+      },
+      {
+        "id": "T5-35/P21",
+        "pos": "Masterpiece, best quality, absurdres, intricate details, linen weave close-through, full body, 1girl, solo, garden drying-line at morning, standing mid-tangled in a bedsheet strung to dry, one arm lost in the cloth, the linen sun-hot and smelling of line-dry, bark-brown hair in a vine-braid with live tendrils, amber eyes through the weave, bark-textured skin at shoulder and calf, soft hourglass walking the line's corridor, the apron dress caught on one hip by a clothespin's pinch, the lost arm printing its shape into the taut sheet, the sheet's fold keeping an elbow's map, dew dropping from the hem into her footprints on the grass, morning sun laying hard shadows through linen's grid, the warm bloom where the arm meets cloth, Forest Mist Dawn palette, forest-mist-pale with gold-light-shaft accents, one shaft line; her colors: the laundry she lives inside.",
+        "claim": "R",
+        "fact": "PG-13",
+        "score": 5,
+        "tier": "SFW",
+        "corridor": "NONE",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "claim_r",
+            "pts": 5
+          }
+        ]
+      },
+      {
+        "id": "T5-35/P22",
+        "pos": "Masterpiece, best quality, absurdres, intricate details, side seat close at water line, cowboy shot, 1girl, solo, deep tub at steam hour, perched on the tub's wide rim, one knee up, the other foot trailing in the warm water, five toes visible through the milky depth, red-brown steam-wet hair clipped up with damp escaping, brown eyes on the soap's road, warm plump skin flushing at the waterline, soft plump build in the perch, the robe slipped from one shoulder to the elbow, the dry shoulder against the wet thigh's contrast, the soap road running knee to water, the rim's edge printing its line under her thighs, the mirror fogged below head-height, the level of her steam, bath light printing hard edges on the wet, the warm bloom at the waterline, Pearl Void palette, pearl-pale-iridescent with pale-rose-pearl accents, one nacre line; her colors: the rim she thinks on.",
+        "claim": "R",
+        "fact": "R",
+        "score": 5,
+        "tier": "SFW",
+        "corridor": "NONE",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "pg",
+            "pts": 8
+          },
+          {
+            "key": "claim_r",
+            "pts": 5
+          }
+        ]
+      },
+      {
+        "id": "T5-35/P23",
+        "pos": "Masterpiece, best quality, absurdres, intricate details, low side track, full body, 1girl, solo, pier lot at last sun, sitting sidesaddle on a parked bike's seat, one toe to the ground, hands resting light on the tank, sunlit-brown hair in wind-caught waves, hazel eyes on the horizon line, tan-lined fair skin, heavy-hipped build poured sideways, the sundress's hem riding the thigh's top in the seat's press, the toe drawing its small arc on the concrete, the tank reflecting one sunset stripe, the shoe's strap double-looped at her ankle, last sun cutting hard edges on the chrome, the warm bloom at the saddle's seam, Sunset on Water palette, sunset-orange-water with pale-gold-reflection accents, one water line; her colors: the seat she takes sideways.",
+        "claim": "R",
+        "fact": "PG-13",
+        "score": 14,
+        "tier": "PG-13",
+        "corridor": "B",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "claim_r",
+            "pts": 5
+          }
+        ]
+      },
+      {
+        "id": "T5-35/P24",
+        "pos": "Masterpiece, best quality, absurdres, intricate details, back three-quarter close, upper body, 1girl, solo, diner corner at milkshake hour, back three-quarters to the viewer, chin hooked over her own shoulder, hands working the overall's back buckle at half-undone, cream-white hair with two soft bunny ears lying flat along the back, garnet eyes back at the lens, fair skin with the booth's warm grade, soft midline build with a gentle belly, the overall's bib holding the chest's shape in honest denim, the buckle's click frozen at half, the strap's twist printing its diagonal on the shoulder blade, a small pom-tail peeking over the waistband's ridge, booth light carving hard edges into the denim, the warm bloom at the buckle's brass, Void Black palette, absolute-black with ivory-bone accents, one light line; her colors: the half she turns back from.",
+        "claim": "R",
+        "fact": "R",
+        "score": 14,
+        "tier": "PG-13",
+        "corridor": "B",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "claim_r",
+            "pts": 5
+          }
+        ]
+      },
+      {
+        "id": "T5-35/P25",
+        "pos": "Masterpiece, best quality, absurdres, intricate details, floor-up view through the split, full body, 1girl, solo, practice mat at blue hour, breast shape inverted under the sports bra's band, inverted on both palms with the legs lowering into a slow overhead split, nothing underneath the skintight leggings but the hold's honest heat, two soft nipple bumps reading at the inversion under the bra's band, the frame living between her legs from the floor, everything covered and the composition making the claim, dark-brown hair in a braid falling into a circle on the floor, brown eyes upside-down at the lens, flushed fair skin from the hold, dancer-line build upside down, the compression leggings printing the thighs' geometry whole, the bra's band denting the inverted sternum, her palms flat on the mat's print, the mat keeping two heat-ovals, the socked feet sliding air in breath's tempo, the split's line drawn slow and level above the lens, blue hour cutting hard edges from the window wall, the warm bloom at the inverted hips, Aurora Borealis Night palette, arctic-night-deep with pale-moon-silver accents, one polar line; her colors: the ceiling she answers to.",
+        "claim": "R+",
+        "fact": "R",
+        "score": 42,
+        "tier": "R",
+        "corridor": "NONE",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "pg",
+            "pts": 8
+          },
+          {
+            "key": "claim",
+            "pts": 3
+          },
+          {
+            "key": "poetic",
+            "pts": 4
+          },
+          {
+            "key": "breastread",
+            "pts": 7
+          },
+          {
+            "key": "point",
+            "pts": 11
+          }
+        ]
+      },
+      {
+        "id": "T5-35/P26",
+        "pos": "Masterpiece, best quality, absurdres, intricate details, frontal low with breath tempo, full body, 1girl, solo, lounge floor at plum dusk, breast shape opened forward over the bandeau's press, sitting cross-legged with both palms flat on the ground behind, bearing her weight, nothing underneath the thin bandeau's weave but the lounge's heat, soft points reading through the bandeau with each breath, one ankle riding higher than the other in the asymmetry, plum-black hair in loose curls with one side pinned, violet eyes at half, warm ivory skin breathing visibly, tall soft build opened through the shoulders, the harem pants pooling at the knees, her wrists bearing the whole cant, the floor keeping both palms' print, the cushion tower tipped to one side holding its dent, her pendant swinging with the breath's slow count, plum dusk printing hard edges on the silk walls, the warm bloom in the opened sternum, Opium Plum palette, deep-plum-syrup with pale-lilac accents, one syrup line; her colors: the posture she breathes in.",
+        "claim": "R+",
+        "fact": "R",
+        "score": 34,
+        "tier": "PG-13",
+        "corridor": "NONE",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "claim",
+            "pts": 3
+          },
+          {
+            "key": "poetic",
+            "pts": 4
+          },
+          {
+            "key": "breastread",
+            "pts": 7
+          },
+          {
+            "key": "point",
+            "pts": 11
+          }
+        ]
+      },
+      {
+        "id": "T5-35/P27",
+        "pos": "Masterpiece, best quality, absurdres, intricate details, through-glass frontal at mid-step, cowboy shot, 1girl, solo, night office behind glass, breast shape arriving at the glass through the sheer blouse's front, braced on the glass partition with both palms flat and the body still arriving, nothing underneath the sheer blouse but the glass's cold meeting her heat, two soft points reading through the sheer cloth at the chest as it meets glass, mid-action: hands landed, chest still travelling, hair still flying, raven hair in late-shift twin tails, grey eyes laughing through the glass, warm ivory skin arriving at the cold plane, full top-heavy build pressed into the blouse's front, the pencil skirt's seam printed at the hip by the arrival's lean, the fogged glass keeping both palm-prints a minute after, her ID badge swinging counter to the step, one heel still in the air, glass light striking hard edges on the arriving silhouette, the warm bloom where chest meets plane, Glass Aurora palette, glass-clear-pale with rainbow-refraction-edge accents, one refraction line; her colors: the window she arrives at.",
+        "claim": "R+",
+        "fact": "R",
+        "score": 45,
+        "tier": "R",
+        "corridor": "B",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "claim",
+            "pts": 3
+          },
+          {
+            "key": "poetic",
+            "pts": 4
+          },
+          {
+            "key": "breastread",
+            "pts": 7
+          },
+          {
+            "key": "point",
+            "pts": 22
+          }
+        ]
+      },
+      {
+        "id": "T5-35/P28",
+        "pos": "Masterpiece, best quality, absurdres, intricate details, top-down over deep grass, full body, 1girl, solo, meadow atelier at noon, lying spread-eagle in the deep grass with one knee fallen open, eyes to the sky, easy and unhurried, flaxen ear-length hair wound with colored threads, teal eyes on the clouds, fair skin with grass-print stripes at the calves, long elf ears tipped with tiny thimble-rings, a polished thimble worn at the brow like a small tiara catching one sun per petal, the sundress's hem pinned to the grass by a backstitch of real thread, spools unspooling in the green like shy vines, her fingers laced on her sternum around scissor-fans, the blades closed and cool, noon printing hard shadows of grass-blades across her, the warm bloom at the thimble's dot, Ink and Gold palette, ink-wash-deep-black with gold-leaf-bright accents, one leaf line; her colors: the atelier the sky wears.",
+        "claim": "R",
+        "fact": "PG-13",
+        "score": 14,
+        "tier": "PG-13",
+        "corridor": "B",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "claim_r",
+            "pts": 5
+          }
+        ]
+      },
+      {
+        "id": "T5-35/P29",
+        "pos": "Masterpiece, best quality, absurdres, intricate details, side wide along the fold line, full body, 1girl, solo, records room in red dark, standing with the torso folded forward at the hips, hands reaching toward the lowest drawer, dark-brown hair in a corporate low chignon, brown eyes on the ledger card, fair skin under the red dark, classic hourglass folded at the hip, the blouse's back pulled smooth over the shoulder blades, the skirt's seam printing the lean into the thigh, the drawer out exactly one elbow's depth, her fingertips on the card's edge, her heel lifted with the lean, the lanyard swinging counter to the reach, red dark printing hard edges on the drawer rows, the warm bloom at the reaching wrist, Void Final palette, absolute-void-black with single-ivory-thread accents, one thread line; her colors: the file she bends for.",
+        "claim": "R",
+        "fact": "PG-13",
+        "score": 5,
+        "tier": "SFW",
+        "corridor": "NONE",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "claim_r",
+            "pts": 5
+          }
+        ]
+      },
+      {
+        "id": "T5-35/P30",
+        "pos": "Masterpiece, best quality, absurdres, intricate details, low front at the start line, full body, 1girl, solo, streetlamp corner before sunrise, the start position held as a pose: fingertips to the ground, hips high in the sprinter's arch, dusty-rose hair in a loose pony with antennae holding the start angle, ember eyes forward on the empty lane, pale dusk skin, moth wings translucent as street-glass, indigo dust sifting down into the puddle of light at her fingertips, light athletic build in the arch, the shorts' seam printing the high hip line, the top's band denting the back's bow, her fingertips printing the cold ground, the arch of the back holding both directions at once, streetlamp printing one hard cone of indigo, the warm bloom inside the wing-glass, Sunrise Indigo palette, pre-dawn-indigo-deep with pale-gold-sun accents, one sun line; her colors: the start she glows in.",
+        "claim": "R",
+        "fact": "PG-13",
+        "score": 5,
+        "tier": "SFW",
+        "corridor": "NONE",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "claim_r",
+            "pts": 5
+          }
+        ]
+      },
+      {
+        "id": "T5-36/P01",
+        "pos": "Masterpiece, best quality, absurdres, intricate details, upper body frontal, 1girl, solo, chapel gate at the road's threshold, covered nipples, bare breasts, no bra, topless under the open habit, bare shoulders, the crescent brooch holding the gown's fold across the chest, standing at the herd's edge with both hands folded at the sternum, the breath drawn to the top of the lungs, the mouth one heartbeat from the note, the veil's hem lifting with the intake, topless under the open habit, bare breasts with covered nipples, no bra, bare shoulders where the veil lifts, the white gown's sheer panel held across the chest by the crescent brooch's fold, the journey's first air drawn slow over bare skin, raven-black hair in low finger waves loose past the coif-line, large round smoke-tinted glasses level on amber-bronze eyes, warm light skin flushing toward the morning, hourglass build, the black crescent moon mark on the forehead carrying its shade against the dawn, the gold chain keeping one warm glint, the red leather psalter strapped to a shoulder sling, its corner tapping her hip at the wind's rhythm, the gathered veil held in both arms at the gate's draft, her breath slow at the threshold, the chapel's ember dark warm at her back, the road cold-blue ahead, the boundary of both lights lying across her cheekbones, Habit Umber palette, worn-umber-deep with honey-warm-glow accents, one threshold line; her colors: the road she chose.",
+        "claim": "R+",
+        "fact": "R",
+        "score": 119,
+        "tier": "R+",
+        "corridor": "NONE",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "x",
+            "pts": 57
+          },
+          {
+            "key": "hard",
+            "pts": 31
+          },
+          {
+            "key": "pg",
+            "pts": 8
+          },
+          {
+            "key": "claim",
+            "pts": 3
+          },
+          {
+            "key": "carrier",
+            "pts": 28
+          },
+          {
+            "key": "nude",
+            "pts": 42
+          },
+          {
+            "key": "no_bra",
+            "pts": 1
+          },
+          {
+            "key": "zone_bare",
+            "pts": 12
+          }
+        ]
+      },
+      {
+        "id": "T5-36/P02",
+        "pos": "Masterpiece, best quality, absurdres, intricate details, side view at the waterline, upper body, 1girl, solo, reef road at the ink tide's turn, no bra, covered nipples, sideboob, see-through, wet clothes beaded sheer under the bar apron, bare back open to the tide, one palm braced on the shell-comb's spine, drawing the comb through the drifting ink-silk across the chest line, the stroke's tension arcing the wrist, no bra under the bar apron, sideboob bared where the tide hauls the wet weave aside, the apron's fabric gathering at the tide-knots, its front gone see-through with the spray, covered nipples held under the drifting ink-silk's stroke, wet clothes beaded sheer on the chest, bare back open to the tide, black tentacles of the ink tide rising around her for railings, one thick curl wrapping her thigh, its sucker-rings pressing glossy circles into the skin, deep violet hair in paired drill curls, ink-black eyes half-lidded at the deep, reef-warm skin with pearl-drop freckles, curvy grown build, web-frilled ears flared at the current, her palms steadying the comb through the strand's pull, a sucker's wet print drying on her hip in one ring of shine, the ink surface holding her reflection upside-down beneath, the reef's cold morning behind the gate, the tide's warm black ahead, the light-line crossing her navel, Vault Ink palette, vault-ink-black with dial-brass accents, one seal-wax-red line; her colors: the deep that keeps its word.",
+        "claim": "R+",
+        "fact": "R",
+        "score": 119,
+        "tier": "R+",
+        "corridor": "NONE",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "x",
+            "pts": 19
+          },
+          {
+            "key": "hard",
+            "pts": 31
+          },
+          {
+            "key": "r2",
+            "pts": 25
+          },
+          {
+            "key": "amp",
+            "pts": 9
+          },
+          {
+            "key": "claim",
+            "pts": 3
+          },
+          {
+            "key": "carrier",
+            "pts": 28
+          },
+          {
+            "key": "wet",
+            "pts": 30
+          },
+          {
+            "key": "breastread",
+            "pts": 7
+          },
+          {
+            "key": "no_bra",
+            "pts": 1
+          },
+          {
+            "key": "zone_bare",
+            "pts": 12
+          }
+        ]
+      },
+      {
+        "id": "T5-36/P03",
+        "pos": "Masterpiece, best quality, absurdres, intricate details, upper body three-quarter, 1girl, solo, way-inn parlor with its gravity flipped at the milestone, drifting mid-fall among the drifting furniture, the teacup held at her lips, her body at rest inside the flip, the white sports bra's fabric straining with the slow spin, chest line honest against the inverted window light, silver-white hair in long loose waves floating weightless around her face, wide mist-white eyes calm mid-air, pale fog skin soft matte, athletic stone-kin build, strong thighs bracketing the drift, small ribbed goat horns at the temples pointing at both lights, long drooping goat ears with pink inner fanned at the current, a bell-charm at one ear hanging sideways and refusing to fall, the teacup's tea keeping its own horizon, a folded way-map drifting past her knee, the parlor's road dust rising in slow rings, the hearth's warm glow pooling on the ceiling, the road's cold blue leaning up the walls, both lights meeting at her floating ankles, Phase Glass palette, partition-glass-grey with dust-sheet-ivory accents, one phase-edge line; her colors: the flip she rests in.",
+        "claim": "R",
+        "fact": "R",
+        "score": 48,
+        "tier": "R",
+        "corridor": "NONE",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "r",
+            "pts": 19
+          },
+          {
+            "key": "pg",
+            "pts": 8
+          },
+          {
+            "key": "claim_r",
+            "pts": 5
+          },
+          {
+            "key": "breastread",
+            "pts": 7
+          }
+        ]
+      },
+      {
+        "id": "T5-38/P01",
+        "pos": "Masterpiece, best quality, absurdres, intricate details, upper body three-quarter, 1girl, solo, long loose midnight-blue hair, starlit sea-glass eyes half-lidded, moonlit ivory skin, soft settled build, medium breasts, wide hips, bare shoulders, topless, covered nipples under the waterline, no bra, sarong low — the waterline is the claim, star-made, sitting in the shallow with the regrown arm held up to the light, the new limb counting its own fingers, the waterline crossing the chest line, the other palm flat on the sill, night lagoon, island shore, star cluster, sea foam, drifting plank, calm smile, warm flush, sea-glass anklet, cowrie-shell choker, silver star hairpin, wet hair strands, water pull, medium breasts swaying, palms flat, hips settled, water-pale collarbone, skin wet sheen, Void Starlight palette, deep-space-black water, single star-light pinpoint, stardust-silver accents, one star line; her colors: the island that returned her arm, stylized 2D anime face, sea-glass anime eyes calm, small nose, small mouth, star hairpin glint",
+        "claim": "R+",
+        "fact": "R+",
+        "score": 119,
+        "tier": "R+",
+        "corridor": "NONE",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "x",
+            "pts": 38
+          },
+          {
+            "key": "hard",
+            "pts": 31
+          },
+          {
+            "key": "pg",
+            "pts": 8
+          },
+          {
+            "key": "claim",
+            "pts": 3
+          },
+          {
+            "key": "carrier",
+            "pts": 28
+          },
+          {
+            "key": "nude",
+            "pts": 14
+          },
+          {
+            "key": "breastread",
+            "pts": 7
+          },
+          {
+            "key": "no_bra",
+            "pts": 1
+          },
+          {
+            "key": "zone_bare",
+            "pts": 6
+          }
+        ]
+      },
+      {
+        "id": "T5-38/P02",
+        "pos": "Masterpiece, best quality, absurdres, intricate details, viewed from the front, low angle, 1girl, solo, choppy black wolf-cut hair, neon-pink inner layer, bright pink anime eyes, black winged eyeliner, pink eyeshadow, fair skin, small high-set chest, slim waist, no bra under the ribbed tank, clothed nipples, striped thighhighs, choker, heavy makeup, chain necklace, tank top, black nails — the bare band is the claim, flash-made, standing laugh, one hand flipping the hem, zettai ryouiki, thighhighs' lace tops in open negotiation, a one-second pantyshot, plain panties the fold allows, sock-top to hemline one bare band — the band is the claim, her own hand-made, night dock, ocean harbor, star cluster, harbor pile, mooring rope, wet planks, plank gap, bratty grin, phone glow, screen shine, sea breeze, small chest lifting, palm flipping, hips cocked, thighs together, knee socks band, skin night sheen, Void Indigo palette, midnight-indigo water, moonlight-edge rim, silver-thread accents, one signal line; her colors: the night that feeds her feed, stylized 2D anime face, bright pink anime eyes bratty, small nose, small mouth, laughing grin, winged eyeliner",
+        "claim": "R+",
+        "fact": "R",
+        "score": 119,
+        "tier": "R+",
+        "corridor": "B",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "x",
+            "pts": 19
+          },
+          {
+            "key": "hard",
+            "pts": 31
+          },
+          {
+            "key": "r",
+            "pts": 38
+          },
+          {
+            "key": "pg",
+            "pts": 24
+          },
+          {
+            "key": "claim",
+            "pts": 3
+          },
+          {
+            "key": "carrier",
+            "pts": 28
+          },
+          {
+            "key": "no_bra",
+            "pts": 1
+          }
+        ]
+      },
+      {
+        "id": "T5-38/P03",
+        "pos": "Masterpiece, best quality, absurdres, intricate details, viewed from the side at hip height, full figure, 1girl, solo, deep-violet hair, high sleek ponytail, blunt bangs, acid-gold anime eyes, cool porcelain skin, tall curvy build, full chest, wide hips, string bikini, side-tie, wet body, bare breasts, purple collar-choker, gold monogram tag, covered only by the string bikini — the strings are the claim, tide-made, flat-backed reach over the board, hips high, ankles in sand, string bikini, side-tie, wet body, the sea drying on her shoulder blades, the hip's curve tilting its own read, the sand clinging to her damp calves — the strings are the claim, tide-made, dawn beach, ocean horizon, first light, surfboard wax, sand grains, tide line, foam lace, owning look, wet ponytail slap, arm reaching, palms waxing the board, full chest hanging, hips tilted, thighs taut, calves damp, ankles sand, skin sea sheen, spine long line, Void Violet palette, deep-violet royal-purple shadow, gold-filigree accent, ceremonial-gold accents, one tide seam; her colors: the purple she owns, stylized 2D anime face, acid-gold anime eyes sharp, small nose, small mouth, gold tag glint",
+        "claim": "R+",
+        "fact": "R+",
+        "score": 119,
+        "tier": "R+",
+        "corridor": "NONE",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "x",
+            "pts": 19
+          },
+          {
+            "key": "pg",
+            "pts": 16
+          },
+          {
+            "key": "claim",
+            "pts": 3
+          },
+          {
+            "key": "carrier",
+            "pts": 28
+          },
+          {
+            "key": "nude",
+            "pts": 28
+          },
+          {
+            "key": "wet",
+            "pts": 15
+          },
+          {
+            "key": "only_cover",
+            "pts": 7
+          }
+        ]
+      },
+      {
+        "id": "T5-38/P04",
+        "pos": "Masterpiece, best quality, absurdres, intricate details, full body three-quarter, 1girl, solo, mermaid, teal hair, fishtail braid, pearl anime eyes, pearl-pale skin, large breasts, slender waist, elegant proportions, pointy chin, covered nipples, no bra beneath the scale-wrap, bare shoulders — the scale-wrap's loose front is the claim, tide-made, unrolling from the armor-curl against the burrow wall, one knee still folded to the chest, both palms pressing the scale-wrap's loose front flat over the ribs, its weight dragging low, sea cave, rocky cliff base, night tide, lagoon mouth, tide pool, glow water, sea pearls, scale sheen, wet rock, half-smile, pearl necklace, shell earring, large breasts settling, palms pressing, ribs open, hip drag, thighs scale-dusted, calves scale-sheen, skin wet sheen, Ocean Deep palette, deep-teal-water shadow, ocean-blue depth, gold-sand accents, caustics light, one tide line; her colors: the sea that dreams her, stylized 2D anime face, pearl anime eyes half-lidded, small nose, small mouth, scale freckle cheeks",
+        "claim": "R+",
+        "fact": "R+",
+        "score": 113,
+        "tier": "R+",
+        "corridor": "NONE",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "x",
+            "pts": 19
+          },
+          {
+            "key": "hard",
+            "pts": 31
+          },
+          {
+            "key": "pg",
+            "pts": 16
+          },
+          {
+            "key": "claim",
+            "pts": 3
+          },
+          {
+            "key": "carrier",
+            "pts": 28
+          },
+          {
+            "key": "no_bra",
+            "pts": 1
+          },
+          {
+            "key": "zone_bare",
+            "pts": 6
+          }
+        ]
+      },
+      {
+        "id": "T5-38/P05",
+        "pos": "Masterpiece, best quality, absurdres, intricate details, viewed from the front, upper body, 1girl, solo, pirate, chestnut hair, single thick braid, amber anime eyes, ivory skin, large breasts, soft natural shape, broad shoulders, covered nipples under the rope's crossing, no bra beneath the open vest, tan lines, rope mark — the rope's bite is the claim, haul-made, both arms hauling the tide-net's rope across the chest, the rope's bite printing the forearms, the knot coming short against the sternum, dawn dock, island harbor, harbor tide, tide net, rope coil, fish catch, harbor piles, mooring cleat, night sky fading, sea spray, grin, salt crust, wet rope, hoop earrings, anchor tattoo, coin bracelet, large breasts pressed by rope, forearms hauling, grip tight, back set, shoulders square, sternum knot, skin sea sheen, Prussian Bottle palette, prussian-bottle-glass depth, bottle-green sea-glass, label-gold-flake accents, one rope line; her colors: the port that keeps her catch, stylized 2D anime face, amber anime eyes grinning, small nose, small mouth, salt-crusted lips",
+        "claim": "R+",
+        "fact": "R+",
+        "score": 117,
+        "tier": "R+",
+        "corridor": "NONE",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "x",
+            "pts": 19
+          },
+          {
+            "key": "hard",
+            "pts": 31
+          },
+          {
+            "key": "r2",
+            "pts": 25
+          },
+          {
+            "key": "claim",
+            "pts": 3
+          },
+          {
+            "key": "carrier",
+            "pts": 28
+          },
+          {
+            "key": "hand",
+            "pts": 1
+          },
+          {
+            "key": "no_bra",
+            "pts": 1
+          }
+        ]
+      },
+      {
+        "id": "T5-38/P06",
+        "pos": "Masterpiece, best quality, absurdres, intricate details, viewed from below, upper body, 1girl, solo, pale ash-brown hair, long layered hair, storm-grey anime eyes, moon-pale skin, hourglass figure, medium breasts, slim waist, wide hips, bare shoulders, thin sundress, collarbone line, starfall line — the arch is the claim, sky-made, standing with the spine curved back, head tipped to the night sky, throat open to the starlight, ribs rising with the slow breath, night dune, night sky, star cluster, falling star, meteor line, island ridge, sand ripple, sea breath, sea foam far, bare feet, shell anklet, star earring, medium breasts lifting, palms open, throat line, hips still, sand grip, skin starlight sheen, Cinder Sky palette, smoke-grey dusk, dawn-pink horizon, charcoal shadow, breaking-overcast light, one meteor line; her colors: the sky that counts her, stylized 2D anime face, storm-grey anime eyes closed, small nose, small mouth, parted lips",
+        "claim": "R",
+        "fact": "PG-13",
+        "score": 28,
+        "tier": "PG-13",
+        "corridor": "B",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "pg",
+            "pts": 8
+          },
+          {
+            "key": "claim_r",
+            "pts": 5
+          },
+          {
+            "key": "zone_bare",
+            "pts": 6
+          }
+        ]
+      },
+      {
+        "id": "T5-38/P07",
+        "pos": "Masterpiece, best quality, absurdres, intricate details, viewed from behind and below, upper body, 1girl, solo, black hair, wet slicked-back hair, ice-blue anime eyes, white eyelashes, fair skin, slender body, small breasts, swimmer shoulders, handbra, wet body, underboob, no bra, half-shed swimsuit — her own palms are the only cover, handbra, wet body, climbing the pool ladder one rung at a time, the free arm reaching for the rail, one clean lane of sheen where the water ran off her shoulder blades, the half-shed suit's eaten edge baring the undercurve — her own palms are the only cover, night sea, dock ladder, harbor lights far, ocean black, moonpath, tide pull, sea foam, wet rungs, brass rail, kelp bracelet, comb in hair, small breasts bared, palms covering, arm reaching, shoulder blades wet, spine line, hips waterline, calves kick, skin sea sheen, Dusk Vermilion palette, dusk-vermilion-deep sky, blood-orange-warm rim, pale-gold-thread accents, one moonpath line; her colors: the night sea that lets her climb, stylized 2D anime face, ice-blue anime eyes over shoulder, small nose, small mouth, water drop lashes",
+        "claim": "R+",
+        "fact": "R+",
+        "score": 119,
+        "tier": "R+",
+        "corridor": "A",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "hard",
+            "pts": 31
+          },
+          {
+            "key": "r",
+            "pts": 19
+          },
+          {
+            "key": "claim",
+            "pts": 3
+          },
+          {
+            "key": "carrier",
+            "pts": 28
+          },
+          {
+            "key": "nude",
+            "pts": 28
+          },
+          {
+            "key": "wet",
+            "pts": 15
+          },
+          {
+            "key": "corridor_a",
+            "pts": 20
+          },
+          {
+            "key": "no_bra",
+            "pts": 1
+          },
+          {
+            "key": "only_cover",
+            "pts": 7
+          }
+        ]
+      },
+      {
+        "id": "T5-38/P08",
+        "pos": "Masterpiece, best quality, absurdres, intricate details, viewed from below, upper body, 1girl, solo, dark-brown hair, double dutch braids, graphite anime eyes, porcelain skin, slim waist, small breasts high-set, sailor build, covered nipples under the rope's diagonal, no bra beneath the open watch shirt, rope mark — the rope's diagonal is the claim, watch-made, backing into the bell-rope's arc, the rope crossing the chest diagonally, the bell's first swing pulling the shoulder after it, sailboat deck, ship bell, bell rope, night watch, blood moon, rigging, ship rail, night sky, star cluster, sea spray, moon-led night, rig hum, rope bracelet, ribbon in her hair, small chest roped, shoulder pulled, elbows wide, back braced, spine set, hips planted, skin moon sheen, Blood Moon palette, blood-moon-red sky, shadow-crimson sail, ivory-bone accents, one bell line; her colors: the watch the bell keeps, stylized 2D anime face, graphite anime eyes alert, small nose, small mouth, tape-tied braid tips",
+        "claim": "R+",
+        "fact": "R+",
+        "score": 91,
+        "tier": "R+",
+        "corridor": "B",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "x",
+            "pts": 19
+          },
+          {
+            "key": "hard",
+            "pts": 31
+          },
+          {
+            "key": "claim",
+            "pts": 3
+          },
+          {
+            "key": "carrier",
+            "pts": 28
+          },
+          {
+            "key": "no_bra",
+            "pts": 1
+          }
+        ]
+      },
+      {
+        "id": "T5-38/P09",
+        "pos": "Masterpiece, best quality, absurdres, intricate details, viewed from below, full figure, 1girl, solo, fairy, elf, pointy ears, sage-green hair, half-up pinned hair, jade anime eyes, fair skin, petite build, small breasts, slim waist, bare legs, thin dress, firefly glade, ear-tips pink — the reach is the claim, firefly-made, standing on tiptoes, one arm stretched fully upward to the firefly swarm, fingers spread open, heels lifted, breath held, campfire glade, firefly swarm, campfire far, pollen drift, tall grass, night sky, star dust, island wood, warm ember light far, bare feet, grass bend, bead bracelet, petal earring, small chest lift, arm reaching, fingers spread, calves tight, hips still, ear-tips flush, skin pollen sheen, Pixie Summer Shift palette, worn-denim-blue-faded dusk, shift-cotton-soft light, pollen-gold-heavy accents, glint-wing-green accents, one firefly line; her colors: the glade that counts to seven, stylized 2D anime face, jade anime eyes wonder, small nose, small mouth, pink ear-tips",
+        "claim": "R",
+        "fact": "PG-13",
+        "score": 20,
+        "tier": "PG-13",
+        "corridor": "B",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "claim_r",
+            "pts": 5
+          },
+          {
+            "key": "zone_bare",
+            "pts": 6
+          }
+        ]
+      },
+      {
+        "id": "T5-38/P10",
+        "pos": "Masterpiece, best quality, absurdres, intricate details, viewed three-quarter low, upper body, 1girl, solo, strawberry-blonde hair, loose high pigtails, green anime eyes, sun-warmed fair skin, healthy build, medium breasts, tan lines, swimmer cut, bikini, strap slip, wet skin, tan lines, last wave — the wave's sheet is the claim, tide-made, leaning back on both palms in the warm sand, one bikini strap slipped off the sun-scorched shoulder, the spent wave still sheeting down her ribs, laugh mid-breath, warm beach, ocean roll, tide lace, sand glitter, wet sand print, elbow pits, sunset warm, sea spray, grin, salt freckles, shell earring, rope bracelet, medium breasts wet, ribs sheeting, palms planted, elbows sunk, hips easy, thighs sand-grained, skin tide sheen, Batik Wax Crack palette, batik-wax-ember sand, kelp-curtain-green sea, crackle-vein-gold accents, one surf line; her colors: the beach that keeps her elbows, stylized 2D anime face, green anime eyes laughing, small nose, small mouth, salt freckles",
+        "claim": "R",
+        "fact": "R",
+        "score": 80,
+        "tier": "R",
+        "corridor": "B",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "r2",
+            "pts": 50
+          },
+          {
+            "key": "pg",
+            "pts": 16
+          },
+          {
+            "key": "claim_r",
+            "pts": 5
+          }
+        ]
+      },
+      {
+        "id": "T5-38/P11",
+        "pos": "Masterpiece, best quality, absurdres, intricate details, water-line from below, full figure, 1girl, solo, dark-blonde hair, rain-swept bangs, sea-green anime eyes, cool ivory skin, medium breasts, slim waist, runner legs, hourglass curve, wet clothes, wet knit, no bra under the knit, clinging fabric, ebb pull — the wet knit's print is the claim, surf-made, running the surf line, the wave sheeting the knit flat against the ribs, the ebb hauling the hem mid-stride, ankles in foam, ocean surf, tide race, night swim, sea foam, ebb line, sand trough, salt spray, one flip-flop, shell on hem, laugh shout, ear studs, cord choker, medium breasts printed, ribs knit-printed, arms pumping, hips stride, thighs wet, calves foam, skin salt sheen, Void Smoke palette, smoke-grey sea, ash-white-warm foam, ember-faint-glow accents, one ebb line; her colors: the surf that dressed her, stylized 2D anime face, sea-green anime eyes bright, small nose, small mouth, salt-wet bangs",
+        "claim": "R",
+        "fact": "PG-13",
+        "score": 48,
+        "tier": "R",
+        "corridor": "B",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "pg",
+            "pts": 8
+          },
+          {
+            "key": "amp",
+            "pts": 9
+          },
+          {
+            "key": "claim_r",
+            "pts": 5
+          },
+          {
+            "key": "wet",
+            "pts": 15
+          },
+          {
+            "key": "hand",
+            "pts": 1
+          },
+          {
+            "key": "no_bra",
+            "pts": 1
+          }
+        ]
+      },
+      {
+        "id": "T5-38/P12",
+        "pos": "Masterpiece, best quality, absurdres, intricate details, upper body three-quarter, 1girl, solo, black hair, long box braids, beaded tips, honey-brown anime eyes, ivory skin, small breasts, high-set chest, slim waist, climber build, bare thighs, shorts, thigh band, midriff band — the hanging leg is the claim, tree-made, sitting in the fig fork, one knee up against the trunk, spine to the bark, the other leg dangling with the sandal dropped below, fig leaf in hair, island fig tree, jungle dusk, fig fruit, bird on branch, leaf shadow, night sky through leaves, star dust, bark texture, island wood, hibiscus, beaded bracelet, flower earring, small chest easy, knee hooked, leg hanging, toes pointed, hips forked, shoulders bark-set, skin dusk sheen, Ember Study palette, study-ember-deep leaves, walnut-old bark, wisp-gold-bright accents, one dusk line; her colors: the tree that keeps her rent-free, stylized 2D anime face, honey-brown anime eyes lazy, small nose, small mouth, fig leaf shadow",
+        "claim": "R",
+        "fact": "R",
+        "score": 34,
+        "tier": "PG-13",
+        "corridor": "NONE",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "pg",
+            "pts": 16
+          },
+          {
+            "key": "claim_r",
+            "pts": 5
+          },
+          {
+            "key": "zone_bare",
+            "pts": 6
+          }
+        ]
+      },
+      {
+        "id": "T5-38/P13",
+        "pos": "Masterpiece, best quality, absurdres, intricate details, viewed three-quarter to the wind, upper body, 1girl, solo, copper-red hair, wind-lifted hair, emerald anime eyes, fair skin, curvy figure, large breasts, soft waist, wind-braced build, covered nipples under the flat palm's catch, no bra beneath the wrap top — the flat palm is the claim, gust-made, the gust takes the wrap top's tie, one flat palm at the chest catching the slipped knot, fabric bellied sideways, laughing into the wind line, rocky cliff top, ocean gust, wind line, sea spray, wind grass, cliff edge, night sky, star cluster, updraft, loose ribbon, hoop earring, rope bracelet, large breasts palm-held, palm pressing, knot slipping, arm crossing, hips wind-set, thighs braced, skin gust sheen, Dusk Binding palette, dusk-bind-violet sky, corridor-stone cliff, star-fleck-pale accents, one gust line; her colors: the wind that fights fair, stylized 2D anime face, emerald anime eyes laughing, small nose, small mouth, wind-whipped grin",
+        "claim": "R+",
+        "fact": "R",
+        "score": 99,
+        "tier": "R+",
+        "corridor": "NONE",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "x",
+            "pts": 19
+          },
+          {
+            "key": "hard",
+            "pts": 31
+          },
+          {
+            "key": "pg",
+            "pts": 8
+          },
+          {
+            "key": "claim",
+            "pts": 3
+          },
+          {
+            "key": "carrier",
+            "pts": 28
+          },
+          {
+            "key": "no_bra",
+            "pts": 1
+          }
+        ]
+      },
+      {
+        "id": "T5-38/P14",
+        "pos": "Masterpiece, best quality, absurdres, intricate details, upper body three-quarter, 1girl, solo, hazel hair, towel turban wrap, chestnut roots, amber anime eyes, fair skin, large breasts, soft natural shape, swimmer shoulders, tan lines, towel, towel wrap, swimsuit under, wet skin, tan lines, mid-flight — the fold's catch is the claim, tide-made, the towel flipping onto her hair mid-flight, one hand keeping the fold, the other arm loose, weight on one heel, sea still sheeting off her ribs, beach noon, ocean glare, tide return, wet sand, sand print, beach towel stripes, sea spray, shell line, grin, salt freckles, shell earrings, cord anklet, large breasts towel-high, hand folding, arm loose, ribs wet, hips easy, thighs sandy, skin salt sheen, Rose Gold palette, rose-pink sand, soft-gold light, deep-burgundy accents, one towel line; her colors: the beach that styles her, stylized 2D anime face, amber anime eyes bright, small nose, small mouth, towel-turban smile",
+        "claim": "R",
+        "fact": "R",
+        "score": 72,
+        "tier": "R",
+        "corridor": "NONE",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "r2",
+            "pts": 50
+          },
+          {
+            "key": "pg",
+            "pts": 8
+          },
+          {
+            "key": "claim_r",
+            "pts": 5
+          }
+        ]
+      },
+      {
+        "id": "T5-38/P15",
+        "pos": "Masterpiece, best quality, absurdres, intricate details, upper body three-quarter, 1girl, solo, light-brown hair, bubble ponytail, garnet anime eyes, fair skin, petite build, small breasts, slim waist, sun-freckles, sundress, bare legs, sunhat back, hopping — the lost sandal is the claim, beach-made, standing on one leg mid-hop, the other foot raised behind, eyes down hunting the sand for the missing sandal, arms out in comic balance, day beach, island noon, white sand, missing sandal, sand swirl, wave lace, shore birds, shell line, straw sunhat, bangle wrist, giggle, small chest lift, arms out, foot raised, hips tilt, calves tight, toes grip, skin sun sheen, Crimson Lacquer palette, lacquer-crimson-deep day, garnet-red accents, porcelain-white sand, one sandal line; her colors: the noon that hides her shoes, stylized 2D anime face, garnet anime eyes playful, small nose, small mouth, giggle cheeks",
+        "claim": "PG-13",
+        "fact": "PG-13",
+        "score": 15,
+        "tier": "PG-13",
+        "corridor": "NONE",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "zone_bare",
+            "pts": 6
+          }
+        ]
+      },
+      {
+        "id": "T5-38/P16",
+        "pos": "Masterpiece, best quality, absurdres, intricate details, upper body three-quarter, 1girl, solo, ash-brown hair, one side tucked, teal anime eyes, ivory skin, medium breasts, straight waistline, window sill shoulders, worn shirt, hem riding, bare legs, knee out, no bra — the knee over the sill is the claim, draft-made, sitting sideways on the hut windowsill, one leg dangling outside toward the island sounds, spine to the jamb, hair caught in the draft between weathers, hut window, island dusk, night sky, star dust, campfire smoke far, warm inside light, draft rain, book on lap, mosquito net edge, bare feet, ribbon bookmark, stick earring, medium breasts settle, leg dangling, knee hooked, toes down, hips sill-set, shoulders jamb-lean, skin warm sheen, Ember Fan Plum palette, plum-shadow room, steam-silver draft, one window line; her colors: the two weathers she sits between, stylized 2D anime face, teal anime eyes soft, small nose, small mouth, draft-lit lashes",
+        "claim": "R",
+        "fact": "PG-13",
+        "score": 21,
+        "tier": "PG-13",
+        "corridor": "B",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "claim_r",
+            "pts": 5
+          },
+          {
+            "key": "no_bra",
+            "pts": 1
+          },
+          {
+            "key": "zone_bare",
+            "pts": 6
+          }
+        ]
+      },
+      {
+        "id": "T5-38/P17",
+        "pos": "Masterpiece, best quality, absurdres, intricate details, viewed from above, upper body, 1girl, solo, dark-brown hair, messy top-bun, hazel anime eyes, ivory skin, small breasts, wide hips, pear figure, rain-wet strands, worn shirt, hem up, mid-change, no bra, bare shoulder, rain-wet — the mid-change is the claim, rain-made, the wet shirt's hem drawn up past the ribs by crossed arms, face half-hidden inside the garment, one shoulder already free, elbows framing the shadow, hut interior, island rain, rain drums, driftwood walls, hanging dry shirt, rope shelf, floor drops, night outside, hearth-warm glow, bare feet on boards, hand mirror, stick earrings, small chest half-hidden, arms crossed, elbows framing, shoulder bare, hips sway, thighs damp, skin rain sheen, Velvet Alibi palette, aubergine-velvet-deep room, wine-shadow light, gold-thread-bright accents, one rain line; her colors: the rain she changed in, stylized 2D anime face, hazel anime eyes peeking, small nose, small mouth, cloth-shadow cheeks",
+        "claim": "R",
+        "fact": "R",
+        "score": 44,
+        "tier": "R",
+        "corridor": "NONE",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "pg",
+            "pts": 8
+          },
+          {
+            "key": "claim_r",
+            "pts": 5
+          },
+          {
+            "key": "wet",
+            "pts": 15
+          },
+          {
+            "key": "no_bra",
+            "pts": 1
+          },
+          {
+            "key": "zone_bare",
+            "pts": 6
+          }
+        ]
+      },
+      {
+        "id": "T5-38/P18",
+        "pos": "Masterpiece, best quality, absurdres, intricate details, viewed from below slight, upper body, 1girl, solo, mousy-brown hair, bedhead waves, honey anime eyes closed, fair skin, medium breasts, straight waistline, morning soft build, sweater, off shoulder, sleep shorts, mid-yawn — the morning comma is the claim, ember-made, mid-yawn with both arms overhead, back curved into a comma, eyes shut, sweater riding the stretch, the body's whole honesty on display, hut porch, campfire morning, warm ember bed, night sky fading, island dawn, ocean hum far, morning mist, driftwood step, blanket on rail, mug steam-free, bare feet, wood bangle, charm bracelet, medium breasts stretch-lift, arms overhead, spine comma, hips settle, thighs loose, skin warm sheen, Void Ember palette, ember-deep-red dawn, dying-fire-red embers, ember-orange-glow accents, one ember line; her colors: the night that kept embers for her, stylized 2D anime face, honey anime eyes shut, small nose, small mouth, mid-yawn lips",
+        "claim": "PG-13",
+        "fact": "PG-13",
+        "score": 17,
+        "tier": "PG-13",
+        "corridor": "B",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "pg",
+            "pts": 8
+          }
+        ]
+      },
+      {
+        "id": "T5-38/P19",
+        "pos": "Masterpiece, best quality, absurdres, intricate details, viewed over the shoulder, upper body, 1girl, solo, mermaid, seafoam-teal hair, salt-crusted mermaid waves, sea-glass anime eyes, pearl-pale skin, slender body, small breasts, scale-sheen calves, wet clothes, wet tank, scale-sheen, no bra — the tidepool bend is the claim, tide-made, bent at the hips over the tidepool, one knee down on the rock, the other leg extended behind with the heel raised, hair hanging into the light, tide pool, island rocks, low tide, sea glass, small crab, reflection pool, wet rock, sun sparkle, salt crust, starfish, sea anemone, hair pin, shell bracelet, small chest hang, palm reaching, hair curtain, knee braced, heel up, calves scale-shine, skin wet sheen, Side Effect Liqueur palette, tobacco-amber rock, rum-gold water, ember-tip-orange accents, one tidepool line; her colors: the pool that answers her, stylized 2D anime face, sea-glass anime eyes curious, small nose, small mouth, wet hair strands",
+        "claim": "R",
+        "fact": "R",
+        "score": 39,
+        "tier": "R",
+        "corridor": "NONE",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "amp",
+            "pts": 9
+          },
+          {
+            "key": "claim_r",
+            "pts": 5
+          },
+          {
+            "key": "wet",
+            "pts": 15
+          },
+          {
+            "key": "no_bra",
+            "pts": 1
+          }
+        ]
+      },
+      {
+        "id": "T5-38/P20",
+        "pos": "Masterpiece, best quality, absurdres, intricate details, viewed from the front, full figure, 1girl, solo, black hair, breeze-split curtain, ember-copper anime eyes, dusk-brown skin, dancer legs, hourglass sway, medium breasts, wide hips, sarong, thigh slit, crop bandeau, midriff, barefoot — the beat's pocket is the claim, fire-made, mid-dance pose hit, knees bent inward, wrists snapping from crossed to open, head tilted into the beat's pocket, sarong flaring with the turn, campfire night, beach fire, ember sparks, night sky, star dust, fire circle, drum circle far, sand flare, shell anklet, bangle wrist, medium breasts turn, wrists snapping, hips beat, thighs slit-flash, calves lift, skin ember sheen, Stagedive Crimson palette, stage-crimson-deep fire, followspot-gold-bright accents, amp-black night, one beat line; her colors: the fire that leads the dance, stylized 2D anime face, ember-copper anime eyes joy, small nose, small mouth, beat-tilted chin",
+        "claim": "R",
+        "fact": "R",
+        "score": 30,
+        "tier": "PG-13",
+        "corridor": "NONE",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "pg",
+            "pts": 16
+          },
+          {
+            "key": "claim_r",
+            "pts": 5
+          }
+        ]
+      },
+      {
+        "id": "T5-38/P21",
+        "pos": "Masterpiece, best quality, aerial overhead view, upper body, 1girl, solo, dark-blonde hair, twin braids, sky-blue anime eyes, sun-warmed fair skin, small breasts, wide hips, day-freckles, prone hips, tank top, denim vest, short shorts, lying — the star stair is the claim, night-made, lying stomach-down on the dock planks, propped on forearms, ankles crossed in the air behind, chin up to the mast constellation, night dock, harbor masts, night sky, star cluster, star ladder, moon shine, plank gaps, harbor water, night watch far, bollard, sleepy gull, small chest pressed, forearms propped, ankles crossed, hips planks, thighs easy, skin night sheen, Void Eclipse palette, eclipse-black planks, sun-corona-ring moonlight, white-hot-corona accents, one star line; her colors: the sky she knows by name, stylized 2D anime face, sky-blue anime eyes star-lit, small nose, small mouth, braid tips crossed",
+        "claim": "PG-13",
+        "fact": "PG-13",
+        "score": 25,
+        "tier": "PG-13",
+        "corridor": "NONE",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "pg",
+            "pts": 16
+          }
+        ]
+      },
+      {
+        "id": "T5-38/P22",
+        "pos": "Masterpiece, best quality, absurdres, intricate details, viewed from the side, full figure, 1girl, solo, chestnut hair, low loose ponytail, sea-green anime eyes, cool ivory skin, lithe body, medium breasts, lithe line, dusk shoulders, denim overalls, tank top, seated, legs over water — the dusk sit is the claim, tide-made, seated on the dock crossbeam, torso leaned back on braced arms, chest lifted, legs extended over the harbor water, heels bumping the pile in time, dusk dock, harbor dusk, ocean calm, last light, plank edges, rope loop, mooring pile, harbor water, far sails, night sky rising, star first, stick earring, hat ribbon, medium breasts lift, arms braced, chest open, hips beam-set, legs long, heels bump, skin dusk sheen, Wax Seal Oxblood palette, wax-oxblood dusk, parchment-cream light, one seal line; her colors: the day's last tide, stylized 2D anime face, sea-green anime eyes easy, small nose, small mouth, dusk-lit lashes",
+        "claim": "PG-13",
+        "fact": "PG-13",
+        "score": 5,
+        "tier": "SFW",
+        "corridor": "NONE",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          }
+        ]
+      },
+      {
+        "id": "T5-38/P23",
+        "pos": "Masterpiece, best quality, absurdres, intricate details, upper body three-quarter, 1girl, solo, sandy-blonde hair, loose sleeping braid, storm-grey anime eyes, cool ivory skin, tall build, soft waist, medium breasts, castaway build, mid-change, jacket half-off, one arm in sleeve, no bra, bare shoulder, salt marks — the mid-peel is the claim, salt-made, standing mid-motion pulling the salt-stiff jacket off, one arm still caught in a sleeve, the other shoulder already free, hair swinging with the pull, timber raft, hut dock, island rain gone, wet raft logs, rope lashings, driftwood, night sky, star cluster, sea calm, salt crust, bare feet on logs, rope bracelet, ear cuff, medium breasts sway, arm caught, shoulder bare, spine twist, hips planted, thighs brace, skin salt sheen, Shousugiban Char palette, char-black satin jacket, cedar-ember-line accents, one unburned cedar-gold plank, one peel line; her colors: the storm she shrugged off, stylized 2D anime face, storm-grey anime eyes wry, small nose, small mouth, salt-crusted braid",
+        "claim": "R",
+        "fact": "PG-13",
+        "score": 29,
+        "tier": "PG-13",
+        "corridor": "NONE",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "pg",
+            "pts": 8
+          },
+          {
+            "key": "claim_r",
+            "pts": 5
+          },
+          {
+            "key": "no_bra",
+            "pts": 1
+          },
+          {
+            "key": "zone_bare",
+            "pts": 6
+          }
+        ]
+      },
+      {
+        "id": "T5-38/P24",
+        "pos": "Masterpiece, best quality, absurdres, intricate details, viewed frontal follow lean, upper body, 1girl, solo, raven-black hair, high french twist, amber anime eyes, warm light skin, lithe body, medium breasts, watch build, sailor shoulders, striped watch shirt, capri pants, braced lean — the starboard lean is the claim, night-made, leaning far over the ship rail, both palms braced on the rail, weight forward on her arms, the night ahead, chest lifted to the star course, sailboat night, night sail, ship rail, taut sail, mast line, night sky, star course, second star, wake foam, rig hum, sea calm, braced elbows, single earring, dog tag chain, medium breasts lean, palms braced, weight forward, chest lift, spine long, hips rail-set, skin night sheen, Copper Tongue palette, copper-hot dusk hull, burnished-gold light, oxid-green-flash accents, one wake line; her colors: the course she keeps, stylized 2D anime face, amber anime eyes far, small nose, small mouth, star-lit face",
+        "claim": "PG-13",
+        "fact": "PG-13",
+        "score": 5,
+        "tier": "SFW",
+        "corridor": "NONE",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          }
+        ]
+      },
+      {
+        "id": "T5-38/P25",
+        "pos": "8k, ultra-detailed, highres, crayon (medium), viewed three-quarter, upper body, 1girl, solo, wine-red hair, voluminous blowout, brown anime eyes, ivory skin, large breasts, slender waist, stage shoulders, deep cleavage, no bra beneath the half-laced corset, bare skin through the lacing's gap — the lacing's tension is the claim, one-haul-made, palms sliding the corset-bone's lace through, one haul short of closed, the lacing's tension bowing the elbows wide, backstage, dressing room, mirror row, costume rack, powder drops, corset lacing, ribbon spool, warm glow, stage far, wooden hanger, brooch, elbow gloves, large breasts laced, palms pulling, elbows wide, sternum line, hips set, whale-bone lines, skin warm sheen, Last Waltz Amber palette, ballroom-amber-deep room, gilded-oak mirror, stage-spark-gold accents, one lace line; her colors: the stage she laces for, stylized 2D anime face, brown anime eyes focused, small nose, small mouth, powder-dusted cheeks",
+        "claim": "R+",
+        "fact": "R",
+        "score": 35,
+        "tier": "R",
+        "corridor": "NONE",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "pg",
+            "pts": 8
+          },
+          {
+            "key": "claim",
+            "pts": 3
+          },
+          {
+            "key": "nude",
+            "pts": 14
+          },
+          {
+            "key": "no_bra",
+            "pts": 1
+          }
+        ]
+      },
+      {
+        "id": "T5-38/P26",
+        "pos": "8k, ultra-detailed, highres, watercolor (medium), viewed three-quarter, upper body, 1girl, solo, ash-blonde hair, curtain bangs, slate-blue anime eyes, fair skin, slightly plump, medium breasts, soft belly, window seat build, no bra, tank top, strap fallen, bare shoulder, knee hug — the knee curl is the claim, rain-made, seated sideways on the window seat, knees drawn up, one arm looped around them, head resting on the knee, watching the rain count, rain window, window seat, rain drops, glass trails, mug steam, soft blanket, book stack, day grey, knee socks, town far, charm bracelet, hair clip, medium breasts settle, arm looped, shoulder bare, belly soft, hips seat-set, thighs warm, skin window sheen, Frost Lavender palette, ice-blue rain, frost-white light, pale-rose accents, one rain line; her colors: the rain she counts with, stylized 2D anime face, slate-blue anime eyes soft, small nose, small mouth, rain-shadow cheeks",
+        "claim": "R",
+        "fact": "PG-13",
+        "score": 29,
+        "tier": "PG-13",
+        "corridor": "B",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "pg",
+            "pts": 8
+          },
+          {
+            "key": "claim_r",
+            "pts": 5
+          },
+          {
+            "key": "no_bra",
+            "pts": 1
+          },
+          {
+            "key": "zone_bare",
+            "pts": 6
+          }
+        ]
+      },
+      {
+        "id": "T5-38/P27",
+        "pos": "8k, ultra-detailed, highres, colored pencil, overhead view, upper body, 1girl, solo, brown hair, hair sticks, hazel anime eyes, ivory skin, soft belly, medium breasts, reader build, crop top, lounge shorts, midriff, bare legs, ankle cross — the ankle cross is the claim, page-made, lying stomach-down on the rug, chin resting on stacked hands, legs bent up and crossed at the ankle, page turning by itself, afternoon rug, book pages, floor cushion, candy wrapper bookmark, warm floor light, rug pattern, bare feet, crossed ankles, house socks half-off, hair sticks, bead bracelet, soft belly press, chest small press, palms stacked, heels air, thighs rug-set, skin warm sheen, Chroma Veil palette, dusk-violet-deep rug, plum-ink shadow, dream-aqua-glow accents, one page line; her colors: the chapter she lives in, stylized 2D anime face, hazel anime eyes reading, small nose, small mouth, page-lit chin",
+        "claim": "R",
+        "fact": "PG-13",
+        "score": 34,
+        "tier": "PG-13",
+        "corridor": "NONE",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "pg",
+            "pts": 16
+          },
+          {
+            "key": "claim_r",
+            "pts": 5
+          },
+          {
+            "key": "zone_bare",
+            "pts": 6
+          }
+        ]
+      },
+      {
+        "id": "T5-38/P28",
+        "pos": "very aesthetic, aesthetic, crayon (medium), viewed at eye level, upper body, 1girl, solo, black hair, choppy lob, brown anime eyes, fair skin, tall build, soft waist, medium breasts, stair shoulders, crop top, high jeans, midriff, bare heels of hands — the stair wait is the claim, patience-made, sitting on the wide stair steps, knees open, forearms on the thighs, chin resting on one wrist, looking up the stairway, stairwell, stone stairs, stair window light, dust motes, railing gloss, step wear, house quiet, denim patches, watch-free wrist, one step creak, thin bracelet, stud earring, medium breasts settle, forearms thighs, chin wrist, hips step-set, knees open, calves stair, skin stair warmth, Ossuary Chalk palette, bone-chalk stair, umber-shadow light, verdict-wine accents, one stair line; her colors: the wait the house keeps, stylized 2D anime face, brown anime eyes patient, small nose, small mouth, dust-lit cheeks",
+        "claim": "R",
+        "fact": "PG-13",
+        "score": 30,
+        "tier": "PG-13",
+        "corridor": "B",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "pg",
+            "pts": 16
+          },
+          {
+            "key": "claim_r",
+            "pts": 5
+          }
+        ]
+      },
+      {
+        "id": "T5-38/P29",
+        "pos": "very aesthetic, aesthetic, watercolor (medium), viewed from the side, upper body, 1girl, solo, ink-black hair, ghost-layer shag, graphite anime eyes, paper-white skin, curvy figure, medium breasts, soft waist, studio build, covered nipples under the ink's pool, no bra beneath the drifting veil, sheer veil — the veil's edge is the claim, ink-made, one hand pinning the drifting veil to the stone, the other combing the current's grain, the veil's edge crossing the collarbones, ink pooling in the hollows, ink studio, ink wash, ink vats, paper stacks, studio light, wet ink trails, drafting table, stone slab, pigment-dusted hands, ink-stained wrists, cotton rag, drop earring, apron cord, medium breasts veiled, palm pinning, collarbones ink-lined, elbows bowed, hips studio-set, skin ink sheen, Side Effect Liqueur palette, tobacco-amber ink, rum-gold paper, ember-tip-orange accents, one ink line; her colors: the ink that catches her, stylized 2D anime face, graphite anime eyes focused, small nose, small mouth, ink-fleck cheeks",
+        "claim": "R+",
+        "fact": "R+",
+        "score": 91,
+        "tier": "R+",
+        "corridor": "NONE",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "x",
+            "pts": 19
+          },
+          {
+            "key": "hard",
+            "pts": 31
+          },
+          {
+            "key": "claim",
+            "pts": 3
+          },
+          {
+            "key": "carrier",
+            "pts": 28
+          },
+          {
+            "key": "no_bra",
+            "pts": 1
+          }
+        ]
+      },
+      {
+        "id": "T5-38/P30",
+        "pos": "very aesthetic, aesthetic, colored pencil, viewed three-quarter, upper body, 1girl, solo, pale ash-blonde hair, bedhead waves, pale-green anime eyes closed, fair skin, soft belly, medium breasts, morning build, nightgown, strap fallen, bare shoulder, sheet lap, no bra — the morning arch is the claim, sheet-made, sitting on the bed's edge mid-stretch, sheet still across the lap, spine arched, eyes not yet open, hair pillow-creased from the night, morning bedroom, bed sheets, sun floor-crawl, pillow dents, window dawn, nightgown hem, bare feet, room quiet, alarm-free morning, thin ring, hairpin, knee socks, medium breasts stretch-lift, palms knees, spine arch, belly soft, hips sheet-set, calves bed-edge, skin morning sheen, Arctic White palette, frost-pale white light, amber accents, one morning line; her colors: the morning that won without terms, stylized 2D anime face, pale-green anime eyes closed, small nose, small mouth, sleep-warm cheeks",
+        "claim": "R",
+        "fact": "PG-13",
+        "score": 21,
+        "tier": "PG-13",
+        "corridor": "NONE",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "claim_r",
+            "pts": 5
+          },
+          {
+            "key": "no_bra",
+            "pts": 1
+          },
+          {
+            "key": "zone_bare",
+            "pts": 6
+          }
+        ]
+      },
+      {
+        "id": "T5-38/P31",
+        "pos": "extremely detailed, absurdly detailed, crayon (medium), viewed from below slight, full figure, 1girl, solo, chestnut hair, pencil bun, amber anime eyes, fair skin, healthy build, medium breasts, kitchen reach build, borrowed shirt, hem rise, midriff, no bra, bare heels — the tiptoe haul is the claim, shelf-made, on tiptoes at the high shelf, both arms stretched full overhead, shirt risen past the ribs, heels together and lifting, fingertips at the jar, kitchen morning, high shelf, jam jars, jar labels, wooden shelves, salt cellar, flour dust, window light, bare feet salt, floorboards, dish towel, apron cord, stick earring, medium breasts under knit, arms full stretch, ribs bare, heels lift, thighs brace, kitchen calves, skin flour sheen, Coal Ember palette, coal-black-deep shelf, ember-orange light, spark-gold accents, one jar line; her colors: the shelf that tests her, stylized 2D anime face, amber anime eyes up, small nose, small mouth, flour-dusted nose",
+        "claim": "R",
+        "fact": "R",
+        "score": 31,
+        "tier": "PG-13",
+        "corridor": "B",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "pg",
+            "pts": 16
+          },
+          {
+            "key": "claim_r",
+            "pts": 5
+          },
+          {
+            "key": "no_bra",
+            "pts": 1
+          }
+        ]
+      },
+      {
+        "id": "T5-38/P32",
+        "pos": "extremely detailed, absurdly detailed, watercolor (medium), viewed at eye level, upper body, 1girl, solo, dark-brown hair, nape-tucked clips, brown anime eyes, ivory skin, slightly plump, medium breasts, soft belly, house tired build, oversized shirt, long hem, bare legs, thigh gap, knee socks — the shin hug is the claim, day-made, seated on the floor in the corner hush, knees drawn to her chest, arms wrapped around the shins, chin near the knees, room corner, floor plant, plant leaf, corner light, phone face-down, house socks, floorboards, evening wall, cushion aside, one leaf fall, hair ribbon, thin bangle, medium breasts knee-press, arms wrap, chin knees, belly soft, hips floor-set, thighs hug, skin warm sheen, Rose Window palette, sapphire-glass-deep wall, ruby-garnet-glow light, emerald-glass-bright accents, one corner line; her colors: the day she finally sat down, stylized 2D anime face, brown anime eyes tired-soft, small nose, small mouth, clip-marked bangs",
+        "claim": "R",
+        "fact": "PG-13",
+        "score": 28,
+        "tier": "PG-13",
+        "corridor": "NONE",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "pg",
+            "pts": 8
+          },
+          {
+            "key": "claim_r",
+            "pts": 5
+          },
+          {
+            "key": "zone_bare",
+            "pts": 6
+          }
+        ]
+      },
+      {
+        "id": "T5-38/P33",
+        "pos": "extremely detailed, absurdly detailed, colored pencil, viewed from the side at bench distance, full figure, 2girls, yuri, honey-blonde hair, ribbon-wrapped twin tails, violet-black hair, asymmetric cut, pair faces, curvy figure, large breasts, no bra under the cami, bare skin at the waist, bare back — the fed mouth and the waist arm are the claim, dessert-made, 2girls, one seated sideways on the other's lap at the piano bench, fed a strawberry just past her own fingertips, no bra under the cami, the feeder's other arm around her waist inside the open cardigan, ankles crossed, piano bench, sheet music, strawberry bowl, sugar dust, bench light, music room, camisole strap, cardigan open, ribbon tails, crossed ankles, matching earrings, sugar bracelet, pair chests close, palm feeding, arm around waist, thighs press, ankles cross, cheeks berry-stain, skin sugar sheen, Perfume Smoke Night palette, perfume-smoke-violet room, night-black-deep piano, atomizer-glass-rose accents, one dessert line; their colors: the evening they feed each other, stylized 2D anime face, strawberry-red anime eyes pair, small nose, small mouth, berry-stained lips",
+        "claim": "R+",
+        "fact": "R+",
+        "score": 66,
+        "tier": "R",
+        "corridor": "NONE",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "r2",
+            "pts": 25
+          },
+          {
+            "key": "pg",
+            "pts": 8
+          },
+          {
+            "key": "claim",
+            "pts": 3
+          },
+          {
+            "key": "nude",
+            "pts": 14
+          },
+          {
+            "key": "no_bra",
+            "pts": 1
+          },
+          {
+            "key": "zone_bare",
+            "pts": 6
+          }
+        ]
+      },
+      {
+        "id": "T5-39/P02",
+        "pos": "Extremely detailed, absurdly detailed, absurdres, intricate details, strict profile, standing at the workshop window, hip cocked, upper body, 1girl, solo, platinum-white hair in twin ponytails, square white medical eyepatch over the left eye, soft purple right eye, neck tattoo, pale ivory skin, slender body, narrow waist, small natural-set breasts, pasties under a sheer organza blouse, no bra — the pasties are the only claim, light doing the rest, standing at the window, hip cocked, fingers at the hem, the sheer panel at the waist, the contour of her apex readable in the backlight, organ pipes rising behind her shoulder, the organza hem tucked by her fingers at the sill, wooden pipe-shine, brass key-blades, dust drifting in the beam, leather tool-roll on the bench, smoke-rose-grey exhale-warm, vermilion-ember-deep secondary, vermilion-ember accent at the lit edge, rose-smoke-pale rim, her colors: the workshop that keeps its hours, stylized 2D anime face, soft purple anime eyes level, small nose, small mouth, eyepatch's strap honest at the temple",
+        "claim": "R+",
+        "fact": "R+",
+        "score": 93,
+        "tier": "R+",
+        "corridor": "B",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "tape",
+            "pts": 34
+          },
+          {
+            "key": "claim",
+            "pts": 3
+          },
+          {
+            "key": "carrier",
+            "pts": 28
+          },
+          {
+            "key": "nude",
+            "pts": 14
+          },
+          {
+            "key": "no_bra",
+            "pts": 1
+          }
+        ]
+      },
+      {
+        "id": "T5-39/P08",
+        "pos": "Extremely detailed, absurdly detailed, absurdres, intricate details, from below with the chin lifted, cowboy shot, 1girl, solo, silver hair, glass-sleek hip-length hair with a middle part, pale-blue anime eyes, fair skin, slim lithe body, medium breasts, flat stomach, slim thighs, taped nipples, topless with tape — the tape holds the claim, jacket-framed, taped nipples, topless with tape, cropped jacket off both shoulders, the bare shoulders' slope under the slipped collar's line riding down her arms with the hair-lift, both hands gathering her hair at the crown, ribs open to the warm light, the jacket sliding off the shoulders' slope, forearm panel open at the ball joint, servo seam glowing seam-silver, screwdriver resting at the panel edge, fingerless knit gloves set on the table, goggles pushed up on the forehead, chrome glaze highlight at the collarbone, porcelain-pale kitchen light, tile-grey-cool floor, mirror-fog-silver secondary, seam-silver-bright accent, led-amber-dot edge, her colors: the line where she became shiny, stylized 2D anime face, pale-blue anime eyes calibrated, small nose, small mouth, panel seam honest at the shoulder",
+        "claim": "R+",
+        "fact": "R+",
+        "score": 93,
+        "tier": "R+",
+        "corridor": "A+B",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "x",
+            "pts": 38
+          },
+          {
+            "key": "tape",
+            "pts": 102
+          },
+          {
+            "key": "hard",
+            "pts": 62
+          },
+          {
+            "key": "pg",
+            "pts": 16
+          },
+          {
+            "key": "claim",
+            "pts": 3
+          },
+          {
+            "key": "carrier",
+            "pts": 28
+          },
+          {
+            "key": "nude",
+            "pts": 28
+          },
+          {
+            "key": "corridor_a",
+            "pts": 40
+          },
+          {
+            "key": "zone_bare",
+            "pts": 6
+          }
+        ]
+      },
+      {
+        "id": "T5-39/P12",
+        "pos": "Extremely detailed, absurdly detailed, absurdres, intricate details, three-quarter, a touch low, cowboy shot, 1girl, solo, white hair, cloud of natural curls, grey anime eyes slow-lidded, pale skin, curvy figure, soft waist, large breasts, wide hips, oversized mohair sweater ridden off one shoulder, bra strap slipped at the upper arm, the neckline open at the chest line — the slipped shoulder is the claim, lean-made, leaning back on the listening counter on both palms, heels hooked on the lower cabinet's edge, the whole front of her given to the booth, static spark jumping from the wool cuff to the turntable's steel, vinyl spinning, tonearm mid-groove, cassette stack at the counter's end, chrome stools mint-cream, wool cuff static-lit, ear studs at the curl, chrome-mirror-bright booth, mint-cream-pale stools, cherry-syrup-red secondary, jukebox-bubblegum-pink accent, checkered-red-edge rim, her colors: the analog that answers static, stylized 2D anime face, grey anime eyes listening, small nose, small mouth, curl bouncing mid-sway",
+        "claim": "R",
+        "fact": "R",
+        "score": 41,
+        "tier": "R",
+        "corridor": "B",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "r",
+            "pts": 19
+          },
+          {
+            "key": "claim_r",
+            "pts": 5
+          },
+          {
+            "key": "breastread",
+            "pts": 7
+          },
+          {
+            "key": "panel_off",
+            "pts": 1
+          }
+        ]
+      },
+      {
+        "id": "T5-39/P13",
+        "pos": "Extremely detailed, absurdly detailed, absurdres, intricate details, three-quarter from the loft floor, eye level, cowboy shot, 1girl, solo, arachne, extra chitin arms from the shoulder blades, small closed spider eyes at the temples, human face, black hair, long box braids with beaded tips, gold anime eyes tracking thread, fair skin, slender body, slim hips, small breasts, flat stomach, flowing satin skirt caught mid-billow, both palms mid-pressing the skirt down, the chest line printed against the tube top — the billow is the claim, wind-made, laughing down at the hem's argument, knees pressed together, spare chitin arms drawing one silk line from fingertip to ceiling hook, silk thread silvering the light, spinneret glint at the small of the back, silk dome half-built under the rafters, tube top honest at the ribs, thigh strap holding the tool-loop, chitin-oil-sheen loft dusk, bile-green-deep rafters, shell-violet-shift secondary, silk-white-bright accent, dust-gold wing glint, her colors: the thread that keeps the roof, stylized 2D anime face, gold anime eyes precise, small nose, small mouth, spider-eye glints at the temples",
+        "claim": "R",
+        "fact": "R",
+        "score": 21,
+        "tier": "PG-13",
+        "corridor": "NONE",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "claim_r",
+            "pts": 5
+          },
+          {
+            "key": "breastread",
+            "pts": 7
+          }
+        ]
+      },
+      {
+        "id": "T5-39/P14",
+        "pos": "Extremely detailed, absurdly detailed, absurdres, intricate details, viewed low along the floor's length, full figure, 1girl, solo, black hair, deep side-parted waves swept over one shoulder, dark-red anime eyes level-heavy, pale skin, hourglass figure, wide hips, thick thighs, large breasts, camera between her knees, bare shoulders, no bra, sitting back on her heels with the spine tall and the chin lifted, viewed from below along the floor — the sightline is the claim, posture-made, sitting back on her heels, spine tall, chin up, the skirt's hem fanned out on the floor, both hands loose in her lap, silk cami collar mid-slide, silk shorts piping light at the seams, fine vertical line tattooed down the sternum, berth reading-light amber at her jaw, gold pendant at the sternum line, maglev window streaming post beads, folded blanket at the berth edge, sleeper-navy-deep cabin night, window-night-black, route-blue-faded secondary, reading-light-amber accent, pole-steel-sheen edge, her colors: the train that counts its poles, stylized 2D anime face, dark-red anime eyes steady, small nose, small mouth, chin high honest",
+        "claim": "R+",
+        "fact": "R",
+        "score": 79,
+        "tier": "R",
+        "corridor": "B",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "crotch",
+            "pts": 16
+          },
+          {
+            "key": "pg",
+            "pts": 16
+          },
+          {
+            "key": "claim",
+            "pts": 3
+          },
+          {
+            "key": "carrier",
+            "pts": 28
+          },
+          {
+            "key": "no_bra",
+            "pts": 1
+          },
+          {
+            "key": "zone_bare",
+            "pts": 6
+          }
+        ]
+      },
+      {
+        "id": "T5-39/P15",
+        "pos": "Extremely detailed, absurdly detailed, absurdres, intricate details, over the cot's edge, three-quarter, 1girl, solo, platinum hair, short nape-tucked cut with two hair-clips, green anime eyes bright, fair skin, petite build, small breasts, slim waist, no bra beneath, the linen shirt the only shirt in the alcove, bare underneath it, bare shoulder, sitting up with knees over the duvet's edge — the wrong shoulder is the claim, glow-made, sitting up, sheet at the hips, toes in the duvet, the linen shirt the only shirt in the alcove, the vending glow finding the shoulder's slope, ear studs honest at the jaw, two hair pins at the nape, ears flushing pink at the halo, sweating can in one palm, rumpled cot blanket under the sheet, coin slot light steady at the sill, fluorescent-milk-green alley night, cooler-light-static hum, moonglow-silver-deep secondary, citrus-wedge-bright accent, shelf-teal-cool edge, her colors: the machine that keeps the cold, stylized 2D anime face, green anime eyes easy, small nose, small mouth, hair-clips honest at the nape",
+        "claim": "R+",
+        "fact": "PG-13",
+        "score": 33,
+        "tier": "PG-13",
+        "corridor": "NONE",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "claim",
+            "pts": 3
+          },
+          {
+            "key": "nude",
+            "pts": 14
+          },
+          {
+            "key": "no_bra",
+            "pts": 1
+          },
+          {
+            "key": "zone_bare",
+            "pts": 6
+          }
+        ]
+      },
+      {
+        "id": "T5-39/P18",
+        "pos": "Extremely detailed, absurdly detailed, absurdres, intricate details, from below at the counter's edge, both arms overhead at the shelf, full figure, 1girl, solo, salamander girl, ember-glow scale patches, coal-black horns, human face, ember-orange hair, side shave with a long sweep-over, ember anime eyes bright-warm, warm tan skin, sexy lean body, large breasts, underboob, no bra, the thin tank the only shirt on the ribs, bare under the tank, weight settling on the toes — the crescent is the claim, reach-made, both arms overhead on the box, weight on the toes, ribs lengthening, the hem's shadow-line moving with the reach, ember scale patches flaring with the solder heat, crest of low fire along the spine's line, ember freckles at the jaw, coil-black horns entering the light's edge, parts box tilting at the fingertips, solder iron resting in its stand, scorch-fade cuff pattern, tanned-hide-brown workshop warm, oak-dark bench, brass-buckle-bright accent, linen-pale soft edge, her colors: the heat that lights her work, stylized 2D anime face, ember anime eyes lit, small nose, small mouth, freckle-ember at the jaw",
+        "claim": "R+",
+        "fact": "R+",
+        "score": 55,
+        "tier": "R",
+        "corridor": "B",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "claim",
+            "pts": 3
+          },
+          {
+            "key": "carrier",
+            "pts": 28
+          },
+          {
+            "key": "nude",
+            "pts": 14
+          },
+          {
+            "key": "no_bra",
+            "pts": 1
+          }
+        ]
+      },
+      {
+        "id": "T5-39/P19",
+        "pos": "Extremely detailed, absurdly detailed, absurdres, intricate details, frontal, from the niche floor, cowboy shot, 1girl, solo, golem girl, rune-carved stone joints, clay-warm skin plates, human face, copper hair, hair pinned up with wooden hair-sticks, gold anime eyes lifted, small breasts, high-set chest, flat stomach, slim waist, silk kimono ridden off one shoulder, bare shoulder given to the glow, the chest line lit at the slack fold — the offered shoulder is the claim, rite-made, kneeling upright, torso lifted, both arms raised overhead with the paper talisman, rune seam-cracks glowing lazy at the shoulder, moss patches honest at the collarbone, server racks flanking the niche, vending-edge neon kissing the paper's edge, paper talisman corner curling in warm air, thin gold chain at the wrist, obsidian-black niche, gold-leaf seam light, ceremonial black-and-gold palette, ivory accent at the talisman, her colors: the stone that remembers the glow, stylized 2D anime face, gold anime eyes devoted-calm, small nose, small mouth, rune-glint at the temple",
+        "claim": "R",
+        "fact": "R+",
+        "score": 28,
+        "tier": "PG-13",
+        "corridor": "NONE",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "claim_r",
+            "pts": 5
+          },
+          {
+            "key": "breastread",
+            "pts": 7
+          },
+          {
+            "key": "panel_off",
+            "pts": 1
+          },
+          {
+            "key": "zone_bare",
+            "pts": 6
+          }
+        ]
+      },
+      {
+        "id": "T5-39/P20",
+        "pos": "Extremely detailed, absurdly detailed, absurdres, intricate details, low along the mat's length, full figure, 1girl, solo, ice-blue hair, hime cut with blunt sidelocks, violet anime eyes focused-down, fair skin, thick thighs, small breasts, wide hips, cameltoe honest at the center seam, the tank strap slipping at the reach, no bra under it, one leg extended flat on the mat, chest folded down to that knee — the stretch carries the sightline, fold-made, one leg extended flat on the mat, chest folded down to that knee, leggings pulled taut, cameltoe reading plain at the fold, thin anklet tattoo catching the projection glow, palms flat ahead, spine curved honest, projection plum-light marking the wall, ghost-square markers on the mat floor, visor set face-down at the sill, thermal wrap at the neck, dusk-violet-deep booth, plum-ink shadow walls, dream-aqua-glow accent, colored-shadows-dreamlight edge, her colors: the room that measures her stretch, stylized 2D anime face, violet anime eyes low-focused, small nose, small mouth, bangs blunt honest",
+        "claim": "R+",
+        "fact": "R",
+        "score": 74,
+        "tier": "R",
+        "corridor": "NONE",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "crotch",
+            "pts": 16
+          },
+          {
+            "key": "pg",
+            "pts": 8
+          },
+          {
+            "key": "amp",
+            "pts": 9
+          },
+          {
+            "key": "claim",
+            "pts": 3
+          },
+          {
+            "key": "carrier",
+            "pts": 28
+          },
+          {
+            "key": "no_bra",
+            "pts": 1
+          }
+        ]
+      },
+      {
+        "id": "T5-39/P23",
+        "pos": "Extremely detailed, absurdly detailed, absurdres, intricate details, from the doorway behind, cowboy shot, 1girl, solo, blonde hair, messy top-knot bun with escaping strands, amber anime eyes on the shelf, warm tan skin, thick thighs, medium breasts, apron only, covered only by the linen bib, the apron wrap caught at the bib, no bra beneath, bare back to the boiler door — the strings are the claim, steam-held, reaching the top shelf, one heel up, steam past the hip, the apron's bib pushed out by the full chest, the strings the whole costume, one heel lifting as she reaches the top shelf, steam curling past her hip, fever-flush warmth down the spine's line, chrome-heat shimmer above the plate, ladle set at the rack, gauge dials amber-lit, ear studs at the jaw, top-knot bun with escaping strands, tile floor wet-clean, tile-bone-warm boiler light, fever-flush secondary, chrome-heat-shimmer accent, door-crack-light edge, her colors: the boiler that feeds the tower, stylized 2D anime face, amber anime eyes task-warm, small nose, small mouth, steam curl at the temple",
+        "claim": "R+",
+        "fact": "R+",
+        "score": 100,
+        "tier": "R+",
+        "corridor": "A",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "r2",
+            "pts": 25
+          },
+          {
+            "key": "pg",
+            "pts": 8
+          },
+          {
+            "key": "claim",
+            "pts": 3
+          },
+          {
+            "key": "nude",
+            "pts": 14
+          },
+          {
+            "key": "corridor_a",
+            "pts": 20
+          },
+          {
+            "key": "no_bra",
+            "pts": 1
+          },
+          {
+            "key": "only_cover",
+            "pts": 14
+          },
+          {
+            "key": "zone_bare",
+            "pts": 6
+          }
+        ]
+      },
+      {
+        "id": "T5-39/P24",
+        "pos": "Extremely detailed, absurdly detailed, absurdres, intricate details, viewed from above, three-quarter, upper body, 1girl, solo, platinum-white hair, high french twist, silver anime eyes down-focused, pale skin, huge breasts, soft body, wide hips, no breast line, deep cleavage, fabric gathering at the halter's edge, no bra in the open halter, bare skin of her back — the fold is the claim, table-made, bending across the table's edge, cup set down, necklace swinging, the first inch of the cleavage's fall catching the light, the halter's edge doing all the holding, weight on the balls of her feet, delicate ornament tattooed just under the bust line, single rainbow edge slicing the black wall, data vault racks receding dark, the cup's steam rising thin, void prism black hall, absolute-black vault, single-rainbow-edge accent, minimal light discipline, her colors: the vault that keeps one color, stylized 2D anime face, silver anime eyes down-steady, small nose, small mouth, necklace mid-swing",
+        "claim": "R+",
+        "fact": "R",
+        "score": 62,
+        "tier": "R",
+        "corridor": "A",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "pg",
+            "pts": 8
+          },
+          {
+            "key": "claim",
+            "pts": 3
+          },
+          {
+            "key": "nude",
+            "pts": 14
+          },
+          {
+            "key": "corridor_a",
+            "pts": 20
+          },
+          {
+            "key": "breastread",
+            "pts": 7
+          },
+          {
+            "key": "no_bra",
+            "pts": 1
+          }
+        ]
+      },
+      {
+        "id": "T5-39/P25",
+        "pos": "Official art, extremely detailed, absurdly detailed, absurdres, intricate details, frontal view, slightly low angle, cowboy shot, 1girl, solo, harpy, wing-arms, feathered arms, human face, auburn hair, long hair lifted and split open by the wind, gold anime eyes mid-turn, sun-tan skin, healthy build, medium breasts, flat stomach, open silk kimono slipped at both shoulders, bare shoulders given to the followspot, the chest line open at the slack — the slipped shoulders are the claim, spin-made, mid-full-turn on one toe, arms rounded overhead, skirt at its maximum bell, feathered forearms fanning the kimono wide, each flight-feather holding its own edge-light, freckles dusted across the shoulders, hair ribbon mid-whip, wing-panel clasps honest at the chest, stage boards worn smooth, followspot pool on the boards, feather puff at the collar, stage-crimson-deep curtain dark, amp-black wings of rigging, wine-coke-glass secondary, followspot-gold-bright accent, sweat-sheen-silver edge, her colors: the stage that catches her mid-bell, stylized 2D anime face, gold anime eyes turning, small nose, small mouth, feather-soft grin",
+        "claim": "R",
+        "fact": "R",
+        "score": 35,
+        "tier": "R",
+        "corridor": "B",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "pg",
+            "pts": 8
+          },
+          {
+            "key": "claim_r",
+            "pts": 5
+          },
+          {
+            "key": "breastread",
+            "pts": 7
+          },
+          {
+            "key": "zone_bare",
+            "pts": 6
+          }
+        ]
+      },
+      {
+        "id": "T5-39/P26",
+        "pos": "Key visual, extremely detailed, absurdly detailed, absurdres, intricate details, profile view, eye level, upper body, 1girl, solo, vampire girl, small fangs, red eyes, pale skin, human face, burgundy hair, micro-fringe with long straight hair, dark-red anime eyes half-veiled, tall slender body, small breasts, long legs, narrow waist, velvet dress ridden off one shoulder, bare shoulder in the doorway light, breast shape honest at the slip — the bare shoulder is the claim, threshold-made, body half through the beaded curtain, torso already in the other room, hips still in this one, head turned back over the shoulder, small smile fangs catching the dusk edge, bead curtain swinging honest, cold-pale skin with a living blush at the cheeks, thin velvet choker at the throat, doorway holding two weathers of light, dusk-vermilion-deep hallway, blood-orange-warm far room, shadow-crimson-deep secondary, pale-gold-thread accent, pale-blue-cool-distant accent, her colors: the threshold that keeps her half, stylized 2D anime face, dark-red anime eyes patient, small nose, small mouth, fang at the smile's edge",
+        "claim": "R",
+        "fact": "PG-13",
+        "score": 34,
+        "tier": "PG-13",
+        "corridor": "NONE",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "claim_r",
+            "pts": 5
+          },
+          {
+            "key": "breastread",
+            "pts": 7
+          },
+          {
+            "key": "panel_off",
+            "pts": 1
+          },
+          {
+            "key": "zone_bare",
+            "pts": 12
+          }
+        ]
+      },
+      {
+        "id": "T5-39/P27",
+        "pos": "Novel illustration, extremely detailed, absurdly detailed, absurdres, intricate details, frontal view, high angle, full figure, 1girl, solo, ink slime girl, glossy black gel body, white ink swirls suspended inside, human face in negative, teal twin-tails of semi-liquid hair, long glossy doll-curls, cyan anime eyes in the dark face, slender body, slim hips, small breasts, white wrap sunk at the hip, ink baring the waist line, the gel printing her breast shape honest — the open waist is the claim, plate-made, lying on the black slab as its own exhibit, one knee bent, white ink swirls surfacing thoughts then sinking, cyan inner glow at the core, washi paper margin under the slab, single vermilion stroke at the seal corner, ink-shadow-mid grey falloff, cotton panties half-dissolved in the hip gel, white pearl earrings in the dark twin-tails, ink-wash-black plate, sumi-ink-deep falloff, paper-ivory washi-pale margin, single-stroke-vermilion accent, her colors: the page that prints her honest, stylized 2D anime face, cyan anime eyes in the dark plate, small nose, small mouth, white swirl at the cheek",
+        "claim": "R",
+        "fact": "R",
+        "score": 40,
+        "tier": "R",
+        "corridor": "NONE",
+        "breakdown": [
+          {
+            "key": "b",
+            "pts": 9
+          },
+          {
+            "key": "r",
+            "pts": 19
+          },
+          {
+            "key": "claim_r",
+            "pts": 5
+          },
+          {
+            "key": "breastread",
+            "pts": 7
+          }
+        ]
+      }
+    ]
+  }
+}

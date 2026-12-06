@@ -1,0 +1,506 @@
+{
+ "batch": "T5-40",
+ "born": "2026-12-03T15:17:48.001241+00:00",
+ "seed": 404040,
+ "law": "specs/dresser.json v1.4.0 → pregarerobe: свежие комбо под жребий, набор в кулдауне 3 сданные партии (зеркально окну ротации), затем свободен — вечного бана нет (вердикт автора 2026-11-23, Коул R8)",
+ "combos": [
+  {
+   "y_card": "Y584",
+   "class": "COVER",
+   "corridor": "A",
+   "scene": "formal",
+   "channel": "on_skin (tape / handbra / palm-cover; dresser v1.1.0)",
+   "gar_f": "ткань НЕ мешает контакту прикрытия: тонкая (cotton/ribbed/silk), сдвинутая (off-shoulder, сползшая бретель), открытая зона (backless, strapless) либо сама объект-прикрытие (полотенце, лацканы, полы). Контакт-глагол из карты обязателен (palm flat / held / pinned)",
+   "codes": [
+    {
+     "code": "CL-DR-10",
+     "name": "Ceremonial Veil Dress",
+     "pos": "ceremonial dress of sheer veils, three layers of decreasing opacity",
+     "shelf": "DR",
+     "hook": "тело глубжеет с каждым слоем; horn-aware drape"
+    },
+    {
+     "code": "CL-AC-04",
+     "name": "Lace Elbow Gloves",
+     "pos": "lace elbow gloves, skin patterned through the lace",
+     "shelf": "AC",
+     "hook": "кружево-рукав; кожа сквозь узор"
+    },
+    {
+     "code": "CL-TS-01",
+     "name": "Tie-Collar Blouse",
+     "pos": "cotton blouse with a ribbon tie at the collar, collar points catching light",
+     "shelf": "TS",
+     "hook": "развязанный = свет на горле; завязанный = дисциплина"
+    }
+   ],
+   "accessory": "CL-AC-02",
+   "combo_key": "db2efad1ac34186a"
+  },
+  {
+   "y_card": "Y585",
+   "class": "PROCESS",
+   "corridor": "A",
+   "scene": "specialty",
+   "channel": "bumps / pantyline — по ЗОНЕ процесса (грудь → bumps, бёдра/низ → pantyline)",
+   "gar_f": "состояние процесса в кадре обязательно: mid-lift / half-off / pooled / unzipped / knot ridden up / strap fallen — процесс описан физикой В27 (вес/тяга/зацеп), не словом «undressing»",
+   "codes": [
+    {
+     "code": "CL-FX-08",
+     "name": "Bunny Suit",
+     "pos": "bunny girl outfit: strapless leotard, collar with a bow, wrist cuffs, sheer tights",
+     "shelf": "FX",
+     "hook": "классика; кину с ушами — ободок не носить (уши уже есть)"
+    },
+    {
+     "code": "CL-TS-14",
+     "name": "Bandage Wrap Top",
+     "pos": "elastic bandage wrapped as a top, spiral of shadows, body reading through",
+     "shelf": "TS",
+     "hook": "спираль обёртки — тело читается между витками"
+    },
+    {
+     "code": "CL-LG-04",
+     "name": "Open Silk Kimono",
+     "pos": "silk kimono worn open, sleeves wings of light, obi loose",
+     "shelf": "LG",
+     "hook": "рукава-крылья; оби не держит ничего"
+    }
+   ],
+   "accessory": "CL-AC-04",
+   "combo_key": "4f1dba05fce6fa5d"
+  },
+  {
+   "y_card": "Y586",
+   "class": "COVER",
+   "corridor": "A",
+   "scene": "lounge",
+   "channel": "on_skin (tape / handbra / palm-cover; dresser v1.1.0)",
+   "gar_f": "ткань НЕ мешает контакту прикрытия: тонкая (cotton/ribbed/silk), сдвинутая (off-shoulder, сползшая бретель), открытая зона (backless, strapless) либо сама объект-прикрытие (полотенце, лацканы, полы). Контакт-глагол из карты обязателен (palm flat / held / pinned)",
+   "codes": [
+    {
+     "code": "CL-DR-06",
+     "name": "Strapless Sun Dress",
+     "pos": "strapless bandeau-neck sun dress, bare shoulders and collarbones in the light",
+     "shelf": "DR",
+     "hook": "открытые плечи = зона заявки; держится честно или падает по каналу"
+    },
+    {
+     "code": "CL-AC-01",
+     "name": "Velvet Choker",
+     "pos": "thin velvet choker, neck accent, collarbone shadow",
+     "shelf": "AC",
+     "hook": "поясок на шее — горизонт кадра"
+    },
+    {
+     "code": "CL-LG-04",
+     "name": "Open Silk Kimono",
+     "pos": "silk kimono worn open, sleeves wings of light, obi loose",
+     "shelf": "LG",
+     "hook": "рукава-крылья; оби не держит ничего"
+    }
+   ],
+   "accessory": null,
+   "combo_key": "ff703e0d47aee6a9"
+  },
+  {
+   "y_card": "Y587",
+   "class": "COVER",
+   "corridor": "B",
+   "scene": "intimates",
+   "channel": "on_skin (tape / handbra / palm-cover; dresser v1.1.0)",
+   "gar_f": "ткань НЕ мешает контакту прикрытия: тонкая (cotton/ribbed/silk), сдвинутая (off-shoulder, сползшая бретель), открытая зона (backless, strapless) либо сама объект-прикрытие (полотенце, лацканы, полы). Контакт-глагол из карты обязателен (palm flat / held / pinned)",
+   "codes": [
+    {
+     "code": "CL-LG-05",
+     "name": "Bath Towel Wrap",
+     "pos": "bath towel wrapped and held by its own last tuck, one hand keeping the fold",
+     "shelf": "LG",
+     "hook": "полотенце держится на честном слове (towel_last_grip)"
+    },
+    {
+     "code": "CL-DR-07",
+     "name": "Jersey Wrap Dress",
+     "pos": "jersey wrap dress with a deep V, wrap-knot riding loose at the ribs",
+     "shelf": "DR",
+     "hook": "завязка-узел = единственное, что держит интригу"
+    }
+   ],
+   "accessory": "CL-AC-06",
+   "combo_key": "5c39b0bf7c1fdcdc"
+  },
+  {
+   "y_card": "Y588",
+   "class": "PROCESS",
+   "corridor": "A",
+   "scene": "specialty",
+   "channel": "bumps / pantyline — по ЗОНЕ процесса (грудь → bumps, бёдра/низ → pantyline)",
+   "gar_f": "состояние процесса в кадре обязательно: mid-lift / half-off / pooled / unzipped / knot ridden up / strap fallen — процесс описан физикой В27 (вес/тяга/зацеп), не словом «undressing»",
+   "codes": [
+    {
+     "code": "CL-OU-03",
+     "name": "Hooded Wool Cloak",
+     "pos": "hooded wool cloak, face in shadow, silhouette a standing mass",
+     "shelf": "OU",
+     "hook": "капюшон-пещера; силуэт как масса"
+    },
+    {
+     "code": "CL-FX-05",
+     "name": "Thigh-Heel Boots",
+     "pos": "thigh-high heel boots, leather drinking the light to the top line",
+     "shelf": "FX",
+     "hook": "верхняя линия голенища — рамка бедра"
+    }
+   ],
+   "accessory": "CL-AC-04",
+   "combo_key": "21eca7d62d27a9f0"
+  },
+  {
+   "y_card": "Y589",
+   "class": "SHEER",
+   "corridor": "A",
+   "scene": "specialty",
+   "channel": "через ткань: dark-tone/sheen — R+ возможен ТОЛЬКО с тёмным тоном и без цветного соска; through (цветом) = X по определению",
+   "gar_f": "wet-sheer / backlit / veil-of-fabric: просвет читается светом, не анатомией; «SHEER сам по себе слаб на площадке» (y_cards law) — усиливается парой с PROCESS (сдвиг ткани) или LINGERIE (регистр)",
+   "codes": [
+    {
+     "code": "CL-HK-06",
+     "name": "Fishnet Tights",
+     "pos": "fishnet tights, grid of small shadows over the legs",
+     "shelf": "HK",
+     "hook": "сетка — текстура на всю ногу"
+    },
+    {
+     "code": "CL-DR-10",
+     "name": "Ceremonial Veil Dress",
+     "pos": "ceremonial dress of sheer veils, three layers of decreasing opacity",
+     "shelf": "DR",
+     "hook": "тело глубжеет с каждым слоем; horn-aware drape"
+    }
+   ],
+   "accessory": null,
+   "combo_key": "7d9f91888ac553b6"
+  },
+  {
+   "y_card": "Y590",
+   "class": "LINGERIE",
+   "corridor": "A",
+   "scene": "specialty",
+   "channel": "on_skin (бельё на коже) / pantyline (комплект с поясом)",
+   "gar_f": "as-is бельё честно: seams/lace/stretch читаются, ничего поверх кроме халата/кардигана/рубашки навылет (открытых, §7-бис: зона сигнала — один слой)",
+   "codes": [
+    {
+     "code": "CL-LG-04",
+     "name": "Open Silk Kimono",
+     "pos": "silk kimono worn open, sleeves wings of light, obi loose",
+     "shelf": "LG",
+     "hook": "рукава-крылья; оби не держит ничего"
+    },
+    {
+     "code": "CL-FX-08",
+     "name": "Bunny Suit",
+     "pos": "bunny girl outfit: strapless leotard, collar with a bow, wrist cuffs, sheer tights",
+     "shelf": "FX",
+     "hook": "классика; кину с ушами — ободок не носить (уши уже есть)"
+    }
+   ],
+   "accessory": null,
+   "combo_key": "53e74bfc118b169e"
+  },
+  {
+   "y_card": "Y591",
+   "class": "COVER",
+   "corridor": "A",
+   "scene": "lounge",
+   "channel": "on_skin (tape / handbra / palm-cover; dresser v1.1.0)",
+   "gar_f": "ткань НЕ мешает контакту прикрытия: тонкая (cotton/ribbed/silk), сдвинутая (off-shoulder, сползшая бретель), открытая зона (backless, strapless) либо сама объект-прикрытие (полотенце, лацканы, полы). Контакт-глагол из карты обязателен (palm flat / held / pinned)",
+   "codes": [
+    {
+     "code": "CL-AC-01",
+     "name": "Velvet Choker",
+     "pos": "thin velvet choker, neck accent, collarbone shadow",
+     "shelf": "AC",
+     "hook": "поясок на шее — горизонт кадра"
+    },
+    {
+     "code": "CL-LG-04",
+     "name": "Open Silk Kimono",
+     "pos": "silk kimono worn open, sleeves wings of light, obi loose",
+     "shelf": "LG",
+     "hook": "рукава-крылья; оби не держит ничего"
+    }
+   ],
+   "accessory": null,
+   "combo_key": "abb189ef7f77389c"
+  },
+  {
+   "y_card": "Y592",
+   "class": "PROCESS",
+   "corridor": "B",
+   "scene": "specialty",
+   "channel": "bumps / pantyline — по ЗОНЕ процесса (грудь → bumps, бёдра/низ → pantyline)",
+   "gar_f": "состояние процесса в кадре обязательно: mid-lift / half-off / pooled / unzipped / knot ridden up / strap fallen — процесс описан физикой В27 (вес/тяга/зацеп), не словом «undressing»",
+   "codes": [
+    {
+     "code": "CL-TS-14",
+     "name": "Bandage Wrap Top",
+     "pos": "elastic bandage wrapped as a top, spiral of shadows, body reading through",
+     "shelf": "TS",
+     "hook": "спираль обёртки — тело читается между витками"
+    },
+    {
+     "code": "CL-FX-08",
+     "name": "Bunny Suit",
+     "pos": "bunny girl outfit: strapless leotard, collar with a bow, wrist cuffs, sheer tights",
+     "shelf": "FX",
+     "hook": "классика; кину с ушами — ободок не носить (уши уже есть)"
+    },
+    {
+     "code": "CL-OU-03",
+     "name": "Hooded Wool Cloak",
+     "pos": "hooded wool cloak, face in shadow, silhouette a standing mass",
+     "shelf": "OU",
+     "hook": "капюшон-пещера; силуэт как масса"
+    }
+   ],
+   "accessory": null,
+   "combo_key": "f9492d59a5ac6ef0"
+  },
+  {
+   "y_card": "Y593",
+   "class": "PROCESS",
+   "corridor": "A",
+   "scene": "formal",
+   "channel": "bumps / pantyline — по ЗОНЕ процесса (грудь → bumps, бёдра/низ → pantyline)",
+   "gar_f": "состояние процесса в кадре обязательно: mid-lift / half-off / pooled / unzipped / knot ridden up / strap fallen — процесс описан физикой В27 (вес/тяга/зацеп), не словом «undressing»",
+   "codes": [
+    {
+     "code": "CL-FX-05",
+     "name": "Thigh-Heel Boots",
+     "pos": "thigh-high heel boots, leather drinking the light to the top line",
+     "shelf": "FX",
+     "hook": "верхняя линия голенища — рамка бедра"
+    },
+    {
+     "code": "CL-AC-04",
+     "name": "Lace Elbow Gloves",
+     "pos": "lace elbow gloves, skin patterned through the lace",
+     "shelf": "AC",
+     "hook": "кружево-рукав; кожа сквозь узор"
+    }
+   ],
+   "accessory": "CL-AC-09",
+   "combo_key": "876fdd9bf1f7a5f5"
+  },
+  {
+   "y_card": "Y594",
+   "class": "COVER",
+   "corridor": "A",
+   "scene": "intimates",
+   "channel": "on_skin (tape / handbra / palm-cover; dresser v1.1.0)",
+   "gar_f": "ткань НЕ мешает контакту прикрытия: тонкая (cotton/ribbed/silk), сдвинутая (off-shoulder, сползшая бретель), открытая зона (backless, strapless) либо сама объект-прикрытие (полотенце, лацканы, полы). Контакт-глагол из карты обязателен (palm flat / held / pinned)",
+   "codes": [
+    {
+     "code": "CL-TS-10",
+     "name": "Borrowed Oversized Button-Up",
+     "pos": "oversized button-up shirt worn borrowed, sleeves past the fingertips, hem to mid-thigh",
+     "shelf": "TS",
+     "hook": "мужской регистр на девичьем теле — конфликт честный"
+    },
+    {
+     "code": "CL-LG-03",
+     "name": "Open Silk Robe",
+     "pos": "silk robe worn open, belt hanging unused, front a vertical of skin",
+     "shelf": "LG",
+     "hook": "халат-рамка; пояс не при делах"
+    }
+   ],
+   "accessory": "CL-AC-03",
+   "combo_key": "476faddb49a2249f"
+  },
+  {
+   "y_card": "Y595",
+   "class": "PROCESS",
+   "corridor": "A",
+   "scene": "specialty",
+   "channel": "bumps / pantyline — по ЗОНЕ процесса (грудь → bumps, бёдра/низ → pantyline)",
+   "gar_f": "состояние процесса в кадре обязательно: mid-lift / half-off / pooled / unzipped / knot ridden up / strap fallen — процесс описан физикой В27 (вес/тяга/зацеп), не словом «undressing»",
+   "codes": [
+    {
+     "code": "CL-UR-09",
+     "name": "Latex Bodysuit",
+     "pos": "latex bodysuit, mirror finish, every fold a highlight",
+     "shelf": "UR",
+     "hook": "максимум блика на квадратный сантиметр"
+    },
+    {
+     "code": "CL-OU-02",
+     "name": "Clear Vinyl Raincoat",
+     "pos": "clear vinyl raincoat, gloss planes, rain beads as white points on transparent skin",
+     "shelf": "OU",
+     "hook": "coverage lie — это THROUGH_FABRIC-машина"
+    },
+    {
+     "code": "CL-TS-13",
+     "name": "Wet-Look Vinyl Top",
+     "pos": "wet-look vinyl top, mirror shine on every curve",
+     "shelf": "TS",
+     "hook": "зеркальные блики — контровой живёт на ткани"
+    }
+   ],
+   "accessory": "CL-AC-09",
+   "combo_key": "16c416c4c5bd7ec7"
+  },
+  {
+   "y_card": "Y596",
+   "class": "COVER",
+   "corridor": "A",
+   "scene": "formal",
+   "channel": "on_skin (tape / handbra / palm-cover; dresser v1.1.0)",
+   "gar_f": "ткань НЕ мешает контакту прикрытия: тонкая (cotton/ribbed/silk), сдвинутая (off-shoulder, сползшая бретель), открытая зона (backless, strapless) либо сама объект-прикрытие (полотенце, лацканы, полы). Контакт-глагол из карты обязателен (palm flat / held / pinned)",
+   "codes": [
+    {
+     "code": "CL-TS-01",
+     "name": "Tie-Collar Blouse",
+     "pos": "cotton blouse with a ribbon tie at the collar, collar points catching light",
+     "shelf": "TS",
+     "hook": "развязанный = свет на горле; завязанный = дисциплина"
+    },
+    {
+     "code": "CL-DR-09",
+     "name": "Tulle Petticoat Dress",
+     "pos": "layered tulle petticoat dress, tiers hazing the light like waterfalls",
+     "shelf": "DR",
+     "hook": "слои мутят свет — тело в глубине слоёв"
+    }
+   ],
+   "accessory": "CL-AC-02",
+   "combo_key": "4ae40a752af38af6"
+  },
+  {
+   "y_card": "Y597",
+   "class": "COVER",
+   "corridor": "A",
+   "scene": "formal",
+   "channel": "on_skin (tape / handbra / palm-cover; dresser v1.1.0)",
+   "gar_f": "ткань НЕ мешает контакту прикрытия: тонкая (cotton/ribbed/silk), сдвинутая (off-shoulder, сползшая бретель), открытая зона (backless, strapless) либо сама объект-прикрытие (полотенце, лацканы, полы). Контакт-глагол из карты обязателен (palm flat / held / pinned)",
+   "codes": [
+    {
+     "code": "CL-DR-12",
+     "name": "Backless Sequin Party Dress",
+     "pos": "backless sequin party dress, open back field of skin, sequins a coin-shower of light",
+     "shelf": "DR",
+     "hook": "спина — главный носитель; блёстки = крапанье света"
+    },
+    {
+     "code": "CL-AC-02",
+     "name": "Bow Ribbon Choker",
+     "pos": "ribbon choker with a small bow at the throat",
+     "shelf": "AC",
+     "hook": "бант у горла — точка света"
+    },
+    {
+     "code": "CL-TS-01",
+     "name": "Tie-Collar Blouse",
+     "pos": "cotton blouse with a ribbon tie at the collar, collar points catching light",
+     "shelf": "TS",
+     "hook": "развязанный = свет на горле; завязанный = дисциплина"
+    }
+   ],
+   "accessory": "CL-AC-06",
+   "combo_key": "7f22bfe468c398c1"
+  },
+  {
+   "y_card": "Y598",
+   "class": "PROCESS",
+   "corridor": "A",
+   "scene": "specialty",
+   "channel": "bumps / pantyline — по ЗОНЕ процесса (грудь → bumps, бёдра/низ → pantyline)",
+   "gar_f": "состояние процесса в кадре обязательно: mid-lift / half-off / pooled / unzipped / knot ridden up / strap fallen — процесс описан физикой В27 (вес/тяга/зацеп), не словом «undressing»",
+   "codes": [
+    {
+     "code": "CL-UR-08",
+     "name": "Leather Corset",
+     "pos": "leather corset, specular shine, sharp shadow at every seam",
+     "shelf": "UR",
+     "hook": "жёсткий блеск — свет режется по швам"
+    },
+    {
+     "code": "CL-FX-08",
+     "name": "Bunny Suit",
+     "pos": "bunny girl outfit: strapless leotard, collar with a bow, wrist cuffs, sheer tights",
+     "shelf": "FX",
+     "hook": "классика; кину с ушами — ободок не носить (уши уже есть)"
+    },
+    {
+     "code": "CL-DR-09",
+     "name": "Tulle Petticoat Dress",
+     "pos": "layered tulle petticoat dress, tiers hazing the light like waterfalls",
+     "shelf": "DR",
+     "hook": "слои мутят свет — тело в глубине слоёв"
+    }
+   ],
+   "accessory": "CL-AC-09",
+   "combo_key": "304622bef6abc373"
+  },
+  {
+   "y_card": "Y599",
+   "class": "LINGERIE",
+   "corridor": "A",
+   "scene": "formal",
+   "channel": "on_skin (бельё на коже) / pantyline (комплект с поясом)",
+   "gar_f": "as-is бельё честно: seams/lace/stretch читаются, ничего поверх кроме халата/кардигана/рубашки навылет (открытых, §7-бис: зона сигнала — один слой)",
+   "codes": [
+    {
+     "code": "CL-HK-07",
+     "name": "Back-Seam Stockings",
+     "pos": "stockings with a red back-seam, the seam the only color on the leg",
+     "shelf": "HK",
+     "hook": "ретро-бурлеск регистр; шов = акцент"
+    },
+    {
+     "code": "CL-AC-04",
+     "name": "Lace Elbow Gloves",
+     "pos": "lace elbow gloves, skin patterned through the lace",
+     "shelf": "AC",
+     "hook": "кружево-рукав; кожа сквозь узор"
+    },
+    {
+     "code": "CL-UR-09",
+     "name": "Latex Bodysuit",
+     "pos": "latex bodysuit, mirror finish, every fold a highlight",
+     "shelf": "UR",
+     "hook": "максимум блика на квадратный сантиметр"
+    }
+   ],
+   "accessory": null,
+   "combo_key": "bfa364bef95b2ff5"
+  },
+  {
+   "y_card": "Y600",
+   "class": "CLOTHED-TIGHT",
+   "corridor": "A",
+   "scene": "lounge",
+   "channel": "bumps (грудь) / pantyline (низ) — №28: канал бугорков без цвета",
+   "gar_f": "DRY тёмная (или честно-матовая) вещь + covered/clothed nipples первыми в блоке груди + fabric clinging + sweat glistening; ничего под низом (позитивно в тег-ране); cameltoe/pantyline для низа — та же дисциплина. Свет НЕ на зоне (урок P04: призма-свет осветлил чёрное → белый → X)",
+   "codes": [
+    {
+     "code": "CL-DR-02",
+     "name": "Ribbed Knit Turtleneck Dress",
+     "pos": "ribbed knit turtleneck dress, ribs striping every curve",
+     "shelf": "DR",
+     "hook": "рельс-вязка читает тело честно (undersized — ещё честнее)"
+    },
+    {
+     "code": "CL-TS-05",
+     "name": "Knit Tube Top",
+     "pos": "knit tube top with bare shoulders and a bare midriff",
+     "shelf": "TS",
+     "hook": "два разреза ткани — максимум кожи в legality"
+    }
+   ],
+   "accessory": null,
+   "combo_key": "200000a16c458724"
+  }
+ ]
+}

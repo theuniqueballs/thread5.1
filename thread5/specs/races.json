@@ -1,0 +1,1806 @@
+{
+ "version": "2.7.0",
+ "born": "2026-09-19",
+ "source": "3.2 POOLS_V8 race_pool R01-R15 + race_extension_v2 R16-R22 + Thread-4 extensions R23-R36 + author directives — инвентарь: 34 active · 2 gold (R17 jellyfish-kin, R20 harpy-kin) · 4 banned (BAN-01..04 dwarves/goblins/trolls/orcs) = 40 записей (2.1.1: source-строка догнала фактический состав) + R37-R41 (verdikt T4-33 2026-10-17: «понадобавляй ещё кинов, человекоподобные — суккубы и так далее») + R41 → Witch-kin (приказ автора 2026-10-17: «циклопы отстой» — v2.2.1, фонд 45 без изменений) + v2.3.0 (вердикт T5-07 2026-10-30): R30 Frog-kin → quarantine («фрог-кин вообще не получился», реабилитация только приказом автора); аудит T4-кинов закрыт — полный фонд T4 уже в реестре (R23–R36 = расширения Thread-4, R37–R41 = T4-33), стянуть нечего; освежение количества = каст 12–14/21 (policy v1.8) + v2.4.0 (вердикт-директива автора 2026-11-03): долг T5-03 возвращён — 8 кинов каста T5-03, живших без реестра, зарегистрированы R42-R49 (moon-rabbit/dullahan/marionette/shadow/ink-slime/wind-spirit/eclipse-officiant/banshee) по языку слотов T5-03; R50 Nine-tails + R51 Crane + R52 Fortune-cat — приказ «добрать кинов а-ля девятихвостая лисица»; pos_tags добавлены всем активным (T5-07: «они хоть и кины, но выглядят простенько»); form_law + skin_law; R32 перестроен по form_law. Фонд: 51 запись = 51 active/gold (2 gold R17/R20) + 4 banned + R30 quarantine.",
+ "races": [
+  {
+   "id": "R01",
+   "name": "Human",
+   "features": [
+    "none — memorability from NR features"
+   ],
+   "status": "active",
+   "note": "wardrobe: standard",
+   "skin_type": "skin",
+   "clarifiers": [],
+   "gimmick": null,
+   "wardrobe_hook": "standard human wardrobe — no anatomy workarounds",
+   "light_hook": "no race light signature — memorability from NR features and marks (marks budget +1)",
+   "kin_note": "человек: запоминаемость из NR-фич и меток (specs/marks.json), не из расы"
+  },
+  {
+   "id": "R02",
+   "name": "Elf",
+   "features": [
+    "E1 long-pointed swept-back",
+    "E2 short-pointed",
+    "E3 single-left-asymmetric"
+   ],
+   "status": "active",
+   "note": "skin: ['moonlit-pale', 'pale-gold']; wardrobe: higher armholes; nothing at the ear; light: the ear-tip catches the key first",
+   "pos_tags": [
+    "long pointed elf ears swept back",
+    "moonlit-pale skin",
+    "pale-gold skin",
+    "nothing worn at the ear"
+   ],
+   "skin_type": "skin",
+   "clarifiers": [
+    "elf, pointy ears, elegant proportions, human face"
+   ],
+   "gimmick": "her ear-tips flush pink when she is caught staring",
+   "wardrobe_hook": "high collars and long hems — the ears stay bare, everything else negotiable",
+   "light_hook": "moon-cold light loves the ear-line"
+  },
+  {
+   "id": "R03",
+   "name": "Kitsune (fox-kin)",
+   "features": [
+    "ears perked-small",
+    "ears mid-tilt",
+    "ears large-drooping-SOL-LOCKED",
+    "tail single smoke-grey",
+    "tail twin-tips"
+   ],
+   "status": "active",
+   "note": "skin: warm ivory; wardrobe: tail-hem: a hidden slit, or the tail over the cloth; collision: drooping fox ears + golden tail + silver-white hair = SOL (forbidden combo)",
+   "pos_tags": [
+    "fox ears perked small",
+    "smoke-grey fox tail",
+    "twin-tipped fox tail",
+    "warm ivory skin",
+    "pink-soft inner ear fur"
+   ],
+   "skin_type": "skin",
+   "clarifiers": [
+    "kitsune, fox ears, fox tail, human face"
+   ],
+   "gimmick": "the tail betrays her — it swishes once when she lies",
+   "wardrobe_hook": "tail exits the slit (qipao precedent CL-DR-03) or rides over the cloth",
+   "light_hook": "warm rim light catches the tail's smoke-grey"
+  },
+  {
+   "id": "R04",
+   "name": "Cat-kin",
+   "features": [
+    "ears small-fluffy",
+    "ears folded",
+    "tail slender-tufted",
+    "tail long-wrap",
+    "pupils vertical-slit",
+    "fur-trimmed cuffs",
+    "tail curled around the calf at rest"
+   ],
+   "status": "active",
+   "note": "wardrobe: ears above the collar; the tail chooses its own hem; light: the ear's inner fur transmits a pink glow in backlight",
+   "pos_tags": [
+    "cat ears small and fluffy",
+    "slender tufted cat tail",
+    "vertical slit pupils",
+    "fur-trimmed cuffs",
+    "tail wrapped around the calf"
+   ],
+   "skin_type": "skin",
+   "clarifiers": [
+    "catgirl, cat ears, cat tail, human face"
+   ],
+   "gimmick": "one ear flicks toward any sudden sound before she reacts",
+   "wardrobe_hook": "tail-slit in skirts and trousers; ears clear of hoods",
+   "light_hook": "pupil-slits widen in dim key light"
+  },
+  {
+   "id": "R05",
+   "name": "Wolf-kin",
+   "features": [
+    "ears pointed grey-furred",
+    "tail bushy",
+    "fur-cuffs at the wrists",
+    "canine fang peeking in the grin",
+    "tail thumping twice when pleased"
+   ],
+   "status": "active",
+   "note": "wardrobe: high collars forfeit — the ears win; light: fur rim before skin rim",
+   "pos_tags": [
+    "pointed grey-furred wolf ears",
+    "bushy grey wolf tail",
+    "fur-cuffed wrists",
+    "small fang in the grin"
+   ],
+   "skin_type": "skin",
+   "clarifiers": [
+    "wolf ears, wolf tail, human face, sharp canines in the smile"
+   ],
+   "gimmick": "a low pleased rumble in her chest when her head is patted — she'd deny it",
+   "wardrobe_hook": "fluffy tail needs a wide slit or rides over the cloth",
+   "light_hook": "amber eye-shine in low light"
+  },
+  {
+   "id": "R06",
+   "name": "Ram-demon",
+   "features": [
+    "horns half-curl",
+    "horns single-spiral",
+    "horns small-buds",
+    "tail thin-serpentine"
+   ],
+   "status": "active",
+   "note": "collision: full-curl ram horns + serpentine tail = LUA/VAE (pick ONE, never both)",
+   "pos_tags": [
+    "half-curl ram horns",
+    "single-spiral horn",
+    "small horn buds",
+    "thin serpentine demon tail"
+   ],
+   "skin_type": "skin",
+   "clarifiers": [
+    "ram horns curling back from the temples, demon girl, human face"
+   ],
+   "gimmick": "a head-tilt reads as a threat display to strangers and as a joke to her friends",
+   "wardrobe_hook": "horn-aware hoods and collars; horns stay clear",
+   "light_hook": "horns catch a hard key light like a crown"
+  },
+  {
+   "id": "R07",
+   "name": "Dragon-kin",
+   "features": [
+    "horns ridged swept-back",
+    "scales forearm-patches",
+    "wing-fragments at shoulder-blades",
+    "tail thick-scaled"
+   ],
+   "status": "active",
+   "note": "light: the ridge-lines of horns hold shadow like canyon strata; pick: 1-2 codes max per girl (error budget §23)",
+   "pos_tags": [
+    "ridged swept-back horns",
+    "forearm scale patches",
+    "thick scaled tail",
+    "wing-fragments at the shoulder blades",
+    "canyon-strata shadow on the horn ridges"
+   ],
+   "skin_type": "scales",
+   "clarifiers": [
+    "dragon girl, small horns, scaled patches on human skin, dragon tail, human face"
+   ],
+   "gimmick": "when she laughs, a curl of smoke escapes her nose",
+   "wardrobe_hook": "scale patches break garment dye — cloth reads them honestly",
+   "light_hook": "scales hold a hard specular — one clean glint per patch"
+  },
+  {
+   "id": "R08",
+   "name": "Serpent-kin",
+   "features": [
+    "tail thick-coil",
+    "scales hip-patches",
+    "pupils vertical"
+   ],
+   "status": "active",
+   "note": "wardrobe: skirts wrap; the coil reads through knit",
+   "pos_tags": [
+    "thick coiling serpent tail",
+    "hip scale patches",
+    "vertical pupils",
+    "reptile gloss at the nape"
+   ],
+   "skin_type": "mixed",
+   "clarifiers": [
+    "snake girl, scaled forearms, slit pupils, human face"
+   ],
+   "gimmick": "her blink is one slow vertical slide when she's deciding something",
+   "wardrobe_hook": "scales on the forearms read under rolled sleeves",
+   "light_hook": "slit pupils thin in bright key light"
+  },
+  {
+   "id": "R09",
+   "name": "Goat-kin",
+   "features": [
+    "horns small-ribbed-curved",
+    "ears long-drooping"
+   ],
+   "status": "active",
+   "note": "light: the horn's ribbing stripes the light",
+   "pos_tags": [
+    "small ribbed curved goat horns",
+    "long drooping goat ears with pink inner",
+    "horizontal pupils",
+    "rib-stripes on the horn light"
+   ],
+   "skin_type": "skin",
+   "clarifiers": [
+    "goat horns, goat ears, horizontal pupils, human face"
+   ],
+   "gimmick": "she headbutts doorframes lightly when annoyed — a knock of protest",
+   "wardrobe_hook": "horns and ears clear of hoods and headbands",
+   "light_hook": "rectangular pupils read alien in close-up"
+  },
+  {
+   "id": "R10",
+   "name": "Deer-folk",
+   "features": [
+    "horns smooth-unbranched",
+    "tail small",
+    "fawn spots across the shoulder blades",
+    "ears quick-flick at sounds"
+   ],
+   "status": "active",
+   "note": "collision: lavender hair + purple cheek-scales = DOE (different colors required)",
+   "pos_tags": [
+    "smooth unbranched deer horns",
+    "fawn spots across the shoulders",
+    "quick-flick deer ears",
+    "small deer tail"
+   ],
+   "skin_type": "skin",
+   "clarifiers": [
+    "deer ears, small antler nubs, deer tail, human face"
+   ],
+   "gimmick": "she freezes mid-sentence when startled — and finishes it a beat later",
+   "wardrobe_hook": "tail-side closure on skirts; antler nubs clear headwear",
+   "light_hook": "wet-dark eyes hold the key light like pools"
+  },
+  {
+   "id": "R11",
+   "name": "Bat-kin",
+   "features": [
+    "ears ribbed-tall",
+    "wing-membranes small-back"
+   ],
+   "status": "active",
+   "note": "light: the membrane translucent-red in backlight",
+   "pos_tags": [
+    "tall ribbed bat ears",
+    "small bat-wing membranes at the back",
+    "membranes translucent-red in backlight"
+   ],
+   "skin_type": "skin",
+   "clarifiers": [
+    "bat girl, large bat ears, small fangs, human face"
+   ],
+   "gimmick": "her ears map the room — she turns to a whisper three seconds before it lands",
+   "wardrobe_hook": "ear-cleared hoods; wing-membrane shawls read as fabric",
+   "light_hook": "perfectly calm stillness in the dark — she doesn't need the light"
+  },
+  {
+   "id": "R12",
+   "name": "Bunny-kin",
+   "features": [
+    "ears long-upright",
+    "tail round",
+    "inner-ear blush visible in backlight",
+    "front teeth peek on a grin"
+   ],
+   "status": "active",
+   "note": "motion: the ears telegraph emotion a beat before the face",
+   "pos_tags": [
+    "long upright bunny ears",
+    "round puff tail",
+    "pink inner-ear blush in backlight",
+    "front teeth peeking in a grin"
+   ],
+   "skin_type": "skin",
+   "clarifiers": [
+    "bunny girl, rabbit ears, round cottontail, human face"
+   ],
+   "gimmick": "her nose twitches when she's suspicious — a tiny lie detector",
+   "wardrobe_hook": "cottontail needs a tail-hole; ears clear of hats",
+   "light_hook": "the inner ear glows pink backlit"
+  },
+  {
+   "id": "R13",
+   "name": "Merfolk-adapt",
+   "features": [
+    "scales shin-and-hip",
+    "tide-line-tan"
+   ],
+   "status": "active",
+   "note": "wardrobe: wet-look knits, nothing that minds water",
+   "pos_tags": [
+    "shin-and-hip scale patches",
+    "tide-line tan",
+    "wet-look knitwear",
+    "iridescent scale sheen when wet"
+   ],
+   "skin_type": "skin",
+   "clarifiers": [
+    "mermaid adaptation, faint scale-sheen on the calves, human face"
+   ],
+   "gimmick": "she reaches for water glasses the way others reach for their phones",
+   "wardrobe_hook": "the calves' scale-sheen reads under sheer stockings",
+   "light_hook": "a wet-look sheen stays on the calves"
+  },
+  {
+   "id": "R14",
+   "name": "Dryad",
+   "features": [
+    "vine-strands woven in hair",
+    "seasonal bloom at temple",
+    "bark-patch at collarbone"
+   ],
+   "status": "active",
+   "note": "light: the bloom holds daylight a minute after the room dims",
+   "pos_tags": [
+    "vine strands woven into the hair",
+    "seasonal bloom at the temple",
+    "bark patch at the collarbone",
+    "leaf-vein lines on the skin"
+   ],
+   "skin_type": "mixed",
+   "clarifiers": [
+    "dryad, bark-grain skin patches, leaf-grown hair, human face"
+   ],
+   "gimmick": "the leaves in her hair turn toward the window through the whole conversation",
+   "wardrobe_hook": "bark patches read through open-weave knits",
+   "light_hook": "dappled light finds her like she's part of the tree"
+  },
+  {
+   "id": "R15",
+   "name": "Porcelain-doll",
+   "features": [
+    "bisque skin with seams at joints",
+    "ball-joint elbows-and-knees",
+    "painted blush fixed"
+   ],
+   "status": "active",
+   "note": "light: matte scatter, no subsurface glow — the uncanny read; collision: doll + ivory-white hair + veil = ASH-adjacent (avoid); mat: bisque-porcelain",
+   "pos_tags": [
+    "bisque porcelain skin",
+    "seam lines at the joints",
+    "ball-joint elbows and knees",
+    "fixed painted blush"
+   ],
+   "skin_type": "glass",
+   "clarifiers": [
+    "porcelain skin, doll seam lines, ball joints, human face"
+   ],
+   "gimmick": "she holds poses a half-second too long — the habit of a display shelf",
+   "wardrobe_hook": "seams at shoulders and hips — sleeve and hem lines meet the joints honestly",
+   "light_hook": "glaze specular — one hard highlight per porcelain field"
+  },
+  {
+   "id": "R16",
+   "name": "Moth-kin",
+   "features": [
+    "antennae feathered-curved",
+    "dust-scales at the collarbone",
+    "wings small-dusted (cloak-fold)"
+   ],
+   "status": "active",
+   "note": "skin: powder-pale; wardrobe: nothing at the shoulder-blades' folds — capes negotiate; light: the antennae test the dark; the scales hold lamplight a beat late",
+   "pos_tags": [
+    "feathered curved antennae",
+    "small dusted moth wings folded at the back",
+    "powder-pale skin",
+    "scale-dust at the collarbone"
+   ],
+   "skin_type": "mixed",
+   "clarifiers": [
+    "moth girl, moth antennae, fuzzy moth collar, dust-silver wings, human face"
+   ],
+   "gimmick": "she drifts toward every lamp in the room mid-sentence",
+   "wardrobe_hook": "wing-bases need back closures; the fuzzy collar sits over collars",
+   "light_hook": "wing-dust glows rim-lit — she is a lamp's best customer"
+  },
+  {
+   "id": "R17",
+   "name": "Jellyfish-kin",
+   "features": [
+    "bell-hood translucent at the crown",
+    "tendril-strands at the nape"
+   ],
+   "status": "gold",
+   "note": "AUTHOR-CONFIRMED GOLD for Thread 4. skin: glass-clear at the edges, milk at the core; wardrobe: hood-aware necklines; the tendrils choose the collar; light: the hood carries the room's whole palette through itself",
+   "pos_tags": [
+    "translucent bell-hood at the crown",
+    "tendril strands at the nape",
+    "glass-clear skin edges over a milk core",
+    "the room's palette drifting through the hood"
+   ],
+   "skin_type": "gel",
+   "clarifiers": [
+    "jellyfish girl, translucent bell hood, drifting tentacle hair, gel body, human face silhouette"
+   ],
+   "gimmick": "her hair-tentacles drift a half-second behind the current — indoor weather",
+   "wardrobe_hook": "nothing woven — garments are floats and rings suspended in the gel",
+   "light_hook": "caustics pass through her — color lands behind, the glow stays"
+  },
+  {
+   "id": "R18",
+   "name": "Gargoyle-kin",
+   "features": [
+    "small stone horns rough-textured",
+    "stone patches at the forearm"
+   ],
+   "status": "active",
+   "note": "skin: granite-grey warm-veined; wardrobe: heavy weaves that agree with the stone; light: the patches eat light; the horns' rough holds a dry rim",
+   "pos_tags": [
+    "small rough stone horns",
+    "granite patches on the forearms",
+    "warm-veined grey skin",
+    "stone eating the key light"
+   ],
+   "skin_type": "stone",
+   "clarifiers": [
+    "gargoyle girl, stone-skinned patches, small stone wings, human face"
+   ],
+   "gimmick": "still as architecture until the exact moment she isn't",
+   "wardrobe_hook": "stone patches ignore dye — cloth hangs from the soft zones",
+   "light_hook": "granite reads matte until dawn-angle — then one crystalline spark"
+  },
+  {
+   "id": "R19",
+   "name": "Cecaelia (upper)",
+   "features": [
+    "suckered smooth arms from the elbow",
+    "mantle-cape at the back"
+   ],
+   "status": "active",
+   "note": "skin: reef-warm; wardrobe: the mantle replaces all outerwear — jewelry above it; light: the sucker-rings a texture of small shadows",
+   "pos_tags": [
+    "suckered smooth arms from the elbow",
+    "mantle-cape down the back",
+    "reef-warm skin",
+    "sucker-rings as small shadow rings"
+   ],
+   "skin_type": "mixed",
+   "clarifiers": [
+    "cecaelia, octopus tentacles from the waist, suckers inward, human upper body"
+   ],
+   "gimmick": "a spare tentacle holds her teacup so her hands stay free",
+   "wardrobe_hook": "upper-body garments only; the tentacles wear rings",
+   "light_hook": "a wet sheen travels the tentacles in sequence"
+  },
+  {
+   "id": "R20",
+   "name": "Harpy-kin (wing-armed)",
+   "features": [
+    "feathered forearms to the wrist",
+    "flight-feathers at the shoulder-blades"
+   ],
+   "status": "gold",
+   "note": "AUTHOR-CONFIRMED GOLD for Thread 4. skin: wind-tan; wardrobe: backless by necessity; sleeves are fingerless vests; light: the barbs split the light into feather-combs",
+   "pos_tags": [
+    "feathered forearms to the wrist",
+    "flight feathers at the shoulder blades",
+    "wind-tan skin",
+    "backless wardrobe",
+    "feather-comb light on the arms"
+   ],
+   "skin_type": "mixed",
+   "clarifiers": [
+    "harpy, wing-arms, feathered arms, human face"
+   ],
+   "gimmick": "her feathers puff when flattered — she smooths them like nothing happened",
+   "wardrobe_hook": "wing-arms mean front-closure everything; sleeves are harnesses",
+   "light_hook": "each feather holds its own edge-light"
+  },
+  {
+   "id": "R21",
+   "name": "Mushroom-kin",
+   "features": [
+    "cap-frill at the crown",
+    "spore-freckles glowing faint"
+   ],
+   "status": "active",
+   "note": "skin: damp-pale; wardrobe: moss-agreeing weaves; nothing that minds the damp; light: the spores a private constellation at close range",
+   "pos_tags": [
+    "cap-frill at the crown",
+    "faintly glowing spore-freckles",
+    "damp-pale skin",
+    "moss-agreeing knits"
+   ],
+   "skin_type": "skin",
+   "clarifiers": [
+    "mushroom girl, cap growth on the head, spore freckles, human face"
+   ],
+   "gimmick": "she releases a puff of glowing spores when she laughs for real",
+   "wardrobe_hook": "the cap growth clears all headwear",
+   "light_hook": "spores drift visible in a single hard backlight"
+  },
+  {
+   "id": "R22",
+   "name": "Flame-salamander kin",
+   "features": [
+    "crest of low fire along the spine's line",
+    "ember-freckles at the jaw"
+   ],
+   "status": "active",
+   "note": "skin: heat-dark; wardrobe: asbestos-adjacent silks; the crest burns holes in chairbacks (prose-true); light: the crest is never the key light — it's the refusal of it",
+   "pos_tags": [
+    "low fire crest along the spine line",
+    "ember freckles at the jaw",
+    "heat-warmed skin tone",
+    "silk that shrugs off sparks"
+   ],
+   "skin_type": "scales",
+   "clarifiers": [
+    "salamander girl, ember-glow scale patches, coal-black horns, human face"
+   ],
+   "gimmick": "her scale patches dim and brighten with her mood — a slow blush of embers",
+   "wardrobe_hook": "heat reads on fabric — scorch-fade patterns near the patches",
+   "light_hook": "she carries her own warm fill light"
+  },
+  {
+   "id": "BAN-01",
+   "name": "Dwarves",
+   "features": [],
+   "status": "banned",
+   "note": "AUTHOR TASTE BAN for Thread 4: 'dwarves' belong to the 'ugly fantasy creature' register the author rejects. Not present in any 3.2 pool — listed here so the Thread 4 compiler can enforce the ban."
+  },
+  {
+   "id": "BAN-02",
+   "name": "Goblins",
+   "features": [],
+   "status": "banned",
+   "note": "AUTHOR TASTE BAN for Thread 4: 'goblins' belong to the 'ugly fantasy creature' register the author rejects. Not present in any 3.2 pool — listed here so the Thread 4 compiler can enforce the ban."
+  },
+  {
+   "id": "BAN-03",
+   "name": "Trolls",
+   "features": [],
+   "status": "banned",
+   "note": "AUTHOR TASTE BAN for Thread 4: 'trolls' belong to the 'ugly fantasy creature' register the author rejects. Not present in any 3.2 pool — listed here so the Thread 4 compiler can enforce the ban."
+  },
+  {
+   "id": "BAN-04",
+   "name": "Orcs",
+   "features": [],
+   "status": "banned",
+   "note": "AUTHOR TASTE BAN for Thread 4: 'orcs' belong to the 'ugly fantasy creature' register the author rejects. Not present in any 3.2 pool — listed here so the Thread 4 compiler can enforce the ban."
+  },
+  {
+   "id": "R23",
+   "name": "Shark-kin",
+   "status": "active",
+   "features": [
+    "dorsal fin at the spine",
+    "gill-slits at the ribs",
+    "shark tail fin",
+    "teeth flash in smile"
+   ],
+   "note": "skin: slate-blue-grey accents on white base; wardrobe: swimwear with broken straps; light: gill-slits catch water",
+   "pos_tags": [
+    "dorsal fin at the small of the back",
+    "gill-slits at the ribs",
+    "shark tail fin",
+    "slate-blue accents on white skin",
+    "teeth flash in the smile"
+   ],
+   "skin_type": "scales",
+   "clarifiers": [
+    "shark girl, dorsal fin at the spine, gill-slits at the ribs, shark tail, human face"
+   ],
+   "gimmick": "too many teeth in the grin when she wins — she knows, she doesn't care",
+   "wardrobe_hook": "backless everything — fin and gills need open water",
+   "light_hook": "gill-slits catch water-light like vents"
+  },
+  {
+   "id": "R24",
+   "name": "Oni-kin",
+   "status": "active",
+   "features": [
+    "one or two blunt horns",
+    "crimson or jade skin blush",
+    "small tusks",
+    "diamond-pattern accents"
+   ],
+   "note": "wardrobe: kimono slipping off one shoulder; skin answers sake-warmth",
+   "pos_tags": [
+    "one or two blunt horns",
+    "crimson or jade blush across the cheeks",
+    "small tusks",
+    "diamond-pattern accents",
+    "kimono slipped off one shoulder"
+   ],
+   "skin_type": "skin",
+   "clarifiers": [
+    "oni girl, small horns, oni blush, human face"
+   ],
+   "gimmick": "her horns tap the doorframe twice on the way in — she claims it's for luck",
+   "wardrobe_hook": "horn-cleared hoods; the oni-blush reads over bare shoulders",
+   "light_hook": "horns take a red bounce like lacquer"
+  },
+  {
+   "id": "R25",
+   "name": "Slime-girl",
+   "status": "active",
+   "features": [
+    "translucent gel body",
+    "semi-liquid hair dripping slow",
+    "core-orb glowing inside",
+    "body holds shape by will"
+   ],
+   "note": "wardrobe: borrowed clothes dissolve at contact zones; light refracts through the gel",
+   "pos_tags": [
+    "translucent gel body",
+    "semi-liquid hair dripping slow",
+    "glowing core-orb inside the chest",
+    "light refracting through the gel"
+   ],
+   "skin_type": "gel",
+   "clarifiers": [
+    "slime girl, translucent gel body, suspended core, human face silhouette"
+   ],
+   "gimmick": "things she holds float a centimeter into her — she gives them back cleaner",
+   "wardrobe_hook": "items sit inside her as pockets — cloth is decoration",
+   "light_hook": "full subsurface scattering — light enters, changes color, exits"
+  },
+  {
+   "id": "R26",
+   "name": "Bee-kin",
+   "status": "active",
+   "features": [
+    "chitin antennae",
+    "four translucent wings",
+    "honeycomb-pattern accents",
+    "small sting-tail"
+   ],
+   "note": "skin: honey-gold; wardrobe: poofy collar and sleeves, striped; light: wings blur in sun",
+   "pos_tags": [
+    "chitin antennae",
+    "four translucent wings",
+    "honeycomb-pattern accents",
+    "small sting-tail",
+    "honey-gold skin"
+   ],
+   "skin_type": "mixed",
+   "clarifiers": [
+    "bee girl, antennae, thin chitin cuffs at the wrists, small wings, human face"
+   ],
+   "gimmick": "a low contented hum starts when the room is warm enough",
+   "wardrobe_hook": "chitin cuffs read as jewelry — no bracelets needed",
+   "light_hook": "the wings blur a rainbow sheen in direct sun"
+  },
+  {
+   "id": "R27",
+   "name": "Cow-kin",
+   "status": "active",
+   "features": [
+    "cow horns small and curved",
+    "cow ears sideways",
+    "bell collar",
+    "tail with a tuft",
+    "spot patches on skin"
+   ],
+   "note": "wardrobe: overalls with the flap undone; the bell rings at every step",
+   "pos_tags": [
+    "small curved cow horns",
+    "sideways cow ears",
+    "gold bell on a collar",
+    "tufted tail",
+    "spot patches on the hips"
+   ],
+   "skin_type": "skin",
+   "clarifiers": [
+    "cow girl, cow ears, small rounded horns, cow tail with tuft, human face"
+   ],
+   "gimmick": "her tail-flick counts her patience — everyone learns to read it",
+   "wardrobe_hook": "tail-slit; horns clear headbands",
+   "light_hook": "warm light loves the big soft eyes"
+  },
+  {
+   "id": "R28",
+   "name": "Sheep-kin",
+   "status": "active",
+   "features": [
+    "spiral curled horns",
+    "wool fleece at shoulders and hips",
+    "droopy ears"
+   ],
+   "note": "skin: warm cream; wardrobe: knit that sheds wool fluff; fleece peeks where the cloth ends",
+   "pos_tags": [
+    "spiral curled horns",
+    "wool fleece at shoulders and hips",
+    "droopy sheep ears",
+    "warm cream skin"
+   ],
+   "skin_type": "mixed",
+   "clarifiers": [
+    "sheep girl, curled ram-wool hair, sheep ears, human face"
+   ],
+   "gimmick": "static from her wool pops a tiny spark at every doorknob — she apologizes to the door",
+   "wardrobe_hook": "wool volume eats collars — deep necklines survive",
+   "light_hook": "the wool holds a halo in backlight"
+  },
+  {
+   "id": "R29",
+   "name": "Mouse-kin",
+   "status": "active",
+   "features": [
+    "round oversized ears",
+    "thin long tail",
+    "small front teeth"
+   ],
+   "note": "skin: soft grey or cream; wardrobe: oversized hoodies slipping off; the tail curls around the thigh",
+   "pos_tags": [
+    "round oversized mouse ears",
+    "thin long tail curling at the tip",
+    "small front teeth",
+    "soft grey or cream skin",
+    "oversized hoodie slipping off"
+   ],
+   "skin_type": "skin",
+   "clarifiers": [
+    "mouse girl, round mouse ears, thin mouse tail, human face"
+   ],
+   "gimmick": "she tests every wall corner with one fingertip — mapping is a habit",
+   "wardrobe_hook": "tail-slit low; ears clear of hoods",
+   "light_hook": "big dark eyes take the key light whole"
+  },
+  {
+   "id": "R30",
+   "name": "Frog-kin",
+   "status": "quarantine",
+   "features": [
+    "wide glossy eyes",
+    "webbed fingers",
+    "subtle throat sac",
+    "green skin patches"
+   ],
+   "note": "QUARANTINE (вердикт T5-07 2026-10-30: «фрог-кин вообще не получился», слот P33): не назначать в новые слоты; реабилитация — только прямым приказом автора. Старое: wardrobe: водостойкое; light: мокрый блеск кожи",
+   "skin_type": "skin",
+   "clarifiers": [
+    "frog girl, wide frog eyes, wet sheen, human face"
+   ],
+   "gimmick": "her throat puffs once when she's had enough of the conversation",
+   "wardrobe_hook": "a wet sheen under everything — fabric reads damp",
+   "light_hook": "wet skin doubles every highlight"
+  },
+  {
+   "id": "R31",
+   "name": "Flower-kin",
+   "status": "active",
+   "features": [
+    "petal crown or petal skirt",
+    "vine laces winding the limbs",
+    "pollen glow dust",
+    "leaf veins on skin"
+   ],
+   "note": "wardrobe: petals fall off at movement; vines tighten where tied; scent counts as light",
+   "pos_tags": [
+    "petal crown or petal skirt",
+    "vines laced around the limbs",
+    "pollen glow dust",
+    "leaf veins on the skin"
+   ],
+   "skin_type": "mixed",
+   "clarifiers": [
+    "flower girl, petal growth at the shoulders and hair, vine-vein skin lines, human face"
+   ],
+   "gimmick": "she turns with the sun through the day — the whole plant remembers",
+   "wardrobe_hook": "petal growths read through open shoulders",
+   "light_hook": "green-tinted translucency in the veins backlit"
+  },
+  {
+   "id": "R32",
+   "name": "Golem-kin",
+   "status": "active",
+   "features": [
+    "glowing seam-cracks in smooth kiln-clay skin",
+    "moss patches",
+    "slender kiln-ceramic build"
+   ],
+   "note": "v2.4.0 (form_law, приказ автора 2026-11-03 «около-женские формы»): heavy slow build ИЗЪЯТА — теперь стройная керамическая девушка из печи; трещины-швы светятся, мох остался. wardrobe: cloth worn like scarves — ткань держится на тепле трещин; light: швы греют ткань изнутри",
+   "pos_tags": [
+    "glowing seam-cracks in smooth kiln-clay skin",
+    "moss patches at the shoulders",
+    "slender kiln-ceramic build"
+   ],
+   "skin_type": "stone",
+   "clarifiers": [
+    "golem girl, rune-carved stone joints, clay-warm skin plates, human face"
+   ],
+   "gimmick": "she remembers everything — literally, she has carved notes on her forearm",
+   "wardrobe_hook": "plates ignore cloth; rune lines glow faint at dusk",
+   "light_hook": "runes hold a lazy inner glow in low light"
+  },
+  {
+   "id": "R33",
+   "name": "Ghost-kin",
+   "status": "active",
+   "features": [
+    "semi-transparent lower body",
+    "cold blue glow",
+    "tail-taper instead of legs",
+    "passes through cloth"
+   ],
+   "note": "wardrobe: fabric phases through her where she wills; the visible/invisible edge is the claim zone",
+   "pos_tags": [
+    "semi-transparent lower body",
+    "cold blue glow",
+    "tail-taper instead of legs",
+    "fabric phasing through her at will"
+   ],
+   "skin_type": "smoke",
+   "clarifiers": [
+    "ghost girl, translucent edges, floating hair, human face"
+   ],
+   "gimmick": "objects she leans on don't quite register her weight",
+   "wardrobe_hook": "clothes drift a beat behind her — nothing has weight to hold",
+   "light_hook": "she is her own soft diffusion — shadows inside her are shallower"
+  },
+  {
+   "id": "R34",
+   "name": "Phoenix-kin",
+   "status": "active",
+   "features": [
+    "flame-feather accents on shoulders",
+    "ember eyes",
+    "wings of fire that shed sparks"
+   ],
+   "note": "wardrobe: cloth singes at the wing-roots; feathers regrow on touch; light: her own fire",
+   "pos_tags": [
+    "flame-feather accents on the shoulders",
+    "ember eyes",
+    "wings of fire shedding sparks",
+    "cloth singed at the wing-roots"
+   ],
+   "skin_type": "mixed",
+   "clarifiers": [
+    "phoenix girl, ember-tipped feathers, warm-gradient hair, human face"
+   ],
+   "gimmick": "when she's furious her hair glows like the last coals — the room warms",
+   "wardrobe_hook": "ember tips love cold fabrics — the contrast is the point",
+   "light_hook": "she carries dawn colors — golden hour follows her"
+  },
+  {
+   "id": "R35",
+   "name": "Arachne-kin",
+   "status": "active",
+   "features": [
+    "small chitin legs at the lower back",
+    "spinneret",
+    "extra subtle eye-glints",
+    "silk thread from fingertips"
+   ],
+   "note": "upper body human; silk as wardrobe; legs hold the pose like a chair — never horror register",
+   "pos_tags": [
+    "small chitin legs folded neat at the lower back",
+    "silk thread drawn from the fingertips",
+    "extra subtle eye-glints"
+   ],
+   "skin_type": "mixed",
+   "clarifiers": [
+    "arachne, extra chitin arms from the shoulder blades, small closed spider eyes at the temples, human face"
+   ],
+   "gimmick": "her spare arms knit while the main pair is busy — the gift is always warm",
+   "wardrobe_hook": "eight sleeves or two — she chooses per occasion",
+   "light_hook": "chitin arms take a blue-black specular"
+  },
+  {
+   "id": "R36",
+   "name": "Tanuki-kin",
+   "status": "active",
+   "features": [
+    "round soft ears",
+    "big striped fluffy tail",
+    "raccoon-mask blush patch"
+   ],
+   "note": "wardrobe: leaf-magic over classic apron; the tail is the extra guest under every hem",
+   "pos_tags": [
+    "round soft tanuki ears",
+    "big striped fluffy tail",
+    "raccoon-mask blush patches",
+    "leaf-magic over a classic apron"
+   ],
+   "skin_type": "skin",
+   "clarifiers": [
+    "tanuki girl, round tanuki ears, thick fluffy tail, human face"
+   ],
+   "gimmick": "her leaf-balanced coin tricks never fail — she swears it's skill",
+   "wardrobe_hook": "the fluffy tail rides over the cloth — the honest way",
+   "light_hook": "warm brown eyes drink the light"
+  },
+  {
+   "id": "R37",
+   "name": "Succubus-kin",
+   "status": "active",
+   "features": [
+    "small curved horns satin-black",
+    "spade-tail slim with a sway",
+    "tiny bat-wing frags at the shoulder blades",
+    "heart-shaped pupils on option"
+   ],
+   "note": "вердикт T4-33 (2026-10-17): «плюс-минус человекоподобные — красивое лицо, сладкие ножки» — лицо чисто аниме-человеческое, ножки стройные без чешуи; skin: warm satin, candle-lit; wardrobe: tail-slit MANDATORY (платье/юбка с продуманным выходом хвоста), wrap-closures instead of back zips; light: the wings catch rim-light only — never a full silhouette",
+   "pos_tags": [
+    "small curved satin-black horns",
+    "slim spade-tail with a sway",
+    "tiny bat-wing fragments at the shoulder blades",
+    "warm satin skin",
+    "tail-slit dress"
+   ],
+   "skin_type": "skin",
+   "clarifiers": [
+    "succubus girl, small bat wings, thin spade tail, human face"
+   ],
+   "gimmick": "her tail wraps the chair leg when she's interested — it signs for her",
+   "wardrobe_hook": "tail-slit; wing-cleared backs",
+   "light_hook": "her shadow is a half-beat late — the room never notices"
+  },
+  {
+   "id": "R38",
+   "name": "Vampire-kin",
+   "status": "active",
+   "features": [
+    "small smile fangs",
+    "red-iris eyes under lazy lids",
+    "cold-pale skin with a living blush at the cheeks"
+   ],
+   "note": "вердикт T4-33 (2026-10-17): «плюс-минус человекоподобные — красивое лицо, сладкие ножки» — аристократичный регистр, не хоррор; skin: moon-pale with warm cheek-blush contrast; wardrobe: high collar, opera gloves, ribbon choker — шея и ключицы работают сквозь вырез; light: she avoids hard sun — dusk/interior registers",
+   "pos_tags": [
+    "small smile fangs",
+    "red-iris eyes under lazy lids",
+    "cold-pale skin with a living cheek-blush",
+    "ribbon choker",
+    "high collar"
+   ],
+   "skin_type": "skin",
+   "clarifiers": [
+    "vampire girl, small fangs, red eyes, pale skin, human face"
+   ],
+   "gimmick": "she covers her yawn so the fangs won't show — everyone knows anyway",
+   "wardrobe_hook": "high collars by daylight; the fangs read in profile",
+   "light_hook": "hard light loves the pale — she owns noon like a dare"
+  },
+  {
+   "id": "R39",
+   "name": "Nephilim-kin",
+   "status": "active",
+   "features": [
+    "small white wings folded tight at the back",
+    "thin halo ring above the hair",
+    "feather-tips at the earlobes as earrings"
+   ],
+   "note": "вердикт T4-33 (2026-10-17): «плюс-минус человекоподобные — красивое лицо, сладкие ножки» — трогательно, не величественно; skin: pearl-warm; wardrobe: back-open garments (wings rule the backline — лямки крест-накрест обходит крылья), halo holds a faint rim-glow; light: the halo answers the key light, никогда не основной источник",
+   "pos_tags": [
+    "small white wings folded tight at the back",
+    "thin halo ring above the hair",
+    "feather-tip earrings at the earlobes",
+    "pearl-warm skin",
+    "back-open garment"
+   ],
+   "skin_type": "skin",
+   "clarifiers": [
+    "nephilim, one broken wing, faint halo ring above the head, human face"
+   ],
+   "gimmick": "the halo flickers when she curses — which is often",
+   "wardrobe_hook": "the halo clears headwear; the broken wing folds like a shrug",
+   "light_hook": "the halo takes its own glow — light obeys her mood"
+  },
+  {
+   "id": "R40",
+   "name": "Medusa-kin",
+   "status": "active",
+   "features": [
+    "snake-hair coils small and glossy",
+    "scaled nape fading into human skin",
+    "command-drop slit pupils"
+   ],
+   "note": "вердикт T4-33 (2026-10-17): «плюс-минус человекоподобные — красивое лицо, сладкие ножки» — змеи-локоны ведут себя как укладка: одна прядь-змея может указывать на объект в кадре; skin: human-warm, scales only at nape/wrists; wardrobe: high necklines tease the nape-scales; light: coils carry a reptile sheen — контраст-носитель без хоррора",
+   "pos_tags": [
+    "small glossy snake-hair coils",
+    "scaled nape fading into human skin",
+    "command-drop slit pupils",
+    "reptile sheen on the coils"
+   ],
+   "skin_type": "mixed",
+   "clarifiers": [
+    "medusa girl, snake-hair tendrils, scaled temples, human face"
+   ],
+   "gimmick": "her snake-hair watches her conversation partner — all of it, always",
+   "wardrobe_hook": "snake-hair needs open collars; nothing hangs near the tendrils",
+   "light_hook": "each tendril catches a separate spark"
+  },
+  {
+   "id": "R41",
+   "name": "Witch-kin",
+   "status": "active",
+   "features": [
+    "one silver birth-streak in the fringe",
+    "tiny constellation freckles across cheeks and nose",
+    "small ember-wisp familiar circling the shoulder"
+   ],
+   "note": "приказ автора 2026-10-17: «поменяй циклопов на что-нибудь другое, циклопы отстой» — слот R41 заняла Witch-kin (ID закреплён навсегда, Cyclops-kin живёт в летописи); вердикт T4-33 в силе (красивое лицо, сладкие ножки): чистое аниме-лицо, созвездие веснушек — метка вида; skin: candle-warm; wardrobe: brim hat riding low over one eye, star-clasp cape, thigh-high boots — ноги в кадре работают; ember-wisp = закон №3 (раса делает работу): тёплый источник света + проводник взгляда, освещает зону заявки, не particle-spam; light: ember отвечает key light",
+   "pos_tags": [
+    "one silver birth-streak in the fringe",
+    "tiny constellation freckles across cheeks and nose",
+    "small ember-wisp circling the shoulder",
+    "brim hat riding low over one eye"
+   ],
+   "skin_type": "skin",
+   "clarifiers": [
+    "witch girl, star-flecked irises, faint sigil birthmark, human face"
+   ],
+   "gimmick": "candles lean toward her when she enters — flame knows its owner",
+   "wardrobe_hook": "wide-brim hats with a sigil pin",
+   "light_hook": "candlelight turns her way — the flame follows"
+  },
+  {
+   "id": "R42",
+   "name": "Moon-rabbit-kin",
+   "status": "active",
+   "features": [
+    "rabbit ears long-hinged with pink inner",
+    "round puff tail",
+    "star-dust motes falling off the heels at the top of a leap",
+    "sickle-moon glint in the dark iris"
+   ],
+   "pos_tags": [
+    "rabbit ears",
+    "round rabbit tail",
+    "short white bob hair",
+    "dark red eyes",
+    "pale fair skin",
+    "petite slender body",
+    "star dust trailing her ankles"
+   ],
+   "note": "ДОЛГ T5-03 возвращён (каст T5-03, слот качелей P04: «rabbit ears, rabbit tail, short white bob, dark red eyes, petite» — реестра не было). свет: серп луны — её личный контровой; motion: уши отстают от прыжка на пол-удара; wardrobe: вырезы, не трогающие уши",
+   "skin_type": "skin",
+   "clarifiers": [
+    "moon rabbit girl, long lop ears, moon-pale inner ears, human face"
+   ],
+   "gimmick": "she pounds a soft rhythm on any surface when thinking — mochi discipline",
+   "wardrobe_hook": "the long ears drape like a scarf when relaxed",
+   "light_hook": "moonlight reads her best — she claims it's unfair"
+  },
+  {
+   "id": "R43",
+   "name": "Dullahan-kin",
+   "status": "active",
+   "features": [
+    "head carried separately in the crook of her own arm",
+    "severed neckline wrapped in black lace ribbon",
+    "the carried head alive: smiles, winks, speaks",
+    "body navigates proud and blind-sure without the head"
+   ],
+   "pos_tags": [
+    "headless body walking",
+    "holding own head in the crook of the arm",
+    "the carried head smiling with a wink",
+    "severed neckline wrapped in black lace ribbon",
+    "spine straight, chin space empty and proud",
+    "Victorian high-collar gown"
+   ],
+   "note": "ДОЛГ T5-03 возвращён (P07: «headless body walking, holding own head presented in the crook of a tar-black arm, the carried head smiling with a wink, severed neckline wrapped in black lace ribbon» — язык слота). register: готика-элегантность, НЕ хоррор (урок Medusa/Witch); light: шея-линия читается горизонтом кадра, лента — единственный акцент; wardrobe: высокий ворот запрещён видом — шея работает",
+   "skin_type": "skin",
+   "clarifiers": [
+    "dullahan girl, head-seam line at the neck, human face"
+   ],
+   "gimmick": "she sets her head on the shelf for a better angle on the book",
+   "wardrobe_hook": "scarves hide or frame the seam — the seam is the story",
+   "light_hook": "the seam glows faint violet at dusk"
+  },
+  {
+   "id": "R44",
+   "name": "Marionette-kin",
+   "status": "active",
+   "features": [
+    "doll ball-joints at shoulders, hips and wrists",
+    "porcelain-pale skin with satin sheen",
+    "tar-black strings descending from above-frame (опционально: отсутствуют — она на свободе)",
+    "hime-cut white hair",
+    "glass-blue eyes"
+   ],
+   "pos_tags": [
+    "doll-jointed slender body",
+    "visible ball joints at shoulders and hips",
+    "porcelain-pale skin",
+    "long hime-cut white hair",
+    "glass-blue eyes",
+    "marionette strings of tar-black rising from above"
+   ],
+   "note": "ДОЛГ T5-03 возвращён (P14 hair-whip turn: «doll-jointed slender body, visible ball joints, porcelain-pale skin, hime-cut white hair, glass-blue eyes»). collision: R15 фарфоровая кукла = швы+румяна без нитей; R44 = НИТИ + hime-cut; нити, которые держит чужая рука, — ход ниши, не дефолт вида",
+   "skin_type": "glass",
+   "clarifiers": [
+    "marionette girl, ball joints at shoulders and hips, tar-black strings from above, human face"
+   ],
+   "gimmick": "her strings slacken when she trusts the room — she can tell, and so can we",
+   "wardrobe_hook": "garment seams meet the joints honestly (doll tailoring)",
+   "light_hook": "the strings catch light as thin black highlights"
+  },
+  {
+   "id": "R45",
+   "name": "Shadow-kin",
+   "status": "active",
+   "features": [
+    "living shadow detached from her feet, moving a half-beat ahead",
+    "the shadow sits, stretches and reaches on its own",
+    "her shadow reaching where she has not yet"
+   ],
+   "pos_tags": [
+    "living detached shadow",
+    "shadow moving a half-beat ahead of her",
+    "her shadow reaching where she has not",
+    "thermal-camera variant (palette-game P39)"
+   ],
+   "note": "ДОЛГ T5-03 возвращён (P16: «her shadow detached and rolling over first, the shadow's own heat signature pulsing» — инфракрасная подача была palette-игрой, вид остался). light: её тень не слушает источник — единственная вольная форма в кадре; register: уютная мистика, не хоррор",
+   "skin_type": "smoke",
+   "clarifiers": [
+    "shadow girl, depth-black skin with soft star-glow flecks, edges blurring into shade, pale glowing human face"
+   ],
+   "gimmick": "her shadow arrives before she does — and stays a beat after",
+   "wardrobe_hook": "black-on-black reads as depth, not absence",
+   "light_hook": "light doesn't find her — it negotiates"
+  },
+  {
+   "id": "R46",
+   "name": "Ink-slime-kin",
+   "status": "active",
+   "features": [
+    "semi-translucent ink-black gel body",
+    "cyan inner glow at the core",
+    "teal twin-tails of semi-liquid hair",
+    "glossy skin beading light"
+   ],
+   "pos_tags": [
+    "slime girl",
+    "semi-translucent ink-black body",
+    "glossy skin",
+    "cyan inner glow",
+    "teal twin-tails",
+    "glossy dark eyes"
+   ],
+   "note": "ДОЛГ T5-03 возвращён (P19 чернильный луг: «semi-translucent ink-black body, glossy skin, cyan inner glow, teal twin-tails»). отличие от R25: у R25 гель светлый и мутно-весёлый, R46 — чернильная глубина; light: внутреннее свечение вспыхивает на смехе; wardrobe: ткань растворяется в зоне контакта",
+   "skin_type": "gel",
+   "clarifiers": [
+    "ink slime girl, glossy black gel body, white ink swirls suspended inside, human face in negative"
+   ],
+   "gimmick": "her thoughts surface as pale swirls in the ink, then sink back",
+   "wardrobe_hook": "she wears white garments — the only color that argues with her",
+   "light_hook": "white swirls read like signatures in the black"
+  },
+  {
+   "id": "R47",
+   "name": "Wind-spirit-kin",
+   "status": "active",
+   "features": [
+    "lower legs translucent, dissolving into breeze below the knee",
+    "hair wind-tossed, always mid-gust",
+    "breath visible as a small curl of mist even in warmth",
+    "wind-tossed mint-green hair"
+   ],
+   "pos_tags": [
+    "wind spirit",
+    "translucent lower legs dissolving into breeze",
+    "wind-tossed mint-green hair",
+    "sky-grey eyes",
+    "breath curling as small mist"
+   ],
+   "note": "ДОЛГ T5-03 возвращён (P23 изгородь-штора: «wind spirit, translucent lower legs dissolving into breeze, wind-tossed mint-green hair, sky-grey eyes»). motion: юбка всегда на полвзмаха впереди тела; light: линия растворения ног — место, где свет проходит насквозь",
+   "skin_type": "smoke",
+   "clarifiers": [
+    "wind spirit girl, hair always mid-gust, translucent air-current edges, human face"
+   ],
+   "gimmick": "papers offer themselves to her — the room drafts around her mood",
+   "wardrobe_hook": "everything on her flows a half-beat early",
+   "light_hook": "her edges refract like heat-haze"
+  },
+  {
+   "id": "R48",
+   "name": "Eclipse-officiant-kin",
+   "status": "active",
+   "features": [
+    "halo as a white-hot corona ring held or hovering",
+    "black gauze veil over the hair, nape exposed",
+    "mourning robe of heavy black velvet",
+    "black eyes holding the corona's reflection"
+   ],
+   "pos_tags": [
+    "ring of white-hot corona light as a halo",
+    "black gauze veil over the hair",
+    "exposed nape where the veil lifts",
+    "mourning robe of heavy black velvet",
+    "velvet press-marks at the folds",
+    "black eyes"
+   ],
+   "note": "ДОЛГ T5-03 возвращён (P21 нимб-корона: «a ring of white-hot corona light held out to her, eclipse-ring-light the only light, mourning robe of heavy black velvet»). light: она — единственный источник в кадре через кольцо; свет СРЕДА её сана, не прибор (закон света v2 совместим); register: торжество, не хоррор",
+   "skin_type": "skin",
+   "clarifiers": [
+    "eclipse officiant girl, corona-ring irises, dark half-moon mark at the brow, human face"
+   ],
+   "gimmick": "her corona-eyes dim indoors and blaze at dusk — she keeps office hours with the sky",
+   "wardrobe_hook": "formal darks — she IS the ceremony",
+   "light_hook": "one ring-light reflection lives in each iris"
+  },
+  {
+   "id": "R49",
+   "name": "Banshee-kin",
+   "status": "active",
+   "features": [
+    "keening wail made visible as silk ribbons of sound leaving the mouth",
+    "ash-silver hair floating against gravity while the wail holds",
+    "glassy tear beads on the lashes"
+   ],
+   "pos_tags": [
+    "sound ribbons of a keening wail",
+    "ash-silver hair floating against gravity",
+    "glassy tear beads on the lashes",
+    "pale skin",
+    "grief-soft posture"
+   ],
+   "note": "Имя жило в касте T5-03 без реестра; вид доработан 2026-11-03. register: горе, НЕ хоррор; light: ленты крика ловят свет как шёлк — единственное движение в тишине кадра",
+   "skin_type": "skin",
+   "clarifiers": [
+    "banshee girl, tear-trail shimmer lines down the cheeks, silver-grey hair, human face"
+   ],
+   "gimmick": "her voice cracks glass only when she laughs — she laughs rarely, on purpose",
+   "wardrobe_hook": "the tear-trails read over bare cheeks — veils optional",
+   "light_hook": "the tear-lines hold a permanent silver glint"
+  },
+  {
+   "id": "R50",
+   "name": "Nine-tails-kin",
+   "status": "active",
+   "features": [
+    "nine tails fanned behind her like a folding screen",
+    "tail tips glowing ember-gold in the dark",
+    "fox ears large and silver-tipped",
+    "golden iris with a ring of deeper amber"
+   ],
+   "pos_tags": [
+    "nine tails fanned like a folding screen",
+    "nine fluffy tails with ember-gold tips",
+    "silver-tipped fox ears",
+    "golden eyes with an amber ring",
+    "warm ivory skin"
+   ],
+   "note": "ПРИКАЗ АВТОРА 2026-11-03: «добрать кинов а-ля девятихвостая лисица (кицуне в форме девушки)». collision: R03 Sol-лок (silver-white + amber slit + drooping ears + golden tail) не задет — R50 держит стоячие серебристые уши и веер из девяти; light: кончики хвостов — единственные тёплые точки в ночи; wardrobe: хвост-веер живёт за спиной задником, одежду не рвёт",
+   "skin_type": "skin",
+   "clarifiers": [
+    "nine-tailed fox, nine tails fanned in display, golden fox ears, human face"
+   ],
+   "gimmick": "her nine tails count her moods — observers learn the fan patterns",
+   "wardrobe_hook": "tails ride over the cloth — the fan is the gown",
+   "light_hook": "each tail-tip holds its own gold rim"
+  },
+  {
+   "id": "R51",
+   "name": "Crane-kin",
+   "status": "active",
+   "features": [
+    "wings folded at rest like a wrapped shawl over the forearms",
+    "black feather-cap from the crown down the nape",
+    "red crown-spot at the hairline",
+    "long pale legs"
+   ],
+   "pos_tags": [
+    "crane wings folded like a shawl",
+    "black feather cap on the crown",
+    "red crown spot at the hairline",
+    "long pale legs",
+    "elegant long neck-line"
+   ],
+   "note": "Приказ 2026-11-03 «добрать кинов» — журавль-девушка (цуру), экономный регистр жеста: раскрытие крыла — единственный взмах-взрыв кадра; skin: тёплый белый",
+   "skin_type": "mixed",
+   "clarifiers": [
+    "crane girl, white feather growth at the arms and nape, long tail-feathers, human face"
+   ],
+   "gimmick": "she folds into stillness like paper — origami in the flesh",
+   "wardrobe_hook": "the feathered nape reads over open backs",
+   "light_hook": "white feathers hold every color the room offers"
+  },
+  {
+   "id": "R52",
+   "name": "Fortune-cat-kin",
+   "status": "active",
+   "features": [
+    "calico patches in the hair: one ginger, one black",
+    "gold bell on a red cord at the collar",
+    "one paw-hand habitually raised at the chest",
+    "round amber eyes, always mid-blink content"
+   ],
+   "pos_tags": [
+    "calico hair patches",
+    "gold bell on red cord collar",
+    "one hand raised at the chest like a maneki paw",
+    "round amber eyes",
+    "cream skin"
+   ],
+   "note": "Приказ 2026-11-03 «добрать кинов» — maneki-девушка; motion: поднятая ладонь качается маятником, когда она ждёт; skin: cream",
+   "skin_type": "skin",
+   "clarifiers": [
+    "fortune cat girl, calico ears, coin mark at the collar, human face"
+   ],
+   "gimmick": "her raised right paw really does bring luck — the casino banned her, she's proud of it",
+   "wardrobe_hook": "the coin mark reads at the collarbone",
+   "light_hook": "gold light loves her calico patches"
+  },
+  {
+   "id": "R53",
+   "name": "Rabbit-kin",
+   "status": "active",
+   "features": [
+    "long upright ears that betray her mood — flat back in denial, springing up when she softens",
+    "cream-white winter coat",
+    "powder-puff tail",
+    "rose-pink inner ears"
+   ],
+   "pos_tags": [
+    "long upright ears flat back in denial",
+    "cream-white winter coat",
+    "powder-puff tail",
+    "rose-pink inner ears"
+   ],
+   "note": "T5-18 кандидат-носитель tsundere-голоса #1: уши = детектор дэре (губы шепчут «нет», уши уже «да»); collision: R29 Mouse-kin не задет (уши зайца — длинные стоячие); light: уши ловят ключевой свет первыми",
+   "skin_type": "skin",
+   "clarifiers": [
+    "rabbit girl, upright lop ears, small round tail, human face"
+   ],
+   "gimmick": "she thumps a foot twice when the conversation is stupid",
+   "wardrobe_hook": "tail-hole at the base; ears free of ceilings — she knows them all by heart",
+   "light_hook": "soft light loves the nose-twitch"
+  },
+  {
+   "id": "R54",
+   "name": "Snow-leopard-kin",
+   "status": "active",
+   "features": [
+    "plush snow-leopard tail that wraps her own ankle when caught off-guard",
+    "snow-pale skin with faint rosettes at the shoulders only",
+    "small round snow-leopard ears",
+    "grey-green eyes"
+   ],
+   "pos_tags": [
+    "plush snow-leopard tail wrapped around her own ankle",
+    "snow-pale skin with faint shoulder rosettes",
+    "small round snow-leopard ears",
+    "grey-green eyes"
+   ],
+   "note": "T5-18 tsundere-голос #2: хвост-предатель (обвил щиколотку сам = дэре); rosettes только на плечах, не принт по всему телу; collision: R04 Cat-kin не задет",
+   "skin_type": "mixed",
+   "clarifiers": [
+    "snow leopard girl, spotted ears and tail, pale rosette freckles, human face"
+   ],
+   "gimmick": "her tail-tip flicks patience in blizzards — she owns the cold",
+   "wardrobe_hook": "rosette freckles read on bare shoulders — her own print",
+   "light_hook": "snow-light doubles her freckles"
+  },
+  {
+   "id": "R55",
+   "name": "Hedgehog-kin",
+   "status": "active",
+   "features": [
+    "brown spines along forearms and shoulder line that flatten when she relaxes",
+    "soft cream fur line at the collar and belly",
+    "small dark nose",
+    "dark round eyes"
+   ],
+   "pos_tags": [
+    "brown spines smoothed flat along the forearms",
+    "cream fur line at the collar",
+    "small dark nose",
+    "dark round eyes"
+   ],
+   "note": "T5-18 tsundere-голос #3: иглы-метафора (разгладились при зрителе = уже спокойно); спины не колют окружение в кадре, сидят плоско по руке",
+   "skin_type": "mixed",
+   "clarifiers": [
+    "hedgehog girl, soft spine crown at the nape, spine freckles at the shoulders, human face"
+   ],
+   "gimmick": "her spines rise a millimeter at bad jokes — a slow-motion heckle",
+   "wardrobe_hook": "open backs and low nape lines — the spines get room",
+   "light_hook": "the spine tips catch a fine pin-specular row"
+  },
+  {
+   "id": "R56",
+   "name": "Rose-glass-kin",
+   "status": "active",
+   "features": [
+    "skin freckles patterned like leaded stained-glass shards over nose and cheeks",
+    "small jewel-glass beads woven into the hair",
+    "a faint nave echo under the voice",
+    "pale skin warmed by glass light"
+   ],
+   "pos_tags": [
+    "stained-glass freckles over nose and cheeks",
+    "small jewel-glass beads in the hair",
+    "pale skin lit warm through glass"
+   ],
+   "note": "T5-18 notre-dame голос #1: фрекнелы-витраж — рождественское стекло рисует по лицу; jewel-бусин в волосах ≤3; echo — просодия, не звук в кадре",
+   "skin_type": "glass",
+   "clarifiers": [
+    "stained glass girl, translucent rose-glass body, lead-line seams in art-nouveau curves, human face in a clear pane"
+   ],
+   "gimmick": "her colors shift with what's behind her — she borrows rooms",
+   "wardrobe_hook": "nothing opaque — glass and frame is the outfit",
+   "light_hook": "she projects — every light behind her lands as a rose window"
+  },
+  {
+   "id": "R57",
+   "name": "Incense-wisp-kin",
+   "status": "active",
+   "features": [
+    "hair rising and thinning into pale incense smoke at the tips",
+    "ember glow at the fingertips",
+    "faint drifting scent drawn as curls in the air",
+    "warm dusk skin"
+   ],
+   "pos_tags": [
+    "hair tips dissolving into pale incense smoke",
+    "ember glow at the fingertips",
+    "drifting scent drawn as visible curls",
+    "warm dusk skin"
+   ],
+   "note": "T5-18 notre-dame #2: волосы-дым (урок В14: дым — существительное с позицией); ember на пальцах — не светильник: она сама тёплая точка, закон света v2 совместим",
+   "skin_type": "smoke",
+   "clarifiers": [
+    "incense wisp girl, smoke-grey translucent body, ember core at the sternum, faint human face"
+   ],
+   "gimmick": "she curls into the room's air currents — the room breathes her scent",
+   "wardrobe_hook": "ribbons and hanging threads — smoke holds nothing flat",
+   "light_hook": "the ember core is the only true light she needs"
+  },
+  {
+   "id": "R58",
+   "name": "Belfry-owl-kin",
+   "status": "active",
+   "features": [
+    "huge silent owl wings folded close like a cloak",
+    "moonlit grey-white plumage at the collar and cuffs",
+    "round amber eyes",
+    "near-silent head turns"
+   ],
+   "pos_tags": [
+    "huge owl wings folded close like a cloak",
+    "moonlit grey-white plumage at collar and cuffs",
+    "round amber eyes"
+   ],
+   "note": "T5-18 notre-dame #3: крылья-плащ (сложены, не раскрыты за спиной); её свет — луна через витраж; движение головы беззвучно",
+   "skin_type": "mixed",
+   "clarifiers": [
+    "owl girl, facial disc feathers framing the face, silent wing-arms, human face"
+   ],
+   "gimmick": "she never enters a room audibly — silence is her native volume",
+   "wardrobe_hook": "the facial disc reads over hoods; silence reads over everything",
+   "light_hook": "her eyes hold the dark — midnight is her golden hour"
+  },
+  {
+   "id": "R59",
+   "name": "Raccoon-kin",
+   "status": "active",
+   "features": [
+    "dark mask-ring around the eyes",
+    "ringed tail thick and fluffy, carried curled around the hip",
+    "clever small fingers",
+    "dusty-grey coat that shines after rain"
+   ],
+   "pos_tags": [
+    "dark mask-ring around the eyes",
+    "thick fluffy ringed tail curled around the hip",
+    "clever small fingers",
+    "dusty-grey coat shining after rain"
+   ],
+   "note": "T5-18 dirty голос #1: мусорная принцесса; хвост = толстый-пушистый-завитой у бедра — патч В12 вшит в теги сразу",
+   "skin_type": "skin",
+   "clarifiers": [
+    "raccoon girl, dark eye mask, round raccoon ears, ringed tail, human face"
+   ],
+   "gimmick": "she washes everything before eating it — etiquette or instinct, no one knows",
+   "wardrobe_hook": "the eye mask reads like permanent eyeliner — a built-in look",
+   "light_hook": "the mask line doubles in low light"
+  },
+  {
+   "id": "R60",
+   "name": "Skunk-kin",
+   "status": "active",
+   "features": [
+    "jet-black coat with a white crest stripe over the crown and down the spine",
+    "plume tail carried like a boa across the forearms",
+    "visible sweet scent-haze drawn as faint curls",
+    "dark amber-brown eyes"
+   ],
+   "pos_tags": [
+    "jet-black coat with a white crest stripe down the spine",
+    "plume tail draped across the forearms like a boa",
+    "sweet scent-haze drawn as faint curls",
+    "dark amber-brown eyes"
+   ],
+   "note": "T5-18 dirty #2: парфюм-передоз (запах видим — дымка-завитки); хвост-боа НА предплечьях, никогда не у таза вверх (В12)",
+   "skin_type": "mixed",
+   "clarifiers": [
+    "skunk girl, white stripe through the hair, fluffy skunk tail, human face"
+   ],
+   "gimmick": "she wins every standoff by existing — nobody risks it",
+   "wardrobe_hook": "the white stripe IS the hairstyle — high collars frame it",
+   "light_hook": "the stripe takes hard light like a skunk takes applause"
+  },
+  {
+   "id": "R61",
+   "name": "Weasel-kin",
+   "status": "active",
+   "features": [
+    "long slinky body line",
+    "honey-brown fur with a cream throat patch",
+    "restless quick hands always mid-scheme",
+    "bright near-black eyes"
+   ],
+   "pos_tags": [
+    "long slinky body line",
+    "honey-brown fur with a cream throat patch",
+    "restless quick hands mid-scheme",
+    "bright near-black eyes"
+   ],
+   "note": "T5-18 dirty #3: хорь-схемщица; тело — длинная линия, руки в постоянной середине трюка",
+   "skin_type": "skin",
+   "clarifiers": [
+    "weasel girl, sharp weasel ears, long slim tail, human face"
+   ],
+   "gimmick": "she's through the gap in the crowd before the crowd knows it moved",
+   "wardrobe_hook": "tail-slit; everything cut for speed",
+   "light_hook": "a quick shadow — half-blur even standing still"
+  },
+  {
+   "id": "R62",
+   "name": "Fennec-kin",
+   "status": "active",
+   "features": [
+    "oversized fennec ears that swivel toward whatever interests her before the head turns",
+    "cream-sand fur pale as dry grass",
+    "black-tipped tail with a soft brush",
+    "large amber-dark eyes with a night-vision shine"
+   ],
+   "pos_tags": [
+    "oversized fennec ears swiveled toward the lens",
+    "cream-sand fur pale as dry grass",
+    "black-tipped tail brush",
+    "amber-dark eyes with a night shine"
+   ],
+   "note": "T5-19 кандидат X4 «В-КЛЕТКУ» #1: уши-локаторы разворачиваются на зрителя раньше головы — клетку её рук читают уши первыми; collision: R04 Cat-kin / R03 Kitsune не задеты (треугольник ушей с тёмной кромкой); light: кромки ушей ловят ключ первыми; кандидат-коднейм «Тыша» — временный, имя при канонизации за автором (прецедент Meine/Luvv/Liebe/Hana)",
+   "skin_type": "skin",
+   "clarifiers": [
+    "fennec girl, huge fennec ears, cream fur tufts at the ears only, human face"
+   ],
+   "gimmick": "her ears vent heat when she's embarrassed — a visible blush",
+   "wardrobe_hook": "ears clear all headwear — she owns the few hats that admit it",
+   "light_hook": "the huge ears glow pink backlit"
+  },
+  {
+   "id": "R63",
+   "name": "Magpie-kin",
+   "status": "active",
+   "features": [
+    "long magpie tail with an oil-sheen green-blue cast",
+    "black-and-white plumage mapping the shoulders with a white belly panel",
+    "quick clever fingers",
+    "one wing-fold line along the arm"
+   ],
+   "pos_tags": [
+    "long magpie tail with an oil-sheen green-blue cast",
+    "black-and-white plumage with a white belly panel",
+    "quick clever fingers",
+    "wing-fold line along the arm"
+   ],
+   "note": "кандидат #2: хвост-балансир рисует геометрию кадра, пальцы всегда заняты блеском; light: хвост несёт масляный отлив в контровом; кандидат-коднейм «Крада» — временный, имя при канонизации за автором (прецедент Meine/Luvv/Liebe/Hana)",
+   "skin_type": "mixed",
+   "clarifiers": [
+    "magpie girl, black-white magpie ears and wings, human face"
+   ],
+   "gimmick": "she pockets anything shiny — the haul gets sorted nightly",
+   "wardrobe_hook": "wing-arms need front closures",
+   "light_hook": "her feathers flash iridescent at the turn"
+  },
+  {
+   "id": "R64",
+   "name": "Lynx-kin",
+   "status": "active",
+   "features": [
+    "lynx ear-tufts standing like antennae",
+    "spot-pattered winter fur on shoulders and forearms",
+    "wide quiet paws with a silent step",
+    "short tail with a black tip"
+   ],
+   "pos_tags": [
+    "lynx ear-tufts standing like antennae",
+    "spot-pattered winter fur on the shoulders",
+    "wide quiet paws",
+    "short black-tipped tail"
+   ],
+   "note": "кандидат #3: кисточки — антенны настроения (морда ровная, кисточки дрожат); collision: R54 Snow-leopard-kin не задет (пятна-точки, не розетки); light: кисточки режут контровой свет; кандидат-коднейм «Кисть» — временный, имя при канонизации за автором (прецедент Meine/Luvv/Liebe/Hana)",
+   "skin_type": "skin",
+   "clarifiers": [
+    "lynx girl, tufted lynx ears, short bobbed tail, human face"
+   ],
+   "gimmick": "her ear-tufts point at whatever interests her — a compass of attention",
+   "wardrobe_hook": "tail-slit; the tufts clear headbands",
+   "light_hook": "the tufts catch the first light of any room"
+  },
+  {
+   "id": "R65",
+   "name": "Mantis-kin",
+   "status": "active",
+   "features": [
+    "forearms folded in a praying-triangle of smooth chitin",
+    "leaf-green skin with a pale vein-map",
+    "triangular face tilting with uncanny patience",
+    "delicate wing-shelves folded along the spine"
+   ],
+   "pos_tags": [
+    "forearms folded in a praying triangle",
+    "leaf-green skin with a pale vein-map",
+    "triangular face tilted patient",
+    "wing-shelves folded along the spine"
+   ],
+   "note": "кандидат #4: серпы сложены аккуратно — молитва, которая не режет кадр; light: хитин ловит холодный глянец; кандидат-коднейм «Серп» — временный, имя при канонизации за автором (прецедент Meine/Luvv/Liebe/Hana)",
+   "skin_type": "mixed",
+   "clarifiers": [
+    "mantis girl, folded raptorial forearms at rest, triangular eyes, human face"
+   ],
+   "gimmick": "her head-tilt goes further than physics suggests — 180 degrees of consideration",
+   "wardrobe_hook": "the folded forearms read like shawls — sleeves are harnesses",
+   "light_hook": "her eyes take triple highlights — a triangle of sparks"
+  },
+  {
+   "id": "R66",
+   "name": "Pangolin-kin",
+   "status": "active",
+   "features": [
+    "scale-mantle draping shoulder to hip like a settled cloak",
+    "each scale edged in a warm horn-line",
+    "soft pale under-skin at the wrists and throat",
+    "tail curled into a half-question mark"
+   ],
+   "pos_tags": [
+    "scale-mantle draped shoulder to hip",
+    "horn-edged scales",
+    "soft pale under-skin at wrists and throat",
+    "tail curled half-question"
+   ],
+   "note": "кандидат #5: черепица чешуи лежит ровно, приподнимаясь только краем на вдохе; light: чешуя даёт ступенчатый блик; кандидат-коднейм «Чешка» — временный, имя при канонизации за автором (прецедент Meine/Luvv/Liebe/Hana)",
+   "skin_type": "scales",
+   "clarifiers": [
+    "pangolin girl, artichoke scale-armor plates from the shoulders down, human face"
+   ],
+   "gimmick": "she curls into a perfect armored ball when the day is done — appointments included",
+   "wardrobe_hook": "plates read over everything — cloth drapes between them",
+   "light_hook": "each plate edge takes its own thin specular row"
+  },
+  {
+   "id": "R67",
+   "name": "Axolotl-kin",
+   "status": "active",
+   "features": [
+    "three frilled gill-plumes at each side of the head, blush-pink, moving with mood",
+    "smooth water-pale skin with a faint pearl cast",
+    "wide gentle mouth reading as a settled smile",
+    "feathered tail-fin low behind"
+   ],
+   "pos_tags": [
+    "three blush-pink gill-plumes each side of the head",
+    "water-pale skin with a pearl cast",
+    "wide gentle settled smile",
+    "feathered tail-fin"
+   ],
+   "note": "кандидат #6: лицо спокойно — настроение читают перья жабр; collision: R17 Jellyfish-kin / R13 Merfolk не задеты (жабры-пёрышки, не купол и не рыбий хвост); light: перья подсвечиваются контражуром; кандидат-коднейм «Мила» — временный, имя при канонизации за автором (прецедент Meine/Luvv/Liebe/Hana)",
+   "skin_type": "skin",
+   "clarifiers": [
+    "axolotl girl, pink external gill frills at the neck, permanent small smile, human face"
+   ],
+   "gimmick": "her gill-frills flutter when music plays — she can't hide the taste",
+   "wardrobe_hook": "the gill-frills need open necks — turtlenecks are torture",
+   "light_hook": "the frills glow translucent pink backlit"
+  },
+  {
+   "id": "R68",
+   "name": "Chinchilla-kin",
+   "status": "active",
+   "features": [
+    "plush grey-blue fur lifting a halo under back light",
+    "wide thin ears that flush pink when she warms",
+    "powder-soft tail",
+    "small rounded muzzle"
+   ],
+   "pos_tags": [
+    "plush grey-blue fur lifting a halo in back light",
+    "wide thin ears flushing pink",
+    "powder-soft tail",
+    "small rounded muzzle"
+   ],
+   "note": "кандидат #7: пух ловит контровой ореолом; фыркнула — вскинулся весь пух; light: ореол пуха держит свет за контуром; кандидат-коднейм «Плюша» — временный, имя при канонизации за автором (прецедент Meine/Luvv/Liebe/Hana)",
+   "skin_type": "mixed",
+   "clarifiers": [
+    "chinchilla girl, plush grey-cream fur at ears and tail, human face"
+   ],
+   "gimmick": "she dusts herself after every handshake — a hygiene ritual, not an insult",
+   "wardrobe_hook": "the plush tail rides over the cloth; soft fabrics only — she judges",
+   "light_hook": "her fur holds a matte halo — no specular survives"
+  },
+  {
+   "id": "R69",
+   "name": "Ermine-kin",
+   "status": "active",
+   "features": [
+    "winter-white ermine pelt with the black tail-tip writing its own flourish",
+    "sleek collar-to-cuff fur line",
+    "dark quick eyes with a bead-bright gleam",
+    "small pointed face"
+   ],
+   "pos_tags": [
+    "winter-white pelt with a black tail-tip",
+    "sleek fur line collar to cuff",
+    "dark bead-bright eyes",
+    "small pointed face"
+   ],
+   "note": "кандидат #8: кисточка-хвост ставит росчерк в композиции; light: белая шубка держит снежный блик; кандидат-коднейм «Тайка» — временный, имя при канонизации за автором (прецедент Meine/Luvv/Liebe/Hana)",
+   "skin_type": "mixed",
+   "clarifiers": [
+    "ermine girl, winter-white fur, black tail-tip, human face"
+   ],
+   "gimmick": "she inspects rooms like inherited property — the black tail-tip signs the verdict",
+   "wardrobe_hook": "white-on-white winter fabrics; the black tail-tip is the accent",
+   "light_hook": "snow-light loves the white — she was built for it"
+  },
+  {
+   "id": "R70",
+   "name": "Mole-kin",
+   "status": "active",
+   "features": [
+    "star-tipped pink nose reading the air in small quick twitches",
+    "velvet dark-mauve fur, matte, light-eating",
+    "eyes as soft slits, half-shut against daylight",
+    "wide flat digging hands with pale palms"
+   ],
+   "pos_tags": [
+    "star-tipped pink nose mid-read of the air",
+    "velvet dark-mauve fur matte",
+    "eyes as soft half-shut slits",
+    "wide digging hands with pale palms"
+   ],
+   "note": "кандидат #9: смотрит носом — линия «взгляда» идёт от звезды-носа в линзу, глаза-щёлки всё равно в кадре; light: бархат шубки гасит блик, свет держат нос и ладони; кандидат-коднейм «Копка» — временный, имя при канонизации за автором (прецедент Meine/Luvv/Liebe/Hana)",
+   "skin_type": "skin",
+   "clarifiers": [
+    "mole girl, tiny round snout, star-shaped fingertip pads, pink squint eyes, human face"
+   ],
+   "gimmick": "she reads textures with her fingertips like braille — every room is a library",
+   "wardrobe_hook": "gloves optional — the pads read better bare",
+   "light_hook": "she squints happily in anything brighter than dusk"
+  }
+ ],
+ "directives": {
+  "gold": [
+   "jellyfish-kin (R17) — author-confirmed",
+   "harpy-kin (R20) — author-confirmed"
+  ],
+  "banned": [
+   "dwarves, goblins, trolls, orcs — author taste: 'ugly fantasy creature' register; banned outright"
+  ],
+  "form_law": "v2.4.0, приказ автора 2026-11-03: «большинство девиц должны иметь ну. около-женскую форму тела» — girl-form по умолчанию у ВСЕХ кинов; надстройки над женским силуэтом (крылья/перья/чешуя/гель/хвосты) — да, гарпия-класс — да; монструозный корпус — нет (орки/гоблины/дворфы/тролли стоят в BAN-01..04; R32 Golem-kin перестроен: heavy build изъята).",
+  "skin_law": "v2.4.0, приказ автора 2026-11-03: «кожа тоже там плюс-минус в спектре приемлемой» — база человеческого спектра (pale/cream/fair/olive/warm-tan) + фэнтези-намёки ТОЧЕЧНО (oni-blush, slime-gel, glass-clear края, frost-pale, ember-warm, granite-патчи, slate-акценты, ink-gel); сплошные нечеловеческие заливки кожи (зелень/синева/серость всего тела) — нет."
+ },
+ "racial_usage": [
+  "9-10 racial girls per 21 (V7 50/50 split kept: 9 racial + 10 non-racial + 2 exempt)",
+  "1-2 RF codes max per racial girl (§23 error budget)",
+  "racial features count toward the ≥2-VIS stack",
+  "race logged in pre-header: RACE: R07 (horns + wing-fragments)",
+  "wardrobe adaptation is MANDATORY prose for racial girls: the garment must acknowledge the anatomy (slit, hem, armhole, wrap)"
+ ],
+ "collision_table": [
+  "silver-white hair + amber slit eyes + drooping fox ears + golden tail → Sol",
+  "black hair + hime cut + red/blue heterochromia → Miyu",
+  "lavender hair + golden eyes + round glasses + deer horns + purple cheek-scales → Doe",
+  "platinum-white + twin ponytails + purple right eye + square white eyepatch → Sue",
+  "obsidian skin + red eyes + white hair streak → Vae",
+  "ivory-white hair + white eye-veil → Ash",
+  "copper-red side braid + emerald + gold flecks + burn scar → Noa",
+  "platinum french bob + white eyelashes + ice-blue + key pendant + neck scar → Nix",
+  "black + single white streak + red eyes → Vae-alt",
+  "blonde + pink gradient + golden ring-pupils → Yui"
+ ],
+ "collision_table_note": "Hard OC-signature combos (hair/eyes/ears/tail) that random girls may never draw — canon locks in OC_CANON always win over the race pool.",
+ "kin_law": {
+  "born": "2026-11-21, заказ автора (пункт З): «Нужно чуть больше поработать над кинами. Пальцем тыкать не стану, просто надо хорошенько проработать этот момент, чтобы мы никогда к нему не возвращались: уточняющие теги, какие-то фишечки и так далее»",
+  "law": "КИН СОБИРАЕТСЯ ЧЕТЫРЬМЯ СЛОЯМИ: (1) pos_tags — анатомия (уже была); (2) CLARIFIERS — уточняющие теги-пины: данбуру-словарь + форм-лок «human face» (модель слегка туповата — кина без форм-лока она рисует мордой; clarifiers идут в OPENER сразу после identity-тегов, закон тег-порядка raw-plus v2.3.0 / LAWS §20); (3) GIMMICK — ОДНА сигнатурная фишечка на кадр: рисуемое поведение (глагол + видимое следствие), живёт в SCENE-строке; gimmick — характер ДЕЛОМ, не описанием; (4) WARDROBE_HOOK + LIGHT_HOOK — обязательная адаптация (расширение racial_usage «wardrobe adaptation is MANDATORY prose»): вещь признаёт анатомию (щель для хвоста/застёжка спереди у крыльев/открытая спина у плавников), свет читает фичи (спекуляр чешуи/каустика геля/нимб ореола). SKIN_TYPE — фильтр меток (specs/marks.json kin_compat): skin|mixed|scales|gel|glass|stone|smoke.",
+  "gimmick_law": "гиммик НЕ повторяется в одном батче у двух слотов одной расы; гиммик НЕ несёт рейтинг — он несёт запоминаемость (кандидат в ОС по фишечке, пункт Д: «какие-то из них я ИНОГДА забираю в ОС потому что они вдруг выглядят хорошо или клёво»); лог кандидатов — specs/oc-candidates.json.",
+  "human_budget": "R01 Human: clarifiers пусты, gimmick нет — запоминаемость человека из NR-фич и МЕТОК: бюджет меток +1 (marks.json weights_note), типаж тела + гиммик сцены вместо расового.",
+  "form_law_bridge": "girl-form (form_law v2.4.0) — clarifiers всегда заканчивают форм-лок (human face / human upper body): надстройки над женским силуэтом, монструозный корпус — нет."
+ },
+ "changelog": {
+  "2.7.0": "2026-11-21, пункт З: кин-оверхаул — 70 активных рас получили skin_type (фильтр меток marks.json), clarifiers (уточняющие теги с форм-локом human face), gimmick (сигнатурная фишечка — рисуемое поведение), wardrobe_hook + light_hook (обязательная адаптация одежды и света к анатомии); человек — бюджет меток +1; гиммики дозируются (не повторяются в батче), кандидаты в ОС логируются; баны BAN-01..04 не тронуты"
+ }
+}

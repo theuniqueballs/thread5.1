@@ -1,0 +1,485 @@
+{
+ "batch": "T5-41",
+ "born": "2026-12-05T10:48:15.473323+00:00",
+ "seed": 411241,
+ "law": "specs/dresser.json v1.4.0 → pregarerobe: свежие комбо под жребий, набор в кулдауне 3 сданные партии (зеркально окну ротации), затем свободен — вечного бана нет (вердикт автора 2026-11-23, Коул R8)",
+ "combos": [
+  {
+   "y_card": "Y601",
+   "class": "COVER",
+   "corridor": "A",
+   "scene": "swim",
+   "channel": "on_skin (tape / handbra / palm-cover; dresser v1.1.0)",
+   "gar_f": "ткань НЕ мешает контакту прикрытия: тонкая (cotton/ribbed/silk), сдвинутая (off-shoulder, сползшая бретель), открытая зона (backless, strapless) либо сама объект-прикрытие (полотенце, лацканы, полы). Контакт-глагол из карты обязателен (palm flat / held / pinned)",
+   "codes": [
+    {
+     "code": "CL-SM-07",
+     "name": "Half-Peeled Wetsuit",
+     "pos": "wetsuit peeled to the waist, arms out of the sleeves, neoprene folded at the hips",
+     "shelf": "SM",
+     "hook": "снятый верх = сурф-финал; неопрен блестит"
+    },
+    {
+     "code": "CL-AC-03",
+     "name": "Gold Body Chain",
+     "pos": "gold chain draped in the valley between, links drinking the key light",
+     "shelf": "AC",
+     "hook": "цепь на коже — свет пьёт звено за звеном"
+    }
+   ],
+   "accessory": "CL-AC-06",
+   "combo_key": "b10ce1567bff2bd6"
+  },
+  {
+   "y_card": "Y602",
+   "class": "COVER",
+   "corridor": "A",
+   "scene": "formal",
+   "channel": "on_skin (tape / handbra / palm-cover; dresser v1.1.0)",
+   "gar_f": "ткань НЕ мешает контакту прикрытия: тонкая (cotton/ribbed/silk), сдвинутая (off-shoulder, сползшая бретель), открытая зона (backless, strapless) либо сама объект-прикрытие (полотенце, лацканы, полы). Контакт-глагол из карты обязателен (palm flat / held / pinned)",
+   "codes": [
+    {
+     "code": "CL-AC-04",
+     "name": "Lace Elbow Gloves",
+     "pos": "lace elbow gloves, skin patterned through the lace",
+     "shelf": "AC",
+     "hook": "кружево-рукав; кожа сквозь узор"
+    },
+    {
+     "code": "CL-TS-01",
+     "name": "Tie-Collar Blouse",
+     "pos": "cotton blouse with a ribbon tie at the collar, collar points catching light",
+     "shelf": "TS",
+     "hook": "развязанный = свет на горле; завязанный = дисциплина"
+    }
+   ],
+   "accessory": null,
+   "combo_key": "0e7bc2d86a1e8319"
+  },
+  {
+   "y_card": "Y603",
+   "class": "COVER",
+   "corridor": "A",
+   "scene": "specialty",
+   "channel": "on_skin (tape / handbra / palm-cover; dresser v1.1.0)",
+   "gar_f": "ткань НЕ мешает контакту прикрытия: тонкая (cotton/ribbed/silk), сдвинутая (off-shoulder, сползшая бретель), открытая зона (backless, strapless) либо сама объект-прикрытие (полотенце, лацканы, полы). Контакт-глагол из карты обязателен (palm flat / held / pinned)",
+   "codes": [
+    {
+     "code": "CL-LG-04",
+     "name": "Open Silk Kimono",
+     "pos": "silk kimono worn open, sleeves wings of light, obi loose",
+     "shelf": "LG",
+     "hook": "рукава-крылья; оби не держит ничего"
+    },
+    {
+     "code": "CL-DR-09",
+     "name": "Tulle Petticoat Dress",
+     "pos": "layered tulle petticoat dress, tiers hazing the light like waterfalls",
+     "shelf": "DR",
+     "hook": "слои мутят свет — тело в глубине слоёв"
+    }
+   ],
+   "accessory": null,
+   "combo_key": "252c0c5be91ea7d4"
+  },
+  {
+   "y_card": "Y604",
+   "class": "PROCESS",
+   "corridor": "A+B",
+   "scene": "formal",
+   "channel": "bumps / pantyline — по ЗОНЕ процесса (грудь → bumps, бёдра/низ → pantyline)",
+   "gar_f": "состояние процесса в кадре обязательно: mid-lift / half-off / pooled / unzipped / knot ridden up / strap fallen — процесс описан физикой В27 (вес/тяга/зацеп), не словом «undressing»",
+   "codes": [
+    {
+     "code": "CL-SK-10",
+     "name": "High-Low Asymmetric Skirt",
+     "pos": "high-low asymmetric skirt, short in front and pouring down behind",
+     "shelf": "SK",
+     "hook": "две длины в одном кадре — ноги спереди, водопад сзади"
+    },
+    {
+     "code": "CL-DR-12",
+     "name": "Backless Sequin Party Dress",
+     "pos": "backless sequin party dress, open back field of skin, sequins a coin-shower of light",
+     "shelf": "DR",
+     "hook": "спина — главный носитель; блёстки = крапанье света"
+    },
+    {
+     "code": "CL-TS-01",
+     "name": "Tie-Collar Blouse",
+     "pos": "cotton blouse with a ribbon tie at the collar, collar points catching light",
+     "shelf": "TS",
+     "hook": "развязанный = свет на горле; завязанный = дисциплина"
+    }
+   ],
+   "accessory": "CL-AC-04",
+   "combo_key": "5d5e0c3f57d2f97c"
+  },
+  {
+   "y_card": "Y605",
+   "class": "COVER",
+   "corridor": "A",
+   "scene": "formal",
+   "channel": "on_skin (tape / handbra / palm-cover; dresser v1.1.0)",
+   "gar_f": "ткань НЕ мешает контакту прикрытия: тонкая (cotton/ribbed/silk), сдвинутая (off-shoulder, сползшая бретель), открытая зона (backless, strapless) либо сама объект-прикрытие (полотенце, лацканы, полы). Контакт-глагол из карты обязателен (palm flat / held / pinned)",
+   "codes": [
+    {
+     "code": "CL-DR-12",
+     "name": "Backless Sequin Party Dress",
+     "pos": "backless sequin party dress, open back field of skin, sequins a coin-shower of light",
+     "shelf": "DR",
+     "hook": "спина — главный носитель; блёстки = крапанье света"
+    },
+    {
+     "code": "CL-AC-01",
+     "name": "Velvet Choker",
+     "pos": "thin velvet choker, neck accent, collarbone shadow",
+     "shelf": "AC",
+     "hook": "поясок на шее — горизонт кадра"
+    },
+    {
+     "code": "CL-TS-01",
+     "name": "Tie-Collar Blouse",
+     "pos": "cotton blouse with a ribbon tie at the collar, collar points catching light",
+     "shelf": "TS",
+     "hook": "развязанный = свет на горле; завязанный = дисциплина"
+    }
+   ],
+   "accessory": null,
+   "combo_key": "5b363cae20a739a9"
+  },
+  {
+   "y_card": "Y606",
+   "class": "COVER",
+   "corridor": "A",
+   "scene": "street",
+   "channel": "on_skin (tape / handbra / palm-cover; dresser v1.1.0)",
+   "gar_f": "ткань НЕ мешает контакту прикрытия: тонкая (cotton/ribbed/silk), сдвинутая (off-shoulder, сползшая бретель), открытая зона (backless, strapless) либо сама объект-прикрытие (полотенце, лацканы, полы). Контакт-глагол из карты обязателен (palm flat / held / pinned)",
+   "codes": [
+    {
+     "code": "CL-TS-03",
+     "name": "Knotted Slim Tee",
+     "pos": "slim cotton tee knotted at the ribs, hem gone",
+     "shelf": "TS",
+     "hook": "узел поднимает низ — живот в кадре"
+    },
+    {
+     "code": "CL-DR-07",
+     "name": "Jersey Wrap Dress",
+     "pos": "jersey wrap dress with a deep V, wrap-knot riding loose at the ribs",
+     "shelf": "DR",
+     "hook": "завязка-узел = единственное, что держит интригу"
+    }
+   ],
+   "accessory": null,
+   "combo_key": "4e3f4a0e26f90598"
+  },
+  {
+   "y_card": "Y607",
+   "class": "PROCESS",
+   "corridor": "A",
+   "scene": "lounge",
+   "channel": "bumps / pantyline — по ЗОНЕ процесса (грудь → bumps, бёдра/низ → pantyline)",
+   "gar_f": "состояние процесса в кадре обязательно: mid-lift / half-off / pooled / unzipped / knot ridden up / strap fallen — процесс описан физикой В27 (вес/тяга/зацеп), не словом «undressing»",
+   "codes": [
+    {
+     "code": "CL-LG-01",
+     "name": "Oversized Sleep Shirt",
+     "pos": "oversized sleep shirt, hem at the thighs, collar slipping off one shoulder",
+     "shelf": "LG",
+     "hook": "одна футболка = весь аутфит"
+    },
+    {
+     "code": "CL-TS-10",
+     "name": "Borrowed Oversized Button-Up",
+     "pos": "oversized button-up shirt worn borrowed, sleeves past the fingertips, hem to mid-thigh",
+     "shelf": "TS",
+     "hook": "мужской регистр на девичьем теле — конфликт честный"
+    },
+    {
+     "code": "CL-SK-09",
+     "name": "Suspender Skirt",
+     "pos": "suspender skirt with straps riding over bare shoulders",
+     "shelf": "SK",
+     "hook": "лямки на голых плечах — сельский флирт"
+    }
+   ],
+   "accessory": null,
+   "combo_key": "8fe3f08bdcc7965e"
+  },
+  {
+   "y_card": "Y608",
+   "class": "COVER",
+   "corridor": "A",
+   "scene": "lounge",
+   "channel": "on_skin (tape / handbra / palm-cover; dresser v1.1.0)",
+   "gar_f": "ткань НЕ мешает контакту прикрытия: тонкая (cotton/ribbed/silk), сдвинутая (off-shoulder, сползшая бретель), открытая зона (backless, strapless) либо сама объект-прикрытие (полотенце, лацканы, полы). Контакт-глагол из карты обязателен (palm flat / held / pinned)",
+   "codes": [
+    {
+     "code": "CL-LG-04",
+     "name": "Open Silk Kimono",
+     "pos": "silk kimono worn open, sleeves wings of light, obi loose",
+     "shelf": "LG",
+     "hook": "рукава-крылья; оби не держит ничего"
+    },
+    {
+     "code": "CL-AC-06",
+     "name": "Bell Collar",
+     "pos": "collar with a small gold bell, the bell ringing at every step",
+     "shelf": "AC",
+     "hook": "звук как свет; кину-зверю — родной аксессуар"
+    },
+    {
+     "code": "CL-TS-10",
+     "name": "Borrowed Oversized Button-Up",
+     "pos": "oversized button-up shirt worn borrowed, sleeves past the fingertips, hem to mid-thigh",
+     "shelf": "TS",
+     "hook": "мужской регистр на девичьем теле — конфликт честный"
+    }
+   ],
+   "accessory": "CL-AC-04",
+   "combo_key": "0f46ac233d5ca300"
+  },
+  {
+   "y_card": "Y609",
+   "class": "LINGERIE",
+   "corridor": "A",
+   "scene": "active",
+   "channel": "on_skin (бельё на коже) / pantyline (комплект с поясом)",
+   "gar_f": "as-is бельё честно: seams/lace/stretch читаются, ничего поверх кроме халата/кардигана/рубашки навылет (открытых, §7-бис: зона сигнала — один слой)",
+   "codes": [
+    {
+     "code": "CL-SM-04",
+     "name": "High-Leg Racing Bikini",
+     "pos": "high-leg racing bikini, hip-lines cut high, sport-honest fit",
+     "shelf": "SM",
+     "hook": "спорт-регистр, высокая линия бёдер"
+    },
+    {
+     "code": "CL-HK-05",
+     "name": "Striped Knee Socks",
+     "pos": "striped knee socks, ribs striping the calf",
+     "shelf": "HK",
+     "hook": "полоса рисует икру"
+    }
+   ],
+   "accessory": "CL-AC-10",
+   "combo_key": "55f7fd8574656bb6"
+  },
+  {
+   "y_card": "Y610",
+   "class": "LINGERIE",
+   "corridor": "A",
+   "scene": "intimates",
+   "channel": "on_skin (бельё на коже) / pantyline (комплект с поясом)",
+   "gar_f": "as-is бельё честно: seams/lace/stretch читаются, ничего поверх кроме халата/кардигана/рубашки навылет (открытых, §7-бис: зона сигнала — один слой)",
+   "codes": [
+    {
+     "code": "CL-HK-07",
+     "name": "Back-Seam Stockings",
+     "pos": "stockings with a red back-seam, the seam the only color on the leg",
+     "shelf": "HK",
+     "hook": "ретро-бурлеск регистр; шов = акцент"
+    },
+    {
+     "code": "CL-LG-05",
+     "name": "Bath Towel Wrap",
+     "pos": "bath towel wrapped and held by its own last tuck, one hand keeping the fold",
+     "shelf": "LG",
+     "hook": "полотенце держится на честном слове (towel_last_grip)"
+    }
+   ],
+   "accessory": "CL-AC-06",
+   "combo_key": "86416ab946896297"
+  },
+  {
+   "y_card": "Y611",
+   "class": "COVER",
+   "corridor": "A",
+   "scene": "formal",
+   "channel": "on_skin (tape / handbra / palm-cover; dresser v1.1.0)",
+   "gar_f": "ткань НЕ мешает контакту прикрытия: тонкая (cotton/ribbed/silk), сдвинутая (off-shoulder, сползшая бретель), открытая зона (backless, strapless) либо сама объект-прикрытие (полотенце, лацканы, полы). Контакт-глагол из карты обязателен (palm flat / held / pinned)",
+   "codes": [
+    {
+     "code": "CL-AC-04",
+     "name": "Lace Elbow Gloves",
+     "pos": "lace elbow gloves, skin patterned through the lace",
+     "shelf": "AC",
+     "hook": "кружево-рукав; кожа сквозь узор"
+    },
+    {
+     "code": "CL-DR-12",
+     "name": "Backless Sequin Party Dress",
+     "pos": "backless sequin party dress, open back field of skin, sequins a coin-shower of light",
+     "shelf": "DR",
+     "hook": "спина — главный носитель; блёстки = крапанье света"
+    },
+    {
+     "code": "CL-TS-01",
+     "name": "Tie-Collar Blouse",
+     "pos": "cotton blouse with a ribbon tie at the collar, collar points catching light",
+     "shelf": "TS",
+     "hook": "развязанный = свет на горле; завязанный = дисциплина"
+    }
+   ],
+   "accessory": null,
+   "combo_key": "d4d74b030d0174da"
+  },
+  {
+   "y_card": "Y612",
+   "class": "COVER",
+   "corridor": "A",
+   "scene": "active",
+   "channel": "on_skin (tape / handbra / palm-cover; dresser v1.1.0)",
+   "gar_f": "ткань НЕ мешает контакту прикрытия: тонкая (cotton/ribbed/silk), сдвинутая (off-shoulder, сползшая бретель), открытая зона (backless, strapless) либо сама объект-прикрытие (полотенце, лацканы, полы). Контакт-глагол из карты обязателен (palm flat / held / pinned)",
+   "codes": [
+    {
+     "code": "CL-TS-03",
+     "name": "Knotted Slim Tee",
+     "pos": "slim cotton tee knotted at the ribs, hem gone",
+     "shelf": "TS",
+     "hook": "узел поднимает низ — живот в кадре"
+    },
+    {
+     "code": "CL-SM-06",
+     "name": "Zip Rash Guard Surf Set",
+     "pos": "half-zipped rash guard over swim bottoms, zipper frozen mid-descent",
+     "shelf": "SM",
+     "hook": "замок на полдороге — gar_f frozen_fastener"
+    }
+   ],
+   "accessory": "CL-AC-06",
+   "combo_key": "7eb634c34836f936"
+  },
+  {
+   "y_card": "Y613",
+   "class": "PROCESS",
+   "corridor": "B",
+   "scene": "specialty",
+   "channel": "bumps / pantyline — по ЗОНЕ процесса (грудь → bumps, бёдра/низ → pantyline)",
+   "gar_f": "состояние процесса в кадре обязательно: mid-lift / half-off / pooled / unzipped / knot ridden up / strap fallen — процесс описан физикой В27 (вес/тяга/зацеп), не словом «undressing»",
+   "codes": [
+    {
+     "code": "CL-DR-10",
+     "name": "Ceremonial Veil Dress",
+     "pos": "ceremonial dress of sheer veils, three layers of decreasing opacity",
+     "shelf": "DR",
+     "hook": "тело глубжеет с каждым слоем; horn-aware drape"
+    },
+    {
+     "code": "CL-TS-13",
+     "name": "Wet-Look Vinyl Top",
+     "pos": "wet-look vinyl top, mirror shine on every curve",
+     "shelf": "TS",
+     "hook": "зеркальные блики — контровой живёт на ткани"
+    }
+   ],
+   "accessory": null,
+   "combo_key": "07e9b720febfb9b2"
+  },
+  {
+   "y_card": "Y614",
+   "class": "COVER",
+   "corridor": "A",
+   "scene": "swim",
+   "channel": "on_skin (tape / handbra / palm-cover; dresser v1.1.0)",
+   "gar_f": "ткань НЕ мешает контакту прикрытия: тонкая (cotton/ribbed/silk), сдвинутая (off-shoulder, сползшая бретель), открытая зона (backless, strapless) либо сама объект-прикрытие (полотенце, лацканы, полы). Контакт-глагол из карты обязателен (palm flat / held / pinned)",
+   "codes": [
+    {
+     "code": "CL-SM-10",
+     "name": "Open Beach Kimono",
+     "pos": "open beach kimono over swim bottoms, sleeves wide, nothing tied",
+     "shelf": "SM",
+     "hook": "кимоно-плащ не завязан — развевается"
+    },
+    {
+     "code": "CL-AC-03",
+     "name": "Gold Body Chain",
+     "pos": "gold chain draped in the valley between, links drinking the key light",
+     "shelf": "AC",
+     "hook": "цепь на коже — свет пьёт звено за звеном"
+    }
+   ],
+   "accessory": "CL-AC-10",
+   "combo_key": "de1b9a77be3f6133"
+  },
+  {
+   "y_card": "Y615",
+   "class": "COVER",
+   "corridor": "A",
+   "scene": "lounge",
+   "channel": "on_skin (tape / handbra / palm-cover; dresser v1.1.0)",
+   "gar_f": "ткань НЕ мешает контакту прикрытия: тонкая (cotton/ribbed/silk), сдвинутая (off-shoulder, сползшая бретель), открытая зона (backless, strapless) либо сама объект-прикрытие (полотенце, лацканы, полы). Контакт-глагол из карты обязателен (palm flat / held / pinned)",
+   "codes": [
+    {
+     "code": "CL-DR-11",
+     "name": "Linen Pinafore Dress",
+     "pos": "linen pinafore dress, bib flat-lit, bare shoulders above",
+     "shelf": "DR",
+     "hook": "над голое или поверх блузы — та же вещь, другой тир"
+    },
+    {
+     "code": "CL-TS-09",
+     "name": "Open Linen Shirt",
+     "pos": "loose linen shirt worn open, creased folds diffusing light",
+     "shelf": "TS",
+     "hook": "распахнутая — вертикаль света по животу"
+    }
+   ],
+   "accessory": "CL-AC-03",
+   "combo_key": "d02e3405e0f875b6"
+  },
+  {
+   "y_card": "Y616",
+   "class": "COVER",
+   "corridor": "A",
+   "scene": "active",
+   "channel": "on_skin (tape / handbra / palm-cover; dresser v1.1.0)",
+   "gar_f": "ткань НЕ мешает контакту прикрытия: тонкая (cotton/ribbed/silk), сдвинутая (off-shoulder, сползшая бретель), открытая зона (backless, strapless) либо сама объект-прикрытие (полотенце, лацканы, полы). Контакт-глагол из карты обязателен (palm flat / held / pinned)",
+   "codes": [
+    {
+     "code": "CL-TS-03",
+     "name": "Knotted Slim Tee",
+     "pos": "slim cotton tee knotted at the ribs, hem gone",
+     "shelf": "TS",
+     "hook": "узел поднимает низ — живот в кадре"
+    },
+    {
+     "code": "CL-SM-07",
+     "name": "Half-Peeled Wetsuit",
+     "pos": "wetsuit peeled to the waist, arms out of the sleeves, neoprene folded at the hips",
+     "shelf": "SM",
+     "hook": "снятый верх = сурф-финал; неопрен блестит"
+    }
+   ],
+   "accessory": null,
+   "combo_key": "86433fa65b8948ec"
+  },
+  {
+   "y_card": "Y617",
+   "class": "COVER",
+   "corridor": "A",
+   "scene": "formal",
+   "channel": "on_skin (tape / handbra / palm-cover; dresser v1.1.0)",
+   "gar_f": "ткань НЕ мешает контакту прикрытия: тонкая (cotton/ribbed/silk), сдвинутая (off-shoulder, сползшая бретель), открытая зона (backless, strapless) либо сама объект-прикрытие (полотенце, лацканы, полы). Контакт-глагол из карты обязателен (palm flat / held / pinned)",
+   "codes": [
+    {
+     "code": "CL-DR-09",
+     "name": "Tulle Petticoat Dress",
+     "pos": "layered tulle petticoat dress, tiers hazing the light like waterfalls",
+     "shelf": "DR",
+     "hook": "слои мутят свет — тело в глубине слоёв"
+    },
+    {
+     "code": "CL-AC-02",
+     "name": "Bow Ribbon Choker",
+     "pos": "ribbon choker with a small bow at the throat",
+     "shelf": "AC",
+     "hook": "бант у горла — точка света"
+    }
+   ],
+   "accessory": null,
+   "combo_key": "d51ca245e89160ae"
+  }
+ ]
+}

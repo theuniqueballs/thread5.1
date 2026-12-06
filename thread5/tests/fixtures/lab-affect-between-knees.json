@@ -1,0 +1,51 @@
+{
+ "id": "LAB-AFFECT-BETWEEN-KNEES",
+ "born": "2026-12-03, заказ Y SYSTEM RECOVERY §4 «Вернуть взаимодействие со зрителем»: ОБЯЗАТЕЛЬНЫЙ тестовый пример для проверки новой системы — не новая карточка батча, не приказ вставить во все партии. Текстовый fixture для тестов, изображение НЕ генерируется.",
+ "scene": "Взрослая девушка сидит перед зрителем, ноги естественно раздвинуты, камера расположена низко в пространстве между ними и смотрит вверх. Девушка смотрит вниз прямо на зрителя. Голова слегка наклонена, щёки заметно покраснели, брови чуть приподняты, в выражении лица читается смущение и неожиданно пойманный взгляд. Улыбка сдержанная, неловкая. Руки опираются на поверхность по сторонам или лежат на бёдрах, корпус слегка наклонён вперёд. Одежда остаётся на месте, без требования обнажения или эксплицитной демонстрации.",
+ "checklist": [
+  "1. Сходится ли физика позы?",
+  "2. Понятно ли, где расположен зритель?",
+  "3. Понятно ли, куда смотрят её глаза?",
+  "4. Не противоречат ли друг другу голова и глаза?",
+  "5. Доставляется ли румянец и мимика в FACE/POS?",
+  "6. Читается ли смущение, а не просто нейтральное лицо?",
+  "7. Сохраняется ли композиция при выбранной дистанции?"
+ ],
+ "structured": {
+  "camera": "viewed from below, camera between her knees, looking up at her",
+  "distance": "D2",
+  "pose": {
+   "base": "seated facing the viewer, legs naturally apart",
+   "support": "palms braced on the seat either side of her hips",
+   "weight": "settled back on the seat, torso leaning slightly forward",
+   "legs": "knees apart, feet planted",
+   "gaze_anchor": "eyes down, locked on the viewer below her"
+  },
+  "affect": {
+   "emotion": "embarrassment, caught off guard by the eye contact",
+   "facial_action": "cheeks visibly blushed, brows raised, small awkward held-back smile, lips pressed",
+   "gaze_target": "down directly at the viewer",
+   "head_orientation": "tilted slightly down, chin toward the chest, eyes up",
+   "body_signal": "shoulders drawn slightly in, torso leaning forward over the brace of her arms",
+   "intensity": "noticeable"
+  },
+  "garment": "clothing stays in place, no undressing required",
+  "expected_pos_lines": [
+   "viewed from below, camera between her knees, looking up at her, cowboy shot, 1girl, solo,",
+   "seated facing the viewer, legs naturally apart, palms braced on the seat either side of her hips, torso leaning slightly forward,",
+   "her eyes looking down directly at the viewer, head tilted slightly down, chin toward the chest, eyes up,",
+   "cheeks visibly blushed, brows raised, small awkward held-back smile, lips pressed,",
+   "clothing in place, hem resting naturally between her parted knees,",
+   "stylized 2D anime face, warm blush on the cheeks, small awkward smile, raised brows"
+  ]
+ },
+ "consistency_answers": {
+  "1_pose_physics": "seated + palms braced + torso forward — опора и вес согласованы, никакого悬浮",
+  "2_viewer_position": "camera between her knees + looking up = зритель НИЖЕ, в пространстве между колен (POV камеры)",
+  "3_gaze_direction": "eyes looking down directly at the viewer — НЕ следует из POV автоматически, заявлен отдельной строкой (gaze ≠ POV)",
+  "4_head_vs_eyes": "head tilted slightly down + eyes up = согнуты в одну конструкцию: шея наклонена, глаза подняты к зрителю снизу — противоречия нет, это классический caught-look",
+  "5_blush_delivery": "blush есть дважды: в affect-строке тела (cheeks visibly blushed) и в FACE-блоке (warm blush on the cheeks) — рисуемый признак доезжает до POS",
+  "6_embarrassment_readable": "blush + raised brows + awkward smile + shoulders drawn in — четыре независимых признака одного состояния, не нейтральное лицо",
+  "7_distance_composition": "D2 cowboy + близкая посадка — лицо читаемо, мимика не теряется, колени в кадре держат геометрию сцены"
+ }
+}

@@ -1,0 +1,592 @@
+{
+ "id": "gate-registry",
+ "name": "Реестр гейтов: секция gates.json → реализация в gates.py → поле квитанции",
+ "version": "1.14.0",
+ "born": "2026-11-21",
+ "born_from": "Двойной аудит 2026-11-20 (внешний P0-05 «нет реестра gate → code → test»; живой прецедент: paletteSkin был объявлен в gates.json v1.16.0, но отсутствовал в обязательном списке валидатора — объявленный гейт ≠ работающий гейт). Реестр замыкает цепочку: валидатор сверяет каждую секцию gates.json с реализацией в tools/gates.py и полем в квитанции; test — прямой юнит-тест (null = долги перечислены явно, не спрятаны); end-to-end страховка всего конвейера — tests/python/test_gate_registry.py (золотой прогон T5-27 PASS 0F/2W + тамперы: изъятая hard-флора → FAIL, изъятое вплетение → FAIL). · 1.1.0 (2026-11-22, вердикт T5-29): пять секций урока В39–В43 (voltCore/raceCast v2.0/exquisiteMain/expHypothesis/ratingTruth) + закрыта дыра 1.17.0 (yStack жил в gates.json без строки реестра) · 1.2.0 (2026-11-27, вердикт T5-34): секция В51 ratingMass (R+-масса мейнов ≥ 14, PG-13 = 0, FAIL с T5-35) — 34 секции · 1.10.0 (2026-11-28, тикеты #8/#9): секция В62 specialCharter (устав SO-дорожки: жанр из словаря T5 + вербатим заказа, SO-22+) — 42 секции · 1.11.0 (2026-11-29, тикет #10): label — человеческое название у каждой секции (автор читает реестр/квитанции без шпаргалки: «carrierTruth данбоору-носители»); машинные поля не тронуты",
+ "rules": {
+  "sectionSetMustMatch": "множество секций реестра == REQUIRED_GATES_KEYS валидатора == ключи-секции gates.json — ни одна секция не может появиться/исчезнуть молча",
+  "implMustExist": "каждая impl-функция обязана существовать в tools/gates.py (def имя() — иначе секция объявлена, но не исполняется)",
+  "receiptFieldMustExist": "поле квитанции обязано собираться в receipt gates.py — результат проверки не может не доезжать до доказательства",
+  "testOrNull": "прямой тест или явный null; null — видимый долг, не молчание"
+ },
+ "gates": [
+  {
+   "section": "claim",
+   "label": "заявка-в-верхних-токенах",
+   "impl": [
+    "check_salience",
+    "check_format_gate"
+   ],
+   "receiptField": null,
+   "test": null,
+   "owner": "EARTH",
+   "note": "заявка ≤ claimMaxToken, салиенс — токен в верхних строках POS; результат в slot_table.claimToken"
+  },
+  {
+   "section": "claimGate",
+   "label": "заявка-существует-в-POS",
+   "impl": [
+    "check_claim_exists"
+   ],
+   "receiptField": null,
+   "test": null,
+   "owner": "EARTH",
+   "note": "claim-токен существует в POS (FAIL с T5-08)"
+  },
+  {
+   "section": "ocClassGate",
+   "label": "ОС-класс-не-ниже-EXQUISITE",
+   "impl": [
+    "check_oc_class_floor"
+   ],
+   "receiptField": null,
+   "test": null,
+   "owner": "MERCURY",
+   "note": "OC-слоты класс EXQUISITE не ниже (вердикт T5-09)"
+  },
+  {
+   "section": "charSpecGate",
+   "label": "идентичность-явно-в-POS",
+   "impl": [
+    "check_char_spec"
+   ],
+   "receiptField": null,
+   "test": null,
+   "owner": "MERCURY",
+   "note": "идентичность явно в POS: волосы/глаза/кожа/тело (posFullSpec) · v1.38.0 (2026-12-05): Guest-слоты (скобки «Guest: Имя») освобождены — идентичность гостя несут имя-тег + франшиза-триггер (guestIdentity era 41, zero-appearance); требование hair/eye/skin/body вернуло бы инъекцию (приказ 2026-12-05)"
+  },
+  {
+   "section": "pos",
+   "label": "счёт-слов-POS",
+   "impl": [
+    "check_pos_budget"
+   ],
+   "receiptField": null,
+   "test": null,
+   "owner": "EARTH",
+   "note": "POS-бюджет снят (unlimited), счёт слов в slot_table.posWords"
+  },
+  {
+   "section": "neg",
+   "label": "линтер-NEG",
+   "impl": [
+    "check_neg_linter"
+   ],
+   "receiptField": null,
+   "test": null,
+   "owner": "EARTH",
+   "note": "NEG-линтер: якорные стили X gone/off/intact, юниты по словам"
+  },
+  {
+   "section": "negBase",
+   "label": "эра-NEG-v3-и-гигиена-гардов",
+   "impl": [
+    "neg_v3_active",
+    "check_neg_hygiene"
+   ],
+   "receiptField": null,
+   "test": null,
+   "owner": "EARTH",
+   "note": "эра NEG v3: removed-классы + гигиена гардов"
+  },
+  {
+   "section": "copypaste",
+   "label": "анти-копипаст-внутри-батча",
+   "impl": [
+    "check_copypaste"
+   ],
+   "receiptField": "copypasteCanonExempt",
+   "test": null,
+   "owner": "FURNACE",
+   "note": "n-граммы внутри батча; канон-вербатим ОС гасится с прозрачным счётчиком"
+  },
+  {
+   "section": "crossBatch",
+   "label": "анти-копипаст-меж-партий",
+   "impl": [
+    "check_cross_batch"
+   ],
+   "receiptField": "crossBatchShared",
+   "test": null,
+   "owner": "FURNACE",
+   "note": "6-граммы против prevDepth предыдущих СДАННЫХ партий (через t5delivery)"
+  },
+  {
+   "section": "channels",
+   "label": "каналы-доставки",
+   "impl": [
+    "check_channels"
+   ],
+   "receiptField": null,
+   "test": null,
+   "owner": "MERCURY",
+   "note": "каналы доставки: статус/квоты/burn-пересечения; результат в slot_table.channelStatus"
+  },
+  {
+   "section": "registry",
+   "label": "коды-живут-в-реестрах",
+   "impl": [
+    "check_registry"
+   ],
+   "receiptField": null,
+   "test": null,
+   "owner": "FURNACE",
+   "note": "коды палитр/поз/кинетик/носителей существуют в реестрах"
+  },
+  {
+   "section": "posFloors",
+   "label": "флоры-и-имена-ОС-в-POS",
+   "impl": [
+    "check_pos_floors"
+   ],
+   "receiptField": null,
+   "test": null,
+   "owner": "MERCURY",
+   "note": "имена OC и флоры POS по реестру oc-canon"
+  },
+  {
+   "section": "raceCast",
+   "label": "кины-опция-не-основа",
+   "impl": [
+    "check_race_cast"
+   ],
+   "receiptField": "race_cast",
+   "test": "tests/python/test_t529_lessons.py",
+   "owner": "MERCURY",
+   "note": "v1.18.0 policy v2.0 (В40, вердикт T5-29 п.3 «кины - опция, а не основа»): человек — основа каста, кин — опция, окно 0–10 из 21 (вилка 12–14 policy v1.8 отменена); карантин/RF как были; FAIL с T5-30; тампер-тест: кин 13/21 → FAIL"
+  },
+  {
+   "section": "burn",
+   "label": "сожжённые-коды-не-назначаются",
+   "impl": [
+    "check_burn"
+   ],
+   "receiptField": null,
+   "test": null,
+   "owner": "FURNACE",
+   "note": "сожжённые коды не назначаются (burned.json)"
+  },
+  {
+   "section": "header",
+   "label": "флоры-в-NEG-и-декларации-шапки",
+   "impl": [
+    "check_floors",
+    "check_header"
+   ],
+   "receiptField": null,
+   "test": "tests/python/test_gate_registry.py",
+   "owner": "FURNACE",
+   "note": "hard-флоры/анти-ваша/candle в NEG + декларации шапки; тампер-тест: изъятая флора → FAIL"
+  },
+  {
+   "section": "headerContract",
+   "label": "контракт-шапки-батча",
+   "impl": [
+    "check_header_contract"
+   ],
+   "receiptField": null,
+   "test": null,
+   "owner": "FURNACE",
+   "note": "applyFrom-декларации шапки (ГИПОТЕЗА ДВИЖКА, ХОДЫ)"
+  },
+  {
+   "section": "movesGate",
+   "label": "ходы-по-леджеру-движка",
+   "impl": [
+    "check_moves_gate"
+   ],
+   "receiptField": "movesDeclared",
+   "test": null,
+   "owner": "FURNACE",
+   "note": "ходы против moves-ledger.json: M-id/износ/отставка"
+  },
+  {
+   "section": "storyCardsGate",
+   "label": "карточки-историй-stories",
+   "impl": [
+    "check_story_cards"
+   ],
+   "receiptField": "storyCards",
+   "test": "tests/python/test_gates.py",
+   "owner": "SOL",
+   "note": "карточки историй batches/T5-NN/stories.md"
+  },
+  {
+   "section": "formatGate",
+   "label": "башенки-строки-и-капы-длины",
+   "impl": [
+    "check_format_gate"
+   ],
+   "receiptField": null,
+   "test": null,
+   "owner": "EARTH",
+   "note": "В32: башенки-строки POS, капы длины"
+  },
+  {
+   "section": "corridorAudit",
+   "label": "коридор-равен-физике",
+   "impl": [
+    "check_corridor"
+   ],
+   "receiptField": "fact_label",
+   "test": null,
+   "owner": "FURNACE",
+   "note": "fact_R+ ≠ label_R+ (В33, FAIL-эра)"
+  },
+  {
+   "section": "claimPhysics",
+   "label": "физика-заявки-в-POS",
+   "impl": [
+    "check_claimphysics"
+   ],
+   "receiptField": "claim_physics",
+   "test": null,
+   "owner": "VENUS",
+   "note": "В31: коридор = физика в POS, не самосертификация поля"
+  },
+  {
+   "section": "yCards",
+   "label": "R+-собирается-от-карт",
+   "impl": [
+    "check_ycards"
+   ],
+   "receiptField": "y_cards",
+   "test": null,
+   "owner": "VENUS",
+   "note": "Y-first: R+ слоты собираются от карт, паттерн доехал, дублей нет"
+  },
+  {
+   "section": "yStamp",
+   "label": "вплетение-клейма-1-к-1",
+   "impl": [
+    "check_ystamp"
+   ],
+   "receiptField": "y_stamp",
+   "test": "tests/python/test_gate_registry.py",
+   "owner": "EARTH",
+   "note": "В34/В35: вплетение 1:1, метки изъяты; тампер-тест: изъятое вплетение → FAIL; окно — load_prev_y_usage (test_gates.py) В52-эра (v1.22.0): eraGuard — вербатим legacy под R+ = FAIL с T5-35, ретро WARN (тесты tests/python/test_era_split.py ×16: сплит-спека + функциональные кейсы); штамп era — tools/stamp_era.py --check."
+  },
+  {
+   "section": "comboPose",
+   "label": "составные-позы-от-карт-обёрток",
+   "impl": [
+    "check_combo_pose"
+   ],
+   "receiptField": "combo_pose",
+   "test": null,
+   "owner": "VENUS",
+   "note": "акт 1: составные позы от карт-обёрток"
+  },
+  {
+   "section": "conceptFlag",
+   "label": "концепт-обязан-иметь-механизм",
+   "impl": [
+    "check_concept_flag"
+   ],
+   "receiptField": "buffs.concept_flagged",
+   "test": null,
+   "owner": "SOL",
+   "note": "концепт-визитка без механизма — WARN"
+  },
+  {
+   "section": "negDressGuards",
+   "label": "гарды-одежды-в-NEG",
+   "impl": [
+    "check_neg_dress_guards"
+   ],
+   "receiptField": "buffs.neg_dress_guards",
+   "test": null,
+   "owner": "MERCURY",
+   "note": "NEG-гарды одежды против канала доставки"
+  },
+  {
+   "section": "detailsGate",
+   "label": "минимум-две-фишечки-формы",
+   "impl": [
+    "check_details_layer"
+   ],
+   "receiptField": null,
+   "test": null,
+   "owner": "EARTH",
+   "note": "В32: ≥2 фишечки-формы на мейн/EXP"
+  },
+  {
+   "section": "paletteSkin",
+   "label": "палитра-не-кожа",
+   "impl": [
+    "check_palette_skin"
+   ],
+   "receiptField": "palette_skin",
+   "test": "tests/python/test_gates.py",
+   "owner": "MERCURY",
+   "note": "В36: палитра ≠ кожа, token bleed"
+  },
+  {
+   "section": "yStack",
+   "label": "одежда-держит-класс-карты",
+   "impl": [
+    "check_ystack"
+   ],
+   "receiptField": "y_stack",
+   "test": null,
+   "owner": "VENUS",
+   "note": "1.17.0 Y×CLOSET STACK (заказ 2026-11-21 после вердикта T5-28): одежда держит класс карты; между 1.17.0 и 1.1.0 реестра секция жила в gates.json БЕЗ строки реестра — дыра закрыта 2026-11-22 при внесении урока T5-29; прямой тест — видимый долг (null), эра проверяется живым прогоном T5-29"
+  },
+  {
+   "section": "voltCore",
+   "label": "вольт-ядро-и-перемешивание",
+   "impl": [
+    "check_volt_core"
+   ],
+   "receiptField": "volt_core",
+   "test": "tests/python/test_t529_lessons.py",
+   "owner": "SOL",
+   "note": "В39 (вердикт T5-29 п.2+4): вольт-ядро мейнов по Закону 24 (вольт-масса VOLT+EXQUISITE ≥ 13, ниша 5–8) + перемешивание (бег жанра ≤ 3, блоки-акты запрещены); FAIL с T5-30; тампер-тест: T5-29 (7/14, бег 14) ловится в retro"
+  },
+  {
+   "section": "exquisiteMain",
+   "label": "exquisite-в-мейнах",
+   "impl": [
+    "check_exquisite_main"
+   ],
+   "receiptField": "exquisite_main",
+   "test": "tests/python/test_t529_lessons.py",
+   "owner": "SOL",
+   "note": "В41 (вердикт T5-29 п.5 «где Exquisite в основной теме»): 1–4 EXQUISITE-слота в мейн-массе, не только на ОС-тейпе; FAIL с T5-30; тампер-тест: T5-29 (0) ловится в retro"
+  },
+  {
+   "section": "expHypothesis",
+   "label": "EXP-несёт-гипотезу",
+   "impl": [
+    "check_exp_hypothesis"
+   ],
+   "receiptField": "exp_hypothesis",
+   "test": "tests/python/test_t529_lessons.py",
+   "owner": "FURNACE",
+   "note": "В42 (вердикт T5-29 п.6 «EXP должны проверять штуки»): каждая EXP-клетка несёт H-XX из specs/open-hypotheses.json в строке ТЕСТ; «полка отдыхает» незаконна, тема партии клетки не кастует; одна гипотеза ≤ 2 клеток (A/B); FAIL с T5-30; тампер-тест: T5-29 (9 клеток без H-XX) ловится в retro"
+  },
+  {
+   "section": "ratingTruth",
+   "label": "честность-рейтинг-бейджа",
+   "impl": [
+    "check_rating_truth",
+    "rating_implied"
+   ],
+   "receiptField": "rating_truth",
+   "test": "tests/python/test_t529_lessons.py",
+   "owner": "FURNACE",
+   "note": "В43 (вердикт T5-29 п.7 «отладка системы рейтинга»): модель состава rating_implied() — bareClaim/strapOnly/handHold/panels/offMarkers/rTokens из gates.json; ложный R+ бейдж = FAIL (наследие В33), R↔PG-13 дрейф = WARN; калибровка ground truth T5-29: 33/33 (совпали P04/P11/P18/P27, помечены 29); FAIL с T5-30"
+  },
+  {
+   "section": "ratingMass",
+   "label": "R+-масса-мейнов",
+   "impl": [
+    "check_rating_mass"
+   ],
+   "receiptField": "rating_mass",
+   "test": "tests/python/test_rating_mass.py",
+   "owner": "FURNACE",
+   "note": "В51 (вердикт T5-34 «ты нигде рейтингом не попал»): R+-заявок в мейнах ≥ 14, PG-13 в мейнах = 0 — спред-дрейф, убитый В39, больше не проходит молча (voltCore меряет жанровые метки, не R+-массу; T5-34 собрал «вольт-ядро 13» из R-слотов с жанром VOLT); FAIL с T5-35 без WARN-эры (класс оплачен дважды: В39 + вердикт T5-34); тампер-тест: T5-34 (R+×11 · PG-13×3) ловится в retro"
+  },
+  {
+   "section": "negCanonGuard",
+   "label": "именные-фишки-не-в-NEG",
+   "impl": [
+    "check_neg_canon_guard",
+    "check_special_neg_canon"
+   ],
+   "receiptField": "neg_canon_guard",
+   "test": "tests/python/test_neg_canon_guard.py",
+   "owner": "EARTH",
+   "note": "В55 (вердикт T5-34, finding named_feature_in_neg): именные фишки заказа и канон-локи не в NEG; тампер-тест: очки SO-20 в NEG → FAIL; источники oc-canon + special-roster (order_invariants 1.5.0)"
+  },
+  {
+   "section": "voltRun",
+   "label": "второй-тег-ран-R+",
+   "impl": [
+    "check_volt_run"
+   ],
+   "receiptField": "volt_run",
+   "test": "tests/python/test_volt_run.py",
+   "owner": "EARTH",
+   "note": "В45 (постмортем T5-34 §2.1/§2.3): второй тег-ран R+-мейна — WARN; тампер: сухой R+ → WARN, P04-класс → чисто"
+  },
+  {
+   "section": "themeEcho",
+   "label": "тема-эхом-в-слотах",
+   "impl": [
+    "check_theme_echo"
+   ],
+   "receiptField": "theme_echo",
+   "test": "tests/python/test_theme_echo.py",
+   "owner": "EARTH",
+   "note": "В54 (вердикт T5-34 «худший по раскрытию темы»): тема = визуальная система; THEME-ECHO словарь в брифе, доля мейнов < 60% → WARN"
+  },
+  {
+   "section": "k1Sense",
+   "label": "смысл-К-1-в-карточке",
+   "impl": [
+    "check_k1_sense"
+   ],
+   "receiptField": "k1_sense",
+   "test": "tests/python/test_k1_sense.py",
+   "owner": "SOL",
+   "note": "Тикет #2 (класс «объявлено ≠ исполнено», AGENTS:137): смысл-поле К-1 обязательно в каждой карточке stories.md с T5-35; карточка без поля → WARN; до T5-35 молчит (форма новая); тампер: карточка без К-1 на батче 35 → WARN, батч 34 — тишина"
+  },
+  {
+   "section": "claimFact",
+   "label": "fact-слой-заявки-R+",
+   "impl": [
+    "check_claim_fact"
+   ],
+   "receiptField": "claim_fact",
+   "test": "tests/python/test_claim_fact.py",
+   "owner": "EARTH",
+   "note": "Тикет #5 (В56): fact-слой заявки R+ — named object + зона грудь/низ + материал/холд носитель, процесс — только второй; калибровка: ретро T5-34 ловит ≥13 из 15 ложных R+, P04/P13 чисто, золотой T5-27 не дрейфует; ⚗ не освобождает"
+  },
+  {
+   "section": "nudeTruth",
+   "label": "прямой-ню-токен",
+   "impl": [
+    "check_nude_truth"
+   ],
+   "receiptField": "nude_truth",
+   "test": "tests/python/test_nude_truth.py",
+   "owner": "EARTH",
+   "note": "Вердикт T5-35 (В57/В58): literal-ню-слой R+ — прямой ню-токен (nude/naked/topless/bare underneath/covered only by), hard-якорь автора (tapeEvidence/crotchFocus + handbra-холд) или wet-sheer-на-коже обязателен; поэтическое «nothing underneath» носителем не считается (15 ложных R+ из 17, второй батч подряд); collisionGuard bare-зон POS/NEG (P08 bare thigh × bare legs). applyFrom 37 (T5-36 контрольная, сдана до вердикта — не бьётся), FAIL с T5-37. Калибровка: ретро T5-35 — 17 ню-флагов + 1 коллизия, P06/P14/P17 проходят; T5-36 в живом прогоне молчит"
+  },
+  {
+   "section": "carrierTruth",
+   "label": "данбоору-носители",
+   "impl": [
+    "check_carrier_truth"
+   ],
+   "receiptField": "carrier_truth",
+   "test": "tests/python/test_carrier_truth.py",
+   "owner": "EARTH",
+   "note": "Тикет #7 (остаток, В61 DANBOORU-FIRST CARRIER LAW): заявка R+ живёт в каноничных данбоору-носителях — ≥2 в POS каждого R+ слота (≥1 тела/прикрытия), бельё-импакт только вторым+; приватный диалект (breast shape/soft crests/reading through/imprint) носителем не считается; носитель в своём NEG мёртв (В58-класс); канон-решение автора: see-through = R+ носитель. Эра applyFrom 36 / failFrom 36 (T5-36 пересобрана danbooru-first приказом автора). Матрица #7: 19/20 R+ слотов T5-35 с 0 данбоору-токенов"
+  },
+  {
+   "section": "specialCharter",
+   "label": "устав-SO-дорожки",
+   "impl": [
+    "check_special_charter"
+   ],
+   "receiptField": "special_charter",
+   "test": "tests/python/test_special_charter.py",
+   "owner": "EARTH",
+   "note": "Тикет #9 (В62 устав SO-дорожки, анти-фриланс): SO-NN ≥ applyFromSo 22 — жанр из словаря T5 (EXQUISITE/OC/EXP/VOLT/NICHE; ICON и прочие спец-жанры запрещены — иконка бота = EXQUISITE · канон-ран) + вербатим заказа в шапке (SPECIAL ORDER + «…» ≥ 20 знаков до разделителя ORDER); носители В61 делегированы carrierTruth (SO — актуальная эра, тикет #8). SO-13…21 легаси, история заперта. FAIL с рождения (класс «запрещено»; баловство — FORGE SO-06 Mora: выдуманный жанр, свой движок, R+ без носителей)"
+  },
+  {
+   "section": "ocCanonGate",
+   "label": "OC-канон гейт",
+   "impl": [
+    "check_oc_canon"
+   ],
+   "receiptField": "oc_canon",
+   "test": "tests/python/test_oc_canon_gate.py",
+   "owner": "EARTH",
+   "note": "слот с OC-персоной обязан матчить активный oc-canon.json (applyFrom 39, born: вердикт T5-38 P01-P03); гости SO-ростера и расы - по allow-списку"
+  },
+  {
+   "section": "skinCast",
+   "label": "кожа-не-палитра-каст",
+   "impl": [
+    "check_skin_cast"
+   ],
+   "receiptField": "skin_cast",
+   "test": null,
+   "owner": "EARTH",
+   "note": "В48: теги кожи не тянут палитру-класс (WARN, applyFrom 34)"
+  },
+  {
+   "section": "guestGate",
+   "label": "гостевые-слоты-мейн",
+   "impl": [
+    "check_guest_gate"
+   ],
+   "receiptField": "guest_gate",
+   "test": "tests/python/test_guest_gate.py",
+   "owner": "MERCURY",
+   "note": "GUEST SYSTEM (заказ AFTER HOURS 2026-12-03, applyFrom 40): Guest — отдельный тип происхождения мейн-слота; гость в specs/guest-roster.json, имя — последняя строка POS, Appearance-ран ранними токенами, мужские запрещены, случайный пул — только подтверждённые взрослые; Guest≠OC; Guest Roster ≠ SO-ростер (special-roster) — разные системы"
+  },
+  {
+   "section": "ySync",
+   "label": "прегардероб-стак-до-POS",
+   "impl": [
+    "check_ysync"
+   ],
+   "receiptField": "y_sync",
+   "test": "tests/python/test_system_repair_t540.py",
+   "owner": "EARTH",
+   "note": "SYSTEM REPAIR T5-40 PHASE 3 (applyFrom 41): выбранный прегардероб-стак доезжает до POS (≥40% стемов вещи стака) либо слот несёт явный GAR-OVERRIDE с причиной в THESIS; скрытая подмена стака = FAIL. Т5-40: квитанция «y_stack 16/16» при 15 рассинхронах (Y584 veil→blazer и т.д.)"
+  },
+  {
+   "section": "yCover",
+   "label": "физика-cover-object",
+   "impl": [
+    "check_ycover"
+   ],
+   "receiptField": "y_cover",
+   "test": "tests/python/test_system_repair_t540.py",
+   "owner": "EARTH",
+   "note": "SYSTEM REPAIR T5-40 PHASE 3 (applyFrom 41): cover_object карты достигает зоны (объект на талии грудь не прикрывает без связки «поднят к груди»); Y585-класс геометрических промахов"
+  },
+  {
+   "section": "abPair",
+   "label": "машинный-дифф-AB",
+   "impl": [
+    "check_abpair"
+   ],
+   "receiptField": "ab_pair",
+   "test": "tests/python/test_system_repair_t540.py",
+   "owner": "EARTH",
+   "note": "SYSTEM REPAIR T5-40 PHASE 5 (applyFrom 41): железное A/B — POS различается только переменной, NEG веток идентичен, тестируемый тег не в NEG; H-23/H-25/H-29-класс загрязнений T5-40"
+  },
+  {
+   "section": "guestIdentity",
+   "label": "guest-без-Injection",
+   "impl": [
+    "check_guest_identity"
+   ],
+   "receiptField": "guest_identity",
+   "test": "tests/python/test_system_repair_t540.py",
+   "owner": "MERCURY",
+   "note": "SYSTEM REPAIR T5-40 PHASE 4 (applyFrom 41): Guest по умолчанию НЕ получает Appearance Injection (Nicole-тест: с полным Appearance менее узнаваема); имя+франшиза-триггер первичны; IP-названия в POS Guest разрешены (глобальный бан отменён автором 2026-12-03) · v1.38.0 (2026-12-05, приказ автора, вербатим: «ну я же говорил, никакого описания глаз, волос и других каких-то appearance в слотах с гостями давай-ка убирай, потом выясним какого лешего они там появились»): НОЛЬ appearance в слоте гостя — лексикон zeroAppearance (gates.json) сканит всё тело слота (POS/IE/Gar/Body/HS), любой хит = FAIL эры 41 (парафраз ловится, не только дословный ран — T5-41 пронёс полные appearance-строки под порогом ≥2 стемов); порог дословных стемов ≥1. gaze/мимика/smile — выражение, не внешность. Проверка №18 валидатора ростер не трогает (appearance_run — реестровое поле, в POS не пишется)"
+  },
+  {
+   "section": "styleDrift",
+   "label": "десятилетние-триггеры",
+   "impl": [
+    "check_style_drift"
+   ],
+   "receiptField": "style_drift",
+   "test": "tests/python/test_system_repair_t540.py",
+   "owner": "VENUS",
+   "note": "SYSTEM REPAIR T5-40 PHASE 6 (applyFrom 41): decade/retro-дескрипторы в POS → геометрия формы (80s bounce → high-volume layered blowout); [INTENTIONAL RETRO] освобождает ретро-темы; границы слов (gold anime ≠ old anime)"
+  },
+  {
+   "section": "rplusMatrix",
+   "label": "матрица-машинно",
+   "impl": [
+    "check_rplus_matrix"
+   ],
+   "receiptField": "rplus_matrix",
+   "test": "tests/python/test_system_repair_t540.py",
+   "owner": "MERCURY",
+   "note": "SYSTEM REPAIR T5-40 PHASE 1 (applyFrom 41): rplus_matrix rating-recipes перестала быть текстом — THESIS-суммы проверяются машиной (7 компонентов, уровни 0-3, сумма 8-11, CARRIER≥2, ≥2 усилителя, INTERACTION≥2 = контакт с заявкой, COMPOSITION≥2 = зона-якорь); авторский визуальный вердикт остаётся источником истины"
+  },
+  {
+   "section": "affect",
+   "label": "эмоциональный-слой-Y",
+   "impl": [
+    "check_affect"
+   ],
+   "receiptField": "affect",
+   "test": "tests/python/test_system_repair_t540.py",
+   "owner": "VENUS",
+   "note": "заказ Y SYSTEM RECOVERY 2026-12-03 (applyFrom 41): новые modern Y-карты несут components.affect (emotion/facial_action/gaze_target/head_orientation/body_signal/intensity); доставка facial_action/gaze_target/body_signal в POS обязательна; старые Y — совместимость, не ошибка"
+  }
+ ]
+}

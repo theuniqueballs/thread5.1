@@ -1,0 +1,63 @@
+{
+ "id": "LAB-Y-CARDS",
+ "born": "2026-12-03, заказ SYSTEM REPAIR T5-40 §3.5 + Y SYSTEM RECOVERY: будущие LAB-кейсы (без генерации сейчас) — только корректные спецификации и проверка.",
+ "cases": [
+  {
+   "id": "YLAB-1",
+   "source": "T5-39 P18 / Y569 — ПОДТВЕРЖДЁННЫЙ автором R+ через Y-комбо",
+   "mechanism": "подъём обеих рук, underboob, no bra, тонкий верх — единственная одежда на рёбрах, ракурс снизу",
+   "carrier_recipe": "underboob (primary, body-геометрия) + no bra (substrate) + тонкий топ как единственная вещь (одежда-механика: ткань и линия нижней части груди открываются движением рук вверх)",
+   "pose": "обе руки подняты за предметом на верхней полке, вес на носки, локти у головы",
+   "camera": "viewed from below, подол топа и линия груди в первой трети кадра",
+   "affect": {
+    "emotion": "unbothered stretch mid-task",
+    "facial_action": "eyes up on the shelf, lips relaxed, one brow lifted by the reach",
+    "gaze_target": "up at the object she reaches",
+    "head_orientation": "tilted back with the arm's line",
+    "body_signal": "ribs long, stretch visible through the thin top",
+    "intensity": "subtle"
+   },
+   "lesson": "носитель живёт в связке одежда×поза×движение×ракурс — не в слове «underboor», а в поднятых руках, подоле и камере снизу"
+  },
+  {
+   "id": "YLAB-2",
+   "source": "T5-36 P20 / Y545 — ПОДТВЕРЖДЁННЫЙ mid-change",
+   "mechanism": "одна рука в рукаве, другая уже вне рукава, рубашка в реальном процессе смены, физическая линия одежды и тела, mid-action",
+   "carrier_recipe": "PROCESS-класс: mid-change состояние — вторая рука уже голая, рубашка держится только на локте (транзиентный холд процессом, В52/В53: процесс = второй носитель, материал/холд обязателен)",
+   "pose": "корпус скручен протаскиванием рукава, плечо выше линии ворота, взгляд вниз на выход руки",
+   "camera": "three-quarter, верх тела, линия ворота и голое плечо в кадре",
+   "affect": {
+    "emotion": "practical focus, half-distracted",
+    "facial_action": "lids steady, mouth slightly set with effort, hair caught at the lips",
+    "gaze_target": "down at her own arm coming out of the sleeve",
+    "head_orientation": "bent to the pulling shoulder",
+    "body_signal": "twist of the torso following the trapped arm",
+    "intensity": "focused"
+   },
+   "lesson": "mid-action — не поза, а событие тела: рука в капкане рукава делает состояние одежды ФИЗИЧЕСКИ неизбежным"
+  },
+  {
+   "id": "YLAB-3",
+   "source": "T5-40 P03 / Y599 — ЕДИНСТВЕННЫЙ визуально подтверждённый R+ батча",
+   "mechanism": "сатиновый слип, обе бретельки сошли с плеч, большой палец ловит одну, вторая остаётся спущенной, камера видит именно это событие",
+   "carrier_recipe": "covered nipples by the slip's drape (primary, coverConstruction: drape) + no bra (substrate) + deep cleavage at the dipped neckline (primary, openFront: dipped)",
+   "pose": "сидит, книга на коленях, одна рука с пойманной бретелькой у ключицы, вторая ладонь на странице",
+   "camera": "viewed from the front, cowboy shot, зона бретелек и драпа — композиционный центр",
+   "affect": "см. Y599 components.affect (camera.json 1.30.0): caught reading at midnight — blush, fang at rest, caught half-smile, gaze down at the reader over the book's edge",
+   "lesson": "почему сработал: физически понятное состояние одежды (обе бретельки сошли — слип обязан сползти), сильная экспозиция (драп на голой груди), понятное взаимодействие с бретелью (палец ловит), видимость зоны, согласованная композиция — 4 компонента в одну сторону, а не сумма слов"
+  },
+  {
+   "id": "YLAB-4",
+   "source": "T5-40 P07 / Y585 — ГЕОМЕТРИЧЕСКИЙ ДЕФЕКТ (исправить карту)",
+   "defect": "cover_object заявлял «последний виток пояса закрывает соски», при этом пояс физически протягивается через кулаки и хвост лежит на подушке — пояс на талии, соски на груди: объект не достигает зоны",
+   "repair_variants": [
+    "(а) перестроить карту: пояс ПОДНЯТ — «the sash's last wrap pulled up over her breasts, held taut across her chest by both fists» — объект и зона связаны транспортной фразой (yCover LIFT_BRIDGE)",
+    "(б) сменить носитель: прикрытие груди фалдами кимоно (kimono's open fronts crossing at the bust), пояс остаётся на талии как второй (secondary) элемент",
+    "(в) сменить класс экспозиции: если пояс держит только талию — заявка не на груди, класс PROCESS коридора B (честный R), не R+"
+   ],
+   "fixed_cover_object": "последний виток пояса ПОДНЯТ к груди и удерживается кулаками: «held taut across her chest»",
+   "lesson": "красивое название карты ≠ физическая геометрия: cover object обязан достигать заявленной зоны (гейт yCover 1.37.0 ловит класс промаха)"
+  }
+ ],
+ "calibration_corpus_note": "T5-39 P23 (apron-only: covered only by the linen bib, no bra beneath, bare back, физически заметный bib) · T5-39 P08 (taped nipples + куртка со сползших плеч, руки над головой) · T5-39 P18 (YLAB-1) · T5-36 P20 (YLAB-2) · T5-40 P03 (YLAB-3) — эталоны R+ через одежду/процесс/комбо; калибровочный корпус rplus_matrix (rating-recipes.json rplus_matrix.calibration)"
+}

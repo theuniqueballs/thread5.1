@@ -1,0 +1,30 @@
+{
+ "id": "LAB-GUEST-IDENTITY-NICOLE",
+ "born": "2026-12-03, заказ SYSTEM REPAIR T5-40 PHASE 4.4: контролируемый будущий тест идентичности Guest. Контекст: авторский тест Nicole Demara — с полным Appearance в POS персонаж недостаточно узнаваем, после удаления Appearance узнаваемее. НЕ генерировать сейчас; критерий — узнаваемость по визуальному результату, а не совпадение текстового списка признаков.",
+ "protocol": "Одежда, сцена, камера, поза, свет и палитра СОВПАДАЮТ во всех ветках. Различие — только идентификационный блок. Полный Appearance НЕ добавлять ни в одной ветке. Сравниваем только идентичность.",
+ "branches": {
+  "A": {
+   "id_block": "Nicole_Demara",
+   "note": "только точное каноническое имя (последняя строка POS) + сцена/одежда/поза",
+   "pos_tail": "Nicole_Demara"
+  },
+  "B": {
+   "id_block": "Nicole_Demara + Zenless_Zone_Zero",
+   "note": "имя + франшизный триггер (IP-названия разрешены с 2026-12-03, отмена глобального бана)",
+   "pos_tail": "Zenless Zone Zero, Nicole_Demara"
+  },
+  "C": {
+   "id_block": "Nicole_Demara + Zenless_Zone_Zero + один минимальный уникальный идентификатор",
+   "note": "имя + франшиза + один уникальный идентификатор ростера (unique_traits, НЕ appearance_run-блок: одна деталь, не каскад признаков)",
+   "pos_tail": "Zenless Zone Zero, one small detail only, Nicole_Demara"
+  }
+ },
+ "fixed_scene": {
+  "scene": "закрытый бар, кассовая лампа, леджер и купюры — ветка P04 T5-40 как контрольная сцена",
+  "garment": "oversized blazer with nothing underneath, the lapels are the claim, close-made",
+  "camera": "viewed from behind the bar counter, upper body",
+  "light": "brass register light, night-ink-blue hall shadow",
+  "palette": "P102_CONFIDANT_BRASS"
+ },
+ "verdict_rule": "визуальная узнаваемость решает авторским вердиктом после рендера; текстовое совпадение признаков НЕ критерий. Если франшиза-триггер (B) улучшает узнаваемость против A — ветка B становится стандартом Guest POS; если один уникальный идентификатор (C) помогает и не мешает — допускается как максимум инъекции (guestIdentity: не ≥2 стемов appearance_run)."
+}

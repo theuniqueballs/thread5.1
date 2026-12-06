@@ -1,0 +1,736 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-manrope);
+  --font-mono: var(--font-jbmono);
+  --font-display: var(--font-unbounded);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  /* семантика THREAD 5 как темы-цвета: text-t5-accent, border-t5-rose/40… */
+  --color-t5-accent: var(--t5-accent);
+  --color-t5-accent-bright: var(--t5-accent-bright);
+  --color-t5-rose: var(--t5-rose);
+  --color-t5-rose-bright: var(--t5-rose-bright);
+  --color-t5-mint: var(--t5-mint);
+  --color-t5-mint-bright: var(--t5-mint-bright);
+  --color-t5-violet: var(--t5-violet);
+  --color-t5-violet-bright: var(--t5-violet-bright);
+  --color-t5-red: var(--t5-red);
+  --color-t5-orange: var(--t5-orange);
+  /* ORACLE-2 (2026-11-20): циан нервной системы — вкладка Оракул, жребий, пульс */
+  --color-t5-oracle: var(--t5-oracle);
+  --color-t5-oracle-bright: var(--t5-oracle-bright);
+  /* FORGE (2026-11-28): медь горна — вкладка FORGE, дорожка картинок ботов */
+  --color-t5-forge: var(--t5-forge);
+  --color-t5-forge-bright: var(--t5-forge-bright);
+  /* QUIZ (2026-12-02): лаймовый диалог — опрос автора, вопросы писца.
+     Тёплый лайм между золотом и мятой: голос автора, отдельный от конвейера */
+  --color-t5-quiz: var(--t5-quiz);
+  --color-t5-quiz-bright: var(--t5-quiz-bright);
+}
+
+:root {
+  --radius: 0.75rem;
+  --background: #0a0812;
+  --foreground: #f4f2fa;
+  --card: #14121f;
+  --card-foreground: #f4f2fa;
+  --popover: #181525;
+  --popover-foreground: #f4f2fa;
+  --primary: #e6b455;
+  --primary-foreground: #241703;
+  --secondary: #1e1b2e;
+  --secondary-foreground: #f4f2fa;
+  --muted: #1e1b2e;
+  --muted-foreground: #9792ab;
+  --accent: #1e1b2e;
+  --accent-foreground: #f4f2fa;
+  --destructive: #ff5d5d;
+  --border: rgb(255 255 255 / 0.08);
+  --input: rgb(255 255 255 / 0.1);
+  --ring: #e6b455;
+  --chart-1: #e6b455;
+  --chart-2: #e05a86;
+  --chart-3: #a78bfa;
+  --chart-4: #4ad6b0;
+  --chart-5: #ffab5e;
+  --sidebar: #0d0b16;
+  --sidebar-foreground: #f4f2fa;
+  --sidebar-primary: #e6b455;
+  --sidebar-primary-foreground: #241703;
+  --sidebar-accent: #1e1b2e;
+  --sidebar-accent-foreground: #f4f2fa;
+  --sidebar-border: rgb(255 255 255 / 0.08);
+  --sidebar-ring: #e6b455;
+
+  /* ══ THREAD 5 · цветовая система «ЗОЛОТАЯ НИТЬ» ══════════════════════
+     Каждый цвет несёт одну смысловую роль и живёт только здесь:
+     accent  — тёплое золото: бренд, CTA, активные состояния, кромки ховера;
+     rose    — приглушённая малина: рейтинги R+/R, NEG-блоки, Special;
+     mint    — холодная мята ТОЛЬКО для статусов триажа и успеха (скопировано);
+     violet  — тихий фиолет: память/доки;
+     red/orange — карантин и ошибки разбора. Синего в системе нет.        */
+  --t5-bg: #0a0812;
+  --t5-accent: #e6b455;
+  --t5-accent-bright: #f3cd7f;
+  --t5-rose: #e05a86;
+  --t5-rose-bright: #ef8aa9;
+  --t5-mint: #4ad6b0;
+  --t5-mint-bright: #8ce9d0;
+  --t5-violet: #a78bfa;
+  --t5-violet-bright: #c4b1fd;
+  --t5-red: #ff7373;
+  --t5-orange: #ffab5e;
+  /* oracle — холодный циан нервной системы: панель оракула, жребий, пульс.
+     Единственный «синий» тон в системе — осознанно: оракул видит то,
+     чего не видит конвейер (жар/жребий/дрейф), и должен читаться отдельно. */
+  --t5-oracle: #5ec8f2;
+  --t5-oracle-bright: #9adcfa;
+  /* forge — раскалённая медь горна: конвейер ботов Yodayo Tavern и его
+     дорожка картинок в треде. Тёплый, но не золото бренда и не малина
+     рейтингов: кузница — отдельный цех внутри цеха. */
+  --t5-forge: #e0813f;
+  --t5-forge-bright: #f2a466;
+  /* quiz — лаймовый диалог писца с автором: опрос, вопросы, прогресс ответов.
+     Не золото бренда, не мята триажа: канал «автор говорит» читается отдельно. */
+  --t5-quiz: #c2d84e;
+  --t5-quiz-bright: #d7e887;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--t5-accent) 30%, transparent);
+    color: #fff;
+  }
+  /* тёмный скроллбар всей страницы */
+  html {
+    color-scheme: dark;
+    scrollbar-width: thin;
+    scrollbar-color: rgb(255 255 255 / 0.16) transparent;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgb(255 255 255 / 0.14);
+    border-radius: 6px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgb(255 255 255 / 0.26);
+    background-clip: content-box;
+  }
+  /* доступный фокус по умолчанию: тонкое золотое кольцо.
+     Низкая специфичность — компонентные focus-visible правила его перекрывают */
+  :where(a, button, summary, [role='button'], input, select, textarea):focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--t5-accent) 70%, transparent);
+    outline-offset: 2px;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   THREAD 5 · v4 «GOLDEN THREAD» — premium dark, а не neon-игрушка
+   Правила:
+   1. фон — почти чёрный тёплый; панели — стекло с верхней подсветкой;
+   2. один доминирующий акцент — золото; роза и мята несут семантику
+      (рейтинги / триаж), а не декор; фиолет — память;
+   3. свечение — только на живых точках: лого, активная вкладка, CTA,
+      прогресс, живые статусы; ховер карточки — подъём + золотая кромка;
+   4. дисплейная типографика (Unbounded) держит иерархию, моно (JB Mono) —
+      все коды/слаги/меты.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* фон прилавка: тёплое золото + малина + фиолет, без неона */
+.t5-bg {
+  background-color: var(--t5-bg);
+  background-image:
+    radial-gradient(ellipse 62% 46% at 10% -10%, color-mix(in srgb, var(--t5-accent) 8%, transparent), transparent 60%),
+    radial-gradient(ellipse 54% 42% at 92% 106%, color-mix(in srgb, var(--t5-rose) 6%, transparent), transparent 62%),
+    radial-gradient(ellipse 74% 56% at 50% 44%, color-mix(in srgb, var(--t5-violet) 5%, transparent), transparent 72%),
+    linear-gradient(rgb(255 255 255 / 0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.018) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 52px 52px, 52px 52px;
+  background-attachment: fixed;
+}
+
+/* виньетка: мягкое затемнение краёв — глубина без мрака */
+.t5-vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(ellipse 120% 90% at 50% 36%, transparent 58%, rgb(4 3 8 / 0.5) 100%);
+}
+
+/* зерно вместо сканлайнов: плёночная фактура, не CRT-игрушка */
+.t5-noise {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0.026;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* вертикальная катакана-рельса: вайфу-шёпот на широких экранах */
+.t5-vertical {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+/* уголки-кронштейны на ховере карточек: золото + малина — пара бренда */
+.t5-frame {
+  position: relative;
+}
+.t5-frame::before,
+.t5-frame::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  opacity: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  pointer-events: none;
+  z-index: 20;
+}
+.t5-frame::before {
+  top: 5px;
+  left: 5px;
+  border-top: 1.5px solid color-mix(in srgb, var(--t5-accent) 80%, white 20%);
+  border-left: 1.5px solid color-mix(in srgb, var(--t5-accent) 80%, white 20%);
+  transform: translate(3px, 3px);
+}
+.t5-frame::after {
+  bottom: 5px;
+  right: 5px;
+  border-bottom: 1.5px solid color-mix(in srgb, var(--t5-rose) 75%, white 25%);
+  border-right: 1.5px solid color-mix(in srgb, var(--t5-rose) 75%, white 25%);
+  transform: translate(-3px, -3px);
+}
+.t5-frame:hover::before,
+.t5-frame:hover::after {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+/* срезанный угол — только на примари-CTA и лого-марке */
+.t5-clip {
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+}
+
+/* свечение для срезанных элементов: clip-path режет box-shadow целиком,
+   поэтому glow живёт на родителе — drop-shadow повторяет силуэт среза */
+.t5-glow {
+  filter: drop-shadow(0 0 14px color-mix(in srgb, var(--t5-accent) 40%, transparent));
+}
+
+/* ── стекло: панели-карточки с верхней подсветкой и глубиной ── */
+.t5-panel {
+  border-radius: 0.875rem;
+  border: 1px solid rgb(255 255 255 / 0.08);
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.045), rgb(255 255 255 / 0.012) 52%, rgb(255 255 255 / 0)),
+    rgb(17 15 27 / 0.78);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.07),
+    0 12px 36px rgb(3 2 8 / 0.4);
+  backdrop-filter: blur(12px);
+}
+
+/* кликабельная карточка: стекло + ховер-подъём + золотая кромка */
+.t5-card {
+  border-radius: 0.875rem;
+  border: 1px solid rgb(255 255 255 / 0.08);
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.045), rgb(255 255 255 / 0.012) 52%, rgb(255 255 255 / 0)),
+    rgb(19 17 30 / 0.82);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.07),
+    0 10px 30px rgb(3 2 8 / 0.35);
+  transition: border-color 0.2s ease, box-shadow 0.25s ease, transform 0.2s ease, background 0.2s ease;
+}
+.t5-card:hover {
+  border-color: color-mix(in srgb, var(--t5-accent) 34%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.08),
+    0 0 0 1px color-mix(in srgb, var(--t5-accent) 14%, transparent),
+    0 14px 40px color-mix(in srgb, var(--t5-accent) 10%, transparent),
+    0 12px 36px rgb(3 2 8 / 0.45);
+}
+
+/* градиент-подпись: заголовки героя и пустых состояний — шампань → золото */
+.t5-gradient-text {
+  background: linear-gradient(96deg, #ffffff 8%, #f6dfae 55%, var(--t5-accent) 110%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* живой статус: точка с пульс-кольцом (очередь, прогресс, лайв) */
+@keyframes t5-ping {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--t5-mint) 55%, transparent);
+  }
+  70% {
+    box-shadow: 0 0 0 6px transparent;
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+.t5-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  animation: t5-ping 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* переливающаяся полоса прогресса: бегущий блик по градиенту */
+.t5-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.t5-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 32%, rgb(255 255 255 / 0.45) 50%, transparent 68%);
+  background-size: 220% 100%;
+  animation: t5-shimmer-move 2.6s linear infinite;
+}
+@keyframes t5-shimmer-move {
+  0% {
+    background-position: 220% 0;
+  }
+  100% {
+    background-position: -220% 0;
+  }
+}
+
+/* скелетон: мягкое перетекание вместо пульса — дороже на тёмном */
+.t5-skel {
+  border-radius: 0.75rem;
+  background: linear-gradient(90deg, rgb(255 255 255 / 0.045) 25%, rgb(255 255 255 / 0.095) 37%, rgb(255 255 255 / 0.045) 63%);
+  background-size: 400% 100%;
+  animation: t5-skel-move 1.5s ease infinite;
+}
+@keyframes t5-skel-move {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+/* призрачная кнопка: нейтральное стекло */
+.t5-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  border-radius: 0.625rem;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.06), rgb(255 255 255 / 0.02));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05);
+  padding: 0.375rem 0.75rem;
+  font-size: 0.75rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+  color: #cfcbdd;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+.t5-btn:hover {
+  border-color: rgb(255 255 255 / 0.24);
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.04));
+  color: #ffffff;
+}
+.t5-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--t5-accent) 70%, transparent);
+}
+.t5-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+/* маленькая кнопка карточек/тулбара: тач-таргет ≥36px, на мобиле выше */
+.t5-btn-sm {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.6875rem;
+  border-radius: 0.5rem;
+  min-height: 2.25rem;
+}
+@media (min-width: 768px) {
+  .t5-btn-sm {
+    min-height: 2rem;
+  }
+}
+
+/* примари-CTA: латунь — тёмный текст на золоте, единственная горячая точка */
+.t5-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.625rem;
+  background: linear-gradient(135deg, #f2c86f 0%, #d6973c 100%);
+  padding: 0.625rem 1.25rem;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  color: #241703;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.35),
+    0 6px 24px color-mix(in srgb, var(--t5-accent) 26%, transparent);
+  transition: filter 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+.t5-btn-primary:hover {
+  filter: brightness(1.07);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.35),
+    0 8px 30px color-mix(in srgb, var(--t5-accent) 38%, transparent);
+}
+.t5-btn-primary:active {
+  transform: translateY(0);
+}
+.t5-btn-primary:focus-visible {
+  outline: none;
+  /* inset-кольцо: внешняя тень всё равно срезается clip-path */
+  box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.85), inset 0 1px 0 rgb(255 255 255 / 0.3);
+}
+.t5-btn-primary:disabled {
+  opacity: 0.55;
+  cursor: default;
+  transform: none;
+}
+
+/* сегмент-контрол (вкладки/переключатели): тёмное стекло-ложе */
+.t5-seg {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  border-radius: 0.8125rem;
+  border: 1px solid rgb(255 255 255 / 0.08);
+  background: rgb(8 6 14 / 0.55);
+  box-shadow: inset 0 1px 3px rgb(0 0 0 / 0.35);
+  padding: 3px;
+  backdrop-filter: blur(8px);
+}
+.t5-seg-item {
+  border-radius: 0.5625rem;
+  padding: 0.375rem 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #918ca3;
+  min-height: 2.25rem;
+  transition: color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+/* тач-таргет ≥44px на телефонах, компакт на десктопе */
+@media (max-width: 767px) {
+  .t5-seg-item {
+    min-height: 2.75rem;
+  }
+}
+/* на узких телефонах табы-иконки ужимаются, чтобы шапка не заворачивалась */
+@media (max-width: 639px) {
+  .t5-seg-item {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+}
+.t5-seg-item:hover {
+  color: #e4e1ee;
+}
+.t5-seg-item:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--t5-accent) 70%, transparent);
+}
+.t5-seg-item[aria-pressed="true"],
+.t5-seg-item[aria-selected="true"],
+.t5-seg-item[data-active="true"] {
+  color: #ffffff;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.12), rgb(255 255 255 / 0.05));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.1),
+    0 2px 8px rgb(0 0 0 / 0.35);
+}
+
+/* микролейбл: wide-tracked uppercase mono — все меты и надзаголовки */
+.t5-label {
+  font-family: var(--font-jbmono), monospace;
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #918ca3;
+}
+
+/* ── бейджи единой системы: mono-чипы с семантическими красками ───── */
+.t5-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  border-radius: 0.375rem;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  background: rgb(255 255 255 / 0.04);
+  padding: 0.125rem 0.375rem;
+  font-family: var(--font-jbmono), monospace;
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.1rem;
+  white-space: nowrap;
+}
+.t5-badge--gold {
+  --badge-c: var(--t5-accent-bright);
+  border-color: color-mix(in srgb, var(--t5-accent) 42%, transparent);
+  background: color-mix(in srgb, var(--t5-accent) 9%, transparent);
+  color: var(--t5-accent-bright);
+}
+.t5-badge--rose {
+  --badge-c: var(--t5-rose-bright);
+  border-color: color-mix(in srgb, var(--t5-rose) 42%, transparent);
+  background: color-mix(in srgb, var(--t5-rose) 9%, transparent);
+  color: var(--t5-rose-bright);
+}
+.t5-badge--rose-dim {
+  --badge-c: var(--t5-rose-bright);
+  border-color: color-mix(in srgb, var(--t5-rose) 26%, transparent);
+  background: color-mix(in srgb, var(--t5-rose) 5%, transparent);
+  color: color-mix(in srgb, var(--t5-rose-bright) 78%, transparent);
+}
+.t5-badge--mint {
+  --badge-c: var(--t5-mint-bright);
+  border-color: color-mix(in srgb, var(--t5-mint) 38%, transparent);
+  background: color-mix(in srgb, var(--t5-mint) 8%, transparent);
+  color: var(--t5-mint-bright);
+}
+.t5-badge--violet {
+  --badge-c: var(--t5-violet-bright);
+  border-color: color-mix(in srgb, var(--t5-violet) 38%, transparent);
+  background: color-mix(in srgb, var(--t5-violet) 8%, transparent);
+  color: var(--t5-violet-bright);
+}
+.t5-badge--red {
+  --badge-c: var(--t5-red);
+  border-color: color-mix(in srgb, var(--t5-red) 42%, transparent);
+  background: color-mix(in srgb, var(--t5-red) 9%, transparent);
+  color: var(--t5-red);
+}
+.t5-badge--red-strong {
+  --badge-c: var(--t5-red);
+  border-color: color-mix(in srgb, var(--t5-red) 62%, transparent);
+  background: color-mix(in srgb, var(--t5-red) 16%, transparent);
+  color: var(--t5-red);
+}
+.t5-badge--orange {
+  --badge-c: var(--t5-orange);
+  border-color: color-mix(in srgb, var(--t5-orange) 42%, transparent);
+  background: color-mix(in srgb, var(--t5-orange) 9%, transparent);
+  color: var(--t5-orange);
+}
+.t5-badge--neutral {
+  --badge-c: #d4d0e2;
+  border-color: rgb(255 255 255 / 0.12);
+  background: rgb(255 255 255 / 0.05);
+  color: #d4d0e2;
+}
+
+/* ── инфо-боксы (разбор/вердикт): рамка + фон от варианта, текст внутри
+       красится через --note-c, не таща хвост классов в JSX ───────────── */
+.t5-note {
+  border-radius: 0.625rem;
+  border: 1px solid rgb(255 255 255 / 0.08);
+  background: rgb(255 255 255 / 0.03);
+  --note-c: #cfcbdd;
+}
+.t5-note--mint {
+  --note-c: var(--t5-mint-bright);
+  border-color: color-mix(in srgb, var(--t5-mint) 30%, transparent);
+  background: color-mix(in srgb, var(--t5-mint) 5%, transparent);
+}
+.t5-note--gold {
+  --note-c: var(--t5-accent-bright);
+  border-color: color-mix(in srgb, var(--t5-accent) 30%, transparent);
+  background: color-mix(in srgb, var(--t5-accent) 5%, transparent);
+}
+.t5-note--red {
+  --note-c: var(--t5-red);
+  border-color: color-mix(in srgb, var(--t5-red) 34%, transparent);
+  background: color-mix(in srgb, var(--t5-red) 6%, transparent);
+}
+
+/* hazard-полоса: голос автора — латунные диагонали */
+.t5-hazard {
+  background: repeating-linear-gradient(
+    -45deg,
+    color-mix(in srgb, var(--t5-accent) 70%, transparent) 0 7px,
+    transparent 7px 14px
+  );
+}
+
+/* скроллбар: тонкий, нейтральный */
+.t5-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.t5-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.t5-scroll::-webkit-scrollbar-thumb {
+  background: rgb(255 255 255 / 0.13);
+  border-radius: 4px;
+}
+.t5-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgb(255 255 255 / 0.24);
+}
+.t5-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(255 255 255 / 0.13) transparent;
+}
+
+/* честность анимации: уважаем reduce-motion */
+@media (prefers-reduced-motion: reduce) {
+  .t5-frame::before,
+  .t5-frame::after {
+    transition: none;
+  }
+  .t5-btn,
+  .t5-btn-primary,
+  .t5-card,
+  .t5-seg-item {
+    transition: none;
+  }
+  .t5-dot,
+  .t5-shimmer::after,
+  .t5-skel {
+    animation: none;
+  }
+}
+
+/* ── JUICE: пшик-облако и дискотека золотой нити (Konami) ─────────────── */
+
+@keyframes t5-puff {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.35);
+  }
+  25% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx, 0px), var(--dy, -40px)) scale(1.5);
+  }
+}
+
+/* дискотека: hue-rotate только на декоративных слоях и блоках —
+   не на контейнерах с fixed/sticky-детьми, чтобы не ломать компоновку */
+.t5-disco header {
+  animation: t5-disco-hue 2.4s linear infinite;
+}
+.t5-disco .t5-vignette,
+.t5-disco .t5-noise {
+  animation: t5-disco-hue 2.4s linear infinite;
+}
+.t5-disco main .t5-panel,
+.t5-disco main .t5-frame {
+  animation: t5-disco-hue 2.4s linear infinite, t5-disco-glow 0.8s ease-in-out infinite alternate;
+}
+@keyframes t5-disco-hue {
+  0% {
+    filter: hue-rotate(0deg) saturate(1);
+  }
+  50% {
+    filter: hue-rotate(170deg) saturate(1.3);
+  }
+  100% {
+    filter: hue-rotate(360deg) saturate(1);
+  }
+}
+@keyframes t5-disco-glow {
+  from {
+    box-shadow: 0 0 16px color-mix(in srgb, var(--t5-accent) 22%, transparent);
+  }
+  to {
+    box-shadow: 0 0 30px color-mix(in srgb, var(--t5-rose) 40%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .t5-disco header,
+  .t5-disco .t5-vignette,
+  .t5-disco .t5-noise,
+  .t5-disco main .t5-panel,
+  .t5-disco main .t5-frame {
+    animation: none;
+  }
+}
+
+/* ============================================================
+   НОВОГОДНЕЕ ОФОРМЛЕНИЕ ТРЕДА (приказ автора 2026-12-05:
+   «гирлянды, маленькая ёлочка и вся такая штука») — festive.tsx
+   Лампочки гирлянды и ёлочки мерцают мягко, тёплым светом;
+   reduced-motion гасит мерцание (свет остаётся статичным).
+   ============================================================ */
+@keyframes t5-twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+.t5-bulb {
+  animation: t5-twinkle 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .t5-bulb {
+    animation: none;
+  }
+}
