@@ -9,11 +9,14 @@
   build <batch>      — контракт → T5-NN.md + concepts.md + gate-report.md + receipt
   lab <batch>        — шаблон вердиктов партии
   fund               — отчёт фонда (сетка/монокультуры/пустые направления)
+  poses [фильтр]     — каталог поз: PL-id | коридор A/B/A+B/SUPPORT/NICHE/UNKNOWN |
+                       use V/N/NV | риск HIGH/MID/LOW (пусто — сводка)
 """
 from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -137,6 +140,37 @@ def cmd_fund() -> int:
     return 0
 
 
+def cmd_poses(flt: str | None) -> int:
+    """Каталог поз (audit 2026-12-06): карточка по PL-id или выборка по
+    коридору/use/риску. Реальные карты фонда, без выдумки."""
+    if flt and re.match(r"(?i)^PL\d+$", flt):
+        p = vv.pose(flt.upper())
+        if not p:
+            print(f"позы {flt} нет в каталоге (586 карт)")
+            return 1
+        print(json.dumps(p, ensure_ascii=False, indent=1))
+        return 0
+    poses = vv.poses()
+    if flt:
+        key = flt.upper()
+        if key in ("A", "B", "A+B", "SUPPORT", "NICHE", "UNKNOWN"):
+            poses = [p for p in poses if (p.get("corridor") or "UNKNOWN").upper() == key]
+        elif key in ("V", "N", "NV"):
+            poses = [p for p in poses if p.get("use") == key]
+        elif key in ("HIGH", "MID", "LOW", "MEDIUM"):
+            poses = [p for p in poses if p.get("risk") == key]
+        elif key != "ALL":
+            poses = [p for p in poses if key.lower() in (p.get("family") or "").lower()]
+    print(f"карт: {len(poses)} (из 586) · фильтр: {flt or 'сводка'}")
+    for p in poses[:80]:
+        print(f"{p['id']} {p.get('corridor') or '—':8} {p['risk']:6} "
+              f"use={p['use']:3} {p['name'][:52]:54} | {p['sd'][:70]}")
+    if len(poses) > 80:
+        print(f"… ещё {len(poses) - 80} (уточните фильтр: A/B/A+B/SUPPORT/"
+              f"NICHE/UNKNOWN, V/N/NV, HIGH/MID/LOW, PL-id)")
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(prog="t5")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -149,14 +183,16 @@ def main() -> int:
     sub.add_parser("fund")
     sub.add_parser("policy")
     p_lk = sub.add_parser("locks"); p_lk.add_argument("cid", nargs="?")
+    p_ps = sub.add_parser("poses"); p_ps.add_argument("filter", nargs="?")
     args = ap.parse_args()
     return {
         "migrate": cmd_migrate, "validate": cmd_validate,
         "characters": cmd_characters, "signals": cmd_signals,
         "build": cmd_build, "lab": cmd_lab, "fund": cmd_fund,
-        "policy": cmd_policy, "locks": cmd_locks,
+        "policy": cmd_policy, "locks": cmd_locks, "poses": cmd_poses,
     }[args.cmd](*( [args.batch] if hasattr(args, "batch") else
-                    ([args.cid] if hasattr(args, "cid") else []) ))
+                    ([args.cid] if hasattr(args, "cid") else
+                     ([args.filter] if hasattr(args, "filter") else [])) ))
 
 
 if __name__ == "__main__":

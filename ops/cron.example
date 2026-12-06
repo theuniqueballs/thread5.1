@@ -1,0 +1,30 @@
+# THREAD5.1 — КОНФИГУРАЦИЯ ТРЁХ ВЕЧЕРНИХ CRON-ЗАДАЧ (Europe/Moscow)
+
+Один общий текст задания (ops/maintenance-prompt.md) используется во всех
+трёх расписаниях. Секретов в cron-тексте нет: PAT живёт в защищённом
+хранилище секретов планировщика (встроенное хранилище агента) или, для
+локального запуска вне агента, в `.env` (gitignored; в репо — только
+`.env.example` с пустым placeholder).
+
+# --- РАСПИСАНИЕ (поменяй время здесь, не в тексте задачи) ---
+# Формат: cron 6-полей (секунды минуты часы день месяц день_недели)
+# Часовой пояс: Europe/Moscow (Europe/МСК)
+
+cron_job_1: "0 5 3 * * ?"    # 03:05 MSK — спокойная проверка (тесты + t5.py)
+cron_job_2: "0 5 4 * * ?"    # 04:05 MSK — та же проверка (дубль-контроль)
+cron_job_3: "0 5 6 * * ?"    # 06:05 MSK — та же проверка (утренний итог)
+
+# --- КАК ЭТО РАЗВЁРНУТО У ТЕКУЩЕГО АГЕНТА ---
+# Планировщик агента (инструмент cron) уже держит три задачи с одинаковым
+# payload = текст задачи из ops/maintenance-prompt.md, kind=agentTurn,
+# tz=Europe/Moscow. Удалить/пересоздать: cron list / cron delete <jobId>.
+
+# --- ЕСЛИ НУЖЕН СВОЙ CRON НА СЕРВЕРЕ (без агента) ---
+# 1. Скопируй текст задачи из ops/maintenance-prompt.md в скрипт
+#    ops/maintenance.sh (обёртка вокруг команд из шага 1–3).
+# 2. crontab -e и добавь три строки (время то же):
+#    5 3 * * *  cd /srv/thread5.1 && ./ops/maintenance.sh >> ops/maintenance.log 2>&1
+#    5 4 * * *  cd /srv/thread5.1 && ./ops/maintenance.sh >> ops/maintenance.log 2>&1
+#    5 6 * * *  cd /srv/thread5.1 && ./ops/maintenance.sh >> ops/maintenance.log 2>&1
+# 3. Для push с сервера: cp .env.example .env && заполнить T5_GITHUB_PAT
+#    (файл в .gitignore; значение в логи/коммиты/отчёты НЕ выводить).

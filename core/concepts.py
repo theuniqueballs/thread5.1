@@ -56,8 +56,10 @@ def render_concepts_md(contract: dict) -> str:
         r = c["recipe"]
         cell = f"{r['shot']}×{r['angle']}" + (f"×{r['framing']}" if r.get("framing") else "")
         hyp = c.get("exp_hypothesis", {}).get("hypothesis_id", "") if c.get("exp_hypothesis") else ""
+        name = chars.get(c["character_id"]) or c.get("character_name") \
+            or c["character_id"] or "фонд-сборка"
         lines.append(
-            f"| {c['id']} | {c['class']} | {chars.get(c['character_id'], c['character_id'])} "
+            f"| {c['id']} | {c['class']} | {name} "
             f"| {c['situation']} | {c['carrier_family']} | {c['beat']} | {cell} "
             f"| {c.get('palette_id') or '—'} | {hyp} |")
     lines += ["", "## Сетка разнообразия (машина, до сборки)", ""]

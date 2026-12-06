@@ -94,7 +94,12 @@ def validate_cast(concepts: list[dict]) -> list[str]:
             "не заполнять молча")
     for c in trio:
         cid = c.get("character_id")
-        if cid and not cc.has_full_locks(cid):
+        if cid is None:
+            problems.append(
+                f"{c.get('id')}: OC CANON без персонажа ядра — тройку собирают "
+                "из каноничных OC с полными locks, не из визуального фонда")
+            continue
+        if not cc.has_full_locks(cid):
             problems.append(
                 f"{c.get('id')}: OC CANON {cid} без полных каноничных ограничений "
                 "внешности (essential appearance locks) — тройка требует их")

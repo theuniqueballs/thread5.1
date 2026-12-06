@@ -208,10 +208,20 @@ def lint_gates(contract: dict, chars: dict, projections: dict) -> dict:
             if re.search(rf"(?<![A-Za-z0-9]){token}(?![A-Za-z0-9])", pos_text):
                 fail.append(f"{s['id']} claimGate: claim-токен «{s['claim']}» в POS — интент не факт")
 
-    # charSpec: персонаж концепции существует в ядре; концепт ↔ слот пары
+    # charSpec: персонаж концепции существует в ядре; концепт ↔ слот пары.
+    # MAIN/EXP могут собираться из визуального фонда (политика состава,
+    # data/cast-policy.json): character_id=None — временный персонаж партии,
+    # внешность живёт в POS слота; имя (character_name) обязательно.
+    # OC_CANON требует реального каноничного OC — фонд-сборка запрещена.
     slot_by_id = {s["id"]: s for s in slots}
     for c in concepts:
-        if c["character_id"] not in chars:
+        if c["character_id"] is None:
+            if c["class"] == "OC_CANON":
+                fail.append(f"{c['id']} charSpec: OC CANON без персонажа ядра — "
+                            "тройку собирают из каноничных OC с locks, не из фонда")
+            elif not (c.get("character_name") or "").strip():
+                fail.append(f"{c['id']} charSpec: фонд-сборка без имени (character_name)")
+        elif c["character_id"] not in chars:
             fail.append(f"{c['id']} charSpec: персонаж {c['character_id']} не в ядре")
         if c["id"] not in slot_by_id:
             fail.append(f"{c['id']} batchContract: концепт без слота")

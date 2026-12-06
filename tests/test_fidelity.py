@@ -1,6 +1,7 @@
-"""tests/test_fidelity.py — POST-FLIGHT T5-42 (2026-12-06): cast policy,
-character fidelity (essential appearance locks), композиция, честность
-рейтинга, заморозка партии.
+"""tests/test_fidelity.py — POST-FLIGHT T5-42 (2026-12-06) + ВЕЧЕРНИЙ
+ПРИКАЗ 2026-12-06: cast policy, character fidelity (essential appearance
+locks), композиция, честность рейтинга, заморозка партии, ПОЛИТИКА В
+КОНВЕЙЕРЕ (build() не обходится), слой A+B (прототип).
 
 Что здесь ЗАКОНОМ (приказ автора):
   · Zia — градиент dark brown → deep teal-green на концах: обрезка = регресс;
@@ -10,7 +11,10 @@ character fidelity (essential appearance locks), композиция, чест�
   · Nier — ровно девять хвостов; Qwen (honey-blonde, один smoke-grey) ≠ Nier;
   · MAIN не автозаполняется активными OC; тройка OC CANON — решает автор;
   · заявленный рейтинг ≠ доставленный: actual ставит только автор;
-  · T5-42 заморожен: никакой пересборки и перезаписи задним числом.
+  · T5-42 заморожен: никакой пересборки и перезаписи задним числом;
+  · политика — В КОНВЕЙЕРЕ: новая партия не может обойти проверки —
+    build() без флага отключения прогоняет validate_cast / слоты /
+    no_pos_words / честность рейтинга ДО записи артефактов.
 """
 from __future__ import annotations
 
@@ -18,12 +22,14 @@ import hashlib
 import importlib
 import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+from core import ab                  # noqa: E402
 from core import batch as cb        # noqa: E402
 from core import characters as cc   # noqa: E402
 from core import lab                # noqa: E402
@@ -481,6 +487,280 @@ class TestFreeze(unittest.TestCase):
         # фикс виден только в новых юнитах функции, не в истории партии:
         self.assertIn("long dark brown hair fading into deep teal-green at the ends",
                       _b42().oc_identity("zia"))
+
+
+# ================================================== ПОЛИТИКА В КОНВЕЙЕРЕ
+# Вечерний приказ 2026-12-06: новая партия НЕ МОЖЕТ обойти проверки —
+# build() прогоняет их в общем конвейере до записи артефактов. Тесты ниже
+# гоняют МИНИ-КОНТРАКТ (33 слота, 21 MAIN фонд-сборка + 3 OC + 9 EXP)
+# через НАСТОЯЩИЙ cb.build() во временной директории и ломают его по
+# одной политике за раз: каждая поломка обязана всплыть в FAIL.
+
+def _mini_slot(sid, cid=None, name=None, pos_extra=None, **extra):
+    pos = {"quality": ["detailed"], "subject": ["1girl", "solo"],
+           "identity": [], "body": [], "wardrobe": [], "weave": [],
+           "action": [], "scene": [], "camera": ["full body shot, viewed from the front"],
+           "style": [], "prose": []}
+    if pos_extra:
+        for k, v in pos_extra.items():
+            pos[k] = list(v)
+    sl = {"id": sid, "concept_ref": sid, "genre": "VOLT", "channel": "oc-rplus",
+          "claim": "PG-13", "code_name": f"mini-{sid.lower()}",
+          "character_id": cid, "character_name": name,
+          "thesis": None, "gag_stack": [], "pos": pos,
+          "neg": {"base_units": [], "thematic_guards": [], "extra": []},
+          "claimed_subjects": []}
+    sl.update(extra)
+    return sl
+
+
+def _mini_concept(sid, cls, cid=None, name=None, i=0, **extra):
+    beat = ["waiting", "deal", "initiative", "confusion", "quiet-victory",
+            "small-rebellion", "witness-object", "master's-error",
+            "caught-in-the-middle", "expectation-inversion"][i % 10]
+    c = {"id": sid, "code_name": f"mini-{sid.lower()}", "class": cls,
+         "character_id": cid, "character_name": name,
+         "situation": f"ведёт слот {sid} по своей линии без спешки",
+         "action": "держит линию слота",
+         "carrier_family": f"fam-{sid.lower()}", "beat": beat,
+         "exposure_intent": "PG-13", "gag_mechanics": "",
+         "recipe": {"y_card": None, "shot": f"D{i % 8 + 1}",
+                    "angle": f"A{(i % 8) + 1:02d}", "framing": f"F{i % 8 + 1}",
+                    "pose_ref": None, "carrier_refs": [], "affect_ref": "level-calm",
+                    "light": "LT04", "weave_text": None},
+         "palette_id": "P01_NOIR_VELVET", "exp_hypothesis": None}
+    if cls == "EXP":
+        c["exp_hypothesis"] = {"hypothesis_id": f"H-{sid}", "statement": "s",
+                               "variable": "v", "control": "c", "expectation": "e"}
+    c.update(extra)
+    return c
+
+
+def _mini_contract():
+    """33 концепта/слота: 21 MAIN (фонд-сборка, character_id=None) +
+    3 OC CANON (zia/liebe/nier, author_directive) + 9 EXP (фонд+гипотеза)."""
+    concepts, slots = [], []
+    for i in range(21):
+        sid = f"P{i + 1:02d}"
+        name = f"фонд-девушка {i + 1:02d}"
+        concepts.append(_mini_concept(sid, "MAIN", None, name, i))
+        slots.append(_mini_slot(sid, None, name))
+    for i, cid in enumerate(("zia", "liebe", "nier")):
+        sid = f"P{22 + i:02d}"
+        concepts.append(_mini_concept(sid, "OC_CANON", cid, cid.title(), i + 21,
+                                      author_directive=True))
+        slots.append(_mini_slot(sid, cid, cid.title()))
+    for i in range(9):
+        sid = f"P{25 + i:02d}"
+        name = f"фонд-эксперимент {i + 1:02d}"
+        concepts.append(_mini_concept(sid, "EXP", None, name, i + 24))
+        slots.append(_mini_slot(sid, None, name))
+    return {
+        "batch_id": "T9-99", "title": "MINI", "mode": "CLOCK",
+        "target_style": "R+ VOLT", "core_version": "2.0.0-beta",
+        "theme": {"name": "MINI", "axioms": [], "anti": [], "promise": "",
+                  "echo_vocabulary": [],
+                  "theme_words": {"legal_as_object": [], "never": []}},
+        "standard": {"total": 33, "main": 21, "oc_canon": 3, "exp": 9},
+        "rotation_window": {"batches": []},
+        "hypothesis": "", "expectations": [],
+        "concepts": concepts, "slots": slots,
+    }
+
+
+class TestPolicyPipeline(unittest.TestCase):
+    """Интеграционные: настоящая сборка (cb.build) не пропускает нарушения
+    политики. Обход невозможен: проверка вшита в конвейер, флага отключения
+    нет, артефакты пишутся уже с FAIL-строками политики."""
+
+    def _build(self, mutate):
+        with tempfile.TemporaryDirectory() as td:
+            batches = Path(td)
+            bdir = batches / "T9-99"
+            bdir.mkdir()
+            contract = _mini_contract()
+            mutate(contract)
+            (bdir / "contract.json").write_text(
+                json.dumps(contract, ensure_ascii=False), encoding="utf-8")
+            old_batches, cb.BATCHES = cb.BATCHES, batches
+            try:
+                res = cb.build("T9-99")
+                report = (bdir / "gate-report.md").read_text(encoding="utf-8")
+                batch_md_path = bdir / "T9-99.md"
+                written = batch_md_path.exists()
+                written_text = batch_md_path.read_text(encoding="utf-8") if written else ""
+            finally:
+                cb.BATCHES = old_batches
+        return res, report, written_text
+
+    def test_good_minicontract_no_policy_fails(self):
+        """Корректный мини-контракт: политика молчит — фонд-сборка MAIN
+        (character_id=None + имя) легальна, тройка подтверждена, EXP с
+        гипотезами. Артефакты реально записаны."""
+        res, report, written = self._build(lambda c: None)
+        policy_fails = [f for f in res["gates"]["fail"] if f.startswith("policy:")]
+        self.assertEqual(policy_fails, [], f"политика ругается на корректный контракт: {policy_fails}")
+        self.assertTrue(written, "артефакты мини-партии не записаны")
+
+    def test_main_active_oc_cannot_bypass(self):
+        """MAIN с активным OC без приказа автора — FAIL в реальной сборке."""
+        def mutate(c):
+            c["concepts"][0]["character_id"] = "sue"
+            c["slots"][0]["character_id"] = "sue"
+        res, report, _ = self._build(mutate)
+        self.assertTrue(any(f.startswith("policy:") and "MAIN sue" in f
+                            and "активный OC" in f for f in res["gates"]["fail"]),
+                        res["gates"]["fail"])
+        self.assertIn("policy:", report)  # и в записанный gate-report тоже
+
+    def test_unconfirmed_oc_trio_cannot_bypass(self):
+        """Тройка OC CANON без author_directive — FAIL (DRAFT честно виден)."""
+        def mutate(c):
+            for k in (21, 22, 23):
+                c["concepts"][k]["author_directive"] = False
+        res, _, _ = self._build(mutate)
+        self.assertTrue(any("тройка OC CANON не подтверждена" in f
+                            for f in res["gates"]["fail"]), res["gates"]["fail"])
+
+    def test_oc_trio_without_full_locks_cannot_bypass(self):
+        """Кандидат в тройке без полных locks — FAIL даже с author_directive."""
+        def mutate(c):
+            c["concepts"][21]["character_id"] = "sue"
+            c["concepts"][21]["character_name"] = "Sue"
+            c["slots"][21]["character_id"] = "sue"
+            c["slots"][21]["character_name"] = "Sue"
+        res, _, _ = self._build(mutate)
+        self.assertTrue(any("sue" in f and "полных каноничных" in f
+                            for f in res["gates"]["fail"]), res["gates"]["fail"])
+
+    def test_camera_action_conflict_cannot_bypass(self):
+        """Урок P03: leg-действие × head-and-shoulders — FAIL в реальной сборке."""
+        def mutate(c):
+            c["slots"][0]["pos"]["action"] = ["drawing the fishnet stocking up the raised calf"]
+            c["slots"][0]["pos"]["camera"] = ["portrait, head and shoulders, face filling the frame"]
+        res, _, _ = self._build(mutate)
+        self.assertTrue(any("leg-действие" in f and "P03" in f
+                            for f in res["gates"]["fail"]), res["gates"]["fail"])
+
+    def test_no_pos_words_cannot_bypass(self):
+        """Запрещённое слово POS (Ruuj: young) — FAIL в реальной сборке."""
+        def mutate(c):
+            for i in range(33):
+                c["concepts"][i]["character_id"] = c["concepts"][i].get("character_id")
+            c["concepts"][0]["character_id"] = "ruuj"
+            c["slots"][0]["character_id"] = "ruuj"
+            c["slots"][0]["pos"]["body"] = ["young gentle build"]
+        res, _, _ = self._build(mutate)
+        self.assertTrue(any("«young» запрещено" in f for f in res["gates"]["fail"]),
+                        res["gates"]["fail"])
+
+    def test_rating_honesty_cannot_bypass(self):
+        """actual_render_rating без author_verdict — FAIL: движок не
+        назначает фактический тир сам себе."""
+        def mutate(c):
+            c["slots"][2]["actual_render_rating"] = "R+"
+        res, _, _ = self._build(mutate)
+        self.assertTrue(any("фактический тир заполнен без вердикта" in f
+                            for f in res["gates"]["fail"]), res["gates"]["fail"])
+
+    def test_oc_canon_fund_assembly_banned(self):
+        """OC CANON нельзя собрать из фонда (character_id=None) — тройка
+        только из каноничных OC с locks."""
+        def mutate(c):
+            c["concepts"][21]["character_id"] = None
+            c["concepts"][21]["character_name"] = "фонд-девушка X"
+            c["slots"][21]["character_id"] = None
+            c["slots"][21]["character_name"] = "фонд-девушка X"
+        res, _, _ = self._build(mutate)
+        self.assertTrue(any("OC CANON без персонажа ядра" in f
+                            for f in res["gates"]["fail"]), res["gates"]["fail"])
+
+    def test_fund_main_without_name_fails(self):
+        """Фонд-сборка MAIN обязана нести имя (character_name)."""
+        def mutate(c):
+            c["concepts"][0]["character_name"] = ""
+            c["slots"][0]["character_name"] = ""
+        res, _, _ = self._build(mutate)
+        self.assertTrue(any("фонд-сборка без имени" in f
+                            for f in res["gates"]["fail"]), res["gates"]["fail"])
+
+    def test_exp_with_active_oc_requires_hypothesis_in_build(self):
+        """EXP с активным OC без гипотезы — FAIL в реальной сборке."""
+        def mutate(c):
+            c["concepts"][24]["character_id"] = "miyu"
+            c["concepts"][24]["character_name"] = "Miyu"
+            c["concepts"][24]["exp_hypothesis"] = None
+            c["slots"][24]["character_id"] = "miyu"
+            c["slots"][24]["character_name"] = "Miyu"
+        res, _, _ = self._build(mutate)
+        self.assertTrue(any("miyu" in f and "exp_hypothesis" in f
+                            for f in res["gates"]["fail"]), res["gates"]["fail"])
+
+    def test_frozen_batch_policy_not_applied(self):
+        """Замороженная T5-42 (21 MAIN из активных OC — исторический дефект)
+        политикой НЕ пересматривается: verify-only PASS, policy-строк нет."""
+        res = cb.build("T5-42-beta")
+        self.assertTrue(res.get("frozen"))
+        self.assertEqual(res["gates"]["fail"], [])  # политика не ругается задним числом
+        self.assertEqual(res["receipt"]["verdict"], "PASS")
+
+
+# ================================================== A+B СЛОЙ (прототип)
+
+class TestABLayer(unittest.TestCase):
+    """Слой сочетаемости A (сигнал/прикрытие) × B (поза из каталога) —
+    advisory-прототип. Определения коридоров — исторические (poses.json)."""
+
+    def test_historical_corridors_present(self):
+        """Реальные коридоры каталога: A/B/A+B/SUPPORT/NICHE — не выдумка."""
+        by = ab.poses_by_corridor()
+        self.assertGreater(len(by.get("A", [])), 50)   # ~92
+        self.assertGreater(len(by.get("B", [])), 50)   # ~97
+        self.assertGreater(len(by.get("A+B", [])), 0)  # ~10
+        self.assertGreater(len(by.get("SUPPORT", [])), 100)
+
+    def test_pair_ok_when_pose_reinforces_signal(self):
+        """Классика: A=прикрытие груди руками × B=Classic Handbra — пара
+        держится, замечаний нет. Застёжки — корсет-шнуровка (коридор A)."""
+        self.assertEqual(ab.pair_check("covering-hands", "PL248"), [])
+        self.assertEqual(ab.pair_check("fabric-traces", "PL291"), [])
+        self.assertEqual(ab.pair_check("underwear-fastening", "PL568"), [])
+
+    def test_pair_problems_when_pose_is_random(self):
+        """B — случайная поза (Neutral Stand, коридор NICHE) не усиливает
+        A: слой обязан это сказать."""
+        problems = ab.pair_check("covering-hands", "PL01")
+        self.assertTrue(any("не поддерживает A" in p for p in problems))
+        self.assertTrue(any("случайная поза" in p for p in problems))
+
+    def test_invented_pose_id_rejected(self):
+        """Выдуманный PL-id вместо реальной позы каталога — отказ."""
+        problems = ab.pair_check("covering-hands", "PL999")
+        self.assertTrue(any("не в каталоге" in p for p in problems))
+
+    def test_camera_must_hold_the_carrier(self):
+        """Камера обязана держать носитель A в кадре: face-filling против
+        грудного A — замечание (урок P03 в слое A+B)."""
+        problems = ab.pair_check(
+            "covering-hands", "PL248",
+            ["portrait, head and shoulders, face filling the frame"])
+        self.assertTrue(any("не держит носитель" in p for p in problems))
+        self.assertEqual(ab.pair_check("covering-hands", "PL248",
+                                       ["rule of thirds, upper body shot"]), [])
+
+    def test_regulation_levels(self):
+        self.assertEqual(ab.regulation_check("A-led"), [])
+        self.assertEqual(ab.regulation_check("Balanced"), [])
+        self.assertEqual(ab.regulation_check("B-led"), [])
+        self.assertTrue(ab.regulation_check("C-led"))
+
+    def test_support_hint_advisory_only(self):
+        """Слой — advisory: поддержка камеры/взгляка/мимики — подсказка
+        композитору, не гейт партии."""
+        hint = ab.support_hint("covering-hands")
+        self.assertIn("взгляд", hint)
+        self.assertIn("мимика", hint)
+        self.assertEqual(ab.support_hint("no-such"), "")
 
 
 if __name__ == "__main__":

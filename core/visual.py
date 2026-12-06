@@ -212,7 +212,26 @@ _USED_LINE = {
 
 
 def used_in_batch(batch: str) -> dict[str, set[str]]:
-    """Парсит шапку сданного батча: использованные Y/палитры/позы."""
+    """Парсит использованные материалы партии: Y/палитры/позы.
+
+    Два формата: legacy-батч (thread5/batches/<id>.md или окно в директории)
+    и V2-батч (batches/<id>/contract.json — рецепты концептов несут
+    y_card/palette_id/pose_ref; вечерний приказ 2026-12-06: T5-42-beta и
+    следующие V2-партии входят в окно ротации честно).
+    """
+    v2 = ROOT / "batches" / batch / "contract.json"
+    if v2.exists():
+        con = json.loads(v2.read_text(encoding="utf-8"))
+        out: dict[str, set[str]] = {"y_cards": set(), "palettes": set(), "poses": set()}
+        for c in con.get("concepts") or []:
+            r = c.get("recipe") or {}
+            if r.get("y_card"):
+                out["y_cards"].add(r["y_card"])
+            if c.get("palette_id"):
+                out["palettes"].add(c["palette_id"].split("_")[0])
+            if r.get("pose_ref"):
+                out["poses"].add(r["pose_ref"])
+        return out
     md = LEGACY / "batches" / f"{batch}.md"
     if not md.exists():
         d = LEGACY / "batches" / batch
@@ -223,7 +242,7 @@ def used_in_batch(batch: str) -> dict[str, set[str]]:
                 break
     text = md.read_text(encoding="utf-8") if md.exists() else ""
     # полный текст: слот-заголовки несут фактические id (P01 … Y601 · P315_NAME)
-    out: dict[str, set[str]] = {"y_cards": set(), "palettes": set(), "poses": set()}
+    out = {"y_cards": set(), "palettes": set(), "poses": set()}
     out["y_cards"] = set(re.findall(r"Y\d{3}\b", text))
     out["palettes"] = {p.split("_")[0] for p in re.findall(r"P\d{3}(?:_[A-Z0-9_]+)?\b", text)}
     out["poses"] = set(re.findall(r"PL\d{3}\b", text))

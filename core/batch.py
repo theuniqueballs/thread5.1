@@ -12,6 +12,17 @@ FROZEN (post-flight 2026-12-06, приказ по T5-42): замороженна
 диском байт-в-байт (receipt — кроме даты), файлы не трогаются.
 Расхождение = кто-то изменил контракт или гейты — это громкий FAIL,
 а не тихая перезапись истории.
+
+ПОЛИТИКА В КОНВЕЙЕРЕ (вечерний приказ 2026-12-06): для ВСЕХ новых
+(незамороженных) партий build() ДО записи артефактов прогоняет
+core/policy.py без возможности обхода: состав 21/3/9, запрет активных
+OC в MAIN без author_directive, подтверждение тройки OC CANON автором,
+полные appearance locks тройки, exp_hypothesis для EXP с активным OC,
+конфликт «камера × действие» (урок P03), запрещённые слова POS
+(no_pos_words, Ruuj: young), честность рейтинга (advisory ≠ факт;
+actual_render_rating без author_verdict — гейт). Замороженные партии
+политикой не пересматриваются: несоответствие T5-42 — исторический
+задокументированный дефект, не повод переписать историю.
 """
 from __future__ import annotations
 
@@ -22,6 +33,7 @@ from pathlib import Path
 
 from . import characters as cc
 from . import concepts as cn
+from . import policy as pol
 from . import prompt as pp
 from . import quality as q
 from . import visual as vv
@@ -78,6 +90,18 @@ def build(batch_id: str) -> dict:
     for s in contract["slots"]:
         s["advisory"] = analyzer.analyze(s["pos"])
 
+    # --- ПОЛИТИКА (post-flight T5-42, вечерний приказ 2026-12-06):
+    # незамороженная партия не может обойти гейты политики — проверка
+    # идёт в общем конвейере ДО записи артефактов, отключить нельзя.
+    # Замороженная партия (T5-42-beta) политикой не пересматривается.
+    if batch_id not in FROZEN:
+        policy_problems = pol.validate_future_contract(contract)
+        for s in contract["slots"]:
+            policy_problems += pol.check_no_pos_words(s)
+        records = [pol.rating_record(s) for s in contract["slots"]]
+        policy_problems += pol.check_rating_honesty(records)
+        gates["fail"] += [f"policy: {p}" for p in policy_problems]
+
     # --- окно ротации (28 поз/89 палитр/Y последних 3 партий)
     window = vv.rotation_window(contract["rotation_window"]["batches"])
     hits = []
@@ -91,9 +115,11 @@ def build(batch_id: str) -> dict:
             hits.append(f"{c['id']}: поза {r['pose_ref']} в окне ротации")
     gates["fail"] += hits
 
-    # --- артефакты: запись или (для замороженных) сверка без записи
+    # --- артефакты: запись или (для замороженных) сверка без записи.
+    # Имя файла — из batch_id контракта (для T5-42-beta это «T5-42.md» —
+    # имя историческое, заморозка байт-в-байт не меняется).
     artifacts = {
-        "T5-42.md": render_batch_md(contract, gates),
+        f"{contract['batch_id']}.md": render_batch_md(contract, gates),
         "concepts.md": cn.render_concepts_md(contract),
         "gate-report.md": render_gate_report(contract, gates),
     }
@@ -104,6 +130,8 @@ def build(batch_id: str) -> dict:
             json.dumps(contract, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:16],
         "verdict": "PASS" if not gates["fail"] else "FAIL",
     }
+    if contract.get("authoring_status"):
+        receipt["authoring_status"] = contract["authoring_status"]
     if batch_id in FROZEN:
         return _verify_frozen(batch_id, bdir, artifacts, receipt, gates)
     for name, text in artifacts.items():
@@ -153,6 +181,11 @@ def render_batch_md(con: dict, gates: dict) -> str:
     lines = [
         f"# THREAD 5.1 — {con['batch_id']} «{con['title'].upper()}» — БАТЧ",
         "",
+    ]
+    if con.get("authoring_status"):
+        lines += [f"СТАТУС: **{con['authoring_status']}** — окончательного PASS нет,"
+                  " партия ждёт решения автора", ""]
+    lines += [
         f"V2 BETA · ядро: {con['core_version']} · MODE: **{con['mode']}** · "
         f"стиль: **{con.get('target_style', '—')}** · стандарт 33 = 21 MAIN + "
         f"3 OC CANON + 9 EXP · слот-грамматика V2 (типизированные поля)",
@@ -205,6 +238,15 @@ def render_slot(s: dict) -> list[str]:
     if s.get("claimed_subjects"):
         out += [f"Носители концепции (гарды условных юнитов сняты): "
                 + ", ".join(s["claimed_subjects"]), ""]
+    # R+ VOLT: использованные сигналы и полы приказа — только когда контракт
+    # несёт доказательство (поле новых партий; T5-42 его не имеет — история
+    # не перерисовывается)
+    ev = s.get("rating_evidence")
+    if ev:
+        sig = ", ".join(ev.get("signals") or []) or "—"
+        floors = ", ".join(ev.get("floors") or []) or "—"
+        out += [f"R+ VOLT: сигналы — {sig}; полы приказа — {floors}; "
+                "фактический тир — неизвестен до вердикта автора", ""]
     return out
 
 
@@ -214,6 +256,10 @@ def render_gate_report(con: dict, gates: dict) -> str:
     lines = [
         f"# GATE REPORT — {con['batch_id']} (V2 diet, II-08 §3.4)",
         "",
+    ]
+    if con.get("authoring_status"):
+        lines += [f"СТАТУС: **{con['authoring_status']}**", ""]
+    lines += [
         f"FAIL: **{len(gates['fail'])}** · WARN: **{len(gates['warn'])}** "
         f"(бюджет {gates['warn_budget']}; полный список — здесь, цензуры нет)",
         "",
