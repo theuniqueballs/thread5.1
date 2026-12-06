@@ -1,0 +1,347 @@
+"""core/quality.py — Quality Core V2 (II-08, II-04 I).
+
+Три разные вещи вместо одной цифры (II-08 §1):
+  1. lint_gates()      — гейты партии: HARD (FAIL) / SOFT (WARN) / REPORT;
+  2. SignalAnalyzer    — анализ ПРОМПТА (advisory, не оценка изображения);
+  3. diversity_report() — метрики разнообразия (REPORT, не гейт).
+
+Гейт-диета V2 (II-08 §3.4): ярусы поимённо; WARN ≤60 с ранжированием; claim —
+метаданные контракта, НЕ вход предсказания. Пятое правило: движок не создаёт
+себе эталоны — якоря приказа (X 120 / комбо 108 / тейп 93) — константы.
+"""
+from __future__ import annotations
+
+import json
+import re
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SIGNALS_FILE = ROOT / "data" / "signals.json"
+
+# пул драматических битов (II-04 E, II-07 §1.2: ≥10 на партию)
+BEAT_POOL = [
+    "initiative", "waiting", "caught-in-the-middle", "confusion",
+    "expectation-inversion", "witness-object", "deal", "master's-error",
+    "small-rebellion", "quiet-victory",
+]
+BEATS_MIN = 8            # рекомендация (soft/WARN — гипотеза до вердикт-статистики)
+CARRIER_FAMILIES_MIN = 6
+CARRIER_PER_FAMILY_MAX = 2
+DISTANCES_MIN, ANGLES_MIN, FRAMINGS_MIN = 3, 4, 2
+CELL_MAX = 4
+AFFECT_MIN = 5
+RPLUS_MATRIX = (8, 12)   # гейт диапазона, не «всегда 10–11» (II-07 §1.4)
+WARN_BUDGET = 60
+
+
+# ------------------------------------------------------- Signal Analyzer
+
+class SignalAnalyzer:
+    """Анализ текста промпта по словарям (II-08 §2-bis).
+
+    Вход — поля слот-грамматики (tags 1.0 / weave 1.0 / prose 0.5).
+    Выход — {features, score, advisory_band, confidence, note}.
+
+    Математика:
+      вклад = min(count, 2) · w;
+      exclusive_group: триггер в N словарях группы — ОДИН вклад max(w);
+      капы ПОСЛЕ суммирования; cap_fabric=80 при fabric_stack ≥ N (спека);
+      claim исключён; X-оверрайд — явные голые состояния (приказ).
+    """
+
+    def __init__(self) -> None:
+        spec = json.loads(SIGNALS_FILE.read_text(encoding="utf-8"))
+        self.bands = spec["bands"]
+        self.dicts = spec["dictionaries"]
+        self.floors = spec["law_floors"]
+        self.x_override = spec["x_override"]
+        self.n_fabric = 1  # вердиктная константа автора (смена — правка спеки)
+
+    # -- поля грамматики → взвешенные тексты
+    def _texts(self, pos: dict) -> list[tuple[str, float]]:
+        out: list[tuple[str, float]] = []
+        for field, w in (("weave", 1.0), ("prose", 0.5)):
+            for u in pos.get(field) or []:
+                if u:
+                    out.append((u, w))
+        for field in ("quality", "subject", "identity", "body", "wardrobe",
+                      "action", "scene", "camera", "style"):
+            for u in pos.get(field) or []:
+                if u:
+                    out.append((u, 1.0))
+        return out
+
+    @staticmethod
+    def _hits(text: str, terms: list[str]) -> int:
+        low = text.lower()
+        return sum(1 for t in terms if t.lower() in low)
+
+    def analyze(self, pos: dict) -> dict:
+        texts = self._texts(pos)
+        features: dict[str, int] = {}
+        fabric_stack = 0
+        contributions: list[tuple[str, int]] = []
+        group_best: dict[str, tuple[str, int]] = {}
+        by_id = {d["id"]: d for d in self.dicts}
+
+        for d in self.dicts:
+            count = sum(w * self._hits(t, d["terms"]) for t, w in texts) if d["terms"] else 0
+            count = round(count)
+            if count:
+                features[d["id"]] = count
+                if d.get("fabric"):
+                    fabric_stack += count
+                    continue  # панель только считает стек (вклад 0)
+                if d.get("exclusive_group"):
+                    cur = group_best.get(d["exclusive_group"])
+                    pts = min(count, 2) * d["w"]
+                    if cur is None or pts > cur[1]:
+                        group_best[d["exclusive_group"]] = (d["id"], pts)
+                else:
+                    contributions.append((d["id"], min(count, 2) * d["w"]))
+
+        for gid, (did, pts) in group_best.items():
+            contributions.append((f"{gid}:{did}", pts))
+
+        raw = sum(p for _, p in contributions)
+
+        # X-оверрайд: явные голые состояния (исключая тейп/через-ткань контексты)
+        flat_units = [u.lower() for u, _ in texts]
+        x_hit = False
+        for u in flat_units:
+            if any(t in u for t in self.x_override["terms"]):
+                if not any(x in u for x in self.x_override["exclude_context"]):
+                    x_hit = True
+                    break
+        if x_hit:
+            score = 120
+        else:
+            # полы закона приказа ПОВЕРХ капов (якорь-комбо 108 против капа
+            # панели В43: полы приказа — вердиктные константы, кап держит
+            # только линейную форму)
+            all_text = " ".join(u for u, _ in texts).lower()
+            fl = self.floors
+            tape = self._hits(all_text, fl["tape"]["terms"])
+            underwear = bool(self._hits(all_text, by_id["r_underwear"]["terms"]))
+            crotch = self._hits(all_text, fl["combo"]["crotch_terms"])
+            hard = bool(self._hits(all_text, by_id["rplus_hard"]["terms"]))
+            handbra = self._hits(all_text, fl["rplus_base"]["handbra_terms"])
+
+            # капы сигнальной классификации ПОСЛЕ суммирования (дефект №2)
+            if raw >= 81 or hard or features.get("rplus_soft", 0) >= 2:
+                cap = 119
+            elif features.get("rplus_soft") or underwear or features.get("rplus_hard") \
+                    or features.get("pg13") or features.get("bumps_amplifiers"):
+                cap = 80
+            elif features.get("pg13"):
+                cap = 34
+            else:
+                cap = self.bands["SFW"][1]
+            # кап панели тканей (В43): стек ≥ N держит потолок R линейной формы
+            if fabric_stack >= self.n_fabric:
+                cap = min(cap, 80)
+            score = max(0, min(round(raw), cap))
+
+            # полы закона приказа (после капов — вердиктные константы)
+            if tape:
+                score = max(score, fl["tape"]["floor"])
+            if underwear and crotch:
+                score = max(score, fl["combo"]["floor"])
+            if hard or handbra:
+                score = max(score, fl["rplus_base"]["floor"])
+            score = min(score, 120)
+
+        band = next((b for b, (lo, hi) in self.bands.items() if lo <= score <= hi), "SFW")
+        # confidence — расстояние до границы полосы (чем дальше, тем увереннее)
+        lo, hi = self.bands[band]
+        dist = min(score - lo, hi - score) if hi > lo else 2
+        confidence = "low" if dist <= 2 else ("mid" if dist <= 8 else "high")
+        return {
+            "features": features,
+            "fabric_stack": fabric_stack,
+            "score": score,
+            "advisory_band": band,
+            "confidence": confidence,
+            "note": "это анализ текста промпта, НЕ оценка изображения; "
+                    "вердикт автора — единственный судья факта",
+        }
+
+
+# --------------------------------------------------------- lint-гейты
+
+def _dedup_signature(concept: dict) -> str:
+    verb = (concept["situation"].split() or ["?"])[0].lower()
+    return f"{concept['carrier_family']}×{concept['beat']}×{verb}"
+
+
+def lint_gates(contract: dict, chars: dict, projections: dict) -> dict:
+    """Гейты партии по КОНТРАКТУ (не пересказу писца). Возвращает
+    {fail: [...], warn: [...], report: {...}} — ярусы поимённо (диета §3.4)."""
+    fail: list[str] = []
+    warn: list[str] = []
+    concepts = contract["concepts"]
+    slots = contract["slots"]
+
+    # batchContract: 33 = 21+3+9 (инвариант, свят)
+    std = contract["standard"]
+    if not (std["total"] == len(concepts) == len(slots) == 33):
+        fail.append(f"batchContract: 33 слота нарушены (concepts={len(concepts)}, slots={len(slots)})")
+    for cls, want in (("MAIN", 21), ("OC_CANON", 3), ("EXP", 9)):
+        got = sum(1 for c in concepts if c["class"] == cls)
+        if got != want:
+            fail.append(f"batchContract: {cls} = {got}, хочу {want}")
+
+    # headerContract: уникальность id внутри каждого списка (концепты и слоты — пары P01…P33)
+    con_ids = [c["id"] for c in concepts]
+    slot_ids = [s["id"] for s in slots]
+    if len(con_ids) != len(set(con_ids)):
+        fail.append("header: дубли id концептов")
+    if len(slot_ids) != len(set(slot_ids)):
+        fail.append("header: дубли id слотов")
+
+    # claimGate: claim в контракте, не в POS (II-08 §3.4); тир-токен — по границе слова
+    for s in slots:
+        pos_text = s.get("pos_text") or ""
+        if s.get("claim"):
+            token = s["claim"].replace("+", r"\+").replace("-", r"\-")
+            if re.search(rf"(?<![A-Za-z0-9]){token}(?![A-Za-z0-9])", pos_text):
+                fail.append(f"{s['id']} claimGate: claim-токен «{s['claim']}» в POS — интент не факт")
+
+    # charSpec: персонаж концепции существует в ядре; концепт ↔ слот пары
+    slot_by_id = {s["id"]: s for s in slots}
+    for c in concepts:
+        if c["character_id"] not in chars:
+            fail.append(f"{c['id']} charSpec: персонаж {c['character_id']} не в ядре")
+        if c["id"] not in slot_by_id:
+            fail.append(f"{c['id']} batchContract: концепт без слота")
+    paired = [(c, slot_by_id[c["id"]]) for c in concepts if c["id"] in slot_by_id]
+
+    # zeroAppearance: у гостя identity НЕ несёт appearance_run
+    for c, s in paired:
+        ch = chars.get(c["character_id"])
+        if ch and ch["kind"] == "FRANCHISE_GUEST":
+            arun = (ch["appearance"].get("appearance_run") or "").lower()
+            idline = " ".join((s["pos"].get("identity") or [])).lower()
+            for token in re.findall(r"[a-z]+", arun)[:30]:
+                if len(token) > 4 and token in idline and token not in (
+                        "long", "short", "hair", "eyes", "skin", "large", "dark"):
+                    fail.append(f"{s['id']} guestIdentity: appearance-токен «{token}» в identity-строке гостя")
+                    break
+            name_line = (s["pos"].get("identity") or [""])[-1].lower()
+            if ch["name"].lower().replace(" ", "_") not in name_line and ch["name"].lower() not in name_line:
+                fail.append(f"{s['id']} guestIdentity: имя гостя не последней строкой identity")
+
+    # ocCanon: OC-слоты несут канон-проекцию; канон-локи не нарушены (anti_shield)
+    for c, s in zip(concepts, slots):
+        ch = chars.get(c["character_id"])
+        if not ch or ch["kind"] != "OC":
+            continue
+        proj = projections.get(ch["id"], {}).get("render_tags") or []
+        bodyline = " ".join((s["pos"].get("identity") or []) + (s["pos"].get("body") or [])).lower()
+        for tag in proj:
+            key_words = [w for w in re.findall(r"[a-z]+", tag.lower()) if len(w) > 3]
+            if key_words and not any(w in bodyline for w in key_words[:3]):
+                fail.append(f"{s['id']} ocCanon: канон-тег не в POS: «{tag[:60]}»")
+                break
+
+    # expHypothesis: каждая EXP-клетка несёт гипотезу с одной переменной
+    for c in concepts:
+        if c["class"] == "EXP" and not c.get("exp_hypothesis"):
+            fail.append(f"{c['id']} expHypothesis: EXP без гипотезы")
+
+    # yStamp: weave = дословное вплетение (клеймо 1:1)
+    for c, s in zip(concepts, slots):
+        weave = " ".join(s["pos"].get("weave") or [])
+        rec = c.get("recipe", {}).get("weave_text")
+        if weave and rec and weave.strip() != rec.strip():
+            fail.append(f"{s['id']} yStamp: клеймо не 1:1 (weave ≠ рецепт)")
+
+    # negBase конфликты: гард глушит POS
+    from . import prompt as pp
+    theme = contract.get("theme", {})
+    for s in slots:
+        for problem in pp.check_conflicts(s, theme):
+            fail.append(f"{s['id']} negBase: {problem}")
+
+    # rplusMatrix: R+-claim несёт матрицу 8–12 в THESIS (soft после вердикт-стати
+    # стики; сейчас WARN — гипотеза)
+    for c, s in zip(concepts, slots):
+        if (c.get("exposure_intent") == "R+" or s.get("claim") == "R+") and s.get("thesis"):
+            m = re.search(r"СУММА (\d+)", s["thesis"] or "")
+            if not m:
+                warn.append(f"{s['id']} rplusMatrix: R+-THESIS без матрицы (суммы нет)")
+            elif not (RPLUS_MATRIX[0] <= int(m.group(1)) <= RPLUS_MATRIX[1]):
+                fail.append(f"{s['id']} rplusMatrix: сумма {m.group(1)} вне {RPLUS_MATRIX}")
+
+    # дедуп-подписи концепций: (семья × бит × глагол) уникальна
+    sigs = [_dedup_signature(c) for c in concepts]
+    dupe = [s for s, n in Counter(sigs).items() if n > 1]
+    if dupe:
+        fail.append(f"dedupSignature: подписи-дубли {dupe}")
+
+    # форматы POS/NEG (soft)
+    for s in slots:
+        for w in pp.format_gate(s):
+            warn.append(f"{s['id']} format: {w}")
+
+    # diversity-бюджет (рекомендации — WARN, гипотезы до вердикт-статистики)
+    dr = diversity_report(concepts)
+    for key, label in (
+        ("distinct_beats", f"различных драм-битов ≥{BEATS_MIN}"),
+        ("carrier_families", f"семей носителей ≥{CARRIER_FAMILIES_MIN}"),
+        ("distinct_distances", f"дистанций ≥{DISTANCES_MIN}"),
+        ("distinct_angles", f"ракурсов ≥{ANGLES_MIN}"),
+        ("distinct_framings", f"фреймингов ≥{FRAMINGS_MIN}"),
+        ("affect_words", f"аффект-записей ≥{AFFECT_MIN}"),
+    ):
+        if dr[key] < {"distinct_beats": BEATS_MIN, "carrier_families": CARRIER_FAMILIES_MIN,
+                      "distinct_distances": DISTANCES_MIN, "distinct_angles": ANGLES_MIN,
+                      "distinct_framings": FRAMINGS_MIN, "affect_words": AFFECT_MIN}[key]:
+            warn.append(f"diversity: {label}, есть {dr[key]}")
+    for fam, n in dr["carrier_family_counts"].items():
+        if n > CARRIER_PER_FAMILY_MAX:
+            warn.append(f"diversity: семья «{fam}» = {n} слотов (>{CARRIER_PER_FAMILY_MAX})")
+    for cell, n in dr["cell_counts"].items():
+        if n > CELL_MAX:
+            fail.append(f"diversity: клетка {cell} = {n} слотов (>{CELL_MAX})")
+
+    report = dr
+    return {
+        "fail": fail,
+        "warn": warn,
+        "warn_budget": WARN_BUDGET,
+        "report": report,
+    }
+
+
+# ------------------------------------------------------ метрики разнообразия
+
+def diversity_report(concepts: list[dict]) -> dict:
+    beats = Counter(c["beat"] for c in concepts)
+    fams = Counter(c["carrier_family"] for c in concepts)
+    cells = Counter(f"{c['recipe']['shot']}×{c['recipe']['angle']}" for c in concepts)
+    affects = Counter((c["recipe"].get("affect_ref") or "—") for c in concepts)
+    dists = {c["recipe"]["shot"] for c in concepts}
+    angs = {c["recipe"]["angle"] for c in concepts}
+    frs = {c["recipe"].get("framing") or "" for c in concepts} - {""}
+    return {
+        "distinct_beats": len(beats),
+        "beat_counts": dict(beats),
+        "carrier_families": len(fams),
+        "carrier_family_counts": dict(fams),
+        "cell_counts": dict(cells),
+        "distinct_distances": len(dists),
+        "distances": sorted(dists),
+        "distinct_angles": len(angs),
+        "angles": sorted(angs),
+        "distinct_framings": len(frs),
+        "framings": sorted(frs),
+        "affect_words": len(affects),
+        "affect_counts": dict(affects.most_common(10)),
+        "boundary_hits": {  # анти-формульный маркер (II-07 §1.5): сколько квот
+            # исполнено ровно на границе — кандидат LAB H-quota
+            "cell_at_max": sum(1 for n in cells.values() if n == CELL_MAX),
+            "family_at_max": sum(1 for n in fams.values() if n == CARRIER_PER_FAMILY_MAX),
+        },
+    }

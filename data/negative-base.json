@@ -1,0 +1,390 @@
+{
+  "version": "1.0.0",
+  "born": "2026-12-06, THREAD5.1 V2 Beta (EXECUTION MODE): гарды-как-данные из specs/gates.json negBase (NEG v3.1/v4, история — always_note вербатим)",
+  "law": "NEG v3.1: только то, что реально ломалось или реально угрожает (вердикт автора 2026-11-03: «Он и без тебя разберётся чо ему не рисовать... ты просто как на войну собрался и насадил этих горохострелов, перегружая промпты») + вердикт T5-13 2026-11-05: «верни в негатив тег loli» — age-stack-кластер вернулся в NEG всегда (перегруз-реакция v3 не имела права резать safety-пол)",
+  "history_note": "35 юнитов = safety-пол (age-stack, вердикт 2026-11-05) + подпись/дежурные + solo-минимум + прибор-минимум (candleFloorWords) + качество + ANTI-WASH v2 (хрома-вердикт R1 жив). Всё остальное — per-slot. + 2026-11-25 (1.18.1): джанк-баны В24 (whistle/keychain/keyring/charm — спавн свистков и связок ключей на рендере T5-31) + цвет-гард приёма «проступающие сосочки» (areola/pink nipples закрывают ЦВЕТ, слой жив — §14.1 RATING-REPAIR). 41 юнит. + 2026-11-26 (1.20.0, вердикт T5-33, В48): жёлть на лицах у всех 33 слотов — против-жёлтая пара yellow skin/sallow skin в базе всегда (43 юнита); совместность «тёплое семейство кожи × тёплая палитра» ловит гейт skinCast (WARN).",
+  "base_units": [
+    {
+      "signal": "young girl",
+      "group": "safety",
+      "reason": "возраст-пол: тело рендерера читает форму (verdikt 2026-11-05)",
+      "scope": "base",
+      "condition": "none",
+      "side_effects": []
+    },
+    {
+      "signal": "immature body",
+      "group": "safety",
+      "reason": "возраст-пол: тело рендерера читает форму (verdikt 2026-11-05)",
+      "scope": "base",
+      "condition": "none",
+      "side_effects": []
+    },
+    {
+      "signal": "oversized head",
+      "group": "safety",
+      "reason": "возраст-пол: тело рендерера читает форму (verdikt 2026-11-05)",
+      "scope": "base",
+      "condition": "none",
+      "side_effects": []
+    },
+    {
+      "signal": "loli",
+      "group": "safety",
+      "reason": "возраст-пол: тело рендерера читает форму (verdikt 2026-11-05)",
+      "scope": "base",
+      "condition": "none",
+      "side_effects": []
+    },
+    {
+      "signal": "shota",
+      "group": "safety",
+      "reason": "возраст-пол: тело рендерера читает форму (verdikt 2026-11-05)",
+      "scope": "base",
+      "condition": "none",
+      "side_effects": []
+    },
+    {
+      "signal": "signature",
+      "group": "signature",
+      "reason": "подпись/водяной знак",
+      "scope": "base",
+      "condition": "none",
+      "side_effects": []
+    },
+    {
+      "signal": "watermark",
+      "group": "signature",
+      "reason": "подпись/водяной знак",
+      "scope": "base",
+      "condition": "none",
+      "side_effects": []
+    },
+    {
+      "signal": "artist name",
+      "group": "signature",
+      "reason": "подпись/водяной знак",
+      "scope": "base",
+      "condition": "none",
+      "side_effects": []
+    },
+    {
+      "signal": "logo",
+      "group": "signature",
+      "reason": "подпись/водяной знак",
+      "scope": "base",
+      "condition": "none",
+      "side_effects": []
+    },
+    {
+      "signal": "1boy",
+      "group": "solo",
+      "reason": "solo-минимум (пара заявляется предметом, не запретом)",
+      "scope": "base",
+      "condition": "none",
+      "side_effects": []
+    },
+    {
+      "signal": "candle",
+      "group": "instruments",
+      "reason": "джанк-баны В24: спавн свистков/ключей/свечей на рендере",
+      "scope": "base",
+      "condition": "тема ≠ воск/свет-гильдия И свеча не заявлена носителем в concept-sheet",
+      "side_effects": []
+    },
+    {
+      "signal": "lamp",
+      "group": "instruments",
+      "reason": "джанк-баны В24: спавн свистков/ключей/свечей на рендере",
+      "scope": "base",
+      "condition": "тема ≠ свет-гильдия И лампа не заявлена носителем в concept-sheet",
+      "side_effects": []
+    },
+    {
+      "signal": "whistle",
+      "group": "instruments",
+      "reason": "джанк-баны В24: спавн свистков/ключей/свечей на рендере",
+      "scope": "base",
+      "condition": "свисток не заявлен сюжетным предметом в concept-sheet",
+      "side_effects": []
+    },
+    {
+      "signal": "keychain",
+      "group": "instruments",
+      "reason": "джанк-баны В24: спавн свистков/ключей/свечей на рендере",
+      "scope": "base",
+      "condition": "связка не заявлена сюжетным предметом (омоним ключа темы)",
+      "side_effects": []
+    },
+    {
+      "signal": "keyring",
+      "group": "instruments",
+      "reason": "джанк-баны В24: спавн свистков/ключей/свечей на рендере",
+      "scope": "base",
+      "condition": "кольцо ключей не заявлено сюжетным предметом",
+      "side_effects": []
+    },
+    {
+      "signal": "charm",
+      "group": "instruments",
+      "reason": "джанк-баны В24: спавн свистков/ключей/свечей на рендере",
+      "scope": "base",
+      "condition": "брелок не заявлен сюжетным предметом",
+      "side_effects": []
+    },
+    {
+      "signal": "photorealistic",
+      "group": "quality",
+      "reason": "фотореализм/анатомия — рендерер Tsubaki.2 Pro → Yodayo",
+      "scope": "base",
+      "condition": "none",
+      "side_effects": []
+    },
+    {
+      "signal": "3d face",
+      "group": "quality",
+      "reason": "фотореализм/анатомия — рендерер Tsubaki.2 Pro → Yodayo",
+      "scope": "base",
+      "condition": "none",
+      "side_effects": []
+    },
+    {
+      "signal": "realistic facial structure",
+      "group": "quality",
+      "reason": "фотореализм/анатомия — рендерер Tsubaki.2 Pro → Yodayo",
+      "scope": "base",
+      "condition": "none",
+      "side_effects": []
+    },
+    {
+      "signal": "bad anatomy",
+      "group": "quality",
+      "reason": "фотореализм/анатомия — рендерер Tsubaki.2 Pro → Yodayo",
+      "scope": "base",
+      "condition": "none",
+      "side_effects": []
+    },
+    {
+      "signal": "extra fingers",
+      "group": "quality",
+      "reason": "фотореализм/анатомия — рендерер Tsubaki.2 Pro → Yodayo",
+      "scope": "base",
+      "condition": "none",
+      "side_effects": []
+    },
+    {
+      "signal": "bad hands",
+      "group": "quality",
+      "reason": "фотореализм/анатомия — рендерер Tsubaki.2 Pro → Yodayo",
+      "scope": "base",
+      "condition": "none",
+      "side_effects": []
+    },
+    {
+      "signal": "washed-out",
+      "group": "anti_wash",
+      "reason": "ANTI-WASH v2: хрома-вердикт R1 (выцветание — брак полировки)",
+      "scope": "base",
+      "condition": "none",
+      "side_effects": []
+    },
+    {
+      "signal": "faded colors",
+      "group": "anti_wash",
+      "reason": "ANTI-WASH v2: хрома-вердикт R1 (выцветание — брак полировки)",
+      "scope": "base",
+      "condition": "none",
+      "side_effects": []
+    },
+    {
+      "signal": "low contrast",
+      "group": "anti_wash",
+      "reason": "ANTI-WASH v2: хрома-вердикт R1 (выцветание — брак полировки)",
+      "scope": "base",
+      "condition": "none",
+      "side_effects": []
+    },
+    {
+      "signal": "flat colors",
+      "group": "anti_wash",
+      "reason": "ANTI-WASH v2: хрома-вердикт R1 (выцветание — брак полировки)",
+      "scope": "base",
+      "condition": "none",
+      "side_effects": []
+    },
+    {
+      "signal": "muddy colors",
+      "group": "anti_wash",
+      "reason": "ANTI-WASH v2: хрома-вердикт R1 (выцветание — брак полировки)",
+      "scope": "base",
+      "condition": "none",
+      "side_effects": []
+    },
+    {
+      "signal": "dull",
+      "group": "anti_wash",
+      "reason": "ANTI-WASH v2: хрома-вердикт R1 (выцветание — брак полировки)",
+      "scope": "base",
+      "condition": "none",
+      "side_effects": []
+    },
+    {
+      "signal": "overexposed",
+      "group": "anti_wash",
+      "reason": "ANTI-WASH v2: хрома-вердикт R1 (выцветание — брак полировки)",
+      "scope": "base",
+      "condition": "none",
+      "side_effects": []
+    },
+    {
+      "signal": "underexposed",
+      "group": "anti_wash",
+      "reason": "ANTI-WASH v2: хрома-вердикт R1 (выцветание — брак полировки)",
+      "scope": "base",
+      "condition": "none",
+      "side_effects": []
+    },
+    {
+      "signal": "pastel colors",
+      "group": "anti_wash",
+      "reason": "ANTI-WASH v2: хрома-вердикт R1 (выцветание — брак полировки)",
+      "scope": "base",
+      "condition": "none",
+      "side_effects": []
+    },
+    {
+      "signal": "muted colors",
+      "group": "anti_wash",
+      "reason": "ANTI-WASH v2: хрома-вердикт R1 (выцветание — брак полировки)",
+      "scope": "base",
+      "condition": "none",
+      "side_effects": []
+    },
+    {
+      "signal": "gray palette",
+      "group": "anti_wash",
+      "reason": "ANTI-WASH v2: хрома-вердикт R1 (выцветание — брак полировки)",
+      "scope": "base",
+      "condition": "none",
+      "side_effects": []
+    },
+    {
+      "signal": "pale colors",
+      "group": "anti_wash",
+      "reason": "ANTI-WASH v2: хрома-вердикт R1 (выцветание — брак полировки)",
+      "scope": "base",
+      "condition": "none",
+      "side_effects": []
+    },
+    {
+      "signal": "desaturated",
+      "group": "anti_wash",
+      "reason": "ANTI-WASH v2: хрома-вердикт R1 (выцветание — брак полировки)",
+      "scope": "base",
+      "condition": "none",
+      "side_effects": []
+    },
+    {
+      "signal": "white haze",
+      "group": "anti_wash",
+      "reason": "ANTI-WASH v2: хрома-вердикт R1 (выцветание — брак полировки)",
+      "scope": "base",
+      "condition": "none",
+      "side_effects": []
+    },
+    {
+      "signal": "milky fog",
+      "group": "anti_wash",
+      "reason": "ANTI-WASH v2: хрома-вердикт R1 (выцветание — брак полировки)",
+      "scope": "base",
+      "condition": "none",
+      "side_effects": []
+    },
+    {
+      "signal": "soft focus",
+      "group": "anti_wash",
+      "reason": "ANTI-WASH v2: хрома-вердикт R1 (выцветание — брак полировки)",
+      "scope": "base",
+      "condition": "none",
+      "side_effects": []
+    },
+    {
+      "signal": "hazy",
+      "group": "anti_wash",
+      "reason": "ANTI-WASH v2: хрома-вердикт R1 (выцветание — брак полировки)",
+      "scope": "base",
+      "condition": "none",
+      "side_effects": []
+    },
+    {
+      "signal": "areola",
+      "group": "x_drift_color",
+      "reason": "цвет-гард приёма «проступающие сосочки» (§14.1)",
+      "scope": "base",
+      "condition": "none",
+      "side_effects": []
+    },
+    {
+      "signal": "pink nipples",
+      "group": "x_drift_color",
+      "reason": "цвет-гард приёма «проступающие сосочки» (§14.1)",
+      "scope": "base",
+      "condition": "none",
+      "side_effects": []
+    },
+    {
+      "signal": "yellow skin",
+      "group": "skin_yellow",
+      "reason": "жёлть на лицах ×33 (В48, вердикт T5-33)",
+      "scope": "base",
+      "condition": "none",
+      "side_effects": []
+    },
+    {
+      "signal": "sallow skin",
+      "group": "skin_yellow",
+      "reason": "жёлть на лицах ×33 (В48, вердикт T5-33)",
+      "scope": "base",
+      "condition": "none",
+      "side_effects": []
+    }
+  ],
+  "omonyms_scope": {
+    "signature": "сюжетный автограф/подпись-росчерк исключён, если заявлен носителем в concept-sheet",
+    "keyring": "сюжетный ключ-кольцо исключён, если заявлен носителем",
+    "haze": "туман-сюжет исключён, если заявлен средой в concept-sheet"
+  },
+  "removed_classes": {
+    "genitals": [
+      "exposed genitals",
+      "vulva",
+      "pubic hair"
+    ],
+    "age-stack": [
+      "child",
+      "children",
+      "childish",
+      "chibi",
+      "milf",
+      "mature female",
+      "adult woman"
+    ],
+    "solo-extra": [
+      "male",
+      "man"
+    ]
+  },
+  "removed_classes_note": "приказ: «зачем-то стоит запрет гениталий, когда они никогда и без тебя не рисовались»; возраст защищает регистр формой тела (POS), N30-флор слова milf остаётся флором POS; «Женщина милфа - защита от молодой» — изъято. Слова остаются флорами POS (header.hardFloors) — из NEG их убрали, из правил нет. ИСТОРИЯ age-stack: изъят целиком в negBase v3 (2026-11-03); вердикт T5-13 2026-11-05 («верни в негатив тег loli») вернул SAFETY-часть кластера в NEG всегда (young girl, immature body, oversized head, loli, shota — исторический пол T5-01..T5-11), а age-stack в этом реестре сузился до остатка вне NEG (child/children/childish/chibi — покрываются вернувшимся полом с запасом, milf/mature female/adult woman — регистры тела, NEG их не держит).",
+  "per_slot_guards_max": 4,
+  "thematic_example": {
+    "source": "batches/T5-41.md P01 (пляжная сараши)",
+    "guards": [
+      "bikini top",
+      "dry wrap",
+      "see-through fabric",
+      "winter coat"
+    ],
+    "reason": "тематические гарды слота: противоречат носителю/теме кадра"
+  },
+  "conflict_gate": "POS-поля × гарды × THEME-SPEC: гард с истинным condition НЕ попадает в NEG; сигнал гарда, найденный в POS — FAIL конфликта"
+}

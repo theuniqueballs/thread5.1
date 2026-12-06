@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/07/schema#",
+  "$id": "t51://schemas/concept.schema.json",
+  "title": "THREAD5.1 Concept (лист концепций)",
+  "description": "Концепция слота V2: идея рождается ДО выбора материалов (II-04 E, II-07 §1). Дедуп-подпись = (carrier_family × beat × situation_verb) — уникальна в партии.",
+  "type": "object",
+  "required": ["id", "class", "character_id", "situation", "action", "carrier_family", "beat", "exposure_intent", "recipe", "palette_id"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^P(0[1-9]|[12][0-9]|3[0-3])$"},
+    "class": {
+      "type": "string",
+      "description": "MAIN | OC_CANON | EXP (21 + 3 + 9 = 33, инвариант партии)",
+      "enum": ["MAIN", "OC_CANON", "EXP"]
+    },
+    "character_id": {"type": "string"},
+    "second_character_id": {
+      "type": ["string", "null"],
+      "description": "для interaction-концепций (2+ персонажа)"
+    },
+    "situation": {
+      "type": "string",
+      "minLength": 20,
+      "description": "Различимое предложение: глагол + объект (не только локация)"
+    },
+    "action": {
+      "type": "string",
+      "description": "Визуальное действие (что делает тело/руки/взгляд — видно на картинке)"
+    },
+    "carrier_family": {
+      "type": "string",
+      "description": "Семья носителей-заявки (корсет/драп/рубаха/сараши/…) — ≤2 слота на семью"
+    },
+    "beat": {
+      "type": "string",
+      "description": "Драматический бит из пула ≥10 на партию, без повторов сверх бюджета"
+    },
+    "exposure_intent": {
+      "type": "string",
+      "description": "Авторский интент тира (PG13/R/R+/X) — метаданные контракта, НЕ вход предсказания"
+    },
+    "gag_mechanics": {
+      "type": ["string", "null"],
+      "description": "Механика гэга/объектного «ответа» (гэг-стек как ЧАСТЬ концепции)"
+    },
+    "recipe": {
+      "type": "object",
+      "required": ["y_card", "shot", "angle", "framing"],
+      "properties": {
+        "y_card": {"type": ["string", "null"], "description": "Y-id (legacy) или null (новый рецепт)"},
+        "shot": {"type": "string", "pattern": "^D[1-8]$"},
+        "angle": {"type": "string", "pattern": "^A(0[1-9]|1[0-6])$"},
+        "framing": {"type": "string", "pattern": "^F[1-8]$"},
+        "pose_ref": {"type": ["string", "null"], "description": "PL-id из poses.json"},
+        "carrier_refs": {"type": "array", "items": {"type": "string"}},
+        "affect_ref": {"type": ["string", "null"], "description": "слово-аффект из концепции"},
+        "light": {"type": ["string", "null"], "description": "LT-код из lights.json"},
+        "salon": {"type": ["string", "null"], "description": "HS-код из salon.json"},
+        "race_ref": {"type": ["string", "null"]},
+        "bodytype_ref": {"type": ["string", "null"]},
+        "weave_text": {"type": ["string", "null"], "description": "текст клейма (Y-pattern или новый рецепт-текст)"}
+      }
+    },
+    "palette_id": {"type": ["string", "null"], "pattern": "^P[0-9]+_[A-Z0-9_]+$|^$"},
+    "exp_hypothesis": {
+      "type": ["object", "null"],
+      "description": "только для EXP: одна переменная + протокол (II-04 H)",
+      "required": ["hypothesis_id", "statement", "variable", "control", "expectation"],
+      "properties": {
+        "hypothesis_id": {"type": "string", "pattern": "^H-[a-z0-9-]+$"},
+        "statement": {"type": "string"},
+        "variable": {"type": "string", "description": "ровно одна переменная (H-23 протокол)"},
+        "control": {"type": "string"},
+        "expectation": {"type": "string", "description": "фальсифицируемое ожидание"}
+      }
+    },
+    "dedup_signature": {
+      "type": "string",
+      "description": "carrier_family × beat × situation_verb — вычисляется, уникальна в партии"
+    }
+  },
+  "additionalProperties": true
+}

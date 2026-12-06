@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/07/schema#",
+  "$id": "t51://schemas/character.schema.json",
+  "title": "THREAD5.1 Character Core record (Persona v4 family)",
+  "description": "Единая запись персонажа V2 (наследник oc-canon + guest-roster + special-roster + oc-candidates + bot-forge). Все старые поля сохраняются в legacy; новые структурные поля — источник проекций.",
+  "type": "object",
+  "required": ["id", "name", "kind", "status", "appearance", "usage", "history", "legacy"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$", "maxLength": 40},
+    "name": {"type": "string"},
+    "aliases": {"type": "array", "items": {"type": "string"}},
+    "kind": {"enum": ["OC", "FRANCHISE_GUEST", "SO_GUEST", "BOT", "CANDIDATE"]},
+    "origin": {
+      "type": "object",
+      "properties": {
+        "franchise": {"type": ["string", "null"]},
+        "tarot": {"type": ["string", "null"]},
+        "element": {"type": ["string", "null"]},
+        "zodiac": {"type": ["string", "null"]},
+        "note": {"type": ["string", "null"]}
+      }
+    },
+    "status": {
+      "enum": ["active", "reserve", "sleeping", "retired", "awaiting_verdict", "trial", "passed", "pending", "promoted", "archive"]
+    },
+    "appearance": {
+      "type": "object",
+      "properties": {
+        "hair": {"type": ["string", "null"]},
+        "eyes": {"type": ["string", "null"]},
+        "skin": {"type": ["string", "null"]},
+        "build": {"type": ["string", "null"]},
+        "kin_race": {"type": ["string", "null"]},
+        "signature_marks": {"type": "array", "items": {"type": "string"}},
+        "locks": {"type": "array", "items": {"type": "string"}},
+        "wardrobe": {
+          "type": ["string", "null"],
+          "description": "canon_garment (вербатим) ИЛИ wardrobe_policy (описание политики)"
+        },
+        "wardrobe_policy": {"type": ["string", "null"]},
+        "allowed_variations": {"type": "array", "items": {"type": "string"}},
+        "appearance_run": {
+          "type": ["string", "null"],
+          "description": "Только для FRANCHISE_GUEST: реестровый материал для исследования, НИКОГДА в POS (zeroAppearance-закон)"
+        },
+        "canon_run": {
+          "type": ["string", "null"],
+          "description": "Только для SO_GUEST: verbatim-ран первыми ~10 токенами POS"
+        }
+      }
+    },
+    "persona": {
+      "type": ["object", "null"],
+      "description": "REQUIRED для BOT (v4), OPTIONAL для OC. Пустое = не заполнено автором (II-06 §1.7)",
+      "properties": {
+        "emotional_register": {"type": ["string", "null"]},
+        "traits_as_actions": {
+          "type": "array",
+          "minItems": 0, "maxItems": 4,
+          "items": {"type": "string"}
+        },
+        "voice": {
+          "type": ["object", "null"],
+          "properties": {
+            "register": {"type": ["string", "null"]},
+            "avg_words": {"type": ["string", "null"]},
+            "one_word_share": {"type": ["string", "null"]},
+            "stress_drift": {"type": ["string", "null"]},
+            "tic": {"type": ["string", "null"]},
+            "ban_lexicon": {"type": "array", "items": {"type": "string"}},
+            "samples": {"type": "array", "items": {"type": "string"}}
+          }
+        },
+        "habits": {"type": "array", "items": {"type": "string"}},
+        "ed_pairs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["e", "d"],
+            "properties": {"e": {"type": "string"}, "d": {"type": "string"}}
+          }
+        }
+      }
+    },
+    "relations": {
+      "type": "array",
+      "description": "ТОЛЬКО подтверждённые автором связи; до подтверждения — пусто (II-06 §1.7)",
+      "items": {
+        "type": "object",
+        "required": ["target_id", "type", "confirmed"],
+        "properties": {
+          "target_id": {"type": "string"},
+          "type": {"type": "string"},
+          "confirmed": {"enum": ["author", "unconfirmed"]},
+          "note": {"type": ["string", "null"]}
+        }
+      }
+    },
+    "usage": {
+      "type": "object",
+      "required": ["pos_policy"],
+      "properties": {
+        "pos_policy": {
+          "enum": ["canon_tags", "name_only_franchise", "descriptors_only", "bot_reference"]
+        },
+        "zero_appearance": {"type": "boolean"},
+        "modes_allowed": {"type": "array", "items": {"type": "string"}},
+        "forbidden": {"type": "array", "items": {"type": "string"}},
+        "mandatory_elements": {"type": "array", "items": {"type": "string"}},
+        "notes": {"type": ["string", "null"]}
+      }
+    },
+    "history": {
+      "type": "object",
+      "properties": {
+        "birth": {"type": ["string", "null"]},
+        "ocid_num": {"type": ["integer", "null"]},
+        "promoted_from": {"type": ["string", "null"]},
+        "render_receipts": {"type": "array", "items": {"type": "string"}},
+        "verdict_refs": {"type": "array", "items": {"type": "string"}},
+        "usage": {"type": "array", "items": {"type": "string"}},
+        "origin_research": {"type": ["string", "null"]},
+        "bot_doc": {"type": ["string", "null"]},
+        "persona_format": {"enum": ["v4", "v3", "v2", "concept", "archive", null]},
+        "orders": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "adult": {"type": ["boolean", "null"]},
+    "legacy": {
+      "type": "object",
+      "description": "Исходная запись реестра дословно (без потерь, II-06 правило 1)"
+    }
+  },
+  "additionalProperties": true
+}

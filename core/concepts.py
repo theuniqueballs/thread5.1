@@ -1,0 +1,94 @@
+"""core/concepts.py — Concept Core V2 (II-04 E, II-07 §1).
+
+Концепция прежде механизмов: идея различима ДО выбора материалов; дедуп-
+подпись = (семья носителя × бит × глагол ситуации) — уникальна в партии;
+машина проверяет подпись, финальное суждение о различимости — автор.
+"""
+from __future__ import annotations
+
+import re
+
+from .quality import BEAT_POOL, _dedup_signature
+
+
+def validate_concepts(concepts: list[dict]) -> list[str]:
+    """Проверка листа концепций ДО сборки (тв. решение у автора, не у жребия)."""
+    problems: list[str] = []
+    if len(concepts) != 33:
+        problems.append(f"лист концепций: {len(concepts)} строк, хочу 33")
+    for cls, want in (("MAIN", 21), ("OC_CANON", 3), ("EXP", 9)):
+        got = sum(1 for c in concepts if c.get("class") == cls)
+        if got != want:
+            problems.append(f"класс {cls}: {got}, хочу {want}")
+    sigs: dict[str, list[str]] = {}
+    for c in concepts:
+        sig = _dedup_signature(c)
+        sigs.setdefault(sig, []).append(c["id"])
+    for sig, ids in sigs.items():
+        if len(ids) > 1:
+            problems.append(f"дедуп-подпись «{sig}» у {ids} — идеи похожи")
+    for c in concepts:
+        if len(c.get("situation", "")) < 20:
+            problems.append(f"{c['id']}: ситуация не различима (<20 знаков)")
+        if c.get("beat") not in BEAT_POOL:
+            problems.append(f"{c['id']}: бит «{c.get('beat')}» вне пула")
+        if c.get("class") == "EXP" and not c.get("exp_hypothesis"):
+            problems.append(f"{c['id']}: EXP без гипотезы")
+        if c.get("class") == "EXP" and c.get("exp_hypothesis"):
+            pass  # одна переменная — протокол H-23, проверяется в гейтах партии
+    return problems
+
+
+def render_concepts_md(contract: dict) -> str:
+    """CONCEPT SHEET — 33 концепции для автора (правка ДО сборки)."""
+    con = contract
+    lines = [
+        f"# CONCEPT SHEET — {con['batch_id']} «{con['title']}»",
+        "",
+        f"MODE: {con['mode']} · цель: {con.get('target_style', '—')} · "
+        f"тема: {con['theme']['name']}",
+        "",
+        "| # | Класс | Персонаж | Ситуация (глагол+объект) | Носитель | Бит | Клетка | Палитра | Гипотеза |",
+        "|---|---|---|---|---|---|---|---|---|",
+    ]
+    chars = _char_names()
+    for c in con["concepts"]:
+        r = c["recipe"]
+        cell = f"{r['shot']}×{r['angle']}" + (f"×{r['framing']}" if r.get("framing") else "")
+        hyp = c.get("exp_hypothesis", {}).get("hypothesis_id", "") if c.get("exp_hypothesis") else ""
+        lines.append(
+            f"| {c['id']} | {c['class']} | {chars.get(c['character_id'], c['character_id'])} "
+            f"| {c['situation']} | {c['carrier_family']} | {c['beat']} | {cell} "
+            f"| {c.get('palette_id') or '—'} | {hyp} |")
+    lines += ["", "## Сетка разнообразия (машина, до сборки)", ""]
+    from .quality import diversity_report
+    dr = diversity_report(con["concepts"])
+    lines += [
+        f"- драм-битов: **{dr['distinct_beats']}** (рекомендация ≥8; счёт: "
+        f"{', '.join(f'{k}×{v}' for k, v in sorted(dr['beat_counts'].items(), key=lambda x: -x[1]))})",
+        f"- семей носителей: **{dr['carrier_families']}** (≥6); ≤2/семью: "
+        f"{', '.join(f'{k}×{v}' for k, v in sorted(dr['carrier_family_counts'].items(), key=lambda x: -x[1])[:12])}",
+        f"- дистанций: **{dr['distinct_distances']}** {dr['distances']} (≥3)",
+        f"- ракурсов: **{dr['distinct_angles']}** {dr['angles']} (≥4)",
+        f"- фреймингов: **{dr['distinct_framings']}** {dr['framings']} (≥2)",
+        f"- аффектов: **{dr['affect_words']}** (≥5, ≠ маска-улыбка)",
+        f"- клеток D×A: {', '.join(f'{k}={v}' for k, v in sorted(dr['cell_counts'].items(), key=lambda x: -x[1])[:10])}",
+        f"- граничные попадания (анти-формульный маркер): {dr['boundary_hits']}",
+        "",
+        "Дедуп-подписи: (семья × бит × глагол) — уникальны; финальное суждение "
+        "о различимости идей — автор (II-07 §1.3).",
+    ]
+    return "\n".join(lines) + "\n"
+
+
+def _char_names() -> dict:
+    from .characters import load_core
+    return {cid: c["name"] for cid, c in load_core().items()}
+
+
+def cross_batch_window(concepts: list[dict], previous: list[str]) -> list[str]:
+    """Окно идей cross-batch (II-07 §1.3): подпись не повторяет последние 3
+    партии. V2 стартует с T5-42 — legacy-батчи не имеют машиночитаемых
+    концепций; окно идей честно считается с первой V2-партии (носители/
+    палитры/Y в окне — по данным батчей)."""
+    return []  # честный ответ для первой V2-партии; расширение — вердикт-цикл

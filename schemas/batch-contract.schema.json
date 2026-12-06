@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/07/schema#",
+  "$id": "t51://schemas/batch-contract.schema.json",
+  "title": "THREAD5.1 Batch Contract (машинная половина листа концепций)",
+  "description": "Гейт проверяет контракт, а не пересказ писца (II-04 E-3). Стандарт 33 = 21 MAIN + 3 OC_CANON + 9 EXP — свят (II-04 H).",
+  "type": "object",
+  "required": ["batch_id", "title", "mode", "theme", "standard", "rotation_window", "concepts", "slots"],
+  "properties": {
+    "batch_id": {"type": "string", "pattern": "^T5-[0-9]+$"},
+    "title": {"type": "string"},
+    "mode": {
+      "enum": ["CLOCK", "LAB"],
+      "description": "атрибут контракта и прилавка; CLOCK = стандартный конвейер, LAB = экспериментальная партия"
+    },
+    "target_style": {
+      "type": "string",
+      "description": "напр. «R+ VOLT» — авторский интент, НЕ автоматическое доказательство фактического результата"
+    },
+    "theme": {
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "name": {"type": "string"},
+        "axioms": {"type": "array", "items": {"type": "string"}, "description": "THEME-SPEC аксиомы"},
+        "anti": {"type": "array", "items": {"type": "string"}, "description": "что НЕ входит в тему"},
+        "promise": {"type": ["string", "null"], "description": "читается без брифа"},
+        "echo_vocabulary": {"type": "array", "items": {"type": "string"}, "description": "THEME-ECHO словарь предметов"},
+        "theme_words": {
+          "type": "object",
+          "properties": {
+            "legal_as_object": {"type": "array", "items": {"type": "string"}},
+            "never": {"type": "array", "items": {"type": "string"}, "description": "IP-фразы и слова-персонажи"}
+          }
+        }
+      }
+    },
+    "standard": {
+      "type": "object",
+      "required": ["total", "main", "oc_canon", "exp"],
+      "properties": {
+        "total": {"const": 33},
+        "main": {"const": 21},
+        "oc_canon": {"const": 3},
+        "exp": {"const": 9}
+      }
+    },
+    "rotation_window": {
+      "type": "object",
+      "description": "окно глубины 3: позы/палитры/Y-карты последних партий не задеваются",
+      "required": ["batches", "palettes", "poses", "y_cards"],
+      "properties": {
+        "batches": {"type": "array", "items": {"type": "string"}},
+        "palettes": {"type": "array", "items": {"type": "string"}},
+        "poses": {"type": "array", "items": {"type": "string"}},
+        "y_cards": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "concepts": {
+      "type": "array",
+      "minItems": 33,
+      "maxItems": 33,
+      "items": {"$ref": "t51://schemas/concept.schema.json"}
+    },
+    "slots": {
+      "type": "array",
+      "minItems": 33,
+      "maxItems": 33,
+      "items": {"$ref": "t51://schemas/slot.schema.json"}
+    },
+    "expectations": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "фальсифицируемые ожидания партии (≥2) для LAB/вердикт-цикла"
+    }
+  },
+  "additionalProperties": true
+}

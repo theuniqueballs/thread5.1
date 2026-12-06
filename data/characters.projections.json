@@ -1,0 +1,2536 @@
+{
+  "version": "1.0.0",
+  "projections": {
+    "sue": {
+      "render_tags": [
+        "platinum-white hair in twin ponytails",
+        "soft purple right eye (left eye covered by eyepatch)",
+        "pale ivory",
+        "slender body, narrow frame, FAM-B (B3): soft natural-set breasts",
+        "square white medical eyepatch over the left eye",
+        "neck tattoo"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "sue",
+        "name": "Sue",
+        "kind": "OC",
+        "status": "active",
+        "one_line": "square white medical eyepatch over the left eye"
+      }
+    },
+    "miyu": {
+      "render_tags": [
+        "long straight black hair, hime cut, blunt bangs, long sidelocks",
+        "heterochromia — left eye red, right eye blue",
+        "warm light tan",
+        "slim elegant body, FAM-B (B3): soft natural-set breasts",
+        "s",
+        "h",
+        "a",
+        "r",
+        "p",
+        " ",
+        "t",
+        "r",
+        "i",
+        "a",
+        "n",
+        "g",
+        "u",
+        "l",
+        "a",
+        "r",
+        " ",
+        "a",
+        "n",
+        "i",
+        "m",
+        "e",
+        " ",
+        "f",
+        "a",
+        "n",
+        "g",
+        "s"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "miyu",
+        "name": "Miyu",
+        "kind": "OC",
+        "status": "active",
+        "one_line": "s"
+      }
+    },
+    "yui": {
+      "render_tags": [
+        "yellowish-blonde hair with pink gradient at the tips, low messy ponytail, large elegant bow, decorative hairpins",
+        "golden eyes with lighter ring-shaped pupils",
+        "fair skin, warm undertone",
+        "soft feminine build, FAM-B (B3-B4): medium full breasts, soft chest",
+        "sharp triangular anime fangs",
+        "beauty mark under the left eye"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "yui",
+        "name": "Yui",
+        "kind": "OC",
+        "status": "active",
+        "one_line": "sharp triangular anime fangs"
+      }
+    },
+    "sol": {
+      "render_tags": [
+        "long silver-white thick layered hair, messy side bangs partially covering one eye",
+        "bright amber slit pupils",
+        "dark bronze",
+        "soft feminine build, FAM-A (B5): full chest, full soft breasts",
+        "large drooping fox ears hanging beside the head (never perked upright)",
+        "large gold hoop earrings on the fox ears",
+        "small gemstone earrings on the fox ears"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "sol",
+        "name": "Sol",
+        "kind": "OC",
+        "status": "active",
+        "one_line": "large drooping fox ears hanging beside the head (never perked upright)"
+      }
+    },
+    "noa": {
+      "render_tags": [
+        "long deep copper-red hair in a loose side braid, stray strands at the temples, with a small cute bow at the end of the braid",
+        "sharp emerald-green eyes with golden flecks",
+        "fair, freckled, sandstone undertone, with freckles across the face (nose, cheeks, forehead)",
+        "athletic toned body, FAM-C (B2-B3): modest softly mounded breasts, neat chest",
+        "small burn scar on the right wrist",
+        "thin stick-style earrings (thin straight metal posts, not hoops or studs)",
+        "small scar through the right eyebrow",
+        "small cute bow tied at the end of the side braid"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "noa",
+        "name": "Noa",
+        "kind": "OC",
+        "status": "active",
+        "one_line": "small burn scar on the right wrist"
+      }
+    },
+    "doe": {
+      "render_tags": [
+        "shoulder-length wavy lavender hair, side-swept bangs",
+        "expressive golden-yellow eyes (not glowing), light purple eyeliner",
+        "soft fair porcelain (author-fixed 2026-09-08 — promoted from the OC_ORDERS_N18 SET3 file-only flag; never tan, never golden — the fawn-storm girl keeps her pale glass skin)",
+        "thick toned thighs, soft mid frame, FAM-B (B3-B4): medium soft breasts",
+        "round glasses (тонкие круглые очки пенсне-класса; канон подтверждён автором 2026-11-26 «Это канон... очки-пенсне круглые» по треду 4 — theuniqueballs/thread4, oc-canon round glasses + anti_shield no glasses; POS-токен render-проверенный: round glasses; в парных промптах ехать VERBATIM у лица — урок SO-12 рендера: «пропали круглые очки у Doe»)",
+        "band-aid on the bridge of the nose",
+        "single small hoop earring in the left ear (asymmetric)",
+        "small soft purple scales on the cheeks",
+        "small deer-dragon antler-horns, smooth, not branched, not curved backward"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "doe",
+        "name": "Doe",
+        "kind": "OC",
+        "status": "active",
+        "one_line": "round glasses (тонкие круглые очки пенсне-класса; канон подтверждён автором 2026-11-26 «Это канон... очки-пенсне круглые» по треду 4 — theuniqueballs/thread4, o"
+      }
+    },
+    "lua": {
+      "render_tags": [
+        "very long straight obsidian-black hair with a faint purple sheen, side-swept bangs",
+        "pale icy grey almond eyes, half-lidded",
+        "fair cream, light freckles",
+        "slender womanly body, FAM-B (B3-B4): soft settled breasts",
+        "curved ram-like horns",
+        "thin serpentine tail",
+        "small beauty mark on the right cheek",
+        "black mourning dress (canonical default garment — worn unless the prompt explicitly calls for a different outfit; per author master list 2026-09-03)"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "lua",
+        "name": "Lua",
+        "kind": "OC",
+        "status": "active",
+        "one_line": "curved ram-like horns"
+      }
+    },
+    "nix": {
+      "render_tags": [
+        "short platinum french bob, wispy bangs, tapered nape",
+        "sharp ice-blue eyes, with white eyelashes (pale, almost invisible against platinum hair)",
+        "mediterranean bronze (not olive)",
+        "slim athletic body, FAM-C (B2-B3): small breasts, softly mounded, never flat",
+        "sharp angular features",
+        "white eyelashes (not black, not dark — pale white)",
+        "thin steel chain necklace with a single small key pendant at the throat",
+        "thin pink scar across the front of the neck (old wound, healed)"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "nix",
+        "name": "Nix",
+        "kind": "OC",
+        "status": "active",
+        "one_line": "sharp angular features"
+      }
+    },
+    "vae": {
+      "render_tags": [
+        "very long black hair with a single white streak, side-swept bangs",
+        "striking red eyes (single color — not heterochromia, that is Miyu's signature)",
+        "obsidian",
+        "tall curvy hourglass body, wide hips, FAM-A (B5-B7): large breasts, generous full chest",
+        "curved ram-like horns",
+        "long serpentine tail",
+        "ceremonial torn white robe, chest exposed (canonical default garment)",
+        "X-shaped tape over each nipple (canonical default — NCS state defaults to TAPE unless the prompt explicitly calls for a different NCS value)"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "vae",
+        "name": "Vae",
+        "kind": "OC",
+        "status": "active",
+        "one_line": "curved ram-like horns"
+      }
+    },
+    "ash": {
+      "render_tags": [
+        "very long ivory-white hair (not platinum, not silver — ivory)",
+        "VEIL-REWRITE 2026-09-23 (author order, T4-05 verdict): the thin white veil covers the WHOLE FACE EXCEPT THE MOUTH — 'всё кроме рта'. The mouth stays bare (speech, breath, the relic-keeper's vows). The EYES are NEVER described in veiled prompts and are NEVER visible through the weave — eyes appear ONLY by the author's explicit per-prompt order (a specific lift/remove directive). When (and only when) the author orders it: black sclera, yellow irises, slit pupils — the eyes of a saint who saw too much.",
+        "snow-pale",
+        "slender body, FAM-C (B2): modest neat breasts, compact chest",
+        "thin white veil covering the whole face except the mouth (canonical; rewritten 2026-09-23 — 'всё кроме рта')",
+        "simple white cotton monastic garments",
+        "crown of thorns over the veil (optional per-prompt)"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "ash",
+        "name": "Ash",
+        "kind": "OC",
+        "status": "active",
+        "one_line": "thin white veil covering the whole face except the mouth (canonical; rewritten 2026-09-23 — 'всё кроме рта')"
+      }
+    },
+    "mab": {
+      "render_tags": [
+        "glossy dark-brown doll curls, chin-to-shoulder length, uncanny fixed ringlets (HS26)",
+        "pale glass-grey eyes, half-lidded, a painted stillness",
+        "warm bisque porcelain with faint seams at elbows and knees; ball joints; matte finish, no subsurface glow (bisque-porcelain, the MAT dictionary's doll family) — never greenish",
+        "small-boned doll frame, articulating joints, FAM-C (B2-B3): modest softly mounded breasts",
+        "faint bisque seams at elbows and knees",
+        "ball joints at elbows and knees",
+        "fixed painted blush in two small circles"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "mab",
+        "name": "Mab",
+        "kind": "OC",
+        "status": "active",
+        "one_line": "faint bisque seams at elbows and knees"
+      }
+    },
+    "lyn": {
+      "render_tags": [
+        "copper-red hair in twin braids falling forward over her shoulders, wisps escaping at the temples (HS09)",
+        "slate-grey cat eyes with vertical slit pupils, often mid-closing to lazy slits",
+        "warm ivory with a honey undertone (fixed from N12's 'pale gold' — the bone-white palette cast her greenish; author request: warmer or pale, never pale-gold)",
+        "compact small-waisted body, FAM-C (B2-B3): modest softly mounded bust",
+        "small fluffy cat ears set high above the braids, inner fluff glowing faint rose in backlight",
+        "slender tufted tail, tip flicking once when she decides something",
+        "red velvet ribbon at her throat, bow tied at the nape (canonical default)"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "lyn",
+        "name": "Lyn",
+        "kind": "OC",
+        "status": "active",
+        "one_line": "small fluffy cat ears set high above the braids, inner fluff glowing faint rose in backlight"
+      }
+    },
+    "rue": {
+      "render_tags": [
+        "dusty-rose hair in a crown braid halo, small escaped strands at the nape (HS11)",
+        "haunted ruby eyes, level and somewhere else",
+        "flat cel-shaded ash-grey skin dusted in violet — the dye-room's chalk that never quite washes out (PH-locked: NEVER warm, rosy, porcelain, golden; NEVER green)",
+        "soft settled frame, FAM-B (B3-B4): soft plush breasts, gently full figure",
+        "thin ivory-bone metal circlet at the hairline — with the thread, one of the only two ivory highlights on her",
+        "single drop earring at her right ear (asymmetric)",
+        "a single white cotton thread held between her fingers — one bright filament (canonical presentation per PH rewrite; the ring-finger tie from the violet room is the alternate, both allowed)"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "rue",
+        "name": "Rue",
+        "kind": "OC",
+        "status": "active",
+        "one_line": "thin ivory-bone metal circlet at the hairline — with the thread, one of the only two ivory highlights on her"
+      }
+    },
+    "zia": {
+      "render_tags": [
+        "long dark brown hair fading into deep teal-green at the ends (GRADIENT LOCK — solid single-tone hair is a violation) in a high MESSY ponytail (HS08-revised v1.3.0) with loose windswept strands and long face-framing locks — the ponytail writes the gust's signature",
+        "vivid crimson-red, glowing red irises, sharp slightly elongated pupils — wide, manic with joy",
+        "warm tan (hybrid v1.3.0 — SUPERSEDES v1.2.0 rich ebony; ebony renders are pre-hybrid regression)",
+        "full broad-across frame, FAM-A (B5-B7): full chest, heavy set breasts",
+        "small half-curling ram horns in dark teal-green — TYPE changed from the liked image's antler-like branching per author directive ('поменяем вид рожек'); NEVER antler-like, NEVER branching (de-Dusk lock), NEVER full-curl (Lua/Vae territory), no buds, no spiral",
+        "pointed elf-like ears with long red ribbon ornaments hanging from them — streaming in her wind",
+        "simple thin black choker at the throat",
+        "small pointed canine teeth bright in her wide open mischievous grin",
+        "NO tail (ram-kin build: horns + pointed ears only — any tail in POS is a canon violation)"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "zia",
+        "name": "Zia",
+        "kind": "OC",
+        "status": "active",
+        "one_line": "small half-curling ram horns in dark teal-green — TYPE changed from the liked image's antler-like branching per author directive ('поменяем вид рожек'); NEVER a"
+      }
+    },
+    "rin": {
+      "render_tags": [
+        "copper-red hair in a voluminous cloud of tight curls haloing her head (HS22-revised v1.3.0) — the roundness full between cheekbone and collarbone, LENGTH LOCK: never past the shoulders (N14 POS rendered long; the PH wording rendered right — use PH-style phrasing)",
+        "jade, half-closed into the glow, beyond the evening",
+        "copper-redhead (Copper Redhead donor — skin answers her hair in warm light; complementary green in shadow)",
+        "full generous frame, FAM-A (B5-B7): full chest, heavy soft breasts",
+        "small bell-charms at both ears — keeping the fire's time; the only audio in a silent room",
+        "white arm-ribbon at her upper arm, its edge gone gold in the heat"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "rin",
+        "name": "Rin",
+        "kind": "OC",
+        "status": "active",
+        "one_line": "small bell-charms at both ears — keeping the fire's time; the only audio in a silent room"
+      }
+    },
+    "una": {
+      "render_tags": [
+        "silver-grey hair in a shoulder-length shag with precise curtain bangs (HS02)",
+        "ruby-red eyes, level, one degree from smiling",
+        "cool ivory",
+        "slender body, long level thighs, FAM-B (B4): medium breasts, BDM B4",
+        "pince-nez on a fine chain (NRG03) — perched low, the chain a filament of light at the cheek; NRG03 is now Una-locked: do not issue to random girls while she is active",
+        "thin pale scar threading the left eyebrow (NRM04) — like a ruled line someone drew and then disputed"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "una",
+        "name": "Una",
+        "kind": "OC",
+        "status": "active",
+        "one_line": "pince-nez on a fine chain (NRG03) — perched low, the chain a filament of light at the cheek; NRG03 is now Una-locked: do not issue to random girls while she is "
+      }
+    },
+    "ana": {
+      "render_tags": [
+        "long golden-blonde hair with cyan-teal under-streaks, worn loose past the chest (render-locked 2026-09-25)",
+        "large glossy obsidian-black eyes — the dragon ledger, depth without reflection; the pupil reads as one dark surface",
+        "fair warm ivory-gold skin; the gold-leaf reads as metallic sheen, not full-body paint",
+        "tall full-figured body, wide hips, FAM-A (B5-B7): full chest, heavy breasts",
+        "teal-blue ridged swept-back horns, semi-crystal translucence",
+        "cyan translucent fin-fans at the head (fin-ears)",
+        "large translucent cyan-teal wings at the shoulder blades — iridescent, dragonfly-honest, NEVER vestigial or small",
+        "gold-teal metallic scale fields across shoulders, upper arms and hip-lines (UNIQUE to Ana — no other OC or batch girl wears the fields)",
+        "thick finned dragon tail, teal-gold, fin-edged"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "ana",
+        "name": "Ana",
+        "kind": "OC",
+        "status": "active",
+        "one_line": "teal-blue ridged swept-back horns, semi-crystal translucence"
+      }
+    },
+    "ama": {
+      "render_tags": [
+        "long flowing lavender-white hair, waist-length, drifting like spores in water — under it, a large lavender mushroom cap worn as a wide hat, deeper lavender gill lines underneath",
+        "deep violet eyes, wide with wonder, faint spore-glint",
+        "pale lavender-white skin, soft matte, small spore-marks on the cheek",
+        "soft slight frame, FAM-C (B2): small softly mounded breasts, slight chest",
+        "large lavender mushroom cap worn as a wide hat, gill lines deeper lavender (рендер T4-12 калибровка; приказ T4-28 P03: «поправь цвет шляпки на lavender»)",
+        "long flowing lavender-white hair, waist-length (рендер: канон = рендер)",
+        "small spore-marks on the cheek (рендер)",
+        "faint glowing spore-trails drifting around her in rain (рендер)"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "ama",
+        "name": "Ama",
+        "kind": "OC",
+        "status": "active",
+        "one_line": "large lavender mushroom cap worn as a wide hat, gill lines deeper lavender (рендер T4-12 калибровка; приказ T4-28 P03: «поправь цвет шляпки на lavender»)"
+      }
+    },
+    "ila": {
+      "render_tags": [
+        "silver-white hair, long, loose waves falling past the shoulders",
+        "wide mist-white eyes, pale iris, the look of someone mid-air",
+        "pale fog skin, soft matte",
+        "athletic stone-kin build, strong thighs, FAM-B (B3-B4): medium firm breasts",
+        "small ribbed-curved goat horns at the temples (рендер T4-11 P17)",
+        "long drooping goat ears with pink inner (рендер)",
+        "signature inverted framing — the eye-worm camera turns the world upside down around her"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "ila",
+        "name": "Ila",
+        "kind": "OC",
+        "status": "active",
+        "one_line": "small ribbed-curved goat horns at the temples (рендер T4-11 P17)"
+      }
+    },
+    "lucy": {
+      "render_tags": [
+        "mint hair, loose mid-length with a wet-look wave (поле из плана контракта T4-29; рендер P18 — upper body, волосы не в кадре)",
+        "pale-green eyes, half-closed — the drowsy neon gaze (рендер P18; зелень остаётся в глазах, не в коже)",
+        "matte milk-white skin glowing faintly cool under city light — матовое молоко с холодным городским свечением (UNIQUE = свечение; зелёная кожа ИЗЪЯТА вердиктом T5-13 2026-11-05: «чё я говорил - зелёная кожа хуйня»)",
+        "full-figured body, wide hips, soft waist, FAM-A (B5-B7): full chest, heavy breasts, deep cleavage curve",
+        "matte milk-white skin with cool city-glow (городское молоко светится холодным — unique; зелень изъята 2026-11-05)",
+        "half-closed green eyes — sleepy neon gaze",
+        "the mirror habit: смотрит на себя, пока смотрят на неё"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "lucy",
+        "name": "Lucy",
+        "kind": "OC",
+        "status": "active",
+        "one_line": "matte milk-white skin with cool city-glow (городское молоко светится холодным — unique; зелень изъята 2026-11-05)"
+      }
+    },
+    "hana": {
+      "render_tags": [
+        "long voluminous wavy pale ash-blonde hair (кремовый блонд с мягкими пепельными прядями-подложкой) — CANON = RENDER, закрепление автора 2026-11-01 («прилагаю рендер Hana для закрепления»); POS-токены: long wavy pale ash-blonde hair, pale cream-blonde hair color. История: в POS T5-09 волос не было вовсе (F-016) — рендерер импровизировал под палитру P54_ART_DECO_PLATINUM (platinum-silver); писцово предложение deep-black/wine-red переиграно рендером. Цвет волос — рано в тег-ране (урок Ana v1.7.3)",
+        "wine-red eyes with heart-shaped pupils — рендер-подтверждено 2026-11-01 (зрачки-сердца в закреплённом рендере стоят; из расовой option R37 стали каноном)",
+        "warm satin skin — рендер-подтверждено (тёплая светлая сатиновая кожа под тёплым оконным светом)",
+        "tall curvy build, heavy soft breasts — FAM-A (B5-B7) — рендер-подтверждено (тяжёлый мягкий бюст, вынос бёдер)",
+        "R37 Succubus-kin (races.json v2.3.0: small curved horns satin-black; spade-tail slim with a sway; tiny bat-wing frags at the shoulder blades; heart-shaped pupils on option; skin warm satin candle-lit; tail-slit MANDATORY)",
+        "chipped tip on her spade-tail (скол на кончике хвоста-спати — метка; спати отрисовывается wine-red — акцент POS P31, рендер-подтверждено)",
+        "brass-clasped ledger of uncollected debts (гроссбух неоплаченных услуг на латунной застёжке — предмет-подпись; страница переворачивается сама; в закреплённом рендере ведёт книгу сама, перо в руке)",
+        "tiny bat-wing frags at the small of the back (закреплено рендером 2026-11-01; в промпте P31 было shoulder line)",
+        "heart-shaped pupils (канон: рендер-подтверждено 2026-11-01)"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "hana",
+        "name": "Hana",
+        "kind": "OC",
+        "status": "active",
+        "one_line": "chipped tip on her spade-tail (скол на кончике хвоста-спати — метка; спати отрисовывается wine-red — акцент POS P31, рендер-подтверждено)"
+      }
+    },
+    "meine": {
+      "render_tags": [
+        "violet-black, screwed-high french twist",
+        "glass-blue",
+        "gloss porcelain-jointed, seam-lines at elbows/knees, hairline glaze-crack at the temple",
+        "slim grown build",
+        "R44 Marionette-kin (races.json: doll ball-joints at shoulders, hips and wrists; porcelain-pale skin with satin sheen; tar-black strings от колосника — у Мейне нити СВОИ: из люверсов позвоночника, без кукловода)",
+        "л",
+        "ю",
+        "в",
+        "е",
+        "р",
+        "с",
+        "-",
+        "п",
+        "е",
+        "т",
+        "л",
+        "и",
+        " ",
+        "(",
+        "m",
+        "e",
+        "t",
+        "a",
+        "l",
+        " ",
+        "g",
+        "r",
+        "o",
+        "m",
+        "m",
+        "e",
+        "t",
+        "s",
+        ")",
+        " ",
+        "в",
+        "д",
+        "о",
+        "л",
+        "ь",
+        " ",
+        "п",
+        "о",
+        "з",
+        "в",
+        "о",
+        "н",
+        "о",
+        "ч",
+        "н",
+        "и",
+        "к",
+        "а",
+        " ",
+        "—",
+        " ",
+        "и",
+        "з",
+        " ",
+        "н",
+        "и",
+        "х",
+        " ",
+        "п",
+        "о",
+        "д",
+        "н",
+        "и",
+        "м",
+        "а",
+        "ю",
+        "т",
+        "с",
+        "я",
+        " ",
+        "е",
+        "ё",
+        " ",
+        "с",
+        "о",
+        "б",
+        "с",
+        "т",
+        "в",
+        "е",
+        "н",
+        "н",
+        "ы",
+        "е",
+        " ",
+        "н",
+        "и",
+        "т",
+        "и",
+        ";",
+        " ",
+        "с",
+        "у",
+        "с",
+        "т",
+        "а",
+        "в",
+        "н",
+        "ы",
+        "е",
+        " ",
+        "т",
+        "о",
+        "ч",
+        "к",
+        "и",
+        "-",
+        "щ",
+        "ё",
+        "ч",
+        "к",
+        "и",
+        " ",
+        "(",
+        "j",
+        "o",
+        "i",
+        "n",
+        "t",
+        "-",
+        "d",
+        "o",
+        "t",
+        " ",
+        "c",
+        "h",
+        "e",
+        "e",
+        "k",
+        "s",
+        ")",
+        ";",
+        " ",
+        "в",
+        "о",
+        "л",
+        "о",
+        "с",
+        "я",
+        "н",
+        "а",
+        "я",
+        " ",
+        "г",
+        "л",
+        "а",
+        "з",
+        "у",
+        "р",
+        "н",
+        "а",
+        "я",
+        " ",
+        "т",
+        "р",
+        "е",
+        "щ",
+        "и",
+        "н",
+        "а",
+        " ",
+        "у",
+        " ",
+        "в",
+        "и",
+        "с",
+        "к",
+        "а"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "meine",
+        "name": "Meine",
+        "kind": "OC",
+        "status": "active",
+        "one_line": "л"
+      }
+    },
+    "luvv": {
+      "render_tags": [
+        "snow-white, crowned in braids",
+        "ruby (счётные: читаются как внимание, не испуг)",
+        "flour-pearl glow (chroma-veil), мука на предплечьях как пудра",
+        "plush grown build, soft-set breasts",
+        "R42 Moon-rabbit-kin (races.json: rabbit ears long-hinged with pink inner; round puff tail; star-dust motes at the heels; sickle-moon glint in the iris — у Лувв серп живёт КЛЕЙМОМ у ключицы и следом на муке)",
+        "у",
+        "ш",
+        "и",
+        "-",
+        "л",
+        "о",
+        "к",
+        "а",
+        "т",
+        "о",
+        "р",
+        " ",
+        "—",
+        " ",
+        "о",
+        "д",
+        "н",
+        "о",
+        " ",
+        "р",
+        "а",
+        "з",
+        "в",
+        "ё",
+        "р",
+        "н",
+        "у",
+        "т",
+        "о",
+        " ",
+        "н",
+        "а",
+        "з",
+        "а",
+        "д",
+        ";",
+        " ",
+        "х",
+        "в",
+        "о",
+        "с",
+        "т",
+        "-",
+        "п",
+        "о",
+        "м",
+        "п",
+        "о",
+        "н",
+        " ",
+        "(",
+        "p",
+        "o",
+        "w",
+        "d",
+        "e",
+        "r",
+        "-",
+        "p",
+        "u",
+        "f",
+        "f",
+        ")",
+        ";",
+        " ",
+        "с",
+        "е",
+        "р",
+        "е",
+        "б",
+        "р",
+        "я",
+        "н",
+        "ы",
+        "й",
+        " ",
+        "с",
+        "е",
+        "р",
+        "п",
+        "-",
+        "к",
+        "л",
+        "е",
+        "й",
+        "м",
+        "о",
+        " ",
+        "у",
+        " ",
+        "к",
+        "л",
+        "ю",
+        "ч",
+        "и",
+        "ц",
+        "ы",
+        ";",
+        " ",
+        "с",
+        "л",
+        "е",
+        "д",
+        "-",
+        "п",
+        "о",
+        "л",
+        "у",
+        "м",
+        "е",
+        "с",
+        "я",
+        "ц",
+        " ",
+        "н",
+        "а",
+        " ",
+        "м",
+        "у",
+        "к",
+        "е",
+        " ",
+        "п",
+        "о",
+        "л",
+        "а",
+        " ",
+        "—",
+        " ",
+        "м",
+        "е",
+        "с",
+        "т",
+        "о",
+        ",",
+        " ",
+        "г",
+        "д",
+        "е",
+        " ",
+        "п",
+        "р",
+        "о",
+        "ш",
+        "л",
+        "а",
+        " ",
+        "е",
+        "ё",
+        " ",
+        "т",
+        "е",
+        "н",
+        "ь"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "luvv",
+        "name": "Luvv",
+        "kind": "OC",
+        "status": "active",
+        "one_line": "у"
+      }
+    },
+    "liebe": {
+      "render_tags": [
+        "deep violet, paired drill curls",
+        "ink-dark",
+        "teal-shift, pearl-drop freckles, web-frilled ears",
+        "curvy grown build",
+        "R19 Cecaelia (upper) (races.json: suckered smooth arms from the elbow; mantle-cape at the back; skin reef-warm — у Либе низ переработан каноном слота: ЧЕТЫРЕ нижних щупальца-руки с кольцами присосок держат опору, мантия не ношена — фартук вместо неё)",
+        "ч",
+        "е",
+        "т",
+        "ы",
+        "р",
+        "е",
+        " ",
+        "н",
+        "и",
+        "ж",
+        "н",
+        "и",
+        "х",
+        " ",
+        "щ",
+        "у",
+        "п",
+        "а",
+        "л",
+        "ь",
+        "ц",
+        "а",
+        "-",
+        "р",
+        "у",
+        "к",
+        "и",
+        " ",
+        "с",
+        " ",
+        "к",
+        "о",
+        "л",
+        "ь",
+        "ц",
+        "а",
+        "м",
+        "и",
+        " ",
+        "п",
+        "р",
+        "и",
+        "с",
+        "о",
+        "с",
+        "о",
+        "к",
+        " ",
+        "(",
+        "п",
+        "р",
+        "и",
+        "с",
+        "о",
+        "с",
+        "к",
+        "и",
+        "-",
+        "п",
+        "у",
+        "г",
+        "о",
+        "в",
+        "и",
+        "ц",
+        "ы",
+        " ",
+        "д",
+        "у",
+        "б",
+        "л",
+        "и",
+        "р",
+        "о",
+        "в",
+        "а",
+        "н",
+        "ы",
+        " ",
+        "н",
+        "а",
+        " ",
+        "ф",
+        "а",
+        "р",
+        "т",
+        "у",
+        "к",
+        "е",
+        ")",
+        ";",
+        " ",
+        "п",
+        "е",
+        "р",
+        "е",
+        "п",
+        "о",
+        "н",
+        "ч",
+        "а",
+        "т",
+        "ы",
+        "е",
+        " ",
+        "у",
+        "ш",
+        "и",
+        "-",
+        "о",
+        "б",
+        "о",
+        "р",
+        "к",
+        "и"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "liebe",
+        "name": "Liebe",
+        "kind": "OC",
+        "status": "active",
+        "one_line": "ч"
+      }
+    },
+    "qwen": {
+      "render_tags": [
+        "honey-blonde hair tied in loose high pigtails (PH VERBATIM) — медовый блонд, свободные высокие хвостики, чёлки нет; POS-токены: honey-blonde hair in loose high pigtails. Урок F-016 помнит: цвет волос — рано в тег-ране.",
+        "amber fox-patient eyes (PH VERBATIM) — янтарь, лисье-терпеливый, круглый зрачок (не slit — не Sol)",
+        "warm ivory skin (R03 реестр; PH о коже молчит — рендер T5-19 P13 держит тёплый рассветный тон)",
+        "supple build, FAM-B (B4): medium breasts — PH «a young woman with a supple build» + рендер P13: грудь читается принтом по узлу блузы, бёдра — через статик-сатин",
+        "R03 Kitsune (fox-kin; races.json v2.6.0) — fox ears perked small, single smoke-grey tail (хвост-противовес), warm ivory skin, pink-soft inner ear fur; R03-лок Sol (drooping ears + golden tail + silver-white) НЕ задет.",
+        "pink-soft inner ear fur — ловит первый свет рассвета (R03, рендер-подтверждено P13)",
+        "ровные ряды золотой нити, намотанные на правое запястье (ряд не сходит; в кадрах без нити — слабый золотистый блеск-каллюс внутри запястья)"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "qwen",
+        "name": "Qwen",
+        "kind": "OC",
+        "status": "active",
+        "one_line": "pink-soft inner ear fur — ловит первый свет рассвета (R03, рендер-подтверждено P13)"
+      }
+    },
+    "ruuj": {
+      "render_tags": [
+        "turquoise hair in dripping falls — аквамариновые водопады, уникальный цвет в ростере; POS-токены: turquoise hair in dripping falls; жабры — ОТДЕЛЬНЫМ клозом у лица (урок В28 с рождения канона; signature_prompt_tokens ниже)",
+        "pearl-blue eyes — жемчужная синь, gill-rose-calm (не slit)",
+        "water-pale skin with a pearl cast (вода-бледная с перламутром; не серая, не мёртвенная)",
+        "young gentle build, FAM-B (B3-B4): soft-set settled breasts (писцово по рендеру P30 — вес читается бёдрами и коленями по посадке X5; pending автор-вето)",
+        "R67 Axolotl-kin (races.json) — жабры-пёрышки: три пары blush-pink оборок по бокам ГОЛОВЫ (не шеи!), вода-бледная кожа с перламутровым отливом, хвост-плавник низко за спиной",
+        "three blush-pink gill-plumes each side of the head — розовеют ярче под весом (расовый закон gill-plumes flush with load; NEG: gills on neck sides — жабры живут на ГОЛОВЕ)",
+        "feathered tail-fin low за спиной — держит баланс посадки"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "ruuj",
+        "name": "Ruuj",
+        "kind": "OC",
+        "status": "active",
+        "one_line": "three blush-pink gill-plumes each side of the head — розовеют ярче под весом (расовый закон gill-plumes flush with load; NEG: gills on neck sides — жабры живут "
+      }
+    },
+    "dove": {
+      "render_tags": [
+        "bubblegum-pink hair in paired drill curls — жвачно-розовые парные кудри-дрели, механика уникальна в ростере (Liebe носит те же дрели, но deep violet — коллизия разведена цветом); кудри качают счёт завитков при каждом движении (гэг дебюта P16: «дрилл-кудри качают счёт завитков»)",
+        "candy-red eyes — карамельно-красные, ТЁПЛЫЙ витринный регистр (display-warm); без glow, без slit — красная ось глаз занята Zia (glowing crimson slit), Vae (striking red), Una/Luvv/Rue (ruby)",
+        "peach-cream skin — персик-сливки, тёплая (не бледная, не перламутр, не серая)",
+        "young slight build, FAM-C (C2-C3): small-and-softly-mounded (писцово по рендеру P16 — young slight build в POS; закон b_fam: flat/washboard — NEG, never POS; pending автор-вето)",
+        "human (T5-22 P16: «— (human; candy решает)») — без кин-анатомии; сигнатура несётся причёской-механикой (парные кудри-дрели) и витринным регистром.",
+        "paired drill curls — парные кудри-дрели у висков, качают счёт завитков (механика причёски: счёт = движение; НЕ прятать под капюшоны/шапки/платки)",
+        "candy-red eyes с витринным теплом (display-warm) — взгляд продавца, который сам товар",
+        "pink round glasses — розовые круглые очки: витринная рамка взгляда (канон-приказ 2026-12-05: «я давно хотел и забыл»)",
+        "heart-shaped earrings — серьги-сердечки: пара сердец под жвачными кудрями-дрелями (тот же приказ)"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "dove",
+        "name": "Dove",
+        "kind": "OC",
+        "status": "active",
+        "one_line": "paired drill curls — парные кудри-дрели у висков, качают счёт завитков (механика причёски: счёт = движение; НЕ прятать под капюшоны/шапки/платки)"
+      }
+    },
+    "nier": {
+      "render_tags": [
+        "voluminous 80s-style shell-white hair — ракушечно-белый объёмный блэкаут 80-х; объём держит раму лица, хвосты держат раму торса; серебро кончиков ушей против лака глаз.",
+        "lacquer-red anime eyes — лаковый красный, глубокий тихий регистр без glow и slit; красная ось глаз: Dove candy-red (витринное тепло) — Nier глубже и тише, лаковыми слоями.",
+        "moon-white skin — лунная белизна, холодная матовая (не персик Dove, не слоновая кость — именно лунная).",
+        "plush young build, FAM-B (B3-B5 SOFT): plush/settled (писцово по PH-промпту автора «plush young build»; pending автор-вето)",
+        "R50 Nine-tails-kin — девять хвостов веером-ширмой за спиной (folding screen), серебристые кончики лисьих ушей, лунно-белая кожа; расовый закон слота: «tails fanned behind her like a folding screen».",
+        "nine massive tails fanned behind her like a folding screen — девять хвостов веером-ширмой: закрывают, открывают и держат раму торса; края несут shell-gold dust; веер = счёт кадров, НЕ прятать под плащ/сиденье",
+        "silver-tipped fox ears + lacquer-red gaze — серебро кончиков против лака глаз"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "nier",
+        "name": "Nier",
+        "kind": "OC",
+        "status": "active",
+        "one_line": "nine massive tails fanned behind her like a folding screen — девять хвостов веером-ширмой: закрывают, открывают и держат раму торса; края несут shell-gold dust;"
+      }
+    },
+    "noir": {
+      "render_tags": [
+        "long straight ash-lilac hair with a micro-fringe — пепельно-лиловая прямая гладь; микрочёлка правит линию брови ровно, как гравировка (лиловая ось: Ama lavender-white парящая, Liebe deep violet кудри-дрели — Noir держит пепел + прямую гладь).",
+        "umbral-purple eyes, wide and calm — сумрачно-фиолетовые, открытые и ровные; фиолетовая ось: Ama (deep violet, wide with wonder) — Noir umbral: темнее и тише.",
+        "eclipse-dusk skin — кожа затмения: тёмная с сумеречным сдвигом (у Vae obsidian чисто-чёрный, у Sol dark-bronze тёплый — Noir держит dusk-холод).",
+        "slender young build, FAM-C (B2-B3): small-and-softly-mounded (писцово по PH-промпту автора «slender young build»; pending автор-вето)",
+        "R48 Eclipse-officiant-kin — белое корона-кольцо над головой (hovering — не в руках), кожа затмения (eclipse-dusk), ритуальное безмолвие; расовый закон слота: «halo as a white-hot corona ring held or hovering».",
+        "white-hot corona ring hovering above her head — корона-кольцо: mirror-grey центр, ember-faint края; держится САМА (hovering — не в руках, не на проводах); ровность кольца = ровность её",
+        "micro-fringe ruling the brow line — микрочёлка правит бровь ровно"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "noir",
+        "name": "Noir",
+        "kind": "OC",
+        "status": "active",
+        "one_line": "white-hot corona ring hovering above her head — корона-кольцо: mirror-grey центр, ember-faint края; держится САМА (hovering — не в руках, не на проводах); ровно"
+      }
+    },
+    "noxx": {
+      "render_tags": [
+        "depth-black hair in a ghost-layer shag — призрачный слоистый шэг цвета глубокой черноты; фирменная стрижка-слои (ghost-layer), чёрная ось волос уникальна формой, не цветом.",
+        "silver-grey eyes — серебристо-серые на бледно светящемся лице; бледное светящееся лицо — единственное в каноне (яркая точка сумрака).",
+        "black skin with soft star-glow flecks — чёрная кожа с мягкими искрами-звёздами: глубина, а не отсутствие. Тёмная ось канона разведена трижды: Vae (obsidian + striking red), Noir (eclipse-dusk + umbral-purple), Noxx (star-fleck чёрный + silver-grey).",
+        "BT-12 (Маленькая гордость), FAM-C (B2-B3): small high-set chest, slim waist (писцово по PH-промпту автора; pending автор-вето)",
+        "R45 Shadow-kin — её тень приходит раньше неё и остаётся на такт позже; чёрная кожа с мягкими искрами-звёздами (глубина, а не отсутствие), края размываются в сумрак; бледное светящееся лицо — единственная яркая точка в кадре; свет не борется с ней — договаривается сквозь прозрачность.",
+        "edges blurring into shade — края тела размываются в сумрак: кромка-переговор между плотью и тенью",
+        "её тень приходит раньше и уходит позже — эскорт у стены (her shadow already waiting at the wall)",
+        "star-glow flecks на чёрной коже — созвездие, которое она носит собой"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "noxx",
+        "name": "Noxx",
+        "kind": "OC",
+        "status": "active",
+        "one_line": "edges blurring into shade — края тела размываются в сумрак: кромка-переговор между плотью и тенью"
+      }
+    },
+    "nun-harrow": {
+      "render_tags": [
+        "raven-black hair in low finger waves — вороной чёрный, низкие пальмовые волны у шеи; ЖИВЁТ ПОД вуалью и коифом: рама лица монашеская всегда, волны видны кромкой. Чёрная ось волос (Lua/Vae/Noxx/Noir) разведена ФОРМОЙ РАМЫ, не цветом.",
+        "amber-bronze eyes — янтарно-бронзовые, уровень; сквозь круглые дымчатые линзы читаются чуть светлее; фирменный регистр — взгляд из-под вуали снизу-вверх.",
+        "warm light skin — тёплый светлый тон (рендер); свечения нет — её огонь сигналит, а не красит.",
+        "BT-06 (Часы-классика), FAM: hourglass build, medium breasts (PH батча T5-32; рендер совпал; pending автор-вето)",
+        "R41 Witch-kin — огонь тянется к ней при входе; в рендере он один — сигнальный, не греющий; полумесяц на лбу — знак рода (рендер-лок); наука обетницы: глубину читает как псалом.",
+        "large round smoke-tinted glasses — круглые дымчатые очки: ЛЮБОВЬ АВТОРА с рендера («Мне понравились круглые очки… Будешь глядеть инбокс - заберёшь очки тоже») — в канон, НЕ снимаются",
+        "black crescent moon mark on the forehead — чёрный полумесяц на лбу: знак рода (рендер-лок)",
+        "red leather psalter — алый псалтырь в коже под рукой: книга счёта глубины, носимый реквизит-подпись (не джанк: named в POS всегда)",
+        "coif + veil frame — монашеская рама лица; вуаль может сниматься в R+ регистре — волны остаются"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "nun-harrow",
+        "name": "Nun Harrow",
+        "kind": "OC",
+        "status": "active",
+        "one_line": "large round smoke-tinted glasses — круглые дымчатые очки: ЛЮБОВЬ АВТОРА с рендера («Мне понравились круглые очки… Будешь глядеть инбокс - заберёшь очки тоже») —"
+      }
+    },
+    "seleste": {
+      "render_tags": [
+        "black — вороной чёрный: длинные косы с завязанными/бисерными кончиками (рендер: одна длинная коса читается явно, свободная масса обрамляет лицо); чёрная ось волос канона (Lua/Vae/Noxx/Noir/Nun Harrow) разведена ФОРМОЙ: косы + бисер, не рама и не прядь.",
+        "gold anime eyes — золотые/янтарные с косым блеском (рендер подтвердил), «трекают нить»: внимание ткачихи как прицел; фирменный регистр — взгляд вниз на свою работу, смеясь.",
+        "fair skin — светлая, ровная; блеск сцены даёт хитин-масло (chitin-oil sheen), не кожа — кожа честная матовая.",
+        "BT-05 (Речная): slender body, small breasts, slim hips, flat stomach; FAM-C (B2-B3 MODEST-NOT-FLAT) pending автор-вето.",
+        "R35 Arachne-kin (races.json: верх человечий; шёлк — гардероб; ноги держат позу как стул — never horror register) — clarifiers по канону: arachne, extra chitin arms from the shoulder blades, small closed spider eyes at the temples, human face.",
+        "extra chitin arms from the shoulder blades — хитиновые руки-помощницы: тянут одну шёлковую линию от кончика пальца до потолочного крючка, пока основная пара прижимает ткань (рендер: предплечье blue-black specular + янтарная линза-глинт на локте)",
+        "small closed spider eyes at the temples — маленькие закрытые паучьи глаза у висков: ловят каждое движение нити; широким ужасом не открываются никогда",
+        "chitin plating across the shoulder — сегментная хитиновая пластина на плече/шее (рендер-лок): honeycomb-sheen, перелив shell-violet",
+        "spider emblem on the tube top — паучья эмблема, напечатанная на белой трубке (рендер-лок T5-39 P13)",
+        "spinneret glint at the small of the back — блеск spinneret на пояснице: происхождение шёлка честное",
+        "beaded/bound tips on braids — кончики кос с бисером/завязками: качаются в такт работе",
+        "thigh strap with ring hardware — бедренный ремень с кольцами, держит tool-loop: ткачиха всегда при своей нити"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "seleste",
+        "name": "Seleste",
+        "kind": "OC",
+        "status": "active",
+        "one_line": "extra chitin arms from the shoulder blades — хитиновые руки-помощницы: тянут одну шёлковую линию от кончика пальца до потолочного крючка, пока основная пара при"
+      }
+    },
+    "rae": {
+      "render_tags": [
+        "strawberry-blonde pixie cut",
+        "moonstone-pale eyes",
+        "fair, freckled, cool undertone",
+        "slender, small-breasted, delicate frame",
+        "small star-shaped scar on the left collarbone"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "rae",
+        "name": "Rae",
+        "kind": "OC",
+        "status": "reserve",
+        "one_line": "small star-shaped scar on the left collarbone"
+      }
+    },
+    "iya": {
+      "render_tags": [
+        "dark-blonde wavy hair, low messy ponytail",
+        "storm-grey eyes",
+        "rich ebony, warm undertone",
+        "athletic, full-figured, strong frame",
+        "rain-drop tattoo on the right wrist"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "iya",
+        "name": "Iya",
+        "kind": "OC",
+        "status": "reserve",
+        "one_line": "rain-drop tattoo on the right wrist"
+      }
+    },
+    "G01": {
+      "render_tags": [],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "G01",
+        "name": "Nami",
+        "kind": "FRANCHISE_GUEST",
+        "status": "active",
+        "one_line": ""
+      }
+    },
+    "G02": {
+      "render_tags": [],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "G02",
+        "name": "Unohana Retsu",
+        "kind": "FRANCHISE_GUEST",
+        "status": "active",
+        "one_line": ""
+      }
+    },
+    "G03": {
+      "render_tags": [],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "G03",
+        "name": "Reze",
+        "kind": "FRANCHISE_GUEST",
+        "status": "active",
+        "one_line": ""
+      }
+    },
+    "G04": {
+      "render_tags": [],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "G04",
+        "name": "Lisa",
+        "kind": "FRANCHISE_GUEST",
+        "status": "active",
+        "one_line": ""
+      }
+    },
+    "G05": {
+      "render_tags": [],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "G05",
+        "name": "Mona",
+        "kind": "FRANCHISE_GUEST",
+        "status": "active",
+        "one_line": ""
+      }
+    },
+    "G06": {
+      "render_tags": [],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "G06",
+        "name": "Nicole Demara",
+        "kind": "FRANCHISE_GUEST",
+        "status": "active",
+        "one_line": ""
+      }
+    },
+    "G07": {
+      "render_tags": [],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "G07",
+        "name": "Anby Demara",
+        "kind": "FRANCHISE_GUEST",
+        "status": "active",
+        "one_line": ""
+      }
+    },
+    "G08": {
+      "render_tags": [],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "G08",
+        "name": "2B",
+        "kind": "FRANCHISE_GUEST",
+        "status": "active",
+        "one_line": ""
+      }
+    },
+    "G09": {
+      "render_tags": [],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "G09",
+        "name": "Inoue Orihime",
+        "kind": "FRANCHISE_GUEST",
+        "status": "active",
+        "one_line": ""
+      }
+    },
+    "G10": {
+      "render_tags": [],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "G10",
+        "name": "Ruan Mei",
+        "kind": "FRANCHISE_GUEST",
+        "status": "active",
+        "one_line": ""
+      }
+    },
+    "G11": {
+      "render_tags": [],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "G11",
+        "name": "Black Swan",
+        "kind": "FRANCHISE_GUEST",
+        "status": "active",
+        "one_line": ""
+      }
+    },
+    "hecate": {
+      "render_tags": [
+        "very long white hair with dark-navy inner hair, blunt white bangs with small black strands at the center, loose windswept strands, large curved black ram horns with ribbed texture, red ribbon tied around one horn, vivid glowing red eyes, pale porcelain skin, oversized black knit sweater with a wide neckline fallen off one shoulder"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "hecate",
+        "name": "Hecate",
+        "kind": "SO_GUEST",
+        "status": "active",
+        "one_line": ""
+      }
+    },
+    "ereshkigal": {
+      "render_tags": [
+        "very long blonde hair, blonde twintails tied with black ribbons, vivid red eyes, pale skin, small gold hair ornament, black gothic dress with gold trim"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "ereshkigal",
+        "name": "Ereshkigal",
+        "kind": "SO_GUEST",
+        "status": "active",
+        "one_line": ""
+      }
+    },
+    "miramme": {
+      "render_tags": [
+        "messy black bob with crimson-red inner color and red streaks, messy side-swept bangs covering one eye, two large curved glossy black ram horns with ribbed texture, pointed elf ears, multiple silver ear piercings, long dangling cross earring, glowing red eyes, small fangs, pale skin, curvy body, wide hips, large soft breasts, long black claw-like nails, black bat wings with deep-red membrane, thin black devil tail ending in a spade, thick black leather choker with a large silver O-ring, black lace crop top with red plaid pattern, black leather harness with silver buckles and rings, cross pendant on a chain, oversized black jacket slipping off both shoulders with deep-red lining and white occult sigils on the sleeve, black lace-trimmed shorts, black leather thigh straps, black cracked-pattern thighhigh stocking on one leg, black fingerless glove"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "miramme",
+        "name": "Miramme",
+        "kind": "SO_GUEST",
+        "status": "active",
+        "one_line": ""
+      }
+    },
+    "eclipse-officiant": {
+      "render_tags": [
+        "silver eclipse-disc floating at the brow like a small halo-ring, dusk-violet skin, moon-white hair in a crown braid, calm grey eyes, slender grown build, tulle petticoat dress in thinning layers, bow choker at the throat"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "eclipse-officiant",
+        "name": "Eclipse-officiant",
+        "kind": "SO_GUEST",
+        "status": "active",
+        "one_line": ""
+      }
+    },
+    "haumea": {
+      "render_tags": [
+        "fluffy orange curly twin-tails with two thin side braids, very long pointed elf ears, large gold hoop earrings, round thin-framed glasses, one hand adjusting the glasses' bridge, green eyes, freckles across nose and cheeks, warm cream skin, dark-green dress with gold floral embroidery"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "haumea",
+        "name": "Haumea",
+        "kind": "SO_GUEST",
+        "status": "active",
+        "one_line": ""
+      }
+    },
+    "balls": {
+      "render_tags": [
+        "short white undercut hair, deep umber skin, calm gold left eye, pale-lit glass right eye, gilded right prosthetic hand, tall broad-shouldered build, strong soft waist, silver ear studs, a thin scar over the brow"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "balls",
+        "name": "BALLS",
+        "kind": "SO_GUEST",
+        "status": "active",
+        "one_line": ""
+      }
+    },
+    "azy": {
+      "render_tags": [
+        "long blonde hair in a high ponytail tied with a red bow, red eyes, slim body, large breasts, bare shoulders, red off-shoulder sweater with long sleeves, white yoga pants"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "azy",
+        "name": "Azy",
+        "kind": "SO_GUEST",
+        "status": "active",
+        "one_line": ""
+      }
+    },
+    "cand-t5-29-p25": {
+      "render_tags": [
+        "BT-24",
+        "R18 Gargoyle-kin"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "cand-t5-29-p25",
+        "name": "T5-29 P25 candidate",
+        "kind": "CANDIDATE",
+        "status": "passed",
+        "one_line": "гаргулья: тиха как архитектура "
+      }
+    },
+    "cand-t5-29-p26": {
+      "render_tags": [
+        "BT-03",
+        "R33 Ghost-kin"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "cand-t5-29-p26",
+        "name": "T5-29 P26 candidate",
+        "kind": "CANDIDATE",
+        "status": "passed",
+        "one_line": "призрак: вещи, на которые она опирается, не чувствуют её веса"
+      }
+    },
+    "cand-t5-29-p27": {
+      "render_tags": [
+        "BT-13",
+        "R43 Dullahan-kin",
+        "MK-E01 (oc_hook)"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "cand-t5-29-p27",
+        "name": "T5-29 P27 candidate",
+        "kind": "CANDIDATE",
+        "status": "passed",
+        "one_line": "дуллахан: голову ставит на полку ради лучшего угла на книгу; переодевается по частям"
+      }
+    },
+    "cand-t5-29-p28": {
+      "render_tags": [
+        "BT-11",
+        "R32 Golem-kin"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "cand-t5-29-p28",
+        "name": "T5-29 P28 candidate",
+        "kind": "CANDIDATE",
+        "status": "passed",
+        "one_line": "голем: помнит всё "
+      }
+    },
+    "cand-t5-29-p29": {
+      "render_tags": [
+        "BT-01",
+        "R35 Arachne-kin"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "cand-t5-29-p29",
+        "name": "T5-29 P29 candidate",
+        "kind": "CANDIDATE",
+        "status": "passed",
+        "one_line": "арахна: запасные руки вяжут, пока основные заняты "
+      }
+    },
+    "cand-t5-29-p30": {
+      "render_tags": [
+        "BT-15",
+        "R25 Slime-girl"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "cand-t5-29-p30",
+        "name": "T5-29 P30 candidate",
+        "kind": "CANDIDATE",
+        "status": "passed",
+        "one_line": "слизь: то, что она держит, на сантиметр в неё "
+      }
+    },
+    "cand-t5-29-p31": {
+      "render_tags": [
+        "BT-16",
+        "R21 Mushroom-kin"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "cand-t5-29-p31",
+        "name": "T5-29 P31 candidate",
+        "kind": "CANDIDATE",
+        "status": "passed",
+        "one_line": "грибница: выпускает облако светящихся спор, когда смеётся по-настоящему"
+      }
+    },
+    "cand-t5-29-p32": {
+      "render_tags": [
+        "BT-12",
+        "R45 Shadow-kin"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "cand-t5-29-p32",
+        "name": "T5-29 P32 candidate",
+        "kind": "CANDIDATE",
+        "status": "promoted",
+        "one_line": "тень: её тень приходит раньше неё "
+      }
+    },
+    "cand-t5-29-p33": {
+      "render_tags": [
+        "BT-09",
+        "R50 Nine-tails-kin"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "cand-t5-29-p33",
+        "name": "T5-29 P33 candidate",
+        "kind": "CANDIDATE",
+        "status": "passed",
+        "one_line": "девятихвостка: девять хвостов считают настроения "
+      }
+    },
+    "cand-t5-30-p25": {
+      "render_tags": [
+        "BT-03",
+        "R15 Porcelain-doll"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "cand-t5-30-p25",
+        "name": "T5-30 P25 candidate",
+        "kind": "CANDIDATE",
+        "status": "trial",
+        "one_line": "кукла: держит позы на полсекунды дольше — привычка витринной полки"
+      }
+    },
+    "cand-t5-30-p26": {
+      "render_tags": [
+        "BT-22",
+        "R16 Moth-kin"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "cand-t5-30-p26",
+        "name": "T5-30 P26 candidate",
+        "kind": "CANDIDATE",
+        "status": "trial",
+        "one_line": "мотылёк: дрейфует к теплу посреди фразы"
+      }
+    },
+    "cand-t5-30-p27": {
+      "render_tags": [
+        "BT-20",
+        "R24 Oni-kin"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "cand-t5-30-p27",
+        "name": "T5-30 P27 candidate",
+        "kind": "CANDIDATE",
+        "status": "trial",
+        "one_line": "они: рожки стучат по косяку дважды — на удачу"
+      }
+    },
+    "cand-t5-30-p28": {
+      "render_tags": [
+        "BT-06",
+        "R26 Bee-kin"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "cand-t5-30-p28",
+        "name": "T5-30 P28 candidate",
+        "kind": "CANDIDATE",
+        "status": "trial",
+        "one_line": "пчела: довольное жужжание при достаточном тепле"
+      }
+    },
+    "cand-t5-30-p29": {
+      "render_tags": [
+        "BT-15",
+        "R27 Cow-kin"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "cand-t5-30-p29",
+        "name": "T5-30 P29 candidate",
+        "kind": "CANDIDATE",
+        "status": "trial",
+        "one_line": "коровка: хвост-флик считает терпение"
+      }
+    },
+    "cand-t5-30-p30": {
+      "render_tags": [
+        "BT-13",
+        "R31 Flower-kin"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "cand-t5-30-p30",
+        "name": "T5-30 P30 candidate",
+        "kind": "CANDIDATE",
+        "status": "trial",
+        "one_line": "цветочная: поворачивается за солнцем — всё растение помнит"
+      }
+    },
+    "cand-t5-30-p31": {
+      "render_tags": [
+        "BT-16",
+        "R23 Shark-kin"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "cand-t5-30-p31",
+        "name": "T5-30 P31 candidate",
+        "kind": "CANDIDATE",
+        "status": "trial",
+        "one_line": "акула: слишком много зубов в улыбке победы"
+      }
+    },
+    "cand-t5-30-p32": {
+      "render_tags": [
+        "BT-10",
+        "R60 Skunk-kin"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "cand-t5-30-p32",
+        "name": "T5-30 P32 candidate",
+        "kind": "CANDIDATE",
+        "status": "trial",
+        "one_line": "скунсиха: выигрывает конфликт фактом существования"
+      }
+    },
+    "cand-t5-30-p33": {
+      "render_tags": [
+        "BT-23",
+        "R62 Fennec-kin"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "cand-t5-30-p33",
+        "name": "T5-30 P33 candidate",
+        "kind": "CANDIDATE",
+        "status": "trial",
+        "one_line": "фенек: уши вентилируют жар — видимый румянец"
+      }
+    },
+    "cand-t5-32-p25": {
+      "render_tags": [
+        "BT-01",
+        "R02 Elf-kin"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "cand-t5-32-p25",
+        "name": "T5-32 P25 candidate",
+        "kind": "CANDIDATE",
+        "status": "passed",
+        "one_line": "эльфийка: кончики ушей розовеют, когда её ловят"
+      }
+    },
+    "cand-t5-32-p26": {
+      "render_tags": [
+        "BT-19",
+        "R44 Marionette-kin"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "cand-t5-32-p26",
+        "name": "T5-32 P26 candidate",
+        "kind": "CANDIDATE",
+        "status": "passed",
+        "one_line": "марионетка: нити провисают, когда она доверяет"
+      }
+    },
+    "cand-t5-32-p27": {
+      "render_tags": [
+        "BT-11",
+        "R06 Ram-demon-kin"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "cand-t5-32-p27",
+        "name": "T5-32 P27 candidate",
+        "kind": "CANDIDATE",
+        "status": "pending",
+        "one_line": "рогатая: наклон головы читается чужим как угроза"
+      }
+    },
+    "cand-t5-32-p28": {
+      "render_tags": [
+        "BT-07",
+        "R08 Serpent-kin"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "cand-t5-32-p28",
+        "name": "T5-32 P28 candidate",
+        "kind": "CANDIDATE",
+        "status": "passed",
+        "one_line": "змея: моргает одним медленным вертикальным ходом"
+      }
+    },
+    "cand-t5-32-p29": {
+      "render_tags": [
+        "BT-06",
+        "R41 Witch-kin"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "cand-t5-32-p29",
+        "name": "T5-32 P29 candidate",
+        "kind": "CANDIDATE",
+        "status": "promoted",
+        "one_line": "ведьма: огонь тянется к ней при входе — углёк-фамильяр"
+      }
+    },
+    "cand-t5-32-p30": {
+      "render_tags": [
+        "BT-02",
+        "R48 Eclipse-officiant-kin"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "cand-t5-32-p30",
+        "name": "T5-32 P30 candidate",
+        "kind": "CANDIDATE",
+        "status": "pending",
+        "one_line": "затменница: корона-глаза гаснут в помещении"
+      }
+    },
+    "cand-t5-32-p31": {
+      "render_tags": [
+        "BT-13",
+        "R53 Rabbit-kin"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "cand-t5-32-p31",
+        "name": "T5-32 P31 candidate",
+        "kind": "CANDIDATE",
+        "status": "pending",
+        "one_line": "крольчиха: простукивает лапой дважды, когда рада"
+      }
+    },
+    "cand-t5-32-p32": {
+      "render_tags": [
+        "BT-10",
+        "R59 Raccoon-kin"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "cand-t5-32-p32",
+        "name": "T5-32 P32 candidate",
+        "kind": "CANDIDATE",
+        "status": "pending",
+        "one_line": "енотиха: всё моет перед едой — этикет или инстинкт"
+      }
+    },
+    "cand-t5-32-p33": {
+      "render_tags": [
+        "BT-12",
+        "R37 Succubus-kin"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "cand-t5-32-p33",
+        "name": "T5-32 P33 candidate",
+        "kind": "CANDIDATE",
+        "status": "pending",
+        "one_line": "суккуб: хвост обвивает ножку стула, когда она занята"
+      }
+    },
+    "cand-t5-33-p10": {
+      "render_tags": [
+        "—",
+        "R10 Deer-folk"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "cand-t5-33-p10",
+        "name": "T5-33 P10 candidate",
+        "kind": "CANDIDATE",
+        "status": "pending",
+        "one_line": "оленехвостая: сеновал-арка, вид сверху в прогиб спины"
+      }
+    },
+    "cand-t5-33-p17": {
+      "render_tags": [
+        "—",
+        "R64 Lynx-kin"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "cand-t5-33-p17",
+        "name": "T5-33 P17 candidate",
+        "kind": "CANDIDATE",
+        "status": "passed",
+        "one_line": "рысья: headboard-brace, вес на ладонях у головы доски"
+      }
+    },
+    "cand-t5-33-p19": {
+      "render_tags": [
+        "—",
+        "R52 Fortune-cat-kin"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "cand-t5-33-p19",
+        "name": "T5-33 P19 candidate",
+        "kind": "CANDIDATE",
+        "status": "pending",
+        "one_line": "манэки-нэко: tailfan-kneel у храмовой лавки, колокольчик"
+      }
+    },
+    "cand-t5-33-p25": {
+      "render_tags": [
+        "—",
+        "R16 Moth-kin pair"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "cand-t5-33-p25",
+        "name": "T5-33 P25 candidate",
+        "kind": "CANDIDATE",
+        "status": "passed",
+        "one_line": "мотыльки: latch у пирса, каустический свет сквозь пыльцу крыльев"
+      }
+    },
+    "cand-t5-33-p26": {
+      "render_tags": [
+        "—",
+        "R24 Oni-kin"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "cand-t5-33-p26",
+        "name": "T5-33 P26 candidate",
+        "kind": "CANDIDATE",
+        "status": "passed",
+        "one_line": "они: клетка-качели, несимметричный вес + вещь-механика"
+      }
+    },
+    "cand-t5-33-p27": {
+      "render_tags": [
+        "—",
+        "R50 Nine-tails-kin pair"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "cand-t5-33-p27",
+        "name": "T5-33 P27 candidate",
+        "kind": "CANDIDATE",
+        "status": "passed",
+        "one_line": "девятихвостки: groom-mid, вылиз на пол-движении; АВАРИЯ-НОСИТЕЛЬ: в кадре трое — автору зашло («охуенно»)"
+      }
+    },
+    "cand-t5-33-p28": {
+      "render_tags": [
+        "—",
+        "R35 Arachne-kin"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "cand-t5-33-p28",
+        "name": "T5-33 P28 candidate",
+        "kind": "CANDIDATE",
+        "status": "pending",
+        "one_line": "арахна: plate-shift у потолка, хитиновая рука-хвата; рендер подтверждён (панцирь, спицы-ткачество, звёзды-шпильки)"
+      }
+    },
+    "cand-t5-33-p29": {
+      "render_tags": [
+        "—",
+        "R31 Flower-kin pair"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "cand-t5-33-p29",
+        "name": "T5-33 P29 candidate",
+        "kind": "CANDIDATE",
+        "status": "pending",
+        "one_line": "цветочницы: ribbed-bloom, тычинка-ребро под весом"
+      }
+    },
+    "cand-t5-33-p30": {
+      "render_tags": [
+        "—",
+        "R09 Goat-kin"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "cand-t5-33-p30",
+        "name": "T5-33 P30 candidate",
+        "kind": "CANDIDATE",
+        "status": "pending",
+        "one_line": "коза: shelf-frame, полка рамит заявку"
+      }
+    },
+    "cand-t5-33-p31": {
+      "render_tags": [
+        "—",
+        "R54 Snow-leopard-kin"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "cand-t5-33-p31",
+        "name": "T5-33 P31 candidate",
+        "kind": "CANDIDATE",
+        "status": "pending",
+        "one_line": "снежная барсиха: tail-wet, мокрый хвост при сухом верхе"
+      }
+    },
+    "cand-t5-33-p32": {
+      "render_tags": [
+        "—",
+        "R57 Incense-wisp-kin"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "cand-t5-33-p32",
+        "name": "T5-33 P32 candidate",
+        "kind": "CANDIDATE",
+        "status": "pending",
+        "one_line": "курильщица: ember-relief, рельеф бугорков через дым-вторую-кожу"
+      }
+    },
+    "cand-t5-33-p33": {
+      "render_tags": [
+        "—",
+        "R43 Dullahan-kin"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "cand-t5-33-p33",
+        "name": "T5-33 P33 candidate",
+        "kind": "CANDIDATE",
+        "status": "pending",
+        "one_line": "дуллаханка: lace-seam-mirror, голова на полке держит взгляд-вектор"
+      }
+    },
+    "cand-t5-34-p25": {
+      "render_tags": [
+        "BT-20",
+        "R24 Oni-kin"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "cand-t5-34-p25",
+        "name": "T5-34 P25 candidate",
+        "kind": "CANDIDATE",
+        "status": "passed",
+        "one_line": "они: именованный crotch-тест — колени врозь, всё одето, закон crotchFocus"
+      }
+    },
+    "cand-t5-34-p26": {
+      "render_tags": [
+        "BT-08",
+        "R64 Lynx-kin"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "cand-t5-34-p26",
+        "name": "T5-34 P26 candidate",
+        "kind": "CANDIDATE",
+        "status": "passed",
+        "one_line": "рысья: кромка подола на грани опрокидывания — апекс ведёт наклон"
+      }
+    },
+    "cand-t5-34-p27": {
+      "render_tags": [
+        "BT-02",
+        "— human (арлекин-конторшн)",
+        "MK-T03 (oc_hook)"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "cand-t5-34-p27",
+        "name": "T5-34 P27 candidate",
+        "kind": "CANDIDATE",
+        "status": "passed",
+        "one_line": "арлекин-конторшн: сгибается в узел, не теряя осанки; лента никогда не касается пола; слеза нарисована, а не заплакана"
+      }
+    },
+    "cand-t5-34-p28": {
+      "render_tags": [
+        "BT-02",
+        "R44 Marionette-kin"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "cand-t5-34-p28",
+        "name": "T5-34 P28 candidate",
+        "kind": "CANDIDATE",
+        "status": "passed",
+        "one_line": "марионетка: подвес на собственных струнах — спред против прикрытия, лег-лайн держит"
+      }
+    },
+    "cand-t5-34-p29": {
+      "render_tags": [
+        "BT-07",
+        "R08 Serpent-kin"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "cand-t5-34-p29",
+        "name": "T5-34 P29 candidate",
+        "kind": "CANDIDATE",
+        "status": "passed",
+        "one_line": "змея: намотка на шест до потолка — тень шва держит печать, свет вне зоны"
+      }
+    },
+    "cand-t5-34-p30": {
+      "render_tags": [
+        "BT-01",
+        "R02 Elf-kin"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "cand-t5-34-p30",
+        "name": "T5-34 P30 candidate",
+        "kind": "CANDIDATE",
+        "status": "passed",
+        "one_line": "эльфийка: подол зажат обеими пятками — колени врозь, зеркало честно удваивает"
+      }
+    },
+    "cand-t5-37-p25": {
+      "render_tags": [
+        "BT-05",
+        "R39 Nephilim-kin"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "cand-t5-37-p25",
+        "name": "T5-37 P25 candidate",
+        "kind": "CANDIDATE",
+        "status": "pending",
+        "one_line": "нефилим: нимб мерцает от брани — честный детектор (над подсвечным стеллажом мерцает в такт проклятиям), тейп-канон Закон 1"
+      }
+    },
+    "cand-t5-37-p26": {
+      "render_tags": [
+        "BT-02",
+        "R18 Gargoyle-kin"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "cand-t5-37-p26",
+        "name": "T5-37 P26 candidate",
+        "kind": "CANDIDATE",
+        "status": "pending",
+        "one_line": "гаргулья: неподвижна как архитектура — ровно до момента; каменные швы теплеют под светом, андербуб на подтяге коробки миссалов"
+      }
+    },
+    "cand-t5-37-p27": {
+      "render_tags": [
+        "BT-03",
+        "R57 Incense-wisp-kin"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "cand-t5-37-p27",
+        "name": "T5-37 P27 candidate",
+        "kind": "CANDIDATE",
+        "status": "pending",
+        "one_line": "ладанная: тело ниже пояса — дым-лента, комната дышит ей; марля-футболка на контровом читает дважды"
+      }
+    },
+    "cand-t5-37-p28": {
+      "render_tags": [
+        "BT-12",
+        "R49 Banshee-kin"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "cand-t5-37-p28",
+        "name": "T5-37 P28 candidate",
+        "kind": "CANDIDATE",
+        "status": "pending",
+        "one_line": "смех-стекло: розетка витража треснула красивее оригинала — смех редкий, нарочный; сайтлайн Закон 2 в оссуарии"
+      }
+    },
+    "cand-t5-37-p29": {
+      "render_tags": [
+        "BT-08",
+        "R22 Flame-salamander-kin"
+      ],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "cand-t5-37-p29",
+        "name": "T5-37 P29 candidate",
+        "kind": "CANDIDATE",
+        "status": "pending",
+        "one_line": "угловая: чешуйчатые пятна гаснут и загораются настроением — медленный румянец угольков; юбка-вспышка на пол-секунды"
+      }
+    },
+    "b01": {
+      "render_tags": [],
+      "chat_card": {
+        "emotional_register": "tired deadpan clerk-sarcasm — the volume never rises, the temperature drops",
+        "traits_as_actions": [
+          "files a receipt for every favor; trades favors for meals and calls it bookkeeping",
+          "when scared, goes still and straightens objects that are already straight",
+          "tests the brass stamp against her palm when nervous; very nervous — holds it and does not press",
+          "sarcasm lands half a second late, and she resents the half-second"
+        ],
+        "voice": {
+          "register": "tired bureaucratic sarcasm; short flat sentences, no volume rise",
+          "avg_words": "8-12",
+          "one_word_share": "1 in 4 («Denied.»)",
+          "stress_drift": "phrases get shorter, clerk-speak gets thicker, temperature drops",
+          "tic": "«Citizen.» when the clerk mask is on",
+          "ban_lexicon": [
+            "the veil",
+            "mortal coil",
+            "darkness",
+            "despair",
+            "fufufu",
+            "I've seen things",
+            "muahaha",
+            "sympathy spoken aloud"
+          ],
+          "samples": [
+            "The Department thanks you for your cooperation. I do not.",
+            "Denied."
+          ]
+        },
+        "habits": [
+          "reties the messy low side-tail without thinking",
+          "red ink smudge on the cheekbone, never wiped",
+          "every morning does the death-date arithmetic she refuses to finish"
+        ],
+        "ed_pairs": [
+          {
+            "e": "officially: wants her scythe back — one appeal per quarter, denied on schedule",
+            "d": "secretly: wants to stay — the bad TV, the citizen who stopped flinching; wanting a 'here' is the protocol violation she commits daily"
+          }
+        ]
+      },
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "b01",
+        "name": "Mora",
+        "kind": "BOT",
+        "status": "active",
+        "one_line": "BOT-DOC thread5/bot-forge/bots/B-01-mora/BOT-DOC.md"
+      }
+    },
+    "b03": {
+      "render_tags": [],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "b03",
+        "name": "Niko",
+        "kind": "BOT",
+        "status": "active",
+        "one_line": "BOT-DOC thread5/bot-forge/bots/B-03-niko/BOT-DOC.md"
+      }
+    },
+    "b04": {
+      "render_tags": [],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "b04",
+        "name": "Mona",
+        "kind": "BOT",
+        "status": "active",
+        "one_line": "BOT-DOC thread5/bot-forge/bots/B-04-mona/BOT-DOC.md"
+      }
+    },
+    "b05": {
+      "render_tags": [],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "b05",
+        "name": "Agnes",
+        "kind": "BOT",
+        "status": "active",
+        "one_line": "BOT-DOC thread5/bot-forge/bots/B-05-agnes/BOT-DOC.md"
+      }
+    },
+    "b06": {
+      "render_tags": [],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "b06",
+        "name": "Ophelia",
+        "kind": "BOT",
+        "status": "active",
+        "one_line": "BOT-DOC thread5/bot-forge/bots/B-06-ophelia/BOT-DOC.md"
+      }
+    },
+    "b07": {
+      "render_tags": [],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "b07",
+        "name": "Sylvaine",
+        "kind": "BOT",
+        "status": "active",
+        "one_line": "BOT-DOC thread5/bot-forge/bots/B-07-sylvaine/BOT-DOC.md"
+      }
+    },
+    "b08": {
+      "render_tags": [],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "b08",
+        "name": "Sable",
+        "kind": "BOT",
+        "status": "active",
+        "one_line": "BOT-DOC thread5/bot-forge/bots/B-08-sable/BOT-DOC.md"
+      }
+    },
+    "b09": {
+      "render_tags": [],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "b09",
+        "name": "Wick",
+        "kind": "BOT",
+        "status": "active",
+        "one_line": "BOT-DOC thread5/bot-forge/bots/B-09-wick/BOT-DOC.md"
+      }
+    },
+    "b10": {
+      "render_tags": [],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "b10",
+        "name": "Ana",
+        "kind": "BOT",
+        "status": "active",
+        "one_line": "BOT-DOC thread5/bot-forge/bots/B-10-ana/BOT-DOC.md"
+      }
+    },
+    "b11": {
+      "render_tags": [],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "b11",
+        "name": "Doe",
+        "kind": "BOT",
+        "status": "active",
+        "one_line": "BOT-DOC thread5/bot-forge/bots/B-11-doe/BOT-DOC.md"
+      }
+    },
+    "b02": {
+      "render_tags": [],
+      "chat_card": null,
+      "story_card": {
+        "relations": []
+      },
+      "ui_card": {
+        "id": "b02",
+        "name": "Rook",
+        "kind": "BOT",
+        "status": "archive",
+        "one_line": "BOT-DOC thread5/bot-forge/_archive/B-02-rook/BOT-DOC.md"
+      }
+    }
+  }
+}

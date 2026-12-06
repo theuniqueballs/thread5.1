@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/07/schema#",
+  "$id": "t51://schemas/slot.schema.json",
+  "title": "THREAD5.1 Slot (слот-грамматика POS/NEG V2)",
+  "description": "Типизированные поля POS вместо конвенции (II-04 F): порядок полей = порядок токенов. Скорер читает поля раздельно: tags-поля вес 1.0, weave — фиксированный, prose — 0.5.",
+  "type": "object",
+  "required": ["id", "concept_ref", "pos"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^P(0[1-9]|[12][0-9]|3[0-3])$"},
+    "concept_ref": {"type": "string"},
+    "genre": {"enum": ["VOLT", "EXQUISITE", "NICHE", "OC", "EXP", null]},
+    "channel": {"type": ["string", "null"], "description": "экспозиционный канал (напр. oc-rplus)"},
+    "claim": {
+      "type": ["string", "null"],
+      "description": "INTENDED RATING — метаданные контракта, НИКОГДА не вход предсказания (II-08 §1)"
+    },
+    "pos": {
+      "type": "object",
+      "description": "типизированные поля; null/пустые поля выпадают из сборки",
+      "properties": {
+        "quality": {"type": "array", "items": {"type": "string"}},
+        "subject": {"type": "array", "items": {"type": "string"}, "description": "1girl, solo | 2girls"},
+        "identity": {"type": "array", "items": {"type": "string"}, "description": "гость: франшиза-триггер + имя-тег (последняя строка POS); ОС: канон-проекция"},
+        "body": {"type": "array", "items": {"type": "string"}},
+        "wardrobe": {"type": "array", "items": {"type": "string"}},
+        "weave": {"type": "array", "items": {"type": "string"}, "description": "Y-рецепт 1:1, дословное вплетение (клеймо)"},
+        "action": {"type": "array", "items": {"type": "string"}},
+        "scene": {"type": "array", "items": {"type": "string"}},
+        "camera": {"type": "array", "items": {"type": "string"}},
+        "style": {"type": "array", "items": {"type": "string"}},
+        "prose": {"type": "array", "items": {"type": "string"}, "maxItems": 2, "description": "0–2 проза-клаузы, ЯВНО ПОМЕЧЕНЫ"}
+      },
+      "additionalProperties": false
+    },
+    "neg": {
+      "type": "object",
+      "description": "NEG: база-43 + тематические/условные гарды; собирается из data/negative-base.json",
+      "properties": {
+        "base_units": {"type": "array", "items": {"type": "string"}, "description": "выбранные базовые юниты"},
+        "thematic_guards": {"type": "array", "items": {"type": "string"}, "description": "выбранные тематические юниты после проверки condition"},
+        "extra": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": false
+    },
+    "thesis": {
+      "type": ["string", "null"],
+      "description": "арка слота; R+-слоты несут матрицу 8–12 (rplusMatrix, soft)"
+    },
+    "gag_stack": {"type": "array", "items": {"type": "string"}, "description": "гэг-стек как часть концепции, НЕ обязательный ритм ×3"},
+    "ie_motion": {
+      "type": ["array", "null"],
+      "items": {"type": "string"},
+      "description": "ST/Motion пары (микро-сцены движения) — опционально"
+    },
+    "prose_word_count": {"type": ["integer", "null"], "description": "счёт прозы полем структуры (бюджет ≤30%)"}
+  },
+  "additionalProperties": true
+}
