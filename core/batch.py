@@ -31,6 +31,7 @@ import json
 from datetime import date
 from pathlib import Path
 
+from . import ab
 from . import characters as cc
 from . import concepts as cn
 from . import lights as lt
@@ -117,6 +118,20 @@ def build(batch_id: str) -> dict:
         for s in contract["slots"]:
             gates["warn"] += [f"{s['id']} light: {w}"
                               for w in lt.slot_light_check(s, legal_props)]
+        # A+B СЛОЙ (NIGHT SHIFT 2.0, приоритет 4): реальные связи A×B и
+        # согласованность регулировки силы B — advisory-WARN (B обязана
+        # усиливать A, уровень — договор, не ярлык)
+        for s in contract["slots"]:
+            ap = s.get("ab_pair")
+            if not ap:
+                continue
+            cam_units = (s.get("pos") or {}).get("camera") or []
+            act_units = (s.get("pos") or {}).get("action") or []
+            gates["warn"] += [f"{s['id']} ab: {w}"
+                              for w in ab.pair_check(ap.get("a"), ap.get("b_pose"), cam_units)]
+            gates["warn"] += [f"{s['id']} ab: {w}"
+                              for w in ab.regulation_consistency(
+                                  ap.get("regulation", ""), act_units, cam_units)]
 
     # --- окно ротации (28 поз/89 палитр/Y последних 3 партий)
     window = vv.rotation_window(contract["rotation_window"]["batches"])

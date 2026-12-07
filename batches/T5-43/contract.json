@@ -1607,7 +1607,7 @@
    "ab_pair": {
     "a": "covering-hands",
     "b_pose": "PL153",
-    "regulation": "Balanced"
+    "regulation": "B-balanced"
    },
    "rating_evidence": {
     "signals": [
@@ -1696,7 +1696,7 @@
    "ab_pair": {
     "a": "fabric-traces",
     "b_pose": "PL551",
-    "regulation": "A-led"
+    "regulation": "B-subtle"
    },
    "rating_evidence": {
     "signals": [
@@ -1783,7 +1783,7 @@
    "ab_pair": {
     "a": "covering-hands",
     "b_pose": "PL311",
-    "regulation": "A-led"
+    "regulation": "B-subtle"
    },
    "rating_evidence": {
     "signals": [
@@ -1872,7 +1872,7 @@
    "ab_pair": {
     "a": "covering-hands",
     "b_pose": "PL439",
-    "regulation": "Balanced"
+    "regulation": "B-balanced"
    },
    "rating_evidence": {
     "signals": [
@@ -1956,7 +1956,7 @@
    "ab_pair": {
     "a": "fabric-traces",
     "b_pose": "PL554",
-    "regulation": "A-led"
+    "regulation": "B-subtle"
    },
    "rating_evidence": {
     "signals": [
@@ -2043,7 +2043,7 @@
    "ab_pair": {
     "a": "covering-hands",
     "b_pose": "PL369",
-    "regulation": "B-led"
+    "regulation": "B-dominant"
    },
    "rating_evidence": {
     "signals": [
@@ -2133,7 +2133,7 @@
    "ab_pair": {
     "a": "covering-hands",
     "b_pose": "PL71",
-    "regulation": "A-led"
+    "regulation": "B-subtle"
    },
    "rating_evidence": {
     "signals": [
@@ -2299,7 +2299,7 @@
    "ab_pair": {
     "a": "covering-hands",
     "b_pose": "PL455",
-    "regulation": "Balanced"
+    "regulation": "B-balanced"
    },
    "rating_evidence": {
     "signals": [
@@ -2385,7 +2385,7 @@
    "ab_pair": {
     "a": "covering-hands",
     "b_pose": "PL574",
-    "regulation": "Balanced"
+    "regulation": "B-balanced"
    },
    "rating_evidence": {
     "signals": [
@@ -2551,7 +2551,7 @@
    "ab_pair": {
     "a": "covering-hands",
     "b_pose": "PL552",
-    "regulation": "Balanced"
+    "regulation": "B-balanced"
    },
    "rating_evidence": {
     "signals": [
@@ -2640,7 +2640,7 @@
    "ab_pair": {
     "a": "covering-hands",
     "b_pose": "PL227",
-    "regulation": "A-led"
+    "regulation": "B-subtle"
    },
    "rating_evidence": {
     "signals": [
@@ -2729,7 +2729,7 @@
    "ab_pair": {
     "a": "covering-hands",
     "b_pose": "PL256",
-    "regulation": "B-led"
+    "regulation": "B-dominant"
    },
    "rating_evidence": {
     "signals": [
@@ -2816,7 +2816,7 @@
    "ab_pair": {
     "a": "covering-hands",
     "b_pose": "PL570",
-    "regulation": "Balanced"
+    "regulation": "B-balanced"
    },
    "rating_evidence": {
     "signals": [
@@ -2981,7 +2981,7 @@
    "ab_pair": {
     "a": "fabric-traces",
     "b_pose": "PL528",
-    "regulation": "A-led"
+    "regulation": "B-subtle"
    },
    "rating_evidence": {
     "signals": [
@@ -3068,7 +3068,7 @@
    "ab_pair": {
     "a": "covering-hands",
     "b_pose": "PL496",
-    "regulation": "A-led"
+    "regulation": "B-subtle"
    },
    "rating_evidence": {
     "signals": [
@@ -3156,7 +3156,7 @@
    "ab_pair": {
     "a": "covering-hands",
     "b_pose": "PL580",
-    "regulation": "A-led"
+    "regulation": "B-subtle"
    },
    "rating_evidence": {
     "signals": [
@@ -3244,7 +3244,7 @@
    "ab_pair": {
     "a": "covering-hands",
     "b_pose": "PL572",
-    "regulation": "A-led"
+    "regulation": "B-subtle"
    },
    "rating_evidence": {
     "signals": [
@@ -3337,7 +3337,7 @@
    "ab_pair": {
     "a": "fabric-traces",
     "b_pose": "PL517",
-    "regulation": "A-led"
+    "regulation": "B-subtle"
    },
    "rating_evidence": {
     "signals": [
@@ -3428,7 +3428,7 @@
    "ab_pair": {
     "a": "tar-hands",
     "b_pose": "PL502",
-    "regulation": "A-led"
+    "regulation": "B-subtle"
    },
    "rating_evidence": {
     "signals": [
@@ -3520,7 +3520,7 @@
    "ab_pair": {
     "a": "fabric-traces",
     "b_pose": "PL562",
-    "regulation": "Balanced"
+    "regulation": "B-balanced"
    },
    "rating_evidence": {
     "signals": [
@@ -3607,7 +3607,7 @@
    "ab_pair": {
     "a": "covering-hands",
     "b_pose": "PL248",
-    "regulation": "B-led"
+    "regulation": "B-dominant"
    },
    "rating_evidence": {
     "signals": [
@@ -3692,7 +3692,7 @@
    "ab_pair": {
     "a": "fabric-traces",
     "b_pose": "PL556",
-    "regulation": "A-led"
+    "regulation": "B-subtle"
    },
    "rating_evidence": {
     "signals": [
@@ -3779,7 +3779,7 @@
    "ab_pair": {
     "a": "tar-hands",
     "b_pose": "PL516",
-    "regulation": "A-led"
+    "regulation": "B-subtle"
    },
    "rating_evidence": {
     "signals": [
@@ -3868,7 +3868,7 @@
    "ab_pair": {
     "a": "tar-hands",
     "b_pose": "PL500",
-    "regulation": "Balanced"
+    "regulation": "B-balanced"
    },
    "rating_evidence": {
     "signals": [
@@ -3952,7 +3952,7 @@
    "ab_pair": {
     "a": "covering-hands",
     "b_pose": "PL460",
-    "regulation": "A-led"
+    "regulation": "B-subtle"
    },
    "rating_evidence": {
     "signals": [
@@ -4038,7 +4038,7 @@
    "ab_pair": {
     "a": "fabric-traces",
     "b_pose": "PL523",
-    "regulation": "A-led"
+    "regulation": "B-subtle"
    },
    "rating_evidence": {
     "signals": [
@@ -4125,7 +4125,7 @@
    "ab_pair": {
     "a": "fabric-traces",
     "b_pose": "PL575",
-    "regulation": "A-led"
+    "regulation": "B-subtle"
    },
    "rating_evidence": {
     "signals": [

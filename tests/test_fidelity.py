@@ -869,10 +869,50 @@ class TestABLayer(unittest.TestCase):
                                        ["rule of thirds, upper body shot"]), [])
 
     def test_regulation_levels(self):
-        self.assertEqual(ab.regulation_check("A-led"), [])
-        self.assertEqual(ab.regulation_check("Balanced"), [])
-        self.assertEqual(ab.regulation_check("B-led"), [])
+        """Канон NIGHT SHIFT 2.0: B-subtle / B-balanced / B-dominant — сила
+        B относительно A; старые имена (A-led/Balanced/B-led) — алиасы."""
+        for reg in ab.REGULATIONS:
+            self.assertEqual(ab.regulation_check(reg), [])
+        for alias, canonical in ab.REGULATION_ALIASES.items():
+            self.assertEqual(ab.regulation_check(alias), [])
+            self.assertEqual(ab.normalize_regulation(alias), canonical)
         self.assertTrue(ab.regulation_check("C-led"))
+        self.assertIsNone(ab.normalize_regulation("C-led"))
+
+    def test_regulation_specs_concrete(self):
+        """Уровни — понятная семантика композиции, не три случайных набора
+        тегов: у каждого уровня конкретные обязательства action/camera."""
+        for reg in ab.REGULATIONS:
+            spec = ab.REGULATION_SPECS[reg]
+            self.assertIn("name", spec)
+            self.assertIn("meaning", spec)
+            self.assertIn("action", spec)
+            self.assertIn("camera", spec)
+            self.assertIn("share", spec)
+        self.assertIn("треть", ab.REGULATION_SPECS["B-subtle"]["share"])
+        self.assertIn("половина", ab.REGULATION_SPECS["B-balanced"]["share"])
+        self.assertIn("две трети", ab.REGULATION_SPECS["B-dominant"]["share"])
+
+    def test_regulation_consistency(self):
+        """Уровень — договор: B-subtle против крупной геометрии и
+        B-dominant против макро-камеры — замечание композитору."""
+        problems = ab.regulation_consistency(
+            "B-subtle",
+            ["straddle settle over the bench, spine arched"],
+            ["upper body shot, waist up"])
+        self.assertTrue(any("B-subtle" in p and "крупную геометрию" in p
+                             for p in problems))
+        problems = ab.regulation_consistency(
+            "B-dominant", ["stride vault off the rail"],
+            ["portrait, head and shoulders, face filling the frame"])
+        self.assertTrue(any("B-dominant" in p and "макро" in p for p in problems))
+        # согласованные пары — чисто; старое имя — тоже понимается
+        self.assertEqual(ab.regulation_consistency(
+            "B-balanced", ["one arm holding the wrap at the chest"],
+            ["upper body shot"]), [])
+        self.assertEqual(ab.regulation_consistency(
+            "A-led", ["arms crossed, holding the sash"],
+            ["upper body shot"]), [])
 
     def test_support_hint_advisory_only(self):
         """Слой — advisory: поддержка камеры/взгляка/мимики — подсказка
