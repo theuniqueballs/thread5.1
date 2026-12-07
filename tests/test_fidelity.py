@@ -923,6 +923,65 @@ class TestABLayer(unittest.TestCase):
         self.assertEqual(ab.support_hint("no-such"), "")
 
 
+# ================================================== EXPORT V2 → UI (NIGHT SHIFT 2.0)
+class TestExportV2UI(unittest.TestCase):
+    """Мост V2 → legacy-прилавок: метки таксономии не теряются при экспорте
+    (жанры VOLT/NICHE/EXQUISITE/OC/EXP, рейтинги, поза/палитра/⚗)."""
+
+    @staticmethod
+    def _bridge(batch: str):
+        import tools.export_v2_ui as ex
+        return ex, *ex.build_bridge(batch)
+
+    def test_t5_43_taxonomy_preserved(self):
+        """Все 5 категорий жанров и точный спред рейтингов (28 R+ / 5 PG-13)
+        доезжают из контракта в мост без потерь и смешения с целевым стилем."""
+        _ex, text, expected = self._bridge("T5-43")
+        from collections import Counter
+        genres = Counter(e["genre"] for e in expected["slots"])
+        ratings = Counter(e["rating"] for e in expected["slots"])
+        self.assertEqual(dict(genres),
+                         {"VOLT": 15, "NICHE": 4, "EXQUISITE": 2, "OC": 3, "EXP": 9})
+        self.assertEqual(dict(ratings), {"R+": 28, "PG-13": 5})
+        self.assertEqual(_ex.self_check(text), [])
+
+    def test_t5_43_pose_palette_markers(self):
+        """Поза PL-id и палитра каждого слота — в метe от концептов (источник
+        истины), EXP-слоты несут ⚗; парсер прилавка это читает (мета V1)."""
+        ex, text, expected = self._bridge("T5-43")
+        con = json.loads((cb.BATCHES / "T5-43" / "contract.json")
+                         .read_text(encoding="utf-8"))
+        by_concept = {c["id"]: c for c in con["concepts"]}
+        for e in expected["slots"]:
+            rec = (by_concept[e["id"]].get("recipe") or {})
+            self.assertEqual(e["pose"], rec.get("pose_ref"),
+                             f"{e['id']}: поза моста ≠ рецепту концепта")
+            self.assertEqual(e["palette"], by_concept[e["id"]].get("palette_id"),
+                             f"{e['id']}: палитра моста ≠ концепту")
+            self.assertEqual(e["experimental"], e["genre"] == "EXP",
+                             f"{e['id']}: ⚗ только у EXP")
+        exp_headers = ex.SLOT_HEADER_RE.findall(text)
+        marked = sum(1 for h in exp_headers if h[3].strip())
+        self.assertEqual(marked, 9, "⚗-метка не у всех 9 EXP")
+
+    def test_display_name_normalized(self):
+        """Вложенные скобки и «·» из character_name не ломают мету
+        (мета делится по «·»: «Nier (OC CANON)» → «Nier», «новая-01 · …»
+        → одна часть с «—»)."""
+        from tools.export_v2_ui import _display_name
+        self.assertEqual(_display_name("Nier (OC CANON)"), "Nier")
+        self.assertEqual(_display_name("новая-01 · пилот батисферы"),
+                         "новая-01 — пилот батисферы")
+
+    def test_t5_42_beta_bridge_still_builds(self):
+        """Замороженная партия (T5-42-beta) экспортируется расширенным
+        мостом без правки контракта: мета дополнена, формат валиден."""
+        ex, text, expected = self._bridge("T5-42-beta")
+        self.assertEqual(ex.self_check(text), [])
+        self.assertTrue(all(e["pose"] is None or e["pose"].startswith("PL")
+                            for e in expected["slots"]))
+
+
 # ================================================== T5-43 RELEASE (NIGHT SHIFT 2.0)
 class TestT543Release(unittest.TestCase):
     """Подтверждение OC-тройки автором (2026-12-07): гейт снят, статус

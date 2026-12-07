@@ -47,8 +47,13 @@ if [ -d "$SNAP/quiz" ] && [ ! -d "$RUNTIME/quiz" ]; then
 fi
 
 # --- 2. V2-мост + паритет -------------------------------------------------
-python3 "$ROOT/tools/export_v2_ui.py"
-bun "$ROOT/tools/verify_bridge.ts"
+# NIGHT SHIFT 2.0 (2026-12-07): мост параметризован и несёт полную мету
+# таксономии прилавка (жанр/рейтинг/поза/Y/палитра/⚗); экспорт и паритет —
+# для обеих партий V2 (замороженная T5-42-beta + релизная T5-43).
+for BATCH in T5-42-beta T5-43; do
+  python3 "$ROOT/tools/export_v2_ui.py" "$BATCH"
+  bun "$ROOT/tools/verify_bridge.ts" "$BATCH"
+done
 
 # --- 3. зависимости старого приложения ------------------------------------
 cd "$SNAP"

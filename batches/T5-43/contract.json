@@ -1458,7 +1458,7 @@
   {
    "id": "P01",
    "concept_ref": "P01",
-   "genre": "VOLT",
+   "genre": "NICHE",
    "channel": "oc-rplus",
    "claim": "PG-13",
    "code_name": "gauge-pilot",
@@ -2061,7 +2061,7 @@
   {
    "id": "P08",
    "concept_ref": "P08",
-   "genre": "VOLT",
+   "genre": "EXQUISITE",
    "channel": "oc-rplus",
    "claim": "R+",
    "code_name": "coral-bride",
@@ -2150,7 +2150,7 @@
   {
    "id": "P09",
    "concept_ref": "P09",
-   "genre": "VOLT",
+   "genre": "NICHE",
    "channel": "oc-rplus",
    "claim": "PG-13",
    "code_name": "valve-engineer",
@@ -2403,7 +2403,7 @@
   {
    "id": "P12",
    "concept_ref": "P12",
-   "genre": "VOLT",
+   "genre": "NICHE",
    "channel": "oc-rplus",
    "claim": "PG-13",
    "code_name": "shark-sprint",
@@ -2569,7 +2569,7 @@
   {
    "id": "P14",
    "concept_ref": "P14",
-   "genre": "VOLT",
+   "genre": "EXQUISITE",
    "channel": "oc-rplus",
    "claim": "R+",
    "code_name": "glow-freckles",
@@ -2834,7 +2834,7 @@
   {
    "id": "P17",
    "concept_ref": "P17",
-   "genre": "VOLT",
+   "genre": "NICHE",
    "channel": "oc-rplus",
    "claim": "PG-13",
    "code_name": "sonar-listener",
@@ -3262,7 +3262,7 @@
   {
    "id": "P22",
    "concept_ref": "P22",
-   "genre": "VOLT",
+   "genre": "OC",
    "channel": "oc-rplus",
    "claim": "R+",
    "code_name": "ribbon-offer",
@@ -3352,7 +3352,7 @@
   {
    "id": "P23",
    "concept_ref": "P23",
-   "genre": "VOLT",
+   "genre": "OC",
    "channel": "oc-rplus",
    "claim": "R+",
    "code_name": "tar-hands",
@@ -3443,7 +3443,7 @@
   {
    "id": "P24",
    "concept_ref": "P24",
-   "genre": "VOLT",
+   "genre": "OC",
    "channel": "oc-rplus",
    "claim": "R+",
    "code_name": "potion-flush",
@@ -3536,7 +3536,7 @@
   {
    "id": "P25",
    "concept_ref": "P25",
-   "genre": "VOLT",
+   "genre": "EXP",
    "channel": "oc-rplus",
    "claim": "R+",
    "code_name": "ab-corridor",
@@ -3623,7 +3623,7 @@
   {
    "id": "P26",
    "concept_ref": "P26",
-   "genre": "VOLT",
+   "genre": "EXP",
    "channel": "oc-rplus",
    "claim": "R+",
    "code_name": "ab-regulation",
@@ -3710,7 +3710,7 @@
   {
    "id": "P27",
    "concept_ref": "P27",
-   "genre": "VOLT",
+   "genre": "EXP",
    "channel": "oc-rplus",
    "claim": "R+",
    "code_name": "tar-marks",
@@ -3797,7 +3797,7 @@
   {
    "id": "P28",
    "concept_ref": "P28",
-   "genre": "VOLT",
+   "genre": "EXP",
    "channel": "oc-rplus",
    "claim": "R+",
    "code_name": "hands-many",
@@ -3884,7 +3884,7 @@
   {
    "id": "P29",
    "concept_ref": "P29",
-   "genre": "VOLT",
+   "genre": "EXP",
    "channel": "oc-rplus",
    "claim": "R+",
    "code_name": "cover-compare",
@@ -3969,7 +3969,7 @@
   {
    "id": "P30",
    "concept_ref": "P30",
-   "genre": "VOLT",
+   "genre": "EXP",
    "channel": "oc-rplus",
    "claim": "R+",
    "code_name": "x-boundary",
@@ -4055,7 +4055,7 @@
   {
    "id": "P31",
    "concept_ref": "P31",
-   "genre": "VOLT",
+   "genre": "EXP",
    "channel": "oc-rplus",
    "claim": "R+",
    "code_name": "gaze-vector",
@@ -4143,7 +4143,7 @@
   {
    "id": "P32",
    "concept_ref": "P32",
-   "genre": "VOLT",
+   "genre": "EXP",
    "channel": "oc-rplus",
    "claim": "PG-13",
    "code_name": "d6-sprawl",
@@ -4221,7 +4221,7 @@
   {
    "id": "P33",
    "concept_ref": "P33",
-   "genre": "VOLT",
+   "genre": "EXP",
    "channel": "oc-rplus",
    "claim": "R+",
    "code_name": "porcelain-light",

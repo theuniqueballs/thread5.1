@@ -1,20 +1,32 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""tools/export_v2_ui.py — мост V2 → legacy-прилавок (THREAD5.1, 2026-12-06).
+"""tools/export_v2_ui.py — мост V2 → legacy-прилавок (THREAD5.1, 2026-12-06;
+расширен NIGHT SHIFT 2.0 2026-12-07: параметризация партии + полная мета).
 
-Читает batches/T5-42-beta/contract.json и собирает POS/NEG ЧЕРЕЗ ядро V2
+Читает batches/<ID>/contract.json и собирает POS/NEG ЧЕРЕЗ ядро V2
 (core.prompt.assemble_pos / assemble_neg — тот же код, что собирает партию),
-а пишет legacy-файл .runtime-ui/batches/T5-42-beta.md, который понимает
-старый парсер прилавка (thread5/src/lib/t5/parse.ts, формат эпохи T5-41).
+а пишет legacy-файл .runtime-ui/batches/<ID>.md, который понимает старый
+парсер прилавка (thread5/src/lib/t5/parse.ts, формат эпохи T5-41).
 
-Правила моста (заказ THREAD5.1 «вернуть копировалку»):
+Запуск: python3 tools/export_v2_ui.py [batch_id]   (по умолчанию T5-42-beta)
+
+Правила моста (заказ THREAD5.1 «вернуть копировалку» + NIGHT SHIFT 2.0
+«UI снова показывает NICHE, EXQUISITE, VOLT, OC, EXP и все рейтинги»):
   - POS/NEG — плоская однострочная форма (клипборд-канон прилавка:
     перенос-обёртка склеивается пробелом, урок копировалки T5-31);
   - в файле ТОЛЬКО заголовки слотов и POS/NEG: THESIS, гэг-стек,
     advisory, «Носители концепции», gate-report и прочая служебная
     метаинформация НИКОГДА не попадают в буфер обмена;
+  - ЗАГОЛОВОК несёт полную legacy-мету: жанр (VOLT/NICHE/EXQUISITE/OC/EXP —
+    таксономия V1, восстановлена в контрактах) · персонаж · заявленный
+    рейтинг · поза PL-id · Y-карта (если есть) · палитра P###_NAME;
+    EXP-слоты несут ⚗ после скобки — прилавок показывает значок эксперимента;
   - у каждого слота правильные ID, персонаж, жанр и заявленный
-    рейтинг — прямо из контракта;
+    рейтинг — прямо из контракта; ratings (R+/R/PG-13/X) без смешения
+    с целевым стилем партии;
+  - Channel/Corridor/Y-card-строки тела НЕ пишутся (правило копировалки:
+    между заголовком и POS/NEG ничего нет); коридор A+B виден в
+    ab-pairs.md партии;
   - экспорт повторяем: перезапуск атомарно перезаписывает мост,
     исходники V2 и исторический снимок thread5/ не трогает.
 """
@@ -30,14 +42,13 @@ sys.path.insert(0, str(ROOT))
 
 from core import prompt as pp  # noqa: E402
 
-BATCH_ID = "T5-42-beta"
-CONTRACT = ROOT / "batches" / BATCH_ID / "contract.json"
+BATCHES = ROOT / "batches"
 RUNTIME = ROOT / ".runtime-ui"
-OUT = RUNTIME / "batches" / f"{BATCH_ID}.md"
-# эталон сборки для tools/verify_bridge.ts (скрытый — в полки прилавка не попадает)
-EXPECTED = RUNTIME / "batches" / ".t5-42-beta.expected.json"
+# жанры таксономии V1, которые прилавок показывает бейджами (parse.ts GENRE_RE)
+LEGACY_GENRES = {"VOLT", "NICHE", "EXQUISITE", "OC", "EXP"}
+LEGACY_RATINGS = {"PG-13", "R", "R+", "X", "XXX"}
 
-SLOT_HEADER_RE = re.compile(r"^P(\d{2})\s*[—–-]\s*(\S[^(]*?)\s*\((.+)\)\s*$", re.M)
+SLOT_HEADER_RE = re.compile(r"^P(\d{2})\s*[—–-]\s*(\S[^(]*?)\s*\((.+)\)\s*(⚗?)\s*$", re.M)
 # служебные поля, которым в мосте не место (страховка: парсер бы их съел в POS)
 FORBIDDEN_MARKERS = ("THESIS", "Гэг-стек", "Носители концепции", "advisory",
                      "GATE REPORT", "гипотеза", "HYPOthes")
@@ -48,31 +59,52 @@ def flat_neg(neg_text: str) -> str:
     return re.sub(r"\s*\n\s*", " ", neg_text).strip()
 
 
-def build_bridge() -> tuple[str, dict]:
-    contract = json.loads(CONTRACT.read_text(encoding="utf-8"))
+def _display_name(character_name: str | None) -> str:
+    """Имя для меты: без вложенных скобок и без «·» (мета делится по «·»).
+    «Nier (OC CANON)» → «Nier»; «новая-01 · пилот батисферы» →
+    «новая-01 — пилот батисферы» (одна часть меты, целиком видна в UI)."""
+    name = (character_name or "?").split(" (")[0].strip()
+    return name.replace(" · ", " — ") or "?"
+
+
+def build_bridge(batch_id: str) -> tuple[str, dict]:
+    contract = json.loads(
+        (BATCHES / batch_id / "contract.json").read_text(encoding="utf-8"))
     slots = contract["slots"]
+    by_concept = {c["id"]: c for c in contract["concepts"]}
     assert len(slots) == 33, f"слотов {len(slots)} — мост не строится (нужно 33)"
 
     lines = [
-        f"# THREAD 5 — Batch {BATCH_ID} «{contract['title']}» — БАТЧ "
+        f"# THREAD 5 — Batch {batch_id} «{contract['title']}» — БАТЧ "
         f"(V2 bridge · ядро {contract['core_version']} · MODE {contract['mode']} · "
         f"стиль {contract['target_style']})",
         "",
         f"V2-партия «{contract['theme']['name']}» — экспорт ядра V2 Beta в "
         "legacy-формат прилавка: 33 слота = 21 MAIN + 3 OC CANON + 9 EXP. "
         "POS/NEG собраны из типизированных полей контракта "
-        "(core.prompt.assemble_pos / assemble_neg) в однострочной форме буфера.",
+        "(core.prompt.assemble_pos / assemble_neg) в однострочной форме буфера. "
+        "Мета слота: жанр · персонаж · рейтинг · поза PL · Y-карта · палитра.",
         "",
     ]
-    expected = {"slug": BATCH_ID, "theme": contract["title"], "slots": []}
+    expected: dict = {"slug": batch_id, "theme": contract["title"], "slots": []}
     for s in slots:
+        c = by_concept.get(s["id"]) or {}
+        rec = c.get("recipe") or {}
         pos = pp.pos_text_flat(pp.assemble_pos(s["pos"]))
         neg = flat_neg(pp.assemble_neg(s["neg"],
                                       claimed_subjects=s.get("claimed_subjects")))
         assert pos.strip() and neg.strip(), f"{s['id']}: пустой POS/NEG — мост не строится"
+        # мета: жанр · имя · claim · поза · Y · палитра (как в заголовках V1)
+        meta_parts = [s["genre"], _display_name(s.get("character_name")), s["claim"]]
+        if rec.get("pose_ref"):
+            meta_parts.append(rec["pose_ref"])
+        if rec.get("y_card"):
+            meta_parts.append(str(rec["y_card"]))
+        if c.get("palette_id"):
+            meta_parts.append(c["palette_id"])
+        experimental = " ⚗" if s["genre"] == "EXP" else ""
         lines += [
-            f"{s['id']} — {s['code_name']} "
-            f"({s['genre']} · {s['character_name']} · {s['claim']})",
+            f"{s['id']} — {s['code_name']} ({' · '.join(meta_parts)}){experimental}",
             "POS:",
             pos,
             "NEG:",
@@ -81,7 +113,12 @@ def build_bridge() -> tuple[str, dict]:
         ]
         expected["slots"].append({
             "id": s["id"], "genre": s["genre"], "rating": s["claim"],
-            "character": s["character_name"], "code_name": s["code_name"],
+            "character": _display_name(s.get("character_name")),
+            "code_name": s["code_name"],
+            "pose": rec.get("pose_ref"),
+            "y_card": rec.get("y_card"),
+            "palette": c.get("palette_id"),
+            "experimental": s["genre"] == "EXP",
             "pos_flat": re.sub(r"\s+", " ", pos).strip(),
             "neg_flat": re.sub(r"\s+", " ", neg).strip(),
         })
@@ -106,27 +143,49 @@ def self_check(text: str) -> list[str]:
     blocks = re.findall(r"^POS:\n(.+)\nNEG:\n(.+)$", text, re.M)
     if len(blocks) != 33:
         problems.append(f"POS/NEG-пар {len(blocks)} (нужно 33)")
+    # таксономия жанров и рейтинги прилавка в метах
+    metas = [h[2].split("·") for h in headers]
+    genres = {m[0].strip() for m in metas if m}
+    bad_genres = {g for g in genres if g not in LEGACY_GENRES}
+    if bad_genres:
+        problems.append(f"жанры вне таксономии прилавка: {sorted(bad_genres)}")
+    ratings = {m[2].strip() for m in metas if len(m) > 2}
+    bad_ratings = {r for r in ratings if r not in LEGACY_RATINGS}
+    if bad_ratings:
+        problems.append(f"рейтинги вне алфавита прилавка: {sorted(bad_ratings)}")
     return problems
 
 
 def main() -> int:
-    text, expected = build_bridge()
+    batch_id = sys.argv[1] if len(sys.argv) > 1 else "T5-42-beta"
+    if not (BATCHES / batch_id / "contract.json").exists():
+        print(f"FAIL: партии {batch_id} нет в batches/")
+        return 1
+    text, expected = build_bridge(batch_id)
     problems = self_check(text)
     if problems:
         for p in problems:
             print("FAIL:", p)
         return 1
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    tmp = OUT.with_suffix(".md.tmp")
+    out_dir = RUNTIME / "batches"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out = out_dir / f"{batch_id}.md"
+    tmp = out.with_suffix(".md.tmp")
     tmp.write_text(text, encoding="utf-8", newline="\n")
-    tmp.replace(OUT)  # атомарно: читатель никогда не видит половину файла
+    tmp.replace(out)  # атомарно: читатель никогда не видит половину файла
     # эталон для tools/verify_bridge.ts (парсер прилавка ↔ сборка V2)
-    EXPECTED.write_text(json.dumps(expected, ensure_ascii=False, indent=1) + "\n",
-                         encoding="utf-8", newline="\n")
+    expected_path = out_dir / f".{batch_id}.expected.json"
+    expected_path.write_text(
+        json.dumps(expected, ensure_ascii=False, indent=1) + "\n",
+        encoding="utf-8", newline="\n")
     ratings: dict[str, int] = {}
     for e in expected["slots"]:
         ratings[e["rating"]] = ratings.get(e["rating"], 0) + 1
-    print(f"мост: {OUT.relative_to(ROOT)} · слотов 33 · рейтинги {ratings}")
+    genres: dict[str, int] = {}
+    for e in expected["slots"]:
+        genres[e["genre"]] = genres.get(e["genre"], 0) + 1
+    print(f"мост: {out.relative_to(ROOT)} · слотов 33 · жанры {genres} · "
+          f"рейтинги {ratings}")
     print("POS/NEG = сборка V2 (assemble_pos/assemble_neg), однострочная форма буфера")
     return 0
 
