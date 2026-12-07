@@ -1,11 +1,11 @@
 # GATE REPORT — T5-43 (V2 diet, II-08 §3.4)
 
-СТАТУС: **DRAFT — AWAITING OC APPROVAL**
+СТАТУС: **FINAL — OC TRIO CONFIRMED (Nier/Liebe/Zia), NIGHT SHIFT 2.0 2026-12-07**
 
-FAIL: **1** · WARN: **0** (бюджет 60; полный список — здесь, цензуры нет)
+FAIL: **0** · WARN: **0** (бюджет 60; полный список — здесь, цензуры нет)
 
 ## FAIL (HARD)
-- policy: тройка OC CANON не подтверждена автором (author_directive): молчание автора → ПРЕДЛОЖИТЬ три кандидатуры (policy.propose_oc_trio), не заполнять молча
+- пусто
 
 ## WARN (SOFT, гипотезы до вердикт-статистики)
 - пусто

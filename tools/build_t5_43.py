@@ -1306,6 +1306,23 @@ Y-карт — не задеты (проверено конвейером и б�
 
 
 def main() -> None:
+    # ГАРД РЕЛИЗА (NIGHT SHIFT 2.0, 2026-12-07): тройка OC CANON подтверждена
+    # автором (author_directive на P22–P24), контракт переведён в ручное
+    # сопровождение релиза. Повторный запуск генератора ПЕРЕЗАПИСАЛ бы
+    # подтверждение, правки POS и статус FINAL старым DRAFT-контрактом.
+    # Новый прогон — только по прямому приказу автора (снести гард осознанно).
+    _existing = BDIR / "contract.json"
+    if _existing.exists():
+        _live = json.loads(_existing.read_text(encoding="utf-8"))
+        if any(c.get("author_directive") for c in _live.get("concepts", [])
+               if c.get("class") == "OC_CANON"):
+            raise SystemExit(
+                "ОТКАЗ: batches/T5-43/contract.json уже подтверждён автором "
+                "(author_directive на OC-тройке) и сопровождается вручную. "
+                "Генератор DRAFT больше не источник истины — повторная "
+                "генерация сотрёт подтверждение и правки релиза. "
+                "Если автор приказал пересобрать с нуля — удали гард в "
+                "tools/build_t5_43.py main() сознательно.")
     assert len(concepts) == 33, f"концептов {len(concepts)}"
     assert len(slots) == 33, f"слотов {len(slots)}"
     cls = [c["class"] for c in concepts]

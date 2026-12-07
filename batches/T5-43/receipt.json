@@ -1,9 +1,9 @@
 {
   "batch": "T5-43",
-  "date": "2026-12-06",
-  "fail": 1,
+  "date": "2026-12-07",
+  "fail": 0,
   "warn": 0,
-  "sha256": "008ef51732aa8baa",
-  "verdict": "FAIL",
-  "authoring_status": "DRAFT — AWAITING OC APPROVAL"
+  "sha256": "f289f9c87439c093",
+  "verdict": "PASS",
+  "authoring_status": "FINAL — OC TRIO CONFIRMED (Nier/Liebe/Zia), NIGHT SHIFT 2.0 2026-12-07"
 }

@@ -197,8 +197,14 @@ def render_batch_md(con: dict, gates: dict) -> str:
         "",
     ]
     if con.get("authoring_status"):
-        lines += [f"СТАТУС: **{con['authoring_status']}** — окончательного PASS нет,"
-                  " партия ждёт решения автора", ""]
+        # хвост статуса — от статуса, не константа: подтверждённая партия
+        # (FINAL/PASS) выпущена, DRAFT — ждёт автора (T5-43, NIGHT SHIFT 2.0
+        # 2026-12-07: раньше «ждёт автора» печатался и для выпущенной)
+        released = "FINAL" in con["authoring_status"].upper() or "PASS" in con["authoring_status"].upper()
+        tail = ("— партия выпущена; фактический тир неизвестен до вердикта автора"
+                if released else
+                "— окончательного PASS нет, партия ждёт решения автора")
+        lines += [f"СТАТУС: **{con['authoring_status']}** {tail}", ""]
     lines += [
         f"V2 BETA · ядро: {con['core_version']} · MODE: **{con['mode']}** · "
         f"стиль: **{con.get('target_style', '—')}** · стандарт 33 = 21 MAIN + "

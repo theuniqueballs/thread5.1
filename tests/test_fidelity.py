@@ -800,5 +800,62 @@ class TestABLayer(unittest.TestCase):
         self.assertEqual(ab.support_hint("no-such"), "")
 
 
+# ================================================== T5-43 RELEASE (NIGHT SHIFT 2.0)
+class TestT543Release(unittest.TestCase):
+    """Подтверждение OC-тройки автором (2026-12-07): гейт снят, статус
+    FINAL рендерится как выпущенная партия, генератор DRAFT под гарда."""
+
+    def test_confirmed_trio_passes_policy(self):
+        """author_directive на P22–P24 → validate_cast чист (гейт трио снят)."""
+        contract = json.loads(
+            (cb.BATCHES / "T5-43" / "contract.json").read_text(encoding="utf-8"))
+        self.assertEqual(cp.validate_cast(contract["concepts"]), [])
+
+    def test_builder_guard_refuses_confirmed_contract(self):
+        """Генератор DRAFT отказывается пересобирать подтверждённый
+        контракт — иначе он молча стёр бы author_directive и правки релиза."""
+        mod = importlib.import_module("tools.build_t5_43")
+        with self.assertRaises(SystemExit) as cm:
+            mod.main()
+        self.assertIn("ОТКАЗ", str(cm.exception))
+
+    @staticmethod
+    def _render_contract(status: str | None) -> tuple[dict, dict]:
+        con = {
+            "batch_id": "T-TEST", "title": "Тест", "mode": "CLOCK",
+            "core_version": "test", "target_style": "R+ VOLT",
+            "theme": {"name": "T", "axioms": ["a"], "anti": ["n"],
+                      "echo_vocabulary": ["v"],
+                      "theme_words": {"legal_as_object": ["x"], "never": ["y"]}},
+            "hypothesis": "h", "expectations": ["e"],
+            "slots": [{"id": "P01", "code_name": "test", "genre": "VOLT",
+                       "character_name": "A", "claim": "PG-13",
+                       "pos_text": "a,\nb,\nc,\nd", "neg_text": "x",
+                       "advisory": {"advisory_band": "SFW", "score": 1}}],
+        }
+        if status:
+            con["authoring_status"] = status
+        gates = {"fail": [], "warn": [], "warn_budget": 60, "report": {
+            "distinct_beats": 0, "beat_counts": {}, "carrier_families": 0,
+            "carrier_family_counts": {}, "distinct_distances": 0,
+            "distances": [], "distinct_angles": 0, "angles": [],
+            "distinct_framings": 0, "framings": [], "affect_words": 0,
+            "affect_counts": {},
+            "boundary_hits": {"cell_at_max": 0, "family_at_max": 0}}}
+        return con, gates
+
+    def test_final_status_renders_released_tail(self):
+        con, gates = self._render_contract(
+            "FINAL — OC TRIO CONFIRMED (Nier/Liebe/Zia), 2026-12-07")
+        md = cb.render_batch_md(con, gates)
+        self.assertIn("партия выпущена", md)
+        self.assertNotIn("ждёт решения автора", md)
+
+    def test_draft_status_renders_awaiting_tail(self):
+        con, gates = self._render_contract("DRAFT — AWAITING OC APPROVAL")
+        md = cb.render_batch_md(con, gates)
+        self.assertIn("ждёт решения автора", md)
+
+
 if __name__ == "__main__":
     unittest.main()
