@@ -54,6 +54,23 @@ async function main(): Promise<number> {
   if (batch.theme !== expected.theme) push(`тема = ${batch.theme} ≠ ${expected.theme}`);
   if (batch.slots.length !== 33) push(`слотов ${batch.slots.length} (нужно 33)`);
 
+  // порядок секций (авторский post-flight T5-43 §5.1, 2026-12-07):
+  // акты прилавка = OC CANON (3) → MAIN (21) → EXP-ОВЕРЛЕЙ (9)
+  const acts = (batch as unknown as { acts?: { title: string; slots: unknown[] }[] }).acts ?? [];
+  const actTitle = (t: string) => t.split(' (')[0].trim();
+  const wantActs = ['OC CANON', 'MAIN', 'EXP-ОВЕРЛЕЙ'];
+  const wantCounts = [3, 21, 9];
+  if (acts.length < 3) {
+    push(`актов ${acts.length} (нужно 3 секции: ${wantActs.join(' → ')})`);
+  } else {
+    acts.slice(0, 3).forEach((a, i) => {
+      if (actTitle(a.title) !== wantActs[i]) push(`акт ${i}: «${a.title}» ≠ «${wantActs[i]}»`);
+      if (a.slots.length !== wantCounts[i]) push(`акт «${a.title}»: ${a.slots.length} слотов, нужно ${wantCounts[i]}`);
+    });
+    const firstThree = batch.slots.slice(0, 3);
+    if (!firstThree.every((s) => s.genre === 'OC')) push('первые три слота копировалки не OC CANON (§5.1)');
+  }
+
   const byId = new Map(batch.slots.map((s) => [s.id, s]));
   for (const e of expected.slots) {
     const ui = byId.get(e.id);

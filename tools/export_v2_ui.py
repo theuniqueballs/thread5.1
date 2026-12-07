@@ -53,6 +53,36 @@ SLOT_HEADER_RE = re.compile(r"^P(\d{2})\s*[—–-]\s*(\S[^(]*?)\s*\((.+)\)\s*(�
 FORBIDDEN_MARKERS = ("THESIS", "Гэг-стек", "Носители концепции", "advisory",
                      "GATE REPORT", "гипотеза", "HYPOthes")
 
+# порядок секций прилавка (авторский post-flight T5-43, §5.1 приказа
+# 2026-12-07): OC CANON — первые три слота, MAIN — следующие 21,
+# EXP — последние девять. Класс берётся из жанра (таксономия V1);
+# внутренние ID слотов не меняются — только порядок подачи.
+GENRE_CLASS = {"OC": "OC", "VOLT": "MAIN", "NICHE": "MAIN",
+               "EXQUISITE": "MAIN", "EXP": "EXP"}
+SECTION_TITLES = {"OC": "OC CANON", "MAIN": "MAIN", "EXP": "EXP-ОВЕРЛЕЙ"}
+SECTION_ORDER = ("OC", "MAIN", "EXP")
+SECTION_COUNTS = {"OC": 3, "MAIN": 21, "EXP": 9}
+
+
+def _slot_class(s: dict) -> str:
+    return GENRE_CLASS[s["genre"]]
+
+
+def _order_slots(slots: list[dict]) -> list[dict]:
+    """Порядок подачи: OC CANON → MAIN → EXP (ID не меняются)."""
+    groups: dict[str, list[dict]] = {k: [] for k in SECTION_ORDER}
+    for s in slots:
+        groups[_slot_class(s)].append(s)
+    for cls, want in SECTION_COUNTS.items():
+        assert len(groups[cls]) == want, (
+            f"секция {cls}: {len(groups[cls])} слотов, нужно {want}")
+    return [s for cls in SECTION_ORDER for s in groups[cls]]
+
+
+def _id_range(slots: list[dict]) -> str:
+    ids = [s["id"] for s in slots]
+    return ids[0] if len(ids) == 1 else f"{ids[0]}–{ids[-1]}"
+
 
 def flat_neg(neg_text: str) -> str:
     """NEG в одну строку — как парсер прилавка склеивает перенос-обёртку."""
@@ -80,14 +110,17 @@ def build_bridge(batch_id: str) -> tuple[str, dict]:
         f"стиль {contract['target_style']})",
         "",
         f"V2-партия «{contract['theme']['name']}» — экспорт ядра V2 Beta в "
-        "legacy-формат прилавка: 33 слота = 21 MAIN + 3 OC CANON + 9 EXP. "
+        "legacy-формат прилавка: 33 слота = 3 OC CANON + 21 MAIN + 9 EXP "
+        "(порядок подачи секций — авторский post-flight T5-43, 2026-12-07). "
         "POS/NEG собраны из типизированных полей контракта "
         "(core.prompt.assemble_pos / assemble_neg) в однострочной форме буфера. "
         "Мета слота: жанр · персонаж · рейтинг · поза PL · Y-карта · палитра.",
         "",
     ]
     expected: dict = {"slug": batch_id, "theme": contract["title"], "slots": []}
-    for s in slots:
+    ordered = _order_slots(slots)
+    current_section: str | None = None
+    for s in ordered:
         c = by_concept.get(s["id"]) or {}
         rec = c.get("recipe") or {}
         pos = pp.pos_text_flat(pp.assemble_pos(s["pos"]))
@@ -103,6 +136,13 @@ def build_bridge(batch_id: str) -> tuple[str, dict]:
         if c.get("palette_id"):
             meta_parts.append(c["palette_id"])
         experimental = " ⚗" if s["genre"] == "EXP" else ""
+        cls = _slot_class(s)
+        if cls != current_section:
+            # граница секции — именованный делитель прилавка (parse.ts
+            # dividerTitle создаёт акт; урок T5-31: делитель — не контент)
+            group = [x for x in ordered if _slot_class(x) == cls]
+            lines += [f"═══ {SECTION_TITLES[cls]} ({_id_range(group)}) ═══", ""]
+            current_section = cls
         lines += [
             f"{s['id']} — {s['code_name']} ({' · '.join(meta_parts)}){experimental}",
             "POS:",
@@ -125,6 +165,43 @@ def build_bridge(batch_id: str) -> tuple[str, dict]:
     return "\n".join(lines) + "\n", expected
 
 
+def _check_section_order(text: str) -> list[str]:
+    """Порядок секций моста: делители OC CANON → MAIN → EXP-ОВЕРЛЕЙ, под
+    каждым — слоты только своего класса (жанр в метe), счёт 3/21/9,
+    EXP-слоты несут ⚗. Внутренние ID не проверяются на последовательность:
+    порядок подачи ≠ порядок ID (авторский post-flight T5-43 §5.1)."""
+    problems: list[str] = []
+    order: list[tuple[str, list[str]]] = []
+    current: tuple[str, list[str]] | None = None
+    for line in text.splitlines():
+        if not re.search(r"═{3,}", line):
+            if current is not None and SLOT_HEADER_RE.match(line):
+                current[1].append(line)
+            continue
+        title = re.sub(r"═{3,}", " ", line).strip()
+        if title:
+            current = (title, [])
+            order.append(current)
+    want = [SECTION_TITLES[k] for k in SECTION_ORDER]
+    got = [t.split(" (")[0].strip() for t, _ in order]
+    if got != want:
+        return [f"порядок секций {got} ≠ {want} (нужно OC CANON → MAIN → EXP)"]
+    counts = {SECTION_ORDER[i]: len(order[i][1]) for i in range(3)}
+    for cls, want_n in SECTION_COUNTS.items():
+        if counts[cls] != want_n:
+            problems.append(f"секция {SECTION_TITLES[cls]}: {counts[cls]} слотов, нужно {want_n}")
+    for cls, (_, hdrs) in zip(SECTION_ORDER, order):
+        for h in hdrs:
+            genre = h.split("(")[1].split("·")[0].strip() if "(" in h else "?"
+            if GENRE_CLASS.get(genre) != cls:
+                problems.append(f"слот {h[:6]}с жанром {genre} в секции {SECTION_TITLES[cls]}")
+                break
+            if cls == "EXP" and "⚗" not in h:
+                problems.append(f"EXP-слот {h[:6]}без ⚗-метки")
+                break
+    return problems
+
+
 def self_check(text: str) -> list[str]:
     """Самопроверка моста: счётчики, меты, чистота буфера."""
     problems: list[str] = []
@@ -137,8 +214,12 @@ def self_check(text: str) -> list[str]:
         if marker in text:
             problems.append(f"служебный маркер «{marker}» попал в мост")
     ids = [h[0] for h in headers]
-    if ids and (ids[0] != "01" or ids != [f"{i:02d}" for i in range(1, len(ids) + 1)]):
-        problems.append(f"последовательность ID слотов нарушена: {ids[:5]}…")
+    # порядок секций (авторский post-flight T5-43 §5.1): OC CANON (3) → MAIN
+    # (21) → EXP (9); внутренние ID слотов не меняются, но полный набор
+    # P01…P33 присутствует ровно один раз каждый
+    problems += _check_section_order(text)
+    if len(set(ids)) != 33 or set(ids) != {f"{i:02d}" for i in range(1, 34)}:
+        problems.append("набор ID слотов ≠ P01…P33 (дубли или пропуски)")
     # каждый POS/NEG — непустая строка (не столбик, не пустота)
     blocks = re.findall(r"^POS:\n(.+)\nNEG:\n(.+)$", text, re.M)
     if len(blocks) != 33:

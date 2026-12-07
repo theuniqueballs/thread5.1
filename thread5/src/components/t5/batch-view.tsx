@@ -142,7 +142,7 @@ function SlotCard({ slot, loop }: { slot: T5Slot; loop?: LoopSlotInfo | null }) 
           )}
           {slot.pose && <Chip>{slot.pose}</Chip>}
           {slot.palette && <Chip>{slot.palette}</Chip>}
-          {slot.experimental && (
+          {slot.experimental && slot.genre !== 'EXP' && (
             <span title="экспериментальный слот" className="t5-badge t5-badge--gold">
               ⚗ EXP
             </span>
@@ -1013,6 +1013,11 @@ export function BatchView({ slug, onBack, source = 'batches' }: { slug: string; 
         </span>
       </div>
 
+      {/* копировалка — ПЕРВЫЙ основной блок (авторский post-flight T5-43
+          §5.2, 2026-12-07): доступ к POS/NEG без прокрутки шапки; в детальном
+          разборе порядок прежний — шапка, затем акты */}
+      {view === 'copy' && <CopyWorkbench batch={batch} />}
+
       {/* шапка батча */}
       <header className="t5-panel relative overflow-hidden p-6">
         <span
@@ -1034,8 +1039,17 @@ export function BatchView({ slug, onBack, source = 'batches' }: { slug: string; 
           <Chip>вердиктов: {verdictSlots}</Chip>
         </div>
         {source === 'batches' && <OracleStrip slug={slug} />}
-        {batch.arc && <BatchArc arc={batch.arc} />}
-        <dl className="grid gap-2 pl-2.5 text-[13px] text-zinc-400">
+        {/* второстепенные технические блоки — сворачиваемые (post-flight T5-43
+            §5.2): арка и служебные поля не мешают копированию; в детальном
+            разборе раскрыты по умолчанию */}
+        {(batch.arc || batch.movement || batch.themeWords.length > 0 || batch.structure || batch.protocol) && (
+          <details className="mt-2 pl-2.5" open={view === 'detail'}>
+            <summary className="cursor-pointer list-none select-none text-xs font-semibold text-t5-accent-bright/80 underline decoration-dotted underline-offset-2 transition-colors hover:text-t5-accent-bright">
+              Технические детали партии (арка, движок, структура)
+            </summary>
+            <div className="mt-1">
+              {batch.arc && <BatchArc arc={batch.arc} />}
+              <dl className="grid gap-2 text-[13px] text-zinc-400">
           {batch.movement && (
             <div>
               <dt className="t5-label mr-2 inline">Движок</dt>
@@ -1064,13 +1078,14 @@ export function BatchView({ slug, onBack, source = 'batches' }: { slug: string; 
               <dd className="inline">{batch.protocol}</dd>
             </div>
           )}
-        </dl>
+              </dl>
+            </div>
+          </details>
+        )}
       </header>
 
       {/* копировалка или детальный разбор */}
-      {view === 'copy' ? (
-        <CopyWorkbench batch={batch} />
-      ) : detailActs.length > 0 ? (
+      {view === 'copy' ? null : detailActs.length > 0 ? (
         <>
           {/* лента якорей актов */}
           <nav aria-label="Переход к акту" className="t5-scroll -mx-1 flex gap-2 overflow-x-auto px-1 pb-1">

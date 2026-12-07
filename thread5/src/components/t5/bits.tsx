@@ -69,12 +69,17 @@ export function CopyButton({ text, label, className }: CopyButtonProps) {
       жанр — золото/малина/фиолет/нейтрал, рейтинг — малина по нарастанию,
       мята не участвует: она зарезервирована под статусы триажа ─────── */
 
+/* Жанровые цвета разведены с рейтинговыми (авторский post-flight T5-43 §5.3,
+   2026-12-07): rose/red семейство — только рейтинги (R+/R/X), жанры — свои.
+   VOLT — оранжевый (НЕ rose: «VOLT не означает автоматически R+»),
+   EXQUISITE — циан, OC — золото, EXP — пунктир (собственное значение,
+   не совпадает с OC). NICHE сохраняет фиолетовый. */
 const GENRE_STYLES: Record<string, string> = {
   OC: 't5-badge--gold',
-  VOLT: 't5-badge--rose',
+  VOLT: 't5-badge--orange',
   NICHE: 't5-badge--violet',
-  EXQUISITE: 't5-badge--neutral',
-  EXP: 't5-badge--gold',
+  EXQUISITE: 't5-badge--cyan',
+  EXP: 't5-badge--exp',
 };
 
 const RATING_STYLES: Record<string, string> = {
@@ -89,7 +94,9 @@ export function GenreBadge({ genre }: { genre: string | null }) {
   if (!genre) return null;
   return (
     <span className={cn('t5-badge tracking-[0.14em]', GENRE_STYLES[genre] ?? 't5-badge--neutral')}>
-      {genre}
+      {/* EXP несёт ⚗ в самом бейдже: экспериментальное назначение видно и в
+          копировалке, где отдельного ⚗-бейджа нет (post-flight T5-43 §5.3) */}
+      {genre === 'EXP' ? '⚗ EXP' : genre}
     </span>
   );
 }

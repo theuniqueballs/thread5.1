@@ -577,6 +577,23 @@
   background: color-mix(in srgb, var(--t5-orange) 9%, transparent);
   color: var(--t5-orange);
 }
+/* жанровые цвета разводятся с рейтингами (авторский post-flight T5-43 §5.3):
+   EXQUISITE — собственный циан (не нейтраль и не золото OC) */
+.t5-badge--cyan {
+  --badge-c: #6fd6e8;
+  border-color: color-mix(in srgb, #6fd6e8 40%, transparent);
+  background: color-mix(in srgb, #6fd6e8 8%, transparent);
+  color: #8ee3f1;
+}
+/* EXP — пунктирная рамка: читаемое обозначение экспериментального назначения,
+   отличное от OC (золото) и мейновых жанров */
+.t5-badge--exp {
+  --badge-c: #c9c4d8;
+  border-color: color-mix(in srgb, #c9c4d8 45%, transparent);
+  background: color-mix(in srgb, #c9c4d8 5%, transparent);
+  color: #d8d4e4;
+  border-style: dashed;
+}
 .t5-badge--neutral {
   --badge-c: #d4d0e2;
   border-color: rgb(255 255 255 / 0.12);
