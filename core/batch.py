@@ -33,6 +33,7 @@ from pathlib import Path
 
 from . import characters as cc
 from . import concepts as cn
+from . import lights as lt
 from . import policy as pol
 from . import prompt as pp
 from . import quality as q
@@ -107,6 +108,15 @@ def build(batch_id: str) -> dict:
         for s in contract["slots"]:
             gates["warn"] += [f"{s['id']} prose: {w}"
                               for w in pp.prose_gate(s)]
+        # LIGHTS = TYPE, NOT DEVICE (NIGHT SHIFT 2.0, приоритет 3): свет —
+        # характером, не прибором; прибор — только осознанный предмет сцены;
+        # одноисточниковые сцены — с NEG-гардами против спавна дубликатов
+        legal_props = set(
+            ((contract.get("theme") or {}).get("theme_words") or {})
+            .get("legal_as_object") or [])
+        for s in contract["slots"]:
+            gates["warn"] += [f"{s['id']} light: {w}"
+                              for w in lt.slot_light_check(s, legal_props)]
 
     # --- окно ротации (28 поз/89 палитр/Y последних 3 партий)
     window = vv.rotation_window(contract["rotation_window"]["batches"])

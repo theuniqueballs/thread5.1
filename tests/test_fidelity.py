@@ -757,6 +757,76 @@ class TestPolicyPipeline(unittest.TestCase):
 
 # ================================================== A+B СЛОЙ (прототип)
 
+class TestLights(unittest.TestCase):
+    """LIGHTS = TYPE, NOT DEVICE (NIGHT SHIFT 2.0, приоритет 3): свет
+    описывается характером, прибор — только осознанный предмет сцены;
+    16 стандартных типов света не создают физический источник."""
+
+    def test_all_16_types_device_free(self):
+        """Обычный световой тип НЕ создаёт физический источник: 16 типов
+        из thread5/specs/lights.json чисты от приборных слов."""
+        from core import lights as lt
+        self.assertEqual(len(lt.load_types()), 16)
+        self.assertEqual(lt.audit_types(), [])
+
+    def test_lamp_in_light_description_flagged(self):
+        """«the slow glow of one lamp climbing her collarbone» — прибор
+        вместо характера света: модель получает реквизит, не свет."""
+        from core import lights as lt
+        slot = {"pos": {"scene": [
+            "whale-fall cathedral, arch of huge bones, glow-bloom flowers in the silt",
+            "the slow glow of one lamp climbing her collarbone"]},
+            "claimed_subjects": []}
+        problems = lt.slot_light_check(slot, set())
+        self.assertTrue(any("lamp" in p for p in problems))
+
+    def test_intended_theme_prop_passes(self):
+        """lure-light/glow-bell/bio-lume bell — предметы темы: не приборы,
+        свет не запрещен и не флагуется (одноисточниковость — с гарда́ми)."""
+        from core import lights as lt
+        slot = {"pos": {"scene": [
+            "trench overlook, one lure-light glowing on her palms"]},
+            "neg": {"thematic_guards": [], "extra": [
+                ", ".join(lt.scene_light_guards())]},
+            "claimed_subjects": []}
+        self.assertEqual(lt.slot_light_check(slot, {"lure-light", "glow-bell"}), [])
+
+    def test_oil_lamp_flowers_flagged(self):
+        """«oil-lamp flowers» — слово-прибор тянет рендерер к настоящим
+        лампам: переименовать в неканон-приборную форму (glow-bloom)."""
+        from core import lights as lt
+        slot = {"pos": {"scene": [
+            "whale-fall cathedral, oil-lamp flowers in the silt"]},
+            "claimed_subjects": []}
+        problems = lt.slot_light_check(slot, set())
+        self.assertTrue(any("lamp" in p for p in problems))
+
+    def test_single_source_requires_guards(self):
+        """Одноисточниковая сцена без NEG-гардов против спавна дубликатов —
+        WARN; с гардами — чисто."""
+        from core import lights as lt
+        slot = {"pos": {"scene": [
+            "abyss floor dance pocket, one bio-lume bell only, the single light source"]},
+            "claimed_subjects": []}
+        problems = lt.slot_light_check(slot, set())
+        self.assertTrue(any("одноисточниковая сцена без NEG-гардов" in p
+                             for p in problems))
+        slot["neg"] = {"thematic_guards": ["clothed torso"],
+                       "extra": [", ".join(lt.scene_light_guards())]}
+        self.assertEqual(lt.slot_light_check(slot, set()), [])
+
+    def test_author_character_examples_clean(self):
+        """Формулировки приказа — характер света без прибора: чисто."""
+        from core import lights as lt
+        for unit in ("warm amber side lighting", "cold cyan rim light",
+                     "deep violet ambient illumination", "hard directional side light",
+                     "cool moonlit wash", "underwater caustic reflections",
+                     "high-contrast chiaroscuro", "colored atmospheric glow"):
+            slot = {"pos": {"scene": [unit]}, "claimed_subjects": []}
+            self.assertEqual(lt.slot_light_check(slot, set()), [],
+                             f"пример приказа «{unit}» ложно помечен")
+
+
 class TestABLayer(unittest.TestCase):
     """Слой сочетаемости A (сигнал/прикрытие) × B (поза из каталога) —
     advisory-прототип. Определения коридоров — исторические (poses.json)."""
