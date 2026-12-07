@@ -134,9 +134,23 @@ def build(batch_id: str) -> dict:
         receipt["authoring_status"] = contract["authoring_status"]
     if batch_id in FROZEN:
         return _verify_frozen(batch_id, bdir, artifacts, receipt, gates)
+    # Дата квитка — штамп СОСТОЯНИЯ, а не прогона (та же семантика летучего
+    # поля, что и в _verify_frozen): повторная сборка с теми же смысловыми
+    # полями сохраняет прежнюю дату — статусные прогоны не грязнят дерево.
+    receipt_path = bdir / "receipt.json"
+    if receipt_path.exists():
+        try:
+            old_receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+        except (ValueError, OSError):
+            old_receipt = None
+        if isinstance(old_receipt, dict) and all(
+                old_receipt.get(k) == receipt.get(k)
+                for k in ("batch", "fail", "warn", "sha256", "verdict",
+                          "authoring_status") if k in receipt):
+            receipt["date"] = old_receipt.get("date", receipt["date"])
     for name, text in artifacts.items():
         (bdir / name).write_text(text, encoding="utf-8")
-    (bdir / "receipt.json").write_text(
+    receipt_path.write_text(
         json.dumps(receipt, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8", newline="\n")
     return {"receipt": receipt, "gates": gates}

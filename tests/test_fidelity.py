@@ -602,6 +602,43 @@ class TestPolicyPipeline(unittest.TestCase):
         self.assertEqual(policy_fails, [], f"политика ругается на корректный контракт: {policy_fails}")
         self.assertTrue(written, "артефакты мини-партии не записаны")
 
+    def test_rebuild_same_state_keeps_receipt_date(self):
+        """Статусный прогон не грязнит дерево: повторная сборка с теми же
+        смысловыми полями квитка (batch/fail/warn/sha256/verdict/
+        authoring_status) сохраняет прежнюю дату — дата квитка это штамп
+        состояния, не прогона. При изменении состояния дата обновляется."""
+        with tempfile.TemporaryDirectory() as td:
+            batches = Path(td)
+            bdir = batches / "T9-99"
+            bdir.mkdir()
+            (bdir / "contract.json").write_text(
+                json.dumps(_mini_contract(), ensure_ascii=False), encoding="utf-8")
+            old_batches, cb.BATCHES = cb.BATCHES, batches
+            try:
+                cb.build("T9-99")                    # прогон 1: квиток с датой сегодня
+                rp = bdir / "receipt.json"
+                first = json.loads(rp.read_text(encoding="utf-8"))
+                first["date"] = "2026-01-01"         # эмуляция: состояние авторено раньше
+                rp.write_text(json.dumps(first, ensure_ascii=False, indent=2) + "\n",
+                              encoding="utf-8", newline="\n")
+                cb.build("T9-99")                    # прогон 2: то же состояние
+                kept = json.loads(rp.read_text(encoding="utf-8"))
+                # прогон 3: состояние ломается — дата обязана обновиться
+                broken = json.loads((bdir / "contract.json").read_text(encoding="utf-8"))
+                broken["slots"][0]["character_id"] = "sue"
+                broken["concepts"][0]["character_id"] = "sue"
+                (bdir / "contract.json").write_text(
+                    json.dumps(broken, ensure_ascii=False), encoding="utf-8")
+                res3 = cb.build("T9-99")
+            finally:
+                cb.BATCHES = old_batches
+        self.assertEqual(kept["date"], "2026-01-01",
+                         "повторная сборка без изменения состояния перезаписала дату квитка")
+        self.assertEqual(kept["sha256"], first["sha256"])
+        self.assertNotEqual(res3["receipt"]["date"], "2026-01-01",
+                            "при изменении состояния дата квитка не обновилась")
+        self.assertTrue(res3["gates"]["fail"], "сломанный контракт не дал FAIL в прогоне 3")
+
     def test_main_active_oc_cannot_bypass(self):
         """MAIN с активным OC без приказа автора — FAIL в реальной сборке."""
         def mutate(c):
