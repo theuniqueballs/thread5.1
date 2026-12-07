@@ -1,11 +1,18 @@
 # runtime-дерево прилавка (мост V2 → legacy UI) — генерируется tools/run_ui.sh
 .runtime-ui/
 
-# секреты не хранятся в репозитории (PAT живёт вне репо, scripts/.pat-store);
+# секреты не хранятся в репозитории (PAT живёт вне репо);
 # .env.example — единственный файл-пример с ПУСТЫМИ placeholder, он не секрет
 .env
 .env.*
 !.env.example
+
+# git credential store ночной смены (PAT) — живёт ВНЕ репо
+# (/home/z/my-project/.t5-gh-credentials, chmod 600); паттерны — защита
+# на случай случайного переноса внутрь репозитория
+.t5-gh-credentials
+.t5-gh-credentials.*
+*.pat
 
 # python-кэш
 __pycache__/

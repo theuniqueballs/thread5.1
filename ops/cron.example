@@ -1,30 +1,49 @@
-# THREAD5.1 — КОНФИГУРАЦИЯ ТРЁХ ВЕЧЕРНИХ CRON-ЗАДАЧ (Europe/Moscow)
+# THREAD5.1 — КОНФИГУРАЦИЯ НОЧНОЙ СМЕНЫ 3-STAGE (Europe/Moscow)
 
-Один общий текст задания (ops/maintenance-prompt.md) используется во всех
-трёх расписаниях. Секретов в cron-тексте нет: PAT живёт в защищённом
-хранилище секретов планировщика (встроенное хранилище агента) или, для
-локального запуска вне агента, в `.env` (gitignored; в репо — только
-`.env.example` с пустым placeholder).
+Ночная смена — три самостоятельных последовательных cron-задания:
+стадии не редактируют файлы параллельно, результаты передаются через
+`origin/v2-beta` (коммиты + ops/night-shift/). Канонический текст
+каждой стадии — ops/maintenance-prompt.md (СТАДИЯ 1/2/3); задания
+выполняются в чате агента (kind=agentTurn), расписание ежедневное.
 
-# --- РАСПИСАНИЕ (поменяй время здесь, не в тексте задачи) ---
-# Формат: cron 6-полей (секунды минуты часы день месяц день_недели)
-# Часовой пояс: Europe/Moscow (Europe/МСК)
+# --- РАСПИСАНИЕ (не менять без автора) ---
+# Формат: cron 6-полей (секунды минуты часы день месяц день_недели).
 
-cron_job_1: "0 5 3 * * ?"    # 03:05 MSK — спокойная проверка (тесты + t5.py)
-cron_job_2: "0 5 4 * * ?"    # 04:05 MSK — та же проверка (дубль-контроль)
-cron_job_3: "0 5 6 * * ?"    # 06:05 MSK — та же проверка (утренний итог)
+stage_1: "0 5 3 * * ?"   # 03:05 MSK — AUDIT & DISCOVERY   (~35–45 мин)
+stage_2: "0 5 4 * * ?"   # 04:05 MSK — ENGINEERING & FIXES (~65–85 мин)
+stage_3: "0 5 6 * * ?"   # 06:05 MSK — QA & HANDOFF       (~20–30 мин)
 
-# --- КАК ЭТО РАЗВЁРНУТО У ТЕКУЩЕГО АГЕНТА ---
-# Планировщик агента (инструмент cron) уже держит три задачи с одинаковым
-# payload = текст задачи из ops/maintenance-prompt.md, kind=agentTurn,
-# tz=Europe/Moscow. Удалить/пересоздать: cron list / cron delete <jobId>.
+# --- КАК РАЗВЁРНУТО У ТЕКУЩЕГО АГЕНТА (планировщик cron) ---
+# Создано вечером 2026-12-07. Управление: cron list / cron delete <jobId>;
+# пересоздание — текстами из ops/maintenance-prompt.md (одна стадия = одно
+# задание, tz=Europe/Moscow).
+
+job_id 566400: THREAD5.1 Ночь 1/3 — AUDIT & DISCOVERY (03:05 МСК)
+job_id 566402: THREAD5.1 Ночь 2/3 — ENGINEERING & FIXES (04:05 МСК)
+job_id 566401: THREAD5.1 Ночь 3/3 — QA & HANDOFF (06:05 МСК)
+
+# Удалены 2026-12-07 как устаревшие (не дублировать):
+#   * «THREAD5.1 вечерняя проверка 03:05 / 04:05 / 06:05» — три одинаковые
+#     спокойные проверки (старая система);
+#   * «Ночная смена THREAD5 (02:00/04:00/06:00 МСК)» — задача V1-снимка.
+
+# --- СЕКРЕТ: T5_GITHUB_PAT ---
+# Планировщик НЕ поддерживает защищённое поле секрета в payload — токен в
+# текст задач НЕ вшивается (решение с автором 2026-12-07). Привязка:
+#   * файл /home/z/my-project/.t5-gh-credentials (chmod 600, ВНЕ репо;
+#     формат https://<user>:<token>@github.com);
+#   * repo config: credential.helper = store --file=/home/z/my-project/.t5-gh-credentials
+#   * push/pull работают обычным `git push origin v2-beta` — токен не
+#     попадает в payload, логи, коммиты и отчёты.
+# Паттерны .t5-gh-credentials / *.pat — в .gitignore (защита на случай
+# случайного переноса внутрь репо). Ротация PAT: заменить строку в файле.
 
 # --- ЕСЛИ НУЖЕН СВОЙ CRON НА СЕРВЕРЕ (без агента) ---
-# 1. Скопируй текст задачи из ops/maintenance-prompt.md в скрипт
-#    ops/maintenance.sh (обёртка вокруг команд из шага 1–3).
-# 2. crontab -e и добавь три строки (время то же):
-#    5 3 * * *  cd /srv/thread5.1 && ./ops/maintenance.sh >> ops/maintenance.log 2>&1
-#    5 4 * * *  cd /srv/thread5.1 && ./ops/maintenance.sh >> ops/maintenance.log 2>&1
-#    5 6 * * *  cd /srv/thread5.1 && ./ops/maintenance.sh >> ops/maintenance.log 2>&1
-# 3. Для push с сервера: cp .env.example .env && заполнить T5_GITHUB_PAT
-#    (файл в .gitignore; значение в логи/коммиты/отчёты НЕ выводить).
+# 1. Обёртка ops/maintenance.sh stage{1,2,3} вокруг команд стадий
+#    (тексты — ops/maintenance-prompt.md).
+# 2. crontab -e (время то же):
+#    5 3 * * *  cd /srv/thread5.1 && ./ops/maintenance.sh stage1 >> ops/maintenance.log 2>&1
+#    5 4 * * *  cd /srv/thread5.1 && ./ops/maintenance.sh stage2 >> ops/maintenance.log 2>&1
+#    5 6 * * *  cd /srv/thread5.1 && ./ops/maintenance.sh stage3 >> ops/maintenance.log 2>&1
+# 3. Для push с сервера: PAT в защищённом хранилище сервера, никогда —
+#    в репозиторий, логи или crontab.
