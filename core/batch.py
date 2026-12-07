@@ -51,6 +51,13 @@ FROZEN = {
     "T5-42-beta": ("post-flight freeze 2026-12-06: рендеры и вердикты автора — "
                    "история; состав MAIN и компактизация — задокументированные "
                    "дефекты против новой политики, не повод для пересборки"),
+    # Author post-flight freeze 2026-12-07 (ad1a9bd: authoring_status контракта
+    # «FINAL — FROZEN VISUAL REFERENCE», enforce — этот словарь): T5-43 —
+    # успешный visual reference, вердикты автора (8×R+, фавориты P20/P23) —
+    # batches/T5-43/verdicts.md; политика партии не пересматривается.
+    "T5-43": ("author post-flight freeze 2026-12-07: успешный visual reference; "
+              "рендеры, POS/NEG, контракт и вердикты автора — история; "
+              "пересборка и перезапись запрещены"),
 }
 FIELD_TITLES = {
     "quality": "качество", "subject": "субъект", "identity": "идентичность",

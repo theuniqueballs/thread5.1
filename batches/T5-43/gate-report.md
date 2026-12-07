@@ -1,6 +1,6 @@
 # GATE REPORT — T5-43 (V2 diet, II-08 §3.4)
 
-СТАТУС: **FINAL — OC TRIO CONFIRMED (Nier/Liebe/Zia), NIGHT SHIFT 2.0 2026-12-07**
+СТАТУС: **FINAL — FROZEN VISUAL REFERENCE (авторский post-flight 2026-12-07: партия — один из лучших в истории проекта; R+ подтверждён: P05/P19/P20/P21/P23/P25/P29/P30; фавориты-эталоны P20/P23; OC TRIO CONFIRMED Nier/Liebe/Zia; не перегенерировать)**
 
 FAIL: **0** · WARN: **0** (бюджет 60; полный список — здесь, цензуры нет)
 

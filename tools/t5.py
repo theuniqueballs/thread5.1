@@ -78,7 +78,7 @@ def cmd_build(batch: str) -> int:
     res = cb.build(batch)
     r, g = res["receipt"], res["gates"]
     if res.get("frozen"):
-        print(f"FROZEN · {batch}: партия заморожена (post-flight 2026-12-06) — "
+        print(f"FROZEN · {batch}: партия заморожена ({res.get('frozen_reason', '')[:60]}…) — "
               "verify-only, файлы не перезаписаны; пересчёт совпал с диском")
     print(f"{r['batch']}: {r['verdict']} · FAIL {r['fail']} · WARN {r['warn']} · sha {r['sha256']}")
     for f in g["fail"][:20]:

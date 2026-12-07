@@ -489,6 +489,69 @@ class TestFreeze(unittest.TestCase):
                       _b42().oc_identity("zia"))
 
 
+# ================================================== ЗАМОРОЗКА T5-43 (REFERENCE)
+
+class TestFreezeT543(unittest.TestCase):
+    """Author post-flight freeze 2026-12-07 (enforce поверх док-заморозки
+    ad1a9bd): T5-43 — успешный visual reference; политика партии не
+    пересматривается, вердикты автора (8×R+, фавориты P20/P23) не
+    перезаписываются. Консолидация статуса — sha 3f01a2ae8912379f."""
+
+    VDIR = cb.BATCHES / "T5-43"
+
+    def test_frozen_marker_registered(self):
+        self.assertIn("T5-43", cb.FROZEN)
+        self.assertIn("visual reference", cb.FROZEN["T5-43"])
+
+    def test_verdict_template_refuses_frozen(self):
+        with self.assertRaises(RuntimeError):
+            lab.write_verdict_template("T5-43")
+
+    def test_build_verify_only_nothing_rewritten(self):
+        """build() замороженной T5-43 = verify-only: файлы партии байт-в-байт
+        неизменны после сборки (включая вердикты автора и квитанцию)."""
+        def snapshot():
+            return {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
+                    for p in sorted(self.VDIR.iterdir()) if p.is_file()}
+        before = snapshot()
+        res = cb.build("T5-43")
+        self.assertTrue(res.get("frozen"))
+        self.assertEqual(res["receipt"]["verdict"], "PASS")
+        self.assertEqual(res["receipt"]["fail"], 0)
+        self.assertEqual(res["receipt"]["warn"], 0)
+        self.assertEqual(snapshot(), before)
+
+    def test_policy_does_not_revise_frozen_t543(self):
+        """Уроки dc15c12 (P14/P02/P15/P16) светятся на слотах T5-43 при
+        прямом прогоне политики, но замороженная партия ими НЕ пересматривается
+        — build не поднимает эти FAIL в квитанцию партии."""
+        contract = json.loads(
+            (self.VDIR / "contract.json").read_text(encoding="utf-8"))
+        direct = cp.validate_future_slots(contract["slots"])
+        self.assertTrue(direct, "уроки P14/prop должны видеть слоты T5-43")
+        res = cb.build("T5-43")
+        self.assertEqual(res["receipt"]["fail"], 0)
+
+    def test_author_verdicts_recorded(self):
+        """Авторские R+ — ровно 8 названных слотов (закон: остальным R+ не
+        присваивается автоматически); P20/P23 — фавориты-эталоны; P14 —
+        дефект задокументирован."""
+        text = (self.VDIR / "verdicts.md").read_text(encoding="utf-8")
+        rows = [ln.split("|") for ln in text.splitlines()
+                if ln.startswith("| P") and "Слот" not in ln]
+        self.assertEqual(len(rows), 33)  # стандарт 33 не тронут
+        rplus = {r[1].strip() for r in rows if r[6].strip() == "**R+**"}
+        self.assertEqual(
+            rplus, {"P05", "P19", "P20", "P21", "P23", "P25", "P29", "P30"})
+        for fav in ("P20", "P23"):
+            row = next(r for r in rows if r[1].strip() == fav)
+            self.assertIn("фаворит", row[7])
+        rendered = {r[1].strip() for r in rows if r[5].strip() == "Y"}
+        self.assertEqual(rendered, rplus)  # Y стоит только у подтверждённых
+        p14 = next(r for r in rows if r[1].strip() == "P14")
+        self.assertIn("дефект анатомии рук", p14[7])
+
+
 # ================================================== ПОЛИТИКА В КОНВЕЙЕРЕ
 # Вечерний приказ 2026-12-06: новая партия НЕ МОЖЕТ обойти проверки —
 # build() прогоняет их в общем конвейере до записи артефактов. Тесты ниже
