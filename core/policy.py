@@ -125,13 +125,24 @@ def validate_cast(concepts: list[dict]) -> list[str]:
 
 
 def validate_future_slots(slots: list[dict]) -> list[str]:
-    """Послерендерные уроки композиции для будущих слотов (T5-42 post-flight):
-    конфликт «камера × действие» (урок P03). Вызывается конвейером и
-    авторингом следующих партий; замороженная T5-42 не пересматривается."""
+    """Послерендерные уроки композиции для будущих слотов (post-flight):
+
+    - T5-42: конфликт «камера × действие» (урок P03);
+    - T5-43: конфликт архитектуры рук (урок P14 — скрещенные руки +
+      ладони на поверхности = лишние руки на рендере);
+    - T5-43: голые токены предметов без составной формы (урок
+      «колокольчик и расчёска» — bell/comb читаются бытовыми предметами).
+
+    Вызывается конвейером и авторингом следующих партий; замороженные
+    T5-42/T5-43 не пересматриваются задним числом."""
     problems: list[str] = []
     for s in slots:
         problems += [f"{s.get('id')}: {p}"
                      for p in pp.check_camera_action_conflict(s)]
+        problems += [f"{s.get('id')}: {p}"
+                     for p in pp.check_limb_pose_conflict(s)]
+        problems += [f"{s.get('id')}: {p}"
+                     for p in pp.check_bare_prop_tokens(s)]
     return problems
 
 

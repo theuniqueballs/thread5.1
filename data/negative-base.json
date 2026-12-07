@@ -407,5 +407,45 @@
       "floating light sources"
     ],
     "note": "Свет описывается как освещение (light/lighting), а не добавлением нескольких светящихся предметов. Проверять конфликт POS×NEG×THEME: одиночный источник в POS не должен гаситься собственным гардом."
+  },
+  "prop_guards": {
+    "born": "2026-12-07, post-flight T5-43 (авторский приказ §4: колокольчик и расчёска на рендерах)",
+    "law": "Условные гарды mundane-читаемых предметов — НЕ глобальный запрет: составные носители темы (diving bell, sonar bell, glow-bell, bell-glass, choir-bell, shell-comb, kelp-comb) остаются легальными предметами сцен. Композитор слота активирует NEG-гарды, когда сцена НЕ заявляет предмет носителем; голый токен семьи в юните без составной формы — риск бытового чтения (bell → колокольчик в руке, comb → расчёска), линт core.prompt.check_bare_prop_tokens помечает будущие партии. Урок T5-43: бытовые чтения наблюдались на рендерах при легальных носителях в соседних слотах.",
+    "families": {
+      "bell": {
+        "compounds": [
+          "diving bell",
+          "sonar bell",
+          "glow-bell",
+          "bell-glass",
+          "choir-bell",
+          "bell-hood",
+          "bio-lume bell"
+        ],
+        "mundane": "ручной колокольчик",
+        "neg_guards": [
+          "handheld bell",
+          "small bell",
+          "hand bell",
+          "jingle bell",
+          "bell in hand"
+        ],
+        "pos_hint": "составная форма в каждом юните с токеном: «the diving bell's porthole glass»"
+      },
+      "comb": {
+        "compounds": [
+          "shell-comb",
+          "kelp-comb"
+        ],
+        "mundane": "расчёска в руке",
+        "neg_guards": [
+          "hairbrush",
+          "handheld comb",
+          "pocket comb",
+          "comb in hand"
+        ],
+        "pos_hint": "составная форма в каждом юните с токеном: «drawing the shell-comb through the kelp»"
+      }
+    }
   }
 }

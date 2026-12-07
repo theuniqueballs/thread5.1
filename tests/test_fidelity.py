@@ -1039,5 +1039,122 @@ class TestT543Release(unittest.TestCase):
         self.assertIn("ждёт решения автора", md)
 
 
+# ================================================== T5-43 POST-FLIGHT (2026-12-07)
+class TestT543PostFlightLimbConflict(unittest.TestCase):
+    """Урок P14: конфликт архитектуры рук (скрещенные руки × ладони на
+    поверхности) = лишние руки на рендере. Проверки — для БУДУЩИХ партий;
+    замороженный T5-43 не пересматривается задним числом (приказ §4–§5)."""
+
+    @staticmethod
+    def _slot(*units_pairs: tuple[str, str]) -> dict:
+        pos: dict[str, list[str]] = {}
+        for field, u in units_pairs:
+            pos.setdefault(field, []).append(u)
+        return {"id": "PXX", "pos": pos}
+
+    def test_p14_case_detected(self):
+        """Дословная пара P14 (wardrobe crossed arms + weave/action palms
+        flat) ловится линтом."""
+        slot = self._slot(
+            ("wardrobe", "cropped knit top, no bra beneath, covered nipples "
+                         "by her own crossed arms"),
+            ("weave", "forehead resting to the cool glass, eyes closed, both "
+                      "palms flat on the pane, the map over the crossed arms"),
+            ("action", "forehead to the cool pane, arms crossed beneath the "
+                       "chest; palms flat to the glass"),
+        )
+        problems = pp.check_limb_pose_conflict(slot)
+        self.assertTrue(any("P14" in p for p in problems))
+        self.assertTrue(any("скрещенные руки" in p for p in problems))
+
+    def test_coherent_palms_slot_ok(self):
+        """Одно состояние рук (только ладони) — конфликта нет."""
+        slot = self._slot(
+            ("weave", "both palms flat on the glass, forehead to the pane"),
+            ("wardrobe", "cropped top holding its own line above the waist"),
+        )
+        self.assertEqual(pp.check_limb_pose_conflict(slot), [])
+
+    def test_p23_counted_limbs_exempt(self):
+        """Считаемая архитектура конечностей (P23: six tar hands + distinct
+        classes) — легальна, линт молчит."""
+        slot = self._slot(
+            ("weave", "rising out of the tar, both palms pressing the "
+                      "surface's hold flat against the chest, six tar hands "
+                      "arranged: two at the shoulders, two across the chest"),
+            ("action", "the six hands holding the composition true; her four "
+                       "lower tentacle-arms set wide, distinct from the hands"),
+        )
+        self.assertEqual(pp.check_limb_pose_conflict(slot), [])
+
+    def test_frozen_t543_p14_stays_documented(self):
+        """Замороженный P14 остаётся в партии как задокументированный урок:
+        факт в prop-trace, не вход в пересборку."""
+        contract = json.loads(
+            (cb.BATCHES / "T5-43" / "contract.json").read_text(encoding="utf-8"))
+        p14 = next(s for s in contract["slots"] if s["id"] == "P14")
+        problems = pp.check_limb_pose_conflict(p14)
+        self.assertEqual(len(problems), 1)  # ловится ровно один конфликт
+
+
+class TestT543PostFlightPropTokens(unittest.TestCase):
+    """Урок «колокольчик и расчёска»: голый токен семьи без составной формы
+    в том же юните читается бытовым предметом."""
+
+    def test_bare_bell_flagged(self):
+        slot = {"id": "PXX", "pos": {
+            "weave": ["the bell's light carrying the room's palette"]}}
+        problems = pp.check_bare_prop_tokens(slot)
+        self.assertTrue(any("bell" in p and "составной" in p for p in problems))
+
+    def test_bare_comb_flagged(self):
+        slot = {"id": "PXX", "pos": {
+            "action": ["palm riding the comb's spine through the kelp rows"]}}
+        problems = pp.check_bare_prop_tokens(slot)
+        self.assertTrue(any("comb" in p for p in problems))
+
+    def test_compound_forms_ok(self):
+        """Составные носители (diving bell, bio-lume bell, shell-comb) в том
+        же юните — легальны."""
+        slot = {"id": "PXX", "pos": {
+            "scene": ["diving bell interior, one warm amber glow"],
+            "weave": ["behind the diving bell's porthole glass, palm on the pane"],
+            "action": ["drawing the shell-comb through the drifting kelp rows"]}}
+        self.assertEqual(pp.check_bare_prop_tokens(slot), [])
+
+    def test_prop_guards_data_integrity(self):
+        """Семьи prop_guards: у каждой есть compounds, mundane-чтение и
+        NEG-гарды; bio-lume bell — легальная формула одиночного источника
+        (single-light canon, P02/P22/P25/P32/P33)."""
+        g = pp.prop_guards()
+        self.assertIn("bell", g["families"])
+        self.assertIn("comb", g["families"])
+        for fam, spec in g["families"].items():
+            self.assertTrue(spec["compounds"], fam)
+            self.assertTrue(spec["neg_guards"], fam)
+            self.assertTrue(spec["mundane"], fam)
+        self.assertIn("bio-lume bell", g["families"]["bell"]["compounds"])
+
+    def test_prop_guards_not_global(self):
+        """Гарды условные, НЕ глобальные: без заявки они не попадают в NEG
+        замороженных партий (base_units не тронуты)."""
+        plain_neg = pp.assemble_neg({"base_units": [], "thematic_guards": []})
+        for guard in ("handheld bell", "hairbrush", "handheld comb"):
+            self.assertNotIn(guard, plain_neg)
+
+    def test_frozen_t543_bare_token_map(self):
+        """Доказанная карта T5-43 (prop-trace §1.2): ровно P02/P15 (bell) и
+        P16 (comb) несут голые токены — фиксация расследования."""
+        contract = json.loads(
+            (cb.BATCHES / "T5-43" / "contract.json").read_text(encoding="utf-8"))
+        flagged: dict[str, set[str]] = {}
+        for s in contract["slots"]:
+            for p in pp.check_bare_prop_tokens(s):
+                fam = "bell" if "«bell»" in p else "comb"
+                flagged.setdefault(fam, set()).add(s["id"])
+        self.assertEqual(flagged.get("bell"), {"P02", "P15"})
+        self.assertEqual(flagged.get("comb"), {"P16"})
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,128 @@
+"""tests/test_bridge_ui.py — REGRESSION: порядок секций и меты моста V2 →
+legacy-прилавок (авторский post-flight T5-43 §5.1/§5.3, приказ 2026-12-07).
+
+Закон (приказ автора):
+  · порядок секций прилавка: OC CANON — первые три слота, MAIN —
+    следующие 21, EXP — последние девять (в копировалке и в детальном
+    разборе — делители актов); внутренние ID слотов НЕ меняются;
+  · маркировки не смешиваются: жанр (VOLT/NICHE/EXQUISITE/OC/EXP) и
+    рейтинг слота (R+/R/PG-13/X) — отдельные поля меты каждого слота,
+    рейтинг отражает конкретный слот, а не общий стиль партии;
+  · EXP-слоты несут ⚗ — обозначение экспериментального назначения.
+"""
+from __future__ import annotations
+
+import importlib
+import json
+import re
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+ex = importlib.import_module("tools.export_v2_ui")
+
+
+class TestBridgeSectionOrder(unittest.TestCase):
+    """Мост несёт порядок подачи OC CANON → MAIN → EXP-ОВЕРЛЕЙ."""
+
+    BATCHES = ("T5-43", "T5-42-beta")
+
+    def _bridge(self, batch_id: str) -> tuple[str, dict]:
+        return ex.build_bridge(batch_id)
+
+    def test_section_dividers_in_order(self):
+        for b in self.BATCHES:
+            with self.subTest(batch=b):
+                text, _ = self._bridge(b)
+                divs = [re.sub(r"═{3,}", " ", l).strip()
+                        for l in text.splitlines() if re.search(r"═{3,}", l)]
+                self.assertEqual(
+                    [d.split(" (")[0].strip() for d in divs],
+                    ["OC CANON", "MAIN", "EXP-ОВЕРЛЕЙ"],
+                    f"{b}: порядок секций")
+
+    def test_first_three_slots_are_oc(self):
+        for b in self.BATCHES:
+            with self.subTest(batch=b):
+                _, expected = self._bridge(b)
+                genres = [s["genre"] for s in expected["slots"]]
+                self.assertEqual(genres[:3], ["OC", "OC", "OC"], f"{b}: первые три — OC CANON")
+                self.assertNotIn("OC", genres[3:24], f"{b}: MAIN без OC")
+                self.assertEqual(genres[24:], ["EXP"] * 9, f"{b}: хвост — EXP")
+
+    def test_internal_ids_untouched(self):
+        """Внутренние ID слотов не меняются: полный набор P01…P33."""
+        for b in self.BATCHES:
+            with self.subTest(batch=b):
+                _, expected = self._bridge(b)
+                ids = [s["id"] for s in expected["slots"]]
+                self.assertEqual(set(ids), {f"P{i:02d}" for i in range(1, 34)})
+                self.assertEqual(len(ids), 33)
+
+    def test_self_check_passes(self):
+        for b in self.BATCHES:
+            with self.subTest(batch=b):
+                text, _ = self._bridge(b)
+                self.assertEqual(ex.self_check(text), [], f"{b}: self_check")
+
+
+class TestBridgeMetadataSeparation(unittest.TestCase):
+    """Жанр и рейтинг — отдельные поля меты слота (§5.3: VOLT ≠ R+)."""
+
+    def test_every_slot_carries_genre_and_rating(self):
+        for b in ("T5-43", "T5-42-beta"):
+            with self.subTest(batch=b):
+                text, expected = ex.build_bridge(b)
+                self.assertEqual(ex.self_check(text), [])
+                for s in expected["slots"]:
+                    self.assertIn(s["genre"], ex.LEGACY_GENRES, s["id"])
+                    self.assertIn(s["rating"], ex.LEGACY_RATINGS, s["id"])
+                    self.assertNotEqual(s["genre"], s["rating"], s["id"])
+
+    def test_ratings_reflect_slot_not_batch_style(self):
+        """Рейтинг — конкретного слота: в T5-43 есть и PG-13, и R+ слоты,
+        хотя целевой стиль партии R+ VOLT."""
+        _, expected = ex.build_bridge("T5-43")
+        ratings = {s["rating"] for s in expected["slots"]}
+        self.assertEqual(ratings, {"R+", "PG-13"})
+
+    def test_exp_slots_marked(self):
+        _, expected = ex.build_bridge("T5-43")
+        exp = [s for s in expected["slots"] if s["genre"] == "EXP"]
+        self.assertEqual(len(exp), 9)
+        self.assertTrue(all(s["experimental"] for s in exp))
+        main_oc = [s for s in expected["slots"] if s["genre"] != "EXP"]
+        self.assertTrue(not any(s["experimental"] for s in main_oc))
+
+    def test_genres_keep_own_values(self):
+        """NICHE и EXQUISITE — собственные значения, не коллапс в VOLT."""
+        _, expected = ex.build_bridge("T5-43")
+        genres = {s["genre"] for s in expected["slots"]}
+        self.assertEqual(
+            genres, {"OC", "VOLT", "NICHE", "EXQUISITE", "EXP"})
+
+
+class TestBridgeFrozenFidelity(unittest.TestCase):
+    """Замороженные партии не меняют POS/NEG от новых данных гардов:
+    prop_guards — отдельная секция negative-base, base_units не тронуты."""
+
+    def test_prop_guards_absent_from_frozen_neg(self):
+        text, _ = ex.build_bridge("T5-43")
+        for guard in ("handheld bell", "hairbrush", "handheld comb"):
+            self.assertNotIn(guard, text)
+
+    def test_expected_order_matches_contract_slots(self):
+        """Все 33 слота контракта доезжают в мост — никто не потерян."""
+        contract = json.loads(
+            (ROOT / "batches" / "T5-43" / "contract.json").read_text(encoding="utf-8"))
+        _, expected = ex.build_bridge("T5-43")
+        contract_ids = {s["id"] for s in contract["slots"]}
+        bridge_ids = {s["id"] for s in expected["slots"]}
+        self.assertEqual(contract_ids, bridge_ids)
+
+
+if __name__ == "__main__":
+    unittest.main()

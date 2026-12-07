@@ -213,6 +213,114 @@ def single_light_guards(source: str) -> dict:
     }
 
 
+# --------------------------------------- послерендерные уроки T5-43 (post-flight)
+
+# Урок P14 «анатомия рук»: два несовместимых описания рук в одном слоте.
+# Семья A — руки скрещены (прикрытие грудью рук), семья B — ладони прижаты
+# к поверхности. Рендер обязан нарисовать ОБА состояния → лишние руки/ладони.
+ARM_CROSSED_RE = re.compile(
+    r"\b(arms?\s+(are\s+)?crossed|crossed\s+arms?|arms?\s+folded|"
+    r"arms?\s+beneath\s+the\s+chest|arms?\s+under(?:neath)?\s+the\s+chest)\b", re.I)
+PALMS_PLACED_RE = re.compile(
+    r"\b(palms?\s+flat|palms?\s+(pressed|pressing|pressed\s+flat)|"
+    r"both\s+palms?\s+on|palms?\s+on\s+the|hands?\s+flat\s+on|"
+    r"palm\s+on\s+the|palms?\s+to\s+the)\b", re.I)
+# юниты, где рука legitimately делает разные дела (счёт конечностей явен):
+# «six tar hands arranged», «two at the shoulders» — не конфликт, а архитектура
+COUNTED_LIMBS_RE = re.compile(
+    r"\b(six|four|three|two)\s+(tar\s+)?(hands?|arms?)\b", re.I)
+# руки, разделённые по классам явно (урок P23: «distinct from the hands»)
+LIMB_CLASS_SPLIT_RE = re.compile(r"distinct\s+from\s+the\s+hands", re.I)
+
+
+def check_limb_pose_conflict(slot: dict) -> list[str]:
+    """Конфликт «поза × руки» (послерендерный урок P14, T5-43).
+
+    Два несовместимых описания архитектуры рук в одном слоте (скрещенные
+    руки + ладони плоско на поверхности) заставляют рендер рисовать оба
+    состояния — на изображении появляются лишние руки/ладони. Проверяются
+    юниты wardrobe/weave/action/scene: конфликт = обе семьи в юнитах слота,
+    БЕЗ явного счёта конечностей или разделения классов рук (P23 — легально:
+    шесть смоляных рук посчитаны и разделены). Вызывается авторингом
+    СЛЕДУЮЩИХ партий (замороженный T5-43 не пересматривается задним числом).
+
+    Рецепт правки для будущих сцен (урок P14): прикрытие подбирается ПОЗОЙ —
+    если PL-канон задаёт ладони на поверхности, прикрытие груди носит одежда
+    или кадр, а не вторая позиция рук; каждое состояние рук в POS — одно.
+    """
+    pos = slot.get("pos") or {}
+    problems: list[str] = []
+    units: list[tuple[str, str]] = []
+    for field in ("wardrobe", "weave", "action", "scene"):
+        for u in pos.get(field) or []:
+            if u:
+                units.append((field, u))
+    text_all = " || ".join(u for _, u in units)
+    if COUNTED_LIMBS_RE.search(text_all) or LIMB_CLASS_SPLIT_RE.search(text_all):
+        return problems  # архитектура конечностей явна — не конфликт
+    crossed = [(f, u) for f, u in units if ARM_CROSSED_RE.search(u)]
+    palms = [(f, u) for f, u in units if PALMS_PLACED_RE.search(u)]
+    if crossed and palms:
+        c = "; ".join(f"{f}:«{u[:60]}»" for f, u in crossed[:2])
+        p = "; ".join(f"{f}:«{u[:60]}»" for f, u in palms[:2])
+        problems.append(
+            f"конфликт архитектуры рук: скрещенные руки [{c}] одновременно с "
+            f"ладонями на поверхности [{p}] — рендер нарисует оба состояния "
+            "(лишние руки; урок P14: одно состояние рук на слот, прикрытие "
+            "подбирается позой/одеждой/кадром, не второй позицией рук)")
+    return problems
+
+
+# Урок «колокольчик и расчёска»: голый токен предмета без составного
+# уточнения читается рендером как бытовой предмет (bell → колокольчик в
+# руке, comb → расчёска). Данные семей — data/negative-base.json prop_guards.
+def prop_guards() -> dict:
+    """Условные гарды mundane-читаемых предметов (послерендерный урок
+    «колокольчик и расчёска», T5-43).
+
+    Возвращает семьи предметов: составные легальные формы (diving bell,
+    shell-comb…) и NEG-гарды против бытовых чтений (handheld bell,
+    hairbrush…). Гарды УСЛОВНЫЕ: активирует композитор слота, когда сцена
+    НЕ заявляет предмет носителем; глобального запрета колоколов/гребней
+    нет (нужны P15/P16/P18-подобным сценам). Источник данных —
+    data/negative-base.json prop_guards.
+    """
+    return _neg_base().get("prop_guards") or {}
+
+
+def check_bare_prop_tokens(slot: dict) -> list[str]:
+    """Голые токены предметов без составного уточнения (урок T5-43).
+
+    Токен семьи (bell/comb) в юните POS легален только вместе с составной
+    формой в ТОМ ЖЕ юните («diving bell», «shell-comb's spine»): голое
+    «the bell holds…» / «drawing the comb» читается рендером как бытовой
+    предмет (колокольчик, расчёска в руке). Проверяются юниты всех теговых
+    полей POS. Вызывается авторингом СЛЕДУЮЩИХ партий.
+    """
+    families = prop_guards().get("families") or {}
+    if not families:
+        return []
+    pos = slot.get("pos") or {}
+    problems: list[str] = []
+    for field in ("identity", "body", "wardrobe", "weave", "action",
+                  "scene", "camera", "style"):
+        for u in pos.get(field) or []:
+            if not u:
+                continue
+            low = u.lower()
+            for fam, spec in families.items():
+                if not re.search(rf"\b{fam}\b", low):
+                    continue
+                if any(comp in low for comp in spec.get("compounds") or []):
+                    continue  # составная форма в том же юните — легально
+                problems.append(
+                    f"голый токен «{fam}» в {field} без составной формы "
+                    f"({', '.join(spec.get('compounds') or [])}) — риск "
+                    f"бытового чтения ({spec.get('mundane')}); уточнить юнит "
+                    "или снять предмет")
+    return problems
+
+
 def format_gate(slot: dict) -> list[str]:
     """Мягкие форматные проверки одного слота (formatGate+details, WARN)."""
     warns: list[str] = []
