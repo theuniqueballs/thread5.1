@@ -140,6 +140,94 @@ class TestPrompt(unittest.TestCase):
         self.assertEqual(len(problems), 2)  # дубликат юнита не считается: юниты уникальны
 
 
+class TestProseGate(unittest.TestCase):
+    """PROSE SUPPLEMENTS TAGS — PROSE NEVER REPLACES TAGS (NIGHT SHIFT 2.0,
+    2026-12-07): проза — добавка в поле prose (≤2), теговые поля сообщают
+    модели ЧТО РИСОВАТЬ. Аудит advisory: помечает, не удаляет."""
+
+    def _slot(self, **pos):
+        base = {"quality": ["detailed"], "subject": ["1girl", "solo"],
+                "identity": ["black hair", "amber eyes", "tan skin"],
+                "body": ["slim grown build, human"],
+                "wardrobe": ["denim shorts, no bra, covered nipples by her crossed arms"],
+                "action": ["arms crossed over the chest, fingers interlaced"],
+                "scene": ["station corridor, wet floor"],
+                "camera": ["upper body shot, waist up, viewed from the front"],
+                "style": ["stylized 2D anime face", "amber gaze at the viewer"],
+                "weave": [], "prose": []}
+        base.update(pos)
+        return {"id": "P01", "claim": "R+", "pos": base}
+
+    def test_concrete_tags_clean(self):
+        """Хороший пример приказа: конкретные теги — 0 замечаний."""
+        self.assertEqual(pp.prose_gate(self._slot()), [])
+
+    def test_author_bad_example_flagged(self):
+        """Плохой пример приказа: «shyly and beautifully covers her chest,
+        so gently that not a hint is visible» — наречия + «so…that»."""
+        slot = self._slot(action=[
+            "shyly and beautifully covers her chest with her delicate fingers, "
+            "so gently that not a hint is visible"])
+        problems = pp.prose_gate(slot)
+        self.assertTrue(any("so gently that" in p for p in problems))
+        self.assertTrue(any("наречие" in p for p in problems))
+
+    def test_of_someone_prose_flagged(self):
+        """«half-smile of someone holding every card» — состояние вместо мимики."""
+        problems = pp.prose_gate(self._slot(
+            style=["stylized 2D anime face", "half-smile of someone holding every card"]))
+        self.assertTrue(any("of someone" in p for p in problems))
+
+    def test_era_binding_flagged(self):
+        """«80s-style hair» — эпоха вместо формы: описываем формой/объёмом/
+        силуэтом, лицо не должно уезжать в ретро-аниме (P22, приказ 2.3)."""
+        problems = pp.prose_gate(self._slot(
+            identity=["shell-white voluminous 80s-style hair", "amber eyes", "tan skin"]))
+        self.assertTrue(any("80s" in p and "эпоха" in p for p in problems))
+        clean = pp.prose_gate(self._slot(
+            identity=["shell-white voluminous hair, full face-framing silhouette",
+                      "amber eyes", "tan skin"]))
+        self.assertEqual(clean, [])
+
+    def test_sufficiency(self):
+        """Пустое измерение, нет мимики, R+ без механики прикрытия."""
+        problems = pp.prose_gate(self._slot(scene=[]))
+        self.assertTrue(any("поле scene пустое" in p for p in problems))
+        problems = pp.prose_gate(self._slot(style=["stylized 2D anime face"],
+                                            action=["leaning on the rail"]))
+        self.assertTrue(any("ни взгляда, ни мимики" in p for p in problems))
+        problems = pp.prose_gate(self._slot(
+            wardrobe=["plain dress"]))
+        self.assertTrue(any("R+-слот без явной механики" in p for p in problems))
+
+    def test_cross_field_dupe_flagged(self):
+        """Один смысл дважды в разных полях — замечание (прецедент P14
+        T5-43: перекрещённые руки и в wardrobe, и в action)."""
+        problems = pp.prose_gate(self._slot(
+            wardrobe=["cropped knit top, no bra beneath, arms crossed under "
+                      "the chest, covered nipples by her own crossed arms"],
+            action=["forehead to the cool pane, arms crossed beneath the chest"]))
+        self.assertTrue(any("дубль смысла" in p for p in problems))
+
+    def test_identity_gaze_not_dupe(self):
+        """identity «amber eyes» + style «amber gaze down» — цвет и направление:
+        поля-объявления ссылуются контентом, дублем не являются."""
+        self.assertEqual(pp.prose_gate(self._slot()), [])
+
+    def test_weave_exempt_from_dupe(self):
+        """weave — клеймо 1:1, дублирует wardrobe по конструкции легально."""
+        self.assertEqual(pp.prose_gate(self._slot(weave=[
+            "bare underneath, arms crossed over the chest, chin dipped"])), [])
+
+    def test_long_poetic_unit_flagged(self):
+        """Юнит > 17 слов в теговом поле — поэтическая конструкция вместо тегов."""
+        problems = pp.prose_gate(self._slot(style=[
+            "stylized 2D anime face",
+            "a long poetic construction describing the quiet dignity of the "
+            "morning that never asked to be witnessed in the first place at all"]))
+        self.assertTrue(any("поэтическая конструкция" in p for p in problems))
+
+
 class TestSignalAnalyzer(unittest.TestCase):
     def setUp(self):
         self.sa = q.SignalAnalyzer()

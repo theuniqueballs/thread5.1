@@ -101,6 +101,12 @@ def build(batch_id: str) -> dict:
         records = [pol.rating_record(s) for s in contract["slots"]]
         policy_problems += pol.check_rating_honesty(records)
         gates["fail"] += [f"policy: {p}" for p in policy_problems]
+        # PROSE SUPPLEMENTS TAGS (NIGHT SHIFT 2.0, 2026-12-07): аудит прозы
+        # против тегов — WARN для незамороженных партий (замороженные не
+        # пересматриваются задним числом, байт-в-байт verify не трогаем)
+        for s in contract["slots"]:
+            gates["warn"] += [f"{s['id']} prose: {w}"
+                              for w in pp.prose_gate(s)]
 
     # --- окно ротации (28 поз/89 палитр/Y последних 3 партий)
     window = vv.rotation_window(contract["rotation_window"]["batches"])

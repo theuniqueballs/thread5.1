@@ -602,6 +602,19 @@ class TestPolicyPipeline(unittest.TestCase):
         self.assertEqual(policy_fails, [], f"политика ругается на корректный контракт: {policy_fails}")
         self.assertTrue(written, "артефакты мини-партии не записаны")
 
+    def test_prose_warn_in_pipeline(self):
+        """PROSE SUPPLEMENTS TAGS — в конвейере: проза вместо тегов в
+        незамороженной партии даёт WARN «prose:» (замороженные партии
+        аудитом не пересматриваются — байт-в-байт verify неприкосновенен)."""
+        def mutate(c):
+            c["slots"][0]["pos"]["style"] = [
+                "half-smile of someone holding every card"]
+        res, report, _ = self._build(mutate)
+        prose_warns = [w for w in res["gates"]["warn"] if "prose:" in w]
+        self.assertTrue(any("of someone" in w for w in prose_warns),
+                        f"проза-нарушение не помечено: {res['gates']['warn'][:5]}")
+        self.assertIn("P01 prose:", report)
+
     def test_rebuild_same_state_keeps_receipt_date(self):
         """Статусный прогон не грязнит дерево: повторная сборка с теми же
         смысловыми полями квитка (batch/fail/warn/sha256/verdict/

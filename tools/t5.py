@@ -27,6 +27,7 @@ from core import batch as cb            # noqa: E402
 from core import characters as cc        # noqa: E402
 from core import bots                    # noqa: E402
 from core import lab                     # noqa: E402
+from core import prompt as pp            # noqa: E402
 from core import visual as vv            # noqa: E402
 
 
@@ -171,6 +172,22 @@ def cmd_poses(flt: str | None) -> int:
     return 0
 
 
+def cmd_prose(batch: str) -> int:
+    """PROSE SUPPLEMENTS TAGS — аудит прозы против тегов (NIGHT SHIFT 2.0,
+    2026-12-07). Печатаются замечания по слотам; фикс — ручной авторинг,
+    аудит только помечает (проза не удаляется автоматически)."""
+    contract = json.loads((cb.BATCHES / batch / "contract.json").read_text(encoding="utf-8"))
+    total = 0
+    for s in contract["slots"]:
+        problems = pp.prose_gate(s)
+        total += len(problems)
+        for p in problems:
+            print(f"{s['id']} {p}")
+    print(f"аудит прозы: {total} замечаний · правило PROSE SUPPLEMENTS TAGS — "
+          "PROSE NEVER REPLACES TAGS")
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(prog="t5")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -184,12 +201,14 @@ def main() -> int:
     sub.add_parser("policy")
     p_lk = sub.add_parser("locks"); p_lk.add_argument("cid", nargs="?")
     p_ps = sub.add_parser("poses"); p_ps.add_argument("filter", nargs="?")
+    p_pr = sub.add_parser("prose"); p_pr.add_argument("batch")
     args = ap.parse_args()
     return {
         "migrate": cmd_migrate, "validate": cmd_validate,
         "characters": cmd_characters, "signals": cmd_signals,
         "build": cmd_build, "lab": cmd_lab, "fund": cmd_fund,
         "policy": cmd_policy, "locks": cmd_locks, "poses": cmd_poses,
+        "prose": cmd_prose,
     }[args.cmd](*( [args.batch] if hasattr(args, "batch") else
                     ([args.cid] if hasattr(args, "cid") else
                      ([args.filter] if hasattr(args, "filter") else [])) ))

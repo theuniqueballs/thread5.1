@@ -230,3 +230,128 @@ def format_gate(slot: dict) -> list[str]:
     if len([l for l in neg_text.split("\n") if l.strip()]) > NEG_LINES_MAX:
         warns.append(f"NEG > {NEG_LINES_MAX} строк")
     return warns
+
+
+# --------------------------------------- PROSE SUPPLEMENTS TAGS (NIGHT SHIFT 2.0)
+# Правило (приказ 2026-12-07): PROSE SUPPLEMENTS TAGS — PROSE NEVER REPLACES
+# TAGS. Проза живёт в поле prose (≤2 клаузулы) как добавка; в теговых полях
+# каждый юнит сообщает модели ЧТО РИСОВАТЬ (поза/руки/взгляд/мимика/одежда/
+# прикрытие/физическое взаимодействие/ракурс/композиция/материал/свет), а не
+# настроение. Аудит advisory (WARN): не удаляет прозу сам, а помечает юниты,
+# где проза ЗАНИМАЕТ МЕСТО конкретного визуального тега.
+
+# 1) слишком длинные поэтические конструкции в теговых полях
+#    (wardrobe — механика прикрытия, легально длинный; camera — сборка
+#    cam(D,A,F); weave — клеймо 1:1; prose — дом прозы: все exempt)
+PROSE_LEN_FIELDS = ("identity", "body", "action", "scene", "style")
+PROSE_LEN_WORDS = 17
+
+# 2) абстрактные фразы без визуального содержания (состояние/оценка вместо
+#    пикселей) — общий словарь, не подгонка под одну партию
+PROSE_ABSTRACT_RES: tuple[tuple[re.Pattern[str], str], ...] = (
+    (re.compile(r"\bof (someone|the one|no one|a woman|a man)\b", re.I),
+     "ментальное состояние вместо мимики — скажи, ЧТО у лица/рта/бровей"),
+    (re.compile(r"\bwho (knows|counts|holds|decides|remembers)\b", re.I),
+     "«кто знает/считает…» — состояние, не пиксели"),
+    (re.compile(r"\bso (gently|softly|carefully|beautifully|shyly|delicately) that\b", re.I),
+     "«так нежно, что…» — описывает не-показанное, результат не рисуется"),
+    (re.compile(r"\b(shyly|beautifully|delicately|gracefully|tenderly|lovingly)\b"),
+     "наречие манеры без визуального содержания"),
+    (re.compile(r"\b(elegance|allure|dignity|patience|old fear|every card|"
+                r"law's edge|old agreement|held note)\b", re.I),
+     "абстрактное существительное — не рисуется; конкретика или поле prose"),
+    (re.compile(r"\b(\d{2,4}s|retro|vintage|old-school|Showa)\b", re.I),
+     "эпоха вместо описания формы — волосы/стиль описываются формой, объёмом, "
+     "длиной, направлением прядей, структурой укладки и силуэтом (80s-style "
+     "риск: лицо и глаза уезжают в ретро-аниме; ориентир — современный "
+     "качественный anime rendering)"),
+)
+
+# 3) достаточность конкретных тегов: обязательные визуальные измерения
+PROSE_REQUIRED_FIELDS = ("identity", "body", "wardrobe", "action", "scene",
+                         "camera", "style")
+EXPRESSION_RE = re.compile(
+    r"\b(gaze|glance|eyes|smile|mouth|brow|lips|expression|grin)\b", re.I)
+# механика прикрытия R+-слота: что именно держит кадр (сигналы приказа)
+RPLUS_MECHANICS_RE = re.compile(
+    r"(covered nipples|handbra|with tape|palms covering|tar hands|"
+    r"tar prints|cupped ink)", re.I)
+
+# 4) повторяющиеся смысловые единицы: near-дубли между РАЗНЫМИ КОНТЕНТНЫМИ
+#    полями. Поля-объявления (identity — цвет глаз/волос, body — анатомия и
+#    канон) КОНТЕНТНЫМИ полями ссылуются по грамматике: «pearl-grey gaze» в
+#    style поверх «pearl-grey eyes» в identity — не дубль, а цвет + направление.
+#    weave — клеймо 1:1, дублирует по конструкции: exempt.
+PROSE_DUP_FIELDS = ("wardrobe", "action", "scene", "camera", "style")
+PROSE_DUP_SHARE = 0.55
+
+
+def prose_gate(slot: dict) -> list[str]:
+    """PROSE SUPPLEMENTS TAGS — PROSE NEVER REPLACES TAGS (аудит, WARN).
+
+    Четыре класса замечаний (приказ NIGHT SHIFT 2.0, 2026-12-07):
+      1. слишком длинные поэтические конструкции в теговых полях;
+      2. абстрактные фразы без визуального содержания;
+      3. недостаточность конкретных тегов (пустое измерение, нет мимики,
+         R+ без явной механики прикрытия);
+      4. повторяющиеся смысловые единицы между полями.
+    Аудит не удаляет прозу — он помечает кандидатов на переписывание:
+    художественная добавка переезжает в поле prose (≤2), конкретный визуал
+    остаётся тегом.
+    """
+    pos = slot.get("pos") or {}
+    problems: list[str] = []
+
+    # 1) длинная поэтика в теговых полях
+    for field in PROSE_LEN_FIELDS:
+        for u in pos.get(field) or []:
+            n = pos_word_count(u)
+            if n > PROSE_LEN_WORDS:
+                problems.append(
+                    f"поле {field}: юнит {n} слов > {PROSE_LEN_WORDS} — "
+                    "поэтическая конструкция вместо тегов")
+
+    # 2) абстрактные фразы без визуального содержания
+    #    (все совпадения, не первое: юнит может нести несколько классов прозы)
+    for field in POS_FIELDS:
+        for u in pos.get(field) or []:
+            for rx, hint in PROSE_ABSTRACT_RES:
+                m = rx.search(u)
+                if m:
+                    problems.append(
+                        f"поле {field}: абстракция «{m.group(0)}» — {hint}; "
+                        "проза живёт в поле prose (≤2)")
+
+    # 3) достаточность конкретных тегов
+    for field in PROSE_REQUIRED_FIELDS:
+        if not [u for u in (pos.get(field) or []) if u.strip()]:
+            problems.append(f"недостаточность: поле {field} пустое")
+    expr_blob = " ".join((pos.get("style") or []) + (pos.get("action") or []))
+    if not EXPRESSION_RE.search(expr_blob):
+        problems.append("недостаточность: ни взгляда, ни мимики в style/action")
+    if slot.get("claim") == "R+":
+        mech_blob = " ".join((pos.get("wardrobe") or []) + (pos.get("weave") or []))
+        if not RPLUS_MECHANICS_RE.search(mech_blob):
+            problems.append(
+                "недостаточность: R+-слот без явной механики прикрытия "
+                "в wardrobe/weave (сигнал ≠ кадр)")
+
+    # 4) повторяющиеся смысловые единицы между разными полями
+    sigs = []
+    for field in PROSE_DUP_FIELDS:
+        for u in pos.get(field) or []:
+            words = {w.lower() for w in re.findall(r"[a-z]{4,}", u)}
+            if words:
+                sigs.append((field, u, words))
+    for i in range(len(sigs)):
+        for j in range(i + 1, len(sigs)):
+            f1, u1, w1 = sigs[i]
+            f2, u2, w2 = sigs[j]
+            if f1 == f2:
+                continue
+            shared = len(w1 & w2)
+            if shared and shared / min(len(w1), len(w2)) >= PROSE_DUP_SHARE:
+                problems.append(
+                    f"дубль смысла: {f1} «{u1[:44]}…» ↔ {f2} «{u2[:44]}…» "
+                    f"({shared} общих слов) — одно и то же дважды")
+    return problems

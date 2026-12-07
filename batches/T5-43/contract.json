@@ -1586,7 +1586,7 @@
     "style": [
      "stylized 2D anime face",
      "sea-glass gaze half-lidded, lit from within",
-     "slow dancer's smile, one beat behind"
+     "slow dancer's smile trailing the beat"
     ],
     "prose": [
      "the light follows her because it is hers"
@@ -1910,7 +1910,7 @@
     ],
     "wardrobe": [
      "soaked white shirt knotted at the sternum, nothing underneath, covered nipples by the shirt's soaked cross",
-     "wool shawl hauled taut across the chest by both fists"
+     "wool shawl stretched taut across the chest"
     ],
     "weave": [
      "shawl hauled taut across the chest by both fists, sitting at the brine pool's glass rim, the salt sheet doubling her + water-level camera"
@@ -2014,7 +2014,7 @@
     "style": [
      "stylized 2D anime face",
      "amber gaze straight through the lure at the viewer",
-     "still mouth, patience older than the trench"
+     "still mouth, set level"
     ],
     "prose": [
      "the light promises; she decides"
@@ -2101,10 +2101,11 @@
     "style": [
      "stylized 2D anime face",
      "pink gaze down the aisle at the viewer, bridal-solemn",
-     "smile at the corner, already in on the joke"
+     "smile tugging at one corner"
     ],
     "prose": [
-     "the aisle runs the wrong way"
+     "the aisle runs the wrong way",
+     "she is already in on the joke"
     ]
    },
    "neg": {
@@ -2437,7 +2438,7 @@
     "style": [
      "stylized 2D anime face",
      "dark-red gaze slant-ahead, locked on the exit",
-     "the grin with the extra teeth, earned"
+     "wide sharp grin"
     ],
     "prose": [
      "the current loses"
@@ -2513,7 +2514,7 @@
     "style": [
      "stylized 2D anime face",
      "hazel glance down the lens from the lean, unhurried",
-     "smile of someone on schedule"
+     "tight pleased smile"
     ],
     "prose": [
      "the seal glows; she runs on time"
@@ -2580,7 +2581,7 @@
      "human"
     ],
     "wardrobe": [
-     "cropped knit top, no bra beneath, arms crossed under the chest, covered nipples by her own crossed arms",
+     "cropped knit top, no bra beneath, covered nipples by her own crossed arms",
      "soft trousers, cuffs glowing faint where the freckles rub"
     ],
     "weave": [
@@ -2858,7 +2859,7 @@
     ],
     "style": [
      "stylized 2D anime face",
-     "grey gaze on the sweep, listening with the whole face",
+     "grey gaze on the sweep, head cocked, whole face intent",
      "mouth counting the waltz under breath"
     ],
     "prose": [
@@ -3022,7 +3023,7 @@
     "style": [
      "stylized 2D anime face",
      "amber gaze down the mast's line, measuring the drop",
-     "grin at the steel's old fear"
+     "unbothered grin, teeth set"
     ],
     "prose": [
      "the mast trusts her more than the sea"
@@ -3253,7 +3254,7 @@
      "solo"
     ],
     "identity": [
-     "shell-white voluminous 80s-style hair",
+     "shell-white voluminous hair, full face-framing silhouette",
      "lacquer-red eyes",
      "moon-white skin"
     ],
@@ -3283,10 +3284,11 @@
     "style": [
      "stylized 2D anime face",
      "lacquer-red gaze down at the viewer, amused all the way to the pupils",
-     "half-smile of someone holding every card she needs"
+     "small deliberate half-smile"
     ],
     "prose": [
-     "the ribbon is the question"
+     "the ribbon is the question",
+     "she already holds every card she needs"
     ]
    },
    "neg": {
@@ -3372,7 +3374,7 @@
     "style": [
      "stylized 2D anime face",
      "ink-dark gaze level out of the tar at the viewer, unhurried",
-     "lips closed on the first word of an old agreement"
+     "lips closed, holding back the first word"
     ],
     "prose": [
      "the tar chooses its grip carefully"
@@ -3464,7 +3466,7 @@
     ],
     "style": [
      "stylized 2D anime face",
-     "cheeks flushed hot rose, vivid crimson glowing irises bright with the heat",
+     "cheeks flushed hot rose, the glow flaring in her irises",
      "embarrassed-pleased grin, one canine bright"
     ],
     "prose": [
@@ -3619,7 +3621,7 @@
      "human"
     ],
     "wardrobe": [
-     "damp silk sheet wrapped waist-down, no bra, covered nipples by the sheet's bunched drape at the collarbone",
+     "damp silk sheet wrapped waist-down, no bra, covered nipples by the sheet's bunched drape",
      "one wet line drying slower than the rest"
     ],
     "weave": [
@@ -3627,7 +3629,7 @@
     ],
     "action": [
      "the sheet's bunched drape held at the collarbone by one palm",
-     "head turned to let the wet line speak down the spine"
+     "head turned over the shoulder, the wet line tracing the spine"
     ],
     "scene": [
      "the station's drying nook, cold vent at one wall",
@@ -3813,7 +3815,7 @@
     "style": [
      "stylized 2D anime face",
      "silver gaze straight through the arrangement at the viewer",
-     "calm mouth of someone who counts hands"
+     "calm level mouth"
     ],
     "prose": [
      "six hands, one decision"
@@ -3880,8 +3882,7 @@
      "human"
     ],
     "wardrobe": [
-     "denim shorts, topless with tape, the tape crossing in a clean X over bare skin",
-     "one spare tape strip still on the roll at her wrist"
+     "denim shorts, topless with tape, the tape crossing in a clean X over bare skin"
     ],
     "weave": [
      "set against the cold glass partition behind the viewer, both palms flat on the pane, the tape's clean X holding the chest line against the glass's fog + viewed through a foreground element"
@@ -3900,7 +3901,7 @@
     "style": [
      "stylized 2D anime face",
      "pale-blue gaze level through the glass, unblinking",
-     "mouth at the edge of a shiver, refusing it"
+     "mouth pressed flat and level"
     ],
     "prose": [
      "clean lines hold better than hands"
@@ -3986,7 +3987,7 @@
     "style": [
      "stylized 2D anime face",
      "gold gaze down at the falling hem, unhurried",
-     "half-smile at the law's edge"
+     "small half-smile, one brow raised"
     ],
     "prose": [
      "covered reads through; bare reads out"
@@ -4059,8 +4060,7 @@
      "catching the ink-veil mid-drift with both palms cupped, ink pooling in the hollows, her gaze angled down at the viewer through the wet strand + profile, half-face split"
     ],
     "action": [
-     "both palms cupped under the drifting ink-veil",
-     "gaze angled down through the wet strand at the viewer, held"
+     "both palms cupped under the drifting ink-veil"
     ],
     "scene": [
      "the ink bay's still pool, the station's one lamp halved by the door",
@@ -4072,7 +4072,7 @@
     "style": [
      "stylized 2D anime face",
      "dark-red gaze angled down through the strand, deliberate",
-     "lips at the caught breath"
+     "lips parted, breath caught"
     ],
     "prose": [
      "the look is the hold"
@@ -4238,7 +4238,7 @@
     ],
     "style": [
      "stylized 2D anime face",
-     "glass-blue gaze down into the glow, patient as a held note",
+     "glass-blue gaze down into the glow, steady and unblinking",
      "joint-dot cheeks catching the light in rows"
     ],
     "prose": [
