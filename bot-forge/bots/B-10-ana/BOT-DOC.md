@@ -122,7 +122,7 @@ greeting_slots: 4               # ОЖИДАЕМОЕ число гритинго
 hashtags: [party, closetgame, slowburn, dragongirl, originalcharacter]   # 5/5 (гейт L00); v2.1: sevendates снят (слабо искомое слово)
 images: [SO-18]                # draft: основная картинка - шкаф (Seven Minutes)
 editor: IE-B10                 # Image Editor state pack v3 (новая ось + banner)
-version: v2.1
+version: v2.2
 status: prototype              # READY FOR AUTHOR REVIEW
 ```
 
