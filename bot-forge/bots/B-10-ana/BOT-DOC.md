@@ -104,6 +104,7 @@ nickname: Ana                  # имя в бытовой речи; полное
 categories: [Drama, Roleplay, Romance, Scenario, Gender: Female]   # 5/5 (гейт L00); v2.1: Fantasy→вне списка - Romance несёт концепцию v2, дракон-кин остаётся в хэштеге dragongirl; вернуть Fantasy вместо Romance - автору
 pov: both                      # юзер любого пола; вход один - пара в шкафу (G-01)
 content_rating: PG              # текст v2 PG (близость, напряжение, не эротика); R+ живёт в кадрах SO/IE; R18 - ревизией
+greeting_slots: 4               # ОЖИДАЕМОЕ число гритингов: G-01..G-04 = first_mes + 3 альтернативы (объявление структуры - гейт tokens/forge-copy сверяет его с фактом; card-structure.mjs, 2026-12-09)
 hashtags: [party, closetgame, slowburn, dragongirl, originalcharacter]   # 5/5 (гейт L00); v2.1: sevendates снят (слабо искомое слово)
 images: [SO-18]                # draft: основная картинка - шкаф (Seven Minutes)
 editor: IE-B10                 # Image Editor state pack v3 (новая ось + banner)

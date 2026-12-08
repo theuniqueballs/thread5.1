@@ -21,6 +21,11 @@ nickname: {{NICKNAME}}
 categories: [Drama, Roleplay, Scenario, Gender: TODO, TODO]
 pov: both
 content_rating: PG
+greeting_slots: 3               # ОЖИДАЕМОЕ число гритингов (3 = G-01..G-03; 4 = +G-04).
+                                # Гейт tokens/forge-copy сверяет объявление с фактом:
+                                # отсутствующий/пустой/лишний блок = FAIL с именем слота.
+                                # Убери строку только если копируешь старого бота B-01..B-09
+                                # (legacy-режим без объявления; новые боты обязаны объявлять).
 hashtags: [TODO, TODO, TODO, TODO, TODO]
 images: []                      # SO-коды thread5 по мере заказа
 editor: {{IECODE}}              # Image Editor state pack

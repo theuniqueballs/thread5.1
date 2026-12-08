@@ -1,9 +1,11 @@
 // Счётчик бюджетов публикуемых полей BOT-DOC (tok = cl100k_base, как на карточке Yodayo).
 // Использование: bun bot-forge/tools/tokens.mjs <bot-doc.md>
-// Проверяет: токены/символы полей, кириллицу в EN-полях, em dash, формат "речь" *действие*.
+// Проверяет: токены/символы полей, кириллицу в EN-полях, em dash, формат "речь" *действие*,
+// структуру гритингов (объявление greeting_slots в L00 PASSPORT — card-structure.mjs).
 
 import { readFileSync } from "fs";
 import { encodingForModel } from "js-tiktoken";
+import { readCardStructure, greetingGate } from "./card-structure.mjs";
 
 const enc = encodingForModel("gpt-4"); // cl100k_base
 
@@ -85,6 +87,10 @@ const failMsg = (k, msg) => {
   console.log(`  FAIL ${k}: ${msg}`);
 };
 
+// Структура гритингов: объявление greeting_slots в L00 PASSPORT.
+// Нет объявления → legacy-режим B-01..B-09 (вывод не меняется).
+const structure = readCardStructure(md);
+
 for (const [k, v] of Object.entries(fields)) {
   if (!v) {
     console.log(`${k}: MISSING`);
@@ -102,6 +108,17 @@ for (const [k, v] of Object.entries(fields)) {
   }
 }
 
+// гейт структуры гритингов (greeting_slots): одинаковая правда с forge-copy.mjs
+const greetTexts = { 1: fields.G01, 2: fields.G02, 3: fields.G03, 4: fields.G04 };
+const structureFails = greetingGate(md, greetTexts);
+for (const msg of structureFails) failMsg("greeting", msg);
+if (structure.declared != null) {
+  console.log(
+    `greeting_slots: ${structure.declared} (L00 PASSPORT)` +
+      (structureFails.length === 0 ? ` — все ${structure.declared} входа на месте` : ""),
+  );
+}
+
 // бюджетные гейты
 const p = fields.persona ? enc.encode(fields.persona).length : 0;
 const s = fields.world_scenario ? enc.encode(fields.world_scenario).length : 0;
@@ -114,3 +131,5 @@ if (d && d > 700) failMsg("description", `${d} chars > 700`);
 if (DASH.test(md)) failMsg("document", "em/en dash где-то в документе");
 
 console.log(fail === 0 ? "=== ALL GATES OK ===" : `=== GATES FAILED: ${fail} ===`);
+// код выхода: FAIL = ненулевой (раньше печатался, но сценарии видели успех)
+if (fail > 0) process.exitCode = 1;

@@ -69,6 +69,7 @@ nickname: Doe
 categories: [Drama, Roleplay, Scenario, Gender: Female, Fantasy]
 pov: both                      # юзер любого пола; ничего о юзере не предполагается
 content_rating: PG              # слёзы, не эротика; R+ для Doe - отдельной ревизией по слову
+greeting_slots: 4               # ОЖИДАЕМОЕ число гритингов: G-01..G-04 = first_mes + 3 альтернативы (объявление структуры - гейт tokens/forge-copy сверяет его с фактом; card-structure.mjs, 2026-12-09)
 hashtags: [christmaseve, slowburn, tearjerker, dragondeer, originalcharacter]
 images: []                      # SO не заказана; слот титульника открыт (решение автора)
 editor: IE-B11                  # Image Editor state pack (минимальный разумный комплект)

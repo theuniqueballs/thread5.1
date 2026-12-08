@@ -11,9 +11,12 @@
 // copy-ready: выделяй, вставляй, ничего больше не собирай руками.
 // Законы языка/формата/бюджетов — те же, что у tokens.mjs (кириллица в EN,
 // em/en dash, порванные звёздочки, бюджеты persona/scenario/description).
+// Структура гритингов — из объявления greeting_slots в L00 PASSPORT
+// (card-structure.mjs): валидация и бандл видят одно и то же.
 
 import { readFileSync, writeFileSync } from "fs";
 import { encodingForModel } from "js-tiktoken";
+import { readCardStructure, greetingGate } from "./card-structure.mjs";
 
 const enc = encodingForModel("gpt-4"); // cl100k_base
 
@@ -75,6 +78,29 @@ const DASH = /[—–]/;
 
 const md = readFileSync(process.argv[2], "utf8");
 
+const structure = readCardStructure(md);
+
+// Поля гритингов строятся из ОДНОГО объявления (card-structure.mjs):
+//   greeting_slots: N  -> first_mes + N-1 альтернативы, все обязательны;
+//   нет объявления     -> legacy B-01..B-09: 3 входа, alternate_greeting_3
+//                         добавляется только если блок G-04 существует
+//                         (гейт при этом честно FAILит: объяви greeting_slots).
+const GREETING_FIELDS = [
+  ["first_mes", /^### G-01\b/m],
+  ["alternate_greeting_1", /^### G-02\b/m],
+  ["alternate_greeting_2", /^### G-03\b/m],
+  ["alternate_greeting_3", /^### G-04\b/m],
+]; // максимум платформы: first_mes + 3 альтернативы
+
+let greetingFields;
+if (structure.declared != null) {
+  greetingFields = GREETING_FIELDS.slice(0, structure.declared);
+} else {
+  greetingFields = GREETING_FIELDS.slice(0, 3);
+  if (quoteAfter(md, GREETING_FIELDS[3][1]) != null)
+    greetingFields.push(GREETING_FIELDS[3]);
+}
+
 const card = {
   name: (md.match(/^name:\s*(.+)$/m) ?? [])[1]?.trim() ?? null,
   nickname: (md.match(/^nickname:\s*([^#\n]+)/m) ?? [])[1]?.trim() ?? null,
@@ -82,15 +108,9 @@ const card = {
   creator_notes: fenceFlat(md, /^### CREATOR NOTES/m),
   persona: fenceFlat(md, /^### persona\b/m),
   scenario: fenceFlat(md, /^### world_scenario/m),
-  first_mes: quoteAfter(md, /^### G-01\b/m),
-  alternate_greeting_1: quoteAfter(md, /^### G-02\b/m),
-  alternate_greeting_2: quoteAfter(md, /^### G-03\b/m),
-  // G-04 — опциональный второй альтернативный вход (B-10/B-11 v2+:
-  // четыре гритинга). У ботов с тремя гритингами поля нет — карточка
-  // полная и без него; Missing-гейт на него не распространяется.
-  ...(quoteAfter(md, /^### G-04\b/m)
-    ? { alternate_greeting_3: quoteAfter(md, /^### G-04\b/m) }
-    : {}),
+  ...Object.fromEntries(
+    greetingFields.map(([key, re]) => [key, quoteAfter(md, re)]),
+  ),
   example_dialogue: fenceAfter(md, /^## L07 DIALOGUE/m),
   // L03 ENGINE НЕ в карте: внутренний проектный документ (закон R1-R7 -
   // engine не публикуется, моделью не читается; system note бот-формы
@@ -104,10 +124,7 @@ const ORDER = [
   "creator_notes",
   "persona",
   "scenario",
-  "first_mes",
-  "alternate_greeting_1",
-  "alternate_greeting_2",
-  ...(card.alternate_greeting_3 ? ["alternate_greeting_3"] : []),
+  ...greetingFields.map(([k]) => k),
   "example_dialogue",
 ];
 
@@ -158,16 +175,35 @@ if (asJson) {
   console.log(bundle.join("\n\n"));
 }
 
-/* законы (в stderr — бандл/stdout остаётся чистым для копирования) */
-const REQUIRED = ORDER.filter((k) => k !== "alternate_greeting_3"); // G-04 опционален
+/* законы (в stderr — бандл/stdout остаётся чистым для копирования).
+   Все поля карты обязательны: карта построена по объявлению greeting_slots
+   (card-structure.mjs) — «опционального» G-04 больше не существует. */
 for (const k of ORDER) {
   const v = card[k];
-  if (v == null && REQUIRED.includes(k))
+  if (v == null)
     failMsg(k, "MISSING — поле не собрано, карточка неполная");
   if (CYR.test(v ?? "")) failMsg(k, "кириллица в EN-поле (закон языка v1.3)");
   if (DASH.test(v ?? "")) failMsg(k, "em/en dash в тексте (закон типографики)");
   if (k !== "name" && k !== "nickname" && brokenEmphasis(v ?? ""))
     failMsg(k, "реплика внутри звёздочек или порванные звёздочки (закон формата v1.4.2)");
+}
+
+// гейт структуры гритингов (greeting_slots): одинаковая правда с tokens.mjs
+const greetTexts = {
+  1: card.first_mes,
+  2: card.alternate_greeting_1,
+  3: card.alternate_greeting_2,
+  4: card.alternate_greeting_3,
+};
+const structureFails = greetingGate(md, greetTexts);
+for (const msg of structureFails) failMsg("greeting", msg);
+if (structure.declared != null) {
+  console.error(
+    `greeting_slots: ${structure.declared} (L00 PASSPORT)` +
+      (structureFails.length === 0
+        ? ` — карта собрана по объявлению (${structure.declared} входа)`
+        : ""),
+  );
 }
 const p = card.persona ? enc.encode(card.persona).length : 0;
 if (p && (p < 500 || p > 700)) failMsg("persona", `${p} tok вне 500-700`);
