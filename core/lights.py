@@ -44,11 +44,10 @@ SINGLE_SOURCE_RE = re.compile(
     r"(\b(one|only)\b[^\n]{0,60}\b(glow|lume|light|lit|gleam|shine)|"
     r"\b(glow|lume|light|lit|gleam|shine)\w*[^\n]{0,40}\b(one|only)\b|"
     r"the single light source|dimmed to one)", re.I)
-
-# гарды против спавна дубликатов (data/negative-base.json scene_light_guards,
-# послерендерный урок T5-31/T5-42: спавн связок источников)
-GUARD_TOKENS = ("extra torches", "lanterns", "chandeliers",
-                "duplicate light fixtures", "floating light sources")
+# (F5, аудит 2026-12-08: зашитый в код список GUARD_TOKENS удалён —
+# источник гардов против спавна дубликатов — данные
+# data/negative-base.json scene_light_guards.guards; в данных 7 гардов,
+# в коде было 5 и списки уже дрейфовали: «extra candles»/«lamps»)
 
 
 def load_types() -> list[dict]:
@@ -89,8 +88,8 @@ def slot_light_check(slot: dict,
        является предметом темы (allowed_props — theme_words legal_as_object
        контракта: lure-light, glow-bell, bio-lume bell…).
     2. Одноисточниковая сцена без NEG-гардов против спавна дубликатов
-       (scene_light_guards: extra torches / lanterns / chandeliers /
-       duplicate light fixtures / floating light sources).
+       (источник — данные: scene_light_guards из negative-base, тот же
+       список, что получает композитор; F5 — без дубля списка в коде).
     """
     props = {p.lower() for p in (allowed_props or set())}
     claimed = _claimed(slot)
@@ -118,20 +117,27 @@ def slot_light_check(slot: dict,
                     f"поле {field}: прибор «{m.group(0)}» при описании света — "
                     "продублировать характером света (цвет/направление), "
                     "прибор держать только как предмет")
-    # одноисточниковые сцены — гарды против спавна
+    # одноисточниковые сцены — гарды против спавна (источник — данные, F5)
     scene_units = (slot.get("pos") or {}).get("scene") or []
     single = any(SINGLE_SOURCE_RE.search(u) for u in scene_units)
     if single:
-        neg_blob = " ".join(
-            (slot.get("neg") or {}).get("thematic_guards", [])
-            + (slot.get("neg") or {}).get("extra", []))
-        neg_blob += " " + (slot.get("neg_text") or "").lower()
-        missing = [g for g in GUARD_TOKENS if g not in neg_blob]
-        if missing:
+        guards = scene_light_guards()
+        if not guards:
             problems.append(
-                "одноисточниковая сцена без NEG-гардов против спавна "
-                f"дубликатов (нет: {', '.join(missing)}) — scene_light_guards "
-                "(послерендерный урок спавна связок)")
+                "scene_light_guards отсутствуют в negative-base.json — проверка "
+                "одноисточниковых сцен отключена (послерендерный урок спавна "
+                "связок источников)")
+        else:
+            neg_blob = " ".join(
+                (slot.get("neg") or {}).get("thematic_guards", [])
+                + (slot.get("neg") or {}).get("extra", []))
+            neg_blob += " " + (slot.get("neg_text") or "").lower()
+            missing = [g for g in guards if g not in neg_blob]
+            if missing:
+                problems.append(
+                    "одноисточниковая сцена без NEG-гардов против спавна "
+                    f"дубликатов (нет: {', '.join(missing)}) — scene_light_guards "
+                    "(послерендерный урок спавна связок)")
     return problems
 
 

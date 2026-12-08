@@ -25,6 +25,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
@@ -877,6 +878,37 @@ class TestLights(unittest.TestCase):
         slot["neg"] = {"thematic_guards": ["clothed torso"],
                        "extra": [", ".join(lt.scene_light_guards())]}
         self.assertEqual(lt.slot_light_check(slot, set()), [])
+
+    def test_guard_list_lives_in_data(self):
+        """F5 (аудит 2026-12-08): список гардов света — из данных, не из
+        зашитой константы кода. Слот с гардов старого код-списка (5 токенов)
+        всё ещё помечается: в данных 7 (extra candles/lamps — дрейф, который
+        код-список пропускал)."""
+        from core import lights as lt
+        old_code_list = ["extra torches", "lanterns", "chandeliers",
+                         "duplicate light fixtures", "floating light sources"]
+        guards = lt.scene_light_guards()
+        self.assertTrue(set(old_code_list) <= set(guards))
+        self.assertGreater(len(guards), len(old_code_list))
+        slot = {"pos": {"scene": ["abyss pocket, one wall torch only, the single light source"]},
+                "neg": {"thematic_guards": [],
+                        "extra": [", ".join(old_code_list)]},
+                "claimed_subjects": []}
+        problems = lt.slot_light_check(slot, set())
+        self.assertTrue(any("одноисточниковая сцена без NEG-гардов" in p
+                             for p in problems))
+
+    def test_missing_scene_light_guards_loud(self):
+        """F5/F1: пустые scene_light_guards в данных — громкий WARN, не
+        тихий пропуск (проверка одноисточниковых сцен не отключается
+        молча)."""
+        from core import lights as lt
+        with mock.patch.object(lt, "scene_light_guards", lambda: []):
+            slot = {"pos": {"scene": ["abyss pocket, one wall torch only, the single light source"]},
+                    "claimed_subjects": []}
+            problems = lt.slot_light_check(slot, set())
+        self.assertTrue(any("scene_light_guards отсутствуют" in p
+                             for p in problems))
 
     def test_author_character_examples_clean(self):
         """Формулировки приказа — характер света без прибора: чисто."""
