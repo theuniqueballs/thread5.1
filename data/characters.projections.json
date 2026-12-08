@@ -21,7 +21,39 @@
         "status": "active",
         "one_line": "square white medical eyepatch over the left eye"
       },
-      "essential_locks": null
+      "essential_locks": {
+        "pos_units": {
+          "identity": [
+            "platinum-white hair in twin ponytails",
+            "soft purple right eye",
+            "square white medical eyepatch over the left eye",
+            "pale ivory skin",
+            "small neck tattoo"
+          ],
+          "body": [
+            "slender body, narrow frame",
+            "soft natural-set breasts",
+            "adult woman"
+          ]
+        },
+        "neg_guards": [
+          "pink hair",
+          "black hair",
+          "red eyes",
+          "two eyes visible",
+          "eyepatch over the right eye",
+          "two eyepatches",
+          "no eyepatch",
+          "large breasts",
+          "full hourglass build"
+        ],
+        "no_pos_words": [],
+        "adult_markers": [
+          "adult woman"
+        ],
+        "critical_lock": "eyepatch — ВСЕГДА левый глаз (правый открыт, soft purple); платиново-белые твин-понитейлы; узкая стройная рама FAM-B B3 (soft natural-set), НЕ пышная",
+        "identity_note": "Sue — OCID 1; глаз под повязкой не рисуется; татуировка на шее — канонический знак (в POS всегда)"
+      }
     },
     "miyu": {
       "render_tags": [
@@ -42,7 +74,39 @@
         "status": "active",
         "one_line": "sharp triangular anime fangs"
       },
-      "essential_locks": null
+      "essential_locks": {
+        "pos_units": {
+          "identity": [
+            "long straight black hair, hime cut, blunt bangs, long sidelocks",
+            "heterochromia, left eye red, right eye blue",
+            "warm light tan skin",
+            "sharp triangular anime fangs"
+          ],
+          "body": [
+            "slim elegant body",
+            "soft natural-set breasts"
+          ]
+        },
+        "neg_guards": [
+          "single eye color",
+          "matching eyes",
+          "brown eyes",
+          "blunt fangs",
+          "round human teeth",
+          "blonde hair",
+          "red hair",
+          "white hair",
+          "silver hair",
+          "pale skin",
+          "dark skin",
+          "curly hair",
+          "wavy hair"
+        ],
+        "no_pos_words": [],
+        "adult_markers": [],
+        "critical_lock": "гетерохромия red left / blue right — ЕДИНСТВЕННАЯ в ростере (special_feature_note канона: cap 1 применим к ДРУГИМ OC, не к её собственным партиям); строки не разворачивать (инцидент Miyu — закон); клыки — острые треугольные, не круглые зубы",
+        "identity_note": "adult-маркер в каноне отсутствует — не добавлялся (закон: возраст не придумывается); живой прецедент T5-09 P02 держал adult woman в NEG против milf-дрейфа; hime cut не распускать «рассыпанной волной» — состояние волос добавляется юнитом, не мутацией канона"
+      }
     },
     "yui": {
       "render_tags": [
@@ -254,7 +318,42 @@
         "status": "active",
         "one_line": "faint bisque seams at elbows and knees"
       },
-      "essential_locks": null
+      "essential_locks": {
+        "pos_units": {
+          "identity": [
+            "glossy dark-brown doll curls, chin-to-shoulder length, uncanny fixed ringlets",
+            "pale glass-grey eyes, half-lidded, a painted stillness",
+            "warm bisque porcelain skin, matte finish"
+          ],
+          "body": [
+            "small-boned doll frame, articulating joints",
+            "ball joints at elbows and knees",
+            "faint bisque seams at elbows and knees",
+            "modest softly mounded breasts",
+            "fixed painted blush in two small circles"
+          ]
+        },
+        "neg_guards": [
+          "human skin",
+          "skin pores",
+          "skin texture",
+          "no seams",
+          "no ball joints",
+          "human joints",
+          "glossy living skin",
+          "subsurface glow",
+          "lively expression",
+          "warm breath visible",
+          "green skin",
+          "grey-green skin",
+          "straight hair",
+          "loose flowing hair"
+        ],
+        "no_pos_words": [],
+        "adult_markers": [],
+        "critical_lock": "фарфоровая КУКЛА, не обычная девушка (приказ 2026-12-09): шарнирные суставы и швы — всегда, румянец нарисован двумя неподвижными кругами; бисквит — никогда зеленоватый; глянец живой кожи и subsurface glow — в NEG",
+        "identity_note": "инструкция канона «no subsurface glow» уехала в neg_guards по её же смыслу (анти-щит), POS несёт позитивную форму «matte finish»"
+      }
     },
     "lyn": {
       "render_tags": [
@@ -666,7 +765,42 @@
         "status": "active",
         "one_line": "pink-soft inner ear fur — ловит первый свет рассвета (R03, рендер-подтверждено P13)"
       },
-      "essential_locks": null
+      "essential_locks": {
+        "pos_units": {
+          "identity": [
+            "honey-blonde hair in loose high pigtails",
+            "amber fox-patient eyes",
+            "warm ivory skin"
+          ],
+          "body": [
+            "R03 Kitsune: perked fox ears with soft pink inner fur",
+            "single smoke-grey fox tail acting as a counterweight",
+            "supple build, medium breasts",
+            "even rows of golden thread wound around her right wrist",
+            "adult woman"
+          ]
+        },
+        "neg_guards": [
+          "nine tails",
+          "multiple tails",
+          "two tails",
+          "three tails",
+          "silver-tipped fox ears",
+          "shell-white hair",
+          "lacquer-red eyes",
+          "drooping fox ears",
+          "golden tail",
+          "silver-white hair",
+          "slit pupils",
+          "bangs"
+        ],
+        "no_pos_words": [],
+        "adult_markers": [
+          "adult woman"
+        ],
+        "critical_lock": "ровно ОДИН дымчато-серый хвост (хвост-противовес; НЕ Nier: у той девять); уши небольшие стоячие, розовая внутренняя шерсть; зрачок круглый, не щель (НЕ Sol); чёлки нет",
+        "identity_note": "Qwen — OCID 25, R03 Kitsune; PH: «a young woman with a supple build» — взрослость подаётся взрослыми маркерами; золотая нить на правом запястье — знак-подпись (в кадрах без нити — слабый золотистый блеск-каллюс)"
+      }
     },
     "ruuj": {
       "render_tags": [
@@ -752,7 +886,45 @@
         "status": "active",
         "one_line": "paired drill curls — парные кудри-дрели у висков, качают счёт завитков (механика причёски: счёт = движение; НЕ прятать под капюшоны/шапки/платки)"
       },
-      "essential_locks": null
+      "essential_locks": {
+        "pos_units": {
+          "identity": [
+            "bubblegum-pink hair in paired drill curls",
+            "candy-red eyes, display-warm",
+            "peach-cream skin",
+            "pink round glasses",
+            "small heart-shaped earrings"
+          ],
+          "body": [
+            "young slight build",
+            "small-and-softly-mounded",
+            "human, no kin anatomy"
+          ]
+        },
+        "neg_guards": [
+          "straight hair",
+          "loose flowing hair",
+          "black hair",
+          "blonde hair",
+          "blue eyes",
+          "green eyes",
+          "slit pupils",
+          "glowing eyes",
+          "pale grey skin",
+          "mature",
+          "muscular",
+          "broad shoulders",
+          "flat chest",
+          "washboard",
+          "no glasses",
+          "child-like",
+          "hair hidden under a hood"
+        ],
+        "no_pos_words": [],
+        "adult_markers": [],
+        "critical_lock": "парные кудри-дрели НЕ прячутся (механика причёски: счёт = движение; никаких капюшонов/шапок/платков); очки розовые круглые + серьги-сердечки — канон-приказ 2026-12-05; flat/washboard — NEG, never POS (закон b_fam); НЕ путать с Doe (B-11)",
+        "identity_note": "young slight build — вербатим канона (писцово по рендеру P16); adult-маркер в каноне отсутствует — не добавлялся (закон: возраст не придумывается)"
+      }
     },
     "nier": {
       "render_tags": [
@@ -872,7 +1044,42 @@
         "status": "active",
         "one_line": "large round smoke-tinted glasses — круглые дымчатые очки: ЛЮБОВЬ АВТОРА с рендера («Мне понравились круглые очки… Будешь глядеть инбокс - заберёшь очки тоже») —"
       },
-      "essential_locks": null
+      "essential_locks": {
+        "pos_units": {
+          "identity": [
+            "raven-black hair in low finger waves, the waves' frame set even without the veil",
+            "amber-bronze eyes",
+            "large round smoke-tinted glasses",
+            "black crescent moon mark on the forehead",
+            "warm light skin"
+          ],
+          "body": [
+            "R41 Witch-kin",
+            "hourglass build, medium breasts",
+            "human face",
+            "red leather psalter held close",
+            "adult woman"
+          ]
+        },
+        "neg_guards": [
+          "no glasses",
+          "square glasses",
+          "small glasses",
+          "contact lenses",
+          "white crescent on the forehead",
+          "no crescent mark",
+          "glowing skin",
+          "blonde hair",
+          "pink hair",
+          "plush heavy build"
+        ],
+        "no_pos_words": [],
+        "adult_markers": [
+          "adult woman"
+        ],
+        "critical_lock": "круглые дымчатые очки НЕ снимаются (автор-вердикт 2026-11-25, «в канон, НЕ снимаются»); чёрный полумесяц на лбу — знак рода; вуаль/coif могут сниматься в R+-регистре — волны, очки и полумесяц остаются всегда",
+        "identity_note": "Nun Harrow — OCID 31, R41 Witch-kin: сигнальный огонь тянется к ней (в рендере он один, не греющий); псалтырь — носимый реквизит-подпись, в POS всегда named"
+      }
     },
     "seleste": {
       "render_tags": [
