@@ -16,6 +16,8 @@ import re
 from collections import Counter
 from pathlib import Path
 
+from . import prompt as pp
+
 ROOT = Path(__file__).resolve().parent.parent
 SIGNALS_FILE = ROOT / "data" / "signals.json"
 
@@ -52,6 +54,15 @@ class SignalAnalyzer:
 
     def __init__(self) -> None:
         spec = json.loads(SIGNALS_FILE.read_text(encoding="utf-8"))
+        # контракт код↔данные (F6.12, аудит 2026-12-08): analyze() читает
+        # словари по id — переименование в данных рвалось бы KeyError при
+        # сборке; обязательные id проверяются громко здесь
+        have = {d["id"] for d in spec["dictionaries"]}
+        missing = [i for i in ("r_underwear", "rplus_hard") if i not in have]
+        if missing:
+            raise ValueError(
+                f"signals.json: словари {missing} отсутствуют — ядро читает их "
+                "по id (контракт код↔данные); восстанови словари в данных")
         self.bands = spec["bands"]
         self.dicts = spec["dictionaries"]
         self.floors = spec["law_floors"]
@@ -273,11 +284,20 @@ def lint_gates(contract: dict, chars: dict, projections: dict) -> dict:
             fail.append(f"{s['id']} yStamp: клеймо не 1:1 (weave ≠ рецепт)")
 
     # negBase конфликты: гард глушит POS
-    from . import prompt as pp
     theme = contract.get("theme", {})
     for s in slots:
         for problem in pp.check_conflicts(s, theme):
             fail.append(f"{s['id']} negBase: {problem}")
+
+    # negBase: неизвестные базовые юниты — assemble_neg молча пропускает,
+    # гейт делает это громким (комментарий сборщика больше не врёт, F6.4)
+    known_units = {b["signal"] for b in pp._neg_base()["base_units"]}
+    for s in slots:
+        unknown = [u for u in (s.get("neg") or {}).get("base_units") or []
+                   if u not in known_units]
+        if unknown:
+            fail.append(f"{s['id']} negBase: неизвестные базовые юниты {unknown} "
+                        "— вне базы-43 (data/negative-base.json)")
 
     # rplusMatrix: R+-claim несёт матрицу 8–12 в THESIS (soft после вердикт-стати
     # стики; сейчас WARN — гипотеза)

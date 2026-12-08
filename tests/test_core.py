@@ -567,5 +567,46 @@ class TestConcepts(unittest.TestCase):
                             for f in gates["fail"]))
 
 
+class TestAuditCleanups(unittest.TestCase):
+    """F6 (аудит 2026-12-08): мёртвый код, мёртвые константы, ложные
+    обещания комментариев — консолидированная чистка."""
+
+    def test_unknown_base_units_gate(self):
+        # F6.4: assemble_neg молча пропускает неизвестные юниты —
+        # lint_gates negBase ловит это громко (комментарий сборщика правдив)
+        contract = json.loads(
+            (cb.BATCHES / "T5-42-beta" / "contract.json").read_text(encoding="utf-8"))
+        contract["slots"][0]["neg"]["base_units"] = ["phantom unit"]
+        projections = json.loads(
+            cc.PROJ_FILE.read_text(encoding="utf-8"))["projections"]
+        gates = q.lint_gates(contract, cc.load_core(), projections)
+        self.assertTrue(any("неизвестные базовые юниты ['phantom unit']" in f
+                            for f in gates["fail"]))
+
+    def test_signal_analyzer_requires_dict_ids(self):
+        # F6.12: контракт код↔данные — отсутствие обязательных словарей
+        # громкая ошибка в __init__, не KeyError при сборке
+        spec = json.loads(q.SIGNALS_FILE.read_text(encoding="utf-8"))
+        spec["dictionaries"] = [d for d in spec["dictionaries"]
+                                if d["id"] != "r_underwear"]
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td) / "signals.json"
+            tmp.write_text(json.dumps(spec, ensure_ascii=False), encoding="utf-8")
+            with mock.patch.object(q, "SIGNALS_FILE", tmp):
+                with self.assertRaises(ValueError):
+                    q.SignalAnalyzer()
+
+    def test_used_in_batch_refuses_unknown_batch(self):
+        # F6.9: несуществующая партия в rotation_window.batches — громкий
+        # отказ, не тихое сужение окна ротации пустыми множествами
+        with self.assertRaises(ValueError):
+            vv.used_in_batch("T5-999-typo")
+
+    def test_pos_words_soft_removed(self):
+        # F6.1: мёртвая константа удалена; форматный гейт — только hard 220
+        self.assertFalse(hasattr(pp, "POS_WORDS_SOFT"))
+        self.assertEqual(pp.POS_WORDS_HARD, 220)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -240,7 +240,15 @@ def used_in_batch(batch: str) -> dict[str, set[str]]:
             if p.exists():
                 md = p
                 break
-    text = md.read_text(encoding="utf-8") if md.exists() else ""
+    if not md.exists():
+        # F6.9 (аудит 2026-12-08): несуществующая партия в
+        # rotation_window.batches контракта молча СУЖАЛА бы окно ротации
+        # (пустые множества) — громкий отказ, не тихий пропуск
+        raise ValueError(
+            f"used_in_batch: партия «{batch}» не найдена ни в batches/ "
+            "(contract.json), ни в thread5/batches/ — опечатка в "
+            "rotation_window.batches контракта?")
+    text = md.read_text(encoding="utf-8")
     # полный текст: слот-заголовки несут фактические id (P01 … Y601 · P315_NAME)
     out = {"y_cards": set(), "palettes": set(), "poses": set()}
     out["y_cards"] = set(re.findall(r"Y\d{3}\b", text))
@@ -267,7 +275,10 @@ def fund_report() -> dict:
     angles = ladders()["angles"]
     filled = {c.split("×")[0] for c in dr["cells"]}
     used_a = {c.split("×")[1] for c in dr["cells"]}
-    legacy_unused = 255  # реестр фонда (II-07 §2.4): 255/617 ни разу не использованы
+    legacy_unused = 255  # СНИМОК аудита фонда II-07 §2.4 от 2026-12-05:
+    # 255/617 ни разу не использованы на момент снимка (F6.8, аудит
+    # 2026-12-08: голая константа отчёта дрейфует с каждым использованием
+    # фонда; живой счёт — отдельная работа, не тихая подмена значения)
     return {
         "cards_total": dr["cards_total"],
         "grid": {

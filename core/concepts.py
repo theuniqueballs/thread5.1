@@ -42,8 +42,6 @@ def validate_concepts(concepts: list[dict],
             problems.append(f"{c['id']}: бит «{c.get('beat')}» вне пула")
         if c.get("class") == "EXP" and not c.get("exp_hypothesis"):
             problems.append(f"{c['id']}: EXP без гипотезы")
-        if c.get("class") == "EXP" and c.get("exp_hypothesis"):
-            pass  # одна переменная — протокол H-23, проверяется в гейтах партии
     return problems
 
 

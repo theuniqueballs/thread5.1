@@ -23,7 +23,8 @@ FIELD_LABELS = {
     "style": "стиль",
 }
 POS_LINE_BUDGET = 400          # калибр по практике T5-39…41: строки до 386 знаков
-POS_WORDS_SOFT, POS_WORDS_HARD = 175, 220  # калибр: 135–215 слов, среднее 173
+POS_WORDS_HARD = 220           # калибр: 135–215 слов, среднее 173 (F6, аудит 2026-12-08:
+                               # мёртвая POS_WORDS_SOFT=175 удалена — проверяется только hard 220)
 NEG_LINES_MAX = 3              # NEG ≤3 строк без абзацев
 
 
@@ -68,16 +69,15 @@ def assemble_neg(slot_neg: dict, claimed_subjects: list[str] | None = None) -> s
     for u in selected:
         unit = next((b for b in neg["base_units"] if b["signal"] == u), None)
         if unit is None:
-            continue  # неизвестный базовый юнит — не берём (гейт словит)
+            continue  # неизвестный базовый юнит — не берём (lint_gates negBase словит громко)
         # омоном-заявка: сюжетный предмет заявлен носителем концепции —
         # гард снимается И для always-юнитов (signature/keyring/haze…, §3.3)
         if any(u.lower() in c or c in u.lower() for c in claimed):
             continue
-        if unit["condition"] == "none":
-            units.append(u)
-        else:
-            # условие ложно (предмет не заявлен) → гард активен
-            units.append(u)
+        # condition базы-43 в сборке НЕ ветвится: реальное снятие гардов —
+        # matching claimed_subjects выше (условие юнита описывает, КОГДА
+        # композитор обязан его снять; аудиту F6.3 — обе ветки делали одно и то же)
+        units.append(u)
     thematic = [g for g in (slot_neg.get("thematic_guards") or []) if g]
     extra = [g for g in (slot_neg.get("extra") or []) if g]
     lines: list[str] = []
@@ -89,24 +89,6 @@ def assemble_neg(slot_neg: dict, claimed_subjects: list[str] | None = None) -> s
 
 def pos_word_count(pos_text: str) -> int:
     return len(re.findall(r"[A-Za-z0-9'’_-]+", pos_text))
-
-
-def pos_prose_share(slot_pos: dict) -> float:
-    """Доля прозы: (prose + микропроза) / все слова — по полям структуры."""
-    total = 0
-    prose_words = 0
-    for field in POS_FIELDS + ("prose",):
-        units = (slot_pos.get(field) or [])
-        for u in units:
-            if not u:
-                continue
-            total += len(re.findall(r"[A-Za-z0-9'’_-]+", u))
-            if field in ("prose", "action", "scene"):
-                # микропроза = юниты с пробелами > 6 слов и дефис-наречиями
-                words = re.findall(r"[A-Za-z0-9'’_-]+", u)
-                if field == "prose" or len(words) > 6:
-                    prose_words += len(words) if field == "prose" else max(len(words) - 6, 0)
-    return (prose_words / total) if total else 0.0
 
 
 def check_conflicts(slot: dict, theme: dict | None = None) -> list[str]:
