@@ -25,3 +25,9 @@ __pycache__/
 # bun-мусор аудита phase2
 tools/audit_docx/node_modules/
 tool-results/
+
+# bun-зависимости гейтов FORGE (tokens.mjs: js-tiktoken; ставятся локально
+# в bot-forge/tools/, исторический thread5/ не трогается)
+bot-forge/tools/node_modules/
+bot-forge/tools/package.json
+bot-forge/tools/bun.lock

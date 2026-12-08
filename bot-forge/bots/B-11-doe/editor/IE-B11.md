@@ -1,4 +1,15 @@
-# IE-B11 - IMAGE EDITOR STATE PACK · «Two glasses, one chair.» · v1
+# IE-B11 - IMAGE EDITOR STATE PACK · «Two glasses, one chair.» · v1.1
+
+> **v1.1 - редакционная чистка по глубокой ревизии (2026-12-08,
+> аудит `audits/2026-12-08-B10-B11-DEEP-REVIEW.md`):** BG-01 - сняты
+> изъятые теги masterpiece/best quality (закон v3.1.1 вердикта T5-38
+> + Q22 «убрать» навсегда; новое: опенер эры v3.2.0 первым токеном,
+> как в SO-17 v3 / SO-18 / T5-39+); печь - числа пересчитаны по
+> факту cl100k (заявки были фиктивными) и снят ложный пункт
+> «анти-щит в NEG каждого слота» (IE-дорожка не несёт per-slot NEG
+> по шаблону; анти-щит обязателен в NEG-поле редактора при сборке
+> базы и любого рендера - формулировка исправлена). Промпты ST
+> не менялись.**
 
 > **Назначение:** промпты для Image Editor - картинка персонажа живёт
 > текущим состоянием чата. Минимальный разумный комплект по дневному
@@ -84,13 +95,20 @@ tears finished, faint dried tracks on her cheeks, eyes lifted toward the viewer,
 
 ## Фон чата BG (полный промпт, «no humans»)
 
-### BG-01 · Кофе у парка (базовый фон)
+### BG-01 · Кофе у парка (базовый фон · v1.1)
 **Триггер:** фон карточки по умолчанию - маленькое кафе у входа в парк
 в канун Рождества: окно в конденсате, гирлянды, снег, витрина пекарни
-напротив. Низ кадра спокоен - под текст чата.
+напротив. Низ кадра спокоен - под текст чата. v1.1: сняты изъятые
+теги masterpiece/best quality (закон v3.1.1 + Q22), опенер эры
+v3.2.0 первым токеном (как в SO-17 v3 / SO-18).
 
 ```
-anime background, no humans, small café interior by the park gate, window tables, glass fogged with condensation, fine snow and strings of lights between bare trees outside, a bakery window across the street going dark, warm counter light, empty chairs stacked at the far end, calm bottom edge for chat text, masterpiece, best quality
+Extremely detailed, absurdly detailed, absurdres, intricate details,
+anime background, no humans, small café interior by the park gate,
+window tables, glass fogged with condensation, fine snow and strings
+of lights between bare trees outside, a bakery window across the
+street going dark, warm counter light, empty chairs stacked at the
+far end, calm bottom edge for chat text
 ```
 
 ---
@@ -115,16 +133,24 @@ plain pure-white background, full body, oversized soft knit sweater dress, thick
 - [x] ровно 5 промптов: 3 ST-дельты (осн. кадр + 2 состояния, реально
       нужных сцене - слёзы/тише) + 1 BG + 1 PP (минимальный разумный
       комплект по приказу 2026-12-08; больше состояний - по слову автора)
-- [x] бюджеты: ST-01 54/60 (основной кадр - лимит кадра Б-класса) ·
-      ST-02 39/45 · ST-03 43/45 · BG-01 55/90 · PP-01 46/60
+- [x] бюджеты (cl100k, ФАКТ v1.1): ST-01 63 (основной кадр - класс
+      полного кадра, не дельта-идеал 45; было заявлено 54 - фиктивно) ·
+      ST-02 49 · ST-03 51 (дельты; идеал шаблона ≤ 45 - превышение
+      документировано, решение за автором) · BG-01 79/90 (v1.1: опенер
+      эры вместо изъятых тегов; было заявлено 55 - фиктивно) · PP-01
+      59/60 (было заявлено 46 - фиктивно). Пересчёт по глубокой ревизии
+      2026-12-08 (заявки v1 были фиктивными - объявлено ≠ исполнено)
 - [x] ST - ТОЛЬКО дельта: база (канон-портрет L02) не повторяется
 - [x] имя персонажа в промптах отсутствует; надписей в кадрах нет
       (телефон экраном вниз, витрина без текста)
 - [x] закон очков (урок SO-12): round glasses - у лица в базе, в руках
       в ST-02; из кадра не пропадает ни в одном слоте
-- [x] анти-щит канона в NEG каждого слота: glowing eyes, branched
-      antlers, curved backward horns, no glasses, symmetric earrings,
-      tan, golden skin
+- [x] анти-щит канона (v1.1, честная формулировка): IE-дорожка не несёт
+      per-slot NEG (шаблон IE: NEG живёт у базового рендера); список
+      glowing eyes, branched antlers, curved backward horns, no
+      glasses, symmetric earrings, tan, golden skin - обязателен в
+      NEG-поле редактора при сборке базового портрета и любого рендера
+      слота
 - [x] регистр PG: без белья, без эротики; PP-01 - повседневная одежда,
       отклонение от бельё-стандарта документировано
 - [x] слёзы - физика (ровные дорожки, покрасневшие веки), не драма

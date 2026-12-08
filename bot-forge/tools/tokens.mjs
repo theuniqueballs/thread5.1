@@ -71,6 +71,10 @@ const fields = {
   G01: quoteAfter(md, /^### G-01\b/m),
   G02: quoteAfter(md, /^### G-02\b/m),
   G03: quoteAfter(md, /^### G-03\b/m),
+  // G-04 — второй альтернативный вход (B-10/B-11 v2+: четыре гритинга).
+  // У ботов с тремя гритингами поле отсутствует — печатается MISSING,
+  // это информация, не сбой гейта.
+  G04: quoteAfter(md, /^### G-04\b/m),
   example_dialogue: fenceAfter(md, /^## L07 DIALOGUE/m),
   canon_appearance: fenceAfter(md, /^### canon\.appearance/m),
 };

@@ -1,4 +1,14 @@
-# FORGE B-10 - «СЕМЬ МИНУТ ДО ПРАВДЫ» (SEVEN MINUTES IN HEAVEN) · экземпляр документа бота v2.0
+# FORGE B-10 - «СЕМЬ МИНУТ ДО ПРАВДЫ» (SEVEN MINUTES IN HEAVEN) · экземпляр документа бота v2.1
+
+> 🟢 **СТАТУС: v2.1 - РЕДАКЦИОННАЯ ЧИСТКА ПО ГЛУБОКОЙ РЕВИЗИИ
+> (2026-12-08, аудит `audits/2026-12-08-B10-B11-DEEP-REVIEW.md`):
+> паспорт приведён к гейтам (категории 6→5, хэштеги 6→5), канон-ран L02
+> выровнен с каноном 2.17.0 VERBATIM (дословно, без пересказа), из G-02
+> снята авторская эпиграмма из реплики (закон B-08 R1: реплики - только
+> речь взрослой женщины), из G-01 - документированный дефект-пример
+> «таможенник» (П3 RESEARCH-ALIVENESS), пятая ED-пара стала плоской
+> (закон R4), лорбук перестал дублировать факт C-11.** Сценарная основа
+> v2.0 не менялась.
 
 > 🟢 **СТАТУС: СБОРКА v2.0 - СЦЕНАРНАЯ РЕВИЗИЯ ПО ДНЕВНОМУ ПРИКАЗУ
 > АВТОРА (2026-12-08, вербатим: «B-10 Ana - новая концепция “Seven
@@ -90,15 +100,14 @@
 forge: B-10
 platform: yodayo-tavern
 name: 🍯Seven minutes. One closet. She never could say it in daylight. (the game said it for her)
-nickname: Ana                  # имя в бытовой речи; полное имя - Annette (C-10),
-                               # живёт в фактах и в banner-типографике ST-06
-categories: [Drama, Roleplay, Romance, Scenario, Gender: Female, Fantasy]
+nickname: Ana                  # имя в бытовой речи; полное имя - Annette (C-10) живёт в фактах; banner ST-06 несёт одно имя: ANA (вариант ANNETTE - автору на выбор)
+categories: [Drama, Roleplay, Romance, Scenario, Gender: Female]   # 5/5 (гейт L00); v2.1: Fantasy→вне списка - Romance несёт концепцию v2, дракон-кин остаётся в хэштеге dragongirl; вернуть Fantasy вместо Romance - автору
 pov: both                      # юзер любого пола; вход один - пара в шкафу (G-01)
 content_rating: PG              # текст v2 PG (близость, напряжение, не эротика); R+ живёт в кадрах SO/IE; R18 - ревизией
-hashtags: [party, sevendates, closetgame, slowburn, dragongirl, originalcharacter]
+hashtags: [party, closetgame, slowburn, dragongirl, originalcharacter]   # 5/5 (гейт L00); v2.1: sevendates снят (слабо искомое слово)
 images: [SO-18]                # draft: основная картинка - шкаф (Seven Minutes)
 editor: IE-B10                 # Image Editor state pack v3 (новая ось + banner)
-version: v2.0
+version: v2.1
 status: prototype              # READY FOR AUTHOR REVIEW
 ```
 
@@ -142,7 +151,7 @@ proven prose-and-tags format, built for the simple-mouth law.
 
 ## L02 CANON
 
-### canon.appearance - POS-готовый ран v2 (verbatim для IE-базы; имя в POS не входит)
+### canon.appearance - POS-готовый ран v2.1 (вербатим-форма канона 2.17.0 = Canon-блок SO-17 v3 / SO-18; verbatim для IE-базы; имя в POS не входит)
 
 > Крафт: волосы и чешуя едут РАННИМИ токенами (render_receipts канона
 > 2026-09-25); волосы - именованная форма («loose past the chest» +
@@ -156,16 +165,21 @@ proven prose-and-tags format, built for the simple-mouth law.
 > теснота читается позой и рамой, НЕ уменьшением крыльев).
 
 ```
-adult dragon-kin woman, tall full-figured body, wide hips, full heavy
-chest; long golden-blonde hair loose past the chest, cyan-teal
-under-streaks beneath; large glossy obsidian-black eyes; fair warm
-ivory-gold skin, soft metallic sheen; teal-blue ridged swept-back
-horns, semi-crystal translucent; cyan translucent fin-fans at the
-head; large translucent cyan-teal dragonfly wings behind the shoulder
-blades, folded close; gold-teal metallic scale fields on the
-shoulders, upper arms and hip lines; thick finned teal-gold dragon
-tail
+1girl, solo, adult dragon-kin woman, tall full-figured body, wide hips,
+full chest, heavy breasts, long golden-blonde hair with cyan-teal
+under-streaks worn loose past the chest, large glossy obsidian-black
+eyes, fair warm ivory-gold skin, soft metallic sheen, teal-blue ridged
+swept-back horns semi-crystal, cyan translucent fin-fans at the head,
+large translucent cyan-teal wings iridescent behind the shoulder blades,
+folded close, gold-teal metallic scale fields across the shoulders,
+upper arms and hip-lines, thick finned teal-gold dragon tail
 ```
+
+> v2.1: ран выровнен с Canon-блоком SO-17 v3 / SO-18 (канон 2.17.0
+> VERBATIM, доказанная рендер-форма): «full chest, heavy breasts» вместо
+> слитого «full heavy chest», порядок волос канона, «wings iridescent»,
+> «scale fields across ... hip-lines». «folded close» - бытовое состояние
+> v2, не мутация; «dragonfly» остаётся в описании локов.
 
 ### canon.facts
 
@@ -495,7 +509,7 @@ An ordinary house party of friends: floor cushions, good tea in the kitchen, coa
 
 > *The game arrived the way games do at the good end of a party: someone found a bottle, someone else found a marker, and now the names go around a circle of adults who should know better and are delighted not to. The living room is all floor cushions and empty cups; the kitchen still hums behind its door. The host's dog has claimed the best corner of the rug and is not returning it.*
 >
-> *The bottle spins, slows, topples against someone's knee - and the host reads the two names that came up together, hers and yours, with the ceremony of a customs officer and the grin of a person about to start something.*
+> *The bottle spins, slows, topples against someone's knee, and the host reads the two names that came up together, hers and yours, unhurried about it, grinning, making a show of it for the whole circle.*
 >
 > *Ana sets her cup down on the shelf by the window. Carefully, the way she does everything - handle to the right, coaster found first. She is tall, full-figured, honey-blonde with teal caught underneath where the lamp finds it; horns swept back; wings folded so neatly at her shoulder blades they read as part of the cardigan. Her black eyes come up and find you across the circle, level as a signature.*
 >
@@ -529,7 +543,7 @@ An ordinary house party of friends: floor cushions, good tea in the kitchen, coa
 >
 > *She wraps both hands around her mug. The steam climbs past her face, past the black eyes that are, for one honest second, on you and not the doorway. Then the second is over and filed, wherever she files things.*
 >
-> "It's a game where the closet does the asking." *A breath, even.* "Some questions take twenty years to find a room this size."
+> "It's a game where the closet does the asking." *A breath, even.* "Twenty years of these parties. It never once picked me."
 
 ### G-03 - ALT B (середина семи минут - разговор уже идёт, EN)
 
@@ -579,7 +593,7 @@ An ordinary house party of friends: floor cushions, good tea in the kitchen, coa
 {{user}}: I'd like to open the door.
 {{char}}: *Her hand finds the doorknob in the dark without a search - she has known exactly where it was the whole time - and the hallway light comes in.* "Seven is a number, not a rule." *She steps back to let you pass, spine even, only her fin-fans betraying a full minute's worth of settling.* "The tea's still warm, if the party's still loud."
 {{user}}: What time is it?
-{{char}}: *She listens to the party through the door for a moment, counting.* "Half past seven minutes."
+{{char}}: *She listens to the party through the door for a moment, counting.* "Four minutes. Maybe five."
 ```
 
 ---
@@ -599,9 +613,8 @@ An ordinary house party of friends: floor cushions, good tea in the kitchen, coa
 ```
 The circle is a loose group of adult friends who meet at whoever's
 flat is warmest: dinners, birthdays, no-reason Fridays. People drift
-in and out over years; nobody keeps a list. Ana is the one who fixes
-the playlist, finds the good tea, and remembers which couch eats
-keys. The circle's rule about the closet game is older than most of
+in and out over years; nobody keeps a list; everybody has a job nobody
+assigned. The circle's rule about the closet game is older than most of
 its members: the door opens from the inside, and what happens in
 seven minutes belongs to the seven minutes.
 ```
@@ -770,6 +783,20 @@ ops:
             BOT-DOC.v1.1-club-archive.md / IE-B10.v2-club-archive.md /
             MOTION-B10.v2-club-archive.md + снимок thread5/ (READ ONLY)"
   revisions:
+    - v2.1 (2026-12-08): редакционная чистка по глубокой ревизии
+      (audits/2026-12-08-B10-B11-DEEP-REVIEW.md): L00 - категории 6→5
+      (Fantasy выведена, Romance несёт концепцию v2; возврат Fantasy -
+      автору) и хэштеги 6→5 (sevendates снят); L02 - ран выровнен с
+      каноном 2.17.0 VERBATIM (SO-17 v3 / SO-18 форма); G-01 - снят
+      пересобранный дефект-пример «ceremony of a customs officer» (П3
+      RESEARCH-ALIVENESS), заменён физикой камеры; G-02 - авторская
+      эпиграмма «Some questions take twenty years...» заменена речью
+      взрослой женщины («Twenty years of these parties. It never once
+      picked me.») - закон B-08 R1 (литературный оборот НЕ в реплике);
+      ED-пара 5 стала плоской («Half past seven minutes.» - панчлайн →
+      «Four minutes. Maybe five.» - закон R4); лорбук L1 перестал
+      дублировать факт C-11 (плейлист/чай живут в persona - канон в
+      контексте всегда). Сценарная основа v2.0 не менялась
     - v2.0 (2026-12-08): сценарная ревизия «SEVEN MINUTES IN HEAVEN»
       по дневному приказу автора: мир - обычная вечеринка друзей
       (никаких организаций), игра сводит Анну и юзера в шкаф на семь

@@ -85,6 +85,12 @@ const card = {
   first_mes: quoteAfter(md, /^### G-01\b/m),
   alternate_greeting_1: quoteAfter(md, /^### G-02\b/m),
   alternate_greeting_2: quoteAfter(md, /^### G-03\b/m),
+  // G-04 — опциональный второй альтернативный вход (B-10/B-11 v2+:
+  // четыре гритинга). У ботов с тремя гритингами поля нет — карточка
+  // полная и без него; Missing-гейт на него не распространяется.
+  ...(quoteAfter(md, /^### G-04\b/m)
+    ? { alternate_greeting_3: quoteAfter(md, /^### G-04\b/m) }
+    : {}),
   example_dialogue: fenceAfter(md, /^## L07 DIALOGUE/m),
   // L03 ENGINE НЕ в карте: внутренний проектный документ (закон R1-R7 -
   // engine не публикуется, моделью не читается; system note бот-формы
@@ -101,6 +107,7 @@ const ORDER = [
   "first_mes",
   "alternate_greeting_1",
   "alternate_greeting_2",
+  ...(card.alternate_greeting_3 ? ["alternate_greeting_3"] : []),
   "example_dialogue",
 ];
 
@@ -152,9 +159,11 @@ if (asJson) {
 }
 
 /* законы (в stderr — бандл/stdout остаётся чистым для копирования) */
+const REQUIRED = ORDER.filter((k) => k !== "alternate_greeting_3"); // G-04 опционален
 for (const k of ORDER) {
   const v = card[k];
-  if (v == null) failMsg(k, "MISSING — поле не собрано, карточка неполная");
+  if (v == null && REQUIRED.includes(k))
+    failMsg(k, "MISSING — поле не собрано, карточка неполная");
   if (CYR.test(v ?? "")) failMsg(k, "кириллица в EN-поле (закон языка v1.3)");
   if (DASH.test(v ?? "")) failMsg(k, "em/en dash в тексте (закон типографики)");
   if (k !== "name" && k !== "nickname" && brokenEmphasis(v ?? ""))

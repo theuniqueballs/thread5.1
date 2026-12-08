@@ -1,4 +1,16 @@
-# IE-B10 - IMAGE EDITOR STATE PACK · «Seven minutes. That's the game.» · v3
+# IE-B10 - IMAGE EDITOR STATE PACK · «Seven minutes. That's the game.» · v3.1
+
+> **v3.1 - редакционная чистка по глубокой ревизии (2026-12-08, аудит
+> `audits/2026-12-08-B10-B11-DEEP-REVIEW.md`):** ST-06 - одно имя ANA
+> (было ANNETTE+ANNA: второе написание ошибочно, двухименная схема
+> запрещена шаблоном BANNER-ST; вариант ANNETTE - автору на выбор),
+> канон-сегмент ST-06 выровнен вербатим с 2.17.0 (full chest, heavy
+> breasts; wings iridescent), рейтинг кадра объявлен явно (R+ - рейтинг
+> обложки бота, правило 5 шаблона: вырез с прикрытием конструкцией,
+> коридор A); BG-01 - сняты изъятые теги masterpiece/best quality
+> (закон v3.1.1 вердикта T5-38 + Q22 «убрать» навсегда), опенер эры
+> v3.2.0 первым токеном; числа печи пересчитаны по факту (были
+> фиктивными).**
 
 > **Назначение:** промпты для Image Editor - картинка персонажа живёт
 > текущим состоянием чата. **v3 - сценарная ревизия по дневному приказу
@@ -30,8 +42,9 @@
 > **Корневой закон B-07:** проп не учит язык - кухня и шкаф несут
 > физические объекты (чашка, чайник, куртки, вешалки, дверная щель),
 > не бланки и не канцелярит. Надписи читаемого текста нет НИ В ОДНОМ
-> слоте, КРОМЕ ST-06 - типографика ANNETTE/ANA заказана автором
-> явно (banner, не сцена чата).
+> слоте, КРОМЕ ST-06 - типографика имени ANA заказана автором
+> явно (banner, не сцена чата; вариант ANNETTE - автору на выбор,
+> одно имя в одном баннере).
 >
 > **Правила дорожки:**
 > 1. ST-01..03 - ТОЛЬКО дельта: база (канон-портрет L02 v2: вечери-
@@ -40,9 +53,14 @@
 >    полный самостоятельный кадр banner-класса (рендер отдельной
 >    статикой, уровень SO). ST-07 - дельта НА РЕНДЕР SO-18 (кадр А).
 > 2. Имя персонажа не входит в ST-01..03, BG, PP. Исключение - ST-06
->    (крупная типографика ANNETTE + ANNA, прямой заказ автора).
-> 3. Бюджеты: ST ≤ 45 · ST-06 ≤ 200 (полный кадр) · ST-07 ≤ 65
->    (кадр-Б-класс) · BG ≤ 90 · PP ≤ 60. Только физика.
+>    (одно имя ANA крупной типографикой, прямой заказ автора; вариант
+>    ANNETTE - автору на выбор; двухименная схема запрещена шаблоном).
+> 3. Бюджеты (cl100k, факт - см. печь): ST-дельты - идеал шаблона ≤ 45
+>    (фактические размеры выше, документировано в печи; решение - за
+>    автором: принять превышение или резать); ST-06 - ПОЛНЫЙ кадр
+>    banner/SO-класса (вербатим-канон ~95 tok сам по себе - лимит дельт
+>    к нему неприменим); ST-07 ≤ 65 (кадр-Б-класс); BG ≤ 90; PP ≤ 60.
+>    Только физика.
 > 4. Регистр: сцены чата R+ по дорожке (текст бота PG; телесность
 >    нарастает сюжетом оси: вечеринка → пара → шкаф); explicit-анатомия
 >    (соски, гениталии) - НИКОГДА; прикрытие - коридор A (конструкция
@@ -144,32 +162,39 @@ inside a coat closet, winter coats on hangers flanking her, one hand smoothing t
 типографика, палитра из канона, спроектированный фон, орнаментальная
 рама, композиционная иерархия. **НЕ игровой интерфейс:** game UI /
 статы / гача - в NEG (закон шаблона). Прототип - ST-04 v2 (инфо-карта
-клуба): латунь и типографика ANNETTE/ANA сохранены как отправная
-точка; композиция улучшена - клубные «панели досье» сняты, фон
-пересобран из мотива персонажа (лента и латунь, тёплая плоскость),
-крылья раскрыты за плечами (banner демонстрирует канон; в сценах
-чата они сложены). «104» в проекте не найден - реализовано по
-описанию автора без выдуманных игровых механик.
+клуба): латунь и медово-янтарная плоскость сохранены как отправная
+точка; **типографика исправлена на одно имя - ANA** (двухименная
+ANNETTE+ANNA была ошибкой: ANNA - неверное написание, шаблон
+требует одно имя; вариант ANNETTE - автору на выбор, фикс в v3.1);
+клубные «панели досье» сняты, фон пересобран из мотива персонажа
+(лента и латунь, тёплая плоскость), крылья раскрыты за плечами
+(banner демонстрирует канон; в сценах чата они сложены). **Рейтинг
+кадра: R+** - рейтинг обложки бота, правило 5 шаблона BANNER-ST
+(SO-18 - R+ Exquisite): глубокий вырез с прикрытием конструкцией
+собранного переда (коридор A, как у обложки SO-18), одна честная
+зона. «104» в проекте не найден - реализовано по описанию автора
+без выдуманных игровых механик.
 
 ```
 Extremely detailed, absurdly detailed, absurdres, intricate details,
-vertical character showcase banner, ANNETTE in large serif typography
-across the upper third, ANNA in smaller type below,
+vertical character showcase banner, ANA in large serif typography
+across the upper third,
 warm amber-honey background panel with a subtle radial pattern of
 thin brass lines and pale lilac ribbon motifs, ornamental thin brass
 frame with small ribbon bows at the corners, one pale-gold accent line,
-1girl, solo, adult dragon-kin woman, tall full-figured body, wide
-hips, full chest, long golden-blonde hair loose past the chest,
-cyan-teal under-streaks beneath, large glossy obsidian-black eyes,
-fair warm ivory-gold skin, soft metallic sheen, teal-blue ridged
+1girl, solo, adult dragon-kin woman, tall full-figured body, wide hips,
+full chest, heavy breasts, long golden-blonde hair with cyan-teal
+under-streaks worn loose past the chest, large glossy obsidian-black
+eyes, fair warm ivory-gold skin, soft metallic sheen, teal-blue ridged
 swept-back horns semi-crystal, cyan translucent fin-fans at the head,
-large translucent cyan-teal dragonfly wings open behind her
-shoulders, gold-teal metallic scale fields on the shoulders, upper
-arms and hip-lines, thick finned teal-gold tail,
+large translucent cyan-teal wings iridescent open behind her shoulders,
+gold-teal metallic scale fields across the shoulders, upper arms and
+hip-lines, thick finned teal-gold dragon tail,
 full body, centered, standing tall, wings fully open, hands folded
 at the front, calm direct gaze, chin level,
-fitted honey-amber evening gown, brass buttons, gold-leaf cuffs,
-pale lilac ribbon at the throat,
+fitted honey-amber evening gown with a deep neckline held by the
+gathered front, brass buttons, gold-leaf cuffs, pale lilac ribbon at
+the throat,
 stylized 2D anime face, obsidian-black anime eyes level-confident,
 small nose, small mouth
 ```
@@ -211,13 +236,19 @@ same closet view, the top button of her blouse undone, her head tilted a little,
 
 ## Фон чата BG (полный промпт, «no humans»)
 
-### BG-01 · Гостиная вечеринки (базовый фон · v3)
+### BG-01 · Гостиная вечеринки (базовый фон · v3.1)
 **Триггер:** фон карточки по умолчанию - гостиная домашней вечеринки:
 подушки на полу, гирлянды, кухня за дверью; низ кадра спокоен - под
-текст чата.
+текст чата. v3.1: сняты изъятые теги masterpiece/best quality (закон
+v3.1.1 + Q22), опенер эры v3.2.0 первым токеном.
 
 ```
-anime background, no humans, house party living room, floor cushions, low table with cups, string lights warm and dim, an open kitchen doorway with a kettle and mugs, coats piled on a bed through a side door, a hallway with a closed closet door, warm amber honey light, pale lilac accents, calm bottom edge for chat text, masterpiece, best quality
+Extremely detailed, absurdly detailed, absurdres, intricate details,
+anime background, no humans, house party living room, floor cushions,
+low table with cups, string lights warm and dim, an open kitchen
+doorway with a kettle and mugs, coats piled on a bed through a side
+door, a hallway with a closed closet door, warm amber honey light,
+pale lilac accents, calm bottom edge for chat text
 ```
 
 ---
@@ -240,24 +271,35 @@ plain pure-white background, full body, golden lace underwear, teal-blue ridged 
 
 ---
 
-## Печь дорожки IE (v3)
+## Печь дорожки IE (v3.1)
+
+> Числа пересчитаны по факту cl100k в глубокой ревизии 2026-12-08
+> (заявки v3 «41/40/42/193/49» были фиктивными - объявлено ≠
+> исполнено; см. аудит). Идеал шаблона для ST-дельт - ≤ 45 tok;
+> фактические дельты выше (общая практика ростера: B-08 ST-01 - 66
+> слов): решение - принять или резать - за автором.
 
 - [x] живая пачка: ST-01..03 (новая ось «вечер семи минут») + ST-06
       banner (Ana-версия шаблона BANNER-ST, прототип ST-04) + ST-07
       кадр Б + BG-01 (новый фон вечеринки) + PP-01 (без изменений);
       ST-04/ST-05 старой оси - история (IE-B10.v2-club-archive.md);
       нумерация по закону v2: новые кадры после существующих
-- [x] бюджеты: ST-01 41/45 · ST-02 40/45 · ST-03 42/45 · ST-06
-      193/200 (полный кадр banner-класса) · ST-07 47/65 (кадр Б) ·
-      BG-01 49/90 · PP-01 60/60
+- [x] бюджеты (cl100k, ФАКТ): ST-01 55 · ST-02 58 · ST-03 59 (дельты;
+      идеал ≤ 45 - превышение документировано, за автором) · ST-06
+      291 (ПОЛНЫЙ кадр banner/SO-класса: вербатим-канон ~95 + композиция;
+      лимит дельт неприменим) · ST-07 47/65 (кадр Б) · BG-01 88/90 ·
+      PP-01 60/60
 - [x] ST-01..03 - ТОЛЬКО дельта: база (канон-портрет L02 v2) не
       повторяется; ST-06 - полный кадр banner-класса (рендер отдельной
       статикой); ST-07 - дельта на рендер SO-18 (кадр А)
 - [x] имя персонажа отсутствует в ST-01..03, BG, PP; ST-06 несёт
-      ANNETTE/ANA (заказ автора, закон шаблона BANNER-ST)
+      ОДНО имя ANA (v3.1: было ANNETTE+ANNA - ошибочное написание
+      снято; вариант ANNETTE - автору; закон шаблона: одно имя)
 - [x] ST-06 - НЕ игровой интерфейс: game UI/статы/гача/HP-бар/кнопки
       в NEG шаблона; палитра из канона (P74), фон из мотива (латунь
-      и лента), рама орнаментальная, иерархия имя→фигура→рама→фон
+      и лента), рама орнаментальная, иерархия имя→фигура→рама→фон;
+      рейтинг кадра R+ (рейтинг обложки бота, правило 5 шаблона:
+      глубокий вырез с прикрытием конструкцией, коридор A)
 - [x] ST-07 - ровно ОДНА переменная против кадра А (пуговица + наклон
       + полтакта улыбки - один живой шаг, не хореография): по приказу
       «микроизменение позы и эмоции»
