@@ -132,11 +132,27 @@ def check_conflicts(slot: dict, theme: dict | None = None) -> list[str]:
         if u in seen:
             problems.append(f"NEG-дубль юнита «{u}»")
         seen.add(u)
-    theme_words = (theme or {}).get("theme_words") or []
-    for tw in theme_words:
+    theme_words = (theme or {}).get("theme_words") or {}
+    if isinstance(theme_words, dict):
+        # F2 (аудит 2026-12-08): контракт несёт dict {legal_as_object, never}.
+        # Конфликт — гард против легального предмета кадра: тема явно
+        # разрешает предмет, POS его заявляет, а NEG-гард его глушит.
+        # Гард против never (IP/титулы) — норма; тематический гард без заявки
+        # предметом кадра — легитимный пер-слотовый выбор (урок P14 T5-42:
+        # «chain» под гардом при теме, разрешающей цепи)
+        legal = [w for w in (theme_words.get("legal_as_object") or []) if w]
+    else:
+        legal = [w for w in theme_words if w]              # legacy list-форма
+    for tw in legal:
+        tl = tw.lower()
+        if not any(tl in u or u in tl for u in units):
+            continue  # тема разрешает, но слот предметом кадра не заявляет
         for g in neg_units:
-            if tw.lower() == g or (len(g) > 5 and g in tw.lower()):
-                problems.append(f"тематическое слово «{tw}» запрещено гардом «{g}»")
+            if tl == g or (len(g) > 5 and g in tl):
+                problems.append(
+                    f"тематическое слово «{tw}» заявлено предметом кадра, но "
+                    f"запрещено гардом «{g}» — тема легализует предмет: снять "
+                    "гард (заявка носителя) или убрать предмет из POS")
                 break
     return problems
 

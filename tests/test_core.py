@@ -140,6 +140,27 @@ class TestPrompt(unittest.TestCase):
         self.assertTrue(any("shoes" in p for p in problems))  # гард гасит заявленный предмет
         self.assertEqual(len(problems), 2)  # дубликат юнита не считается: юниты уникальны
 
+    def test_conflict_check_theme_words_dict(self):
+        """F2 (аудит 2026-12-08): theme_words контракта — dict. Конфликт —
+        тема легализует предмет (legal_as_object), POS его заявляет, а
+        NEG-гард глушит. Гард против never (IP) — норма; тематический гард
+        без заявки предметом кадра — легитимный выбор слота (урок P14)."""
+        theme = {"theme_words": {"legal_as_object": ["whistle"],
+                                 "never": ["evangelion"]}}
+        problems = pp.check_conflicts(
+            {"pos_text": "1girl, the whistle in her hand",
+             "neg_text": "whistle"}, theme)
+        self.assertTrue(any("заявлено предметом кадра, но запрещено гардом"
+                            in p for p in problems))
+        self.assertFalse(any("evangelion" in p for p in problems))
+        # тема разрешает, слот НЕ заявляет (POS без слова) — не конфликт
+        # (живой урок P14 T5-42: «chain» под гардом при теме с «chain»)
+        theme2 = {"theme_words": {"legal_as_object": ["chain"], "never": []}}
+        problems2 = pp.check_conflicts(
+            {"pos_text": "1girl, hands on the stone slab",
+             "neg_text": "chain"}, theme2)
+        self.assertFalse(any("тематическое слово" in p for p in problems2))
+
     def test_gen_data_carries_postflight_sections(self):
         """F1 (аудит 2026-12-08): регенерация negative-base переносит
         scene_light_guards + prop_guards дословно — генератор их не строит,
