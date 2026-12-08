@@ -278,17 +278,25 @@ class TestCastPolicy(unittest.TestCase):
 
     def test_oc_trio_requires_full_locks(self):
         """Для тройки OC CANON обязательны полные каноничные ограничения
-        внешности (essential appearance locks)."""
+        внешности (essential appearance locks).
+
+        2026-12-08: Sue/Qwen/Nun Harrow получили locks по приказу-оверрайду
+        автора (тройка T5-44 IMAGINATION) — фикстура "без locks" переведена
+        на персонажей, у которых их действительно нет (noxx/ama)."""
         trio = [{"id": "T1", "class": "OC_CANON", "character_id": "nier",
                  "author_directive": True},
                 {"id": "T2", "class": "OC_CANON", "character_id": "noxx",
                  "author_directive": True},
-                {"id": "T3", "class": "OC_CANON", "character_id": "nun-harrow",
+                {"id": "T3", "class": "OC_CANON", "character_id": "ama",
                  "author_directive": True}]
         problems = cp.validate_cast(trio)
         self.assertTrue(any("noxx" in p and "полных каноничных" in p for p in problems))
-        self.assertTrue(any("nun-harrow" in p for p in problems))
+        self.assertTrue(any("ama" in p for p in problems))
         self.assertFalse(any("nier" in p for p in problems))
+        # тройка T5-44 подтверждена автором и несёт полные locks — проходит целиком
+        for cid in ("sue", "qwen", "nun-harrow"):
+            self.assertIsNotNone(cc.appearance_locks(cid),
+                                 f"{cid}: locks тройки T5-44 потеряны")
 
     def test_exp_existing_oc_requires_hypothesis(self):
         """EXP — не повод грузить весь OC CANON: слот с активным OC требует
@@ -737,14 +745,17 @@ class TestPolicyPipeline(unittest.TestCase):
                             for f in res["gates"]["fail"]), res["gates"]["fail"])
 
     def test_oc_trio_without_full_locks_cannot_bypass(self):
-        """Кандидат в тройке без полных locks — FAIL даже с author_directive."""
+        """Кандидат в тройке без полных locks — FAIL даже с author_directive.
+
+        2026-12-08: Sue получила locks приказом-оверрайдом (T5-44) —
+        фикстура переведена на ama (locks нет)."""
         def mutate(c):
-            c["concepts"][21]["character_id"] = "sue"
-            c["concepts"][21]["character_name"] = "Sue"
-            c["slots"][21]["character_id"] = "sue"
-            c["slots"][21]["character_name"] = "Sue"
+            c["concepts"][21]["character_id"] = "ama"
+            c["concepts"][21]["character_name"] = "Ama"
+            c["slots"][21]["character_id"] = "ama"
+            c["slots"][21]["character_name"] = "Ama"
         res, _, _ = self._build(mutate)
-        self.assertTrue(any("sue" in f and "полных каноничных" in f
+        self.assertTrue(any("ama" in f and "полных каноничных" in f
                             for f in res["gates"]["fail"]), res["gates"]["fail"])
 
     def test_camera_action_conflict_cannot_bypass(self):

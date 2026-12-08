@@ -1,0 +1,9 @@
+{
+  "batch": "T5-44",
+  "date": "2026-12-08",
+  "fail": 0,
+  "warn": 0,
+  "sha256": "f5c6f4bda8ea4c80",
+  "verdict": "PASS",
+  "authoring_status": "DRAFT — PASS · RENDER READY: OC-тройка подтверждена приказом-оверрайдом автора 2026-12-08 (Sue/Qwen/Nun Harrow); рендер-проход не начат, фактический тир неизвестен до вердикта автора"
+}

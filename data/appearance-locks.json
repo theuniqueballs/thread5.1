@@ -112,7 +112,9 @@
     "adult body proportions"
    ],
    "critical_lock": "жабры — три пары blush-pink пёрышек по бокам ГОЛОВЫ (не шеи); хвост-плавник — отдельный обязательный юнит",
-   "no_pos_words": ["young"],
+   "no_pos_words": [
+    "young"
+   ],
    "adult_markers": [
     "adult woman",
     "clearly adult facial proportions",
@@ -156,6 +158,111 @@
     "tan skin"
    ],
    "identity_note": "Nier — девятихвостая; НЕ Qwen (у Qwen honey-blonde волосы и ОДИН smoke-grey хвост) — маркеры Qwen в NEG"
+  },
+  "sue": {
+   "name": "Sue",
+   "source": "канон ядра data/characters.json (OCID 1) + thread5/specs/oc-canon.json — приказ-оверрайд автора 2026-12-08 (тройка T5-44 IMAGINATION), дословно",
+   "identity_units": [
+    "platinum-white hair in twin ponytails",
+    "soft purple right eye",
+    "square white medical eyepatch over the left eye",
+    "pale ivory skin",
+    "small neck tattoo"
+   ],
+   "body_units": [
+    "slender body, narrow frame",
+    "soft natural-set breasts",
+    "adult woman"
+   ],
+   "critical_lock": "eyepatch — ВСЕГДА левый глаз (правый открыт, soft purple); платиново-белые твин-понитейлы; узкая стройная рама FAM-B B3 (soft natural-set), НЕ пышная",
+   "no_pos_words": [],
+   "adult_markers": [
+    "adult woman"
+   ],
+   "neg_guards": [
+    "pink hair",
+    "black hair",
+    "red eyes",
+    "two eyes visible",
+    "eyepatch over the right eye",
+    "two eyepatches",
+    "no eyepatch",
+    "large breasts",
+    "full hourglass build"
+   ],
+   "identity_note": "Sue — OCID 1; глаз под повязкой не рисуется; татуировка на шее — канонический знак (в POS всегда)"
+  },
+  "qwen": {
+   "name": "Qwen",
+   "source": "PH-REWRITE 2026-11-13 (thread5/specs/oc-canon.json, OCID 25) — приказ-оверрайд автора 2026-12-08; PH-промпт P13 = канон (суперсет над POS)",
+   "identity_units": [
+    "honey-blonde hair in loose high pigtails",
+    "amber fox-patient eyes",
+    "warm ivory skin"
+   ],
+   "body_units": [
+    "R03 Kitsune: perked fox ears with soft pink inner fur",
+    "single smoke-grey fox tail acting as a counterweight",
+    "supple build, medium breasts",
+    "even rows of golden thread wound around her right wrist",
+    "adult woman"
+   ],
+   "critical_lock": "ровно ОДИН дымчато-серый хвост (хвост-противовес; НЕ Nier: у той девять); уши небольшие стоячие, розовая внутренняя шерсть; зрачок круглый, не щель (НЕ Sol); чёлки нет",
+   "no_pos_words": [],
+   "adult_markers": [
+    "adult woman"
+   ],
+   "neg_guards": [
+    "nine tails",
+    "multiple tails",
+    "two tails",
+    "three tails",
+    "silver-tipped fox ears",
+    "shell-white hair",
+    "lacquer-red eyes",
+    "drooping fox ears",
+    "golden tail",
+    "silver-white hair",
+    "slit pupils",
+    "bangs"
+   ],
+   "identity_note": "Qwen — OCID 25, R03 Kitsune; PH: «a young woman with a supple build» — взрослость подаётся взрослыми маркерами; золотая нить на правом запястье — знак-подпись (в кадрах без нити — слабый золотистый блеск-каллюс)"
+  },
+  "nun-harrow": {
+   "name": "Nun Harrow",
+   "source": "рендер-лок T5-32 P29 (инбокс 7ac52f38af5e, автор-вердикт 2026-11-25) + канон ядра (OCID 31) — приказ-оверрайд автора 2026-12-08, дословно",
+   "identity_units": [
+    "raven-black hair in low finger waves, the waves' frame set even without the veil",
+    "amber-bronze eyes",
+    "large round smoke-tinted glasses",
+    "black crescent moon mark on the forehead",
+    "warm light skin"
+   ],
+   "body_units": [
+    "R41 Witch-kin",
+    "hourglass build, medium breasts",
+    "human face",
+    "red leather psalter held close",
+    "adult woman"
+   ],
+   "critical_lock": "круглые дымчатые очки НЕ снимаются (автор-вердикт 2026-11-25, «в канон, НЕ снимаются»); чёрный полумесяц на лбу — знак рода; вуаль/coif могут сниматься в R+-регистре — волны, очки и полумесяц остаются всегда",
+   "no_pos_words": [],
+   "adult_markers": [
+    "adult woman"
+   ],
+   "neg_guards": [
+    "no glasses",
+    "square glasses",
+    "small glasses",
+    "contact lenses",
+    "white crescent on the forehead",
+    "no crescent mark",
+    "glowing skin",
+    "blonde hair",
+    "pink hair",
+    "plush heavy build"
+   ],
+   "identity_note": "Nun Harrow — OCID 31, R41 Witch-kin: сигнальный огонь тянется к ней (в рендере он один, не греющий); псалтырь — носимый реквизит-подпись, в POS всегда named"
   }
  }
 }
