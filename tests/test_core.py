@@ -10,6 +10,7 @@ import json
 import sys
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
@@ -138,6 +139,42 @@ class TestPrompt(unittest.TestCase):
         self.assertTrue(any("candle" in p for p in problems))
         self.assertTrue(any("shoes" in p for p in problems))  # гард гасит заявленный предмет
         self.assertEqual(len(problems), 2)  # дубликат юнита не считается: юниты уникальны
+
+    def test_gen_data_carries_postflight_sections(self):
+        """F1 (аудит 2026-12-08): регенерация negative-base переносит
+        scene_light_guards + prop_guards дословно — генератор их не строит,
+        они живут в данных после него (post-flight уроки T5-42/T5-43)."""
+        import tools.gen_data as gd
+        data = gd.build_negative_base(write=False)
+        cur = json.loads(pp.NEG_FILE.read_text(encoding="utf-8"))
+        for key in ("scene_light_guards", "prop_guards"):
+            self.assertIn(key, data)
+            self.assertEqual(data[key], cur[key])
+
+    def test_gen_data_refuses_amputation(self):
+        """F1: генерация при отсутствующих post-flight секциях в существующих
+        данных — громкий отказ, не тихая амплитуда гардов."""
+        import tempfile
+        import tools.gen_data as gd
+        cur = json.loads(pp.NEG_FILE.read_text(encoding="utf-8"))
+        stripped = {k: v for k, v in cur.items()
+                    if k not in ("scene_light_guards", "prop_guards")}
+        with tempfile.TemporaryDirectory() as td:
+            fake = Path(td)
+            (fake / "data").mkdir()
+            (fake / "data" / "negative-base.json").write_text(
+                json.dumps(stripped, ensure_ascii=False), encoding="utf-8")
+            with mock.patch.object(gd, "ROOT", fake):
+                with self.assertRaises(RuntimeError):
+                    gd.build_negative_base(write=False)
+
+    def test_bare_prop_tokens_loud_without_data(self):
+        """F1: пустые prop_guards — громкий WARN, не тихий [] (урок
+        «колокольчик и расчёска» не отключается молча)."""
+        with mock.patch.object(pp, "prop_guards", lambda: {}):
+            problems = pp.check_bare_prop_tokens(
+                {"pos": {"scene": ["the bell holds the silence"]}})
+        self.assertTrue(any("prop_guards отсутствуют" in p for p in problems))
 
 
 class TestProseGate(unittest.TestCase):

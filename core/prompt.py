@@ -299,7 +299,11 @@ def check_bare_prop_tokens(slot: dict) -> list[str]:
     """
     families = prop_guards().get("families") or {}
     if not families:
-        return []
+        # F1 (аудит 2026-12-08): пустые families — данные ампутированы,
+        # урок «колокольчик и расчёска» молча отключён. Громкий WARN, не []
+        return ["prop_guards отсутствуют в negative-base.json — проверка "
+                "голых токенов предметов отключена (послерендерные уроки "
+                "T5-43: колокольчик и расчёска)"]
     pos = slot.get("pos") or {}
     problems: list[str] = []
     for field in ("identity", "body", "wardrobe", "weave", "action",

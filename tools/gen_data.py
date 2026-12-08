@@ -28,7 +28,26 @@ def dump(path: Path, data: dict) -> None:
                     encoding="utf-8", newline="\n")
 
 
-def build_negative_base() -> dict:
+# секции, живущие в ДАННЫХ после генератора (post-flight 95e74d2/dc15c12)
+POSTFLIGHT_SECTIONS = ("scene_light_guards", "prop_guards")
+
+
+def carry_postflight_sections() -> dict:
+    """F1 (аудит 2026-12-08): послерендерные гарды пишутся в
+    data/negative-base.json ПОСЛЕ генератора и строятся из post-flight
+    уроков, не из legacy-спек. Регенерация переносит их из существующего
+    файла дословно — иначе один прогон молча отключил бы post-flight-
+    подсистемы (колокольчик/расчёска, одноисточниковый свет)."""
+    path = ROOT / "data" / "negative-base.json"
+    if not path.exists():
+        return {}
+    cur = json.loads(path.read_text(encoding="utf-8"))
+    return {k: cur[k] for k in POSTFLIGHT_SECTIONS if k in cur}
+
+
+def build_negative_base(write: bool = True) -> dict:
+    """Сборка negative-base из legacy-спек. write=False — дри-ран без записи
+    (регресс-тесты; реальная генерация пишет файл как раньше)."""
     gates = json.loads((LEG / "gates.json").read_text(encoding="utf-8"))
     nb = gates["negBase"]
     always: list[str] = nb["always"]
@@ -101,7 +120,21 @@ def build_negative_base() -> dict:
         "conflict_gate": "POS-поля × гарды × THEME-SPEC: гард с истинным condition НЕ "
                          "попадает в NEG; сигнал гарда, найденный в POS — FAIL конфликта",
     }
-    dump(ROOT / "data" / "negative-base.json", data)
+    # post-flight секции — из существующих данных дословно (F1, аудит
+    # 2026-12-08): генератор их не строит, регенерация без переноса
+    # ампутировала бы гарды молча
+    carried = carry_postflight_sections()
+    data.update(carried)
+    missing = [k for k in POSTFLIGHT_SECTIONS if k not in carried]
+    if missing:
+        raise RuntimeError(
+            f"negative-base: в существующих данных нет секций {missing} — "
+            "регенерация ампутировала бы post-flight-гарды (уроки T5-42/"
+            "T5-43: одноисточниковый свет, колокольчик и расчёска). "
+            "Восстанови секции из git-истории data/negative-base.json и "
+            "повтори генерацию.")
+    if write:
+        dump(ROOT / "data" / "negative-base.json", data)
     return data
 
 
