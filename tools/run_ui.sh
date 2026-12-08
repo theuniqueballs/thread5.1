@@ -45,8 +45,16 @@ mkdir -p "$RUNTIME/batches" "$RUNTIME/inbox"
 
 # read-only каталоги: симлинки на снимок
 for d in special docs specs sok bot-forge; do
-  [ -d "$SNAP/$d" ] || { echo "✗ в снимке нет $d/"; exit 1; }
-  ln -sfn "$SNAP/$d" "$RUNTIME/$d"
+  # bot-forge: с 237f082 (2026-12-08) рабочая зона кузницы живёт в КОРНЕ репо
+  # (bot-forge/bots/B-10-ana v2.1 + B-11-doe v1.1 и дальше); thread5/bot-forge —
+  # исторический READ-ONLY снимок. Прилавок показывает рабочую зону, снимок —
+  # только фолбэк, если корневой зоны нет.
+  SRC="$SNAP/$d"
+  if [ "$d" = bot-forge ] && [ -d "$ROOT/bot-forge/bots" ]; then
+    SRC="$ROOT/bot-forge"
+  fi
+  [ -d "$SRC" ] || { echo "✗ нет $SRC"; exit 1; }
+  ln -sfn "$SRC" "$RUNTIME/$d"
 done
 
 # полка партий: старые партии — посимвольные read-only симлинки
