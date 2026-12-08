@@ -183,11 +183,16 @@ def lint_gates(contract: dict, chars: dict, projections: dict) -> dict:
     concepts = contract["concepts"]
     slots = contract["slots"]
 
-    # batchContract: 33 = 21+3+9 (инвариант, свят)
+    # batchContract: состав партии — из contract["standard"] (F9, аудит
+    # 2026-12-08: одна точка истины — контракт/данные; константы 33/21/3/9
+    # в коде дрейфовали бы при смене стандарта; const-валидация — схеме
+    # и данным, не трём копиям в коде)
     std = contract["standard"]
-    if not (std["total"] == len(concepts) == len(slots) == 33):
-        fail.append(f"batchContract: 33 слота нарушены (concepts={len(concepts)}, slots={len(slots)})")
-    for cls, want in (("MAIN", 21), ("OC_CANON", 3), ("EXP", 9)):
+    if not (std["total"] == len(concepts) == len(slots)):
+        fail.append(f"batchContract: {std['total']} слотов нарушены "
+                    f"(concepts={len(concepts)}, slots={len(slots)})")
+    for cls, want in (("MAIN", std["main"]), ("OC_CANON", std["oc_canon"]),
+                      ("EXP", std["exp"])):
         got = sum(1 for c in concepts if c["class"] == cls)
         if got != want:
             fail.append(f"batchContract: {cls} = {got}, хочу {want}")

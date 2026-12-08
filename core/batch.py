@@ -91,7 +91,8 @@ def build(batch_id: str) -> dict:
 
     # --- гейты (QUALITY)
     gates = q.lint_gates(contract, chars, projections)
-    concept_problems = cn.validate_concepts(contract["concepts"])
+    concept_problems = cn.validate_concepts(contract["concepts"],
+                                            contract["standard"])
     gates["fail"] += [f"concepts: {p}" for p in concept_problems]
 
     # --- сигнальный анализ (advisory, НЕ факт)

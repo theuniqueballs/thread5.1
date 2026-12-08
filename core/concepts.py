@@ -11,12 +11,20 @@ import re
 from .quality import BEAT_POOL, _dedup_signature
 
 
-def validate_concepts(concepts: list[dict]) -> list[str]:
-    """Проверка листа концепций ДО сборки (тв. решение у автора, не у жребия)."""
+def validate_concepts(concepts: list[dict],
+                      standard: dict | None = None) -> list[str]:
+    """Проверка листа концепций ДО сборки (тв. решение у автора, не у жребия).
+
+    standard — состав партии (contract["standard"]); None → политика
+    состава из данных (policy.standard(), F9: одна точка истины 33=21+3+9,
+    не константы в коде)."""
+    from . import policy as pol
     problems: list[str] = []
-    if len(concepts) != 33:
-        problems.append(f"лист концепций: {len(concepts)} строк, хочу 33")
-    for cls, want in (("MAIN", 21), ("OC_CANON", 3), ("EXP", 9)):
+    std = standard or pol.standard()
+    if len(concepts) != std["total"]:
+        problems.append(f"лист концепций: {len(concepts)} строк, хочу {std['total']}")
+    for cls, want in (("MAIN", std["main"]), ("OC_CANON", std["oc_canon"]),
+                      ("EXP", std["exp"])):
         got = sum(1 for c in concepts if c.get("class") == cls)
         if got != want:
             problems.append(f"класс {cls}: {got}, хочу {want}")

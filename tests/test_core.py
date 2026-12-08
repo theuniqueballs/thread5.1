@@ -529,6 +529,43 @@ class TestConcepts(unittest.TestCase):
         self.assertTrue(beats.issubset(set(q.BEAT_POOL)))
         self.assertEqual(len(beats), 10)  # весь пул 10 в партии
 
+    def test_standard_single_source(self):
+        """F9 (аудит 2026-12-08): состав 33=21+3+9 читается из данных/
+        контракта, не из констант кода — три hardcoded-копии удалены
+        (lint_gates → contract["standard"], validate_concepts →
+        policy.standard())."""
+        from core import policy as pol
+        self.assertEqual(pol.standard(),
+                         {"total": 33, "main": 21, "oc_canon": 3, "exp": 9})
+        contract = json.loads(
+            (cb.BATCHES / "T5-42-beta" / "contract.json").read_text(encoding="utf-8"))
+        # контракт несёт тот же стандарт, что и данные политики
+        self.assertEqual(contract["standard"], pol.standard())
+
+        def mini(i, cls):
+            c = {"id": i, "class": cls,
+                 "situation": f"holds a lantern before the tide {i}",
+                 "beat": "initiative", "carrier_family": f"fam{i}",
+                 "character_id": "zia"}
+            if cls == "EXP":
+                c["exp_hypothesis"] = {"hypothesis_id": "h-mini",
+                                       "statement": "s", "variable": "v",
+                                       "control": "c", "expectation": "e"}
+            return c
+        cons = [mini("P01", "MAIN"), mini("P02", "MAIN"),
+                mini("P03", "OC_CANON"), mini("P04", "EXP")]
+        mini_std = {"total": 4, "main": 2, "oc_canon": 1, "exp": 1}
+        self.assertEqual(cn.validate_concepts(cons, mini_std), [])
+        bad_std = {"total": 4, "main": 1, "oc_canon": 1, "exp": 2}
+        problems = cn.validate_concepts(cons, bad_std)
+        self.assertTrue(any("класс MAIN: 2, хочу 1" in p for p in problems))
+        # lint_gates читает standard контракта (мини-контракт без слотов)
+        gates = q.lint_gates({"standard": {"total": 5, "main": 21,
+                                           "oc_canon": 3, "exp": 9},
+                              "concepts": [], "slots": []}, {}, {})
+        self.assertTrue(any("batchContract: 5 слотов нарушены" in f
+                            for f in gates["fail"]))
+
 
 if __name__ == "__main__":
     unittest.main()
