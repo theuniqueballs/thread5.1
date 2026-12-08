@@ -7,12 +7,49 @@
   "required": ["id", "concept_ref", "pos"],
   "properties": {
     "id": {"type": "string", "pattern": "^P(0[1-9]|[12][0-9]|3[0-3])$"},
-    "concept_ref": {"type": "string"},
+    "concept_ref": {
+      "type": "string",
+      "description": "историческое поле V1 — читателей 0: пара концепт↔слот строится равенством id (аудит 2026-12-08 F3; судьба — решение автора, BLOCKED)"
+    },
     "genre": {"enum": ["VOLT", "EXQUISITE", "NICHE", "OC", "EXP", null]},
-    "channel": {"type": ["string", "null"], "description": "экспозиционный канал (напр. oc-rplus)"},
+    "channel": {
+      "type": ["string", "null"],
+      "description": "историческое поле V1 «oc-rplus» ×33 — читателей 0 (аудит 2026-12-08 F3; судьба — решение автора, BLOCKED)"
+    },
+    "character_id": {
+      "type": ["string", "null"],
+      "description": "персонаж ядра; null — фонд-сборка (временный персонаж партии, имя обязательно, политика состава)"
+    },
+    "character_name": {
+      "type": ["string", "null"],
+      "description": "имя временного персонажа партии (фонд-сборка) / отображаемое имя"
+    },
+    "code_name": {"type": "string", "description": "авторский код-нейм слота"},
+    "claimed_subjects": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "сюжетные предметы, заявленные носителями концепции: снимают условные NEG-гарды (II-07 §3.3) и легализуют приборы света (lights)"
+    },
     "claim": {
       "type": ["string", "null"],
       "description": "INTENDED RATING — метаданные контракта, НИКОГДА не вход предсказания (II-08 §1)"
+    },
+    "rating_evidence": {
+      "type": "object",
+      "description": "доказательство R+-заявки: сигналы и полы приказа (T5-43+, печатается в батче при наличии)",
+      "properties": {
+        "signals": {"type": "array", "items": {"type": "string"}},
+        "floors": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "ab_pair": {
+      "type": "object",
+      "description": "A×B-связка слоя сочетаемости (T5-43+): advisory-WARN в конвейере незамороженных",
+      "properties": {
+        "a": {"type": "string", "description": "A-архетип (core/ab.py A_ARCHETYPES)"},
+        "b_pose": {"type": "string", "description": "реальный PL-id из каталога поз"},
+        "regulation": {"type": "string", "description": "B-subtle / B-balanced / B-dominant (алиасы A-led/Balanced/B-led нормализуются)"}
+      }
     },
     "pos": {
       "type": "object",
@@ -46,13 +83,7 @@
       "type": ["string", "null"],
       "description": "арка слота; R+-слоты несут матрицу 8–12 (rplusMatrix, soft)"
     },
-    "gag_stack": {"type": "array", "items": {"type": "string"}, "description": "гэг-стек как часть концепции, НЕ обязательный ритм ×3"},
-    "ie_motion": {
-      "type": ["array", "null"],
-      "items": {"type": "string"},
-      "description": "ST/Motion пары (микро-сцены движения) — опционально"
-    },
-    "prose_word_count": {"type": ["integer", "null"], "description": "счёт прозы полем структуры (бюджет ≤30%)"}
+    "gag_stack": {"type": "array", "items": {"type": "string"}, "description": "гэг-стек как часть концепции, НЕ обязательный ритм ×3"}
   },
   "additionalProperties": true
 }

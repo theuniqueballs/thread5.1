@@ -25,21 +25,23 @@ BRIEF → CONCEPT SHEET (33, дедуп-подписи) → CONTRACT.json
 | `data/appearance-locks.json` | CANON | essential appearance locks: обязательные признаки OC — отдельные POS-юниты + персонажеский NEG (zia, liebe, meine, ruuj, nier) |
 | `data/cast-policy.json` | CANON | политика состава 21/3/9: MAIN из визуального фонда, тройка OC CANON по автору, EXP-правила, честность рейтинга |
 | `data/signals.json` | CANON | словари сигналов (из rating-recipes 1.14.0), полосы, полы закона, якоря приказа |
-| `data/negative-base.json` | CANON | база-43 NEG + гарды-как-данные (conditions, омонимы) + scene_light_guards (условные гарды одного источника света) |
+| `data/negative-base.json` | CANON | база-43 NEG + гарды-как-данные (conditions, омонимы) + scene_light_guards (условные гарды одного источника света) + prop_guards (условные гарды mundane-читаемых предметов — урок «колокольчик и расчёска») |
 | `data/bot-migration-map.json` | CANON | план волн персон B-01…B-11 → v4 (док. II-06 §1.5-bis) |
-| `core/` | код | characters / bots / visual / concepts / prompt / quality / batch / lab / policy / **ab** (прототип A+B) |
-| `tools/` | код | `t5.py` (CLI), `gen_data.py` (генерация канона из legacy-спек), `build_t5_42.py` (авторинг T5-42 — заморожен для записи, носитель фикса компактизации), `build_t5_43.py` (авторинг T5-43 — DRAFT) |
+| `core/` | код | characters / bots / visual / concepts / prompt / quality / batch / lab / policy / **ab** (A+B-слой — advisory-WARN незамороженных) |
+| `tools/` | код | `t5.py` (CLI), `gen_data.py` (генерация канона из legacy-спек; post-flight секции negative-base переносит дословно — F1), `build_t5_42.py` (авторинг T5-42 — заморожен для записи, носитель фикса компактизации), `build_t5_43.py` (носитель выпущенной T5-43 — история, запись отказывает) |
 | `batches/T5-42-beta/` | HISTORY·FROZEN | первый V2-батч — ЗАМОРОЖЕН (post-flight 2026-12-06): без пересборки и перезаписи; build() работает verify-only |
-| `batches/T5-43/` | DRAFT | «DEEP DIVE IN THE ABYSS» (CLOCK · R+ VOLT): 21 MAIN из фонда + 3 OC CANON (ПРЕДЛОЖЕНИЕ: Nier/Liebe/Zia — ждёт подтверждения автора) + 9 EXP; FAIL=1 ровно «AWAITING OC APPROVAL» |
-| `reports/` | — | pose-catalog-audit.md (аудит фонда поз), ab-layer-proposal.md (предложение A+B) |
+| `batches/T5-43/` | HISTORY·FROZEN | «DEEP DIVE IN THE ABYSS» (CLOCK · R+ VOLT): FINAL — FROZEN VISUAL REFERENCE, PASS 0F/0W (sha 3f01a2ae8912379f); вердикты автора — 8×R+ (P05/P19/P20/P21/P23/P25/P29/P30), фавориты-эталоны P20/P23; build() verify-only, POS/NEG/вердикты не трогаются |
+| `reports/` | — | pose-catalog-audit.md (аудит фонда поз), ab-layer-proposal.md (предложение A+B), t5-43-visual-reference-2026-12-07.md (отчёт-эталон 8×R+), t5-43-prop-trace-2026-12-07.md (карта колокольчик/расчёска), quality-blocks-2026-12-07.md, ui-metadata-2026-12-07.md |
 | `ops/` | — | maintenance-prompt.md (общий текст вечернего обслуживания), cron.example (расписание 03:05/04:05/06:05 MSK) |
-| `tests/` | — | 91 юнит-тест (32 ядра + post-flight + ПОЛИТИКА-В-КОНВЕЙЕРЕ: мини-партия через настоящий build() не обходит гейты + A+B-слой) |
+| `tests/` | — | 155 юнит-тестов (ядро + post-flight-уроки P03/P14/проп-гарды + ПОЛИТИКА-В-КОНВЕЙЕРЕ + A+B-слой + FROZEN-гарды + фиксы аудита 2026-12-08) |
 | `thread5/` | история | снимок V1 @2021fac+ (969 файлов) — НЕ рабочая директория |
 
 ## CLI
 
 ```bash
-python3 tools/t5.py migrate      # 5 реестров → ядро + проекции + B-01 Mora v4 (proof)
+python3 tools/t5.py migrate [--force]  # 5 реестров → ядро + проекции + B-01 Mora v4 (proof);
+                                       # повторная запись поверх авторских фактов (relations/
+                                       # verdict_refs) отказывает без --force (F4)
 python3 tools/t5.py validate     # id/ocid/kind-политики/связи + сверка BOT-DOC
 python3 tools/t5.py characters   # состав ядра
 python3 tools/t5.py build T5-42-beta   # ЗАМОРОЖЕНА: verify-only, файлы не трогаются
@@ -49,8 +51,9 @@ python3 tools/t5.py fund         # отчёт фонда: сетка/монок�
 python3 tools/t5.py poses [ф.]  # каталог поз: PL-id | A/B/A+B/SUPPORT/NICHE/UNKNOWN | V/N/NV | HIGH/MID/LOW
 python3 tools/t5.py policy       # политика состава + предложение тройки OC CANON
 python3 tools/t5.py locks [cid]  # essential appearance locks персонажа(ей)
-python3 tools/t5.py build T5-43    # DRAFT — AWAITING OC APPROVAL (FAIL=1 честно)
-python3 -m unittest discover -s tests  # 91 OK
+python3 tools/t5.py prose T5-43    # аудит прозы PROSE SUPPLEMENTS TAGS (advisory)
+python3 tools/t5.py build T5-43    # ЗАМОРОЖЕНА (FINAL — FROZEN VISUAL REFERENCE): verify-only
+python3 -m unittest discover -s tests  # 155 OK
 ```
 
 ## POST-FLIGHT ПОЛИТИКА (T5-42 отработана, 2026-12-06) — действующие правила
@@ -84,12 +87,13 @@ python3 -m unittest discover -s tests  # 91 OK
 - **ПОЛИТИКА В КОНВЕЙЕРЕ (вечер 2026-12-06)**: `core/batch.py build()` для
   ВСЕХ незамороженных партий ДО записи артефактов безоговорочно прогоняет
   `validate_future_contract` (состав 21/3/9 + запрет активных OC в MAIN +
-  подтверждение тройки + locks + гипотезы EXP + конфликт камера×действие),
-  `check_no_pos_words` и честность рейтинга — флага отключения нет,
+  подтверждение тройки + locks + гипотезы EXP + послерендерные уроки
+  камера×действие P03 / архитектура рук P14 / голые токены предметов),
+  `check_no_pos_words`, честность рейтинга, PROSE SUPPLEMENTS TAGS,
+  LIGHTS = TYPE, NOT DEVICE и A×B-связки — флага отключения нет,
   интеграционные тесты доказывают невозможность обхода. Фонд-сборка MAIN:
   `character_id=null` + обязательное `character_name`; OC CANON — только
   реальные OC с locks. Замороженные партии политикой не пересматриваются.
-  DRAFT-партия честно держит FAIL «AWAITING OC APPROVAL» до author_directive.
 
 ### Character fidelity — essential appearance locks
 
@@ -174,26 +178,30 @@ FROZEN-нотис; `t5.py lab` и `tools/build_t5_42.py main()` отказыва
 
 - ДОКАЗАНО: verbatim-вплетение клейма (yStamp 1:1 — гейт + тест),
   воспроизводимость партии (build → PASS из контракта), миграция без
-  потерь (diff-отчёт, legacy-поля дословно).
-- ГИПОТЕЗА (до вердиктов T5-42): R+-доставка клейма на рендере
-  (H-rdelivery — ждёт рендеров), визуальное различие сетки (H-v2visual —
-  протокол II-08 §7), реабилитация Y583, guards-as-data против джанк-спавна.
+  потерь (diff-отчёт, legacy-поля дословно), R+-доставка клейма на
+  рендере (вердикты T5-43: 8×R+ подтверждены автором —
+  batches/T5-43/verdicts.md).
+- ГИПОТЕЗА (открытые): визуальное различие сетки (H-v2visual — протокол
+  II-08 §7), реабилитация Y583, guards-as-data против джанк-спавна
+  (косвенные подтверждения на T5-42/T5-43 — ждут численного порога).
 - НЕ ЗАЯВЛЯЕТСЯ: «гарантия различия» — только структурное различие +
   измерение; вердикт автора — единственный судья.
 
 ## Что дальше (по приказу)
 
-- T5-43 (DRAFT — AWAITING OC APPROVAL): автор подтверждает тройку OC CANON
-  (предложено Nier / Liebe / Zia, у всех полные locks; прогоны движка и
-  аргументация — `batches/T5-43/brief.md` + `contract.json
-  oc_canon_proposal`) — или называет свою; подтверждение =
-  `author_directive=true` на P22–P24 и пересборка → PASS;
-- рендер T5-43 — только по команде автора (как и вердикты в LAB);
-- A+B-слой (core/ab.py, прототип): судьба — по вердиктам T5-43
-  (принять как стандарт авторинга / расширить реестр A / похоронить —
-  удалится одним файлом без следов в гейтах);
-- вечернее обслуживание: три одинаковые cron-задачи 03:05/04:05/06:05 MSK
-  (ops/maintenance-prompt.md — общий текст, ops/cron.example — расписание;
-  у планировщика агента задачи созданы, секретов в тексте нет);
+- T5-43 — ВЫПУЩЕНА И ЗАМОРОЖЕНА как visual reference (вердикты 8×R+,
+  фавориты-эталоны P20/P23); reusable-паттерны эталонов — перенос формулировок
+  в библиотеку авторинга (WORK-QUEUE NEXT, приказ §6);
+- A+B-слой (core/ab.py): замечания — advisory-WARN незамороженных партий;
+  судьба слоя (принять как стандарт авторинга / расширить реестр A /
+  похоронить — удалится одним файлом без следов в гейтах) — ЖДЁТ РЕШЕНИЯ
+  АВТОРА (вердикты T5-43 есть, решения о слое не зафиксировано);
+- вечернее обслуживание: НОЧНАЯ СМЕНА 3-STAGE — три последовательных cron-
+  задания 03:05 AUDIT & DISCOVERY → 04:05 ENGINEERING & FIXES → 06:05
+  QA & HANDOFF (MSK; канонические тексты стадий —
+  ops/maintenance-prompt.md, расписание и привязки — ops/cron.example;
+  секретов в текстах нет);
 - STAGE 6: миграция персон B-06/B-07 (волна 1, механическая v3→v4);
 - UI: вкладка V2 прилавка (MODE-бейдж из contract.json) — логика уже в CLI.
+- Golden anchors (петля T4): хранилище корпуса + заполнение из 8×R+
+  вердиктов T5-43 (закрывает F6.10 аудита 2026-12-08).

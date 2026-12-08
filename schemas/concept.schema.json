@@ -12,7 +12,29 @@
       "description": "MAIN | OC_CANON | EXP (21 + 3 + 9 = 33, инвариант партии)",
       "enum": ["MAIN", "OC_CANON", "EXP"]
     },
-    "character_id": {"type": "string"},
+    "character_id": {
+      "type": ["string", "null"],
+      "description": "персонаж ядра; null — фонд-сборка (временный персонаж партии, character_name обязательна — политика состава)"
+    },
+    "character_name": {
+      "type": ["string", "null"],
+      "description": "имя временного персонажа партии (фонд-сборка)"
+    },
+    "code_name": {"type": "string", "description": "авторский код-нейм слота"},
+    "author_directive": {
+      "type": ["string", "boolean", "null"],
+      "description": "прямой приказ автора (политика состава): активный OC в MAIN / подтверждение тройки OC CANON; T5-43 — текстовая пометка подтверждения"
+    },
+    "ab": {
+      "type": "object",
+      "description": "A×B-связка концепции (T5-43+): a/b_pose/regulation/support",
+      "properties": {
+        "a": {"type": "string"},
+        "b_pose": {"type": "string"},
+        "regulation": {"type": "string"},
+        "support": {"type": ["string", "null"]}
+      }
+    },
     "second_character_id": {
       "type": ["string", "null"],
       "description": "для interaction-концепций (2+ персонажа)"
@@ -24,7 +46,7 @@
     },
     "action": {
       "type": "string",
-      "description": "Визуальное действие (что делает тело/руки/взгляд — видно на картинке)"
+      "description": "Визуальное действие (что делает тело/руки/взгляд — видно на картинке). ВНИМАНИЕ (аудит 2026-12-08 F3): читателей поля в конвейере 0 — судьба (подключить потребителя / не писать в новые партии) — решение автора, BLOCKED"
     },
     "carrier_family": {
       "type": "string",
@@ -40,7 +62,7 @@
     },
     "gag_mechanics": {
       "type": ["string", "null"],
-      "description": "Механика гэга/объектного «ответа» (гэг-стек как ЧАСТЬ концепции)"
+      "description": "Механика гэга/объектного «ответа» (гэг-стек как ЧАСТЬ концепции). ВНИМАНИЕ (аудит 2026-12-08 F3): читателей поля 0 — судьба как у action"
     },
     "recipe": {
       "type": "object",
@@ -51,12 +73,14 @@
         "angle": {"type": "string", "pattern": "^A(0[1-9]|1[0-6])$"},
         "framing": {"type": "string", "pattern": "^F[1-8]$"},
         "pose_ref": {"type": ["string", "null"], "description": "PL-id из poses.json"},
-        "carrier_refs": {"type": "array", "items": {"type": "string"}},
+        "carrier_refs": {
+          "type": "array", "items": {"type": "string"},
+          "description": "производится в visual.recipe_material для дри-рана; из контрактов не потребляется (аудит 2026-12-08 F3)"
+        },
         "affect_ref": {"type": ["string", "null"], "description": "слово-аффект из концепции"},
-        "light": {"type": ["string", "null"], "description": "LT-код из lights.json"},
-        "salon": {"type": ["string", "null"], "description": "HS-код из salon.json"},
-        "race_ref": {"type": ["string", "null"]},
-        "bodytype_ref": {"type": ["string", "null"]},
+        "light": {
+          "type": ["string", "null"], "description": "LT-код из lights.json. ВНИМАНИЕ (аудит 2026-12-08 F3): читателей 0 — естественный кандидат на подключение (lights-аудит слота) или удаление из новых партий; решение автора"
+        },
         "weave_text": {"type": ["string", "null"], "description": "текст клейма (Y-pattern или новый рецепт-текст)"}
       }
     },
@@ -72,10 +96,6 @@
         "control": {"type": "string"},
         "expectation": {"type": "string", "description": "фальсифицируемое ожидание"}
       }
-    },
-    "dedup_signature": {
-      "type": "string",
-      "description": "carrier_family × beat × situation_verb — вычисляется, уникальна в партии"
     }
   },
   "additionalProperties": true
