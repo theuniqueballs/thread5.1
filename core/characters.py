@@ -359,8 +359,33 @@ def _migrate_bot(bots_dir: Path) -> list[dict]:
     return out
 
 
-def migrate(dry_run: bool = False) -> dict:
-    """Дри-ран/запись миграции. Возвращает отчёт (дифф-счётчики, II-06 §4.1)."""
+def _author_facts_in_core() -> list[str]:
+    """Непустые авторские факты ТЕКУЩЕГО ядра (relations/verdict_refs).
+
+    F4 (аудит 2026-12-08): миграция строит записи из legacy-реестров
+    (relations: [], verdict_refs: []) — без гарда повторный запуск молча
+    стёр бы то, что автор подтвердил после первой миграции (II-06 §1.7:
+    данные канона — только по подтверждению автора; правило миграции №1
+    того же файла — «данные канона неприкосновенны»)."""
+    if not CORE_FILE.exists():
+        return []
+    cur = json.loads(CORE_FILE.read_text(encoding="utf-8"))
+    facts = []
+    for c in cur.get("characters") or []:
+        rel = len(c.get("relations") or [])
+        vr = len((c.get("history") or {}).get("verdict_refs") or [])
+        if rel or vr:
+            facts.append(f"{c['id']} ({c['kind']}): relations={rel}, verdict_refs={vr}")
+    return facts
+
+
+def migrate(dry_run: bool = False, force: bool = False) -> dict:
+    """Дри-ран/запись миграции. Возвращает отчёт (дифф-счётчики, II-06 §4.1).
+
+    Гард авторских фактов (F4): запись поверх ядра с непустыми
+    relations/verdict_refs отказывает без force=True — повторная миграция
+    строит записи из реестров и обнулила бы авторские решения (dry_run
+    не пишет и не отказывает)."""
     oc = _read("specs/oc-canon.json")
     guests = _read("specs/guest-roster.json")["guests"]
     so = _read("specs/special-roster.json")["guests"]
@@ -397,19 +422,28 @@ def migrate(dry_run: bool = False) -> dict:
                   for k in report["expected"] if counts[k] != report["expected"][k]}
     report["count_mismatch"] = mismatches
 
-    data = {
-        "version": "1.0.0",
-        "born": "2026-12-06, THREAD5.1 V2 Beta (EXECUTION MODE)",
-        "source": {
-            "oc-canon": "thread5/specs/oc-canon.json",
-            "guest-roster": "thread5/specs/guest-roster.json",
-            "special-roster": "thread5/specs/special-roster.json",
-            "oc-candidates": "thread5/specs/oc-candidates.json",
-            "bot-forge": "thread5/bot-forge/bots/",
-        },
-        "characters": records,
-    }
     if not dry_run:
+        facts = _author_facts_in_core()
+        if facts and not force:
+            raise RuntimeError(
+                "миграция перезаписала бы авторские факты ядра (II-06 §1.7: "
+                "relations/verdict_refs — только по подтверждению автора): "
+                + "; ".join(facts[:8])
+                + (f" … ещё {len(facts) - 8}" if len(facts) > 8 else "")
+                + ". Запись возможна только с force=True (CLI: t5.py migrate "
+                  "--force) после осознанного решения автора.")
+        data = {
+            "version": "1.0.0",
+            "born": "2026-12-06, THREAD5.1 V2 Beta (EXECUTION MODE)",
+            "source": {
+                "oc-canon": "thread5/specs/oc-canon.json",
+                "guest-roster": "thread5/specs/guest-roster.json",
+                "special-roster": "thread5/specs/special-roster.json",
+                "oc-candidates": "thread5/specs/oc-candidates.json",
+                "bot-forge": "thread5/bot-forge/bots/",
+            },
+            "characters": records,
+        }
         CORE_FILE.write_text(
             json.dumps(data, ensure_ascii=False, indent=2) + "\n",
             encoding="utf-8", newline="\n")

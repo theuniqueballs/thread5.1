@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -48,6 +49,35 @@ class TestCharacters(unittest.TestCase):
         for c in core.values():
             self.assertEqual(c.get("relations", []), [],
                              f"{c['id']}: отношения — только по подтверждению автора")
+
+    def test_migrate_refuses_to_erase_author_facts(self):
+        """F4 (аудит 2026-12-08): повторная миграция строит записи из
+        legacy-реестров (relations: [], verdict_refs: []) — поверх
+        подтверждённых автором фактов запись отказывает без force;
+        dry_run не отказывает и не пишет; force осознанно перезаписывает
+        (обнуление relations — ровно та потеря, от которой гард)."""
+        cur = json.loads(cc.CORE_FILE.read_text(encoding="utf-8"))
+        target = cur["characters"][1]["id"]
+        relations = [{"target_id": target, "type": "ally",
+                      "confirmed": "author", "note": "тест гарда миграции"}]
+        cur["characters"][0]["relations"] = relations
+        with tempfile.TemporaryDirectory() as td:
+            tmp_core = Path(td) / "characters.json"
+            tmp_proj = Path(td) / "projections.json"
+            tmp_core.write_text(json.dumps(cur, ensure_ascii=False),
+                                encoding="utf-8")
+            with mock.patch.object(cc, "CORE_FILE", tmp_core), \
+                 mock.patch.object(cc, "PROJ_FILE", tmp_proj):
+                with self.assertRaises(RuntimeError):
+                    cc.migrate()
+                # отказ не тронул данные
+                after_fail = json.loads(tmp_core.read_text(encoding="utf-8"))
+                self.assertEqual(after_fail["characters"][0]["relations"], relations)
+                report = cc.migrate(dry_run=True)
+                self.assertEqual(report["total"], 113)
+                cc.migrate(force=True)
+                after_force = json.loads(tmp_core.read_text(encoding="utf-8"))
+                self.assertEqual(after_force["characters"][0]["relations"], [])
 
     def test_guest_zero_appearance_projection(self):
         proj = json.loads(cc.PROJ_FILE.read_text(encoding="utf-8"))["projections"]

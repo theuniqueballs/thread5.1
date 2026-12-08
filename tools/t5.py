@@ -31,8 +31,14 @@ from core import prompt as pp            # noqa: E402
 from core import visual as vv            # noqa: E402
 
 
-def cmd_migrate() -> int:
-    report = cc.migrate()
+def cmd_migrate(force: bool = False) -> int:
+    try:
+        report = cc.migrate(force=force)
+    except RuntimeError as e:
+        # F4 (аудит 2026-12-08): гард авторских фактов — громкий отказ,
+        # не traceback: данные канона не тронуты
+        print("МИГРАЦИЯ ОСТАНОВЛЕНА:", e)
+        return 1
     bots.write_map()
     bot = bots.migrate_b01()
     print(json.dumps(report, ensure_ascii=False, indent=1))
@@ -191,7 +197,11 @@ def cmd_prose(batch: str) -> int:
 def main() -> int:
     ap = argparse.ArgumentParser(prog="t5")
     sub = ap.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("migrate")
+    p_mig = sub.add_parser("migrate")
+    p_mig.add_argument("--force", action="store_true",
+                       help="перезаписать ядро поверх авторских фактов "
+                            "(relations/verdict_refs обнуляются) — только "
+                            "после осознанного решения автора")
     sub.add_parser("validate")
     sub.add_parser("characters")
     p_sig = sub.add_parser("signals"); p_sig.add_argument("batch")
@@ -203,6 +213,8 @@ def main() -> int:
     p_ps = sub.add_parser("poses"); p_ps.add_argument("filter", nargs="?")
     p_pr = sub.add_parser("prose"); p_pr.add_argument("batch")
     args = ap.parse_args()
+    if args.cmd == "migrate":
+        return cmd_migrate(force=args.force)
     return {
         "migrate": cmd_migrate, "validate": cmd_validate,
         "characters": cmd_characters, "signals": cmd_signals,
