@@ -296,11 +296,18 @@ def render_batch_md(con: dict, gates: dict) -> str:
 
 
 def render_slot(s: dict, hyp: dict | None = None) -> list[str]:
+    # advisory-доступ выровнен (F6, аудит 2026-12-09): строкой ниже был
+    # недостижимый гард if s.get('advisory') — при отсутствии advisory
+    # прямое s['advisory']['advisory_band'] поднимало бы KeyError раньше.
+    # Отсутствие advisory теперь честно печатается «—», поведение при
+    # наличии advisory — байт-в-байт прежнее
+    adv = s.get("advisory") or {}
+    score = f" ({adv['score']})" if adv.get("score") is not None else ""
     out = [
         f"### {s['id']} — {s.get('code_name', '')} "
         f"({s.get('genre', '—')} · {s.get('character_name', s.get('character_id', '?'))} · "
-        f"{s.get('claim', '—')} · advisory {s['advisory']['advisory_band']}"
-        f"{f" ({s['advisory']['score']})" if s.get('advisory') else ''})",
+        f"{s.get('claim', '—')} · advisory {adv.get('advisory_band', '—')}"
+        f"{score})",
         "",
     ]
     if s.get("thesis"):

@@ -566,6 +566,3 @@ def load_core() -> dict:
     data = json.loads(CORE_FILE.read_text(encoding="utf-8"))
     return {c["id"]: c for c in data["characters"]}
 
-
-def by_kind(kind: str) -> list[dict]:
-    return [c for c in load_core().values() if c["kind"] == kind]

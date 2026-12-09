@@ -269,6 +269,44 @@ class TestF4WarnBudgetEnforced(unittest.TestCase):
         self.assertLessEqual(len(gates["warn"]), gates["warn_budget"])
 
 
+class TestF6DeadCodeRemoved(unittest.TestCase):
+    """F6 (аудит 2026-12-09): четыре функции без единого вызова (двойной
+    скан с учётом атрибутных вызовов) удалены; недостижимый гард advisory
+    в render_slot выровнен. cross_batch_window сохранена — задокументиро-
+    ванная честная заглушка, судьба — решение автора."""
+
+    def test_dead_functions_gone(self):
+        from core import characters as cc
+        from core import visual as vv
+        self.assertFalse(hasattr(cc, "by_kind"), "cc.by_kind удалён")
+        for n in ("grid_cells", "salon_items", "closet_shelves"):
+            self.assertFalse(hasattr(vv, n), f"vv.{n} удалён")
+
+    def test_cross_batch_window_kept(self):
+        """Задокументированная заглушка не удалялась (решение автора)."""
+        from core.concepts import cross_batch_window
+        self.assertEqual(cross_batch_window([], []), [])
+
+    def test_render_slot_without_advisory_no_keyerror(self):
+        """Недостижимая ветка выровнена: слот без advisory рендерится,
+        бэнд честно «—» (раньше — KeyError по прямому доступу)."""
+        from core.batch import render_slot
+        slot = {"id": "P01", "code_name": "тест", "genre": "VOLT",
+                "character_name": "Тест", "claim": "R+",
+                "pos_text": "x", "neg_text": "y"}
+        out = "\n".join(render_slot(slot))
+        self.assertIn("advisory —)", out)
+
+    def test_render_slot_with_advisory_byte_identical(self):
+        """Поведение при наличии advisory — прежнее: бэнд и счёт на месте."""
+        from core.batch import render_slot
+        slot = {"id": "P01", "code_name": "тест", "genre": "VOLT",
+                "character_name": "Тест", "claim": "R+",
+                "advisory": {"advisory_band": "RPLUS", "score": 81},
+                "pos_text": "x", "neg_text": "y"}
+        self.assertIn("advisory RPLUS (81))", "\n".join(render_slot(slot)))
+
+
 def _standard(main: int, oc: int, exp: int) -> dict:
     """Состав партии для validate_concepts (политика из данных, не константы)."""
     from core import policy as pol

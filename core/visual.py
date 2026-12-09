@@ -60,12 +60,6 @@ def ladders() -> dict:
     }
 
 
-def grid_cells() -> list[tuple[str, str, str]]:
-    return [(d, a, f)
-            for d in ladders()["shots"]
-            for a in ladders()["angles"]
-            for f in ladders()["framings"]]
-
 
 # ------------------------------------------------------------ Y-фонд
 
@@ -178,9 +172,6 @@ def light(lt_id: str) -> dict | None:
     return next((t for t in lights() if t["id"] == lt_id), None)
 
 
-def salon_items() -> list[dict]:
-    return _spec("salon.json")["items"]
-
 
 def races() -> list[dict]:
     return _spec("races.json")["races"]
@@ -197,9 +188,6 @@ def bodytypes() -> list[dict]:
 def bodytype(bid: str) -> dict | None:
     return next((t for t in bodytypes() if t["id"] == bid), None)
 
-
-def closet_shelves() -> dict:
-    return _spec("closet.json")["shelves"]
 
 
 # ------------------------------------------------------ окно ротации
