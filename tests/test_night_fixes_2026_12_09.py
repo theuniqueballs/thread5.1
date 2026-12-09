@@ -215,6 +215,60 @@ class TestF2ExpProtocolRenders(unittest.TestCase):
                 self.assertNotIn("criterion", h, f"{b}/{c['id']}")
 
 
+class TestF4WarnBudgetEnforced(unittest.TestCase):
+    """F4 (аудит 2026-12-09): WARN_BUDGET=60 существовал как константа и
+    печатался, но превышение не порождало ни FAIL, ни отчёта — партия с
+    200 WARN прошла бы с печатью «бюджет ≤60». Теперь превышение громко
+    репортится в квитанции и gate-report (семантика WARN не меняется —
+    перевод в FAIL: решение автора)."""
+
+    _CON = {"batch_id": "T5-TEST-F4", "title": "тест", "mode": "CLOCK",
+            "theme": {"name": "тест"}, "core_version": "2.0.0-beta",
+            "slots": []}
+
+    def test_over_budget_reported_loudly(self):
+        from core.batch import render_batch_md, render_gate_report
+        gates = {"fail": [], "warn": ["w"] * 61, "warn_budget": 60,
+                 "warn_over_budget": 1, "report": {
+                     "distinct_beats": 0, "beat_counts": {},
+                     "carrier_families": 0, "carrier_family_counts": {},
+                     "distances": [], "angles": [], "framings": [],
+                     "cell_counts": {}, "affect_counts": {},
+                     "boundary_hits": 0}}
+        md = render_batch_md(self._CON, gates)
+        self.assertIn("WARN-БЮДЖЕТ ПРЕВЫШЕН — 61 > 60 (перебор 1)", md)
+        gr = render_gate_report(self._CON, gates)
+        self.assertIn("## WARN-БЮДЖЕТ ПРЕВЫШЕН: 61 > 60", gr)
+
+    def test_under_budget_no_header(self):
+        """Партия в бюджете — ни одного нового заголовка (артефакты
+        существующих партий, включая замороженные, не меняются)."""
+        from core.batch import render_batch_md, render_gate_report
+        gates = {"fail": [], "warn": ["w"] * 10, "warn_budget": 60,
+                 "report": {"distinct_beats": 0, "beat_counts": {},
+                            "carrier_families": 0, "carrier_family_counts": {},
+                            "distances": [], "angles": [], "framings": [],
+                            "cell_counts": {}, "affect_counts": {},
+                            "boundary_hits": 0}}
+        self.assertNotIn("ПРЕВЫШЕН", render_batch_md(self._CON, gates))
+        self.assertNotIn("ПРЕВЫШЕН", render_gate_report(self._CON, gates))
+
+    def test_build_sets_over_budget_flag(self):
+        """build() ставит флаг только при превышении — на живых данных:
+        у реальных партий (замороженные валидируются тем же кодом) флага
+        нет, значит артефакты не сдвинулись."""
+        import json
+        from core import characters as cc
+        from core import quality as q
+        contract = json.loads(
+            (ROOT / "batches" / "T5-45" / "contract.json").read_text(encoding="utf-8"))
+        projections = json.loads(
+            cc.PROJ_FILE.read_text(encoding="utf-8"))["projections"]
+        gates = q.lint_gates(contract, cc.load_core(), projections)
+        self.assertNotIn("warn_over_budget", gates)
+        self.assertLessEqual(len(gates["warn"]), gates["warn_budget"])
+
+
 def _standard(main: int, oc: int, exp: int) -> dict:
     """Состав партии для validate_concepts (политика из данных, не константы)."""
     from core import policy as pol

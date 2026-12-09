@@ -154,6 +154,14 @@ def build(batch_id: str) -> dict:
             hits.append(f"{c['id']}: поза {r['pose_ref']} в окне ротации")
     gates["fail"] += hits
 
+    # WARN-бюджет исполняется (F4, аудит 2026-12-09): константа WARN_BUDGET
+    # (II-04 §I) существовала и печаталась, но превышение не порождало ни
+    # FAIL, ни отчёта — бюджет был декорацией. Семантика WARN не меняется
+    # (soft по дизайну; перевод в FAIL — решение автора), но превышение
+    # громко репортится в квитанции и gate-report.
+    if len(gates["warn"]) > gates["warn_budget"]:
+        gates["warn_over_budget"] = len(gates["warn"]) - gates["warn_budget"]
+
     # --- артефакты: запись или (для замороженных) сверка без записи.
     # Имя файла — из batch_id контракта (для T5-42-beta это «T5-42.md» —
     # имя историческое, заморозка байт-в-байт не меняется).
@@ -275,8 +283,12 @@ def render_batch_md(con: dict, gates: dict) -> str:
         lines += render_slot(s, hyps.get(s["id"]))
     lines += ["", "## КВИТАНЦИЯ",
               f"- FAIL: {len(gates['fail'])} · WARN: {len(gates['warn'])} "
-              f"(бюджет ≤{gates['warn_budget']}) · полная глубина — gate-report.md",
-              f"- advisory-полосы: " + ", ".join(
+              f"(бюджет ≤{gates['warn_budget']}) · полная глубина — gate-report.md"]
+    if gates.get("warn_over_budget"):
+        lines += [f"- ВНИМАНИЕ: WARN-БЮДЖЕТ ПРЕВЫШЕН — {len(gates['warn'])} > "
+                  f"{gates['warn_budget']} (перебор {gates['warn_over_budget']}); "
+                  "II-04 §I: метрика не декорация, решение о FAIL — за автором"]
+    lines += [f"- advisory-полосы: " + ", ".join(
                   f"{s['id']}={s['advisory']['advisory_band']}" for s in con["slots"])[:1000],
               "- R+ VOLT — авторский интент партии, НЕ автоматическое "
               "доказательство фактического результата (II-A2)"]
@@ -342,6 +354,16 @@ def render_gate_report(con: dict, gates: dict) -> str:
         "",
         "## FAIL (HARD)",
     ]
+    if gates.get("warn_over_budget"):
+        # F4 (аудит 2026-12-09): WARN_BUDGET исполняется — превышение
+        # громко репортится здесь и в квитанции; WARN остаётся soft,
+        # перевод в FAIL — решение автора (II-04 §I)
+        lines += [
+            f"## WARN-БЮДЖЕТ ПРЕВЫШЕН: {len(gates['warn'])} > "
+            f"{gates['warn_budget']} (перебор {gates['warn_over_budget']}) — "
+            "II-04 §I исполняется; решение о переводе в FAIL — за автором",
+            "",
+        ]
     lines += [f"- {f}" for f in gates["fail"]] or ["- пусто"]
     lines += ["", "## WARN (SOFT, гипотезы до вердикт-статистики)"]
     lines += [f"- {w}" for w in gates["warn"]] or ["- пусто"]
