@@ -102,6 +102,30 @@ def render_concepts_md(contract: dict) -> str:
         "Дедуп-подписи: (семья × бит × глагол) — уникальны; финальное суждение "
         "о различимости идей — автор (II-07 §1.3).",
     ]
+    # EXP-протоколы (F2, аудит 2026-12-09): полный протокол каждого
+    # эксперимента на авторском листе концепций — автор видит, ЧТО именно
+    # проверяет эксперимент, до сборки и рендера (II-04 §E). ГАРД по
+    # criterion: поле появилось в T5-45; у замороженных его нет — их
+    # concepts.md не меняется (verify-only байт-в-байт)
+    protos = [(c, c["exp_hypothesis"]) for c in con["concepts"]
+              if isinstance(c.get("exp_hypothesis"), dict)
+              and c["exp_hypothesis"].get("criterion")]
+    if protos:
+        lines += [
+            "",
+            "## EXP-протоколы (полный протокол каждого эксперимента)",
+            "",
+        ]
+        for c, h in protos:
+            lines += [
+                f"### {c['id']} «{h.get('hypothesis_id', '—')}»",
+                f"- утверждение: {h.get('statement', '—')}",
+                f"- переменная: {h.get('variable', '—')}",
+                f"- контроль: {h.get('control', '—')}",
+                f"- ожидание: {h.get('expectation', '—')}",
+                f"- критерий: {h.get('criterion', '—')}",
+                "",
+            ]
     return "\n".join(lines) + "\n"
 
 

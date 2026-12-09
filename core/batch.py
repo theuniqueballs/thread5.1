@@ -269,8 +269,10 @@ def render_batch_md(con: dict, gates: dict) -> str:
         "## СЛОТЫ (33)",
         "",
     ]
+    hyps = {c["id"]: c.get("exp_hypothesis")
+            for c in (con.get("concepts") or [])}
     for s in con["slots"]:
-        lines += render_slot(s)
+        lines += render_slot(s, hyps.get(s["id"]))
     lines += ["", "## КВИТАНЦИЯ",
               f"- FAIL: {len(gates['fail'])} · WARN: {len(gates['warn'])} "
               f"(бюджет ≤{gates['warn_budget']}) · полная глубина — gate-report.md",
@@ -281,7 +283,7 @@ def render_batch_md(con: dict, gates: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
-def render_slot(s: dict) -> list[str]:
+def render_slot(s: dict, hyp: dict | None = None) -> list[str]:
     out = [
         f"### {s['id']} — {s.get('code_name', '')} "
         f"({s.get('genre', '—')} · {s.get('character_name', s.get('character_id', '?'))} · "
@@ -297,6 +299,22 @@ def render_slot(s: dict) -> list[str]:
     if s.get("claimed_subjects"):
         out += [f"Носители концепции (гарды условных юнитов сняты): "
                 + ", ".join(s["claimed_subjects"]), ""]
+    # EXP-протокол гипотезы (F2, аудит 2026-12-09): полный протокол
+    # эксперимента доезжает до авторского артефакта — автор ревьюит
+    # утверждение/переменную/контроль/критерий без открытия contract.json
+    # (II-04 §E). ГАРД по criterion: поле появилось в T5-45; гипотезы
+    # замороженных T5-42-beta/T5-43 его не несут — их артефакты не меняются
+    # (verify-only байт-в-байт; регтест закрепляет эту предпосылку)
+    if hyp and hyp.get("criterion"):
+        out += [
+            f"EXP-ПРОТОКОЛ «{hyp.get('hypothesis_id', '—')}»:",
+            f"- утверждение: {hyp.get('statement', '—')}",
+            f"- переменная: {hyp.get('variable', '—')}",
+            f"- контроль: {hyp.get('control', '—')}",
+            f"- ожидание: {hyp.get('expectation', '—')}",
+            f"- критерий: {hyp.get('criterion', '—')}",
+            "",
+        ]
     # R+ VOLT: использованные сигналы и полы приказа — только когда контракт
     # несёт доказательство (поле новых партий; T5-42 его не имеет — история
     # не перерисовывается)

@@ -148,6 +148,73 @@ class TestF3IncompleteHypothesisGated(unittest.TestCase):
         self.assertIsNotNone(m, f"advisory-колонка не считается: {text!r}")
 
 
+class TestF2ExpProtocolRenders(unittest.TestCase):
+    """F2 (аудит 2026-12-09): протокол EXP-экспериментов (statement/
+    variable/control/expectation/criterion) жил только в contract.json —
+    0 вхождений в авторские артефакты. Теперь рендерится в T5-NN.md
+    (render_slot) и concepts.md — ГАРД по criterion: поле появилось в
+    T5-45, у замороженных партий его нет, их артефакты не меняются."""
+
+    _HYP_FULL = {"hypothesis_id": "H-nf-test", "statement": "найденный носитель",
+                 "variable": "тип носителя", "control": "T5-44 конструкции",
+                 "expectation": "R+ доезжает", "criterion": "≥15 из 21"}
+
+    def test_render_slot_prints_protocol_with_criterion(self):
+        from core.batch import render_slot
+        slot = {"id": "P25", "code_name": "тест", "genre": "EXP",
+                "character_name": "Тест", "claim": "R+",
+                "advisory": {"advisory_band": "RPLUS", "score": 81},
+                "pos_text": "x", "neg_text": "y"}
+        out = "\n".join(render_slot(slot, self._HYP_FULL))
+        self.assertIn("EXP-ПРОТОКОЛ «H-nf-test»", out)
+        for key in ("утверждение", "переменная", "контроль", "ожидание",
+                    "критерий"):
+            self.assertIn(f"- {key}:", out)
+
+    def test_render_slot_silent_without_criterion(self):
+        """Гипотеза замороженного образца (без criterion) — артефакт не
+        меняется ни на один байт."""
+        from core.batch import render_slot
+        slot = {"id": "P25", "code_name": "тест", "genre": "EXP",
+                "character_name": "Тест", "claim": "R+",
+                "advisory": {"advisory_band": "RPLUS", "score": 81},
+                "pos_text": "x", "neg_text": "y"}
+        hyp_old = {"hypothesis_id": "H-old", "statement": "s",
+                   "expectation": "e"}
+        out = "\n".join(render_slot(slot, hyp_old))
+        self.assertNotIn("EXP-ПРОТОКОЛ", out)
+
+    def test_render_concepts_md_protocol_section_guarded(self):
+        from core.concepts import render_concepts_md
+        contract = {"batch_id": "T5-TEST-F2", "title": "тест", "mode": "CLOCK",
+                    "theme": {"name": "тест"}, "target_style": "R+",
+                    "concepts": [{
+                        "id": "P25", "class": "EXP", "character_id": None,
+                        "character_name": "Тест", "situation": "ситуация",
+                        "carrier_family": "chain", "beat": "deal",
+                        "recipe": {"shot": "D1", "angle": "A1", "framing": None},
+                        "palette_id": None, "exp_hypothesis": self._HYP_FULL,
+                    }]}
+        text = render_concepts_md(contract)
+        self.assertIn("## EXP-протоколы", text)
+        self.assertIn("### P25 «H-nf-test»", text)
+        contract["concepts"][0]["exp_hypothesis"] = {
+            "hypothesis_id": "H-old", "expectation": "e"}
+        self.assertNotIn("## EXP-протоколы", render_concepts_md(contract))
+
+    def test_frozen_hypotheses_lack_criterion(self):
+        """Предпосылка гарда закреплена данными: гипотезы замороженных
+        партий не несут criterion. Если появится — verify-only байт-в-байт
+        сломается, и это должно быть осознанным решением, не сюрпризом."""
+        import json
+        for b in ("T5-42-beta", "T5-43"):
+            contract = json.loads(
+                (ROOT / "batches" / b / "contract.json").read_text(encoding="utf-8"))
+            for c in contract["concepts"]:
+                h = c.get("exp_hypothesis") or {}
+                self.assertNotIn("criterion", h, f"{b}/{c['id']}")
+
+
 def _standard(main: int, oc: int, exp: int) -> dict:
     """Состав партии для validate_concepts (политика из данных, не константы)."""
     from core import policy as pol
