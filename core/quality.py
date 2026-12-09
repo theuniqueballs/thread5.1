@@ -271,10 +271,25 @@ def lint_gates(contract: dict, chars: dict, projections: dict) -> dict:
                 fail.append(f"{s['id']} ocCanon: канон-тег не в POS: «{tag[:60]}»")
                 break
 
-    # expHypothesis: каждая EXP-клетка несёт гипотезу с одной переменной
+    # expHypothesis: каждая EXP-клетка несёт гипотезу с одной переменной;
+    # структурный гейт внутренней схемы (F3, аудит 2026-12-09: гейт
+    # существования пропускал {"statement": ...}, а lab на ней падал
+    # KeyError — теперь громкий FAIL с именем поля)
     for c in concepts:
         if c["class"] == "EXP" and not c.get("exp_hypothesis"):
             fail.append(f"{c['id']} expHypothesis: EXP без гипотезы")
+        h = c.get("exp_hypothesis")
+        if c["class"] == "EXP" and h is not None:
+            if not isinstance(h, dict):
+                fail.append(f"{c['id']} expHypothesis: не словарь "
+                            f"({type(h).__name__}) — lab на ней падает")
+            else:
+                missing = [k for k in ("hypothesis_id", "expectation")
+                           if not h.get(k)]
+                if missing:
+                    fail.append(
+                        f"{c['id']} expHypothesis: без поля {missing} — "
+                        "шаблон вердиктов читает его")
 
     # yStamp: weave = дословное вплетение (клеймо 1:1)
     for c, s in zip(concepts, slots):

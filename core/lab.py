@@ -18,6 +18,12 @@ def verdict_template(batch_id: str) -> str:
     """Место для рендер-вердиктов по каждому слоту (заполняет автор)."""
     bdir = BATCHES / batch_id
     contract = json.loads((bdir / "contract.json").read_text(encoding="utf-8"))
+    # advisory-колонка считается машиной (F3, аудит 2026-12-09: раньше
+    # стоял жёсткий «—» — колонка притворялась данными; SignalAnalyzer —
+    # тот же анализ текста, что в gate-report: advisory не решает судьбу,
+    # вердикт автора — единственный судья)
+    from .quality import SignalAnalyzer
+    analyzer = SignalAnalyzer()
     lines = [
         f"# VERDICTS — {batch_id} (LAB, заполняет автор)",
         "",
@@ -29,10 +35,11 @@ def verdict_template(batch_id: str) -> str:
         "|---|---|---|---|---|---|---|",
     ]
     for s in contract["slots"]:
-        adv = "—"
+        adv = analyzer.analyze(s["pos"])
+        adv_cell = f"{adv.get('advisory_band', '—')} ({adv.get('score', '—')})"
         lines.append(
             f"| {s['id']} | {s.get('character_name', s['character_id'])} "
-            f"| {s.get('claim', '—')} | {adv} |  |  |  |")
+            f"| {s.get('claim', '—')} | {adv_cell} |  |  |  |")
     lines += [
         "",
         "## Статус гипотез партии (после вердиктов)",
@@ -43,7 +50,11 @@ def verdict_template(batch_id: str) -> str:
     for c in contract["concepts"]:
         h = c.get("exp_hypothesis")
         if h:
-            lines.append(f"| {h['hypothesis_id']} | {h['expectation']} |  | open |")
+            # get-дефолты — вторая линия обороны (F3): структурный гейт
+            # validate_concepts ловит недоукомплектованную гипотезу раньше,
+            # шаблон больше не падает KeyError
+            lines.append(f"| {h.get('hypothesis_id', '—')} "
+                         f"| {h.get('expectation', '—')} |  | open |")
     lines += [
         "",
         "---",

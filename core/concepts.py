@@ -42,6 +42,22 @@ def validate_concepts(concepts: list[dict],
             problems.append(f"{c['id']}: бит «{c.get('beat')}» вне пула")
         if c.get("class") == "EXP" and not c.get("exp_hypothesis"):
             problems.append(f"{c['id']}: EXP без гипотезы")
+        # структурный гейт внутренней схемы гипотезы (F3, аудит 2026-12-09:
+        # недоукомплектованная гипотеза проходила гейты существования, а
+        # шаблон вердиктов падал на ней KeyError). Обязательны ровно поля,
+        # которые читает core/lab.verdict_template
+        h = c.get("exp_hypothesis")
+        if c.get("class") == "EXP" and h is not None:
+            if not isinstance(h, dict):
+                problems.append(
+                    f"{c['id']}: exp_hypothesis не словарь "
+                    f"({type(h).__name__}) — шаблон вердиктов на ней падает")
+            else:
+                for req in ("hypothesis_id", "expectation"):
+                    if not h.get(req):
+                        problems.append(
+                            f"{c['id']}: exp_hypothesis без {req} — "
+                            "шаблон вердиктов на ней падает")
     return problems
 
 
