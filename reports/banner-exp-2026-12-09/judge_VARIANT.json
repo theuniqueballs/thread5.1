@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. Yes — the name reads \"ANA\" in large gold letters. Legibility: full-name-readable.\n2. No game UI elements (no stat panels, HUD bars, counters, rank stars, or buttons). Only decorative golden frame/border flourishes.\n3. Yes — a single full-body female character with blue dragon horns, large iridescent dragon wings, and a scaly dragon tail, wearing a gold gown.\n4. The name is positioned in the upper third of the image, behind/above the character's head.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796812245,
+  "id": "20261209183041950ab360e6864a1c",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261209183041950ab360e6864a1c",
+  "usage": {
+    "completion_tokens": 111,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 1487,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1598
+  }
+}

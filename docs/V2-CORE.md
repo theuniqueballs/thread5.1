@@ -49,6 +49,7 @@ python3 tools/t5.py signals T5-42-beta # advisory-анализ (не оценк�
 python3 tools/t5.py lab T5-42-beta      # ЗАПРЕЩЕНО: вердикты автора не перезаписываются
 python3 tools/t5.py fund         # отчёт фонда: сетка/монокультуры/пустые клетки
 python3 tools/t5.py poses [ф.]  # каталог поз: PL-id | A/B/A+B/SUPPORT/NICHE/UNKNOWN | V/N/NV | HIGH/MID/LOW
+python3 tools/t5.py prose T5-45     # аудит прозы против тегов (PROSE SUPPLEMENTS TAGS — помечает, фикс ручной)
 python3 tools/t5.py policy       # политика состава + предложение тройки OC CANON
 python3 tools/t5.py locks [cid]  # essential appearance locks персонажа(ей)
 python3 tools/t5.py prose T5-43    # аудит прозы PROSE SUPPLEMENTS TAGS (advisory)

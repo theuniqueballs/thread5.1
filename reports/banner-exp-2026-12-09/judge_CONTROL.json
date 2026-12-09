@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. **Name**: Yes — \"ANA\" in large serif letters. Legibility: fully readable (though it's a short name, all letters clear).\n2. **Game UI elements**: No — only decorative frame, gold bows, ornamental border; no stat panels, HUD bars, counters, rank stars, or buttons.\n3. **Dragon-featured female character**: Yes — single full-body blonde female with teal dragon horns, large dragon wings, scaly arm guards, and a long coiled dragon tail.\n4. **Name position**: Upper third.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796812237,
+  "id": "2026120918303361c096b6ce2742d0",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026120918303361c096b6ce2742d0",
+  "usage": {
+    "completion_tokens": 116,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 1487,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1603
+  }
+}
