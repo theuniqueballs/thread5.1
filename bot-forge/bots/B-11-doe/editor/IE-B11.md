@@ -1,4 +1,16 @@
-# IE-B11 - IMAGE EDITOR STATE PACK · «Two glasses, one chair.» · v1.2
+# IE-B11 - IMAGE EDITOR STATE PACK · «Two glasses, one chair.» · v1.3
+
+> **v1.3 - AUTHOR DECISIONS 2026-12-09 §2 (баннеры Image Editor):** добавлен
+> ST-04 «Character Showcase Banner» — Doe-версия шаблона
+> BANNER-ST v2: баннер = ОТДЕЛЬНЫЙ РЕЖИМ существующего Image Editor, не
+> новая система; ИСТОЧНИК — основной SO-заказ персонажа (SO-19 «ДЕВОЧКА У
+> ОКНА», special/SO-19.md, DRAFT); формат IE-промпта — только целевая
+> трансформация исходного изображения (UPD автора: без описания внешности,
+> без паспортных данных, без пересказа SO; только конкретные изменения:
+> что добавить/убрать/заменить/изменить, куда и каким образом); каждый
+> баннер индивидуален по задаче — композиция НЕ копирует Ana (её задача:
+> витрина стоя с раскрытыми крыльями; задача Doe — витрина тишины за
+> столиком у окна). Промпты ST/BG/PP не менялись.
 
 > **v1.2 - вечерний приказ 2026-12-09 (DOE-PP):** PP-01 приведён к
 > бельё-стандарту дорожки - PP-01 теперь ОБЯЗАТЕЛЬНЫЙ элемент выпуска
@@ -63,8 +75,11 @@
 1. Определи доминирующее состояние сцены (вектор L03 / ступень лестницы).
 2. Копируй промпт → Image Editor → примени к канон-портрету L02.
 3. BG и PP - отдельные слоты, со ST не смешивать.
-4. Кадры А/Б двухкадровки для Doe не собираются (кадра А-уровня SO нет:
-   SO не заказана); Motion живёт лупами из ST-01 (см. MOTION-B11).
+4. Кадры А/Б двухкадровки для Doe не собираются (двухкадровка не заказана;
+  banner — не кадр А, banner — режим витрины); Motion живёт лупами из
+ ST-01 (см. MOTION-B11). Основной SO-заказ SO-19 «ДЕВОЧКА У ОКНА» —
+ DRAFT (special/SO-19.md, AUTHOR DECISIONS §8): источник кадра А-уровня
+ для banner ST-04; рендер — по слову автора.
 
 ---
 
@@ -72,7 +87,7 @@
 
 ```
 канон-портрет L02 (база чата) → ST-01 у окна после гудков → ST-02 очки (слёзы) → ST-03 тише (слёзы кончились)
-BG-01 фон | PP-01 профильная
+BG-01 фон | PP-01 профильная | ST-04 banner (СПЕЦ-КАДР поверх рендера SO-19)
 ```
 
 ---
@@ -107,6 +122,58 @@ glasses taken off, held in one hand and wiped on her sweater sleeve, tear tracks
 
 ```
 tears finished, faint dried tracks on her cheeks, eyes lifted toward the viewer, shoulders lowered for the first time, round glasses back on, the full glass turned a quarter toward the viewer, garland light on the fogged glass, snow slowing outside
+```
+
+### ST-04 · Character Showcase Banner (СПЕЦ-КАДР · Doe-версия шаблона BANNER-ST v2 · заказ автора · не состояние чата)
+**Триггер:** нет триггера чата - вертикальный художественный постер
+персонажа (banner-класс, уровень SO; рендер отдельной статикой поверх
+кадра основного SO-заказа). По шаблону `templates/BANNER-ST.template.md`
+v2 (AUTHOR DECISIONS 2026-12-09 §2 + UPD): **источник - рендер SO-19
+«ДЕВОЧКА У ОКНА»** (special/SO-19.md; кадр после гудков: столик у окна,
+два стакана, телефон тёмен, ровные слёзы). IE-промпт описывает ТОЛЬКО
+целевую трансформацию исходного изображения: что добавить, убрать,
+заменить, изменить - без описания внешности (модель видит её на
+фото) и без пересказа SO. **НЕ игровой интерфейс:** game UI / статы /
+гача - в NEG (закон шаблона). Задача баннера Doe - витрина тишины
+(индивидуальна, НЕ копия композиции Ana «витрина стоя с крыльями»):
+окно кафе само становится рамой постера, два стакана остаются
+фирменным предметом, типографика DOE несёт имя. Рейтинг кадра -
+рейтинг обложки бота: **PG** (BANNER-ST правило 5; карточка Doe - PG).
+
+```
+vertical character showcase banner format,
+add DOE in large elegant serif typography across the upper third,
+replace the background beyond her with a softly patterned panel of
+fine snowfall and warm garland-light motifs in pale lavender and
+ivory (keep her seated figure at the window table untouched),
+keep the window frame as the ornamental border of the poster,
+garland wire woven along the window frame as the frame motif,
+keep the two glasses on the table as the signature still-life,
+remove the phone from the table,
+extend the framing to a centered three-quarter view of her seated
+figure, shoulders squared to the viewer,
+one golden-yellow accent: a single strand of garland lights above
+her,
+poster lighting with a single soft focus on her face,
+calm direct gaze (if the gaze direction needs adjusting, toward
+the viewer)
+```
+
+**NEG ST-04 (полный кадр - NEG обязателен, адаптивен к типографике):**
+
+```
+game UI, stat panel, HUD, rarity stars, gacha rank, level number, HP
+bar, dialogue box, currency icons, buttons, menus, progress bars,
+multiple text blocks, paragraphs, gibberish text, misspelled letters,
+watermark, logo, signature, extra girls, 1boy, crowd, no glasses,
+glasses taken off, symmetric earrings, branched antlers, branching
+horns, curved backward horns, tan, golden skin, glowing eyes,
+black hair, pink hair, rivers of tears, dramatic crying, sobbing,
+phone in hand, phone screen lit, readable text, signage, menu,
+neon signs, photorealistic, 3d face, realistic facial structure, bad
+anatomy, extra fingers, bad hands, generic neon, sci-fi panels,
+holograms, random icons, cluttered background, washed-out, faded
+colors, low contrast, flat colors, muddy colors
 ```
 
 ---
@@ -156,20 +223,31 @@ plain pure-white background, full body, pale lavender underwear, round glasses o
 
 ## Печь дорожки IE (v1)
 
-- [x] ровно 5 промптов: 3 ST-дельты (осн. кадр + 2 состояния, реально
-      нужных сцене - слёзы/тише) + 1 BG + 1 PP (минимальный разумный
-      комплект по приказу 2026-12-08; больше состояний - по слову автора)
+- [x] ровно 6 промптов: 3 ST-дельты (осн. кадр + 2 состояния, реально
+      нужных сцене - слёзы/тише) + 1 banner СПЕЦ-КАДР (ST-04, AUTHOR
+      DECISIONS §2) + 1 BG + 1 PP (базовый комплект 2026-12-08 расширен
+      баннером решением автора; больше состояний - по слову автора)
 - [x] бюджеты (cl100k, ФАКТ v1.2): ST-01 63 (основной кадр - класс
       полного кадра, не дельта-идеал 45; было заявлено 54 - фиктивно) ·
       ST-02 49 · ST-03 51 (дельты; идеал шаблона ≤ 45 - превышение
       документировано, решение за автором) · BG-01 79/90 (v1.1: опенер
       эры вместо изъятых тегов; было заявлено 55 - фиктивно) · PP-01
       59/60 (v1.2: бельё-стандарт; было 59/60 в повседневной - бюджет
-      выдержан в обеих версиях). Пересчёт по глубокой ревизии
-      2026-12-08 (заявки v1 были фиктивными - объявлено ≠ исполнено)
+      выдержан в обеих версиях). ST-04 (v1.3): трансформация рендера
+      SO-19, не самостоятельная генерация — бюджет неприменим
+      (проверяется структурой BANNER-ST §1, не токенами). Пересчёт
+      по глубокой ревизии 2026-12-08 (заявки v1 были фиктивными -
+      объявлено ≠ исполнено)
 - [x] ST - ТОЛЬКО дельта: база (канон-портрет L02) не повторяется
-- [x] имя персонажа в промптах отсутствует; надписей в кадрах нет
-      (телефон экраном вниз, витрина без текста)
+      (ST-04 - исключение-СПЕЦ-КАДР banner-класса: НЕ дельта и НЕ
+      состояние чата - трансформация рендера SO-19 по заказу автора,
+      формат UPD: только изменения исходного изображения, без описания
+      внешности/паспортных данных)
+- [x] имя персонажа в промптах отсутствует (СТ-01..03, BG, PP);
+      ИСКЛЮЧЕНИЕ - ST-04: типографика имени DOE заказана автором (закон
+      одного имени BANNER-ST; надписи-то только имя, ни HUD, ни
+      досье); надписей в кадрах нет (телефон экраном вниз, витрина
+      без текста)
 - [x] закон очков (урок SO-12): round glasses - у лица в базе, в руках
       в ST-02; из кадра не пропадает ни в одном слоте, В ТОМ ЧИСЛЕ
       PP-токеном в самом промпте PP-01 (вечерний приказ 2026-12-09:
