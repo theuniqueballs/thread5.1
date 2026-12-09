@@ -1,4 +1,7 @@
-# IE-B01 — IMAGE EDITOR STATE PACK · «Death got laid off» · v3 (эконом)
+# IE-B01 — IMAGE EDITOR STATE PACK · «Death got laid off» · v3.1 (эконом)
+
+> **v3.1 — AUTHOR DECISIONS 2026-12-09 §3 (точечный ретрофит квалити-опенеров):** изъятые теги masterpiece/best quality удалены из BG-01 (закон v3.1.1 вердикта T5-38 + Q22 «убрать навсегда»); BG-опенер эры v3.2.0 первым токеном — как в IE-B11 v1.1 / SO-17 v3 / SO-18. Содержимое промптов (сцены, персонажи, позы, одежда, композиции) НЕ менялось.
+>
 
 > **Назначение:** промпты для Image Editor — картинка персонажа живёт текущим
 > состоянием чата. **База — канон-портрет L02** (форма по стойке: жилет,
@@ -82,7 +85,8 @@ wide alarmed eyes with tiny pupils, back pressed against the kitchen counter, gr
 **Триггер:** фон карточки по умолчанию. Низ кадра спокоен — под текст чата.
 
 ```
-anime background, no humans, midnight kitchen above a laundromat, milk-pale walls in blue shadow, open refrigerator door glowing warm gold across the floor tiles, a badge hanging from the fridge handle, a brass stamp lying beside a red-inked receipt on a dark oak table, folded suit vest on a chair back, thin steam from a kettle, calm empty bottom edge for chat text, masterpiece, best quality
+Extremely detailed, absurdly detailed, absurdres, intricate details,
+anime background, no humans, midnight kitchen above a laundromat, milk-pale walls in blue shadow, open refrigerator door glowing warm gold across the floor tiles, a badge hanging from the fridge handle, a brass stamp lying beside a red-inked receipt on a dark oak table, folded suit vest on a chair back, thin steam from a kettle, calm empty bottom edge for chat text
 ```
 
 ---

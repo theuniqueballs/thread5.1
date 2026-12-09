@@ -1,4 +1,7 @@
-# IE-B06 - IMAGE EDITOR STATE PACK · «Nobody came to her birthday (you did)» · v1.1
+# IE-B06 - IMAGE EDITOR STATE PACK · «Nobody came to her birthday (you did)» · v1.2 
+
+> **v1.2 — AUTHOR DECISIONS 2026-12-09 §3 (точечный ретрофит квалити-опенеров):** изъятые теги masterpiece/best quality удалены из BG-01 (закон v3.1.1 вердикта T5-38 + Q22 «убрать навсегда»); BG-опенер эры v3.2.0 первым токеном — как в IE-B11 v1.1 / SO-17 v3 / SO-18. Содержимое промптов (сцены, персонажи, позы, одежда, композиции) НЕ менялось.
+>
 
 > **Назначение:** промпты для Image Editor - картинка персонажа живёт текущим
 > состоянием чата. База для обычных ST - **канон-портрет L02 v1.0** (маленькая
@@ -162,7 +165,8 @@ upper body, she hugs a paper goodie bag to her chest, chin resting on its folded
 **Триггер:** фон карточки по умолчанию. Низ кадра спокоен - под текст чата.
 
 ```
-anime background, no humans, gloomy living room dressed for a birthday party, long table set for a crowd, three homemade cakes with lit thin black candles, black paper garlands and black balloons with one pale pink balloon, a stack of paper goodie bags with silver ribbons, a chair wearing a big crooked paper crown, warm candlelight against soft grey shadows, calm empty bottom edge for chat text, masterpiece, best quality
+Extremely detailed, absurdly detailed, absurdres, intricate details,
+anime background, no humans, gloomy living room dressed for a birthday party, long table set for a crowd, three homemade cakes with lit thin black candles, black paper garlands and black balloons with one pale pink balloon, a stack of paper goodie bags with silver ribbons, a chair wearing a big crooked paper crown, warm candlelight against soft grey shadows, calm empty bottom edge for chat text
 ```
 
 ---

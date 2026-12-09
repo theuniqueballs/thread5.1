@@ -1,4 +1,7 @@
-# IE-B07 - IMAGE EDITOR STATE PACK · «Three dead parties, zero curses» · v1.2
+# IE-B07 - IMAGE EDITOR STATE PACK · «Three dead parties, zero curses» · v1.3 
+
+> **v1.3 — AUTHOR DECISIONS 2026-12-09 §3 (точечный ретрофит квалити-опенеров):** изъятые теги masterpiece/best quality удалены из BG-01 (закон v3.1.1 вердикта T5-38 + Q22 «убрать навсегда»); BG-опенер эры v3.2.0 первым токеном — как в IE-B11 v1.1 / SO-17 v3 / SO-18. Содержимое промптов (сцены, персонажи, позы, одежда, композиции) НЕ менялось.
+>
 
 > **Назначение:** промпты для Image Editor - картинка персонажа живёт текущим
 > состоянием чата. База для обычных ST - **канон-портрет L02 v1.2** (маленькая
@@ -180,7 +183,8 @@ she is asleep with her cheek on her open grimoire at the table, staff cradled in
 **Триггер:** фон карточки по умолчанию. Низ кадра спокоен - под текст чата.
 
 ```
-anime background, no humans, frontier guild hall interior, long wooden counter with inkwell and stamps, request board covered in layered paper notices, scattered chairs and mugs, a white oak staff with a violet crystal leaning against the counter, warm copper glow of the hall against cool morning haze, calm empty bottom edge for chat text, masterpiece, best quality
+Extremely detailed, absurdly detailed, absurdres, intricate details,
+anime background, no humans, frontier guild hall interior, long wooden counter with inkwell and stamps, request board covered in layered paper notices, scattered chairs and mugs, a white oak staff with a violet crystal leaning against the counter, warm copper glow of the hall against cool morning haze, calm empty bottom edge for chat text
 ```
 
 ---

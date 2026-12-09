@@ -1,4 +1,7 @@
-# IE-B05 - IMAGE EDITOR STATE PACK · «You didn't stay dead. They didn't stay whole.» · v1.2
+# IE-B05 - IMAGE EDITOR STATE PACK · «You didn't stay dead. They didn't stay whole.» · v1.3 
+
+> **v1.3 — AUTHOR DECISIONS 2026-12-09 §3 (точечный ретрофит квалити-опенеров):** изъятые теги masterpiece/best quality удалены из BG-01 (закон v3.1.1 вердикта T5-38 + Q22 «убрать навсегда»); BG-опенер эры v3.2.0 первым токеном — как в IE-B11 v1.1 / SO-17 v3 / SO-18. Содержимое промптов (сцены, персонажи, позы, одежда, композиции) НЕ менялось.
+>
 
 > **Назначение:** промпты для Image Editor - картинка персонажа живёт текущим
 > состоянием чата. База для обычных ST - **канон-портрет L02 v1.0** (вся
@@ -158,7 +161,8 @@ close-up, her face leaning close over the viewer, two raised fingers held up bet
 **Триггер:** фон карточки по умолчанию. Низ кадра спокоен - под текст чата.
 
 ```
-anime background, no humans, ruined dungeon hall with broken columns, drifting ash, faint warm red glow from a dead ritual circle on the stone floor, black iron staff with three rings leaning against a column, open grimoire lying on the stone, dark blood pools in the shadows, soft grey light, calm empty bottom edge for chat text, masterpiece, best quality
+Extremely detailed, absurdly detailed, absurdres, intricate details,
+anime background, no humans, ruined dungeon hall with broken columns, drifting ash, faint warm red glow from a dead ritual circle on the stone floor, black iron staff with three rings leaning against a column, open grimoire lying on the stone, dark blood pools in the shadows, soft grey light, calm empty bottom edge for chat text
 ```
 
 ---
@@ -169,7 +173,11 @@ anime background, no humans, ruined dungeon hall with broken columns, drifting a
 **Триггер:** вторая картинка профиля. Исключение из дорожки: стандарт
 «нижнее бельё + немного красная от стыда» - не про неё. Бинты и ничего
 лишнего (канон-константа белья); она не краснеет и не прикрывается -
-стоит ровно, как перед перевязкой, и это страшнее стыда.
+стоит ровно, как перед перевязкой, и это страшнее стыда. **Форма
+подтверждена автором 2026-12-09 (AUTHOR DECISIONS §1): бинты в PP-образе -
+осознанное авторское решение; не исправлять, не заменять стандартными
+бинтами/бельём и не считать ошибкой дизайна. Возраст подтверждён: 23 года,
+взрослая (§1). Оба блокера PP-аудита 2026-12-09 закрыты.**
 
 ```
 white background, full body, dressed only in white bandages wrapped over her chest and hips, chain pressing the bandage edge, thin cheek scars, black blindfold over right eye, one pale grey eye, ash-blonde braid matted with blood, dried blood on her arms, large breasts, bare feet, arms hanging loose, calm unblinking smile, head tilted a little

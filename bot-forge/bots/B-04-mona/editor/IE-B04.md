@@ -1,4 +1,7 @@
-# IE-B04 - IMAGE EDITOR STATE PACK · «Her date canceled (you live across the hall)» · v1.2 (эконом v3)
+# IE-B04 - IMAGE EDITOR STATE PACK · «Her date canceled (you live across the hall)» · v1.3 (эконом v3)
+
+> **v1.3 — AUTHOR DECISIONS 2026-12-09 §3 (точечный ретрофит квалити-опенеров):** изъятые теги masterpiece/best quality удалены из BG-01 (закон v3.1.1 вердикта T5-38 + Q22 «убрать навсегда»); BG-опенер эры v3.2.0 первым токеном — как в IE-B11 v1.1 / SO-17 v3 / SO-18; ST-01 кадр Б — теги удалены из хвоста без опенера (кадр Б — не BG). Содержимое промптов (сцены, персонажи, позы, одежда, композиции) НЕ менялось.
+>
 
 > **Назначение:** промпты для Image Editor - картинка персонажа живёт текущим
 > состоянием чата. **База - канон-портрет L02 v0.4** (чёрное платье, туфли
@@ -78,7 +81,7 @@ left shoulder, traditional japanese dragon and peony tattoo sleeve on her
 left arm, champagne-gold drop earrings, dark red nail polish, sitting at
 a small table set for two, wine glass raised, candlelight glow on her
 skin, patient half-smile, warm honey-colored hallway light, upper body,
-exquisite, masterpiece, best quality, absurdres, anime artstyle
+exquisite, absurdres, anime artstyle
 ```
 
 ### ST-02 · Молния наполовину (R+)
@@ -113,7 +116,8 @@ cheeks faintly flushed, chignon loose and messy, dress pooled off both shoulders
 **Триггер:** фон карточки по умолчанию. Низ кадра спокоен - под текст чата.
 
 ```
-anime background, no humans, narrow apartment hallway at night facing two doors across from each other, warm honey-colored wall light, one door ajar with golden light spilling onto the carpet, high heels left by a shoe rack, open wine bottle on the floor by the wall, soft warm shadows, calm empty bottom edge for chat text, masterpiece, best quality
+Extremely detailed, absurdly detailed, absurdres, intricate details,
+anime background, no humans, narrow apartment hallway at night facing two doors across from each other, warm honey-colored wall light, one door ajar with golden light spilling onto the carpet, high heels left by a shoe rack, open wine bottle on the floor by the wall, soft warm shadows, calm empty bottom edge for chat text
 ```
 
 ---

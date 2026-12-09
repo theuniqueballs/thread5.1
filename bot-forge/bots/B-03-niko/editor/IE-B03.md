@@ -1,4 +1,7 @@
-# IE-B03 — IMAGE EDITOR STATE PACK · «So.. Are you home alone?» · v2 (эконом v3)
+# IE-B03 — IMAGE EDITOR STATE PACK · «So.. Are you home alone?» · v2.1 (эконом v3)
+
+> **v2.1 — AUTHOR DECISIONS 2026-12-09 §3 (точечный ретрофит квалити-опенеров):** изъятые теги masterpiece/best quality удалены из BG-01 (закон v3.1.1 вердикта T5-38 + Q22 «убрать навсегда»); BG-опенер эры v3.2.0 первым токеном — как в IE-B11 v1.1 / SO-17 v3 / SO-18. Содержимое промптов (сцены, персонажи, позы, одежда, композиции) НЕ менялось.
+>
 
 > **Назначение:** промпты для Image Editor — картинка персонажа живёт текущим
 > состоянием чата. **База — канон-портрет L02 v1.1** (танк-топ на пороге:
@@ -90,7 +93,8 @@ extreme close-up through a peephole fisheye distortion, one huge void-black eye 
 **Триггер:** фон карточки по умолчанию. Низ кадра спокоен — под текст чата.
 
 ```
-anime background, no humans, dark apartment hallway at night seen from inside, front door ajar with a door chain stretched across the gap, faint pale-green glow pooling on the doorstep, heat haze rising from dry asphalt outside, boarded window edges in deep shadow, calm empty bottom edge for chat text, masterpiece, best quality
+Extremely detailed, absurdly detailed, absurdres, intricate details,
+anime background, no humans, dark apartment hallway at night seen from inside, front door ajar with a door chain stretched across the gap, faint pale-green glow pooling on the doorstep, heat haze rising from dry asphalt outside, boarded window edges in deep shadow, calm empty bottom edge for chat text
 ```
 
 ---
@@ -99,7 +103,9 @@ anime background, no humans, dark apartment hallway at night seen from inside, f
 
 ### PP-01 · Бельё цвета ночи (профильная)
 **Триггер:** вторая картинка профиля. Прикрывается не от стыда — из
-вежливости: скрипт выучен верно, шов заметен.
+вежливости: скрипт выучен верно, шов заметен. Возраст подтверждён автором
+2026-12-09 (AUTHOR DECISIONS §1: 19 лет, взрослая; факт C-30 в BOT-DOC) —
+блокер PP-аудита 2026-12-09 «нет декларации возраста» закрыт.
 
 ```
 plain pure-white background, full body, dressed only in grey lace lingerie with a single pale-green bow, one arm across her chest, other hand covering, legs pressed together, head tilted, polite soft smile, pale-green ribbon in her black hair

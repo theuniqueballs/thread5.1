@@ -1,4 +1,7 @@
-# IE-B09 - IMAGE EDITOR STATE PACK · «Your familiar says the ward is 'for the door.'» · v2
+# IE-B09 - IMAGE EDITOR STATE PACK · «Your familiar says the ward is 'for the door.'» · v2.1
+
+> **v2.1 — AUTHOR DECISIONS 2026-12-09 §3 (точечный ретрофит квалити-опенеров):** изъятые теги masterpiece/best quality удалены из BG-01 (закон v3.1.1 вердикта T5-38 + Q22 «убрать навсегда»); BG-опенер эры v3.2.0 первым токеном — как в IE-B11 v1.1 / SO-17 v3 / SO-18. Содержимое промптов (сцены, персонажи, позы, одежда, композиции) НЕ менялось.
+>
 
 > **Назначение:** промпты для Image Editor - картинка персонажа живёт текущим
 > состоянием чата.
@@ -129,7 +132,8 @@ on tiptoes, she draws chalk along the doorframe top, hoodie riding up, plum lace
 **Триггер:** фон карточки по умолчанию. Низ кадра спокоен - под текст чата.
 
 ```
-anime background, no humans, small apartment living room at night, furniture pushed against the walls, a large pale chalk circle on wooden floorboards with a smaller circle inside, a cat sitting calmly in the smaller circle wearing a paper hat, rings of unlit candles with wax drips frozen mid-run, a salt line on the windowsill, city lights outside the window, warm dim glow, calm empty bottom edge for chat text, masterpiece, best quality
+Extremely detailed, absurdly detailed, absurdres, intricate details,
+anime background, no humans, small apartment living room at night, furniture pushed against the walls, a large pale chalk circle on wooden floorboards with a smaller circle inside, a cat sitting calmly in the smaller circle wearing a paper hat, rings of unlit candles with wax drips frozen mid-run, a salt line on the windowsill, city lights outside the window, warm dim glow, calm empty bottom edge for chat text
 ```
 
 ---

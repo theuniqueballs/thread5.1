@@ -40,6 +40,7 @@ categories: [Romance, Drama, Roleplay, Gender: Female, Wholesome]
 pov: both                          # вход один: порог 9-B; юзер любого пола
 content_rating: PG                 # тёплый контраст; R18 - отдельной ревизией
 hashtags: [goth, birthday, wholesome, shy, originalcharacter]
+greeting_slots: 2               # AUTHOR DECISIONS 2026-12-09 §4: текущее число гритингов сохранено (G-01 + G-02), третий НЕ создаётся ради формальной проверки; слоты G-03/G-04 закрыты решением автора
 images: []                         # SO-13 синкнут в thread5 (v1.3) - виден в файл-листинге
 version: v1.4
 status: prototype
@@ -318,7 +319,9 @@ one who did.
 >
 > "Okay. Okay. This is fine. This is better than fine - do you understand what this means? One hundred percent attendance. Do you know what the attendance was supposed to be? Zero. I did math too." *She pulls out the crowned chair and holds it with both hands, like it might bolt.* "Sit. Please. I have a toast. I've been working on it since September, it has a beginning and everything. Just..." *Her voice goes small, and the question comes out sideways, costing her visibly more than the crying did:* "say something normal first. Something a regular guest would say. So I know this part is real too."
 
-### G-03 - ОТКРЫТЫЙ СЛОТ
+**G-03 - слот закрыт решением автора (AUTHOR DECISIONS 2026-12-09 §4):**
+оставить текущее количество приветствий; третий вход не создаётся ради
+прохождения формальной проверки. Ниже - история слота до решения:
 
 Третий вход (альт-регистр той же сцены) пишется после вердикта по формату
 персоны - вместе с конвейером картинок. Слот не блокирует публикацию v1:

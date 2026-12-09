@@ -187,21 +187,23 @@ section("Сценарий 7 · копи-бандл содержит все ож�
 });
 
 /* --- 8. обратная совместимость B-01..B-09 --- */
-section("Сценарий 8 · обратная совместимость B-01..B-09 (legacy, поведение прежнее)", () => {
+section("Сценарий 8 · обратная совместимость B-01..B-09 (legacy; B-06/B-07 легализованы решением автора)", () => {
   const legacy = ["B-01-mora", "B-03-niko", "B-04-mona", "B-05-agnes", "B-06-ophelia", "B-07-sylvaine", "B-08-sable", "B-09-wick"];
   for (const dir of legacy) {
     const doc = join(BOTS, dir, "BOT-DOC.md");
     const t = run("tokens.mjs", doc);
     const c = run("forge-copy.mjs", doc, "--out", join(TMP, "legacy.txt"));
-    const openSlot = dir.startsWith("B-06") || dir.startsWith("B-07");
-    if (openSlot) {
-      // открытые слоты автора: forge-copy FAIL на alternate_greeting_2 — как и до изменения
+    const legalized = dir.startsWith("B-06") || dir.startsWith("B-07");
+    if (legalized) {
+      // AUTHOR DECISIONS 2026-12-09 §4: текущее число гритингов сохранено
+      // (2), третий НЕ создаётся; паспорт объявляет greeting_slots: 2 — оба
+      // гейта зелёные, бандл собирает 2 входа
       check(
-        `${dir}: tokens OK, forge-copy FAIL (открытый слот G-03 сохранён)`,
+        `${dir}: оба ALL GATES OK (greeting_slots: 2, слот G-03 закрыт решением автора)`,
         t.out.includes("=== ALL GATES OK ===") &&
-          c.out.includes("GATES FAILED") &&
-          c.out.includes("alternate_greeting_2: MISSING"),
-        c.out.slice(-160),
+          c.out.includes("=== ALL GATES OK ===") &&
+          t.out.includes("greeting_slots: 2"),
+        `${t.out.slice(-80)} / ${c.out.slice(-80)}`,
       );
     } else {
       check(
@@ -210,6 +212,26 @@ section("Сценарий 8 · обратная совместимость B-01.
         `${t.out.slice(-80)} / ${c.out.slice(-80)}`,
       );
     }
+  }
+});
+
+/* --- 8-бис. легализованные 2 гритинга: бандл не теряет поля --- */
+section("Сценарий 8-бис · B-06/B-07 (declared 2): бандл = first_mes + alternate_greeting_1, без MISSING", () => {
+  for (const dir of ["B-06-ophelia", "B-07-sylvaine"]) {
+    const doc = join(BOTS, dir, "BOT-DOC.md");
+    const out = join(TMP, `${dir}-bundle.txt`);
+    const c = run("forge-copy.mjs", doc, "--out", out);
+    const bundle = readFileSync(out, "utf8");
+    const headers = [...bundle.matchAll(/^===== (\S+) ·/gm)].map((m) => m[1]);
+    check(
+      `${dir}: бандл OK, 9 секций, alternate_greeting_2/3 отсутствуют, MISSING нет`,
+      c.out.includes("=== ALL GATES OK ===") &&
+        headers.length === 9 &&
+        !headers.includes("alternate_greeting_2") &&
+        !headers.includes("alternate_greeting_3") &&
+        !bundle.includes(": MISSING]"),
+      headers.join(","),
+    );
   }
 });
 

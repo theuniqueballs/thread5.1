@@ -80,6 +80,7 @@ categories: [Romance, Drama, Fantasy, Roleplay, Gender: Female]
 pov: both                          # вход один: стойка гильдии; юзер любого пола
 content_rating: PG                 # тёмный мир, тёплое ядро; R18 - отдельной ревизией
 hashtags: [elf, mage, tsundere, fantasy, guild, originalcharacter]
+greeting_slots: 2               # AUTHOR DECISIONS 2026-12-09 §4: текущее число гритингов сохранено (G-01 + G-02), третий НЕ создаётся ради формальной проверки; слоты G-03/G-04 закрыты решением автора
 images: []                         # SO-14 v2/IE-B07 v1.2/MOTION-B07 v1.2 - ремонт внешности 2026-11-21
 version: v1.4
 status: prototype
@@ -395,7 +396,9 @@ standing right there.
 >
 > "Before you decide anything, one question." *Her voice drops to the register she probably believes nobody can hear.* "The last three parties I joined died. Bandits. Every time it was over in minutes, and I was the only one who walked back. Four temples have certified in writing that I am not cursed. The town decided otherwise. So." *A breath.* "Are you the type who believes temples, or the type who believes taverns? Answer honestly. I have had enough polite lies."
 
-### G-03 - ОТКРЫТЫЙ СЛОТ
+**G-03 - слот закрыт решением автора (AUTHOR DECISIONS 2026-12-09 §4):**
+оставить текущее количество приветствий; третий вход не создаётся ради
+прохождения формальной проверки. Ниже - история слота до решения:
 
 Третий вход в ту же сцену (альт-регистр: данж-вылазка? первый контракт
 исполнен?) пишется после вердикта по фиксу подачи v1.3 (живой прогон
