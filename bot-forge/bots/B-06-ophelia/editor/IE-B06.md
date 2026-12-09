@@ -183,7 +183,7 @@ plain pure-white background, full body, dressed only in black lace underwear wit
 
 ---
 
-## Печь дорожки IE (v1.0)
+## Печь дорожки IE (v1.1)
 
 - [ ] ровно 9 промптов: 7 ST-дельт + 1 BG + 1 PP (эконом токенов - практика
       B-05 v1.2; PG-бот - шкалы одеяния нет, ось - церемония)

@@ -61,7 +61,7 @@ content_rating: PG               # текст v1 по правилу 4; титу
 hashtags: [yandere, familiar, occult, mothgirl, originalcharacter]
 images: [SO-24]                  # SO-24 (FORGE SO-16) v1 - титульник, кадр А двухкадровки
 editor: IE-B09                   # Image Editor state pack
-version: v1.1                    # текстовый слой v1.1 (документ v2.1), синхронизация
+version: v2.1                    # документ v2.1 (текстовый слой v1.1, 2026-12-02); ростер прилавка показывает паспорт (fix 0526b26 - тот же класс дефекта, что B-10)
 status: prototype
 ```
 
