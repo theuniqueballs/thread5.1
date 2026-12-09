@@ -55,7 +55,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # tools/ — общий слой авторинга (F7)
 
+from authoring_common import (       # noqa: E402
+    Q, STYLE,
+    cam, cell_fill, oc_body, oc_identity, sid_class,
+    _evidence, _floor_hits, _precheck,
+)
 from core import ab                      # noqa: E402
 from core import characters as cc        # noqa: E402
 from core import policy as pol           # noqa: E402
@@ -66,8 +72,11 @@ BDIR = ROOT / "batches" / "T5-45"
 WIN_BATCHES = ["T5-42-beta", "T5-43", "T5-44"]   # окно глубины 3
 WINDOW = vv.rotation_window(WIN_BATCHES)
 
-Q = "Extremely detailed, absurdly detailed, absurdres, intricate details"
-STYLE = "stylized 2D anime face"
+# общий слой авторинга (cam/oc_identity/oc_body/sid_class/_floor_hits/
+# _evidence/_precheck/cell_fill, Q/STYLE) живёт в tools/authoring_common.py
+# (F7/F10): единственная копия для новых партий; тела дословно прежние —
+# эквивалентность закреплена TestF7AuthoringCommon. Замороженные
+# build_t5_42/43/44.py не переключаются (verify-only байт-в-байт)
 
 AUTHOR_DIRECTIVE = (
     "AUTHOR DIRECTIVE 2026-12-09 (вечерний приказ T5-45): тройка OC "
@@ -76,35 +85,8 @@ AUTHOR_DIRECTIVE = (
     "T5-43/T5-44 не повторяется; locks — дословно из канона ядра и "
     "thread5/specs/oc-canon.json; повторное подтверждение не запрашивается")
 
-
-def oc_identity(cid):
-    locks = cc.appearance_locks(cid)
-    return list(locks["identity_units"])
-
-
-def oc_body(cid):
-    locks = cc.appearance_locks(cid)
-    return list(locks["body_units"])
-
-
-def cam(shot, angle, framing):
-    L = vv.ladders()
-    parts = [L["framings"][framing]["pos"], L["shots"][shot]["pos"], L["angles"][angle]["pos"]]
-    return ", ".join(parts)
-
-
 concepts: list[dict] = []
 slots: list[dict] = []
-
-
-def sid_class(sid):
-    """Состав ПРИКАЗА АВТОРА: P01-P03 OC_C_CANON, P04-P24 MAIN, P25-P33 EXP."""
-    n = int(sid[1:])
-    if n <= 3:
-        return "OC_CANON"
-    if n <= 24:
-        return "MAIN"
-    return "EXP"
 
 
 def slot(sid, cid, genre, claim, code_name, thesis, gag, pos, neg_thematic,
@@ -164,22 +146,6 @@ def slot(sid, cid, genre, claim, code_name, thesis, gag, pos, neg_thematic,
         rec["second_character_id"] = second
     concepts.append(rec)
     slots.append(sl)
-
-
-def cell_fill():
-    """Клетка D×A×F из текста camera-поля слота (адрес из лестниц)."""
-    for rec, sl in zip(concepts, slots):
-        cam_text = ", ".join(sl["pos"]["camera"])
-        L = vv.ladders()
-        found = {}
-        for axis, table in (("shots", "D"), ("angles", "A"), ("framings", "F")):
-            for code, frag in L[axis].items():
-                if frag["pos"] in cam_text:
-                    found[table] = code
-        assert len(found) == 3, f"{rec['id']}: клетка не разобралась: {cam_text!r} → {found}"
-        rec["recipe"]["shot"] = found["D"]
-        rec["recipe"]["angle"] = found["A"]
-        rec["recipe"]["framing"] = found["F"]
 
 
 # ================================================================ OC C-CANON
@@ -1316,49 +1282,6 @@ OC_TRIO = {
 }
 
 
-def _floor_hits(pos: dict) -> list[str]:
-    """Полы приказа, сработавшие по тексту слота (якоря — константы)."""
-    spec = json.loads((ROOT / "data" / "signals.json").read_text(encoding="utf-8"))
-    fl = spec["law_floors"]
-    texts = " ".join(u for f in ("quality", "subject", "identity", "body",
-                                 "wardrobe", "weave", "action", "scene",
-                                 "camera", "style", "prose")
-                     for u in (pos.get(f) or [])).lower()
-    floors: list[str] = []
-    if any(t in texts for t in fl["tape"]["terms"]):
-        floors.append("тейп-93 (приказ 2026-11-26)")
-    uw_terms = next(d["terms"] for d in spec["dictionaries"] if d["id"] == "r_underwear")
-    if (any(t in texts for t in uw_terms)
-            and any(t in texts for t in fl["combo"]["crotch_terms"])):
-        floors.append("комбо-108 (бельё + ракурс, приказ 2026-12-05)")
-    hard_terms = next(d["terms"] for d in spec["dictionaries"] if d["id"] == "rplus_hard")
-    if (any(t in texts for t in fl["rplus_base"]["handbra_terms"])
-            or any(t in texts for t in hard_terms)):
-        floors.append("пол R+ 81 (handbra/hard-таблица)")
-    return floors
-
-
-def _evidence() -> None:
-    analyzer = quality.SignalAnalyzer()
-    for sl in slots:
-        r = analyzer.analyze(sl["pos"])
-        sl["rating_evidence"] = {
-            "signals": [f"{k}×{v}" for k, v in r["features"].items()] or ["—"],
-            "floors": _floor_hits(sl["pos"]),
-        }
-
-
-def _precheck(contract: dict) -> list[str]:
-    """Политика ДО записи: для подтверждённой тройки — ноль допустимых FAIL."""
-    problems = pol.validate_future_contract(contract)
-    for s in contract["slots"]:
-        problems += pol.check_no_pos_words(s)
-    records = [pol.rating_record(s) for s in contract["slots"]]
-    problems += pol.check_rating_honesty(records)
-    assert not problems, f"политика ругается — контракт не пишется: {problems}"
-    return []
-
-
 def _ab_pairs_md(contract: dict) -> str:
     lines = [
         "# T5-45 — ТАБЛИЦА ПРЕДПОЛАГАЕМЫХ A+B СОЧЕТАНИЙ (прототип)",
@@ -1596,7 +1519,7 @@ def main() -> None:
             for key in ("statement", "variable", "control", "expectation",
                         "criterion"):
                 assert h.get(key), f"{c['id']}: гипотеза без {key}"
-    cell_fill()
+    cell_fill(concepts, slots)
     contract = {
         "batch_id": "T5-45",
         "title": "NO FILTER",
@@ -1641,7 +1564,7 @@ def main() -> None:
         "slots": slots,
     }
     _precheck(contract)
-    _evidence()
+    _evidence(slots)
     BDIR.mkdir(parents=True, exist_ok=True)
     (BDIR / "contract.json").write_text(
         json.dumps(contract, ensure_ascii=False, indent=1) + "\n",

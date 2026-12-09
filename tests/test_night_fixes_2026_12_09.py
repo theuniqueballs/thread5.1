@@ -352,6 +352,78 @@ class TestF5ProseShareGate(unittest.TestCase):
                 f"{s['id']}: неожиданный перекос прозы")
 
 
+class TestF7AuthoringCommon(unittest.TestCase):
+    """F7 (аудит 2026-12-09, карта F10): общий слой авторинга существовал
+    в трёх-четырёх копиях по build-скриптам — policy-критичные
+    _floor_hits/_evidence в трёх копиях, багфикс одной молча не доезжал
+    до остальных. build_t5_45 переключён на tools/authoring_common.py —
+    единственную копию для новых партий. Замороженные build_t5_42/43/44
+    НЕ переключены (гард стадии 2). Гард эквивалентности: тела в общем
+    модуле == телам в замороженных копиях (AST-дампы, сигнатуры исключены
+    — _evidence/cell_fill параметризованы вместо модульных глобалов)."""
+
+    @staticmethod
+    def _body_dump(func) -> str:
+        import ast
+        import inspect
+        fn = ast.parse(inspect.getsource(func)).body[0]
+        return "\n".join(ast.dump(n) for n in fn.body)
+
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, str(ROOT / "tools"))
+        import authoring_common
+        cls.ac = authoring_common
+        def load(alias, fname):
+            spec = importlib.util.spec_from_file_location(
+                alias, ROOT / "tools" / fname)
+            mod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(mod)
+            return mod
+        cls.b43 = load("build_t5_43_night_check", "build_t5_43.py")
+        cls.b44 = load("build_t5_44_night_check", "build_t5_44.py")
+
+    def test_bodies_identical_to_frozen_copies(self):
+        """Тела дословны, пары соответствуют AST-карте аудита F7:
+        cam/oc_identity/_floor_hits/_evidence == копии build_t5_43
+        (байт-в-байт ×4/×3/×3/×3), oc_body/_precheck/cell_fill == копии
+        build_t5_44 (байт-в-байт ×2; в 43 oc_body несёт EXTRA_CANON —
+        намеренное расхождение, снятое в 44/45)."""
+        for name in ("cam", "oc_identity", "_floor_hits", "_evidence"):
+            self.assertEqual(
+                self._body_dump(getattr(self.ac, name)),
+                self._body_dump(getattr(self.b43, name)), name)
+        for name in ("oc_body", "_precheck", "cell_fill"):
+            self.assertEqual(
+                self._body_dump(getattr(self.ac, name)),
+                self._body_dump(getattr(self.b44, name)), name)
+
+    def test_constants_identical(self):
+        self.assertEqual(self.ac.Q, self.b43.Q)
+        self.assertEqual(self.ac.STYLE, self.b43.STYLE)
+
+    def test_sid_class_matches_live_contract(self):
+        """sid_class(параметризованный) даёт ровно классы живого контракта
+        T5-45 при дефолтном составе (P01-P03 OC / P04-P24 MAIN / P25-P33 EXP)."""
+        import json
+        contract = json.loads(
+            (ROOT / "batches" / "T5-45" / "contract.json").read_text(encoding="utf-8"))
+        for c in contract["concepts"]:
+            self.assertEqual(self.ac.sid_class(c["id"]), c["class"],
+                             f"{c['id']}: {self.ac.sid_class(c['id'])} ≠ {c['class']}")
+
+    def test_builder_uses_common_module(self):
+        """build_t5_45 импортирует общий модуль — локальных копий больше
+        нет (слой авторинга не может снова расползтись)."""
+        mod = _load_builder()
+        self.assertIs(mod.cam, self.ac.cam)
+        self.assertIs(mod._precheck, self.ac._precheck)
+        self.assertIs(mod.Q, self.ac.Q)
+        self.assertTrue(
+            "from authoring_common import" in
+            (ROOT / "tools" / "build_t5_45.py").read_text(encoding="utf-8"))
+
+
 def _standard(main: int, oc: int, exp: int) -> dict:
     """Состав партии для validate_concepts (политика из данных, не константы)."""
     from core import policy as pol
