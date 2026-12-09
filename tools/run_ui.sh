@@ -1,12 +1,17 @@
 #!/usr/bin/env bash
-# tools/run_ui.sh — THREAD5.1: прилавок + V2-мост (v2, дневной приказ 2026-12-08).
+# tools/run_ui.sh — THREAD5.1: прилавок + V2-мост (v3, ADDENDUM дневной смены
+# 2026-12-09: жёсткое разделение V1/V2).
 #
 # Один воспроизводимый запуск:
+#   0. ПРЕФЛАЙТ V2: маркер рабочей зоны V2-STATE.json в корне (машинная
+#      проверка версии проекта) + рабочая зона bot-forge/ обязана
+#      существовать — ФОЛЛБЭКА НА СНАМОК V1 НЕТ (ADDENDUM 2026-12-09:
+#      отсутствие V2 = громкая ошибка, а не тихий показ старых данных);
 #   1. runtime-дерево ДАННЫХ .runtime-ui/ (read-only симлинки в исторический
 #      снимок thread5/ + записываемые копии verdicts/quiz + inbox);
 #   2. экспорт V2-партий в legacy-мост (export_v2_ui.py) — СПИСОК ПАРТИЙ
-#      ПАРАМЕТРИЗОВАН: аргументы скрипта или T5_BATCHES (по умолчанию все
-#      активные); никаких навечно зашитых T5-42/T5-43 (приказ 2026-12-08);
+#      ПАРАМЕТРИЗОВАН: аргументы скрипта или T5_BATCHES (по умолчанию —
+#      партии на прилавке из V2-STATE.json, единая правда с маркером);
 #   3. паритет моста настоящим парсером прилавка (verify_bridge.ts);
 #   4. изолированная RUNTIME-КОПИЯ приложения в .runtime-ui-app/ — ВНЕ
 #      исторического thread5/, под git ignore: зависимости ставятся ТОЛЬКО
@@ -16,8 +21,16 @@
 # Исторический снимок thread5/ не изменяется никогда: ни зависимостей, ни
 # исходников. Секретов скрипт не хранит.
 #
+# ГЛАВНЫЙ ЗАПРЕТ (ADDENDUM 2026-12-09, корень жалобы «сайт показывает
+# старое»): НЕ запускать приложение изнутри thread5/ (cd thread5 && bun
+# run dev). Резолвер данных приложения считает «cwd с batches/» каноничной
+# раскладкой, а в снимке есть batches/ T5-01…41 — прямым запуском из
+# снимка прилавок молча покажет ДАННЫЕ V1 как актуальные. Единственный
+# штатный вход — этот скрипт (T5_ROOT задаётся явно). Восстановление
+# контекста — ops/RECOVERY.md.
+#
 # Примеры:
-#   tools/run_ui.sh                      # активные партии: T5-42-beta T5-43 T5-44
+#   tools/run_ui.sh                      # партии прилавка из V2-STATE.json
 #   tools/run_ui.sh T5-44                # только T5-44
 #   T5_BATCHES="T5-44" tools/run_ui.sh   # то же через окружение
 set -euo pipefail
@@ -27,9 +40,33 @@ ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 SNAP="$ROOT/thread5"              # исторический снимок V1 (READ ONLY)
 RUNTIME="$ROOT/.runtime-ui"       # runtime-дерево данных прилавка (gitignored)
 APP="$ROOT/.runtime-ui-app"       # изолированная runtime-копия приложения (gitignored)
+MARKER="$ROOT/V2-STATE.json"      # машинный маркер рабочей зоны V2 (ADDENDUM)
 PORT="${T5_UI_PORT:-3000}"
 
-# активные партии V2: аргументы > T5_BATCHES > дефолт (все выпущенные)
+# --- 0. ПРЕФЛАЙТ V2 (ADDENDUM 2026-12-09: никакой тихой подмены версий) ----
+if [ ! -f "$MARKER" ]; then
+  echo "✗ ПРЕФЛАЙТ V2: нет $MARKER — это не рабочая зона THREAD5.1 (V2)."
+  echo "  Если это клон/копия только со снимком thread5/ — вы находитесь в"
+  echo "  V1-архиве, запускать прилавок отсюда НЕЛЬЗЯ (устаревшие данные)."
+  echo "  Рабочая зона: репозиторий theuniqueballs/thread5.1, ветка v2-beta."
+  exit 1
+fi
+if [ ! -d "$ROOT/bot-forge/bots" ]; then
+  # Прежде был тихий фолбэк на снимок thread5/bot-forge (старые версии
+  # ботов на прилавке). ADDENDUM 2026-12-09: фолбэк запрещён — только
+  # громкая ошибка, никакой тихой подмены V1.
+  echo "✗ ПРЕФЛАЙТ V2: нет рабочей зоны bot-forge/bots в корне — мост FORGE"
+  echo "  прилавка читает рабочую зону V2; тихий откат на снимок thread5/"
+  echo "  (устаревшие боты) удалён приказом ADDENDUM 2026-12-09."
+  echo "  Проверь рабочую зону: git fetch && git pull --ff-only origin v2-beta."
+  exit 1
+fi
+if [ "$PWD" = "$SNAP" ] || [ "$PWD" = "$ROOT/thread5" ]; then
+  echo "✗ запуск изнутри снимка thread5/ — запрещено (данные V1 как актуальные)."
+  exit 1
+fi
+
+# --- активные партии V2: аргументы > T5_BATCHES > V2-STATE.json ------------
 BATCHES=()
 if [ $# -gt 0 ]; then
   BATCHES=("$@")
@@ -37,25 +74,52 @@ elif [ -n "${T5_BATCHES:-}" ]; then
   read -ra BATCHES <<< "$T5_BATCHES"
 fi
 if [ ${#BATCHES[@]} -eq 0 ]; then
-  BATCHES=(T5-42-beta T5-43 T5-44)
+  # единая правда со списком партий прилавка — машинный маркер
+  mapfile -t BATCHES < <(python3 - "$MARKER" <<'PY'
+import json, sys
+state = json.load(open(sys.argv[1], encoding="utf-8"))
+print("\n".join(state["counter_batches"]))
+PY
+)
+fi
+if [ ${#BATCHES[@]} -eq 0 ]; then
+  echo "✗ ПРЕФЛАЙТ V2: V2-STATE.json не задаёт counter_batches — прилавку"
+  echo "  нечего экспортировать. Заполни маркер или передай партии аргументами."
+  exit 1
 fi
 
 # --- 1. runtime-дерево данных ---------------------------------------------
 mkdir -p "$RUNTIME/batches" "$RUNTIME/inbox"
 
-# read-only каталоги: симлинки на снимок
-for d in special docs specs sok bot-forge; do
-  # bot-forge: с 237f082 (2026-12-08) рабочая зона кузницы живёт в КОРНЕ репо
-  # (bot-forge/bots/B-10-ana v2.1 + B-11-doe v1.1 и дальше); thread5/bot-forge —
-  # исторический READ-ONLY снимок. Прилавок показывает рабочую зону, снимок —
-  # только фолбэк, если корневой зоны нет.
+# read-only каталоги: симлинки на снимок (архивная полка V1 — история,
+# видимая на прилавке; АКТУАЛЬНЫЕ партии V2 живут только в мосте ниже)
+for d in special docs sok; do
   SRC="$SNAP/$d"
-  if [ "$d" = bot-forge ] && [ -d "$ROOT/bot-forge/bots" ]; then
-    SRC="$ROOT/bot-forge"
-  fi
   [ -d "$SRC" ] || { echo "✗ нет $SRC"; exit 1; }
   ln -sfn "$SRC" "$RUNTIME/$d"
 done
+
+# specs: реестр FORGE (forge-bridge.json) — ЖИВАЯ правда V2, живёт в
+# рабочей зоне bot-forge/specs/ (ADDENDUM 2026-12-09: реестр не должен
+# жить в READ-ONLY снимке); остальные спеки — симлинки на снимок.
+V2_REGISTRY="$ROOT/bot-forge/specs/forge-bridge.json"
+[ -f "$V2_REGISTRY" ] || {
+  echo "✗ ПРЕФЛАЙТ V2: нет реестра FORGE $V2_REGISTRY (живая правда V2)."
+  exit 1
+}
+mkdir -p "$RUNTIME/specs"
+for f in "$SNAP"/specs/*; do
+  base="$(basename "$f")"
+  if [ "$base" = "forge-bridge.json" ]; then
+    ln -sfn "$V2_REGISTRY" "$RUNTIME/specs/$base"   # V2-реестр приоритетнее
+  else
+    ln -sfn "$f" "$RUNTIME/specs/$base"
+  fi
+done
+
+# bot-forge: рабочая зона кузницы в КОРНЕ (V2); снимок — только чтение
+# истории, НЕ фолбэк (ADDENDUM 2026-12-09).
+ln -sfn "$ROOT/bot-forge" "$RUNTIME/bot-forge"
 
 # полка партий: старые партии — посимвольные read-only симлинки
 # (T5-*.md без gate-report; директории и служебные файлы прилавок не читает)
@@ -100,6 +164,7 @@ fi
 export T5_ROOT="$RUNTIME"
 echo "── прилавок: http://localhost:$PORT · T5_ROOT=$RUNTIME · партии: ${BATCHES[*]}"
 echo "── приложение: $APP (изолированная копия; thread5/ — READ ONLY)"
+echo "── V2 подтверждён: маркер $MARKER; восстановление контекста: ops/RECOVERY.md"
 if [ -n "${T5_UI_SETUP_ONLY:-}" ]; then
   # подготовка без блокирующего запуска: сервер поднимают отдельно, например
   #   cd .runtime-ui-app && T5_ROOT=$PWD/.runtime-ui nohup bun run dev &

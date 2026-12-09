@@ -1,0 +1,26 @@
+{
+  "project": "THREAD5.1",
+  "version": "V2",
+  "marker_purpose": "Машинно-проверяемый маркер рабочей зоны THREAD5.1 (V2). ADDENDUM дневной смены 2026-12-09: жёсткое разделение V1/V2. Этот файл существует ТОЛЬКО в рабочей зоне V2; в клоне со снимком V1 его нет — запуск должен завершаться понятной ошибкой, а не тихо показывать данные V1 (tools/run_ui.sh, префлайт).",
+  "active_branch": "v2-beta",
+  "repo": "github.com/theuniqueballs/thread5.1",
+  "v1_snapshot": {
+    "path": "thread5/",
+    "status": "READ ONLY (исторический архив V1; батчи T5-01..41, старые боты)",
+    "rules": "не изменять, не запускать изнутри (см. run_ui.sh), читать для истории можно"
+  },
+  "ui": {
+    "launcher": "tools/run_ui.sh",
+    "data_root_env": "T5_ROOT=.runtime-ui",
+    "data_root": ".runtime-ui/",
+    "app_runtime_copy": ".runtime-ui-app/",
+    "counter_port": 3000,
+    "v1_launch_forbidden": "cd thread5 && bun run dev — резолвер приложения считает 'cwd с batches/' каноничным, а в снимке есть batches/ T5-01..41: прилавок молча покажет данные V1 как актуальные (корень жалобы 'сайт показывает старое')"
+  },
+  "forge_registry_v2": "bot-forge/specs/forge-bridge.json",
+  "counter_batches": ["T5-42-beta", "T5-43", "T5-44"],
+  "counter_batches_note": "Партии прилавка (V2-мост). T5-45 — ready, НЕ delivered (решает автор; добавление сюда = доставка). Редактирование списка — правка этого маркера (единая правда для tools/run_ui.sh и регресс-тестов).",
+  "frozen_batches": ["T5-42-beta", "T5-43"],
+  "recovery_doc": "ops/RECOVERY.md",
+  "born": "2026-12-09"
+}
