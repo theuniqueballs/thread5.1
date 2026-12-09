@@ -395,16 +395,24 @@ RPLUS_MECHANICS_RE = re.compile(
 PROSE_DUP_FIELDS = ("wardrobe", "action", "scene", "camera", "style")
 PROSE_DUP_SHARE = 0.55
 
+# 5) агрегатный бюджет прозы (II-04 §F): «Бюджет прозы = prose + микропроза
+#    action/scene ≤ 30 % слов» — до F5-фикса 2026-12-09 правило существовало
+#    только в документе (аудит: гейта не существует, в T5-41 фактически ~61%)
+PROSE_SHARE_MAX = 0.30
+
 
 def prose_gate(slot: dict) -> list[str]:
     """PROSE SUPPLEMENTS TAGS — PROSE NEVER REPLACES TAGS (аудит, WARN).
 
-    Четыре класса замечаний (приказ NIGHT SHIFT 2.0, 2026-12-07):
+    Пять классов замечаний (приказ NIGHT SHIFT 2.0, 2026-12-07; класс 5 —
+    F5-фикс ночной смены 2026-12-09, II-04 §F исполняется):
       1. слишком длинные поэтические конструкции в теговых полях;
       2. абстрактные фразы без визуального содержания;
       3. недостаточность конкретных тегов (пустое измерение, нет мимики,
          R+ без явной механики прикрытия);
-      4. повторяющиеся смысловые единицы между полями.
+      4. повторяющиеся смысловые единицы между полями;
+      5. агрегатная доля прозы (prose + микропроза action/scene) > 30%
+         слов POS — перекос «партия-поэма» на уровне слота.
     Аудит не удаляет прозу — он помечает кандидатов на переписывание:
     художественная добавка переезжает в поле prose (≤2), конкретный визуал
     остаётся тегом.
@@ -464,4 +472,23 @@ def prose_gate(slot: dict) -> list[str]:
                 problems.append(
                     f"дубль смысла: {f1} «{u1[:44]}…» ↔ {f2} «{u2[:44]}…» "
                     f"({shared} общих слов) — одно и то же дважды")
+
+    # 5) агрегатный бюджет прозы (II-04 §F, F5 аудита 2026-12-09): prose +
+    #    микропроза action/scene ≤ 30 % слов POS. Тело Y-клейма (weave)
+    #    бюджетом не считается — это рецепт 1:1, не проза (II-04 §F);
+    #    микропроза — те же poetic-юниты, что ловит класс 1
+    #    (> PROSE_LEN_WORDS). Четыре класса выше — поре-юнитно, этот —
+    #    агрегатный перекос «партия-поэма» на уровне слота
+    w_all = sum(pos_word_count(u) for f in POS_FIELDS + ("prose",)
+                for u in pos.get(f) or [])
+    w_all -= sum(pos_word_count(u) for u in pos.get("weave") or [])
+    w_prose = sum(pos_word_count(u) for u in pos.get("prose") or [])
+    w_micro = sum(pos_word_count(u) for f in ("action", "scene")
+                  for u in pos.get(f) or []
+                  if pos_word_count(u) > PROSE_LEN_WORDS)
+    if w_all and (w_prose + w_micro) / w_all > PROSE_SHARE_MAX:
+        problems.append(
+            f"доля прозы {w_prose + w_micro}/{w_all} слов "
+            f"({100 * (w_prose + w_micro) / w_all:.0f}%) > 30% (II-04 §F) — "
+            "поэтика занимает кадр; переложи прозу в поле prose (≤2) или теги")
     return problems

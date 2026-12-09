@@ -307,6 +307,51 @@ class TestF6DeadCodeRemoved(unittest.TestCase):
         self.assertIn("advisory RPLUS (81))", "\n".join(render_slot(slot)))
 
 
+class TestF5ProseShareGate(unittest.TestCase):
+    """F5 (аудит 2026-12-09): «Бюджет прозы = prose + микропроза
+    action/scene ≤ 30% слов — гейт тривиален» (II-04 §F) не существовал в
+    коде — перекос «партия-поэма» ловился только поэтикой отдельных юнитов.
+    Теперь агрегатная доля считается в prose_gate (WARN с числами)."""
+
+    def _pos(self, prose_units, action_units, extra=None):
+        pos = {"quality": ["Extremely detailed"], "subject": ["1girl", "solo"],
+               "identity": ["grey eyes", "pale skin"],
+               "body": ["adult woman", "slim waist"],
+               "wardrobe": ["oversized shirt"], "weave": [],
+               "action": action_units, "scene": ["a small kitchen"],
+               "camera": ["medium shot"],
+               "style": ["stylized 2D anime face"]}
+        if prose_units:
+            pos["prose"] = prose_units
+        if extra:
+            pos.update(extra)
+        return {"id": "P01", "pos": pos}
+
+    def test_prose_poem_flagged(self):
+        from core.prompt import prose_gate
+        long_prose = (" ".join(["soft"] * 60))
+        problems = prose_gate(self._pos([long_prose],
+                                        ["standing by the window"]))
+        self.assertTrue(any("доля прозы" in p for p in problems), problems)
+        share_line = next(p for p in problems if "доля прозы" in p)
+        self.assertRegex(share_line, r"доля прозы \d+/\d+ слов \(\d+%\) > 30%")
+
+    def test_tagged_slot_clean(self):
+        """Теговый слот в бюджете — класса 5 нет; все реальные партии
+        (T5-45 максимум ~9.9% при калибровке) остаются без новых WARN."""
+        import json
+        from core.prompt import prose_gate
+        self.assertEqual([p for p in prose_gate(
+            self._pos([], ["standing by the window, steam climbing"])
+        ) if "доля прозы" in p], [])
+        contract = json.loads(
+            (ROOT / "batches" / "T5-45" / "contract.json").read_text(encoding="utf-8"))
+        for s in contract["slots"]:
+            self.assertFalse(
+                any("доля прозы" in p for p in prose_gate(s)),
+                f"{s['id']}: неожиданный перекос прозы")
+
+
 def _standard(main: int, oc: int, exp: int) -> dict:
     """Состав партии для validate_concepts (политика из данных, не константы)."""
     from core import policy as pol
