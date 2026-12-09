@@ -92,12 +92,23 @@ fi
 mkdir -p "$RUNTIME/batches" "$RUNTIME/inbox"
 
 # read-only каталоги: симлинки на снимок (архивная полка V1 — история,
-# видимая на прилавке; АКТУАЛЬНЫЕ партии V2 живут только в мосте ниже)
-for d in special docs sok; do
+# видимая на прилавке; АКТУАЛЬНЫЕ партии V2 живут только в мосте ниже).
+# SPECIAL — исключение с 2026-12-09 (AUTHOR DECISIONS §6): рабочая SO-полка
+# мигрировала в V2 (special/ в корне, байт-в-байт из снимка; M4 закрыт —
+# новые SO не требуют правок READ-ONLY снимка); прилавок читает полку V2.
+V2_SO_SHELF="$ROOT/special"
+if [ ! -d "$V2_SO_SHELF" ] || [ ! -f "$V2_SO_SHELF/README.md" ]; then
+  echo "✗ ПРЕФЛАЙТ V2: нет рабочей SO-полки $V2_SO_SHELF (AUTHOR DECISIONS"
+  echo "  2026-12-09 §6 — миграция полки SO в V2; см. special/README.md и"
+  echo "  reports/SO-SHELF-MIGRATION-2026-12-09.md)."
+  exit 1
+fi
+for d in docs sok; do
   SRC="$SNAP/$d"
   [ -d "$SRC" ] || { echo "✗ нет $SRC"; exit 1; }
   ln -sfn "$SRC" "$RUNTIME/$d"
 done
+ln -sfn "$V2_SO_SHELF" "$RUNTIME/special"
 
 # specs: реестр FORGE (forge-bridge.json) — ЖИВАЯ правда V2, живёт в
 # рабочей зоне bot-forge/specs/ (ADDENDUM 2026-12-09: реестр не должен
@@ -137,6 +148,12 @@ if [ -d "$SNAP/verdicts" ] && [ ! -d "$RUNTIME/verdicts" ]; then
 fi
 if [ -d "$SNAP/quiz" ] && [ ! -d "$RUNTIME/quiz" ]; then
   cp -R "$SNAP/quiz" "$RUNTIME/quiz"
+fi
+# оверлей SO-вердиктов рабочей полки V2 (AUTHOR DECISIONS §6): исторические
+# файлы идентичны снимку (не перезаписываются, cp -n), новые вердикты SO-26+
+# доливаются в runtime-копию и видны прилавку
+if [ -d "$V2_SO_SHELF/verdicts" ]; then
+  cp -n "$V2_SO_SHELF"/verdicts/* "$RUNTIME/verdicts/" 2>/dev/null || true
 fi
 
 # --- 2. V2-мост + паритет (параметризованный список партий) ---------------

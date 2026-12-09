@@ -113,9 +113,14 @@ class TestForgeRegistryV2(unittest.TestCase):
         self.assertTrue(SNAP_REGISTRY.exists())
         v2 = json.loads(V2_REGISTRY.read_text(encoding="utf-8"))
         snap = json.loads(SNAP_REGISTRY.read_text(encoding="utf-8"))
-        self.assertEqual(v2, snap,
-                         "V2-реестр обязан быть синхронной копией снимка "
-                         "на момент переноса; правки дальше — только в V2")
+        # ДАННЫЕ реестра (соответствие заказов) обязаны совпадать со снимком;
+        # документационные поля (usage_policy/notes) живут и эволюционируют
+        # только в V2 (AUTHOR DECISIONS 2026-12-09 §6: usage_policy указывает
+        # на рабочую SO-полку V2 special/ — снимок заморожен как история).
+        self.assertEqual(v2["sync"], snap["sync"],
+                         "данные синка V2-реестра обязаны совпадать со снимком")
+        self.assertEqual(v2["not_synced"], snap["not_synced"])
+        self.assertEqual(v2["version"], snap["version"])
 
     def test_registry_content_sane(self):
         v2 = json.loads(V2_REGISTRY.read_text(encoding="utf-8"))

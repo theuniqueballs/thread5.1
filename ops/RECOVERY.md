@@ -106,8 +106,11 @@ cd .runtime-ui-app && bun run build && bun run start
 
 - `thread5/` — весь снимок: READ ONLY (источник миграций/истории).
 - Внутри снимка особенно: `thread5/batches/`, `thread5/bot-forge/`
-  (устаревшие боты; рабочая зона — в корне), `thread5/special/`,
-  `thread5/specs/forge-bridge.json` (замороженная копия реестра).
+  (устаревшие боты; рабочая зона — в корне), `thread5/special/`
+  (ЗАМОРОЖЕННАЯ история: рабочая SO-полка мигрировала в `special/` в корне —
+  AUTHOR DECISIONS 2026-12-09 §6, байт-в-байт, см. special/README.md и
+  reports/SO-SHELF-MIGRATION-2026-12-09.md), `thread5/specs/forge-bridge.json`
+  (замороженная копия реестра; живая — bot-forge/specs/).
 - Замороженные партии V2 тоже не пересобирать: `T5-42-beta`, `T5-43`
   (FROZEN-гард; verify-only), `T5-44` (окно ротации). T5-45 — пересборка
   только с `T5_REBUILD_CONFIRMED=1` (гард подтверждения автора).
