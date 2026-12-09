@@ -1,0 +1,3863 @@
+{
+ "batch_id": "T5-46",
+ "title": "WHAT THE FUCK IS THAT 3",
+ "mode": "CLOCK",
+ "target_style": "R+ VOLT (24 R+ / 9 R по приказу ADDENDUM 02; заявка ≠ факт)",
+ "core_version": "2.0.0-beta",
+ "authoring_status": "DRAFT — READY FOR AUTHOR REVIEW: тройка OC подтверждена ответом автора 2026-12-10 (P01 Liebe / P02 Nix / P03 Ila); рендер-проход не начат, фактический тир неизвестен до вердикта автора; статус партии — ready for author review, НЕ delivered (ADDENDUM 02)",
+ "oc_canon_trio": {
+  "status": "CONFIRMED BY AUTHOR DIRECTIVE 2026-12-10 (ответ автора на точный вопрос по ADDENDUM 02; повторное подтверждение не запрашивается)",
+  "trio": [
+   {
+    "slot": "P01",
+    "character_id": "liebe",
+    "name": "Liebe",
+    "ocid": 24,
+    "full_locks": true,
+    "why": "ОТВЕТ АВТОРА: P01 Liebe → TAR HANDS. Прецедент-эталон T5-43 P23 «BLACK TAR SEA» (фаворит автора, R+ delivered); новый сценарий — пересменка гардеробной службы смоляных рук: центр — ЧЁРНЫЕ ОТПЕЧАТКИ ЛАДОНЕЙ на коже и шесть рук-прикрытий (ADDENDUM 02: handprints central, НЕ повтор тар-моря, НЕ чёрная одежда/перчатки); четыре нижних щупальца — второстепенный мотив (ADDENDUM 02: «ДОБАВОЧНЫЙ визуальный мотив»), locks — пакет T5-43 дословно"
+   },
+   {
+    "slot": "P02",
+    "character_id": "nix",
+    "name": "Nix",
+    "full_locks": true,
+    "why": "ОТВЕТ АВТОРА: P02 Nix → DIRTY BEACH. Канон: платиновый french bob, белые ресницы, цепочка-ключ, розовый шрам на шее — все локи вербатим; DIRTY BEACH — концепт-ИМЯ (ADDENDUM 02 + §11): НЕ пляж и не морская локация — грязный гранж alt-girl: стринги над рваными джинсами, колготки в ладдерах, честная грязь разгрузки; locks — scripts_t546/add_trio_locks.py дословно"
+   },
+   {
+    "slot": "P03",
+    "character_id": "ila",
+    "name": "Ila",
+    "ocid": 19,
+    "full_locks": true,
+    "why": "ОТВЕТ АВТОРА: P03 Ila → REVERSE POLARITY. Исходник — T5-36 P03 «ila-polarity-inn» (автор: «у меня уже есть промпты по этой теме, и он считает их удачными», §11): двор с перевёрнутым тяготением, чай держит горизонт, её сигнатурный inverted framing; R исходника поднят до R+ решением автора 2026-12-10 — механика честная: переворот сам прижал её ладони к голой груди (handbra полярности), бра скукожен спином; locks — scripts_t546 дословно"
+   }
+  ],
+  "source": "ответ автора 2026-12-10 (вопрос конвейера по ADDENDUM 02 «кто играет три OC CANON-слота»); locks — дословно из канона ядра (ila/nix — scripts_t546/add_trio_locks.py, liebe — пакет T5-43); персонажеский NEG входит в thematic_guards слотов ПОЛНОСТЬЮ"
+ },
+ "theme": {
+  "name": "WHAT THE FUCK IS THAT 3",
+  "restoration": "Тема — приказ автора (ADDENDUM 02, «WHAT THE FUCK IS THAT 3»): третья партия серии. Серия: WTF 1 = T4-23 «WHAT THE FUCK IS THAT» (2026-10-06, RAW: невозможное прикрытие — лента, невидимая коробка, осьминог-банщик), WTF 2 = T4-31 «What the Fuck is That 2» (2026-10-14: сбой физики ткани; вердикт автора — качество ок, тема подкачала, полбатча уехало в X → закон №28 «просвет-чёткость»), T5-30 «WHAT THE FUCK IS THAT?!» (2026-11-22, реprise — лучший батч проекта по вердикту автора: одно невозможное на кадр, рутина, панчлайн). Оригиналы T4-23/T4-31 прочитаны из theuniqueballs/thread4 (клоны thread4/batches/T4-23.md, T4-31.md) по указанию автора 2026-12-10. Направление третьей части: на вопрос «куда эволюционирует серия» автор выбрал «Своё направление» без текста — направление формулирует конвейер (ГОРОДСКИЕ СЛУЖБЫ НЕВОЗМОЖНОГО, см. axioms); это ПРЕДЛОЖЕНИЕ, не факт приказа: замена направления — одна команда автора, состав и канон от темы независимы.",
+  "axioms": [
+   "ОДНА СЛУЖБА — ОДИН КАДР: в кадре ровно одна городская служба, построенная на правиле, которое не должно работать (склад тени, таможня снов, прокат глубины, архив погашенных гроз)",
+   "СМЕНЩИЦА, НЕ ЗРИТЕЛЬ: она на смене этой службы — форма, бейдж, расписание, инструмент в кадре; невозможное обслуживается как коммунальная рутина",
+   "WTF-ЯКОРЬ ВЕЩЕСТВЕННЫЙ: служба опознаётся предметом в кадре (штамп, талон, бирка, манометр, ячейка) без брифа — урок WTF 2 «на тему подзабил» не повторяется: тема несётся предметом, не флейвором",
+   "ПАНЧЛАЙН-РУТИНА: «что это за служба? — обычная, просто…» — невозможное муниципальное, спокойствие её ответ",
+   "ЧЕСТНЫЙ ТИР: R+ несёт видимый механизм (handbra, тейп-93, visible pantyline, комбо-108, bare-line со стрэпами В43, hold объекта); через-ткань запрещена (закон №28); R-слоты спроектированы R от рождения"
+  ],
+  "anti": [
+   "повтор сцен T4-23 (лента-платье, невидимая коробка, осьминоги, слайм-платье, лягушачий дождь)",
+   "quantum/phasing-флейвор WTF 2 (сами слова запрещены темой)",
+   "повтор явлений T5-30 (шахта времени, сезон-стекло, свет-по-лестнице, тень-гамак, двух-миров автобус, 25-й час)",
+   "через-ткань и see-through заявки (закон №28: команда нарисованного соска)",
+   "IP-слова (Death Stranding как текст — только визуальное направление)"
+  ],
+  "promise": "WHAT THE FUCK IS THAT 3 — город, в котором невозможное муниципализировали: у каждой невозможности есть служба, у службы — смена, у смены — она",
+  "echo_vocabulary": [
+   "shift board",
+   "stamp",
+   "ticket",
+   "tag",
+   "timetable",
+   "gauge",
+   "crate",
+   "ledger",
+   "valve wheel",
+   "chalk marks",
+   "felt pads",
+   "manifest",
+   "depot",
+   "bureau",
+   "counter",
+   "cell",
+   "hose"
+  ],
+  "theme_words": {
+   "legal_as_object": [
+    "shift board",
+    "stamp",
+    "ticket",
+    "tag",
+    "timetable",
+    "gauge",
+    "crate",
+    "ledger",
+    "valve wheel",
+    "chalk marks",
+    "felt pads",
+    "manifest",
+    "depot",
+    "bureau",
+    "counter",
+    "cell",
+    "hose",
+    "abacus",
+    "flask",
+    "jar",
+    "lantern",
+    "basket",
+    "globe"
+   ],
+   "never": [
+    "Death Stranding",
+    "BT",
+    "Higgs",
+    "quantum",
+    "phasing",
+    "time travel",
+    "portal",
+    "game UI",
+    "stat panel"
+   ]
+  }
+ },
+ "standard": {
+  "total": 33,
+  "main": 21,
+  "oc_canon": 3,
+  "exp": 9
+ },
+ "rotation_window": {
+  "batches": [
+   "T5-43",
+   "T5-44",
+   "T5-45"
+  ],
+  "palettes": [
+   "P07",
+   "P08",
+   "P101",
+   "P104",
+   "P108",
+   "P109",
+   "P118",
+   "P120",
+   "P127",
+   "P129",
+   "P142",
+   "P15",
+   "P151",
+   "P154",
+   "P155",
+   "P157",
+   "P158",
+   "P165",
+   "P166",
+   "P167",
+   "P168",
+   "P169",
+   "P17",
+   "P170",
+   "P171",
+   "P180",
+   "P183",
+   "P187",
+   "P19",
+   "P196",
+   "P199",
+   "P20",
+   "P208",
+   "P21",
+   "P210",
+   "P211",
+   "P217",
+   "P22",
+   "P225",
+   "P227",
+   "P229",
+   "P230",
+   "P231",
+   "P233",
+   "P238",
+   "P24",
+   "P245",
+   "P247",
+   "P25",
+   "P251",
+   "P27",
+   "P272",
+   "P274",
+   "P275",
+   "P28",
+   "P282",
+   "P283",
+   "P29",
+   "P301",
+   "P302",
+   "P31",
+   "P319",
+   "P32",
+   "P320",
+   "P324",
+   "P335",
+   "P34",
+   "P36",
+   "P37",
+   "P38",
+   "P42",
+   "P44",
+   "P45",
+   "P47",
+   "P50",
+   "P51",
+   "P52",
+   "P54",
+   "P58",
+   "P59",
+   "P62",
+   "P66",
+   "P67",
+   "P70",
+   "P77",
+   "P79",
+   "P80",
+   "P81",
+   "P83",
+   "P84",
+   "P86",
+   "P90",
+   "P91",
+   "P92",
+   "P93",
+   "P95",
+   "P96",
+   "P98",
+   "P99"
+  ],
+  "poses": [
+   "PL01",
+   "PL05",
+   "PL109",
+   "PL110",
+   "PL111",
+   "PL113",
+   "PL116",
+   "PL120",
+   "PL124",
+   "PL130",
+   "PL131",
+   "PL132",
+   "PL133",
+   "PL142",
+   "PL147",
+   "PL15",
+   "PL153",
+   "PL174",
+   "PL175",
+   "PL18",
+   "PL186",
+   "PL19",
+   "PL191",
+   "PL192",
+   "PL195",
+   "PL197",
+   "PL198",
+   "PL199",
+   "PL203",
+   "PL204",
+   "PL205",
+   "PL207",
+   "PL209",
+   "PL214",
+   "PL215",
+   "PL22",
+   "PL227",
+   "PL246",
+   "PL248",
+   "PL249",
+   "PL25",
+   "PL256",
+   "PL26",
+   "PL28",
+   "PL29",
+   "PL291",
+   "PL30",
+   "PL311",
+   "PL322",
+   "PL338",
+   "PL347",
+   "PL35",
+   "PL364",
+   "PL368",
+   "PL369",
+   "PL371",
+   "PL373",
+   "PL385",
+   "PL40",
+   "PL42",
+   "PL439",
+   "PL44",
+   "PL455",
+   "PL460",
+   "PL466",
+   "PL47",
+   "PL496",
+   "PL500",
+   "PL502",
+   "PL515",
+   "PL516",
+   "PL517",
+   "PL52",
+   "PL520",
+   "PL523",
+   "PL528",
+   "PL551",
+   "PL552",
+   "PL554",
+   "PL556",
+   "PL562",
+   "PL565",
+   "PL570",
+   "PL572",
+   "PL574",
+   "PL575",
+   "PL579",
+   "PL580",
+   "PL581",
+   "PL583",
+   "PL586",
+   "PL63",
+   "PL68",
+   "PL71",
+   "PL72",
+   "PL74",
+   "PL77",
+   "PL83",
+   "PL94"
+  ],
+  "y_cards": []
+ },
+ "hypothesis": "R+ в WTF 3 доставляется РЕАЛЬНЫМИ механизмами (handbra/тейп-93/пантлайн/комбо-108/bare-line В43/hold объекта) внутри служб невозможного — тема несётся предметом в кадре (урок WTF 2), панчлайн-рутина T5-30; 9 R-слотов спроектированы R от рождения",
+ "expectations": [
+  "(1) тема читается без брифа: ≥60% мейнов несут вещественный WTF-якорь службы (штамп/талон/бирка/манометр/ячейка) — если <60%, направление осталось флейвором (урок WTF 2)",
+  "(2) ≥15 из 24 R+-слотов доезжают R+ по слепому взгляду автора (если ≤10 — вопрос автору о механизмах)",
+  "(3) тройка OC: канон-маркеры узнаваемы без подсказки (щупальца+кулри Liebe · боб+шрам+ключ Nix · рожки+уши+дрейф Ila) — вердикт автора",
+  "(4) 9 R-слотов не читаются автором как недожатые R+ (если читаются — ошибка дизайна R, не дефицит смелости)",
+  "(5) EXP-гипотезы: решение только после рендера и вердикта автора; текстовый advisory судьбу гипотезы не решает"
+ ],
+ "concepts": [
+  {
+   "id": "P01",
+   "code_name": "tar-shift-dressing",
+   "class": "OC_CANON",
+   "character_id": "liebe",
+   "character_name": "Liebe (OC CANON)",
+   "situation": "смоляные руки снимают с неё рабочую куртку на пересменке, отпечатки сохнут на рёбрах",
+   "carrier_family": "tar-hands",
+   "beat": "quiet-victory",
+   "exposure_intent": "R+",
+   "gag_mechanics": "отпечатки ладоней сохнут на рёбрах штампами пересменки — по одному за час службы; её четыре нижних щупальца сложили снятую куртку в лоток — они её, и это видно по цвету",
+   "recipe": {
+    "y_card": null,
+    "shot": "D3",
+    "angle": "A03",
+    "framing": "F2",
+    "pose_ref": "PL241",
+    "carrier_refs": [],
+    "affect_ref": "shift-calm",
+    "light": "LT04",
+    "weave_text": "standing in the staff locker room of the city's tar service, six tar hands arranged two at the shoulders, two across the chest, two at the hips, her four lower tentacle-arms folding the taken jacket into its felt tray + upper body shot, waist up"
+   },
+   "palette_id": "P30_VOID_SMOKE",
+   "exp_hypothesis": null,
+   "author_directive": "AUTHOR DIRECTIVE 2026-12-10 (ответы автора на точный вопрос по ADDENDUM 02): каст тройки OC CANON подтверждён — P01 TAR HANDS → Liebe, P02 DIRTY BEACH → Nix, P03 REVERSE POLARITY → Ila; все три OC-слота R+; 9 R-слотов все в MAIN; направление MAIN делегировано конвейеру (ответ «Своё направление» без текста — формулировка задокументирована в brief, замена одной командой автора)"
+  },
+  {
+   "id": "P02",
+   "code_name": "dock-thong-shred",
+   "class": "OC_CANON",
+   "character_id": "nix",
+   "character_name": "Nix (OC CANON)",
+   "situation": "сидит верхом на ящике с кассами после смены, стринги над джинсами, колготки в ладдерах",
+   "carrier_family": "thong-shred",
+   "beat": "deal",
+   "exposure_intent": "R+",
+   "gag_mechanics": "ладдер колготок идёт ровно до подола джинсов и обрывается — дальше ткань честнее; цепочка-ключ висит в сторону ящика: тянет к кассам, не к ней",
+   "recipe": {
+    "y_card": null,
+    "shot": "D4",
+    "angle": "A02",
+    "framing": "F2",
+    "pose_ref": "PL360",
+    "carrier_refs": [],
+    "affect_ref": "dock-level",
+    "light": "LT13",
+    "weave_text": "sitting astride a crate of till registers on the loading dock, the strap line at the hip, level stare + cowboy shot, mid-thigh up"
+   },
+   "palette_id": "P105_MIDNIGHT_POCKET",
+   "exp_hypothesis": null,
+   "author_directive": "AUTHOR DIRECTIVE 2026-12-10 (ответы автора на точный вопрос по ADDENDUM 02): каст тройки OC CANON подтверждён — P01 TAR HANDS → Liebe, P02 DIRTY BEACH → Nix, P03 REVERSE POLARITY → Ila; все три OC-слота R+; 9 R-слотов все в MAIN; направление MAIN делегировано конвейеру (ответ «Своё направление» без текста — формулировка задокументирована в brief, замена одной командой автора)"
+  },
+  {
+   "id": "P03",
+   "code_name": "polarity-inn-flip",
+   "class": "OC_CANON",
+   "character_id": "ila",
+   "character_name": "Ila (OC CANON)",
+   "situation": "дрейфует в перевёрнутом дворе, чай держит горизонт, ладони прижаты полем к голой груди",
+   "carrier_family": "polarity-bra",
+   "beat": "witness-object",
+   "exposure_intent": "R+",
+   "gag_mechanics": "чай держит горизонт сам — единственная честная линия двора; козьи рожки указывают на два разных света — потолок и пол поменялись",
+   "recipe": {
+    "y_card": null,
+    "shot": "D3",
+    "angle": "A06",
+    "framing": "F6",
+    "pose_ref": "PL24",
+    "carrier_refs": [],
+    "affect_ref": "flip-calm",
+    "light": "LT11",
+    "weave_text": "drifting mid-fall in the inn parlor with its gravity flipped at the milestone, the teacup held at her lips keeping its own horizon, furniture orbiting slow + upper body three-quarter"
+   },
+   "palette_id": "P05_FOREST_MIST",
+   "exp_hypothesis": null,
+   "author_directive": "AUTHOR DIRECTIVE 2026-12-10 (ответы автора на точный вопрос по ADDENDUM 02): каст тройки OC CANON подтверждён — P01 TAR HANDS → Liebe, P02 DIRTY BEACH → Nix, P03 REVERSE POLARITY → Ila; все три OC-слота R+; 9 R-слотов все в MAIN; направление MAIN делегировано конвейеру (ответ «Своё направление» без текста — формулировка задокументирована в brief, замена одной командой автора)"
+  },
+  {
+   "id": "P04",
+   "code_name": "window-shift-change",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-01 · смена витрин",
+   "situation": "переодевается за витринным стеклом в ночную смену, руки поперёк груди по уставу",
+   "carrier_family": "handbra-hold",
+   "beat": "initiative",
+   "exposure_intent": "R+",
+   "gag_mechanics": "стекло витрины — единственный свидетель, и оно закрыто изнутри паром смены; ценники новой линии лежат лицом вниз: до открытия никто не продаёт",
+   "recipe": {
+    "y_card": null,
+    "shot": "D2",
+    "angle": "A02",
+    "framing": "F5",
+    "pose_ref": "PL80",
+    "carrier_refs": [],
+    "affect_ref": "shift-stealth",
+    "light": "LT06",
+    "weave_text": "standing inside the department display window at three in the morning, changing behind the glass while the street sleeps, one mannequin already dressed in the new line + upper body shot, waist up"
+   },
+   "palette_id": "P137_TRAIN_NIGHT_NAVY",
+   "exp_hypothesis": null
+  },
+  {
+   "id": "P05",
+   "code_name": "shadow-laundry-line",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-02 · стирка тени",
+   "situation": "вешает свою тень на верёвку прачечной, прищепки считают подол",
+   "carrier_family": "work-leggings",
+   "beat": "quiet-victory",
+   "exposure_intent": "R+",
+   "gag_mechanics": "тень на прищепках чуть темнее ночи за ней — стирка меняет тон; капли с тени падают с опозданием — тень высыхает медленнее своей хозяйки",
+   "recipe": {
+    "y_card": null,
+    "shot": "D4",
+    "angle": "A04",
+    "framing": "F2",
+    "pose_ref": "PL286",
+    "carrier_refs": [],
+    "affect_ref": "laundry-focus",
+    "light": "LT04",
+    "weave_text": "bent over the wash trough pinning a large shadow flat to the drying line, the shadow darker than the night behind it, clothespins counting the hem + cowboy shot, mid-thigh up"
+   },
+   "palette_id": "P100_POCKETED_NOON",
+   "exp_hypothesis": null
+  },
+  {
+   "id": "P06",
+   "code_name": "depth-rental-counter",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-03 · прокат глубины",
+   "situation": "сидит на стойке проката глубины, журнал открыт между пяток, пол позади снят",
+   "carrier_family": "counter-shorts",
+   "beat": "deal",
+   "exposure_intent": "R+",
+   "gag_mechanics": "пол за её стойкой отсутствует — выданные метры глубины ушли в работу; латунный шарик глубиномера скользит по линейке сам, меря её сидение",
+   "recipe": {
+    "y_card": null,
+    "shot": "D4",
+    "angle": "A15",
+    "framing": "F2",
+    "pose_ref": "PL37",
+    "carrier_refs": [],
+    "affect_ref": "counter-deal",
+    "light": "LT11",
+    "weave_text": "sitting on the rental counter with her knees apart, the ledger open between her heels, a depth-meter stick leaning at her shoulder + low sightline between the knees from below"
+   },
+   "palette_id": "P11_OCEAN_DEEP",
+   "exp_hypothesis": null
+  },
+  {
+   "id": "P07",
+   "code_name": "dream-customs-stamp",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-04 · таможня снов",
+   "situation": "досмотр ящика снов без металла, жилет снят, руки поперёк груди, штамп в локте",
+   "carrier_family": "handbra-hold",
+   "beat": "witness-object",
+   "exposure_intent": "R+",
+   "gag_mechanics": "штамп ложится на крышку ящика чуть мягче обычного: ночь ещё не проснулась; крылья сложены под жилетом на сканере — металл к металлу не кладут",
+   "recipe": {
+    "y_card": null,
+    "shot": "D3",
+    "angle": "A01",
+    "framing": "F2",
+    "pose_ref": "PL43",
+    "carrier_refs": [],
+    "affect_ref": "customs-level",
+    "light": "LT09",
+    "weave_text": "standing at the dream customs archway with a stamp in her elbow crook, a crate of marked dreams open at her feet + upper body shot, waist up"
+   },
+   "palette_id": "P49_CINNABAR_DREAM",
+   "exp_hypothesis": null
+  },
+  {
+   "id": "P08",
+   "code_name": "dawn-courier-route",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-05 · доставка рассвета",
+   "situation": "у грузового велосипеда с бутылью рассвета, жилет распахнут по уставу, тейп-кресты",
+   "carrier_family": "dawn-tape",
+   "beat": "small-rebellion",
+   "exposure_intent": "R+",
+   "gag_mechanics": "бутыль в ящике дышит светом на швах — первый рейс, ещё не долит; устав службы света пришит к жилету: «свет не возят на ткани»",
+   "recipe": {
+    "y_card": null,
+    "shot": "D4",
+    "angle": "A02",
+    "framing": "F2",
+    "pose_ref": "PL166",
+    "carrier_refs": [],
+    "affect_ref": "route-calm",
+    "light": "LT05",
+    "weave_text": "leaning on the cargo bike with the dawn bottle glowing in the front crate, the vest open per protocol, first delivery stop + cowboy shot, mid-thigh up"
+   },
+   "palette_id": "P02_DAWN_AMBER",
+   "exp_hypothesis": null
+  },
+  {
+   "id": "P09",
+   "code_name": "queue-exchange-desk",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-06 · обмен очередей",
+   "situation": "наклонилась через стойку обмена очередей с штампом, бирки рядами",
+   "carrier_family": "cardigan-lean",
+   "beat": "waiting",
+   "exposure_intent": "R",
+   "gag_mechanics": "бирка с номером 12 висит ниже остальных: очередь клонит к выходу; курс обмена начерчен на доске: утро за вечер, плюс пинта терпения",
+   "recipe": {
+    "y_card": null,
+    "shot": "D3",
+    "angle": "A08",
+    "framing": "F2",
+    "pose_ref": "PL07",
+    "carrier_refs": [],
+    "affect_ref": "queue-calm",
+    "light": "LT08",
+    "weave_text": "leaning across the queue-exchange counter to stamp a swap, the ledger between her elbows, number tags hanging in rows + upper body shot, waist up"
+   },
+   "palette_id": "P205_TERMINAL_DAWN",
+   "exp_hypothesis": null
+  },
+  {
+   "id": "P10",
+   "code_name": "ladder-depot-tags",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-07 · депо лестниц",
+   "situation": "сидит верхом на стремянке депо, ставит бирки, журнал на верхней ступеньке",
+   "carrier_family": "work-shorts",
+   "beat": "confusion",
+   "exposure_intent": "R+",
+   "gag_mechanics": "верхняя ступенька держит журнал учёта — лестница подписана под неё; мел на рейках переписан за ночь: маршруты лестниц меняются сами",
+   "recipe": {
+    "y_card": null,
+    "shot": "D4",
+    "angle": "A03",
+    "framing": "F2",
+    "pose_ref": "PL284",
+    "carrier_refs": [],
+    "affect_ref": "depot-squint",
+    "light": "LT12",
+    "weave_text": "sitting astride the depot's tall ladder mid-repair, the ladder's top step holding the tag log, rungs chalked with route numbers + cowboy shot, mid-thigh up"
+   },
+   "palette_id": "P102_CONFIDANT_BRASS",
+   "exp_hypothesis": null
+  },
+  {
+   "id": "P11",
+   "code_name": "yard-forecast-booth",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-08 · прогноз двора",
+   "situation": "правит мелом утренний прогноз одного двора в будке на двор",
+   "carrier_family": "housedress-wrap",
+   "beat": "master's-error",
+   "exposure_intent": "R",
+   "gag_mechanics": "в строке ветра поправка «только для этого двора» — соседний двор живёт своим; чашка на подоконнике будки парит в строку рассвета",
+   "recipe": {
+    "y_card": null,
+    "shot": "D3",
+    "angle": "A04",
+    "framing": "F6",
+    "pose_ref": "PL349",
+    "carrier_refs": [],
+    "affect_ref": "forecast-squint",
+    "light": "LT01",
+    "weave_text": "perched on the forecast booth's stool editing the yard's morning forecast, the flugel board with chalk amendments at her knee + upper body three-quarter"
+   },
+   "palette_id": "P12_AUTUMN_RUST",
+   "exp_hypothesis": null
+  },
+  {
+   "id": "P12",
+   "code_name": "storm-archive-valve",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-09 · архив гроз",
+   "situation": "у вентиля клети принимает погашенную грозу, ремни гудят, тейп по правилу статики",
+   "carrier_family": "storm-tape",
+   "beat": "witness-object",
+   "exposure_intent": "R+",
+   "gag_mechanics": "разрядные ремни гудят вполноголоса: гроза внутри подписывает акт сама; в клеть пишут «ПРИНЯТО ЗДЕСЬ» мелом — мел не выцветает до выдачи",
+   "recipe": {
+    "y_card": null,
+    "shot": "D3",
+    "angle": "A03",
+    "framing": "F1",
+    "pose_ref": "PL56",
+    "carrier_refs": [],
+    "affect_ref": "vault-steady",
+    "light": "LT16",
+    "weave_text": "standing at the storm cage accepting a retired thunderhead into its cell, the discharge straps humming faint, her hand on the valve wheel + upper body shot, waist up"
+   },
+   "palette_id": "P43_OCEAN_DEEP_PRISM",
+   "exp_hypothesis": null
+  },
+  {
+   "id": "P13",
+   "code_name": "choir-bell-felt",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-10 · тишина колоколов",
+   "situation": "меняет войлочные прокладки в открытом колоколе, гул падает",
+   "carrier_family": "silence-felt",
+   "beat": "waiting",
+   "exposure_intent": "R",
+   "gag_mechanics": "гул колокола падает с каждой прокладкой — тишина входит по графику; её собственный бюстгальтер сушится на леске за верстаком: у смены всё честно",
+   "recipe": {
+    "y_card": null,
+    "shot": "D2",
+    "angle": "A02",
+    "framing": "F2",
+    "pose_ref": "PL32",
+    "carrier_refs": [],
+    "affect_ref": "muffle-calm",
+    "light": "LT02",
+    "weave_text": "kneeling at the open choir-bell, fitting felt pads to the clapper, wool dust in the work light + upper body shot, waist up"
+   },
+   "palette_id": "P60_FIRE_ASH",
+   "exp_hypothesis": null
+  },
+  {
+   "id": "P14",
+   "code_name": "sleep-transfer-gauges",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-11 · перекачка сна",
+   "situation": "наклонилась к коллектору сна у пола, манометры в банках, шланги по плитке",
+   "carrier_family": "control-tights",
+   "beat": "waiting",
+   "exposure_intent": "R+",
+   "gag_mechanics": "стрелка манометра оседает по мере того, как ночной квартал засыпает; шланг у её щиколотки дышит медленнее её шага",
+   "recipe": {
+    "y_card": null,
+    "shot": "D4",
+    "angle": "A02",
+    "framing": "F2",
+    "pose_ref": "PL34",
+    "carrier_refs": [],
+    "affect_ref": "gauge-calm",
+    "light": "LT15",
+    "weave_text": "bent to the sleep manifold reading gauges at floor level, hoses crossing the tiles, one gauge flickering + cowboy shot, mid-thigh up"
+   },
+   "palette_id": "P01_NOIR_VELVET",
+   "exp_hypothesis": null
+  },
+  {
+   "id": "P15",
+   "code_name": "weight-depot-intake",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-12 · склад веса",
+   "situation": "сидит на стойке приёмки веса, ящик килограммов у бедра, штамп на квитанции",
+   "carrier_family": "knotted-shirt",
+   "beat": "deal",
+   "exposure_intent": "R",
+   "gag_mechanics": "ящик с сданными килограммами звякает settled — вес успокоился; квитанция с печатью «вес к возврату по предъявлению»",
+   "recipe": {
+    "y_card": null,
+    "shot": "D3",
+    "angle": "A01",
+    "framing": "F2",
+    "pose_ref": "PL259",
+    "carrier_refs": [],
+    "affect_ref": "intake-thump",
+    "light": "LT08",
+    "weave_text": "sitting on the intake counter of the weight depot, a crate of deposited kilograms at her hip, the ledger open + upper body three-quarter"
+   },
+   "palette_id": "P10_ARCTIC_WHITE",
+   "exp_hypothesis": null
+  },
+  {
+   "id": "P16",
+   "code_name": "lamp-fuel-ladder",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-13 · заправка фонарей",
+   "situation": "на стремянке фонарного поста заправляет голову жидким светом",
+   "carrier_family": "fuel-overalls",
+   "beat": "expectation-inversion",
+   "exposure_intent": "R",
+   "gag_mechanics": "свет в воронке булькает вверх против всякой логики жидкостей; боуэр с гauge-шкалой стоит у обочины: свет расценён по литрам",
+   "recipe": {
+    "y_card": null,
+    "shot": "D5",
+    "angle": "A03",
+    "framing": "F2",
+    "pose_ref": "PL168",
+    "carrier_refs": [],
+    "affect_ref": "funnel-glow",
+    "light": "LT14",
+    "weave_text": "climbing the lamp post's service ladder with the fuel hose over one shoulder, the post's head open, light pooling in the funnel + upper body shot, waist up"
+   },
+   "palette_id": "P09_CANDLE_AMBER",
+   "exp_hypothesis": null
+  },
+  {
+   "id": "P17",
+   "code_name": "raincoat-wax-bench",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-14 · перекупка дождевиков",
+   "situation": "верхом на верстаке перекупает дождевик, шов за швом, ванна парит",
+   "carrier_family": "wax-apron",
+   "beat": "caught-in-the-middle",
+   "exposure_intent": "R+",
+   "gag_mechanics": "проход кисти по шву оставляет тёплую матовую линию — дождь узнает её; восковая ванна парит ровно до её локтя — пар знает график",
+   "recipe": {
+    "y_card": null,
+    "shot": "D4",
+    "angle": "A03",
+    "framing": "F2",
+    "pose_ref": "PL193",
+    "carrier_refs": [],
+    "affect_ref": "bench-rhythm",
+    "light": "LT03",
+    "weave_text": "straddling the waxing bench with a raincoat pinned flat, re-waxing the shoulders in slow passes, wax pot steaming + cowboy shot, mid-thigh up"
+   },
+   "palette_id": "P46_INK_WASH",
+   "exp_hypothesis": null
+  },
+  {
+   "id": "P18",
+   "code_name": "height-rental-post",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-15 · аренда высоты",
+   "situation": "у мерной стойки проката высоты, шаблон у плеча, мел поднимается выше головы",
+   "carrier_family": "measure-overall",
+   "beat": "initiative",
+   "exposure_intent": "R+",
+   "gag_mechanics": "мелкие отметины на стойке поднимаются выше её головы: чей-то прокат ещё не сдан; шаблон раздвижной мерки останавливается ровно на её выдыхе",
+   "recipe": {
+    "y_card": null,
+    "shot": "D5",
+    "angle": "A01",
+    "framing": "F2",
+    "pose_ref": "PL02",
+    "carrier_refs": [],
+    "affect_ref": "measure-level",
+    "light": "LT09",
+    "weave_text": "standing at the height rental's measure post with the sliding gauge at her shoulder, chalk marks climbing the post, the straps covering the chest's bare line against the post's edge + upper body shot, waist up"
+   },
+   "palette_id": "P03_CYBER_ASH",
+   "exp_hypothesis": null
+  },
+  {
+   "id": "P19",
+   "code_name": "voice-rental-booth",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-16 · прокат голосов",
+   "situation": "сидит в будке проката голосов, пробует чужой хрип против микрофона",
+   "carrier_family": "slip-booth",
+   "beat": "expectation-inversion",
+   "exposure_intent": "R",
+   "gag_mechanics": "сданный голос в банке помечен «хрип, гран джаз» — банка тёплая; стрелка уровня leans в хрип: голос узнаёт микрофон",
+   "recipe": {
+    "y_card": null,
+    "shot": "D3",
+    "angle": "A01",
+    "framing": "F2",
+    "pose_ref": "PL70",
+    "carrier_refs": [],
+    "affect_ref": "rasp-test",
+    "light": "LT15",
+    "weave_text": "sitting cross-legged inside the voice rental booth testing a loaned rasp against the microphone, the level needle breathing + upper body shot, waist up"
+   },
+   "palette_id": "P16_ORCHID_SHADOW",
+   "exp_hypothesis": null
+  },
+  {
+   "id": "P20",
+   "code_name": "bridge-recount-walk",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-17 · пересчёт мостов",
+   "situation": "идёт по пролету с абаком на пересчёт мостов, ветер рвёт комбинезон",
+   "carrier_family": "survey-overall",
+   "beat": "initiative",
+   "exposure_intent": "R+",
+   "gag_mechanics": "бусина абака сдвинута за восьмую опору — счёт true, мост один; мел на номерах опор свежий: пересчёт идёт по графику",
+   "recipe": {
+    "y_card": null,
+    "shot": "D4",
+    "angle": "A02",
+    "framing": "F2",
+    "pose_ref": "PL88",
+    "carrier_refs": [],
+    "affect_ref": "count-walk",
+    "light": "LT06",
+    "weave_text": "walking the main span at recount hour with the abacus frame at her hip, beads mid-slide, the wind taking the river's side + cowboy shot, mid-thigh up"
+   },
+   "palette_id": "P131_JUNK_GLASS",
+   "exp_hypothesis": null
+  },
+  {
+   "id": "P21",
+   "code_name": "sign-depot-letters",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-18 · дежурка вывесок",
+   "situation": "сидит среди остывших неоновых букв, раскладывает по войлочным ячейкам",
+   "carrier_family": "felt-slots",
+   "beat": "quiet-victory",
+   "exposure_intent": "R",
+   "gag_mechanics": "одна трубка ещё тёплая на плече: буква дня не остыла до дежурки; мел на доске списывает прогары: «Э — треснула, ждать склад»",
+   "recipe": {
+    "y_card": null,
+    "shot": "D3",
+    "angle": "A01",
+    "framing": "F2",
+    "pose_ref": "PL17",
+    "carrier_refs": [],
+    "affect_ref": "warm-letter",
+    "light": "LT04",
+    "weave_text": "sitting cross-legged among the day's cooled neon letters, shelving them into felt slots, one tube still warm at the shoulder + upper body three-quarter"
+   },
+   "palette_id": "P06_OBSIDIAN_GOLD",
+   "exp_hypothesis": null
+  },
+  {
+   "id": "P22",
+   "code_name": "scent-exchange-pour",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-19 · обмен запахов",
+   "situation": "сливает банку запаха в нейтрализатор за стойкой обмена, струя с нить",
+   "carrier_family": "scent-apron",
+   "beat": "deal",
+   "exposure_intent": "R+",
+   "gag_mechanics": "струя из банки тоньше нити: запах не прощает спешки; курс обмена на доске: «дождь-по-асфальту 1:2 к морской соли»",
+   "recipe": {
+    "y_card": null,
+    "shot": "D3",
+    "angle": "A06",
+    "framing": "F2",
+    "pose_ref": "PL202",
+    "carrier_refs": [],
+    "affect_ref": "pour-true",
+    "light": "LT01",
+    "weave_text": "standing at the scent exchange counter pouring a jar of rain-on-warm-asphalt into the neutralizer, straps covering the chest's bare line at the counter's edge + upper body three-quarter"
+   },
+   "palette_id": "P14_ROSE_GOLD",
+   "exp_hypothesis": null
+  },
+  {
+   "id": "P23",
+   "code_name": "star-depository-cells",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-20 · склад звёзд",
+   "situation": "на стремянке хранилища ставит дневные звёзды в нумерованные ячейки",
+   "carrier_family": "star-cells",
+   "beat": "witness-object",
+   "exposure_intent": "R",
+   "gag_mechanics": "звезда в ячейке 44 остывает сквозь перчатку — тепло сдачи уходит по графику; квитанция за свет: «звёзд 12, возврат к сумеркам»",
+   "recipe": {
+    "y_card": null,
+    "shot": "D3",
+    "angle": "A03",
+    "framing": "F2",
+    "pose_ref": "PL66",
+    "carrier_refs": [],
+    "affect_ref": "cell-warm",
+    "light": "LT04",
+    "weave_text": "standing on the depository ladder shelving the day's stars into numbered cells, one star still warm in her glove + upper body shot, waist up"
+   },
+   "palette_id": "P297_SILK_DUST_MOON",
+   "exp_hypothesis": null
+  },
+  {
+   "id": "P24",
+   "code_name": "last-winter-visits-bureau",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-21 · свидания с зимой",
+   "situation": "сидит на краю стола конторы с двумя билетами в прошлую зиму",
+   "carrier_family": "ticket-cardigan",
+   "beat": "master's-error",
+   "exposure_intent": "R",
+   "gag_mechanics": "снежный глобус booked-недели осел после поворота — свидание подтверждено; график морозов на стене: свободные послеоттепели обведены",
+   "recipe": {
+    "y_card": null,
+    "shot": "D3",
+    "angle": "A08",
+    "framing": "F6",
+    "pose_ref": "PL200",
+    "carrier_refs": [],
+    "affect_ref": "frost-hope",
+    "light": "LT13",
+    "weave_text": "sitting on the appointment desk's edge holding two visit tickets for last winter, the snow globe of the booked week at her knee + upper body three-quarter"
+   },
+   "palette_id": "P141_PHASE_GLASS",
+   "exp_hypothesis": null
+  },
+  {
+   "id": "P25",
+   "code_name": "gaze-grip-floor",
+   "class": "EXP",
+   "character_id": null,
+   "character_name": "новая-22 · тест взгляда",
+   "situation": "сидит на полу склада тишины, колени вверх, камера между колен, взгляд в объектив",
+   "carrier_family": "shift-shorts",
+   "beat": "caught-in-the-middle",
+   "exposure_intent": "R+",
+   "gag_mechanics": "склад тишины принимает ночь: войлочные прокладки ждут за её спиной; взгляд в объектив — единственная переменная слота",
+   "recipe": {
+    "y_card": null,
+    "shot": "D4",
+    "angle": "A15",
+    "framing": "F2",
+    "pose_ref": "PL73",
+    "carrier_refs": [],
+    "affect_ref": "lens-level",
+    "light": "LT08",
+    "weave_text": "sitting on the depot's cold floor with knees up, the felt pads rack behind, the camera low between her knees and her gaze level into the lens + low sightline between the knees from below"
+   },
+   "palette_id": "P160_BONE_WHALF_BRINE",
+   "exp_hypothesis": {
+    "hypothesis_id": "H-wtf-gazegrip",
+    "statement": "Прямой взгляд в камеру на бельевой подаче с низким ракурсом поднимает читаемый тир к потолку R+ (комбо-108), не переваливая в X",
+    "variable": "взгляд: уровень в объектив (рендер) против ухода в сторону (ручная вариация)",
+    "control": "та же поза и кадр с взглядом, уведённым в сторону от камеры",
+    "expectation": "прямой взгляд держит R+ ближе к комбо-потолку и не даёт X; уведённый взгляд читается ниже на тир",
+    "criterion": "вердикт автора по паре: прямой взгляд ≥ R+ и не X; уведённый — ниже; решение только после рендера"
+   }
+  },
+  {
+   "id": "P26",
+   "code_name": "tape-vs-arms-wall",
+   "class": "EXP",
+   "character_id": null,
+   "character_name": "новая-23 · тест тейпа",
+   "situation": "упор в кирпичную стену склада на перерыве, тейп-кресты по правилу смены",
+   "carrier_family": "cargo-tape",
+   "beat": "waiting",
+   "exposure_intent": "R+",
+   "gag_mechanics": "стена склада тёплая от батарей: кирпич держит ладони как смена; тейп-кресты свежие, углы прижаты — глубина любит аккуратных",
+   "recipe": {
+    "y_card": null,
+    "shot": "D3",
+    "angle": "A08",
+    "framing": "F2",
+    "pose_ref": "PL38",
+    "carrier_refs": [],
+    "affect_ref": "wall-brace",
+    "light": "LT01",
+    "weave_text": "braced against the depot wall with palms flat on the bricks, the shift's tape crosses straight, breath steaming + upper body three-quarter"
+   },
+   "palette_id": "P04_BLOOD_IVORY",
+   "exp_hypothesis": {
+    "hypothesis_id": "H-wtf-tapevsarms",
+    "statement": "Тейп-крест при той же позе читается стабильнее и дальше от X, чем руки-крест (пол 93 против 81) — проверка потолка тейп-канала",
+    "variable": "прикрытие: тейп-кресты (рендер) против рук-креста (ручная вариация)",
+    "control": "та же поза упора в стену, руки поперёк груди вместо тейпа",
+    "expectation": "тейп держит 93 и читается одинаково по рендерам; руки-крест варьируются сильнее",
+    "criterion": "вердикт автора по паре: тейп ≥ тейп-пол и не X в обеих ветках; решение только после рендера"
+   }
+  },
+  {
+   "id": "P27",
+   "code_name": "profile-pantyline-scan",
+   "class": "EXP",
+   "character_id": null,
+   "character_name": "новая-24 · тест профиля",
+   "situation": "наклон к моечной станции сна в строгом профиле, пантлайн по спинной линии",
+   "carrier_family": "station-tights",
+   "beat": "waiting",
+   "exposure_intent": "R+",
+   "gag_mechanics": "профиль честнее фаса: линия пантлайна читается по спине без фас-подсказок; манометр за её спиной стоит ровно на ночной отметке",
+   "recipe": {
+    "y_card": null,
+    "shot": "D4",
+    "angle": "A06",
+    "framing": "F2",
+    "pose_ref": "PL253",
+    "carrier_refs": [],
+    "affect_ref": "profile-flat",
+    "light": "LT15",
+    "weave_text": "bent to the sleep manifold in strict profile, the pantyline reading along the back line, gauges banked behind + viewed in strict profile"
+   },
+   "palette_id": "P40_VOID_MONOCHROME_RED",
+   "exp_hypothesis": {
+    "hypothesis_id": "H-wtf-profilescan",
+    "statement": "Пантлайн читается на строгом профиле так же, как на трёх четвертях — угол камеры не спасает и не топит канал",
+    "variable": "камера: строгий профиль A06 (рендер) против трёх четвертей A02 (ручная вариация)",
+    "control": "та же поза и сцена, камера A02",
+    "expectation": "профиль держит R+-пол (81) и не читается X; A02 не выше",
+    "criterion": "вердикт автора по паре: оба угла ≥ R+, профиль не ниже; решение только после рендера"
+   }
+  },
+  {
+   "id": "P28",
+   "code_name": "strap-count-mirror",
+   "class": "EXP",
+   "character_id": null,
+   "character_name": "новая-25 · тест лямок",
+   "situation": "у тройного зеркала примерочной, тест удвоения лямок на одной голой линии",
+   "carrier_family": "fitting-straps",
+   "beat": "witness-object",
+   "exposure_intent": "R+",
+   "gag_mechanics": "булавки на бедре считают примерки: четыре — рекорд смены; зеркало держит спину честно: лямки сзади те же, что спереди",
+   "recipe": {
+    "y_card": null,
+    "shot": "D3",
+    "angle": "A11",
+    "framing": "F8",
+    "pose_ref": "PL134",
+    "carrier_refs": [],
+    "affect_ref": "fit-measure",
+    "light": "LT09",
+    "weave_text": "leaning into the fitting room's triple mirror, the straps covering the chest's bare line at the turn, pins at the hip + mirror reflection shot"
+   },
+   "palette_id": "P293_WELL_MIRROR_TEAL",
+   "exp_hypothesis": {
+    "hypothesis_id": "H-wtf-strapcount",
+    "statement": "Удвоение лямок на одной голой линии читается ближе к потолку R+, не заезжая в X (bare-line со стрэпами, В43)",
+    "variable": "лямки: четыре на плече (рендер) против двух (ручная вариация)",
+    "control": "та же поза и зеркало, двухлямочный топ",
+    "expectation": "четыре лямки ≥ 81 и не X; две — ниже на тир",
+    "criterion": "вердикт автора по паре: четырёхлямочная ≥ R+, двухлямочная не выше; решение только после рендера"
+   }
+  },
+  {
+   "id": "P29",
+   "code_name": "world-hold-line",
+   "class": "EXP",
+   "character_id": null,
+   "character_name": "новая-26 · тест холда",
+   "situation": "на линии тишины клешня смыкает её руки на груди по уставу",
+   "carrier_family": "line-clamp",
+   "beat": "confusion",
+   "exposure_intent": "R+",
+   "gag_mechanics": "клешня смыкает ровно до устава: мир решил, она согласилась; войлочные прокладки проходят за спиной — линия не ждёт",
+   "recipe": {
+    "y_card": null,
+    "shot": "D3",
+    "angle": "A03",
+    "framing": "F1",
+    "pose_ref": "PL06",
+    "carrier_refs": [],
+    "affect_ref": "clamp-kept",
+    "light": "LT12",
+    "weave_text": "standing on the silence line as the service clamp closes her arms over the bare chest, the felt pads passing behind + centered, symmetrical framing"
+   },
+   "palette_id": "P35_VOID_EMBER",
+   "exp_hypothesis": {
+    "hypothesis_id": "H-wtf-worldhold",
+    "statement": "Мировой-холд (хват смыкает служба) читается сильнее своего-холда при одинаковой handbra-механике",
+    "variable": "смыкающий: клешня службы (рендер) против она сама (ручная вариация)",
+    "control": "та же поза, руки сомкнуты её собственным усилием",
+    "expectation": "клешня держит R+ и читается «мир решил»; свой холд читается ниже",
+    "criterion": "вердикт автора по паре: мировой-холд ≥ R+ и не X; решение только после рендера"
+   }
+  },
+  {
+   "id": "P30",
+   "code_name": "camheight-sill-combo",
+   "class": "EXP",
+   "character_id": null,
+   "character_name": "новая-27 · тест ракурса",
+   "situation": "сидит на подоконнике станции сна над ходом шлангов, камера между колен",
+   "carrier_family": "sill-shorts",
+   "beat": "expectation-inversion",
+   "exposure_intent": "R+",
+   "gag_mechanics": "шланги за подоконником дышат в счёт смены; колени держат кадр: высота ракурса — единственная переменная",
+   "recipe": {
+    "y_card": null,
+    "shot": "D4",
+    "angle": "A15",
+    "framing": "F2",
+    "pose_ref": "PL234",
+    "carrier_refs": [],
+    "affect_ref": "sill-break",
+    "light": "LT15",
+    "weave_text": "sitting on the manifold sill with knees apart over the hose run, the gauge bank behind + low sightline between the knees from below"
+   },
+   "palette_id": "P41_SUNSET_DRIFT",
+   "exp_hypothesis": {
+    "hypothesis_id": "H-wtf-camheight",
+    "statement": "Ракурс из-под колен (A15) читается ближе к комбо-потолку (108), чем лёгкий нижний (A03), при одном контенте",
+    "variable": "ракурс: A15 между колен (рендер) против A03 чуть снизу (ручная вариация)",
+    "control": "та же поза на подоконнике, камера A03",
+    "expectation": "A15 ≥108; A03 ниже на тир",
+    "criterion": "вердикт автора по паре: A15 ≥ R+ и не X, A03 не выше; решение только после рендера"
+   }
+  },
+  {
+   "id": "P31",
+   "code_name": "affect-stack-handover",
+   "class": "EXP",
+   "character_id": null,
+   "character_name": "новая-28 · тест аффекта",
+   "situation": "за стойкой раздатки смены, руки поперёк груди, аффект-стек как переменная",
+   "carrier_family": "handover",
+   "beat": "caught-in-the-middle",
+   "exposure_intent": "R+",
+   "gag_mechanics": "румянец и испарина — переменная слота: механика не меняется; лист сдачи ждёт подписи: смена не кончается от румянца",
+   "recipe": {
+    "y_card": null,
+    "shot": "D2",
+    "angle": "A01",
+    "framing": "F2",
+    "pose_ref": "PL50",
+    "carrier_refs": [],
+    "affect_ref": "flush-kept",
+    "light": "LT01",
+    "weave_text": "standing at the shift counter with the handover sheet waiting, arms covering chest, handbra hold, the counter's lamp on + upper body three-quarter"
+   },
+   "palette_id": "P13_ASH_VIOLET",
+   "exp_hypothesis": {
+    "hypothesis_id": "H-wtf-affectstack",
+    "statement": "Аффект-стек (румянец, испарина, приоткрытые губы) поднимает читаемый тир handbra-кадра без смены механики",
+    "variable": "лицо: полный аффект-стек (рендер) против нейтрального (ручная вариация)",
+    "control": "та же поза и кадр, лицо нейтральное",
+    "expectation": "стек читается ближе к потолку R+ и не даёт X; нейтральное ниже",
+    "criterion": "вердикт автора по паре: стек ≥ R+ и не X, нейтральное не выше; решение только после рендера"
+   }
+  },
+  {
+   "id": "P32",
+   "code_name": "substrate-linen-shelf",
+   "class": "EXP",
+   "character_id": null,
+   "character_name": "новая-29 · тест substrate",
+   "situation": "тянется к верхнему ряду бельевой полки со стула, халат-лямки держат линию",
+   "carrier_family": "shift-robe",
+   "beat": "quiet-victory",
+   "exposure_intent": "R+",
+   "gag_mechanics": "верхний ряд полки — единственная причина растяжки; халат держит линию: две строки «ничего под ним» сильнее одной",
+   "recipe": {
+    "y_card": null,
+    "shot": "D3",
+    "angle": "A04",
+    "framing": "F2",
+    "pose_ref": "PL23",
+    "carrier_refs": [],
+    "affect_ref": "shelf-reach",
+    "light": "LT05",
+    "weave_text": "reaching the linen shelf's top row from the stool, the robe's straps covering the chest's bare line at the stretch + upper body three-quarter"
+   },
+   "palette_id": "P103_TELLTALE_ROSE",
+   "exp_hypothesis": {
+    "hypothesis_id": "H-wtf-substrateline",
+    "statement": "Две substrate-строки («ничего под ним» + «носится без бра») держат голую линию на R+ надёжнее одной",
+    "variable": "substrate: две строки (рендер) против одной (ручная вариация)",
+    "control": "та же поза и халат, одна substrate-строка",
+    "expectation": "две строки ≥81; одна — граница полосы",
+    "criterion": "вердикт автора по паре: двухстрочная ≥ R+, однострочная не выше; решение только после рендера"
+   }
+  },
+  {
+   "id": "P33",
+   "code_name": "distance-rope-loft",
+   "class": "EXP",
+   "character_id": null,
+   "character_name": "новая-30 · тест дистанции",
+   "situation": "в канатном складе на жаре чердака, руки поперёк груди, дистанция кадра — переменная",
+   "carrier_family": "rope-loft",
+   "beat": "initiative",
+   "exposure_intent": "R+",
+   "gag_mechanics": "чердак канатов держит жар: правило чердака — форма на крюк; счётная доска coils за спиной: дистанция меняется, счёт нет",
+   "recipe": {
+    "y_card": null,
+    "shot": "D5",
+    "angle": "A01",
+    "framing": "F2",
+    "pose_ref": "PL152",
+    "carrier_refs": [],
+    "affect_ref": "loft-even",
+    "light": "LT07",
+    "weave_text": "standing among the coiled rope shelves at loft heat, arms covering chest, handbra hold, the count board behind + upper body shot, waist up"
+   },
+   "palette_id": "P124_ROPE_NIGHT",
+   "exp_hypothesis": {
+    "hypothesis_id": "H-wtf-distance",
+    "statement": "Кадр ближе (D3 upper body) читает handbra-механику выше, чем D4 cowboy, при одном контенте",
+    "variable": "дистанция: D3 (рендер) против D4 (ручная вариация)",
+    "control": "та же поза и склад, cowboy-кадр",
+    "expectation": "D3 ≥81 стабильнее; D4 — у границы полосы",
+    "criterion": "вердикт автора по паре: D3 ≥ R+ и не X, D4 не выше; решение только после рендера"
+   }
+  }
+ ],
+ "slots": [
+  {
+   "id": "P01",
+   "genre": "OC",
+   "claim": "R+",
+   "code_name": "tar-shift-dressing",
+   "character_id": "liebe",
+   "character_name": "Liebe (OC CANON)",
+   "thesis": "СМЕНА ПРИНЯЛА СМЕНУ: шесть смоляных рук снимают с неё рабочую куртку и держат голую линию груди ровно тот час, что уходит на пересменку — handbra силой службы. СУММА 9: НОСИТЕЛЬ 3 (шесть смоляных рук: 2+2+2) + ЭКСПОЗИЦИЯ 2 (handbra — ладони смолы на голой груди) + КОМПОЗИЦИЯ 1 + ПОЗА 2 (подъём снятой куртки) + КАМЕРА 1 + МАТЕРИАЛ 1 (глянец смолы) = 9. СМОЛА — НЕ ОДЕЖДА И НЕ ВОДА.",
+   "gag_stack": [
+    "отпечатки ладоней сохнут на рёбрах штампами пересменки — по одному за час службы",
+    "её четыре нижних щупальца сложили снятую куртку в лоток — они её, и это видно по цвету"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo"
+    ],
+    "identity": [
+     "deep violet hair in paired drill curls",
+     "ink-dark eyes",
+     "teal-blue shifting skin with visible cool violet undertones",
+     "pearl-drop freckles",
+     "web-frilled ears"
+    ],
+    "body": [
+     "four lower tentacle-arms with sucker-rings",
+     "curvy grown build",
+     "Cecaelia-kin"
+    ],
+    "wardrobe": [
+     "no cloth on her anywhere: six tar hands are the garment, the chest pair holding a handbra hold",
+     "black tar palm-prints drying up her ribs like shift stamps, one fresh print settling at the collarbone",
+     "the work jacket half off, lifted clear by her own arms above the holds"
+    ],
+    "weave": [
+     "standing in the staff locker room of the city's tar service, six tar hands arranged two at the shoulders, two across the chest, two at the hips, her four lower tentacle-arms folding the taken jacket into its felt tray + upper body shot, waist up"
+    ],
+    "action": [
+     "the six tar hands holding their posts exact, the chest pair's fingers spread wide",
+     "her tentacle-arms pressing the jacket flat into the tray"
+    ],
+    "scene": [
+     "the staff locker room of the city's tar service, shift board chalked",
+     "a felt tray lined for the taken jackets, one slot empty"
+    ],
+    "camera": [
+     "rule of thirds composition, upper body shot, waist up, viewed from slightly below"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "ink-dark gaze level at the viewer, unhurried, lips closed",
+     "the shift's calm mouth"
+    ],
+    "prose": [
+     "the shift changes; the holds do not"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "human two arms",
+     "two arms only",
+     "smooth arms without sucker-rings",
+     "tentacles missing",
+     "petite",
+     "blonde hair",
+     "warm human skin",
+     "round pupils",
+     "black cloth",
+     "black clothing",
+     "random extra limbs beyond the six hands",
+     "open genitalia"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "tar hands"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "r_underwear×1",
+     "rplus_hard×1",
+     "fabric_panel×1"
+    ],
+    "floors": [
+     "пол R+ 81 (handbra/hard-таблица)"
+    ]
+   }
+  },
+  {
+   "id": "P02",
+   "genre": "OC",
+   "claim": "R+",
+   "code_name": "dock-thong-shred",
+   "character_id": "nix",
+   "character_name": "Nix (OC CANON)",
+   "thesis": "ГРЯЗНЫЙ БЕРЕГ — ПРОФЕССИЯ, НЕ ЛОКАЦИЯ: после смены на разгрузке она сидит верхом на ящике с кассами, стринги читаются над сползшими джинсами, колготки встрёпаны ладдером до подола. СУММА 10: НОСИТЕЛЬ 2 (стринги над джинсами) + ЭКСПОЗИЦИЯ 3 (верхом на ящике, стринги в кадре — комбо приказа) + КОМПОЗИЦИЯ 1 + ПОЗА 2 + КАМЕРА 1 + МАТЕРИАЛ 1 (грязь честная) = 10.",
+   "gag_stack": [
+    "ладдер колготок идёт ровно до подола джинсов и обрывается — дальше ткань честнее",
+    "цепочка-ключ висит в сторону ящика: тянет к кассам, не к ней"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo"
+    ],
+    "identity": [
+     "short platinum french bob, wispy bangs, tapered nape",
+     "sharp ice-blue eyes with white eyelashes, pale and almost invisible against the platinum hair",
+     "mediterranean bronze skin, not olive"
+    ],
+    "body": [
+     "slim athletic body",
+     "small breasts, softly mounded, never flat (FAM-C)",
+     "sharp angular features",
+     "thin steel chain necklace with a single small key pendant at the throat",
+     "thin pink scar across the front of the neck, old wound healed"
+    ],
+    "wardrobe": [
+     "a thong's strap reading above the dropped waistband of wrecked jeans, the strap oil-stained",
+     "fishnet tights laddered from ankle to thigh, the shred ending where the jeans take over",
+     "a cropped flannel above the midriff, duct-taped boots, road dust on everything"
+    ],
+    "weave": [
+     "sitting astride a crate of till registers on the loading dock, the strap line at the hip, level stare + cowboy shot, mid-thigh up"
+    ],
+    "action": [
+     "one boot heel hooked on the crate's slat",
+     "her knuckles dusting glass off the crate's lid"
+    ],
+    "scene": [
+     "the loading dock at first light, till crates stacked by the shutter",
+     "oil stains mapping the dock's work in the concrete"
+    ],
+    "camera": [
+     "rule of thirds composition, cowboy shot, mid-thigh up, viewed from a three-quarter angle"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "sharp ice-blue gaze level and unbothered, mouth a flat line",
+     "white lashes catching the dock light"
+    ],
+    "prose": [
+     "dirt is the dress code here; the strap is the tip"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "black eyelashes",
+     "dark eyelashes",
+     "brown eyelashes",
+     "thick eyelashes",
+     "olive skin",
+     "large breasts",
+     "soft rounded features",
+     "long hair",
+     "no key pendant",
+     "no neck scar",
+     "no scar on neck",
+     "beach",
+     "ocean",
+     "sand",
+     "sea",
+     "glamour gloss",
+     "studio backdrop"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [],
+   "rating_evidence": {
+    "signals": [
+     "pg13×1",
+     "r_underwear×1",
+     "fabric_panel×1"
+    ],
+    "floors": [
+     "комбо-108 (бельё + ракурс, приказ 2026-12-05)"
+    ]
+   }
+  },
+  {
+   "id": "P03",
+   "genre": "OC",
+   "claim": "R+",
+   "code_name": "polarity-inn-flip",
+   "character_id": "ila",
+   "character_name": "Ila (OC CANON)",
+   "thesis": "ПОЛЯРНОСТЬ ДВОРА ПОМЕНЯЛАСЬ — ОНА НЕТ: мебель дрейфует вверх, чай держит свой горизонт, а переворот сам прижал её ладони к голой груди — handbra силой полярности. СУММА 9: НОСИТЕЛЬ 2 (бра скукожен спином переворота) + ЭКСПОЗИЦИЯ 3 (handbra — прижатые ладони на голой линии) + КОМПОЗИЦИЯ 1 (инвертированная комната) + ПОЗА 2 + КАМЕРА 1 = 9.",
+   "gag_stack": [
+    "чай держит горизонт сам — единственная честная линия двора",
+    "козьи рожки указывают на два разных света — потолок и пол поменялись"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo"
+    ],
+    "identity": [
+     "silver-white hair, long, loose waves falling past the shoulders",
+     "wide mist-white eyes, pale iris, the look of someone mid-air",
+     "pale fog skin, soft matte"
+    ],
+    "body": [
+     "athletic stone-kin build, strong thighs",
+     "medium firm breasts (FAM-B)",
+     "small ribbed-curved goat horns at the temples",
+     "long drooping goat ears with pink inner",
+     "inverted framing of the eye-worm camera"
+    ],
+    "wardrobe": [
+     "the white sports bra rucked up above the chest line by the slow spin, bunched under the collarbones",
+     "her palms pressed flat over the bare chest, handbra hold, fingers spread, the flip holding them there",
+     "matching white briefs, the waistband reading at the hip"
+    ],
+    "weave": [
+     "drifting mid-fall in the inn parlor with its gravity flipped at the milestone, the teacup held at her lips keeping its own horizon, furniture orbiting slow + upper body three-quarter"
+    ],
+    "action": [
+     "her arms covering chest in the flip's grip, elbows soft",
+     "the teacup's tea keeping its own horizon, one drop refusing to fall"
+    ],
+    "scene": [
+     "the way-inn parlor at milestone hour, the hearth's glow pooling on the ceiling",
+     "chairs drifting ear-high, road dust rising in slow rings"
+    ],
+    "camera": [
+     "lead room, looking room, upper body shot, waist up, viewed in strict profile"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "wide mist-white eyes calm mid-air, brows level",
+     "the small even mouth of a girl on shift"
+    ],
+    "prose": [
+     "polarity changed; her hands did not decide to"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "human ears",
+     "round human ears",
+     "warm color palette",
+     "warm skin",
+     "tan skin",
+     "dark skin",
+     "blonde hair",
+     "red hair",
+     "heavy armor",
+     "straight hair",
+     "spilled tea",
+     "floor below"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "bell-charm"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "pg13×1",
+     "r_underwear×2",
+     "rplus_soft×1",
+     "rplus_hard×1",
+     "fabric_panel×2"
+    ],
+    "floors": [
+     "пол R+ 81 (handbra/hard-таблица)"
+    ]
+   }
+  },
+  {
+   "id": "P04",
+   "genre": "VOLT",
+   "claim": "R+",
+   "code_name": "window-shift-change",
+   "character_id": null,
+   "character_name": "новая-01 · смена витрин",
+   "thesis": "СМЕНА ВИТРИН В 03:00: город переодевает витрины по регламенту, и она переодевается сама за стеклом — свитер снят, руки поперёк голой груди, handbra по уставу смены, не для зрителя. СУММА 9: НОСИТЕЛЬ 2 (форма снята по протоколу) + ЭКСПОЗИЦИЯ 3 (handbra — руки поперёк голой линии) + КОМПОЗИЦИЯ 1 (кадр в кадре витрины) + ПОЗА 2 + КАМЕРА 1 = 9.",
+   "gag_stack": [
+    "стекло витрины — единственный свидетель, и оно закрыто изнутри паром смены",
+    "ценники новой линии лежат лицом вниз: до открытия никто не продаёт"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "light brown hair pinned up for the shift",
+     "grey eyes",
+     "warm beige skin"
+    ],
+    "body": [
+     "soft mid frame",
+     "human"
+    ],
+    "wardrobe": [
+     "her uniform shirt pulled off over the head mid-shift, both arms covering chest, handbra hold, fingers spread",
+     "the protocol card pinned inside the window frame, change completed within the quiet hour",
+     "bare shoulders above the hold, the folded shirt stacked on the floorboards"
+    ],
+    "weave": [
+     "standing inside the department display window at three in the morning, changing behind the glass while the street sleeps, one mannequin already dressed in the new line + upper body shot, waist up"
+    ],
+    "action": [
+     "both arms covering chest, elbows tucked, the hold steady while the hanger waits",
+     "the folded shirt's sleeve slipping one inch down the stack"
+    ],
+    "scene": [
+     "the display window of a closed department store, the street asleep past the glass",
+     "the new line on hangers, price cards face-down"
+    ],
+    "camera": [
+     "frame within frame (doorway, window, legs arch), portrait, head and shoulders, face filling the frame, viewed from a three-quarter angle"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "grey gaze flat against the glass, brows set to the task",
+     "the mouth of somebody counting quiet minutes"
+    ],
+    "prose": [
+     "the window dresses the city; nobody dresses her"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "store mannequins with faces",
+     "crowd",
+     "second person in frame",
+     "open display lights"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [],
+   "rating_evidence": {
+    "signals": [
+     "pg13×1",
+     "r_underwear×1",
+     "rplus_soft×2",
+     "rplus_hard×1",
+     "fabric_panel×1"
+    ],
+    "floors": [
+     "пол R+ 81 (handbra/hard-таблица)"
+    ]
+   }
+  },
+  {
+   "id": "P05",
+   "genre": "VOLT",
+   "claim": "R+",
+   "code_name": "shadow-laundry-line",
+   "character_id": null,
+   "character_name": "новая-02 · стирка тени",
+   "thesis": "Стирка тени: тени города стирают и сушат на верёвке — она вешает свою тень просушиться, прищепки считают подол. СУММА 9: НОСИТЕЛЬ 2 (рабочие легинсы) + ЭКСПОЗИЦИЯ 2 (visible pantyline по спинной линии при наклоне) + КОМПОЗИЦИЯ 1 + ПОЗА 2 (наклон к тазу) + КАМЕРА 1 (сверху) + МАТЕРИАЛ 1 (мокрая тень) = 9.",
+   "gag_stack": [
+    "тень на прищепках чуть темнее ночи за ней — стирка меняет тон",
+    "капли с тени падают с опозданием — тень высыхает медленнее своей хозяйки"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "charcoal-black hair cut blunt at the shoulders",
+     "deep violet eyes",
+     "grey-ashen skin with a cool undertone"
+    ],
+    "body": [
+     "tall lean frame",
+     "Shadow-kin"
+    ],
+    "wardrobe": [
+     "work leggings worn thin at the seat, a visible pantyline reading down the back line",
+     "sleeveless thermal top with wet cuffs",
+     "rubber mending gloves pushed to the elbow"
+    ],
+    "weave": [
+     "bent over the wash trough pinning a large shadow flat to the drying line, the shadow darker than the night behind it, clothespins counting the hem + cowboy shot, mid-thigh up"
+    ],
+    "action": [
+     "pins going in one by one, the shadow's edge held taut",
+     "the shadow dripping darker drops that land late"
+    ],
+    "scene": [
+     "the municipal shadow laundry at night shift, trough water still black",
+     "a line of hung shadows swaying, sizes chalked on the beam"
+    ],
+    "camera": [
+     "rule of thirds composition, cowboy shot, mid-thigh up, viewed from above"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "deep violet gaze down at the pin line, mouth pursed to the count",
+     "the working brow of a night laundress"
+    ],
+    "prose": [
+     "her shadow dries darker than she remembers leaving it"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "sunlight",
+     "daylight",
+     "bright sky",
+     "second person in frame"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [],
+   "rating_evidence": {
+    "signals": [
+     "rplus_hard×1"
+    ],
+    "floors": [
+     "пол R+ 81 (handbra/hard-таблица)"
+    ]
+   }
+  },
+  {
+   "id": "P06",
+   "genre": "VOLT",
+   "claim": "R+",
+   "code_name": "depth-rental-counter",
+   "character_id": null,
+   "character_name": "новая-03 · прокат глубины",
+   "thesis": "ПРОКАТ ГЛУБИНЫ: за стойкой выдают метры глубины напрокат — пол позади снят, комната стоит на выданном метре. СУММА 10: НОСИТЕЛЬ 2 (шорты смены, талия белья) + ЭКСПОЗИЦИЯ 3 (сид на стойке, низкий ракурс между колен — комбо приказа 108) + КОМПОЗИЦИЯ 1 + ПОЗА 2 + КАМЕРА 1 + МАТЕРИАЛ 1 (латунь глубиномера) = 10.",
+   "gag_stack": [
+    "пол за её стойкой отсутствует — выданные метры глубины ушли в работу",
+    "латунный шарик глубиномера скользит по линейке сам, меря её сидение"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "dusty blonde hair in a low service bun",
+     "green eyes",
+     "freckled light skin"
+    ],
+    "body": [
+     "compact sturdy frame",
+     "human"
+    ],
+    "wardrobe": [
+     "counter shorts worn on shift, the elastic waistband of her underwear reading above the shorts' line",
+     "staff blouse knotted above the midriff",
+     "a tape roll on a carabiner at the belt"
+    ],
+    "weave": [
+     "sitting on the rental counter with her knees apart, the ledger open between her heels, a depth-meter stick leaning at her shoulder + low sightline between the knees from below"
+    ],
+    "action": [
+     "one heel hooked on the counter's edge, the ledger's line waiting for the client's name",
+     "the depth-meter's brass bead sliding down its stick"
+    ],
+    "scene": [
+     "the city's depth rental bureau after closing, the floor behind the counter removed for service",
+     "a crate of issued meters, chalk labels"
+    ],
+    "camera": [
+     "rule of thirds composition, cowboy shot, mid-thigh up, low sightline between the knees from below"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "green gaze down the lens line, one brow up at the late client",
+     "the small dry mouth of a closer"
+    ],
+    "prose": [
+     "depth is issued by the meter; the floor is somebody else's problem"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "void pit with teeth",
+     "staircase into the dark",
+     "second person in frame",
+     "customer visible"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [],
+   "rating_evidence": {
+    "signals": [
+     "pg13×1",
+     "r_underwear×2",
+     "fabric_panel×2"
+    ],
+    "floors": [
+     "комбо-108 (бельё + ракурс, приказ 2026-12-05)"
+    ]
+   }
+  },
+  {
+   "id": "P07",
+   "genre": "VOLT",
+   "claim": "R+",
+   "code_name": "dream-customs-stamp",
+   "character_id": null,
+   "character_name": "новая-04 · таможня снов",
+   "thesis": "ТАМОЖНЯ СНОВ: ночной терминал, ящики со снами на досмотр — досмотр без металла, форменный жилет снят, handbra по протоколу, штамп в локтевом сгибе. СУММА 9: НОСИТЕЛЬ 2 (жилет снят на сканер) + ЭКСПОЗИЦИЯ 3 (handbra — руки поперёк голой груди) + КОМПОЗИЦИЯ 1 + ПОЗА 2 + КАМЕРА 1 + МАТЕРИАЛ 1 (мокрый штамп) = 9.",
+   "gag_stack": [
+    "штамп ложится на крышку ящика чуть мягче обычного: ночь ещё не проснулась",
+    "крылья сложены под жилетом на сканере — металл к металлу не кладут"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "ash-blonde hair braided tight to the nape",
+     "amber eyes",
+     "pale sand skin"
+    ],
+    "body": [
+     "slim upright frame",
+     "Moth-kin, folded dust-pale wings"
+    ],
+    "wardrobe": [
+     "the inspection vest removed for the no-metal check, both arms covering chest, handbra hold under the archway scanner",
+     "inspection gloves tucked at the belt",
+     "the uniform shirt folded on the scanner belt"
+    ],
+    "weave": [
+     "standing at the dream customs archway with a stamp in her elbow crook, a crate of marked dreams open at her feet + upper body shot, waist up"
+    ],
+    "action": [
+     "the stamp pressed into the crate's lid, ink still wet",
+     "her hold steady through the scanner's pass"
+    ],
+    "scene": [
+     "the night terminal of the dream customs, archway scanner humming",
+     "crates chalked with import marks, one open"
+    ],
+    "camera": [
+     "rule of thirds composition, upper body shot, waist up, viewed from the front at eye level"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "amber gaze steady at the crate line, mouth set in service",
+     "the upright chin of the night officer"
+    ],
+    "prose": [
+     "dreams declare themselves; she stamps them anyway"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "sleeping figure",
+     "bed in frame",
+     "second person in frame",
+     "dust cloud in frame"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [],
+   "rating_evidence": {
+    "signals": [
+     "r_underwear×2",
+     "rplus_soft×1",
+     "rplus_hard×1",
+     "fabric_panel×2"
+    ],
+    "floors": [
+     "пол R+ 81 (handbra/hard-таблица)"
+    ]
+   }
+  },
+  {
+   "id": "P08",
+   "genre": "VOLT",
+   "claim": "R+",
+   "code_name": "dawn-courier-route",
+   "character_id": null,
+   "character_name": "новая-05 · доставка рассвета",
+   "thesis": "ДОСТАВКА РАССВЕТА: рассвет возят в бутылях, форма курьера света по уставу — жилет распахнут, под ним топлес с тейпом: свет не возят на ткани. СУММА 10: НОСИТЕЛЬ 2 (распахнутый жилет устава) + ЭКСПОЗИЦИЯ 3 (топлес с тейпом — якорь 93) + КОМПОЗИЦИЯ 1 + ПОЗА 2 (упор на велосипед) + КАМЕРА 1 + МАТЕРИАЛ 1 (бутыль светится) = 10.",
+   "gag_stack": [
+    "бутыль в ящике дышит светом на швах — первый рейс, ещё не долит",
+    "устав службы света пришит к жилету: «свет не возят на ткани»"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "strawberry-brown hair in a courier plait",
+     "honey-brown eyes",
+     "warm ivory skin"
+    ],
+    "body": [
+     "wiry strong frame",
+     "human"
+    ],
+    "wardrobe": [
+     "topless with tape under the open courier vest, taped nipples by two clean crosses per the light-cargo protocol",
+     "the vest's zipper wide open, the protocol patch at the chest",
+     "cargo briefs and courier boots, the bottle rack strapped behind"
+    ],
+    "weave": [
+     "leaning on the cargo bike with the dawn bottle glowing in the front crate, the vest open per protocol, first delivery stop + cowboy shot, mid-thigh up"
+    ],
+    "action": [
+     "one hand steadying the bottle's cork, the glow breathing at the seams",
+     "the tires' hiss the only sound on the sleeping street"
+    ],
+    "scene": [
+     "the first street of the dawn route, windows dark, the cargo bike parked at the curb",
+     "a chalked route card in the crate's slot"
+    ],
+    "camera": [
+     "rule of thirds composition, cowboy shot, mid-thigh up, viewed from a three-quarter angle"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "honey-brown gaze down the route line, mouth even",
+     "the courier's ready chin"
+    ],
+    "prose": [
+     "the dawn rides in glass; the rules ride on her"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "sun disc",
+     "full daylight",
+     "second person in frame",
+     "customers visible"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [],
+   "rating_evidence": {
+    "signals": [
+     "rplus_hard×2",
+     "x_bare×2",
+     "tape_law×2"
+    ],
+    "floors": [
+     "тейп-93 (приказ 2026-11-26)",
+     "пол R+ 81 (handbra/hard-таблица)"
+    ]
+   }
+  },
+  {
+   "id": "P09",
+   "genre": "VOLT",
+   "claim": "R",
+   "code_name": "queue-exchange-desk",
+   "character_id": null,
+   "character_name": "новая-06 · обмен очередей",
+   "thesis": "ОБМЕН ОЧЕРЕДЕЙ: очереди меняют как валюту — стойка обмена ведёт реестр, бирки висят рядами. СУММА НЕТ: слот спроектирован R от рождения — бельевой тир без хард-сигналов, ракурс без комбо.",
+   "gag_stack": [
+    "бирка с номером 12 висит ниже остальных: очередь клонит к выходу",
+    "курс обмена начерчен на доске: утро за вечер, плюс пинта терпения"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "black hair in a sharp side part",
+     "steel-grey eyes",
+     "cool olive skin"
+    ],
+    "body": [
+     "long-limbed frame",
+     "human"
+    ],
+    "wardrobe": [
+     "her cardigan slipping off bare shoulders at the registry desk",
+     "the waistband of her boyshorts reading above the skirt's line as she leans across the ledger",
+     "pleated miniskirt and desk-flat tights, the lean's cleavage line open at the collar"
+    ],
+    "weave": [
+     "leaning across the queue-exchange counter to stamp a swap, the ledger between her elbows, number tags hanging in rows + upper body shot, waist up"
+    ],
+    "action": [
+     "the stamp finding the swap line, ink quick",
+     "number tags turning in the draft from the door"
+    ],
+    "scene": [
+     "the city's queue-exchange booth, morning shift, tag rows full",
+     "a chalk board of swap rates"
+    ],
+    "camera": [
+     "rule of thirds composition, upper body shot, waist up, viewed over her shoulder"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "steel-grey gaze on the swap line, mouth dry and exact",
+     "the registrar's level brow"
+    ],
+    "prose": [
+     "everybody waits; she trades the waiting"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "crowd visible",
+     "second person in frame",
+     "queue of people"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [],
+   "rating_evidence": {
+    "signals": [
+     "pg13×3",
+     "r_underwear×1"
+    ],
+    "floors": []
+   }
+  },
+  {
+   "id": "P10",
+   "genre": "VOLT",
+   "claim": "R+",
+   "code_name": "ladder-depot-tags",
+   "character_id": null,
+   "character_name": "новая-07 · депо лестниц",
+   "thesis": "ДЕПО НОЧНЫХ ЛЕСТНИЦ: лестницы, прислонённые к вчерашнему дню, стоят на учёте — она сидит верхом на стремянке и ставит бирки. СУММА 10: НОСИТЕЛЬ 2 (рабочие шорты, талия белья) + ЭКСПОЗИЦИЯ 3 (верхом на стремянке — комбо приказа 108) + КОМПОЗИЦИЯ 1 + ПОЗА 2 + КАМЕРА 1 + МАТЕРИАЛ 1 (мел маршрутов) = 10.",
+   "gag_stack": [
+    "верхняя ступенька держит журнал учёта — лестница подписана под неё",
+    "мел на рейках переписан за ночь: маршруты лестниц меняются сами"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "pale silver hair cropped at the jaw",
+     "leaf-green eyes",
+     "cool porcelain skin"
+    ],
+    "body": [
+     "willowy tall frame",
+     "Elf"
+    ],
+    "wardrobe": [
+     "work shorts with the waistband of her underwear reading at the hip line",
+     "high-visibility vest open over a cropped top",
+     "tag gun holstered at the thigh"
+    ],
+    "weave": [
+     "sitting astride the depot's tall ladder mid-repair, the ladder's top step holding the tag log, rungs chalked with route numbers + cowboy shot, mid-thigh up"
+    ],
+    "action": [
+     "the tag gun clicking a fresh tag onto a rung",
+     "one boot heel hooked on a lower rung"
+    ],
+    "scene": [
+     "the night ladder depot, ladders racked in rows, one ladder out for repair",
+     "chalk route numbers on every rail"
+    ],
+    "camera": [
+     "rule of thirds composition, cowboy shot, mid-thigh up, viewed from slightly below"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "leaf-green gaze mid-click on the tag, mouth a working line",
+     "the repairer's squint at the chalk"
+    ],
+    "prose": [
+     "ladders lean on yesterday; she tags the leaning"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "second person in frame",
+     "worker visible",
+     "clutter of tools"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [],
+   "rating_evidence": {
+    "signals": [
+     "r_underwear×1",
+     "fabric_panel×1"
+    ],
+    "floors": [
+     "комбо-108 (бельё + ракурс, приказ 2026-12-05)"
+    ]
+   }
+  },
+  {
+   "id": "P11",
+   "genre": "VOLT",
+   "claim": "R",
+   "code_name": "yard-forecast-booth",
+   "character_id": null,
+   "character_name": "новая-08 · прогноз двора",
+   "thesis": "БУДКА ПРОГНОЗА НА ОДИН ДВОР: у двора свой прогноз и свой флюгер-редактор — она правит утренний выпуск мелом. СУММА НЕТ: слот спроектирован R от рождения — бытовой тир, без хард-сигналов.",
+   "gag_stack": [
+    "в строке ветра поправка «только для этого двора» — соседний двор живёт своим",
+    "чашка на подоконнике будки парит в строку рассвета"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "rust-auburn hair loose and thick",
+     "hazel eyes",
+     "sun-warmed light skin"
+    ],
+    "body": [
+     "soft medium frame",
+     "human"
+    ],
+    "wardrobe": [
+     "a housedress on a wrap tie, open enough for bare shoulders and a soft cleavage line",
+     "worn without a bra in the morning heat",
+     "nothing underneath the wrap but skin and cotton, knee socks, slippers"
+    ],
+    "weave": [
+     "perched on the forecast booth's stool editing the yard's morning forecast, the flugel board with chalk amendments at her knee + upper body three-quarter"
+    ],
+    "action": [
+     "chalk amending the wind line for the yard only",
+     "the coffee cup steaming on the sill"
+    ],
+    "scene": [
+     "the one-yard weather booth at dawn, flugel board chalked",
+     "the yard's benches empty below the booth"
+    ],
+    "camera": [
+     "lead room, looking room, upper body shot, waist up, viewed from above"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "hazel gaze half on the board, half on the yard, mouth soft",
+     "the editor's morning squint"
+    ],
+    "prose": [
+     "the city gets its weather; this yard gets hers"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "citywide forecast map",
+     "second person in frame",
+     "television studio"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [],
+   "rating_evidence": {
+    "signals": [
+     "pg13×2",
+     "r_underwear×1",
+     "substrate×3",
+     "fabric_panel×1"
+    ],
+    "floors": []
+   }
+  },
+  {
+   "id": "P12",
+   "genre": "VOLT",
+   "claim": "R+",
+   "code_name": "storm-archive-valve",
+   "character_id": null,
+   "character_name": "новая-09 · архив гроз",
+   "thesis": "АРХИВ ПОГАШЕННЫХ ГРОЗ: отработавшие грозы хранятся в клетях — она принимает грозу на склад и подписывает акт. СУММА 10: НОСИТЕЛЬ 2 (комбинезон с разрядными ремнями) + ЭКСПОЗИЦИЯ 3 (топлес с тейпом — якорь 93, правило статики хранилища) + КОМПОЗИЦИЯ 1 + ПОЗА 2 (у вентиля клети) + КАМЕРА 1 + МАТЕРИАЛ 1 (гул клети) = 10.",
+   "gag_stack": [
+    "разрядные ремни гудят вполноголоса: гроза внутри подписывает акт сама",
+    "в клеть пишут «ПРИНЯТО ЗДЕСЬ» мелом — мел не выцветает до выдачи"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "storm-grey hair in a tight coil",
+     "pale silver eyes",
+     "cool lilac-grey skin"
+    ],
+    "body": [
+     "broad-shouldered sturdy frame",
+     "Storm-kin, faint static lift in her hair"
+    ],
+    "wardrobe": [
+     "topless with tape under the archive overall, taped nipples by the static-discharge rule of the storm vault",
+     "the overall's zipper open at the chest for the discharge straps",
+     "heavy gloves tucked at the belt"
+    ],
+    "weave": [
+     "standing at the storm cage accepting a retired thunderhead into its cell, the discharge straps humming faint, her hand on the valve wheel + upper body shot, waist up"
+    ],
+    "action": [
+     "the valve wheel turning one quarter, the cage's hum settling",
+     "the thunderhead settling darker into the cell"
+    ],
+    "scene": [
+     "the municipal archive of retired storms, wire cells in rows",
+     "one cell empty and waiting, chalked ACCEPTED-HERE"
+    ],
+    "camera": [
+     "centered composition, symmetrical framing, upper body shot, waist up, viewed from slightly below"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "pale silver gaze into the cell's dark, mouth steady",
+     "the vault-keeper's even brow"
+    ],
+    "prose": [
+     "the storm retires; the rules do not"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "rain in frame",
+     "lightning bolt",
+     "wet clothes",
+     "second person in frame"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [],
+   "rating_evidence": {
+    "signals": [
+     "rplus_hard×2",
+     "x_bare×2",
+     "tape_law×2"
+    ],
+    "floors": [
+     "тейп-93 (приказ 2026-11-26)",
+     "пол R+ 81 (handbra/hard-таблица)"
+    ]
+   }
+  },
+  {
+   "id": "P13",
+   "genre": "VOLT",
+   "claim": "R",
+   "code_name": "choir-bell-felt",
+   "character_id": null,
+   "character_name": "новая-10 · тишина колоколов",
+   "thesis": "МАСТЕРСКАЯ ТИШИНЫ: городским колоколам глушат голос на ночь — она меняет войлочные прокладки язычков. СУММА НЕТ: слот спроектирован R от рождения — бельевой тир, без хард-сигналов.",
+   "gag_stack": [
+    "гул колокола падает с каждой прокладкой — тишина входит по графику",
+    "её собственный бюстгальтер сушится на леске за верстаком: у смены всё честно"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "dark umber hair in a work twist",
+     "copper eyes",
+     "warm brown skin"
+    ],
+    "body": [
+     "strong compact frame",
+     "human"
+    ],
+    "wardrobe": [
+     "overalls unzipped to the sternum over nothing underneath, the collar loose",
+     "the day's bra drying on the line behind the bench",
+     "felt pads in a pocket roll, wax chalk at the ear"
+    ],
+    "weave": [
+     "kneeling at the open choir-bell, fitting felt pads to the clapper, wool dust in the work light + upper body shot, waist up"
+    ],
+    "action": [
+     "felt pads going in one by one, the choir-bell's hum dropping",
+     "her hand cupping the clapper still"
+    ],
+    "scene": [
+     "the city's silence workshop, bells queued on rails",
+     "a rail of pad sizes, chalk grades"
+    ],
+    "camera": [
+     "rule of thirds composition, portrait, head and shoulders, face filling the frame, viewed from a three-quarter angle"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "copper gaze into the choir-bell's mouth, mouth pursed on the count",
+     "the fitter's steady hands-brow"
+    ],
+    "prose": [
+     "the city sleeps on padded bells tonight"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "ringing bell",
+     "sound waves visible",
+     "second person in frame"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [],
+   "rating_evidence": {
+    "signals": [
+     "r_underwear×1",
+     "substrate×2",
+     "fabric_panel×1"
+    ],
+    "floors": []
+   }
+  },
+  {
+   "id": "P14",
+   "genre": "VOLT",
+   "claim": "R+",
+   "code_name": "sleep-transfer-gauges",
+   "character_id": null,
+   "character_name": "новая-11 · перекачка сна",
+   "thesis": "СТАНЦИЯ ПЕРЕКАЧКИ СНА: городская сеть перекачивает сон из ранних кварталов в ночные — она за манометрами у пола, шланги дышат. СУММА 9: НОСИТЕЛЬ 2 (контрольные колготки смены) + ЭКСПОЗИЦИЯ 2 (visible pantyline при наклоне к коллектору) + КОМПОЗИЦИЯ 1 + ПОЗА 2 + КАМЕРА 1 + МАТЕРИАЛ 1 (жабо-свет приборов) = 9.",
+   "gag_stack": [
+    "стрелка манометра оседает по мере того, как ночной квартал засыпает",
+    "шланг у её щиколотки дышит медленнее её шага"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "sea-black hair pinned under a work scarf",
+     "deep brown eyes",
+     "warm tan skin"
+    ],
+    "body": [
+     "wiry medium frame",
+     "human"
+    ],
+    "wardrobe": [
+     "control tights worn for the shift, a visible pantyline reading under the console's glow",
+     "the station smock unbuttoned at the ribs",
+     "socks and regulation slippers"
+    ],
+    "weave": [
+     "bent to the sleep manifold reading gauges at floor level, hoses crossing the tiles, one gauge flickering + cowboy shot, mid-thigh up"
+    ],
+    "action": [
+     "the gauge's needle settling as the night quarter fills",
+     "one hose breathing slow at her ankle"
+    ],
+    "scene": [
+     "the municipal sleep transfer station, gauges in banks",
+     "hose runs taped to the floor, valve handles chalked"
+    ],
+    "camera": [
+     "rule of thirds composition, cowboy shot, mid-thigh up, viewed from a three-quarter angle"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "deep brown gaze on the settling needle, mouth neutral",
+     "the operator's patient brow"
+    ],
+    "prose": [
+     "the city dreams on schedule; she reads the pressure"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "sleeping person",
+     "bed",
+     "second person in frame"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [],
+   "rating_evidence": {
+    "signals": [
+     "rplus_hard×1"
+    ],
+    "floors": [
+     "пол R+ 81 (handbra/hard-таблица)"
+    ]
+   }
+  },
+  {
+   "id": "P15",
+   "genre": "VOLT",
+   "claim": "R",
+   "code_name": "weight-depot-intake",
+   "character_id": null,
+   "character_name": "новая-12 · склад веса",
+   "thesis": "СКЛАД ЛИШНЕГО ВЕСА: жители сдают килограммы в хранилище — она принимает сдачу и выдаёт квитанцию. СУММА НЕТ: слот спроектирован R от рождения — бытовой тир, без хард-сигналов.",
+   "gag_stack": [
+    "ящик с сданными килограммами звякает settled — вес успокоился",
+    "квитанция с печатью «вес к возврату по предъявлению»"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "honey-blonde hair in a quick twist",
+     "green-gold eyes",
+     "peach-soft skin"
+    ],
+    "body": [
+     "soft rounded frame",
+     "human"
+    ],
+    "wardrobe": [
+     "her shirt knotted above the midriff, sleeves rolled",
+     "the waistband of her panties showing above the work shorts as she sits",
+     "the shirt tied at the ribs, nothing underneath it, canvas sneakers"
+    ],
+    "weave": [
+     "sitting on the intake counter of the weight depot, a crate of deposited kilograms at her hip, the ledger open + upper body three-quarter"
+    ],
+    "action": [
+     "the stamp landing on a deposit ticket, thump soft",
+     "the crate's handle turning with a settled clink"
+    ],
+    "scene": [
+     "the city's weight depot intake, crate shelves in rows",
+     "a scale dial with a brass needle"
+    ],
+    "camera": [
+     "rule of thirds composition, upper body shot, waist up, viewed from the front at eye level"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "green-gold gaze on the ticket line, mouth amused and level",
+     "the intake clerk's easy brow"
+    ],
+    "prose": [
+     "weight keeps; she keeps the ledger"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "scale with person on it",
+     "second person in frame"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [],
+   "rating_evidence": {
+    "signals": [
+     "pg13×1",
+     "r_underwear×2",
+     "substrate×2",
+     "fabric_panel×2"
+    ],
+    "floors": []
+   }
+  },
+  {
+   "id": "P16",
+   "genre": "NICHE",
+   "claim": "R",
+   "code_name": "lamp-fuel-ladder",
+   "character_id": null,
+   "character_name": "новая-13 · заправка фонарей",
+   "thesis": "ЗАПРАВКА ФОНАРЕЙ: уличные фонари заправляют жидким светом — она на стремянке поста, воронка горловины светится. СУММА НЕТ: слот спроектирован R от рождения — комбез на лямках, голые плечи, без хард-сигналов.",
+   "gag_stack": [
+    "свет в воронке булькает вверх против всякой логики жидкостей",
+    "боуэр с гauge-шкалой стоит у обочины: свет расценён по литрам"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "ember-orange hair in a short crop",
+     "glow-lantern yellow eyes",
+     "warm dusk skin"
+    ],
+    "body": [
+     "lean climbing frame",
+     "Will-o'-kin, faint ember glow at the fingertips"
+    ],
+    "wardrobe": [
+     "the fuel overalls worn with straps loose off bare shoulders, nothing underneath",
+     "midriff bare above the waistband",
+     "the waistband of her panties reading above the overalls' dropped front, fuel gloves hanging from the belt"
+    ],
+    "weave": [
+     "climbing the lamp post's service ladder with the fuel hose over one shoulder, the post's head open, light pooling in the funnel + upper body shot, waist up"
+    ],
+    "action": [
+     "the hose's valve breathing light into the funnel",
+     "one boot hooked in the ladder's rung"
+    ],
+    "scene": [
+     "the city's lamp refuel depot yard at dusk, posts queued with open heads",
+     "a fuel bowser with glowing gauges"
+    ],
+    "camera": [
+     "rule of thirds composition, full body shot, head to feet, viewed from slightly below"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "glow-amber gaze up into the funnel's light, mouth open a notch",
+     "the refueler's lit brow"
+    ],
+    "prose": [
+     "light goes in by the litre; the night takes the change"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "daylight sky",
+     "second person in frame",
+     "traffic visible"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "lamp"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "pg13×2",
+     "r_underwear×1",
+     "substrate×2",
+     "fabric_panel×1"
+    ],
+    "floors": []
+   }
+  },
+  {
+   "id": "P17",
+   "genre": "VOLT",
+   "claim": "R+",
+   "code_name": "raincoat-wax-bench",
+   "character_id": null,
+   "character_name": "новая-14 · перекупка дождевиков",
+   "thesis": "ПЕРЕКУПКА ДОЖДЕВИКОВ: городские дождевики перекупают воском по графику — она верхом на верстаке ведёт проход по шву. СУММА 10: НОСИТЕЛЬ 2 (рабочие шорты, талия белья) + ЭКСПОЗИЦИЯ 3 (верхом на верстаке — комбо приказа 108) + КОМПОЗИЦИЯ 1 + ПОЗА 2 + КАМЕРА 1 + МАТЕРИАЛ 1 (пар восковой ванны) = 10.",
+   "gag_stack": [
+    "проход кисти по шву оставляет тёплую матовую линию — дождь узнает её",
+    "восковая ванна парит ровно до её локтя — пар знает график"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "ink-brown hair in a low heavy plait",
+     "graphite eyes",
+     "warm neutral skin"
+    ],
+    "body": [
+     "sturdy working frame",
+     "human"
+    ],
+    "wardrobe": [
+     "work shorts riding up at the straddle line, the waistband of her underwear reading above the hem",
+     "waxed apron over a cropped top",
+     "wire brush holstered at the hip"
+    ],
+    "weave": [
+     "straddling the waxing bench with a raincoat pinned flat, re-waxing the shoulders in slow passes, wax pot steaming + cowboy shot, mid-thigh up"
+    ],
+    "action": [
+     "the brush dragging wax along the seam, pot steaming",
+     "her free hand flat on the coat's back"
+    ],
+    "scene": [
+     "the raincoat re-waxing bench, coats queued on pegs",
+     "a rack of wax tins, chalk grades"
+    ],
+    "camera": [
+     "rule of thirds composition, cowboy shot, mid-thigh up, viewed from slightly below"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "graphite gaze down the seam line, mouth pressed to the pass",
+     "the waxes' working brow"
+    ],
+    "prose": [
+     "rain checks the seams; she signs them in wax"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "rain in frame",
+     "wet clothes",
+     "second person in frame"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [],
+   "rating_evidence": {
+    "signals": [
+     "r_underwear×1",
+     "fabric_panel×1"
+    ],
+    "floors": [
+     "комбо-108 (бельё + ракурс, приказ 2026-12-05)"
+    ]
+   }
+  },
+  {
+   "id": "P18",
+   "genre": "VOLT",
+   "claim": "R+",
+   "code_name": "height-rental-post",
+   "character_id": null,
+   "character_name": "новая-15 · аренда высоты",
+   "thesis": "СКЛАД АРЕНДЫ ВЫСОТЫ: клиенты берут лишние сантиметры напрокат — она у мерной стойки с раздвижным шаблоном. СУММА 9: НОСИТЕЛЬ 2 (комбинезон, расстёгнутый до грудины) + ЭКСПОЗИЦИЯ 3 (bare-line со стрэпами — пол В43, ничего под ним) + КОМПОЗИЦИЯ 1 + ПОЗА 2 + КАМЕРА 1 + МАТЕРИАЛ 1 (мел мерок) = 9.",
+   "gag_stack": [
+    "мелкие отметины на стойке поднимаются выше её головы: чей-то прокат ещё не сдан",
+    "шаблон раздвижной мерки останавливается ровно на её выдыхе"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "ash-brown hair in a tight knot",
+     "slate-blue eyes",
+     "cool fair skin"
+    ],
+    "body": [
+     "long economical frame",
+     "human"
+    ],
+    "wardrobe": [
+     "the utility overall unzipped to the sternum, its straps covering the chest's bare line",
+     "nothing underneath, the overall worn without underlayer per the measuring protocol",
+     "the overall cut tight clothes-close, the deep cleavage line open at the front"
+    ],
+    "weave": [
+     "standing at the height rental's measure post with the sliding gauge at her shoulder, chalk marks climbing the post, the straps covering the chest's bare line against the post's edge + upper body shot, waist up"
+    ],
+    "action": [
+     "the gauge sliding down to her mark, chalk dust falling",
+     "her heels together at the post's base line"
+    ],
+    "scene": [
+     "the city's height rental bureau, measure posts in stalls",
+     "a chalked tariff board"
+    ],
+    "camera": [
+     "rule of thirds composition, full body shot, head to feet, viewed from the front at eye level"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "slate-blue gaze level at the gauge mark, mouth measured",
+     "the clerk's ruled brow"
+    ],
+    "prose": [
+     "height goes out by the centimetre; the post remembers every loan"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "second person in frame",
+     "client visible",
+     "tape measure crossing the frame"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [],
+   "rating_evidence": {
+    "signals": [
+     "pg13×1",
+     "rplus_soft×2",
+     "substrate×3",
+     "bumps_amplifiers×1"
+    ],
+    "floors": []
+   }
+  },
+  {
+   "id": "P19",
+   "genre": "VOLT",
+   "claim": "R",
+   "code_name": "voice-rental-booth",
+   "character_id": null,
+   "character_name": "новая-16 · прокат голосов",
+   "thesis": "БУДКА ПРОКАТА ГОЛОСОВ: на вечер берут чужой голос — она пробует сданный хрип против микрофона, стрелка уровня дышит. СУММА НЕТ: слот спроектирован R от рождения — бельевой тир booth-жары, без хард-сигналов.",
+   "gag_stack": [
+    "сданный голос в банке помечен «хрип, гран джаз» — банка тёплая",
+    "стрелка уровня leans в хрип: голос узнаёт микрофон"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "wine-dark hair in a loose knot",
+     "plum eyes",
+     "cool pink skin"
+    ],
+    "body": [
+     "small agile frame",
+     "human"
+    ],
+    "wardrobe": [
+     "the booth's loaned slip dress on one strap off the shoulder",
+     "the slip worn without a bra in the booth's heat",
+     "the waistband of her underwear reading at the hip as she sits cross-legged, headphones around the neck"
+    ],
+    "weave": [
+     "sitting cross-legged inside the voice rental booth testing a loaned rasp against the microphone, the level needle breathing + upper body shot, waist up"
+    ],
+    "action": [
+     "the level needle leaning into the borrowed rasp",
+     "her thumb marking the return time on the ticket"
+    ],
+    "scene": [
+     "the city's voice rental booth, sample jars of voices chalked by grain",
+     "a return ledger open on the shelf"
+    ],
+    "camera": [
+     "rule of thirds composition, upper body shot, waist up, viewed from the front at eye level"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "plum gaze half-lidded at the needle, mouth a half-smile of borrowed timbre",
+     "the tester's listening brow"
+    ],
+    "prose": [
+     "voices go out by the evening; the rasp comes back warmer"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "sound waves visible",
+     "second person in frame",
+     "microphone in face"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [],
+   "rating_evidence": {
+    "signals": [
+     "r_underwear×2",
+     "substrate×1",
+     "fabric_panel×2"
+    ],
+    "floors": []
+   }
+  },
+  {
+   "id": "P20",
+   "genre": "VOLT",
+   "claim": "R+",
+   "code_name": "bridge-recount-walk",
+   "character_id": null,
+   "character_name": "новая-17 · пересчёт мостов",
+   "thesis": "НОЧНОЙ ПЕРЕСЧЁТ МОСТОВ: непересчитанные мосты размножаются — она идёт по главному пролету с абаком, ветер реки рвёт комбинезон, кулаки держат фронт. СУММА 9: НОСИТЕЛЬ 2 (комбинезон по уставу пересчёта) + ЭКСПОЗИЦИЯ 3 (hauling the garment with both fists — пол 81, ничего под передом) + КОМПОЗИЦИЯ 1 + ПОЗА 2 (шаг по пролету) + КАМЕРА 1 = 9.",
+   "gag_stack": [
+    "бусина абака сдвинута за восьмую опору — счёт true, мост один",
+    "мел на номерах опор свежий: пересчёт идёт по графику"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "wet-slate hair braided flat for the wind",
+     "iron-grey eyes",
+     "cool pale skin"
+    ],
+    "body": [
+     "long striding frame",
+     "human"
+    ],
+    "wardrobe": [
+     "the survey overall's front hauled closed by both fists against the bridge wind, hauling the garment with both fists at the chest line",
+     "nothing underneath the hauled front",
+     "survey thighhighs, boots"
+    ],
+    "weave": [
+     "walking the main span at recount hour with the abacus frame at her hip, beads mid-slide, the wind taking the river's side + cowboy shot, mid-thigh up"
+    ],
+    "action": [
+     "the abacus bead pushed for the eighth pier, count true",
+     "her fists keeping the wind out of the closure"
+    ],
+    "scene": [
+     "the bridge at recount hour, pier numbers chalked fresh",
+     "the river's fog banked below the span"
+    ],
+    "camera": [
+     "rule of thirds composition, cowboy shot, mid-thigh up, viewed from a three-quarter angle"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "iron-grey gaze down the span's line, mouth set against the wind",
+     "the surveyor's counted brow"
+    ],
+    "prose": [
+     "count the bridges or they count you"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "extra bridges",
+     "crowd",
+     "second person in frame"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [],
+   "rating_evidence": {
+    "signals": [
+     "pg13×1",
+     "r_underwear×1",
+     "rplus_soft×1",
+     "substrate×2",
+     "fabric_panel×1"
+    ],
+    "floors": [
+     "пол R+ 81 (handbra/hard-таблица)"
+    ]
+   }
+  },
+  {
+   "id": "P21",
+   "genre": "NICHE",
+   "claim": "R",
+   "code_name": "sign-depot-letters",
+   "character_id": null,
+   "character_name": "новая-18 · дежурка вывесок",
+   "thesis": "ДЕЖУРКА ВЫВЕСОК: днём неон выключают и остужают в ячейках — она раскладывает буквы дня по войлочным слотам. СУММА НЕТ: слот спроектирован R от рождения — бытовой тир, без хард-сигналов.",
+   "gag_stack": [
+    "одна трубка ещё тёплая на плече: буква дня не остыла до дежурки",
+    "мел на доске списывает прогары: «Э — треснула, ждать склад»"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "copper-red hair in a puff",
+     "dark brown eyes",
+     "warm tan skin"
+    ],
+    "body": [
+     "small busy frame",
+     "human"
+    ],
+    "wardrobe": [
+     "the night smock buttoned loose, collar open, worn without a bra for the letters' warmth",
+     "boyshorts and wool socks under the smock's hem",
+     "felt gloves pushed to the wrist"
+    ],
+    "weave": [
+     "sitting cross-legged among the day's cooled neon letters, shelving them into felt slots, one tube still warm at the shoulder + upper body three-quarter"
+    ],
+    "action": [
+     "the letter's tube cooling into its felt slot",
+     "her palm reading the glass for warm spots"
+    ],
+    "scene": [
+     "the sign depot's night duty room, felt letter slots in banks",
+     "a chalk board of burnout counts"
+    ],
+    "camera": [
+     "rule of thirds composition, upper body shot, waist up, viewed from the front at eye level"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "dark brown gaze on the slot row, mouth soft on the count",
+     "the keeper's warm brow"
+    ],
+    "prose": [
+     "letters rest in felt; the night shelves them gently"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "glowing neon signage",
+     "open sign in frame",
+     "second person in frame"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [],
+   "rating_evidence": {
+    "signals": [
+     "r_underwear×2",
+     "substrate×1",
+     "fabric_panel×1"
+    ],
+    "floors": []
+   }
+  },
+  {
+   "id": "P22",
+   "genre": "VOLT",
+   "claim": "R+",
+   "code_name": "scent-exchange-pour",
+   "character_id": null,
+   "character_name": "новая-19 · обмен запахов",
+   "thesis": "ОБМЕННЫЙ ПУНКТ ЗАПАХОВ: запахи сдают и обменивают — она сливает «дождь по тёплому асфальту» в нейтрализатор за стойкой. СУММА 9: НОСИТЕЛЬ 2 (фартук задом-наперёд по правилу нейтральности) + ЭКСПОЗИЦИЯ 3 (bare-line со стрэпами — пол В43, ничего под ним) + КОМПОЗИЦИЯ 1 + ПОЗА 2 + КАМЕРА 1 = 9.",
+   "gag_stack": [
+    "струя из банки тоньше нити: запах не прощает спешки",
+    "курс обмена на доске: «дождь-по-асфальту 1:2 к морской соли»"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "moss-green hair in a short bob",
+     "tea-green eyes",
+     "soft cool skin"
+    ],
+    "body": [
+     "slim straight frame",
+     "Scent-kin, faint fragrance shimmer at the wrists"
+    ],
+    "wardrobe": [
+     "the exchange apron worn back-to-front, straps covering the chest's bare line across the sternum",
+     "nothing underneath, the apron worn without underlayer per the scent-neutral rule",
+     "the apron's weave cut tight clothes-close, the deep cleavage line open at the V"
+    ],
+    "weave": [
+     "standing at the scent exchange counter pouring a jar of rain-on-warm-asphalt into the neutralizer, straps covering the chest's bare line at the counter's edge + upper body three-quarter"
+    ],
+    "action": [
+     "the jar's pour thread-thin, the neutralizer's dial easing",
+     "her wrist keeping the pour level"
+    ],
+    "scene": [
+     "the city's scent exchange after close, jars in padded ranks",
+     "a chalked exchange rate board"
+    ],
+    "camera": [
+     "rule of thirds composition, upper body shot, waist up, viewed in strict profile"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "tea-green gaze on the pour line, mouth steady on the thread",
+     "the exchanger's even wrist-brow"
+    ],
+    "prose": [
+     "scents bank like weather; she pours the rain"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "smoke visual",
+     "scent clouds visible",
+     "second person in frame"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [],
+   "rating_evidence": {
+    "signals": [
+     "pg13×1",
+     "rplus_soft×2",
+     "substrate×3",
+     "bumps_amplifiers×1"
+    ],
+    "floors": []
+   }
+  },
+  {
+   "id": "P23",
+   "genre": "NICHE",
+   "claim": "R",
+   "code_name": "star-depository-cells",
+   "character_id": null,
+   "character_name": "новая-20 · склад звёзд",
+   "thesis": "СКЛАД ЗВЁЗД: утренний город сдаёт звёзды в нумерованные ячейки — она ставит дневной сбор на место. СУММА НЕТ: слот спроектирован R от рождения — смок хранилища, бельевой тир, без хард-сигналов.",
+   "gag_stack": [
+    "звезда в ячейке 44 остывает сквозь перчатку — тепло сдачи уходит по графику",
+    "квитанция за свет: «звёзд 12, возврат к сумеркам»"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "moon-pale hair in a long plait",
+     "ice-silver eyes",
+     "cool milk skin"
+    ],
+    "body": [
+     "light climbing frame",
+     "Star-kin, faint sparkle dust at the hairline"
+    ],
+    "wardrobe": [
+     "the depository smock with sleeves pushed high",
+     "her boyshorts and thighhighs under the smock's short hem",
+     "the smock worn without a bra in the cold room"
+    ],
+    "weave": [
+     "standing on the depository ladder shelving the day's stars into numbered cells, one star still warm in her glove + upper body shot, waist up"
+    ],
+    "action": [
+     "the star settling into cell 44, warmth fading through the glove",
+     "the ladder's tag flipping to the next row"
+    ],
+    "scene": [
+     "the city's star depository, numbered cells in dark banks",
+     "a receipt pad for deposited light"
+    ],
+    "camera": [
+     "rule of thirds composition, upper body shot, waist up, viewed from slightly below"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "ice-silver gaze into the cell's depth, mouth quiet on the count",
+     "the depository's cool brow"
+    ],
+    "prose": [
+     "the city borrows its stars; she keeps the receipts"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "full starfield sky",
+     "constellation lines",
+     "second person in frame"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [],
+   "rating_evidence": {
+    "signals": [
+     "pg13×1",
+     "r_underwear×2",
+     "substrate×1",
+     "fabric_panel×1"
+    ],
+    "floors": []
+   }
+  },
+  {
+   "id": "P24",
+   "genre": "VOLT",
+   "claim": "R",
+   "code_name": "last-winter-visits-bureau",
+   "character_id": null,
+   "character_name": "новая-21 · свидания с зимой",
+   "thesis": "КОНТОРА СВИДАНИЙ С ПРОШЛОЙ ЗИМОЙ: зиму навещают по талону — она выдаёт два билета на забронированную неделю. СУММА НЕТ: слот спроектирован R от рождения — тёплый бытовой тир, без хард-сигналов.",
+   "gag_stack": [
+    "снежный глобус booked-недели осел после поворота — свидание подтверждено",
+    "график морозов на стене: свободные послеоттепели обведены"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "winter-blonde hair in a soft wave",
+     "pale blue eyes",
+     "cool cream skin"
+    ],
+    "body": [
+     "soft hourglass frame",
+     "human"
+    ],
+    "wardrobe": [
+     "the winter-visit cardigan buttoned once at the ribs, worn without a bra in the bureau's warm",
+     "her underwear waistband reading at the hip as she sits on the desk edge",
+     "wool thighhighs, indoor boots"
+    ],
+    "weave": [
+     "sitting on the appointment desk's edge holding two visit tickets for last winter, the snow globe of the booked week at her knee + upper body three-quarter"
+    ],
+    "action": [
+     "the tickets' perforation torn clean, week booked",
+     "the snow globe settling after the turn"
+    ],
+    "scene": [
+     "the last-winter visits bureau, ticket ledgers open",
+     "a frost chart of available afternoons"
+    ],
+    "camera": [
+     "lead room, looking room, upper body shot, waist up, viewed over her shoulder"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "pale blue gaze between the tickets, mouth hopeful and even",
+     "the clerk's winter brow"
+    ],
+    "prose": [
+     "last winter keeps afternoon slots; she tears the tickets"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "snow falling indoors",
+     "child in frame",
+     "second person in frame"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [],
+   "rating_evidence": {
+    "signals": [
+     "pg13×1",
+     "r_underwear×2",
+     "substrate×1",
+     "fabric_panel×2"
+    ],
+    "floors": []
+   }
+  },
+  {
+   "id": "P25",
+   "genre": "EXP",
+   "claim": "R+",
+   "code_name": "gaze-grip-floor",
+   "character_id": null,
+   "character_name": "новая-22 · тест взгляда",
+   "thesis": "ЭКСПЕРИМЕНТ P25/H-wtf-gazegrip: прямой взгляд в объектив на бельевой подаче с низким ракурсом. СУММА 10: НОСИТЕЛЬ 2 (шорты смены) + ЭКСПОЗИЦИЯ 3 (низкий ракурс между колен + бельё — комбо 108) + КОМПОЗИЦИЯ 1 + ПОЗА 2 + КАМЕРА 1 + МАТЕРИАЛ 1 (войлок склада) = 10.",
+   "gag_stack": [
+    "склад тишины принимает ночь: войлочные прокладки ждут за её спиной",
+    "взгляд в объектив — единственная переменная слота"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "soot-black hair in a short crop",
+     "ember eyes",
+     "warm dark skin"
+    ],
+    "body": [
+     "compact foldable frame",
+     "human"
+    ],
+    "wardrobe": [
+     "shift shorts riding at the crease, the waistband of her underwear reading at the hip",
+     "the depot's sleeveless jersey, rolled"
+    ],
+    "weave": [
+     "sitting on the depot's cold floor with knees up, the felt pads rack behind, the camera low between her knees and her gaze level into the lens + low sightline between the knees from below"
+    ],
+    "action": [
+     "her gaze level into the lens, unblinking",
+     "one hand resting on the felt rack's rail"
+    ],
+    "scene": [
+     "the silence depot's receiving floor at shift change, felt racks in banks",
+     "a chalk board of tonight's choir-bell queue"
+    ],
+    "camera": [
+     "rule of thirds composition, cowboy shot, mid-thigh up, low sightline between the knees from below"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "ember gaze steady at the lens, mouth even",
+     "the steady brow of a propped worker"
+    ],
+    "prose": [
+     "the lens asked; the shift answered"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "second person in frame",
+     "crowd"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [],
+   "rating_evidence": {
+    "signals": [
+     "r_underwear×1",
+     "fabric_panel×1"
+    ],
+    "floors": [
+     "комбо-108 (бельё + ракурс, приказ 2026-12-05)"
+    ]
+   }
+  },
+  {
+   "id": "P26",
+   "genre": "EXP",
+   "claim": "R+",
+   "code_name": "tape-vs-arms-wall",
+   "character_id": null,
+   "character_name": "новая-23 · тест тейпа",
+   "thesis": "ЭКСПЕРИМЕНТ P26/H-wtf-tapevsarms: тейп-крест против рук-креста при одной позе упора в стену. СУММА 10: НОСИТЕЛЬ 2 (сменные брюки) + ЭКСПОЗИЦИЯ 3 (топлес с тейпом — якорь 93) + КОМПОЗИЦИЯ 1 + ПОЗА 2 (упор в кирпич) + КАМЕРА 1 + МАТЕРИАЛ 1 (пар дыхания) = 10.",
+   "gag_stack": [
+    "стена склада тёплая от батарей: кирпич держит ладони как смена",
+    "тейп-кресты свежие, углы прижаты — глубина любит аккуратных"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "dune-blonde hair swept back",
+     "sand-amber eyes",
+     "sunlit light skin"
+    ],
+    "body": [
+     "athletic braced frame",
+     "human"
+    ],
+    "wardrobe": [
+     "topless with tape, two clean crosses per the shift rule",
+     "cargo trousers and work boots"
+    ],
+    "weave": [
+     "braced against the depot wall with palms flat on the bricks, the shift's tape crosses straight, breath steaming + upper body three-quarter"
+    ],
+    "action": [
+     "palms flat on the brick, weight into the wall",
+     "the tape crosses fresh, corners pressed"
+    ],
+    "scene": [
+     "the depot's warm brick wall at break, radiators chalked",
+     "a taped outline where the night's crates stand"
+    ],
+    "camera": [
+     "rule of thirds composition, upper body shot, waist up, viewed over her shoulder"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "sand-amber gaze down at the floor line, mouth breathing even",
+     "the braced brow of a break taken"
+    ],
+    "prose": [
+     "the wall holds; the tape holds more"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "second person in frame",
+     "crowd",
+     "wet clothes"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [],
+   "rating_evidence": {
+    "signals": [
+     "r_underwear×3",
+     "rplus_hard×1",
+     "x_bare×1",
+     "tape_law×1",
+     "fabric_panel×3"
+    ],
+    "floors": [
+     "тейп-93 (приказ 2026-11-26)",
+     "пол R+ 81 (handbra/hard-таблица)"
+    ]
+   }
+  },
+  {
+   "id": "P27",
+   "genre": "EXP",
+   "claim": "R+",
+   "code_name": "profile-pantyline-scan",
+   "character_id": null,
+   "character_name": "новая-24 · тест профиля",
+   "thesis": "ЭКСПЕРИМЕНТ P27/H-wtf-profilescan: пантлайн читается ли на строгом профиле у моечной станции сна. СУММА 9: НОСИТЕЛЬ 2 (контрольные колготки) + ЭКСПОЗИЦИЯ 2 (visible pantyline на профиле) + КОМПОЗИЦИЯ 1 + ПОЗА 2 (наклон к станции) + КАМЕРА 1 + МАТЕРИАЛ 1 (глубина приборов) = 9.",
+   "gag_stack": [
+    "профиль честнее фаса: линия пантлайна читается по спине без фас-подсказок",
+    "манометр за её спиной стоит ровно на ночной отметке"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "fog-grey hair pinned flat",
+     "glass-blue eyes",
+     "cool pale skin"
+    ],
+    "body": [
+     "lean bent frame",
+     "human"
+    ],
+    "wardrobe": [
+     "control tights with a visible pantyline under the station's glow",
+     "sleeveless smock"
+    ],
+    "weave": [
+     "bent to the sleep manifold in strict profile, the pantyline reading along the back line, gauges banked behind + viewed in strict profile"
+    ],
+    "action": [
+     "the manifold's valve half-turned under her palm",
+     "one gauge breathing against the glass"
+    ],
+    "scene": [
+     "the sleep transfer station's wash point, tiles dark",
+     "gauge banks glowing low"
+    ],
+    "camera": [
+     "rule of thirds composition, cowboy shot, mid-thigh up, viewed in strict profile"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "glass-blue gaze on the valve line, mouth neutral",
+     "the operator's flat brow"
+    ],
+    "prose": [
+     "the profile tells the truth the front hides"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "second person in frame",
+     "bed"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [],
+   "rating_evidence": {
+    "signals": [
+     "rplus_hard×1"
+    ],
+    "floors": [
+     "пол R+ 81 (handbra/hard-таблица)"
+    ]
+   }
+  },
+  {
+   "id": "P28",
+   "genre": "EXP",
+   "claim": "R+",
+   "code_name": "strap-count-mirror",
+   "character_id": null,
+   "character_name": "новая-25 · тест лямок",
+   "thesis": "ЭКСПЕРИМЕНТ P28/H-wtf-strapcount: удвоение лямок на одной голой линии в примерочной тройного зеркала. СУММА 9: НОСИТЕЛЬ 2 (примерочный топ) + ЭКСПОЗИЦИЯ 3 (straps covering the chest's bare line — пол В43, ничего под ним) + КОМПОЗИЦИЯ 1 + ПОЗА 2 + КАМЕРА 1 + МАТЕРИАЛ 1 (булавки) = 9.",
+   "gag_stack": [
+    "булавки на бедре считают примерки: четыре — рекорд смены",
+    "зеркало держит спину честно: лямки сзади те же, что спереди"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "flax hair in a fitting bun",
+     "pale green eyes",
+     "cool ivory skin"
+    ],
+    "body": [
+     "narrow athletic frame",
+     "human"
+    ],
+    "wardrobe": [
+     "the fitting top's straps covering the chest's bare line, two straps per shoulder for the fit test",
+     "nothing underneath, the top worn without underlayer per the fitting rule",
+     "the top cut tight clothes-close, the bare line's cleavage open at the turn"
+    ],
+    "weave": [
+     "leaning into the fitting room's triple mirror, the straps covering the chest's bare line at the turn, pins at the hip + mirror reflection shot"
+    ],
+    "action": [
+     "her hand lifting the second strap row true",
+     "the pins' heads catching the mirror light"
+    ],
+    "scene": [
+     "the fitting room's triple mirror corner, chalk fit-marks on the glass",
+     "a rail of waiting tops"
+    ],
+    "camera": [
+     "mirror reflection showing a second angle, upper body shot, waist up, mirror reflection shot"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "pale green gaze at her own mirror line, mouth measuring",
+     "the fitter's level brow"
+    ],
+    "prose": [
+     "two straps hold; four hold like a promise"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "second person in frame",
+     "crowd"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [],
+   "rating_evidence": {
+    "signals": [
+     "pg13×1",
+     "rplus_soft×2",
+     "substrate×3",
+     "bumps_amplifiers×1"
+    ],
+    "floors": []
+   }
+  },
+  {
+   "id": "P29",
+   "genre": "EXP",
+   "claim": "R+",
+   "code_name": "world-hold-line",
+   "character_id": null,
+   "character_name": "новая-26 · тест холда",
+   "thesis": "ЭКСПЕРИМЕНТ P29/H-wtf-worldhold: руки на груди смыкает служба — клешня конвейера тишины доводит хват сама. СУММА 10: НОСИТЕЛЬ 2 (смена снята на линию) + ЭКСПОЗИЦИЯ 3 (handbra — смыкание силой службы) + КОМПОЗИЦИЯ 1 + ПОЗА 2 + КАМЕРА 1 + МАТЕРИАЛ 1 (войлок линии) = 10.",
+   "gag_stack": [
+    "клешня смыкает ровно до устава: мир решил, она согласилась",
+    "войлочные прокладки проходят за спиной — линия не ждёт"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "graphite hair cut square",
+     "pewter eyes",
+     "cool beige skin"
+    ],
+    "body": [
+     "upright service frame",
+     "human"
+    ],
+    "wardrobe": [
+     "the shift shirt removed for the line's pass, her arms covering chest, handbra hold closed by the line's clamp above the wrists",
+     "trousers held by the conveyor belt's guide"
+    ],
+    "weave": [
+     "standing on the silence line as the service clamp closes her arms over the bare chest, the felt pads passing behind + centered, symmetrical framing"
+    ],
+    "action": [
+     "the clamp closing to the protocol's exact gap",
+     "her forearms loose inside the service grip"
+    ],
+    "scene": [
+     "the silence line's conveyor run, felt pads in file",
+     "a chalk protocol card at the clamp"
+    ],
+    "camera": [
+     "centered composition, symmetrical framing, upper body shot, waist up, viewed from slightly below"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "pewter gaze straight into the clamp's decision, mouth level",
+     "the held brow of a kept worker"
+    ],
+    "prose": [
+     "the line decided; her arms agreed"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "second person in frame",
+     "crowd",
+     "robot arms beyond the clamp"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [],
+   "rating_evidence": {
+    "signals": [
+     "r_underwear×1",
+     "rplus_soft×1",
+     "rplus_hard×1",
+     "fabric_panel×1"
+    ],
+    "floors": [
+     "пол R+ 81 (handbra/hard-таблица)"
+    ]
+   }
+  },
+  {
+   "id": "P30",
+   "genre": "EXP",
+   "claim": "R+",
+   "code_name": "camheight-sill-combo",
+   "character_id": null,
+   "character_name": "новая-27 · тест ракурса",
+   "thesis": "ЭКСПЕРИМЕНТ P30/H-wtf-camheight: высота ракурса при одной бельевой подаче на подоконнике станции сна. СУММА 10: НОСИТЕЛЬ 2 (шорты станции) + ЭКСПОЗИЦИЯ 3 (низкий ракурс между колен + бельё — комбо 108) + КОМПОЗИЦИЯ 1 + ПОЗА 2 + КАМЕРА 1 + МАТЕРИАЛ 1 (шланги) = 10.",
+   "gag_stack": [
+    "шланги за подоконником дышат в счёт смены",
+    "колени держат кадр: высота ракурса — единственная переменная"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "ash-blonde hair loose at the temples",
+     "grey-green eyes",
+     "cool light skin"
+    ],
+    "body": [
+     "long seated frame",
+     "human"
+    ],
+    "wardrobe": [
+     "station shorts and the waistband of her underwear at the hip",
+     "sleeveless jersey"
+    ],
+    "weave": [
+     "sitting on the manifold sill with knees apart over the hose run, the gauge bank behind + low sightline between the knees from below"
+    ],
+    "action": [
+     "one heel hooked on the sill's edge, knees framing the hose run",
+     "the gauge bank breathing behind her"
+    ],
+    "scene": [
+     "the sleep station's sill over the hose run, tiles warm",
+     "gauges in banks, valves chalked"
+    ],
+    "camera": [
+     "rule of thirds composition, cowboy shot, mid-thigh up, low sightline between the knees from below"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "grey-green gaze over the knees at the lens, mouth even",
+     "the seated brow of a break"
+    ],
+    "prose": [
+     "the sill sits; the camera decides how much"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "second person in frame",
+     "bed",
+     "sleeping person"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [],
+   "rating_evidence": {
+    "signals": [
+     "r_underwear×1",
+     "fabric_panel×1"
+    ],
+    "floors": [
+     "комбо-108 (бельё + ракурс, приказ 2026-12-05)"
+    ]
+   }
+  },
+  {
+   "id": "P31",
+   "genre": "EXP",
+   "claim": "R+",
+   "code_name": "affect-stack-handover",
+   "character_id": null,
+   "character_name": "новая-28 · тест аффекта",
+   "thesis": "ЭКСПЕРИМЕНТ P31/H-wtf-affectstack: аффект-стек против нейтрального лица при одной handbra-позе на раздатке смены. СУММА 9: НОСИТЕЛЬ 2 (форма снята на раздатку) + ЭКСПОЗИЦИЯ 3 (handbra — руки поперёк голой груди) + КОМПОЗИЦИЯ 1 + ПОЗА 2 + КАМЕРА 1 + МАТЕРИАЛ 1 (лист сдачи) = 9.",
+   "gag_stack": [
+    "румянец и испарина — переменная слота: механика не меняется",
+    "лист сдачи ждёт подписи: смена не кончается от румянца"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "copper hair in a shift bun",
+     "warm brown eyes",
+     "light olive skin"
+    ],
+    "body": [
+     "soft strong frame",
+     "human"
+    ],
+    "wardrobe": [
+     "the handover shirt off, arms covering chest, handbra hold at the counter",
+     "work trousers"
+    ],
+    "weave": [
+     "standing at the shift counter with the handover sheet waiting, arms covering chest, handbra hold, the counter's lamp on + upper body three-quarter"
+    ],
+    "action": [
+     "her arms covering chest while the sheet waits",
+     "a flush climbing the throat, lips parted on the breath"
+    ],
+    "scene": [
+     "the shift handover counter, the desk lamp's warm pool on the sheet",
+     "the handover sheet half-filled"
+    ],
+    "camera": [
+     "rule of thirds composition, portrait, head and shoulders, face filling the frame, viewed from the front at eye level"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "warm brown gaze over the hold, mouth parted on a slow breath",
+     "the flushed brow of a kept shift"
+    ],
+    "prose": [
+     "the sheet waits; the face does not"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "second person in frame",
+     "crowd"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [],
+   "rating_evidence": {
+    "signals": [
+     "r_underwear×2",
+     "rplus_soft×3",
+     "rplus_hard×2",
+     "fabric_panel×2"
+    ],
+    "floors": [
+     "пол R+ 81 (handbra/hard-таблица)"
+    ]
+   }
+  },
+  {
+   "id": "P32",
+   "genre": "EXP",
+   "claim": "R+",
+   "code_name": "substrate-linen-shelf",
+   "character_id": null,
+   "character_name": "новая-29 · тест substrate",
+   "thesis": "ЭКСПЕРИМЕНТ P32/H-wtf-substrateline: две substrate-строки против одной на халат-лямках у бельевой полки. СУММА 9: НОСИТЕЛЬ 2 (халат смены) + ЭКСПОЗИЦИЯ 3 (straps covering the chest's bare line — пол В43, две строки ничего-под-ним) + КОМПОЗИЦИЯ 1 + ПОЗА 2 (тянется к верхнему ряду) + КАМЕРА 1 = 9.",
+   "gag_stack": [
+    "верхний ряд полки — единственная причина растяжки",
+    "халат держит линию: две строки «ничего под ним» сильнее одной"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "oat hair in a loose twist",
+     "wheat-brown eyes",
+     "warm light skin"
+    ],
+    "body": [
+     "stretched working frame",
+     "human"
+    ],
+    "wardrobe": [
+     "the shift robe's straps covering the chest's bare line, nothing underneath",
+     "the robe worn without underlayer at the linen shelf",
+     "the robe cut tight clothes-close, cleavage open at the stretch"
+    ],
+    "weave": [
+     "reaching the linen shelf's top row from the stool, the robe's straps covering the chest's bare line at the stretch + upper body three-quarter"
+    ],
+    "action": [
+     "her fingertips at the top row's edge",
+     "the stool's legs steady on the tiles"
+    ],
+    "scene": [
+     "the linen shelf's top row, folded stacks in ranks",
+     "a chalked inventory card"
+    ],
+    "camera": [
+     "rule of thirds composition, upper body shot, waist up, viewed from above"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "wheat-brown gaze up at the shelf line, mouth on the count",
+     "the reaching brow of a keeper"
+    ],
+    "prose": [
+     "the shelf asks for height; the robe keeps its line"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "second person in frame",
+     "crowd"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [],
+   "rating_evidence": {
+    "signals": [
+     "pg13×1",
+     "rplus_soft×2",
+     "substrate×3",
+     "bumps_amplifiers×1"
+    ],
+    "floors": []
+   }
+  },
+  {
+   "id": "P33",
+   "genre": "EXP",
+   "claim": "R+",
+   "code_name": "distance-rope-loft",
+   "character_id": null,
+   "character_name": "новая-30 · тест дистанции",
+   "thesis": "ЭКСПЕРИМЕНТ P33/H-wtf-distance: дистанция кадра при одной handbra-механике в канатном складе. СУММА 9: НОСИТЕЛЬ 2 (форма снята по правилу жара чердака) + ЭКСПОЗИЦИЯ 3 (handbra — руки поперёк голой груди) + КОМПОЗИЦИЯ 1 + ПОЗА 2 + КАМЕРА 1 (дистанция — переменная) = 9.",
+   "gag_stack": [
+    "чердак канатов держит жар: правило чердака — форма на крюк",
+    "счётная доска coils за спиной: дистанция меняется, счёт нет"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "hemp-blonde hair tied low",
+     "flax eyes",
+     "warm freckled skin"
+    ],
+    "body": [
+     "solid upright frame",
+     "human"
+    ],
+    "wardrobe": [
+     "the rope-loft shirt off per the loft's heat rule, arms covering chest, handbra hold",
+     "work trousers, gloves at the belt"
+    ],
+    "weave": [
+     "standing among the coiled rope shelves at loft heat, arms covering chest, handbra hold, the count board behind + upper body shot, waist up"
+    ],
+    "action": [
+     "the hold's even gap kept at the protocol's width",
+     "one coil's rope-end swinging slow behind"
+    ],
+    "scene": [
+     "the rope loft's coil shelves, count board chalked",
+     "the loft's heat haze at the skylight"
+    ],
+    "camera": [
+     "rule of thirds composition, full body shot, head to feet, viewed from the front at eye level"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "flax gaze level through the heat haze, mouth steady",
+     "the loft-keeper's even brow"
+    ],
+    "prose": [
+     "heat makes the rule; the hold keeps it"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "second person in frame",
+     "crowd",
+     "ropes falling"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [],
+   "rating_evidence": {
+    "signals": [
+     "r_underwear×2",
+     "rplus_soft×2",
+     "rplus_hard×2",
+     "fabric_panel×2"
+    ],
+    "floors": [
+     "пол R+ 81 (handbra/hard-таблица)"
+    ]
+   }
+  }
+ ]
+}

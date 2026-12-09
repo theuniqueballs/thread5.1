@@ -380,6 +380,56 @@ validate / policy / fund / verify-only байт-в-байт обеих замо�
     архив Rook) — задокументированы в special/README.md §«Зависимости».
     Пункт закрыт.
 
+## DONE (авторская сессия 2026-12-10 — T5-46 «WHAT THE FUCK IS THAT 3», ADDENDUM 02 + PROMPT AUTHORING LAW)
+
+Прямой приказ автора (ADDENDUM 02): третья партия серии WTF, 21 MAIN +
+3 OC CANON + 9 EXP = 33, рейтинг 9 R / 24 R+, статус — **ready for
+author review, НЕ delivered**. Промпты исполнялись по PROMPT AUTHORING
+LAW (автор 2026-12-10): буквальные POS, «covered nipples» не являются
+доказательством R+, NEG-противоречия = конфликт, аномалии score
+расследуются, статус после гейтов ≠ delivered. Бот-материалы не тронуты;
+замороженные партии не тронуты (verify-only байт-в-байт подтверждён
+после изменений данных).
+
+40. **T5-46 «WHAT THE FUCK IS THAT 3» — партия собрана и проверена.**
+    ИСТОЧНИКИ (по приказу аддендума, найдены и прочитаны): WTF 1 =
+    **T4-23** и WTF 2 = **T4-31** — оригиналы в theuniqueballs/thread4
+    (клон thread4/batches/T4-23.md, T4-31.md, указание автора
+    2026-12-10); T5-30 — реprise серии, лучший батч проекта; Reverse
+    Polarity — исходник T5-36 P03 (Ila); TAR HANDS — прецедент-эталон
+    T5-43 P23 (Liebe, фаворит автора). КАСТ ТРОЙКИ — по ответу автора
+    2026-12-10 на точный вопрос (аддендум требовал спросить): P01
+    Liebe→TAR HANDS, P02 Nix→DIRTY BEACH, P03 Ila→REVERSE POLARITY;
+    локи ila/nix добавлены дословно из канона
+    (scripts_t546/add_trio_locks.py, пакет liebe — с T5-43 без
+    перезаписи). НАПРАВЛЕНИЕ MAIN — «ГОРОДСКИЕ СЛУЖБЫ НЕВОЗМОЖНОГО»:
+    автор выбрал «Своё направление» без текста → направление
+    сформулировано конвейером КАК ПРЕДЛОЖЕНИЕ (замена одной командой,
+    состав и канон независимы; урок WTF 2 «на тему подзабил» исполнен
+    — тема несётся вещественным якорем в кадре: штамп/талон/бирка/
+    манометр). РЕЙТИНГ: 24 R+ / 9 R (все 9 R в MAIN — ответ автора;
+    OC и EXP — R+), advisory подтверждает все 33 заявки (LAW §4).
+    МЕХАНИЗМЫ R+ — реальные (LAW): handbra ×7, тейп-93 ×3, комбо-108 ×6,
+    visible pantyline ×3, bare-line со стрэпами (В43) ×4, hauling-fists
+    ×1 — «covered nipples» не используются нигде (машинный запрет в
+    билдере). EXP ×9 — верхняя граница R+ (взгляд/тейп-vs-руки/профиль/
+    лямки/мировой-холд/ракурс/аффект/substrate/дистанция), каждый с
+    утверждением/переменной/контролем/ожиданием/критерием. ГЕЙТЫ:
+    конвейер PASS · FAIL 0 · WARN 16 (бюджет 60; 14 честных WARN —
+    механики pantyline/combo/стрэпы вне словаря RPLUS_MECHANICS_RE
+    prose_gate — полы приказа в rating_evidence; 1 блокировщик
+    POS-бюджета пограничный; 1 «of someone» — канон-лок Ila дословно);
+    **LAW-гейт tools/law_check.py — ЧИСТ** (literalLanguage /
+    rplusEvidence / negContradiction / claimAdvisory / scoreAnomaly,
+    floor-семьи задокументированы); замороженные T5-42-beta/T5-43
+    verify-only байт-в-байт (6fbd3cf95c9fbb82 / 3f01a2ae8912379f);
+    unittest 219 OK; валидации OK. АРТЕФАКТЫ: batches/T5-46/ (contract,
+    brief, concepts, ab-pairs, gate-report, receipt, **rating-table.md —
+    33 строки Slot/Category/Requested/Concrete evidence/Advisory**,
+    verdicts-шаблон, T5-46.md — копировалка). thread5/, bot-forge/,
+    special/, V2-STATE counter_batches — не тронуты (партия НЕ на
+    прилавке: ready ≠ delivered).
+
 ## NEXT (следующим циклам, начиная с ночи 2026-12-10)
 
 - **Якоря золотого корпуса** (петля T4): хранилище корпуса + заполнение

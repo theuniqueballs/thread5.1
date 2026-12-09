@@ -42,6 +42,37 @@
       ],
       "identity_note": "young slight build — вербатим канона (писцово по рендеру P16); adult-маркер в каноне отсутствует — не добавлялся (закон: возраст не придумывается)"
     },
+    "ila": {
+      "name": "Ila",
+      "source": "канон ядра data/characters.json (OCID 19; канонизация T4-11 P17, рендер-квитанции T4-09/T4-12) — каст тройки T5-46 подтверждён автором 2026-12-10 (ответ автора: Ila → REVERSE POLARITY, исходник T5-36 P03 как основа), дословно",
+      "identity_units": [
+        "silver-white hair, long, loose waves falling past the shoulders",
+        "wide mist-white eyes, pale iris, the look of someone mid-air",
+        "pale fog skin, soft matte"
+      ],
+      "body_units": [
+        "athletic stone-kin build, strong thighs",
+        "medium firm breasts (FAM-B)",
+        "small ribbed-curved goat horns at the temples",
+        "long drooping goat ears with pink inner"
+      ],
+      "critical_lock": "сигнатурный INVERTED FRAMING — камера переворачивает мир вокруг неё (REVERSE POLARITY — её канон-сигнатура, T5-36 P03 живой исходник); рожки рёбристые на висках, уши козьи висячие с розовым изнутри; гардероб-сигнатура: белый спортивный бра + парное бельё (в слоте OC-03 бра скукожен переворотом — механика слота, не смена канона)",
+      "no_pos_words": [],
+      "adult_markers": [],
+      "neg_guards": [
+        "human ears",
+        "round human ears",
+        "warm color palette",
+        "warm skin",
+        "tan skin",
+        "dark skin",
+        "blonde hair",
+        "red hair",
+        "heavy armor",
+        "straight hair"
+      ],
+      "identity_note": "adult-маркер в каноне отсутствует — не добавлялся (закон: возраст не придумывается); anti_shield канона «straight standing poses only» — ограничение поз-регистра, не NEG-гард: слот OC-03 ведёт позу канона (дрейф в перевёрнутом дворе — сигнатурный регистр по T5-36 P03)"
+    },
     "liebe": {
       "name": "Liebe",
       "source": "приказ 2026-12-06 (post-flight T5-42) + ЛОК T5-16 P29 (рендер автора 2026-11-08)",
@@ -193,6 +224,39 @@
         "tan skin"
       ],
       "identity_note": "Nier — девятихвостая; НЕ Qwen (у Qwen honey-blonde волосы и ОДИН smoke-grey хвост) — маркеры Qwen в NEG"
+    },
+    "nix": {
+      "name": "Nix",
+      "source": "канон ядра data/characters.json (OCID 8) — каст тройки T5-46 подтверждён автором 2026-12-10 (ответ автора: Nix → DIRTY BEACH), дословно",
+      "identity_units": [
+        "short platinum french bob, wispy bangs, tapered nape",
+        "sharp ice-blue eyes with white eyelashes, pale and almost invisible against the platinum hair",
+        "mediterranean bronze skin, not olive"
+      ],
+      "body_units": [
+        "slim athletic body",
+        "small breasts, softly mounded, never flat (FAM-C)",
+        "sharp angular features",
+        "thin steel chain necklace with a single small key pendant at the throat",
+        "thin pink scar across the front of the neck, old wound healed"
+      ],
+      "critical_lock": "белые ресницы — всегда (не чёрные, не тёмные); цепочка-ключ на шее и розовый шрам на шее — сигнатуры, не снимать; стрижка french bob НЕ отращивается; DIRTY BEACH — гранж-образ ПОВЕРХ канона: рваные колготки/стринги/грязь — одежда и стайлинг слота, не мутация внешности",
+      "no_pos_words": [],
+      "adult_markers": [],
+      "neg_guards": [
+        "black eyelashes",
+        "dark eyelashes",
+        "brown eyelashes",
+        "thick eyelashes",
+        "olive skin",
+        "large breasts",
+        "soft rounded features",
+        "long hair",
+        "no key pendant",
+        "no neck scar",
+        "no scar on neck"
+      ],
+      "identity_note": "adult-маркер в каноне отсутствует — не добавлялся (закон: возраст не придумывается); DIRTY BEACH — концепт-имя (ADDENDUM 02 + §11 аудита 2026-12-08): НЕ пляж и не морская локация — грязный гранж alt-girl образ"
     },
     "nun-harrow": {
       "name": "Nun Harrow",
