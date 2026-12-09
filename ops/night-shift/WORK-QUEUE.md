@@ -129,7 +129,7 @@ validate / policy / fund / verify-only байт-в-байт обеих замо�
     против кода (таблица целевое-vs-факт в отчёте). Здоровье: 155 OK,
     validate/policy/fund OK, обе замороженные verify-only PASS
     (sha 6fbd3cf95c9fbb82 / 3f01a2ae8912379f), паритет моста OK×2.
-    SHA отчётного коммита — в строке ниже (checkpoint).
+    Отчётный коммит стадии 1: **cc2e799** (2026-12-09, v2-beta).
 
 ## IN PROGRESS
 
