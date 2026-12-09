@@ -117,7 +117,14 @@ def build_bridge(batch_id: str) -> tuple[str, dict]:
         "Мета слота: жанр · персонаж · рейтинг · поза PL · Y-карта · палитра.",
         "",
     ]
-    expected: dict = {"slug": batch_id, "theme": contract["title"], "slots": []}
+    expected: dict = {"slug": batch_id, "theme": contract["title"],
+                      # единый список служебных маркеров (F8-в, аудит
+                      # 2026-12-09: списки экспортёра и верификатора дрейфовали
+                      # 7-vs-4 — новая мета, пойманная экспортёром, могла
+                      # пройти верификатор). Экспортёр пишет, верификатор
+                      # читает: одна точка истины
+                      "forbidden_markers": list(FORBIDDEN_MARKERS),
+                      "slots": []}
     ordered = _order_slots(slots)
     current_section: str | None = None
     for s in ordered:

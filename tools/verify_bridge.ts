@@ -36,6 +36,7 @@ interface ExpectedSlot {
 interface Expected {
   slug: string;
   theme: string;
+  forbidden_markers?: string[];
   slots: ExpectedSlot[];
 }
 
@@ -89,7 +90,12 @@ async function main(): Promise<number> {
     // служебное не едет в буфер
     if (ui.thesis) push(`${e.id}: THESIS утёк в мост`);
     if (ui.stack || ui.canon || ui.spine) push(`${e.id}: служебное поле в мосте`);
-    for (const marker of ['THESIS', 'Гэг', 'advisory', 'Носители']) {
+    // единый список служебных маркеров (F8-в, аудит 2026-12-09): список
+    // несёт сам expected.json — пишет экспортёр, верификатор читает; раньше
+    // два списка велись руками и дрейфовали 7-vs-4. Фолбэк — для
+    // expected.json старых экспортёров без поля
+    const markers = expected.forbidden_markers ?? ['THESIS', 'Гэг', 'advisory', 'Носители'];
+    for (const marker of markers) {
       if (ui.pos.includes(marker) || ui.neg.includes(marker)) push(`${e.id}: маркер «${marker}» в POS/NEG`);
     }
   }

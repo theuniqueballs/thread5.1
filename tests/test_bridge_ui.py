@@ -124,5 +124,26 @@ class TestBridgeFrozenFidelity(unittest.TestCase):
         self.assertEqual(contract_ids, bridge_ids)
 
 
+class TestBridgeMarkerListSync(unittest.TestCase):
+    """Единый список служебных маркеров (F8-в, аудит 2026-12-09): списки
+    экспортёра и верификатора дрейфовали 7-vs-4 — новая мета, пойманная
+    экспортёром, могла пройти верификатор. Теперь список несёт сам
+    expected.json: экспортёр пишет, верификатор (verify_bridge.ts) читает."""
+
+    def test_expected_carries_forbidden_markers(self):
+        for b in ("T5-43", "T5-42-beta"):
+            with self.subTest(batch=b):
+                _, expected = ex.build_bridge(b)
+                self.assertEqual(expected.get("forbidden_markers"),
+                                 list(ex.FORBIDDEN_MARKERS), b)
+
+    def test_self_check_catches_injected_marker(self):
+        text, _ = ex.build_bridge("T5-43")
+        poisoned = text.replace("POS:\n", "POS:\nGATE REPORT ", 1)
+        problems = ex.self_check(poisoned)
+        self.assertTrue(any("маркер" in p and "GATE REPORT" in p
+                            for p in problems), problems)
+
+
 if __name__ == "__main__":
     unittest.main()
