@@ -110,7 +110,9 @@ def sid_class(sid):
 def slot(sid, cid, genre, claim, code_name, thesis, gag, pos, neg_thematic,
          claimed=None, pose_ref=None, light="LT05", palette=None,
          affect="level-calm", beat="deal", family="chain", situation="",
-         action="", char_name=None, hyp=None, second=None,
+         action="",  # авторская строка: в контракт не пишется (F1/BLOCKED #4),
+                     # сохранена до решения автора о судьбе поля
+         char_name=None, hyp=None, second=None,
          ab_a=None, ab_reg=None, directive=None):
     assert palette and palette.split("_")[0] not in WINDOW["palettes"], f"палитра {palette} в окне ротации"
     assert vv.palette(palette), f"палитры {palette} нет в фонде (335)"
@@ -124,7 +126,12 @@ def slot(sid, cid, genre, claim, code_name, thesis, gag, pos, neg_thematic,
     rec = {
         "id": sid, "code_name": code_name, "class": sid_class(sid),
         "character_id": cid, "character_name": char_name,
-        "situation": situation, "action": action, "carrier_family": family,
+        # мёртвое поле concepts[].action снято 2026-12-09 (аудит F1: читателей
+        # 0; правило BLOCKED #4 очереди — не копировать в новые партии).
+        # Авторские строки action= в вызовах slot() СОХРАНЕНЫ до решения
+        # автора по BLOCKED #4 (если автор выберет «подключить потребителя»,
+        # эмиттер возвращается одной строкой; данных в файле не потеряно)
+        "situation": situation, "carrier_family": family,
         "beat": beat, "exposure_intent": claim, "gag_mechanics": "; ".join(gag),
         "recipe": {
             "y_card": None, "shot": None, "angle": None, "framing": None,
@@ -139,7 +146,11 @@ def slot(sid, cid, genre, claim, code_name, thesis, gag, pos, neg_thematic,
         rec["ab"] = {"a": ab_a, "b_pose": pose_ref, "regulation": ab_reg,
                      "support": ab.support_hint(ab_a)}
     sl = {
-        "id": sid, "concept_ref": sid, "genre": genre, "channel": "oc-rplus",
+        # мёртвые поля V1 channel/concept_ref сняты 2026-12-09 (аудит F1:
+        # читателей 0 в core/tools/tests/verify_bridge, значение "oc-rplus"
+        # противоречило живым claim'ам; правило BLOCKED #4 — не копировать
+        # в новые партии). Судьба полей — решение автора (BLOCKED #4)
+        "id": sid, "genre": genre,
         "claim": claim, "code_name": code_name,
         "character_id": cid, "character_name": char_name,
         "thesis": thesis, "gag_stack": gag,
