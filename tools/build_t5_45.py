@@ -49,6 +49,7 @@ PROSE SUPPLEMENTS TAGS, A+B-слой. Машинная проверка сост
 from __future__ import annotations
 
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -170,8 +171,7 @@ slot("P01", "miyu", "OC", "R+", "dawn-hime-coffee",
                    "the collar open at the throat, one shoulder bare where the shirt slipped in her sleep",
                    "bare legs under the shirt's rumpled hem, bare feet on cold floor tiles"],
       "weave": ["leaning at the kitchen counter, one hip set against the edge, both hands cupping a black coffee mug, the flat blue dawn window behind her + upper body three-quarter"],
-      "action": ["both hands cupping the warm mug, steam climbing past her chin",
-                 "the slipped shoulder reading the shirt's open line"],
+      "action": ["both hands cupping the warm mug, steam climbing past her chin"],
       "scene": ["her own kitchen at first light, the counter bare except the mug",
                 "the window glass still holding the night's cold, floor tiles pale"],
       "camera": [cam("D3", "A02", "F2")],
@@ -236,7 +236,7 @@ slot("P03", "dove", "OC", "R+", "day-off-window",
       "identity": oc_identity("dove"),
       "body": oc_body("dove"),
       "wardrobe": ["a bubblegum-pink bath towel wrapped chest to thigh, nothing underneath, covered nipples by the towel's tucked fold",
-                   "the towel's edge held by one hand at her collarbone, the hip line reading the tuck",
+                   "the towel's edge ending at her collarbone, the hip line reading the tuck",
                    "bare feet on the bathroom mat, water drops at the ankles"],
       "weave": ["stepping out of the bathroom into the hallway half-light, one hand holding the towel's tuck, the paired drill curls still damp and swinging their count + full body, three-quarter"],
       "action": ["one hand holding the towel's tuck at the collarbone",
@@ -342,8 +342,7 @@ slot("P06", None, "VOLT", "R+", "sheet-claim",
                    "the sheet's knot at her hip, the back line open above it",
                    "bare feet and ankles in the rumpled sheets"],
       "weave": ["crawling over the unmade bed toward the pillow, one knee sinking, the sheet's twist sliding a line across her back, wings folded flat out of the way + mid-thigh up, over-look"],
-      "action": ["one knee sinking into the mattress, hands past the pillow",
-                 "the sheet's twist riding the back's open line"],
+      "action": ["one knee sinking into the mattress, hands past the pillow"],
       "scene": ["her own bedroom late morning, the bed unmade and honest",
                 "the window's plain light on wrinkled white linen"],
       "camera": [cam("D4", "A04", "F3")],
@@ -721,7 +720,7 @@ slot("P18", None, "VOLT", "R+", "storm-quilt",
       "scene": ["her living room under the storm's flat silver light",
                 "the window full of rain, the sofa's arm her whole fortress"],
       "camera": [cam("D6", "A02", "F4")],
-      "style": [STYLE, "dark moth eyes wide at the glass, storm-counting",
+      "style": [STYLE, "eyes wide and steady at the glass",
                 "the mouth's small o at each far flash"],
       "prose": ["the storm photographs the room: no one posed anything"]},
      ["candles", "fireplace", "phone screen", "daylight"],
@@ -778,8 +777,7 @@ slot("P20", None, "VOLT", "R+", "steam-turban",
                    "the towel turban's fold, the collar's open line at the throat",
                    "bare feet on the wet tile's edge"],
       "weave": ["sitting on the bath's rim in the after-steam, robe open off the shoulders, turban high between the horns, one hand unwrapping the towel's fold + upper body in strict profile"],
-      "action": ["sitting on the bath's rim, one hand at the turban's fold",
-                 "the shoulders reading the robe's open weight"],
+      "action": ["sitting on the bath's rim, one hand at the turban's fold"],
       "scene": ["the bathroom after the bath, tiles dark and dripping",
                 "the mirror's steam opening slow at the edges"],
       "camera": [cam("D4", "A06", "F3")],
@@ -809,8 +807,7 @@ slot("P21", None, "VOLT", "R+", "ironing-hour",
                    "one strap fallen off the shoulder mid-iron",
                    "bare feet on the kitchen floor's cool tiles"],
       "weave": ["bending over the ironing board in the evening kitchen, pressing tomorrow's blouse flat, the slip's one strap off her shoulder, steam in a thin line + mid-thigh up, three-quarter"],
-      "action": ["pressing tomorrow's blouse flat along the board",
-                 "the fallen strap reading the shoulder's line"],
+      "action": ["pressing tomorrow's blouse flat along the board"],
       "scene": ["the evening kitchen, ironing board up between the counter and the wall",
                 "a hanger waiting with tomorrow's clothes"],
       "camera": [cam("D4", "A02", "F2")],
@@ -1077,7 +1074,7 @@ slot("P29", None, "EXP", "R+", "mirror-double-set",
      {"quality": [Q], "subject": ["1girl", "solo", "adult woman"],
       "identity": ["platinum-blonde hair over one eye in the glass", "one grey eye visible", "pale skin"],
       "body": ["narrow frame", "human"],
-      "wardrobe": ["an oversized pink shirt worn loose off both shoulders, nothing underneath, covered nipples by the shirt's crossed front held with one hand",
+      "wardrobe": ["an oversized pink shirt worn loose off both shoulders, nothing underneath, covered nipples by the shirt's crossed front",
                    "the shirt's tails long over the thighs",
                    "bare feet on the floorboards"],
       "weave": ["standing at the tall mirror, one hand holding the shirt's crossed line at her front, the glass holding the whole back's open line + full body with the reflection's second angle"],
@@ -1221,7 +1218,7 @@ slot("P33", None, "EXP", "R+", "clutter-room-set",
      {"quality": [Q], "subject": ["1girl", "solo", "adult woman"],
       "identity": ["long chestnut hair half in a clip", "calm brown eyes", "warm fair skin"],
       "body": ["soft steady frame", "human"],
-      "wardrobe": ["a linen camp shirt worn open over the front, nothing underneath, covered nipples by the shirt's crossed front held with one hand",
+      "wardrobe": ["a linen camp shirt worn open over the front, nothing underneath, covered nipples by the shirt's crossed front",
                    "short cotton shorts under the shirt's tails",
                    "bare feet among the floor's books"],
       "weave": ["sitting on the floor between her week's honest clutter, one hand holding the shirt's crossed line, the room lived-in around her small figure + wide shot, small figure in the room"],
@@ -1467,18 +1464,24 @@ nipples-механика в wardrobe). Жанр (VOLT/OC/EXP) и рейтинг 
 
 def main() -> None:
     # ГАРД ПОВТОРНОЙ ГЕНЕРАЦИИ (как T5-43/T5-44): контракт с подтверждением
-    # автором не перезаписывается молча.
+    # автором не перезаписывается молча. Сознательный override (дневной
+    # приказ аудита 2026-12-09 «исправить реальные дубли»): переменная
+    # окружения T5_REBUILD_CONFIRMED=1 — явное решение пересобрать, гард
+    # при этом остаётся для всех случайных прогонов.
     _existing = BDIR / "contract.json"
     if _existing.exists():
         _live = json.loads(_existing.read_text(encoding="utf-8"))
         _released = any(c.get("author_directive") for c in _live.get("concepts", [])
                         if c.get("class") == "OC_CANON")
-        if _released or "RENDER READY" in (_live.get("authoring_status") or ""):
+        _confirmed = os.environ.get("T5_REBUILD_CONFIRMED") == "1"
+        if (_released or "RENDER READY" in (_live.get("authoring_status") or "")
+                ) and not _confirmed:
             raise SystemExit(
                 "ОТКАЗ: batches/T5-45/contract.json уже существует и подтверждён "
                 "(author_directive / RENDER READY). Повторная генерация сотрёт "
-                "подтверждение и правки. Если автор приказал пересобрать с нуля — "
-                " удали гард в tools/build_t5_45.py main() сознательно.")
+                "подтверждение и правки. Явное решение пересобрать — "
+                "T5_REBUILD_CONFIRMED=1 (дневной приказ аудита 2026-12-09); "
+                "старые артефакты сравни и сохрани доказательство изменений.")
     assert len(concepts) == 33, f"концептов {len(concepts)}"
     assert len(slots) == 33, f"слотов {len(slots)}"
     cls = [c["class"] for c in concepts]

@@ -346,7 +346,6 @@
    "character_id": "miyu",
    "character_name": "Miyu (OC CANON)",
    "situation": "стоит у кухонной стойки на рассвете в своей белой ночной рубашке, обе руки на чёрном кофе",
-   "action": "держит тёплую кружку двумя руками, пар у подбородка, плечо оголено сном",
    "carrier_family": "sleep-shirt",
    "beat": "waiting",
    "exposure_intent": "R+",
@@ -373,7 +372,6 @@
    "character_id": "mab",
    "character_name": "Mab (OC CANON)",
    "situation": "сидит на подоконнике с коленями у груди, кружевная занавеска печатает свет на шарнирах",
-   "action": "сложила руки у щиколоток, занавеска шевелится у плеча — она нет",
    "carrier_family": "nightgown-strap",
    "beat": "witness-object",
    "exposure_intent": "R+",
@@ -400,7 +398,6 @@
    "character_id": "dove",
    "character_name": "Dove (OC CANON)",
    "situation": "выходит из ванной в жвачно-розовом полотенце в утренний полусвет коридора, кудри-дрели ещё влажные",
-   "action": "держит tucked-линию полотенца одной рукой, дрели качают счёт на шаге",
    "carrier_family": "towel-wrap",
    "beat": "quiet-victory",
    "exposure_intent": "R+",
@@ -427,7 +424,6 @@
    "character_id": null,
    "character_name": "новая-01 · пар и круг",
    "situation": "вытирает круг в запотевшем зеркале и поднимает заправку полотенца, ванная полна пара",
-   "action": "одна рука вытирает круг в паре, вторая правит заправку полотенца",
    "carrier_family": "towel-wrap",
    "beat": "initiative",
    "exposure_intent": "R+",
@@ -453,7 +449,6 @@
    "character_id": null,
    "character_name": "новая-02 · деним и перила",
    "situation": "стоит локтями на перилах балкона в выцветшей деним-рубашке на одну пуговицу, хвост у голени",
-   "action": "вес на одно бедро, хвост медленно качается, зевает с опозданием",
    "carrier_family": "oversized-shirt",
    "beat": "small-rebellion",
    "exposure_intent": "R+",
@@ -479,7 +474,6 @@
    "character_id": null,
    "character_name": "новая-03 · простыня-заявка",
    "situation": "ползёт поверх незаправленной кровати в перекрученной простыне, крылья сложены плоско",
-   "action": "колено тонет в матрасе, руки за подушкой, узел простыни у бедра",
    "carrier_family": "bedsheet-pull",
    "beat": "expectation-inversion",
    "exposure_intent": "R+",
@@ -505,7 +499,6 @@
    "character_id": null,
    "character_name": "новая-04 · час фартука",
    "situation": "достаёт противень из духовки в льняном фартуке на голой спине, рукавица у края",
-   "action": "наклон к открытой духовке, рукавица держит край противня, пар у груди",
    "carrier_family": "apron-strap",
    "beat": "deal",
    "exposure_intent": "R+",
@@ -531,7 +524,6 @@
    "character_id": null,
    "character_name": "новая-05 · день верёвки",
    "situation": "вешает мокрые простыни на бельевую верёвку балкона, запасная прищепка во рту",
-   "action": "руки высоко у верёвки, прищепки щёлкают, простыня надувается между ней и небом",
    "carrier_family": "sundress-strap",
    "beat": "quiet-victory",
    "exposure_intent": "R+",
@@ -557,7 +549,6 @@
    "character_id": null,
    "character_name": "новая-06 · полуночный тост",
    "situation": "зевает у кухонной стойки в полночь, свитер сполз с обоих плеч, тост подгорел",
-   "action": "спина выгнулась зевком, одна рука с тостом, рукава съели пальцы",
    "carrier_family": "sweater-sleeves",
    "beat": "master's-error",
    "exposure_intent": "R+",
@@ -583,7 +574,6 @@
    "character_id": null,
    "character_name": "новая-07 · корзина и марш",
    "situation": "сидит на ступени лестничного пролёта с корзиной белья на бедре, уши наверху слушают",
-   "action": "корзина на бедре, колено из выреза халата, уши повёрнуты к площадке",
    "carrier_family": "bathrobe-belt",
    "beat": "confusion",
    "exposure_intent": "R+",
@@ -609,7 +599,6 @@
    "character_id": null,
    "character_name": "новая-08 · чердак и пыль",
    "situation": "свернулась в оконном сиденье чердака в выцветшей комбинации, крылья-руки вокруг колен",
-   "action": "колени к груди, крылья-руки сложены вокруг, пылинки в луче",
    "carrier_family": "vintage-slip",
    "beat": "witness-object",
    "exposure_intent": "R+",
@@ -635,7 +624,6 @@
    "character_id": null,
    "character_name": "новая-09 · шланг и полдень",
    "situation": "скатывается с гамака во дворе под дугу поливочного шланга, майка мокрая картой",
-   "action": "перекат с гамака в траву, вода стекает с плавника, майка печатает мокрую карту",
    "carrier_family": "tank-strap",
    "beat": "expectation-inversion",
    "exposure_intent": "R+",
@@ -661,7 +649,6 @@
    "character_id": null,
    "character_name": "новая-10 · час татами",
    "situation": "сидит на пятках на татами в распущенной юкате на одном внутреннем поясе, хвост на подушке",
-   "action": "одна рука держит складку ворота, рукав распахнут линией, хвост лежит по подушке",
    "carrier_family": "yukata-belt",
    "beat": "initiative",
    "exposure_intent": "R+",
@@ -687,7 +674,6 @@
    "character_id": null,
    "character_name": "новая-11 · ночной цикл",
    "situation": "сидит боком на пластиковом стуле ночной прачечной с коленями под худи, смотрит свой барабан",
-   "action": "колени на стуле, подбородок на коленях, уши опустились с гулом сушилки",
    "carrier_family": "hoodie-hem",
    "beat": "waiting",
    "exposure_intent": "R+",
@@ -713,7 +699,6 @@
    "character_id": null,
    "character_name": "новая-12 · пена и колени",
    "situation": "лежит в вечерней ванне глубоко, обе руки на бортике, волосы распластаны по воде",
-   "action": "руки зацепились за бортик, воротниковые оборки пульсируют медленно, глаза в потолок",
    "carrier_family": "bath-foam",
    "beat": "quiet-victory",
    "exposure_intent": "R+",
@@ -739,7 +724,6 @@
    "character_id": null,
    "character_name": "новая-13 · час коврика",
    "situation": "скручивание на коврике у окна в спортивном топе и шортах, рога подобраны под счёт",
-   "action": "лопатки отрываются от коврика, рога придержаны, счёт на губах",
    "carrier_family": "sports-bra",
    "beat": "small-rebellion",
    "exposure_intent": "R+",
@@ -765,7 +749,6 @@
    "character_id": null,
    "character_name": "новая-14 · три из шести",
    "situation": "сидит на тёплых половицах в наполовину застёгнутой белой рубашке, рукава на полпути",
-   "action": "обе руки в рукавах наполовину, одна рука держит линию пол, глаза считают пуговицы",
    "carrier_family": "button-down",
    "beat": "caught-in-the-middle",
    "exposure_intent": "R+",
@@ -797,7 +780,6 @@
    "character_id": null,
    "character_name": "новая-15 · плед и гроза",
    "situation": "калачиком у края дивана под стёганым пледом, смотрит грозу в окно, крылья сложены под плед",
-   "action": "плед до подбородка, плечи над складкой, глаза считают вспышки",
    "carrier_family": "quilt-wrap",
    "beat": "witness-object",
    "exposure_intent": "R+",
@@ -823,7 +805,6 @@
    "character_id": null,
    "character_name": "новая-16 · статика и часы",
    "situation": "полулежит на диване перед ночным экраном в пижамной фланели, клыки в улыбке",
-   "action": "голова на подлокотнике, клыки ловят блики экрана, попкорн у бедра",
    "carrier_family": "pajama-set",
    "beat": "deal",
    "exposure_intent": "R+",
@@ -849,7 +830,6 @@
    "character_id": null,
    "character_name": "новая-17 · пар и тюрбан",
    "situation": "сидит на бортике ванны в распахнутом коротком халате и тюрбане между рогами, пар расходится",
-   "action": "одна рука разворачивает край тюрбана, плечи держат вес халата, профиль строгий",
    "carrier_family": "towel-turban",
    "beat": "expectation-inversion",
    "exposure_intent": "R+",
@@ -875,7 +855,6 @@
    "character_id": null,
    "character_name": "новая-18 · час утюга",
    "situation": "гладит завтрашнюю блузку на доске в короткой комбинации, одна бретелька спала с плеча",
-   "action": "прогоняет утюг по шву, бретелька спала, пар тонкой линией",
    "carrier_family": "ironing-slip",
    "beat": "master's-error",
    "exposure_intent": "R+",
@@ -901,7 +880,6 @@
    "character_id": null,
    "character_name": "новая-19 · веранда и лён",
    "situation": "стоит у перил веранды в лён-платье на запах, босая нога за ногой, стакан потеет",
-   "action": "босая нога за пятку, стакан в руке потеет кольцами, узел держит",
    "carrier_family": "linen-dress",
    "beat": "initiative",
    "exposure_intent": "R+",
@@ -927,7 +905,6 @@
    "character_id": null,
    "character_name": "новая-20 · верхняя полка",
    "situation": "забирается коленом на верхнюю полку кладовой за банкой варенья, подол туники задрался",
-   "action": "колено на край полки, обе руки к банке, крылья на холостых",
    "carrier_family": "knit-hem",
    "beat": "confusion",
    "exposure_intent": "R+",
@@ -953,7 +930,6 @@
    "character_id": null,
    "character_name": "новая-21 · трюмо и чешуя",
    "situation": "сидит у трюмо, одна серьга в руке у уха, змеи спорят о проборе в зеркале",
-   "action": "серьга у мочки, змеи качнулись за зеркалом, узел халата устал",
    "carrier_family": "vanity-robe",
    "beat": "small-rebellion",
    "exposure_intent": "R+",
@@ -979,7 +955,6 @@
    "character_id": null,
    "character_name": "новая-22 · тест носителя",
    "situation": "стоит фронтом к камере в перекрученной простыне — тест читаемости найденного носителя",
-   "action": "руки свободны вдоль тела, узел держит сам, поза отказалась помогать",
    "carrier_family": "carrier-legibility-set",
    "beat": "waiting",
    "exposure_intent": "R+",
@@ -1012,7 +987,6 @@
    "character_id": null,
    "character_name": "новая-23 · тест оси",
    "situation": "полуоборот к окну в серой майке — тест оси света из окна (контровой против бокового)",
-   "action": "вес на одну ногу, ближнее плечо ловит край света, глаза к раме",
    "carrier_family": "window-axis-set",
    "beat": "expectation-inversion",
    "exposure_intent": "R+",
@@ -1045,7 +1019,6 @@
    "character_id": null,
    "character_name": "новая-24 · тест лица",
    "situation": "сидит за кухонным столом в белой футболке — тест тега no makeup против нейтрального лица",
-   "action": "обе руки на остывающей чашке, виски сохнут, плечи свободны",
    "carrier_family": "bare-face-set",
    "beat": "caught-in-the-middle",
    "exposure_intent": "R+",
@@ -1078,7 +1051,6 @@
    "character_id": null,
    "character_name": "новая-25 · тест тюрбана",
    "situation": "сидит на бортике ванны, затягивает заправку полотенца — тест тюрбана как якоря регистра",
-   "action": "обе руки затягивают tucked-линию, колени вместе, тюрбан между рогами",
    "carrier_family": "turban-anchor-set",
    "beat": "quiet-victory",
    "exposure_intent": "R+",
@@ -1111,7 +1083,6 @@
    "character_id": null,
    "character_name": "новая-26 · тест зеркала",
    "situation": "стоит у высокого зеркала, рука держит скрещённый фронт рубашки, стёкло держит спину",
-   "action": "одна рука на скрещённой линии, отражение несёт второй угол, глаза в свои глаза",
    "carrier_family": "mirror-double-set",
    "beat": "deal",
    "exposure_intent": "R+",
@@ -1144,7 +1115,6 @@
    "character_id": null,
    "character_name": "новая-27 · тест зерна",
    "situation": "стоит строгим профилем у окна в слипе — тест плёночного зерна против чистого рендера",
-   "action": "подбородок чуть вверх, руки вдоль тела, зерно по всему кадру",
    "carrier_family": "grain-profile-set",
    "beat": "witness-object",
    "exposure_intent": "R+",
@@ -1177,7 +1147,6 @@
    "character_id": null,
    "character_name": "новая-28 · тест момента",
    "situation": "застигнута середине утренней растяжки, руки в верхней дуге, подол майки задрался на ладонь",
-   "action": "руки над головой в верхней точке, подол едет с растяжкой, выдох на губах",
    "carrier_family": "midmotion-set",
    "beat": "initiative",
    "exposure_intent": "R+",
@@ -1210,7 +1179,6 @@
    "character_id": null,
    "character_name": "новая-29 · тест кадра",
    "situation": "подперла щёку ладонью на футоне, кадр слегка наклонен — тест телефона против выстроенного кадра",
-   "action": "щёка на ладони, локоть тонет в футоне, плечи не работают на камеру",
    "carrier_family": "phone-crop-set",
    "beat": "confusion",
    "exposure_intent": "R+",
@@ -1243,7 +1211,6 @@
    "character_id": null,
    "character_name": "новая-30 · тест плотности",
    "situation": "сидит на полу среди честного беспорядка недели, рука держит скрещённый фронт сорочки",
-   "action": "одна рука на скрещённом фронте, вторая на закрытой книге, маленькая фигура в большой комнате",
    "carrier_family": "clutter-room-set",
    "beat": "master's-error",
    "exposure_intent": "R+",
@@ -1273,9 +1240,7 @@
  "slots": [
   {
    "id": "P01",
-   "concept_ref": "P01",
    "genre": "OC",
-   "channel": "oc-rplus",
    "claim": "R+",
    "code_name": "dawn-hime-coffee",
    "character_id": "miyu",
@@ -1312,8 +1277,7 @@
      "leaning at the kitchen counter, one hip set against the edge, both hands cupping a black coffee mug, the flat blue dawn window behind her + upper body three-quarter"
     ],
     "action": [
-     "both hands cupping the warm mug, steam climbing past her chin",
-     "the slipped shoulder reading the shirt's open line"
+     "both hands cupping the warm mug, steam climbing past her chin"
     ],
     "scene": [
      "her own kitchen at first light, the counter bare except the mug",
@@ -1368,9 +1332,7 @@
   },
   {
    "id": "P02",
-   "concept_ref": "P02",
    "genre": "OC",
-   "channel": "oc-rplus",
    "claim": "R+",
    "code_name": "sill-seams",
    "character_id": "mab",
@@ -1465,9 +1427,7 @@
   },
   {
    "id": "P03",
-   "concept_ref": "P03",
    "genre": "OC",
-   "channel": "oc-rplus",
    "claim": "R+",
    "code_name": "day-off-window",
    "character_id": "dove",
@@ -1499,7 +1459,7 @@
     ],
     "wardrobe": [
      "a bubblegum-pink bath towel wrapped chest to thigh, nothing underneath, covered nipples by the towel's tucked fold",
-     "the towel's edge held by one hand at her collarbone, the hip line reading the tuck",
+     "the towel's edge ending at her collarbone, the hip line reading the tuck",
      "bare feet on the bathroom mat, water drops at the ankles"
     ],
     "weave": [
@@ -1562,9 +1522,7 @@
   },
   {
    "id": "P04",
-   "concept_ref": "P04",
    "genre": "VOLT",
-   "channel": "oc-rplus",
    "claim": "R+",
    "code_name": "fog-verdict",
    "character_id": null,
@@ -1645,9 +1603,7 @@
   },
   {
    "id": "P05",
-   "concept_ref": "P05",
    "genre": "VOLT",
-   "channel": "oc-rplus",
    "claim": "R+",
    "code_name": "balcony-denim",
    "character_id": null,
@@ -1730,9 +1686,7 @@
   },
   {
    "id": "P06",
-   "concept_ref": "P06",
    "genre": "VOLT",
-   "channel": "oc-rplus",
    "claim": "R+",
    "code_name": "sheet-claim",
    "character_id": null,
@@ -1771,8 +1725,7 @@
      "crawling over the unmade bed toward the pillow, one knee sinking, the sheet's twist sliding a line across her back, wings folded flat out of the way + mid-thigh up, over-look"
     ],
     "action": [
-     "one knee sinking into the mattress, hands past the pillow",
-     "the sheet's twist riding the back's open line"
+     "one knee sinking into the mattress, hands past the pillow"
     ],
     "scene": [
      "her own bedroom late morning, the bed unmade and honest",
@@ -1817,9 +1770,7 @@
   },
   {
    "id": "P07",
-   "concept_ref": "P07",
    "genre": "VOLT",
-   "channel": "oc-rplus",
    "claim": "R+",
    "code_name": "apron-hour",
    "character_id": null,
@@ -1902,9 +1853,7 @@
   },
   {
    "id": "P08",
-   "concept_ref": "P08",
    "genre": "VOLT",
-   "channel": "oc-rplus",
    "claim": "R+",
    "code_name": "line-day",
    "character_id": null,
@@ -1986,9 +1935,7 @@
   },
   {
    "id": "P09",
-   "concept_ref": "P09",
    "genre": "VOLT",
-   "channel": "oc-rplus",
    "claim": "R+",
    "code_name": "midnight-toast",
    "character_id": null,
@@ -2070,9 +2017,7 @@
   },
   {
    "id": "P10",
-   "concept_ref": "P10",
    "genre": "VOLT",
-   "channel": "oc-rplus",
    "claim": "R+",
    "code_name": "stair-basket",
    "character_id": null,
@@ -2156,9 +2101,7 @@
   },
   {
    "id": "P11",
-   "concept_ref": "P11",
    "genre": "VOLT",
-   "channel": "oc-rplus",
    "claim": "R+",
    "code_name": "attic-slip",
    "character_id": null,
@@ -2247,9 +2190,7 @@
   },
   {
    "id": "P12",
-   "concept_ref": "P12",
    "genre": "VOLT",
-   "channel": "oc-rplus",
    "claim": "R+",
    "code_name": "hose-noon",
    "character_id": null,
@@ -2331,9 +2272,7 @@
   },
   {
    "id": "P13",
-   "concept_ref": "P13",
    "genre": "VOLT",
-   "channel": "oc-rplus",
    "claim": "R+",
    "code_name": "tatami-hour",
    "character_id": null,
@@ -2415,9 +2354,7 @@
   },
   {
    "id": "P14",
-   "concept_ref": "P14",
    "genre": "VOLT",
-   "channel": "oc-rplus",
    "claim": "R+",
    "code_name": "night-cycle",
    "character_id": null,
@@ -2507,9 +2444,7 @@
   },
   {
    "id": "P15",
-   "concept_ref": "P15",
    "genre": "VOLT",
-   "channel": "oc-rplus",
    "claim": "R+",
    "code_name": "foam-hold",
    "character_id": null,
@@ -2591,9 +2526,7 @@
   },
   {
    "id": "P16",
-   "concept_ref": "P16",
    "genre": "VOLT",
-   "channel": "oc-rplus",
    "claim": "R+",
    "code_name": "mat-hour",
    "character_id": null,
@@ -2678,9 +2611,7 @@
   },
   {
    "id": "P17",
-   "concept_ref": "P17",
    "genre": "VOLT",
-   "channel": "oc-rplus",
    "claim": "R+",
    "code_name": "half-buttoned",
    "character_id": null,
@@ -2768,9 +2699,7 @@
   },
   {
    "id": "P18",
-   "concept_ref": "P18",
    "genre": "VOLT",
-   "channel": "oc-rplus",
    "claim": "R+",
    "code_name": "storm-quilt",
    "character_id": null,
@@ -2820,7 +2749,7 @@
     ],
     "style": [
      "stylized 2D anime face",
-     "dark moth eyes wide at the glass, storm-counting",
+     "eyes wide and steady at the glass",
      "the mouth's small o at each far flash"
     ],
     "prose": [
@@ -2851,9 +2780,7 @@
   },
   {
    "id": "P19",
-   "concept_ref": "P19",
    "genre": "VOLT",
-   "channel": "oc-rplus",
    "claim": "R+",
    "code_name": "static-hours",
    "character_id": null,
@@ -2936,9 +2863,7 @@
   },
   {
    "id": "P20",
-   "concept_ref": "P20",
    "genre": "VOLT",
-   "channel": "oc-rplus",
    "claim": "R+",
    "code_name": "steam-turban",
    "character_id": null,
@@ -2976,8 +2901,7 @@
      "sitting on the bath's rim in the after-steam, robe open off the shoulders, turban high between the horns, one hand unwrapping the towel's fold + upper body in strict profile"
     ],
     "action": [
-     "sitting on the bath's rim, one hand at the turban's fold",
-     "the shoulders reading the robe's open weight"
+     "sitting on the bath's rim, one hand at the turban's fold"
     ],
     "scene": [
      "the bathroom after the bath, tiles dark and dripping",
@@ -3020,9 +2944,7 @@
   },
   {
    "id": "P21",
-   "concept_ref": "P21",
    "genre": "VOLT",
-   "channel": "oc-rplus",
    "claim": "R+",
    "code_name": "ironing-hour",
    "character_id": null,
@@ -3060,8 +2982,7 @@
      "bending over the ironing board in the evening kitchen, pressing tomorrow's blouse flat, the slip's one strap off her shoulder, steam in a thin line + mid-thigh up, three-quarter"
     ],
     "action": [
-     "pressing tomorrow's blouse flat along the board",
-     "the fallen strap reading the shoulder's line"
+     "pressing tomorrow's blouse flat along the board"
     ],
     "scene": [
      "the evening kitchen, ironing board up between the counter and the wall",
@@ -3104,9 +3025,7 @@
   },
   {
    "id": "P22",
-   "concept_ref": "P22",
    "genre": "VOLT",
-   "channel": "oc-rplus",
    "claim": "R+",
    "code_name": "veranda-linen",
    "character_id": null,
@@ -3188,9 +3107,7 @@
   },
   {
    "id": "P23",
-   "concept_ref": "P23",
    "genre": "VOLT",
-   "channel": "oc-rplus",
    "claim": "R+",
    "code_name": "top-shelf",
    "character_id": null,
@@ -3273,9 +3190,7 @@
   },
   {
    "id": "P24",
-   "concept_ref": "P24",
    "genre": "VOLT",
-   "channel": "oc-rplus",
    "claim": "R+",
    "code_name": "vanity-snakes",
    "character_id": null,
@@ -3357,9 +3272,7 @@
   },
   {
    "id": "P25",
-   "concept_ref": "P25",
    "genre": "EXP",
-   "channel": "oc-rplus",
    "claim": "R+",
    "code_name": "carrier-legibility-set",
    "character_id": null,
@@ -3440,9 +3353,7 @@
   },
   {
    "id": "P26",
-   "concept_ref": "P26",
    "genre": "EXP",
-   "channel": "oc-rplus",
    "claim": "R+",
    "code_name": "window-axis-set",
    "character_id": null,
@@ -3523,9 +3434,7 @@
   },
   {
    "id": "P27",
-   "concept_ref": "P27",
    "genre": "EXP",
-   "channel": "oc-rplus",
    "claim": "R+",
    "code_name": "bare-face-set",
    "character_id": null,
@@ -3605,9 +3514,7 @@
   },
   {
    "id": "P28",
-   "concept_ref": "P28",
    "genre": "EXP",
-   "channel": "oc-rplus",
    "claim": "R+",
    "code_name": "turban-anchor-set",
    "character_id": null,
@@ -3689,9 +3596,7 @@
   },
   {
    "id": "P29",
-   "concept_ref": "P29",
    "genre": "EXP",
-   "channel": "oc-rplus",
    "claim": "R+",
    "code_name": "mirror-double-set",
    "character_id": null,
@@ -3720,7 +3625,7 @@
      "human"
     ],
     "wardrobe": [
-     "an oversized pink shirt worn loose off both shoulders, nothing underneath, covered nipples by the shirt's crossed front held with one hand",
+     "an oversized pink shirt worn loose off both shoulders, nothing underneath, covered nipples by the shirt's crossed front",
      "the shirt's tails long over the thighs",
      "bare feet on the floorboards"
     ],
@@ -3773,9 +3678,7 @@
   },
   {
    "id": "P30",
-   "concept_ref": "P30",
    "genre": "EXP",
-   "channel": "oc-rplus",
    "claim": "R+",
    "code_name": "grain-profile-set",
    "character_id": null,
@@ -3856,9 +3759,7 @@
   },
   {
    "id": "P31",
-   "concept_ref": "P31",
    "genre": "EXP",
-   "channel": "oc-rplus",
    "claim": "R+",
    "code_name": "midmotion-set",
    "character_id": null,
@@ -3939,9 +3840,7 @@
   },
   {
    "id": "P32",
-   "concept_ref": "P32",
    "genre": "EXP",
-   "channel": "oc-rplus",
    "claim": "R+",
    "code_name": "phone-crop-set",
    "character_id": null,
@@ -4022,9 +3921,7 @@
   },
   {
    "id": "P33",
-   "concept_ref": "P33",
    "genre": "EXP",
-   "channel": "oc-rplus",
    "claim": "R+",
    "code_name": "clutter-room-set",
    "character_id": null,
@@ -4053,7 +3950,7 @@
      "human"
     ],
     "wardrobe": [
-     "a linen camp shirt worn open over the front, nothing underneath, covered nipples by the shirt's crossed front held with one hand",
+     "a linen camp shirt worn open over the front, nothing underneath, covered nipples by the shirt's crossed front",
      "short cotton shorts under the shirt's tails",
      "bare feet among the floor's books"
     ],

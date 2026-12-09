@@ -2,22 +2,15 @@
 
 СТАТУС: **DRAFT — PASS · RENDER READY: тройка OC C-canon утверждена вечерним приказом автора 2026-12-09 (P01 Miyu / P02 Mab / P03 Dove, порядок авторский); рендер-проход не начат, фактический тир неизвестен до вердикта автора; статус партии — ready, НЕ delivered**
 
-FAIL: **0** · WARN: **10** (бюджет 60; полный список — здесь, цензуры нет)
+FAIL: **0** · WARN: **3** (бюджет 60; полный список — здесь, цензуры нет)
 
 ## FAIL (HARD)
 - пусто
 
 ## WARN (SOFT, гипотезы до вердикт-статистики)
-- P01 prose: дубль смысла: wardrobe «the collar open at the throat, one shoulder …» ↔ action «the slipped shoulder reading the shirt's ope…» (4 общих слов) — одно и то же дважды
-- P03 prose: дубль смысла: wardrobe «the towel's edge held by one hand at her col…» ↔ action «one hand holding the towel's tuck at the col…» (4 общих слов) — одно и то же дважды
-- P06 prose: дубль смысла: wardrobe «the sheet's knot at her hip, the back line o…» ↔ action «the sheet's twist riding the back's open lin…» (4 общих слов) — одно и то же дважды
+- P03 prose: дубль смысла: wardrobe «the towel's edge ending at her collarbone, t…» ↔ action «one hand holding the towel's tuck at the col…» (3 общих слов) — одно и то же дважды
 - P17 prose: дубль смысла: wardrobe «a white poplin shirt half-buttoned over bare…» ↔ action «the front's half-line held by one hand's set…» (3 общих слов) — одно и то же дважды
-- P18 prose: дубль смысла: action «the moth eyes following the storm's count…» ↔ style «dark moth eyes wide at the glass, storm-coun…» (3 общих слов) — одно и то же дважды
-- P20 prose: дубль смысла: wardrobe «a short robe hanging open off the shoulders,…» ↔ action «the shoulders reading the robe's open weight…» (3 общих слов) — одно и то же дважды
-- P21 prose: дубль смысла: wardrobe «one strap fallen off the shoulder mid-iron…» ↔ action «the fallen strap reading the shoulder's line…» (3 общих слов) — одно и то же дважды
 - P25 prose: дубль смысла: wardrobe «bare feet on the floorboards…» ↔ scene «a bare test room, floorboards and one window…» (2 общих слов) — одно и то же дважды
-- P29 prose: дубль смысла: wardrobe «an oversized pink shirt worn loose off both …» ↔ action «one hand holding the shirt's crossed line…» (3 общих слов) — одно и то же дважды
-- P33 prose: дубль смысла: wardrobe «a linen camp shirt worn open over the front,…» ↔ action «one hand holding the shirt's crossed line at…» (4 общих слов) — одно и то же дважды
 
 ## REPORT (метрики, не гейтят)
 - драм-биты: 10 — {'waiting': 3, 'witness-object': 4, 'quiet-victory': 4, 'initiative': 4, 'small-rebellion': 3, 'expectation-inversion': 4, 'deal': 3, "master's-error": 3, 'confusion': 3, 'caught-in-the-middle': 2}

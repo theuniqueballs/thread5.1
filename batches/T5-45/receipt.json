@@ -1,9 +1,9 @@
 {
   "batch": "T5-45",
-  "date": "2026-12-08",
+  "date": "2026-12-09",
   "fail": 0,
-  "warn": 10,
-  "sha256": "d4c4de1d2a69ddca",
+  "warn": 3,
+  "sha256": "341a2be590a7bc19",
   "verdict": "PASS",
   "authoring_status": "DRAFT — PASS · RENDER READY: тройка OC C-canon утверждена вечерним приказом автора 2026-12-09 (P01 Miyu / P02 Mab / P03 Dove, порядок авторский); рендер-проход не начат, фактический тир неизвестен до вердикта автора; статус партии — ready, НЕ delivered"
 }
