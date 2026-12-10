@@ -335,6 +335,75 @@ class TestF4IdPairingInGates(unittest.TestCase):
         self.assertTrue(any("сумма 99" in f for f in gates_bad["fail"]))
 
 
+class TestF6RPlusWithoutThesisWarned(unittest.TestCase):
+    """F6 (аудит 2026-12-10, низкий): rplusMatrix срабатывал только при
+    наличии thesis — R+-слот вообще без thesis не проверялся никем и не
+    WARN-ился (живых жертв нет: все R+ пяти партий несут «СУММА»; дефект
+    структурный). Фикс: WARN «матрица непроверяема» — сигнал заявки
+    обязан остаться проверяемым."""
+
+    def test_rplus_without_thesis_warned(self):
+        from core.quality import lint_gates
+        contract = {"standard": {"total": 1, "main": 1, "oc_canon": 0, "exp": 0},
+                    "concepts": [{"id": "P01", "class": "MAIN", "beat": "deal",
+                                  "situation": "она взвешивает талон на весах смены",
+                                  "carrier_family": "tag",
+                                  "recipe": {"shot": "D2", "angle": "A1",
+                                             "affect_ref": None},
+                                  "character_id": None,
+                                  "character_name": "Т"}],
+                    "slots": [{"id": "P01", "claim": "R+",
+                               "pos": {"identity": ["x"], "camera": ["medium shot"]},
+                               "pos_text": "", "neg_text": ""}]}
+        gates = lint_gates(contract, {}, {})
+        warns = [w for w in gates["warn"] if "R+ без thesis" in w]
+        self.assertTrue(warns, "R+ без thesis снова проходит молча")
+        self.assertFalse(any("rplusMatrix" in f for f in gates["fail"]))
+
+    def test_rplus_with_thesis_unchanged(self):
+        """Слот с thesis — прежнее поведение: без «СУММА» — WARN, вне
+        8–12 — FAIL, в диапазоне — тихо."""
+        from core.quality import lint_gates
+        def contract_with(thesis):
+            s = {"id": "P01", "claim": "R+",
+                 "pos": {"identity": ["x"], "camera": ["medium shot"]},
+                 "pos_text": "", "neg_text": ""}
+            if thesis is not None:
+                s["thesis"] = thesis
+            return {"standard": {"total": 1, "main": 1, "oc_canon": 0, "exp": 0},
+                    "concepts": [{"id": "P01", "class": "MAIN", "beat": "deal",
+                                  "situation": "она взвешивает талон на весах смены",
+                                  "carrier_family": "tag",
+                                  "recipe": {"shot": "D2", "angle": "A1",
+                                             "affect_ref": None},
+                                  "character_id": None, "character_name": "Т"}],
+                    "slots": [s]}
+        g = lint_gates(contract_with("СУММА 10"), {}, {})
+        self.assertFalse(any("rplusMatrix" in w for w in g["warn"]))
+        g = lint_gates(contract_with("без суммы"), {}, {})
+        self.assertTrue(any("без матрицы" in w for w in g["warn"]))
+        g = lint_gates(contract_with("СУММА 99"), {}, {})
+        self.assertTrue(any("сумма 99" in f for f in g["fail"]))
+
+    def test_live_batches_zero_victims(self):
+        """Живой счётчик аудита: во всех пяти партиях R+-слоты несут
+        thesis — WARN не добавляет ни одного предупреждения (вывод гейтов
+        не изменился)."""
+        import json
+        from core import characters as cc
+        from core.quality import lint_gates
+        projections = json.loads(
+            cc.PROJ_FILE.read_text(encoding="utf-8"))["projections"]
+        chars = cc.load_core()
+        for b in ("T5-42-beta", "T5-43", "T5-44", "T5-45", "T5-46"):
+            contract = json.loads(
+                (ROOT / "batches" / b / "contract.json").read_text(
+                    encoding="utf-8"))
+            victims = [s["id"] for s in contract["slots"]
+                       if s.get("claim") == "R+" and not s.get("thesis")]
+            self.assertEqual(victims, [], f"{b}: жертвы F6 появились?")
+
+
 class TestF5LawCheckIntegration(unittest.TestCase):
     """F5 (аудит 2026-12-10, средний): LAW-гейт был ручным скриптом вне
     конвейера/CLI, main() безусловно писал rating-table.md даже в

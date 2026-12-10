@@ -408,12 +408,18 @@ def lint_gates(contract: dict, chars: dict, projections: dict) -> dict:
                         "— вне базы-43 (data/negative-base.json)")
 
     # rplusMatrix: R+-claim несёт матрицу 8–12 в THESIS (soft после вердикт-стати
-    # стики; сейчас WARN — гипотеза) — спарка по id (F4)
+    # стики; сейчас WARN — гипотеза) — спарка по id (F4). F6 (аудит
+    # 2026-12-10): R+-слот БЕЗ thesis — WARN «непроверяема», не молчаливый
+    # пропуск: сигнал заявки обязан остаться проверяемым
     for c in concepts:
         s = slot_by_id.get(c["id"])
         if s is None:
             continue
-        if (c.get("exposure_intent") == "R+" or s.get("claim") == "R+") and s.get("thesis"):
+        if c.get("exposure_intent") == "R+" or s.get("claim") == "R+":
+            if not s.get("thesis"):
+                warn.append(f"{s['id']} rplusMatrix: R+ без thesis — матрица "
+                            "непроверяема (F6 аудита 2026-12-10)")
+                continue
             m = re.search(r"СУММА (\d+)", s["thesis"] or "")
             if not m:
                 warn.append(f"{s['id']} rplusMatrix: R+-THESIS без матрицы (суммы нет)")
