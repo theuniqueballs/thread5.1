@@ -231,13 +231,17 @@ class TestPrompt(unittest.TestCase):
 class TestProseGate(unittest.TestCase):
     """PROSE SUPPLEMENTS TAGS — PROSE NEVER REPLACES TAGS (NIGHT SHIFT 2.0,
     2026-12-07): проза — добавка в поле prose (≤2), теговые поля сообщают
-    модели ЧТО РИСОВАТЬ. Аудит advisory: помечает, не удаляет."""
+    модели ЧТО РИСОВАТЬ. Аудит advisory: помечает, не удаляет.
+    Фикстура несёт ЛЕГАЛЬНУЮ механику прикрытия (F1 аудита 2026-12-10:
+    «covered nipples» — не механика по LAW §4, заменена на «palms covering»;
+    слот с одной только этой фразой обязан WARN «без явной механики»).
+    """
 
     def _slot(self, **pos):
         base = {"quality": ["detailed"], "subject": ["1girl", "solo"],
                 "identity": ["black hair", "amber eyes", "tan skin"],
                 "body": ["slim grown build, human"],
-                "wardrobe": ["denim shorts, no bra, covered nipples by her crossed arms"],
+                "wardrobe": ["denim shorts, no bra, palms covering the chest"],
                 "action": ["arms crossed over the chest, fingers interlaced"],
                 "scene": ["station corridor, wet floor"],
                 "camera": ["upper body shot, waist up, viewed from the front"],

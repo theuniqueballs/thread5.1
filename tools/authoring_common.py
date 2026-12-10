@@ -104,6 +104,25 @@ def _evidence(slots: list[dict]) -> None:
         }
 
 
+def _evidence_post_law(slots: list[dict]) -> None:
+    """rating_evidence для партий post-LAW (маркер law_epoch в контракте).
+
+    F1/F2 (аудит 2026-12-10): advisory и полы приказа считаются с эпохой
+    закона — термы law_non_evidence вычитаются, матчинг по границе слова.
+    Legacy-_evidence/_floor_hits сохраняют тела без изменений (гард
+    AST-эквивалентности замороженных копий, TestF7AuthoringCommon) — эпоха
+    живёт отдельной функцией, поведение существующих вызовов не меняется.
+    Будущие билдеры: контракт с law_epoch → _evidence_post_law(slots).
+    """
+    analyzer = quality.SignalAnalyzer()
+    for sl in slots:
+        r = analyzer.analyze(sl["pos"], post_law=True)
+        sl["rating_evidence"] = {
+            "signals": [f"{k}×{v}" for k, v in r["features"].items()] or ["—"],
+            "floors": quality.law_floor_hits(sl["pos"], post_law=True),
+        }
+
+
 def _precheck(contract: dict) -> list[str]:
     """Политика ДО записи: для подтверждённой тройки — ноль допустимых FAIL."""
     problems = pol.validate_future_contract(contract)

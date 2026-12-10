@@ -50,6 +50,15 @@ class SignalAnalyzer:
       exclusive_group: триггер в N словарях группы — ОДИН вклад max(w);
       капы ПОСЛЕ суммирования; cap_fabric=80 при fabric_stack ≥ N (спека);
       claim исключён; X-оверрайд — явные голые состояния (приказ).
+
+    Эпоха закона (F1/F2 аудита 2026-12-10): analyze(pos, post_law=True) —
+    путь партий с маркером law_epoch в контракте. Термы law_non_evidence
+    (PROMPT AUTHORING LAW §4: «covered nipples»/«clothed nipples» — НЕ
+    доказательство R+) вычитаются из словарей и полов; матчинг терминов —
+    по границе слова (II-08 §2-bis «word-coverage»: substring ловил
+    «bra» ⊂ «membrane»/«cobra»/«brass»). Контракт БЕЗ маркера — legacy-путь:
+    advisory печатается в артефакты замороженных партий, байт-в-байт
+    verify-only обязателен (данные не переписываются задним числом).
     """
 
     def __init__(self) -> None:
@@ -67,6 +76,9 @@ class SignalAnalyzer:
         self.dicts = spec["dictionaries"]
         self.floors = spec["law_floors"]
         self.x_override = spec["x_override"]
+        # LAW §4 (F1, аудит 2026-12-10): фразы-не-доказательства — данные,
+        # не код; post-LAW анализ без них в данных громко невозможен
+        self.law_non_evidence = [t.lower() for t in (spec.get("law_non_evidence") or [])]
         self.n_fabric = 1  # вердиктная константа автора (смена — правка спеки)
 
     # -- поля грамматики → взвешенные тексты
@@ -84,11 +96,22 @@ class SignalAnalyzer:
         return out
 
     @staticmethod
-    def _hits(text: str, terms: list[str]) -> int:
+    def _hits(text: str, terms: list[str], word_boundary: bool = False) -> int:
+        # word_boundary (F2, аудит 2026-12-10): II-08 §2-bis — coverage это
+        # «word-coverage»; substring-матч ловил термы внутри чужих слов
         low = text.lower()
+        if word_boundary:
+            return sum(1 for t in terms
+                       if re.search(rf"\b{re.escape(t.lower())}\b", low))
         return sum(1 for t in terms if t.lower() in low)
 
-    def analyze(self, pos: dict) -> dict:
+    def analyze(self, pos: dict, post_law: bool = False) -> dict:
+        if post_law and not self.law_non_evidence:
+            raise ValueError(
+                "signals.json: law_non_evidence отсутствует — post-LAW анализ "
+                "не может исполнить LAW §4 (контракт код↔данные; F1 аудита "
+                "2026-12-10)")
+        non_ev = set(self.law_non_evidence)
         texts = self._texts(pos)
         features: dict[str, int] = {}
         fabric_stack = 0
@@ -97,7 +120,10 @@ class SignalAnalyzer:
         by_id = {d["id"]: d for d in self.dicts}
 
         for d in self.dicts:
-            count = sum(w * self._hits(t, d["terms"]) for t, w in texts) if d["terms"] else 0
+            terms = ([t for t in d["terms"] if t.lower() not in non_ev]
+                     if post_law else d["terms"])
+            count = sum(w * self._hits(t, terms, word_boundary=post_law)
+                        for t, w in texts) if terms else 0
             count = round(count)
             if count:
                 features[d["id"]] = count
@@ -133,11 +159,17 @@ class SignalAnalyzer:
             # только линейную форму)
             all_text = " ".join(u for u, _ in texts).lower()
             fl = self.floors
-            tape = self._hits(all_text, fl["tape"]["terms"])
-            underwear = bool(self._hits(all_text, by_id["r_underwear"]["terms"]))
-            crotch = self._hits(all_text, fl["combo"]["crotch_terms"])
-            hard = bool(self._hits(all_text, by_id["rplus_hard"]["terms"]))
-            handbra = self._hits(all_text, fl["rplus_base"]["handbra_terms"])
+            tape = self._hits(all_text, fl["tape"]["terms"], word_boundary=post_law)
+            underwear = bool(self._hits(all_text, by_id["r_underwear"]["terms"],
+                                        word_boundary=post_law))
+            crotch = self._hits(all_text, fl["combo"]["crotch_terms"],
+                                word_boundary=post_law)
+            hard_terms = by_id["rplus_hard"]["terms"]
+            if post_law:
+                hard_terms = [t for t in hard_terms if t.lower() not in non_ev]
+            hard = bool(self._hits(all_text, hard_terms, word_boundary=post_law))
+            handbra = self._hits(all_text, fl["rplus_base"]["handbra_terms"],
+                                 word_boundary=post_law)
 
             # капы сигнальной классификации ПОСЛЕ суммирования (дефект №2)
             if raw >= 81 or hard or features.get("rplus_soft", 0) >= 2:
@@ -180,6 +212,45 @@ class SignalAnalyzer:
 
 
 # --------------------------------------------------------- lint-гейты
+
+def law_floor_hits(pos: dict, post_law: bool = False) -> list[str]:
+    """Полы приказа, сработавшие по тексту слота (лейблы, якоря — константы).
+
+    Единая реализация в ядре (урок F7 2026-12-09: policy-критичная логика
+    полов не размножается). Историческая авторская копия
+    tools/authoring_common.py::_floor_hits сохраняет тело без изменений —
+    гард AST-эквивалентности замороженных копий (TestF7AuthoringCommon);
+    новые партии и LAW-гейт читают полы отсюда.
+
+    post_law (F1/F2 аудита 2026-12-10): термы law_non_evidence вычитаются
+    из hard-таблицы, матчинг — по границе слова (II-08 «word-coverage»).
+    """
+    spec = json.loads(SIGNALS_FILE.read_text(encoding="utf-8"))
+    fl = spec["law_floors"]
+    non_ev = {t.lower() for t in (spec.get("law_non_evidence") or [])}
+    texts = " ".join(u for f in ("quality", "subject", "identity", "body",
+                                 "wardrobe", "weave", "action", "scene",
+                                 "camera", "style", "prose")
+                     for u in (pos.get(f) or [])).lower()
+
+    def _any(terms: list[str]) -> bool:
+        if post_law:
+            terms = [t for t in terms if t.lower() not in non_ev]
+            return any(re.search(rf"\b{re.escape(t.lower())}\b", texts)
+                       for t in terms)
+        return any(t in texts for t in terms)
+
+    floors: list[str] = []
+    if _any(fl["tape"]["terms"]):
+        floors.append("тейп-93 (приказ 2026-11-26)")
+    uw_terms = next(d["terms"] for d in spec["dictionaries"] if d["id"] == "r_underwear")
+    if _any(uw_terms) and _any(fl["combo"]["crotch_terms"]):
+        floors.append("комбо-108 (бельё + ракурс, приказ 2026-12-05)")
+    hard_terms = next(d["terms"] for d in spec["dictionaries"] if d["id"] == "rplus_hard")
+    if _any(fl["rplus_base"]["handbra_terms"]) or _any(hard_terms):
+        floors.append("пол R+ 81 (handbra/hard-таблица)")
+    return floors
+
 
 def _dedup_signature(concept: dict) -> str:
     verb = (concept["situation"].split() or ["?"])[0].lower()

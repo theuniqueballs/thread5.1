@@ -96,9 +96,16 @@ def build(batch_id: str) -> dict:
     gates["fail"] += [f"concepts: {p}" for p in concept_problems]
 
     # --- сигнальный анализ (advisory, НЕ факт)
+    # Эпоха закона (F1/F2, аудит 2026-12-10): контракт с маркером law_epoch
+    # (например «post-law-2026-12-10») анализируется post-LAW — термы
+    # law_non_evidence (LAW §4: не доказательство R+) вычитаются, матчинг
+    # по границе слова. Контракт БЕЗ маркера — legacy-путь: advisory
+    # печатается в артефакты замороженных партий, verify-only байт-в-байт
+    # обязателен; существующие партии (T5-42-beta…T5-46) маркера не несут.
     analyzer = q.SignalAnalyzer()
+    post_law = bool(contract.get("law_epoch"))
     for s in contract["slots"]:
-        s["advisory"] = analyzer.analyze(s["pos"])
+        s["advisory"] = analyzer.analyze(s["pos"], post_law=post_law)
 
     # --- ПОЛИТИКА (post-flight T5-42, вечерний приказ 2026-12-06):
     # незамороженная партия не может обойти гейты политики — проверка

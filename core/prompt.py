@@ -382,9 +382,15 @@ PROSE_REQUIRED_FIELDS = ("identity", "body", "wardrobe", "action", "scene",
                          "camera", "style")
 EXPRESSION_RE = re.compile(
     r"\b(gaze|glance|eyes|smile|mouth|brow|lips|expression|grin)\b", re.I)
-# механика прикрытия R+-слота: что именно держит кадр (сигналы приказа)
+# механика прикрытия R+-слота: что именно держит кадр (сигналы приказа).
+# F1 (аудит 2026-12-10): «covered nipples» удалена из механик — PROMPT
+# AUTHORING LAW §4: фраза НЕ является доказательством R+ (и слот с ней без
+# явной механики прикрытия обязан WARN-иться). Regex живёт только в
+# незамороженной ветке prose_gate (batch.py) — замороженные партии его не
+# прогоняют; live-эффект на партии без этой фразы — ноль (счётчик
+# T5-46: 0 вхождений; замороженные не пересобираются)
 RPLUS_MECHANICS_RE = re.compile(
-    r"(covered nipples|handbra|with tape|palms covering|tar hands|"
+    r"(handbra|with tape|palms covering|tar hands|"
     r"tar prints|cupped ink)", re.I)
 
 # 4) повторяющиеся смысловые единицы: near-дубли между РАЗНЫМИ КОНТЕНТНЫМИ
