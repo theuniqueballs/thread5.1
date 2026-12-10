@@ -203,5 +203,155 @@ class TestF2WordBoundaryCoverage(unittest.TestCase):
                              for w in pp.prose_gate(slot_ok)))
 
 
+class TestF5LawCheckIntegration(unittest.TestCase):
+    """F5 (аудит 2026-12-10, средний): LAW-гейт был ручным скриптом вне
+    конвейера/CLI, main() безусловно писал rating-table.md даже в
+    замороженные партии (sandbox-прогон на /tmp-копии T5-43 создал файл),
+    заголовок/распределение были захардкожены под T5-46 для любого
+    аргумента, LAW3 claimed-подавление — подстрокой («lamp» ⊂ «clamp»).
+    Фикс: логика в core/law.py (build → gate-report REPORT для post-LAW),
+    law_check.py — CLI-обёртка с FROZEN-гардом, заголовок из данных,
+    claimed по границе слова."""
+
+    def test_claimed_suppression_word_boundary(self):
+        """LAW3: claimed_subjects по границе слова — «clamp» НЕ гасит
+        конфликт по «lamp»; заявленный «lamp» гасит."""
+        from core.law import check_neg_contradiction
+        def slot(claimed):
+            return {"id": "P01", "claim": "R+",
+                    "pos": {"wardrobe": ["desk lamp beside the bed"]},
+                    "neg": {"thematic_guards": ["no lamp, no candles"]},
+                    "claimed_subjects": claimed}
+        problems = check_neg_contradiction([slot(["clamp"])])
+        self.assertTrue(any("negContradiction" in p for p in problems),
+                         "substring-подавление живо: «clamp» погасил «lamp»")
+        self.assertEqual(check_neg_contradiction([slot(["lamp"])]), [])
+
+    def test_rating_table_data_driven(self):
+        """Заголовок (batch_id/состав) и распределение — из данных партии;
+        следов захардкоженного T5-46 («24 R+ / 9 R — исполнен») нет."""
+        from core.law import rating_table
+        contract = {
+            "batch_id": "T5-TEST-NEW",
+            "authoring_status": "DRAFT — TEST",
+            "concepts": [{"id": "P01", "class": "MAIN"},
+                         {"id": "P02", "class": "EXP"}],
+            "slots": [
+                {"id": "P01", "claim": "R+",
+                 "pos": {"wardrobe": ["handbra hold with both palms"]},
+                 "advisory": {"advisory_band": "RPLUS", "score": 81,
+                              "confidence": "low"}},
+                {"id": "P02", "claim": "R",
+                 "pos": {"wardrobe": ["boyshorts waist over the skirt"]},
+                 "advisory": {"advisory_band": "R", "score": 35,
+                              "confidence": "low"}},
+            ],
+        }
+        txt = rating_table(contract)
+        self.assertTrue(txt.startswith(
+            "# T5-TEST-NEW — РЕЙТИНГОВАЯ ТАБЛИЦА (2 строки, ADDENDUM 02)"))
+        self.assertNotIn("T5-46", txt)
+        self.assertNotIn("ADDENDUM 02: 24 R+", txt)
+        self.assertIn("Распределение по контракту: 1 R+ / 1 R", txt)
+        self.assertIn("Статус партии (контракт): DRAFT — TEST", txt)
+
+    def test_frozen_guard_no_write(self):
+        """FROZEN-гард: замороженной партии rating-table.md не пишется
+        (чтение контракта только); незамороженной — пишется. Проверка на
+        /tmp-копии, репо не тронут."""
+        import json as _json
+        import shutil as _shutil
+        import tempfile as _tempfile
+        import unittest.mock as _mock
+        sys.path.insert(0, str(ROOT / "tools"))
+        import law_check
+        with _tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            with _mock.patch.object(law_check, "ROOT", tmp), \
+                 _mock.patch.object(law_check, "FROZEN",
+                                    {"T5-TEST-FZ": "test freeze"}):
+                (tmp / "batches" / "T5-TEST-FZ").mkdir(parents=True)
+                _shutil.copy(ROOT / "batches" / "T5-43" / "contract.json",
+                             tmp / "batches" / "T5-TEST-FZ" / "contract.json")
+                law_check.run("T5-TEST-FZ")
+                self.assertFalse(
+                    (tmp / "batches" / "T5-TEST-FZ" / "rating-table.md").exists(),
+                    "FROZEN-гард провален: файл записан в замороженную")
+                (tmp / "batches" / "T5-TEST-NEW").mkdir(parents=True)
+                contract = {
+                    "batch_id": "T5-TEST-NEW",
+                    "authoring_status": "DRAFT — TEST",
+                    "concepts": [{"id": "P01", "class": "MAIN"}],
+                    "slots": [{"id": "P01", "claim": "R+",
+                               "pos": {"wardrobe": ["handbra hold with both palms"]}}],
+                }
+                (tmp / "batches" / "T5-TEST-NEW" / "contract.json").write_text(
+                    _json.dumps(contract, ensure_ascii=False), encoding="utf-8")
+                rc = law_check.run("T5-TEST-NEW")
+                self.assertEqual(rc, 0)
+                self.assertTrue(
+                    (tmp / "batches" / "T5-TEST-NEW" / "rating-table.md").exists())
+
+    def test_law_report_clean_on_t546(self):
+        """Живая регрессия на авторской партии: T5-46 (built по LAW, готов
+        к ревью автора) — law_report чист; полы через новую единую
+        реализацию core.quality.law_floor_hits."""
+        import json
+        from core import law
+        from core.quality import SignalAnalyzer
+        contract = json.loads(
+            (ROOT / "batches" / "T5-46" / "contract.json").read_text(
+                encoding="utf-8"))
+        sa = SignalAnalyzer()
+        post_law = bool(contract.get("law_epoch"))
+        for s in contract["slots"]:
+            if not s.get("advisory"):
+                s["advisory"] = sa.analyze(s["pos"], post_law=post_law)
+        rep = law.law_report(contract)
+        self.assertTrue(rep["clean"], rep["problems"][:5])
+
+    def test_gate_report_law_section_epoch_gated(self):
+        """gate-report: LAW-секция печатается только у post-LAW партии
+        (маркер law_epoch) — артефакты до-LAW партий, включая замороженные,
+        не меняются ни одним байтом (REPORT-уровень, не FAIL)."""
+        from core.batch import render_gate_report
+        gates = {"fail": [], "warn": [], "warn_budget": 60,
+                 "report": {"distinct_beats": 0, "beat_counts": {},
+                            "carrier_families": 0, "carrier_family_counts": {},
+                            "distances": [], "angles": [], "framings": [],
+                            "cell_counts": {}, "affect_counts": {},
+                            "boundary_hits": 0}}
+        con = {"batch_id": "T5-POST", "title": "t", "theme": {"name": "n"},
+               "core_version": "2", "mode": "CLOCK"}
+        self.assertNotIn("## LAW", render_gate_report(con, gates))
+        gates_law = {**gates, "law": {"problems": [], "notes": ["note-x"],
+                                      "clean": True,
+                                      "verdict": "ЧИСТ — все пять проверок пройдены"}}
+        gr = render_gate_report({**con, "law_epoch": "post-law-2026-12-10"},
+                                gates_law)
+        self.assertIn("## LAW (PROMPT AUTHORING LAW — REPORT, не гейт)", gr)
+        self.assertIn("- вердикт: ЧИСТ", gr)
+        self.assertIn("- note: note-x", gr)
+        gates_law_bad = {**gates, "law": {"problems": [("LAW2", "x")],
+                                          "notes": [], "clean": False,
+                                          "verdict": "1 нарушений"}}
+        gr_bad = render_gate_report({**con, "law_epoch": "post-law-2026-12-10"},
+                                    gates_law_bad)
+        self.assertIn("- LAW2: x", gr_bad)
+        self.assertNotIn("- пусто", gr_bad.split("## LAW")[1].split("## REPORT")[0])
+
+    def test_cli_has_law_command(self):
+        """t5.py law <batch> зарегистрирован (LAW §5: проверка досягаема
+        оператором из CLI; --help не пишет файлы)."""
+        import subprocess
+        r = subprocess.run(
+            [sys.executable, str(ROOT / "tools" / "t5.py"), "law", "--help"],
+            capture_output=True, text=True, timeout=60)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("batch", r.stdout)
+
+
+
+
 if __name__ == "__main__":
     unittest.main()

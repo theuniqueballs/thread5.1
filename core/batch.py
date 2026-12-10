@@ -34,6 +34,7 @@ from pathlib import Path
 from . import ab
 from . import characters as cc
 from . import concepts as cn
+from . import law
 from . import lights as lt
 from . import policy as pol
 from . import prompt as pp
@@ -106,6 +107,15 @@ def build(batch_id: str) -> dict:
     post_law = bool(contract.get("law_epoch"))
     for s in contract["slots"]:
         s["advisory"] = analyzer.analyze(s["pos"], post_law=post_law)
+
+    # --- LAW-гейт (F5, аудит 2026-12-10; LAW §5): проверки подключены к
+    # реальному build. Уровень REPORT: вердикт печатается в gate-report,
+    # конвейерные ярусы (FAIL/WARN) не меняются — перевод в FAIL для
+    # post-LAW партий — решение автора. До-LAW партии (без маркера
+    # law_epoch, включая замороженные) LAW-гейтом не прогоняются — их
+    # артефакты байт-в-байт; до-LAW flood под гейтом — решение автора (а).
+    if post_law:
+        gates["law"] = law.law_report(contract)
 
     # --- ПОЛИТИКА (post-flight T5-42, вечерний приказ 2026-12-06):
     # незамороженная партия не может обойти гейты политики — проверка
@@ -381,6 +391,19 @@ def render_gate_report(con: dict, gates: dict) -> str:
     lines += [f"- {f}" for f in gates["fail"]] or ["- пусто"]
     lines += ["", "## WARN (SOFT, гипотезы до вердикт-статистики)"]
     lines += [f"- {w}" for w in gates["warn"]] or ["- пусто"]
+    law_rep = gates.get("law")
+    if law_rep:
+        # F5 (аудит 2026-12-10): машиночитаемый след LAW-прогона — только у
+        # post-LAW партий (маркер law_epoch); до-LAW партии артефактами не
+        # меняются. REPORT-уровень: FAIL из LAW — решение автора
+        lines += [
+            "", "## LAW (PROMPT AUTHORING LAW — REPORT, не гейт)",
+            f"- вердикт: {law_rep['verdict']} · перевод в FAIL — решение "
+            "автора (F5 аудита 2026-12-10)",
+        ]
+        lines += [f"- {tag}: {msg}" for tag, msg in law_rep["problems"]] \
+            or ["- чисто — все пять проверок пройдены"]
+        lines += [f"- note: {n}" for n in law_rep["notes"]]
     dr = gates["report"]
     lines += [
         "", "## REPORT (метрики, не гейтят)",

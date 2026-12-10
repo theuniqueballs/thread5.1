@@ -7,6 +7,8 @@
   characters         — состав ядра по kind
   signals <batch>    — advisory-анализ всех слотов партии
   build <batch>      — контракт → T5-NN.md + concepts.md + gate-report.md + receipt
+  law <batch>        — LAW-гейт партии (PROMPT AUTHORING LAW): 5 проверок +
+                       рейтинговая таблица (замороженным — чтение только)
   lab <batch>        — шаблон вердиктов партии
   fund               — отчёт фонда (сетка/монокультуры/пустые направления)
   poses [фильтр]     — каталог поз: PL-id | коридор A/B/A+B/SUPPORT/NICHE/UNKNOWN |
@@ -22,6 +24,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from core import batch as cb            # noqa: E402
 from core import characters as cc        # noqa: E402
@@ -96,6 +99,16 @@ def cmd_build(batch: str) -> int:
     if len(g["warn"]) > 10:
         print(f"  … ещё {len(g['warn']) - 10} WARN")
     return 0 if r["verdict"] == "PASS" else 1
+
+
+def cmd_law(batch: str) -> int:
+    """LAW-гейт партии (PROMPT AUTHORING LAW, core/law.py): пять проверок
+    поверх конвейерных гейтов; рейтинговая таблица — только незамороженным
+    (FROZEN-гард, F5 аудита 2026-12-10). Уровень REPORT: код выхода
+    отражает нарушения, конвейерные ярусы не меняются (перевод в FAIL —
+    решение автора)."""
+    import law_check  # tools/law_check.py — CLI-обёртка над core.law
+    return law_check.run(batch)
 
 
 def cmd_lab(batch: str) -> int:
@@ -206,6 +219,7 @@ def main() -> int:
     sub.add_parser("characters")
     p_sig = sub.add_parser("signals"); p_sig.add_argument("batch")
     p_bld = sub.add_parser("build"); p_bld.add_argument("batch")
+    p_law = sub.add_parser("law"); p_law.add_argument("batch")
     p_lab = sub.add_parser("lab"); p_lab.add_argument("batch")
     sub.add_parser("fund")
     sub.add_parser("policy")
@@ -218,7 +232,7 @@ def main() -> int:
     return {
         "migrate": cmd_migrate, "validate": cmd_validate,
         "characters": cmd_characters, "signals": cmd_signals,
-        "build": cmd_build, "lab": cmd_lab, "fund": cmd_fund,
+        "build": cmd_build, "law": cmd_law, "lab": cmd_lab, "fund": cmd_fund,
         "policy": cmd_policy, "locks": cmd_locks, "poses": cmd_poses,
         "prose": cmd_prose,
     }[args.cmd](*( [args.batch] if hasattr(args, "batch") else
