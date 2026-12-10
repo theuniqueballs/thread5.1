@@ -235,6 +235,106 @@ class TestF3DeadCapBranchRemoved(unittest.TestCase):
         self.assertLess(27, 34, "смесь зажата бы мёртвой ветвью — не зажата")
 
 
+class TestF4IdPairingInGates(unittest.TestCase):
+    """F4 (аудит 2026-12-10, средний): ocCanon/yStamp/rplusMatrix спаривали
+    концепт↔слот через zip() по позиции, а charSpec — по id. Контракт с
+    разошедшимся порядком (id-множества равны) проходил id-гейты и
+    проверялся тремя гейтами по ЧУЖИМ парам (ложный FAIL ocCanon доказан
+    живым прогоном на перестановке). Фикс: спарка по slot_by_id +
+    header-FAIL на расхождение позиций (артефакты-рендеры идут по
+    позиции — инвариант порядка теперь явный)."""
+
+    @staticmethod
+    def _lint(concepts, slots, chars=None, projections=None):
+        from core.quality import lint_gates
+        contract = {"standard": {"total": len(concepts), "main": len(concepts),
+                                 "oc_canon": 0, "exp": 0},
+                    "concepts": concepts, "slots": slots}
+        return lint_gates(contract, chars or {}, projections or {})
+
+    @staticmethod
+    def _concept(cid, weave_text=None, oc_id=None):
+        c = {"id": cid, "class": "MAIN", "beat": "initiative",
+             "situation": "она держит штамп смены у окна депо",
+             "carrier_family": f"fam-{cid}", "character_id": oc_id,
+             "character_name": f"Тест {cid}",
+             "recipe": {"shot": "D2", "angle": "A1", "affect_ref": None}}
+        if weave_text:
+            c["recipe"]["weave_text"] = weave_text
+        return c
+
+    @staticmethod
+    def _slot(cid, marker=False, weave=None):
+        pos = {"identity": (["a unique marker tattoo on the collarbone"]
+                            if marker else ["plain grey work uniform"]),
+               "body": ["adult woman"],
+               "camera": ["medium shot, viewed from the front"]}
+        if weave:
+            pos["weave"] = [weave]
+        return {"id": cid, "claim": None, "pos": pos,
+                "pos_text": "", "neg_text": ""}
+
+    _OC = {"oc-x": {"kind": "OC", "id": "oc-x", "name": "X"}}
+    _PROJ = {"oc-x": {"render_tags": ["a unique marker tattoo on the collarbone"]}}
+
+    def test_matching_order_no_fail(self):
+        gates = self._lint([self._concept("P01", oc_id="oc-x")],
+                           [self._slot("P01", marker=True)],
+                           chars=self._OC, projections=self._PROJ)
+        self.assertFalse(any("ocCanon" in f for f in gates["fail"]),
+                         gates["fail"])
+        self.assertFalse(any("порядок" in f for f in gates["fail"]))
+
+    def test_permutation_no_false_occanon_and_header_fail(self):
+        """Перестановка слотов (доказательство аудита): id-гейты зелёные,
+        ocCanon НЕ обвиняет чужой слот; header-FAIL фиксирует расхождение
+        позиций громко."""
+        gates = self._lint(
+            [self._concept("P01", oc_id="oc-x"), self._concept("P02")],
+            [self._slot("P02"), self._slot("P01", marker=True)],
+            chars=self._OC, projections=self._PROJ)
+        occanon = [f for f in gates["fail"] if "ocCanon" in f]
+        self.assertFalse(occanon,
+                         f"ложное обвинение ocCanon живо: {occanon}")
+        header = [f for f in gates["fail"] if "порядок" in f]
+        self.assertTrue(header, "header-инвариант порядка не сработал")
+        self.assertIn("концепт P01 ↔ слот P02", header[0])
+
+    def test_ystamp_pairing_by_id(self):
+        """yStamp при перестановке проверяет свои пары: чужое клеймо не
+        рождает ложный FAIL 1:1 (раньше zip брал weave чужого слота)."""
+        gates = self._lint(
+            [self._concept("P01", weave_text="Y-STAMP-ONE"),
+             self._concept("P02", weave_text="Y-STAMP-TWO")],
+            [self._slot("P02", weave="Y-STAMP-TWO"),
+             self._slot("P01", weave="Y-STAMP-ONE")])
+        ys = [f for f in gates["fail"] if "yStamp" in f]
+        self.assertFalse(ys, f"ложный yStamp-FAIL при перестановке: {ys}")
+        self.assertTrue(any("порядок" in f for f in gates["fail"]))
+        # расхождение по своему id — по-прежнему громкий FAIL
+        gates_bad = self._lint(
+            [self._concept("P01", weave_text="Y-STAMP-ONE")],
+            [self._slot("P01", weave="ДРУГОЕ КЛЕЙМО")])
+        self.assertTrue(any("yStamp" in f for f in gates_bad["fail"]))
+
+    def test_rplus_matrix_pairing_by_id(self):
+        """rplusMatrix при перестановке берёт thesis СВОЕГО слота (раньше
+        сумма чужого слота валидировалась против чужой заявки)."""
+        good = self._slot("P01")
+        good["claim"] = "R+"
+        good["thesis"] = "СУММА 10"
+        gates = self._lint([self._concept("P01"), self._concept("P02")],
+                           [self._slot("P02"), good])
+        self.assertFalse(any("rplusMatrix" in f for f in gates["fail"]),
+                         gates["fail"])
+        bad = self._slot("P02")
+        bad["claim"] = "R+"
+        bad["thesis"] = "СУММА 99"
+        gates_bad = self._lint([self._concept("P01"), self._concept("P02")],
+                               [self._slot("P01"), bad])
+        self.assertTrue(any("сумма 99" in f for f in gates_bad["fail"]))
+
+
 class TestF5LawCheckIntegration(unittest.TestCase):
     """F5 (аудит 2026-12-10, средний): LAW-гейт был ручным скриптом вне
     конвейера/CLI, main() безусловно писал rating-table.md даже в

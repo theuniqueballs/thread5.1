@@ -289,6 +289,16 @@ def lint_gates(contract: dict, chars: dict, projections: dict) -> dict:
         fail.append("header: дубли id концептов")
     if len(slot_ids) != len(set(slot_ids)):
         fail.append("header: дубли id слотов")
+    # F4 (аудит 2026-12-10): инвариант ПОРЯДКА при совпадающем составе id —
+    # артефакты-рендеры идут по позиции (T5-NN.md — по slots, concepts.md —
+    # по concepts), а id-гейты парят по id; расхождение позиций молча
+    # держит артефакты в чужих парах — громкий FAIL, не тихая опора
+    if set(con_ids) == set(slot_ids) and con_ids != slot_ids:
+        wrong = next((f"позиция {i + 1}: концепт {c['id']} ↔ слот {slot_ids[i]}"
+                      for i, c in enumerate(concepts)
+                      if slot_ids[i] != c["id"]), "")
+        fail.append(f"header: порядок концептов ≠ порядку слотов при том же "
+                    f"составе id ({wrong}) — выровнять порядок")
 
     # claimGate: claim в контракте, не в POS (II-08 §3.4); тир-токен — по границе слова
     for s in slots:
@@ -332,8 +342,14 @@ def lint_gates(contract: dict, chars: dict, projections: dict) -> dict:
             if ch["name"].lower().replace(" ", "_") not in name_line and ch["name"].lower() not in name_line:
                 fail.append(f"{s['id']} guestIdentity: имя гостя не последней строкой identity")
 
-    # ocCanon: OC-слоты несут канон-проекцию; канон-локи не нарушены (anti_shield)
-    for c, s in zip(concepts, slots):
+    # ocCanon: OC-слоты несут канон-проекцию; канон-локи не нарушены (anti_shield).
+    # F4 (аудит 2026-12-10): спарка по id (slot_by_id), не по позиции —
+    # zip() обвинял чужой слот в отсутствии канон-тега при перестановке
+    # списков (дисциплина-контраст: charSpec парит по id с самого начала)
+    for c in concepts:
+        s = slot_by_id.get(c["id"])
+        if s is None:
+            continue
         ch = chars.get(c["character_id"])
         if not ch or ch["kind"] != "OC":
             continue
@@ -365,8 +381,11 @@ def lint_gates(contract: dict, chars: dict, projections: dict) -> dict:
                         f"{c['id']} expHypothesis: без поля {missing} — "
                         "шаблон вердиктов читает его")
 
-    # yStamp: weave = дословное вплетение (клеймо 1:1)
-    for c, s in zip(concepts, slots):
+    # yStamp: weave = дословное вплетение (клеймо 1:1) — спарка по id (F4)
+    for c in concepts:
+        s = slot_by_id.get(c["id"])
+        if s is None:
+            continue
         weave = " ".join(s["pos"].get("weave") or [])
         rec = c.get("recipe", {}).get("weave_text")
         if weave and rec and weave.strip() != rec.strip():
@@ -389,8 +408,11 @@ def lint_gates(contract: dict, chars: dict, projections: dict) -> dict:
                         "— вне базы-43 (data/negative-base.json)")
 
     # rplusMatrix: R+-claim несёт матрицу 8–12 в THESIS (soft после вердикт-стати
-    # стики; сейчас WARN — гипотеза)
-    for c, s in zip(concepts, slots):
+    # стики; сейчас WARN — гипотеза) — спарка по id (F4)
+    for c in concepts:
+        s = slot_by_id.get(c["id"])
+        if s is None:
+            continue
         if (c.get("exposure_intent") == "R+" or s.get("claim") == "R+") and s.get("thesis"):
             m = re.search(r"СУММА (\d+)", s["thesis"] or "")
             if not m:
