@@ -171,14 +171,17 @@ class SignalAnalyzer:
             handbra = self._hits(all_text, fl["rplus_base"]["handbra_terms"],
                                  word_boundary=post_law)
 
-            # капы сигнальной классификации ПОСЛЕ суммирования (дефект №2)
+            # капы сигнальной классификации ПОСЛЕ суммирования (дефект №2).
+            # F3 (аудит 2026-12-10): ветвь «elif pg13: cap=34» удалена —
+            # недостижима с db2d1a8 (pg13 уже поглощён elif-ом выше), а
+            # pg13-only слот и так capped честно: raw ≤ 16 по весам
+            # (min(n,2)·8), кап не участвует. II-08 §2-bis: капы — по
+            # таблице данных, без захардкоженных мёртвых ветвей.
             if raw >= 81 or hard or features.get("rplus_soft", 0) >= 2:
                 cap = 119
             elif features.get("rplus_soft") or underwear or features.get("rplus_hard") \
                     or features.get("pg13") or features.get("bumps_amplifiers"):
                 cap = 80
-            elif features.get("pg13"):
-                cap = 34
             else:
                 cap = self.bands["SFW"][1]
             # кап панели тканей (В43): стек ≥ N держит потолок R линейной формы

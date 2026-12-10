@@ -203,6 +203,38 @@ class TestF2WordBoundaryCoverage(unittest.TestCase):
                              for w in pp.prose_gate(slot_ok)))
 
 
+class TestF3DeadCapBranchRemoved(unittest.TestCase):
+    """F3 (аудит 2026-12-10, средний): ветвь капа «elif pg13: cap = 34»
+    недостижима с db2d1a8 — pg13 уже поглощён elif-ом выше (кап 80);
+    pg13-only слот capped честно весами (raw ≤ 16 = min(n,2)·8), кап не
+    участвует. Мёртвая ветвь удалена (II-08 §2-bis: капы — по таблице
+    данных); поведение не меняется — регтест закрепляет pg13-only → PG13."""
+
+    @classmethod
+    def setUpClass(cls):
+        from core.quality import SignalAnalyzer
+        cls.sa = SignalAnalyzer()
+        cls.pg13_only = {"wardrobe": ["bikini", "miniskirt", "cleavage",
+                                      "thighs", "off-shoulder", "short shorts",
+                                      "midriff", "zettai ryouiki", "thighhighs",
+                                      "sexy outfit", "bare shoulders"]}
+
+    def test_pg13_only_band_and_score(self):
+        r = self.sa.analyze(self.pg13_only)
+        self.assertEqual(r["score"], 16)
+        self.assertEqual(r["advisory_band"], "PG13")
+
+    def test_pg13_mixed_with_bigger_signal_cap_80(self):
+        """pg13 в смеси с R-сигналом — ветвь капа 80 (не 34): score
+        8+19 = 27 не зажат потолком pg13-полосы. Поведение прежнее
+        (мёртвая ветвь cap=34 никогда не срабатывала и на смеси)."""
+        pos = {"wardrobe": ["bikini", "lace bra visible"]}
+        r = self.sa.analyze(pos)
+        self.assertEqual(r["score"], 27)
+        self.assertEqual(r["advisory_band"], "PG13")
+        self.assertLess(27, 34, "смесь зажата бы мёртвой ветвью — не зажата")
+
+
 class TestF5LawCheckIntegration(unittest.TestCase):
     """F5 (аудит 2026-12-10, средний): LAW-гейт был ручным скриптом вне
     конвейера/CLI, main() безусловно писал rating-table.md даже в
