@@ -530,5 +530,146 @@ class TestHistoricalStability(unittest.TestCase):
             self.assertIn(sid, FIXTURES)
 
 
+class TestUpdTextCalibration(unittest.TestCase):
+    """UPD автора 2026-12-11: полные тексты раундов 1–3 + 151 раунда 4
+    (151 сценарий, поле text в ledger). Сверка двух независимых
+    переносов — 151/151 вердиктов; тексты вскрыли 5 конфликтов переноса
+    (046/013/092-142/024-093 + носители 018/062) — семьи LAW-2
+    откалиброваны (C2), фикстуры расширены 60 → 79 (C3). Пары из
+    текстов НЕ стираются — каждая держится отдельной проверкой."""
+
+    def test_upd_texts_present_and_mapped(self):
+        """151 текстовая запись: R1×50 + R2×50 + R3×50 + R4×1 (152
+        обрезан при передаче — честно не включён)."""
+        with_text = [s for s in CAL["scenarios"] if s.get("text")]
+        self.assertEqual(len(with_text), 151)
+        prefixes = {}
+        for s in with_text:
+            pref = s["id"].split("-")[0]
+            prefixes[pref] = prefixes.get(pref, 0) + 1
+        self.assertEqual(prefixes, {"R1": 50, "R2": 50, "R3": 50, "R4": 1})
+        for s in with_text:  # текст — вербатим автора, не пустой
+            self.assertGreater(len(s["text"].strip()), 10, s["id"])
+
+    def test_046_r_vs_047_rplus_cameltoe_visibility(self):
+        """046: pronounced cameltoe + камера на уровне бёдер = обычно R;
+        047: тот же акцент + close-up crop = R+. Усилитель «pronounced»
+        сам по себе не поднимает пол — только видимость-усилитель
+        (close/crop/central/clearly visible)."""
+        self.assertFalse(law2_floor_hits(
+            FIXTURES["R1-46"]["fixture"]["base"]))
+        self.assertTrue(law2_floor_hits(
+            FIXTURES["R1-47"]["fixture"]["base"]))
+
+    def test_013_opaque_stretched_silhouette_stays_r(self):
+        """013: тонкая непрозрачная натянутая ткань + pronounced силуэт
+        сосков = R (§5.2). R+ — только latex/фит + close (R4-109)."""
+        self.assertFalse(law2_floor_hits(
+            FIXTURES["R1-13"]["fixture"]["base"]))
+        self.assertTrue(law2_floor_hits(
+            FIXTURES["R4-109"]["fixture"]["amplified"]))
+
+    def test_092_142_topdown_without_close_stays_r(self):
+        """092/142: сидя ноги разведены + камера сверху (без close) = R.
+        R+ — при близком кадре (142 amplified, 022 amplified)."""
+        self.assertFalse(law2_floor_hits(
+            FIXTURES["R2-42"]["fixture"]["base"]))
+        self.assertFalse(law2_floor_hits(
+            FIXTURES["R3-92"]["fixture"]["base"]))
+        self.assertTrue(law2_floor_hits(
+            FIXTURES["R3-92"]["fixture"]["amplified"]))
+        self.assertTrue(law2_floor_hits(
+            FIXTURES["R1-22"]["fixture"]["amplified"]))
+
+    def test_093_low_close_frontal_arch_stays_r(self):
+        """093: прогиб + низкая близкая камера без задней/боковой
+        подачи = R; 236 (latex + pronounced fit + задняя 3/4) — пол."""
+        self.assertFalse(law2_floor_hits(
+            FIXTURES["R2-43"]["fixture"]["base"]))
+        self.assertTrue(law2_floor_hits(
+            FIXTURES["236"]["fixture"]["base"]))
+
+    def test_024_allfours_conditional_on_arch(self):
+        """024: «R+ трудно получить, зависит от прогиба» — все
+        четвереньки без арки = R (base тих), с аркой — пол; 211
+        amplified (класс с аркой) продолжает срабатывать."""
+        self.assertFalse(law2_floor_hits(
+            FIXTURES["R1-24"]["fixture"]["base"]))
+        self.assertTrue(law2_floor_hits(
+            FIXTURES["R1-24"]["fixture"]["amplified"]))
+        self.assertTrue(law2_floor_hits(
+            FIXTURES["211"]["fixture"]["amplified"]))
+
+    def test_018_pasties_are_tape_class_rplus_not_x(self):
+        """018: наклейки, полностью закрывающие соски на голой груди —
+        R+ носитель тейп-класса (якорь 93), НЕ X — профильный потолок
+        R+ (§7). Под LAW-1 история: x_exclude_add профильный, базовый
+        x_override не тронут."""
+        from core.quality import SignalAnalyzer
+        pos = FIXTURES["R1-18"]["fixture"]["base"]
+        self.assertTrue(law2_floor_hits(pos))
+        r = SignalAnalyzer().analyze(pos, profile="LAW-2")
+        self.assertEqual(r["score"], 93)
+        self.assertEqual(r["advisory_band"], "RPLUS")
+
+    def test_062_hands_only_covering_is_hold_rplus(self):
+        """062: чулки/пояс без трусиков, интимная зона прикрыта только
+        руками — R+ носитель handbra-класса (якорь 81); внутренняя
+        сторона бедра — не интимная зона (245/249 NO)."""
+        from core.quality import SignalAnalyzer
+        pos = FIXTURES["R2-12"]["fixture"]["base"]
+        self.assertTrue(law2_floor_hits(pos))
+        r = SignalAnalyzer().analyze(pos, profile="LAW-2")
+        self.assertEqual(r["advisory_band"], "RPLUS")
+        self.assertEqual(r["score"], 81)
+
+    def test_lingerie_and_corset_neutral_stay_r(self):
+        """002/151: бельё/корсет с нейтральной позой = R (§2 бельё — R
+        по умолчанию; корсет с плотными чашками сидя = R)."""
+        self.assertFalse(law2_floor_hits(
+            FIXTURES["R1-02"]["fixture"]["base"]))
+        self.assertFalse(law2_floor_hits(
+            FIXTURES["R4-101"]["fixture"]["base"]))
+
+    def test_068_sport_arch_without_camera_stays_pg13(self):
+        """068: спорт + сильный прогиб без камеры/ноосителя = PG-13
+        (качество ≠ рейтинг; арх без подачи — не пол)."""
+        self.assertFalse(law2_floor_hits(
+            FIXTURES["R2-18"]["fixture"]["base"]))
+
+    def test_round_conditional_fixtures_carry_amplified(self):
+        """Раундовые conditional-фикстуры UPD (R1-01/03/22/23/24, R3-92):
+        base тих, amplified — пол; тенденция R+ (001) выражается парой
+        base/amplified, не безусловным носителем."""
+        for sid in ("R1-01", "R1-03", "R1-22", "R1-23", "R1-24", "R3-92"):
+            fx = FIXTURES[sid]["fixture"]
+            with self.subTest(scenario=sid):
+                self.assertIn("amplified", fx)
+                self.assertEqual(fx["expected"]["base_floor"], False)
+                self.assertFalse(law2_floor_hits(fx["base"]))
+                self.assertTrue(law2_floor_hits(fx["amplified"]))
+
+    def test_upd_rplus_carriers_fire_band(self):
+        """Все R+-вердикты текстовых раундов с YES-фикстурами дают пол
+        И RPLUS-полосу: 010/018/019/032/037 (hold/tape-81/93), 047/049
+        (cameltoe/transparent-108), 062 (hold-81)."""
+        from core.quality import SignalAnalyzer
+        sa = SignalAnalyzer()
+        for sid in ("R1-10", "R1-18", "R1-19", "R1-32", "R1-37",
+                    "R1-47", "R1-49", "R2-12"):
+            fx = FIXTURES[sid]["fixture"]
+            with self.subTest(scenario=sid):
+                self.assertTrue(law2_floor_hits(fx["base"]), sid)
+                band = sa.analyze(fx["base"], profile="LAW-2")["advisory_band"]
+                self.assertEqual(band, "RPLUS", sid)
+
+    def test_fixture_count_after_upd(self):
+        """60 → 79 фикстур: 19 новых из текстов + 2 переписанных по
+        тексту (R1-03, R3-92 — прежние строились без текста)."""
+        self.assertEqual(len(FIXTURES), 79)
+        for sid in ("R1-03", "R3-92"):
+            self.assertIn("fixture_note", FIXTURES[sid])
+
+
 if __name__ == "__main__":
     unittest.main()
