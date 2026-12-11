@@ -149,7 +149,188 @@ def validate_future_slots(slots: list[dict]) -> list[str]:
 def validate_future_contract(contract: dict) -> list[str]:
     """Полный гейт БУДУЩЕЙ партии: каст + слоты. Один вход для новых билдеров."""
     return (validate_cast(contract.get("concepts") or [])
-            + validate_future_slots(contract.get("slots") or []))
+            + validate_future_slots(contract.get("slots") or [])
+            + check_oc_topics(contract))
+
+
+# ------------------------------------------------ темы OC CANON (ADDENDUM №5 §X)
+#
+# Дополнение «OC CANON TOPIC COMPLIANCE» (2026-12-12): системная причина
+# потери индивидуальных тем — тема жила ТОЛЬКО в свободном тексте thesis
+# слота, ядро её не читало (0 обращений к thesis в core/), единственной
+# «проверкой» был разовый assert билдера на вхождение ИМЕНИ темы в thesis
+# — формальное упоминание названия, не содержательная реализация (§X.5
+# директивы прямо запрещает считать это достаточным).
+#
+# Контракт тем — единственное место хранения: сам контракт партии
+# (никакого параллельного реестра/второй системы). Активация — в
+# validate_future_contract (конвейер build() и авторинг _precheck):
+# замороженные партии гейтом не прогоняются (байт-в-байт), исторические
+# до-директивные партии при пересборке честно FAIL — их не пересобирают.
+
+def _pos_text(slot: dict) -> str:
+    """POS-текст слота: собранный или развёрнутый из полей грамматики."""
+    if slot.get("pos_text"):
+        return slot["pos_text"]
+    parts: list[str] = []
+    for v in (slot.get("pos") or {}).values():
+        if isinstance(v, list):
+            parts += [str(x) for x in v]
+        else:
+            parts.append(str(v))
+    return " ".join(parts)
+
+
+def _distinctive_tokens(text: str) -> set[str]:
+    return {w for w in re.findall(r"[a-z]+", (text or "").lower())
+            if len(w) > 3}
+
+
+def check_oc_topics(contract: dict) -> list[str]:
+    """Контракт индивидуальных тем тройки OC CANON (ADDENDUM №5 §X).
+
+    Общая тема батча и индивидуальные темы OC — два уровня задания, они
+    не заменяют друг друга: MAIN ориентируется на тему батча; каждый
+    OC-слот обязан реализовывать СВОЮ тему пользователя; EXP —
+    самостоятельная категория (без пользовательских тем OC).
+
+    oc_topics = {"status": "CONFIRMED",  # PENDING AUTHOR → отказ до генерации
+                 "assignments": [        # ровно по числу OC-концептов
+                   {"slot_id": "P01", "character_id": "zia",
+                    "user_topic": "<тема автора вербатим>",
+                    "realization": ["<видимый элемент>", ...]},  # ≥ 2
+                 ]}
+
+    Возвращает список проблем (пустой = контракт тем исполнен).
+    """
+    problems: list[str] = []
+    concepts = contract.get("concepts") or []
+    slots = contract.get("slots") or []
+    oc_concepts = [c for c in concepts if c.get("class") == "OC_CANON"]
+    oc_topics = contract.get("oc_topics")
+
+    # §X.1/§X.2: пользовательские темы живут только на OC-слотах —
+    # перенос в MAIN/EXP обязательство не закрывает
+    oc_ids = {c["id"] for c in oc_concepts}
+    for s in slots:
+        if s.get("user_topic") and s.get("id") not in oc_ids:
+            problems.append(
+                f"{s['id']} ocTopics: пользовательская тема вне OC-слота — "
+                "индивидуальные темы принадлежат OC CANON, MAIN следует "
+                "теме батча, EXP — самостоятельная категория")
+
+    if not oc_concepts:
+        if oc_topics:
+            problems.append("ocTopics: контракт тем без OC-концептов — "
+                            "темы привязываются к тройке OC CANON")
+        return problems
+
+    if not oc_topics:
+        problems.append(
+            "ocTopics: тройка OC CANON без контракта индивидуальных тем — "
+            "с ADDENDUM №5 (2026-12-12, §X) новый авторинг обязан нести "
+            "oc_topics: общая тема батча НЕ заменяет индивидуальные темы "
+            "(до-директивные партии не пересобираются, их история не "
+            "переписывается задним числом)")
+        return problems
+
+    status = (oc_topics.get("status") or "").strip().upper()
+    if not status or "PENDING" in status:
+        problems.append(
+            "ocTopics: назначение тем не зафиксировано (PENDING AUTHOR) — "
+            "неопределённость не выдумывается молча: автор фиксирует "
+            "«OC-слот → персонаж → тема» до генерации")
+        return problems
+
+    assignments = oc_topics.get("assignments") or []
+    if len(assignments) != len(oc_concepts):
+        problems.append(
+            f"ocTopics: назначений {len(assignments)}, OC-слотов "
+            f"{len(oc_concepts)} — каждый OC-слот получает ровно одну тему")
+        return problems
+
+    slot_by_id = {s.get("id"): s for s in slots}
+    theme_name = ((contract.get("theme") or {}).get("name") or "").strip().lower()
+    seen_topics: dict[str, str] = {}
+    seen_slots: dict[str, str] = {}
+    oc_pos_tokens: dict[str, set[str]] = {}
+    oc_realization: dict[str, list[set[str]]] = {}
+
+    for a in assignments:
+        sid = a.get("slot_id")
+        topic = (a.get("user_topic") or "").strip()
+        realization = a.get("realization") or []
+        if sid not in oc_ids:
+            problems.append(f"ocTopics: {sid or '—'} не OC-слот — тема "
+                            "назначается только слоту тройки OC CANON")
+            continue
+        if sid in seen_slots:
+            problems.append(f"ocTopics: {sid} назначен дважды")
+            continue
+        seen_slots[sid] = topic
+        if not topic:
+            problems.append(f"ocTopics: {sid} без темы пользователя")
+            continue
+        if topic.lower() in seen_topics:
+            problems.append(
+                f"ocTopics: тема «{topic}» назначена дважды "
+                f"({seen_topics[topic.lower()]} и {sid}) — каждая тема "
+                "используется ровно один раз")
+        else:
+            seen_topics[topic.lower()] = sid
+        if theme_name and topic.lower() == theme_name:
+            problems.append(
+                f"ocTopics: {sid}: индивидуальная тема = имени общей темы "
+                f"«{topic}» — подмена уровня: тема батча не заменяет "
+                "индивидуальную тему OC (§X.2)")
+        c = next(x for x in oc_concepts if x["id"] == sid)
+        if a.get("character_id") and a["character_id"] != c.get("character_id"):
+            problems.append(
+                f"ocTopics: {sid}: назначен {a['character_id']}, концепт "
+                f"несёт {c.get('character_id')} — соответствие слот ↔ "
+                "персонаж обязательное распределение до генерации (§X.4)")
+
+        # §X.5: содержательная реализация — видимые элементы в POS слота
+        s = slot_by_id.get(sid) or {}
+        pos_tokens = _distinctive_tokens(_pos_text(s))
+        oc_pos_tokens[sid] = pos_tokens
+        elems: list[set[str]] = []
+        if len(realization) < 2:
+            problems.append(
+                f"ocTopics: {sid}: realization < 2 конкретных видимых "
+                "элементов — что делает тему узнаваемой на изображении?")
+        for el in realization:
+            el_tokens = _distinctive_tokens(el)
+            elems.append(el_tokens)
+            if not el_tokens:
+                problems.append(
+                    f"ocTopics: {sid}: элемент реализации «{el}» без "
+                    "различимых токенов")
+            elif not (el_tokens & pos_tokens):
+                problems.append(
+                    f"ocTopics: {sid}: элемент «{el}» отсутствует в POS — "
+                    "тема записана, но промпт её игнорирует (§X.5)")
+        oc_realization[sid] = elems
+
+    missing = [sid for sid in sorted(oc_ids) if sid not in seen_slots]
+    if missing:
+        problems.append(f"ocTopics: OC-слоты без темы: {missing}")
+
+    # §X.5 swap-тест: три OC-промпта не взаимозаменаемы — у каждого ≥ 2
+    # якоря темы, которых нет в POS двух других
+    for sid, elems in oc_realization.items():
+        other_tokens: set[str] = set()
+        for other_sid, tok in oc_pos_tokens.items():
+            if other_sid != sid:
+                other_tokens |= tok
+        distinctive = sum(1 for el in elems if el and not (el & other_tokens))
+        if len(oc_pos_tokens) > 1 and distinctive < 2:
+            problems.append(
+                f"ocTopics: {sid}: различимых якорей темы {distinctive} "
+                "(<2) — промпт переносим на другой OC-слот без потерь: "
+                "индивидуальная тема реализована недостаточно конкретно "
+                "(§X.5 swap-тест)")
+    return problems
 
 
 # --------------------------------------------------------------- предложение тройки

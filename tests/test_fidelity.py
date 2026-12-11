@@ -608,6 +608,25 @@ def _mini_concept(sid, cls, cid=None, name=None, i=0, **extra):
     return c
 
 
+# ADDENDUM №5 (2026-12-12, §X): индивидуальные POS-якоря тем тройки OC
+# мини-контракта — каждый слот несёт ≥2 видимых элемента СВОЕЙ темы,
+# которых нет у двух других OC-слотов (swap-тест гейта ocTopics)
+_OC_MINI_POS = {
+    "zia": {
+        "wardrobe": ["sequin pasties as the only top"],
+        "action": ["glove-tip resting on the brass ball"],
+    },
+    "liebe": {
+        "scene": ["black tar handprints on the ticket counter"],
+        "action": ["palms pressed into fresh tar"],
+    },
+    "nier": {
+        "scene": ["porcelain mask on the velvet display stand"],
+        "wardrobe": ["opera gloves with silver buckles"],
+    },
+}
+
+
 def _mini_contract():
     """33 концепта/слота: 21 MAIN (фонд-сборка, character_id=None) +
     3 OC CANON (zia/liebe/nier, author_directive) + 9 EXP (фонд+гипотеза)."""
@@ -621,7 +640,8 @@ def _mini_contract():
         sid = f"P{22 + i:02d}"
         concepts.append(_mini_concept(sid, "OC_CANON", cid, cid.title(), i + 21,
                                       author_directive=True))
-        slots.append(_mini_slot(sid, cid, cid.title()))
+        slots.append(_mini_slot(sid, cid, cid.title(),
+                                pos_extra=_OC_MINI_POS[cid]))
     for i in range(9):
         sid = f"P{25 + i:02d}"
         name = f"фонд-эксперимент {i + 1:02d}"
@@ -637,6 +657,26 @@ def _mini_contract():
         "rotation_window": {"batches": []},
         "hypothesis": "", "expectations": [],
         "concepts": concepts, "slots": slots,
+        # ADDENDUM №5 (2026-12-12, §X): тройка OC несёт контракт
+        # индивидуальных тем (общая тема батча их НЕ заменяет) — с этой
+        # директивы «корректный контракт» без oc_topics не существует
+        "oc_topics": {
+            "status": "CONFIRMED",
+            "assignments": [
+                {"slot_id": "P22", "character_id": "zia",
+                 "user_topic": "ТЕНЬ ГЛАВНОЙ СЦЕНЫ",
+                 "realization": _OC_MINI_POS["zia"]["wardrobe"]
+                 + _OC_MINI_POS["zia"]["action"]},
+                {"slot_id": "P23", "character_id": "liebe",
+                 "user_topic": "ЧЁРНЫЕ ОТПЕЧАТКИ",
+                 "realization": _OC_MINI_POS["liebe"]["scene"]
+                 + _OC_MINI_POS["liebe"]["action"]},
+                {"slot_id": "P24", "character_id": "nier",
+                 "user_topic": "ФАРФОРОВАЯ МАСКА",
+                 "realization": _OC_MINI_POS["nier"]["scene"]
+                 + _OC_MINI_POS["nier"]["wardrobe"]},
+            ],
+        },
     }
 
 

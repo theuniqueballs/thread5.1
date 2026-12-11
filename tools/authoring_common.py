@@ -134,6 +134,41 @@ def _precheck(contract: dict) -> list[str]:
     return []
 
 
+def oc_topics_contract(status: str, assignments: list[dict],
+                       note: str = "") -> dict:
+    """ADDENDUM №5 (2026-12-12, §X): контракт индивидуальных тем тройки OC.
+
+    Общая тема батча и индивидуальные темы OC — два уровня задания, они
+    не заменяют друг друга. Каждый OC-слот реализует СВОЮ тему автора;
+    назначение «слот → персонаж → тема» фиксируется ДО генерации.
+    Проверяется гейтом pol.check_oc_topics (через _precheck и конвейер
+    build): без контракта тем новый авторинг партии с тройкой OC
+    НЕ собирается — молчаливая подмена темой батча исключена.
+
+    assignments = [{"slot_id": "P01", "character_id": "zia",
+                    "user_topic": "<тема автора вербатим>",
+                    "realization": ["<видимый элемент>", ...]}, ...]
+    status: "CONFIRMED" (назначение зафиксировано автором) или
+    "PENDING AUTHOR" (провал _precheck — неопределённость не
+    выдумывается молча).
+    """
+    out = {
+        "status": status.strip().upper(),
+        "assignments": [
+            {
+                "slot_id": a["slot_id"],
+                "character_id": a["character_id"],
+                "user_topic": str(a["user_topic"]).strip(),
+                "realization": [str(x).strip() for x in a["realization"]],
+            }
+            for a in assignments
+        ],
+    }
+    if note:
+        out["note"] = note
+    return out
+
+
 def cell_fill(concepts: list[dict], slots: list[dict]) -> None:
     """Клетка D×A×F из текста camera-поля слота (адрес из лестниц)."""
     for rec, sl in zip(concepts, slots):
