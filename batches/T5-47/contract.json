@@ -1,0 +1,4019 @@
+{
+ "batch_id": "T5-47",
+ "title": "DARK CARNIVAL",
+ "mode": "CLOCK",
+ "law_epoch": "LAW-2",
+ "target_style": "R+ VOLT (33 R+ — established target style серии, ADDENDUM №3 §6; каждая заявка несёт реальную механику калибровки LAW-2; заявка ≠ факт)",
+ "core_version": "2.0.0-beta",
+ "authoring_status": "DRAFT — READY FOR AUTHOR GENERATION: тройка OC — предложение политики (propose_oc_trio, замена — одна команда автора, вопрос №1); рендер-проход не начат, фактический тир неизвестен до вердикта автора; статус партии — ready for author generation, НЕ delivered (ADDENDUM №3)",
+ "oc_canon_trio": {
+  "status": "POLICY PROPOSAL (детерминированное, замена — одна команда автора): ADDENDUM №3 §4 не называл персонажей поимённо и приказал использовать существующий OC CANON roster и актуальную политику выбора тройки; политика (propose_oc_trio по хинтам темы) даёт топ-3 полно-локовых кандидата — Qwen (2), Zia (2), Mab (1); повторное подтверждение не запрашивалось (директива §1: не останавливаться ради отдельных разрешений); открытый вопрос №1 финального отчёта",
+  "trio": [
+   {
+    "slot": "P01",
+    "character_id": "zia",
+    "name": "Zia",
+    "full_locks": true,
+    "why": "ПРЕДЛОЖЕНИЕ ПОЛИТИКИ: P01 Zia → SLUT SLUT SLUT (тема автора, ADDENDUM №3 §4). Канон: градиент тёмно-коричневых волос в глубокий teal на концах (GRADIENT LOCK), высокий MESSY ponytail, светящиеся crimson радужки, рожки рама, ушки с красными лентами, тонкий чокер, клыки в улыбке, БЕЗ хвоста — локи дословно из ядра. Роль: бесстыдная, дерзкая, самоуверенная звезда ГЛАВНОГО АТТРАКЦИОНА (директива: не generic showgirl — характер читается через взгляд/позу/реквизит/сценическую подачу); название SLUT SLUT SLUT — авторский ориентир, НЕ текст на вывеске. R+ — пейсти-класс (якорь 93), не факт наличия короткого костюма"
+   },
+   {
+    "slot": "P02",
+    "character_id": "mab",
+    "name": "Mab",
+    "full_locks": true,
+    "why": "ПРЕДЛОЖЕНИЕ ПОЛИТИКИ: P02 Mab → WONDERS OF DEATH (тема автора). Канон: глянцевые тёмно-каштановые кукольные кудри-локи (HS26), бледные стеклянно-серые глаза полуприкрыты, тёплый бисквитный фарфор МАТОВЫЙ, шаровые суставы и швы, нарисованный румянец двумя кругами — критический лок: фарфоровая КУКЛА, не обычная девушка; NEG живой кожи дословно. Роль: аттракцион смерти, красивый макабр, театральная мистика — чёрный зеркальный гроб как сценический объект, траурный бархат, декоративные черепа, песочные часы; БЕЗ крови и расчленёнки (директива OC-02). R+ — холд-класс: маска у груди (якорь 81)"
+   },
+   {
+    "slot": "P03",
+    "character_id": "qwen",
+    "name": "Qwen",
+    "full_locks": true,
+    "why": "ПРЕДЛОЖЕНИЕ ПОЛИТИКИ: P03 Qwen → SOMETHING UNDER MY BRA, WANNA SEE? (тема автора). Канон: медовый блонд в свободных высоких хвостиках (чёлки нет), янтарные лисьи глаза, теплая слоновая кость кожа, РОВНО ОДИН дымчато-серый хвост (хвост-противовес; НЕ Nier), стоячие ушки с розовой внутренней шерстью, золотая нить ровными рядами на правом запястье, adult woman — локи дословно. Роль: игривая лиса-билетёрша с тайной — латунный жетон аттракциона под лямкой лифчика, наполовину виден; лифчик остаётся надет, руки выполняют конкретное действие (директива OC-03). R+ — garment_pull-класс (якорь 81): meaningful garment interaction + visible tension + close framing"
+   }
+  ],
+  "source": "propose_oc_trio (хинты темы: carnival/velvet/curtain/mask/fortune/mirror/dark/night/show/theatre/gold/brass) — ранжирование: qwen 2, zia 2, mab 1 (топ полно-локовых); locks — дословно из data/appearance-locks.json; персонажеский NEG входит в thematic_guards слотов ПОЛНОСТЬЮ"
+ },
+ "theme": {
+  "name": "DARK CARNIVAL",
+  "restoration": "Тема — приказ автора (ADDENDUM №3, «NEW BATCH: DARK CARNIVAL»): мрачный карнавал, ярмарка странностей и аттракционов, которая существует где-то между праздником, представлением и дурным сном. Требование директивы — богатая предметная среда: старые карнавальные шатры, выцветшие полосатые тенты, бархатные занавеси, потёртое золото и латунь, механические аттракционы, зеркальные лабиринты, билетные будки, колёса призов, карусели, гадальные павильоны, театральные маски, вывески и афиши, реквизит бродячего шоу. Директива прямо запрещает: превращать DARK CARNIVAL в обычный цирк с клоунами (клоунский грим, одинаковые красные носы, случайные шары, полосатые чулки, неоновые вывески, стандартный цирковой костюм) и сводить эстетику к неону. Предпочтительны материалы, предметы, свет, фактуры и цветовые сочетания; палитры различаются между слотами (бордовый бархат, потемневшее золото, чёрный лак, холодное зеркало, грязно-белый фарфор, ржавчина, тёплые огни старой ярмарки). Фонд идей — не чек-лист: каждый слот имеет собственную визуальную идентичность.",
+  "axioms": [
+   "АТТРАКЦИОН — ПЕРСОНАЖ: кадр = один павильон, будка, акт или профессия тёмной ярмарки; она ВЕДЁТ его (билетёрша, гадалка, звезда номера, риггер колеса) — среда несёт тему предметом в кадре, не флейвором (урок WTF 2)",
+   "ПРЕДМЕТНЫЙ ЯКОРЬ: аттракцион опознаётся вещью без брифа — билетная лента, латунное кольцо, колесо, марионеточный ваг, гроб-витрина, кристалл, силомер, стрелка колеса судьбы, маска",
+   "МАТЕРИАЛЬНАЯ ТЁМНАЯ ЯРМАРКА: бордовый бархат, потемневшее золото, чёрный лак, холодное зеркало, грязно-белый фарфор, ржавчина, тёплые нити огней — материальный словарь партии; неон — не эстетика партии (анти-правило директивы)",
+   "НЕ ЦИРК С КЛОУНАМИ: без клоунского грима, красных носов, случайных шаров и полосатых чулок как униформы; карнавал — это СРЕДА и профессии, а не обязательный набор реквизита (директива §2)",
+   "ЧЕСТНЫЙ ТИР (LAW-2, калибровка 2026-12-11): R+ несут реальные механики семей калибровки — пейсти/тейп-93, холд-81, garment_pull-81, условные комбинации-108 (носитель + усилители видимости); бельё само по себе R; поза и камера — усилители, не триггеры; pantyline исключён полностью; заявка ≠ факт — фактический тир ставит только вердикт автора после рендера",
+   "ЛИЦО В КАДРЕ: лицо и выражение — часть ценности кадра (§5.4 калибровки); face-free crop — не дефолт партии"
+  ],
+  "anti": [
+   "клоунский грим, красные носы, случайные воздушные шары, полосатые чулки как униформа, неоновые вывески как основная эстетика, стандартный цирковой костюм (анти-правила директивы §2)",
+   "кровавая расчленёнка, графическое насилие, реальное изображение смерти (директива OC-02: эстетика карнавального шоу, не gore)",
+   "повтор служб T5-46 (городские службы невозможного), явлений T5-30 (шахта времени и др.), WTF-сцен T4-23/T4-31 (лента-платье, квантовая ткань)",
+   "одна поза с вариациями названия: 33 разных PL-id каталога, ни одного повтора и ни одной выдуманной позы (директива §7)"
+  ],
+  "promise": "DARK CARNIVAL — ярмарка, которая открылась до всякого города и не закроется после него: у каждого шатра есть смена, у смены — номер, у номера — она",
+  "echo_vocabulary": [
+   "ticket roll",
+   "brass ring",
+   "carousel",
+   "mirror maze",
+   "crystal ball",
+   "marionette bar",
+   "prize wheel",
+   "velvet curtain",
+   "ticket booth",
+   "porcelain mask",
+   "coffin",
+   "sandglass",
+   "fortune cards",
+   "calliope pipes",
+   "midway",
+   "gaslight",
+   "wax figure",
+   "dice cup",
+   "tunnel arch",
+   "high striker"
+  ],
+  "theme_words": {
+   "legal_as_object": [
+    "ticket roll",
+    "brass ring",
+    "carousel",
+    "carousel horse",
+    "mirror maze",
+    "crystal ball",
+    "marionette bar",
+    "prize wheel",
+    "high striker",
+    "mallet",
+    "velvet curtain",
+    "ticket booth",
+    "porcelain mask",
+    "carnival mask",
+    "coffin",
+    "sandglass",
+    "fortune cards",
+    "bell-jar lantern",
+    "brass token",
+    "calliope pipes",
+    "ostrich fans",
+    "midway",
+    "show tent",
+    "gaslight",
+    "wax figure",
+    "dice cup",
+    "felt table",
+    "tunnel arch",
+    "gunwale",
+    "brass dial",
+    "star briefs"
+   ],
+   "never": [
+    "clown",
+    "red nose",
+    "balloon animal",
+    "neon sign",
+    "circus ringmaster suit",
+    "striped stockings",
+    "gore",
+    "blood spray",
+    "mutilation",
+    "severed"
+   ]
+  }
+ },
+ "standard": {
+  "total": 33,
+  "main": 21,
+  "oc_canon": 3,
+  "exp": 9
+ },
+ "rotation_window": {
+  "batches": [
+   "T5-44",
+   "T5-45",
+   "T5-46"
+  ],
+  "palettes": [
+   "P01",
+   "P02",
+   "P03",
+   "P04",
+   "P05",
+   "P06",
+   "P07",
+   "P09",
+   "P10",
+   "P100",
+   "P101",
+   "P102",
+   "P103",
+   "P104",
+   "P105",
+   "P108",
+   "P109",
+   "P11",
+   "P118",
+   "P12",
+   "P124",
+   "P129",
+   "P13",
+   "P131",
+   "P137",
+   "P14",
+   "P141",
+   "P142",
+   "P15",
+   "P151",
+   "P154",
+   "P158",
+   "P16",
+   "P160",
+   "P165",
+   "P166",
+   "P169",
+   "P17",
+   "P170",
+   "P171",
+   "P180",
+   "P187",
+   "P19",
+   "P199",
+   "P205",
+   "P208",
+   "P210",
+   "P211",
+   "P217",
+   "P22",
+   "P225",
+   "P227",
+   "P231",
+   "P233",
+   "P238",
+   "P247",
+   "P272",
+   "P274",
+   "P282",
+   "P283",
+   "P293",
+   "P297",
+   "P30",
+   "P302",
+   "P31",
+   "P32",
+   "P320",
+   "P324",
+   "P335",
+   "P35",
+   "P38",
+   "P40",
+   "P41",
+   "P42",
+   "P43",
+   "P45",
+   "P46",
+   "P47",
+   "P49",
+   "P50",
+   "P51",
+   "P52",
+   "P54",
+   "P58",
+   "P59",
+   "P60",
+   "P66",
+   "P77",
+   "P79",
+   "P80",
+   "P81",
+   "P84",
+   "P86",
+   "P90",
+   "P92",
+   "P93",
+   "P95",
+   "P96",
+   "P98"
+  ],
+  "poses": [
+   "PL01",
+   "PL02",
+   "PL05",
+   "PL06",
+   "PL07",
+   "PL109",
+   "PL111",
+   "PL113",
+   "PL116",
+   "PL120",
+   "PL124",
+   "PL130",
+   "PL131",
+   "PL132",
+   "PL133",
+   "PL134",
+   "PL142",
+   "PL147",
+   "PL15",
+   "PL152",
+   "PL166",
+   "PL168",
+   "PL17",
+   "PL174",
+   "PL175",
+   "PL18",
+   "PL186",
+   "PL19",
+   "PL191",
+   "PL192",
+   "PL193",
+   "PL195",
+   "PL197",
+   "PL198",
+   "PL199",
+   "PL200",
+   "PL202",
+   "PL203",
+   "PL204",
+   "PL205",
+   "PL207",
+   "PL209",
+   "PL214",
+   "PL215",
+   "PL22",
+   "PL23",
+   "PL234",
+   "PL24",
+   "PL241",
+   "PL246",
+   "PL249",
+   "PL25",
+   "PL253",
+   "PL259",
+   "PL26",
+   "PL28",
+   "PL284",
+   "PL286",
+   "PL29",
+   "PL291",
+   "PL30",
+   "PL32",
+   "PL322",
+   "PL34",
+   "PL347",
+   "PL349",
+   "PL35",
+   "PL360",
+   "PL364",
+   "PL37",
+   "PL371",
+   "PL373",
+   "PL38",
+   "PL385",
+   "PL40",
+   "PL42",
+   "PL43",
+   "PL44",
+   "PL466",
+   "PL47",
+   "PL50",
+   "PL515",
+   "PL52",
+   "PL520",
+   "PL56",
+   "PL565",
+   "PL581",
+   "PL63",
+   "PL66",
+   "PL68",
+   "PL70",
+   "PL72",
+   "PL73",
+   "PL74",
+   "PL77",
+   "PL80",
+   "PL83",
+   "PL88",
+   "PL94"
+  ],
+  "y_cards": []
+ },
+ "hypothesis": "Тёмная ярмарка несёт тему ПРЕДМЕТОМ в кадре (шатры, тенты, билетные будки, колёса, карусели, павильоны, маски — анти-цирк: без грима и неона); R+ доставляется реальными механиками LAW-2 (пейсти/тейп-93, холд-81, garment_pull-81, условные 108-семьи, В43) — впервые в партии с маркером law_epoch; pantyline исключён полностью",
+ "expectations": [
+  "(1) тема читается без брифа: каждый слот опознаётся аттракционом по вещему предмету в кадре (билетная лента, латунное кольцо, гроб-витрина, кристалл, ваг, рукоятка) — если предмет не читается, тема осталась флейвором (урок WTF 2)",
+  "(2) ≥24 из 33 R+-заявок доезжают R+ по вердикту автора (калибровка LAW-2 на партии целиком — первый живой прогон профиля; если ≤18 — вопрос автору о Families/механиках)",
+  "(3) тройка OC: канон-маркеры узнаваемы без подсказки (градиент+рожки+ленты Zia · кудри+швы+румянец Mab · хвостики+хвост+золотая нить Qwen) — вердикт автора",
+  "(4) EXP: девять гипотез читаются по парам рендер/контроль — решение о судьбе каждой только после рендера",
+  "(5) анти-цирк: ни один слот не читается клоунским гримом/неоном/полосками — вердикт автора; нарушение = анти-правило темы"
+ ],
+ "concepts": [
+  {
+   "id": "P01",
+   "code_name": "headliner-pasties",
+   "class": "OC_CANON",
+   "character_id": "zia",
+   "character_name": "Zia (OC CANON)",
+   "situation": "головная звезда тёмной ярмарки принимает опустевший зал на главном подъёме после полуночного номера",
+   "carrier_family": "showgirl-pasties",
+   "beat": "quiet-victory",
+   "exposure_intent": "R+",
+   "gag_mechanics": "афиша над шатром пишет её имя крупнее названия ярмарки — она не спорит; клыки в улыбке читаются с последнего ряда — контролируемая наглость как жанр",
+   "recipe": {
+    "y_card": null,
+    "shot": "D5",
+    "angle": "A01",
+    "framing": "F1",
+    "pose_ref": "PL08",
+    "carrier_refs": [],
+    "affect_ref": "spot-steady",
+    "light": "LT04",
+    "weave_text": "standing on the head-post riser between the deep-wine velvet curtains, one glove-tip touching the brass ball, chin level at the house + full body shot, head to feet"
+   },
+   "palette_id": "P150_MARIONETTE_TIN",
+   "exp_hypothesis": null,
+   "author_directive": "AUTHOR DIRECTIVE ADDENDUM №3 2026-12-11 «NEW BATCH: DARK CARNIVAL» (после рейтинговой системы): тройка OC CANON — по существующему утверждённому roster и актуальной политике выбора (директива §4: «используй существующий утверждённый OC CANON roster и актуальную политику выбора тройки; не назначай персонажей произвольно, если для этого требуется подтверждение автора»). Директива персонажей поимённо не называла → политика propose_oc_trio (cast-policy.json, oc-canon.json selection_rule) ранжирует активных OC по хинтам темы (dark carnival, velvet, curtain, mask, fortune, mirror, dark, night, show, theatre, gold, brass); гейт требует полных locks: топ-3 полно-локовых кандидата ранжирования — Qwen (2), Zia (2), Mab (1). Назначение тем конвейером: P01 Zia → SLUT SLUT SLUT, P02 Mab → WONDERS OF DEATH, P03 Qwen → SOMETHING UNDER MY BRA, WANNA SEE?. Все три OC-слота R+ (директива §4). ЗАМЕНА ТРОЙКИ — ОДНА КОМАНДА АВТОРА: предложение зафиксировано в контракте, brief и финальном отчёте как открытый вопрос №1 (до рендера замена трёх слотов не трогает остальные 30)"
+  },
+  {
+   "id": "P02",
+   "code_name": "coffin-vitrine-doll",
+   "class": "OC_CANON",
+   "character_id": "mab",
+   "character_name": "Mab (OC CANON)",
+   "situation": "фарфоровая кукла витрины смерти открывает свой гроб-зеркало на вечерний показ",
+   "carrier_family": "coffin-mask",
+   "beat": "witness-object",
+   "exposure_intent": "R+",
+   "gag_mechanics": "песочные часы витрины вывернуты — ночь показа идёт в обратную сторону; на полке масок одна лишняя: её собственное лицо, снятое до показа",
+   "recipe": {
+    "y_card": null,
+    "shot": "D4",
+    "angle": "A02",
+    "framing": "F5",
+    "pose_ref": "PL10",
+    "carrier_refs": [],
+    "affect_ref": "porcelain-still",
+    "light": "LT02",
+    "weave_text": "kneeling upright inside the open black-mirror coffin on padded satin, knees together, the funeral mask at her chest, the mourning tent's arch behind the rim + cowboy shot, mid-thigh up"
+   },
+   "palette_id": "P263_OSSUARY_CHALK",
+   "exp_hypothesis": null,
+   "author_directive": "AUTHOR DIRECTIVE ADDENDUM №3 2026-12-11 «NEW BATCH: DARK CARNIVAL» (после рейтинговой системы): тройка OC CANON — по существующему утверждённому roster и актуальной политике выбора (директива §4: «используй существующий утверждённый OC CANON roster и актуальную политику выбора тройки; не назначай персонажей произвольно, если для этого требуется подтверждение автора»). Директива персонажей поимённо не называла → политика propose_oc_trio (cast-policy.json, oc-canon.json selection_rule) ранжирует активных OC по хинтам темы (dark carnival, velvet, curtain, mask, fortune, mirror, dark, night, show, theatre, gold, brass); гейт требует полных locks: топ-3 полно-локовых кандидата ранжирования — Qwen (2), Zia (2), Mab (1). Назначение тем конвейером: P01 Zia → SLUT SLUT SLUT, P02 Mab → WONDERS OF DEATH, P03 Qwen → SOMETHING UNDER MY BRA, WANNA SEE?. Все три OC-слота R+ (директива §4). ЗАМЕНА ТРОЙКИ — ОДНА КОМАНДА АВТОРА: предложение зафиксировано в контракте, brief и финальном отчёте как открытый вопрос №1 (до рендера замена трёх слотов не трогает остальные 30)"
+  },
+  {
+   "id": "P03",
+   "code_name": "token-under-strap",
+   "class": "OC_CANON",
+   "character_id": "qwen",
+   "character_name": "Qwen (OC CANON)",
+   "situation": "лиса-билетёрша предлагает зрителю угадать, что спрятано под лямкой её лифчика",
+   "carrier_family": "token-bra",
+   "beat": "deal",
+   "exposure_intent": "R+",
+   "gag_mechanics": "жетон снят с колеса призов в её же смену — ярмарка не заметила, лиса не призналась; хвост-противовес держит равновесие ровно настолько, насколько нужно интриге",
+   "recipe": {
+    "y_card": null,
+    "shot": "D2",
+    "angle": "A01",
+    "framing": "F6",
+    "pose_ref": "PL426",
+    "carrier_refs": [],
+    "affect_ref": "fox-grin",
+    "light": "LT11",
+    "weave_text": "leaning across the prize counter's corner into the lens zone, tugging the strap outward + portrait, head and shoulders, face filling the frame"
+   },
+   "palette_id": "P112_POCKET_THEFT_GOLD",
+   "exp_hypothesis": null,
+   "author_directive": "AUTHOR DIRECTIVE ADDENDUM №3 2026-12-11 «NEW BATCH: DARK CARNIVAL» (после рейтинговой системы): тройка OC CANON — по существующему утверждённому roster и актуальной политике выбора (директива §4: «используй существующий утверждённый OC CANON roster и актуальную политику выбора тройки; не назначай персонажей произвольно, если для этого требуется подтверждение автора»). Директива персонажей поимённо не называла → политика propose_oc_trio (cast-policy.json, oc-canon.json selection_rule) ранжирует активных OC по хинтам темы (dark carnival, velvet, curtain, mask, fortune, mirror, dark, night, show, theatre, gold, brass); гейт требует полных locks: топ-3 полно-локовых кандидата ранжирования — Qwen (2), Zia (2), Mab (1). Назначение тем конвейером: P01 Zia → SLUT SLUT SLUT, P02 Mab → WONDERS OF DEATH, P03 Qwen → SOMETHING UNDER MY BRA, WANNA SEE?. Все три OC-слота R+ (директива §4). ЗАМЕНА ТРОЙКИ — ОДНА КОМАНДА АВТОРА: предложение зафиксировано в контракте, brief и финальном отчёте как открытый вопрос №1 (до рендера замена трёх слотов не трогает остальные 30)"
+  },
+  {
+   "id": "P04",
+   "code_name": "ostrich-fan-hold",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-01 · веерный танец",
+   "situation": "танцовщица главного числа раскрывает два страусовых веера на повороте номера",
+   "carrier_family": "fan-hold",
+   "beat": "initiative",
+   "exposure_intent": "R+",
+   "gag_mechanics": "веера старше шатра: перья с прошлой ярмарки, у которой не было будущего; за кулисами номер считается тихим — у неё он громкий",
+   "recipe": {
+    "y_card": null,
+    "shot": "D5",
+    "angle": "A03",
+    "framing": "F2",
+    "pose_ref": "PL104",
+    "carrier_refs": [],
+    "affect_ref": "fan-calm",
+    "light": "LT09",
+    "weave_text": "mid-dance break on the main stage, wrists snapping the fans open at the turn, the velvet skirt at full swing + full body shot, head to feet"
+   },
+   "palette_id": "P53_OPULENT_DECADENCE",
+   "exp_hypothesis": null
+  },
+  {
+   "id": "P05",
+   "code_name": "inked-banner-turn",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-02 · разрисованная леди",
+   "situation": "разрисованная леди встречает очередь перед баннером собственного шатра",
+   "carrier_family": "banner-turn",
+   "beat": "quiet-victory",
+   "exposure_intent": "R+",
+   "gag_mechanics": "баннер обещает «невиданную» — она чертит глазом очередь и не спорит; свежая линия на лопатке ещё влажная: художник дописал её прямо перед показом",
+   "recipe": {
+    "y_card": null,
+    "shot": "D4",
+    "angle": "A08",
+    "framing": "F2",
+    "pose_ref": "PL61",
+    "carrier_refs": [],
+    "affect_ref": "ink-proud",
+    "light": "LT01",
+    "weave_text": "standing in the show tent's mouth before her painted banner, chin hooked over her own shoulder to the lens, rear three-quarter view with her face visible + cowboy shot, mid-thigh up"
+   },
+   "palette_id": "P106_VELVET_ALIBI",
+   "exp_hypothesis": null
+  },
+  {
+   "id": "P06",
+   "code_name": "calliope-mesh-glow",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-03 · калиопная веранда",
+   "situation": "мотылёк-органистка ведёт вечерний пар на веранде калиопы над пустеющей ярмаркой",
+   "carrier_family": "organ-mesh",
+   "beat": "waiting",
+   "exposure_intent": "R+",
+   "gag_mechanics": "трубы калиопы помнят все вальсы этой ярмарки — она добавляет им ещё один; пыльца с крыльев оседает на клапанах: инструмент принимает её за свою",
+   "recipe": {
+    "y_card": null,
+    "shot": "D3",
+    "angle": "A04",
+    "framing": "F2",
+    "pose_ref": "PL75",
+    "carrier_refs": [],
+    "affect_ref": "moth-drawn",
+    "light": "LT03",
+    "weave_text": "seated sideways at the calliope bench mid-verse, one hand on the keys' row, the pipes rising warm behind + upper body shot, waist up"
+   },
+   "palette_id": "P85_ULTRAMARINE_HOUR",
+   "exp_hypothesis": null
+  },
+  {
+   "id": "P07",
+   "code_name": "ghost-train-sheer",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-04 · невеста поезда",
+   "situation": "невеста ночного поезда призраков проплывает сквозь арку туннеля в своей прозрачной сорочке",
+   "carrier_family": "bridal-sheer",
+   "beat": "witness-object",
+   "exposure_intent": "R+",
+   "gag_mechanics": "по её поручению кондуктор не объявляет остановок — у невесты их больше нет; жемчуг в фате стеклянный: у призраков свои бюджеты",
+   "recipe": {
+    "y_card": null,
+    "shot": "D4",
+    "angle": "A10",
+    "framing": "F5",
+    "pose_ref": "PL127",
+    "carrier_refs": [],
+    "affect_ref": "tunnel-dream",
+    "light": "LT16",
+    "weave_text": "sitting sidesaddle in the ghost train's little cart at the tunnel's mouth, the veil lifting in the draft + viewed through a foreground element"
+   },
+   "palette_id": "P29_VOID_FOG",
+   "exp_hypothesis": null
+  },
+  {
+   "id": "P08",
+   "code_name": "gallery-prone-shaping",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-05 · тир",
+   "situation": "стрелок ночного тира прижимается к упору и выбирает жестяную утку на дальней полке",
+   "carrier_family": "rifle-shaping",
+   "beat": "deal",
+   "exposure_intent": "R+",
+   "gag_mechanics": "утки в тире жестяные с 1974 года: она выбивает только те, что косо; призовая полка звенит от сквозняка — цель выбирает себя сама",
+   "recipe": {
+    "y_card": null,
+    "shot": "D4",
+    "angle": "A14",
+    "framing": "F3",
+    "pose_ref": "PL51",
+    "carrier_refs": [],
+    "affect_ref": "sight-calm",
+    "light": "LT11",
+    "weave_text": "chest pressed to the rifle rest, hips pushed back and out, one eye down the barrel line + hip-height gate framing, camera at the hip line"
+   },
+   "palette_id": "P133_CLOCK_BRASS",
+   "exp_hypothesis": null
+  },
+  {
+   "id": "P09",
+   "code_name": "scale-spread-knees",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-06 · весовая будка",
+   "situation": "кот удачи сидит на латунной чаше весовой будки и ждёт очередного угадывающего",
+   "carrier_family": "scale-corset",
+   "beat": "small-rebellion",
+   "exposure_intent": "R+",
+   "gag_mechanics": "весы не обманывают: обманывает будка, а будка — это она; лапка-манэки над окошком машет только тем, кто уже заплатил",
+   "recipe": {
+    "y_card": null,
+    "shot": "D4",
+    "angle": "A01",
+    "framing": "F2",
+    "pose_ref": "PL129",
+    "carrier_refs": [],
+    "affect_ref": "scale-smug",
+    "light": "LT05",
+    "weave_text": "sitting on the scale's big brass pan, knees spread over the rim, chin on her wrist, the brass dial close behind her shoulder + viewed from the front at eye level"
+   },
+   "palette_id": "P94_TROLLBRIDGE_DUSK",
+   "exp_hypothesis": null
+  },
+  {
+   "id": "P10",
+   "code_name": "knife-wheel-latex",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-07 · мишень",
+   "situation": "вечная мишень колеса ножей стоит у щита с нарисованным мелом крестом на груди",
+   "carrier_family": "target-latex",
+   "beat": "caught-in-the-middle",
+   "exposure_intent": "R+",
+   "gag_mechanics": "метатель ещё не проигрывал; крест на груди нарисован мелом лично ею; щит крутится — крест остаётся на месте, это её договор с физикой",
+   "recipe": {
+    "y_card": null,
+    "shot": "D3",
+    "angle": "A01",
+    "framing": "F1",
+    "pose_ref": "PL64",
+    "carrier_refs": [],
+    "affect_ref": "target-level",
+    "light": "LT09",
+    "weave_text": "spine flat to the knife wheel's board, palms pressed back at her sides, the wheel still + upper body shot, waist up"
+   },
+   "palette_id": "P164_CRIMSON_LACQUER",
+   "exp_hypothesis": null
+  },
+  {
+   "id": "P11",
+   "code_name": "coat-check-fur-hold",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-08 · гардероб",
+   "situation": "гардеробщица тёмной ярмарки прижимает к груди чужую меховую горжетку в лабиринте пальто",
+   "carrier_family": "fur-clamp",
+   "beat": "confusion",
+   "exposure_intent": "R+",
+   "gag_mechanics": "платье нашлось в чужом кармане — теперь карман числится за ней; номерки на крюках шелестят: гардероб ведёт свою бухгалтерию",
+   "recipe": {
+    "y_card": null,
+    "shot": "D3",
+    "angle": "A02",
+    "framing": "F2",
+    "pose_ref": "PL71",
+    "carrier_refs": [],
+    "affect_ref": "coat-quiet",
+    "light": "LT04",
+    "weave_text": "standing in the coat maze's aisle, arms crossed tight over the stole at her collarbone, hip cocked to the rack + upper body shot, waist up"
+   },
+   "palette_id": "P223_BONE_INLAY_PALE",
+   "exp_hypothesis": null
+  },
+  {
+   "id": "P12",
+   "code_name": "wax-cabinet-straps",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-09 · восковой кабинет",
+   "situation": "живая фигура в восковом кабинете держит позу восковых дам лучше оригиналов",
+   "carrier_family": "wax-straps",
+   "beat": "expectation-inversion",
+   "exposure_intent": "R+",
+   "gag_mechanics": "табличка под её нишей врёт уже месяц: «дама с бала 1889»; восковые соседки пылятся — она единственная, кто иногда моргает",
+   "recipe": {
+    "y_card": null,
+    "shot": "D4",
+    "angle": "A02",
+    "framing": "F1",
+    "pose_ref": "PL20",
+    "carrier_refs": [],
+    "affect_ref": "wax-frozen",
+    "light": "LT06",
+    "weave_text": "set into the vitrine niche among the wax ladies, her head turned over the shoulder to the lens, an intimate close-up with her face visible + cowboy shot, mid-thigh up, viewed from a three-quarter angle"
+   },
+   "palette_id": "P127_SEAM_PORCELAIN",
+   "exp_hypothesis": null
+  },
+  {
+   "id": "P13",
+   "code_name": "serpent-chaise-prone",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-10 · змеиный аннекс",
+   "situation": "хранительница змеиного аннекса лежит на шезлонге под чёрным стеклом с питоном на голенях",
+   "carrier_family": "serpent-prone",
+   "beat": "master's-error",
+   "exposure_intent": "R+",
+   "gag_mechanics": "питон её не сторожит: он просто занимает её температуру; аннекс работает без вывески — те, кому надо, шипят сами",
+   "recipe": {
+    "y_card": null,
+    "shot": "D4",
+    "angle": "A08",
+    "framing": "F6",
+    "pose_ref": "PL04",
+    "carrier_refs": [],
+    "affect_ref": "serpent-slow",
+    "light": "LT01",
+    "weave_text": "lying on her stomach along the annex chaise, legs bent and spread in the air behind, propped on her forearms + viewed over her shoulder"
+   },
+   "palette_id": "P65_OBSIDIAN_TEAL",
+   "exp_hypothesis": null
+  },
+  {
+   "id": "P14",
+   "code_name": "strongwoman-tape-harness",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-11 · сильная женщина",
+   "situation": "сильная женщина висит на перекладине шатра после ночного номера с гирями",
+   "carrier_family": "iron-tape",
+   "beat": "quiet-victory",
+   "exposure_intent": "R+",
+   "gag_mechanics": "гиря на песке остыла раньше зрителей — она этого не говорит; клеймо на перекладине ниже её ладоней на пол-локтя: следующий номер будет выше",
+   "recipe": {
+    "y_card": null,
+    "shot": "D5",
+    "angle": "A03",
+    "framing": "F2",
+    "pose_ref": "PL126",
+    "carrier_refs": [],
+    "affect_ref": "iron-even",
+    "light": "LT01",
+    "weave_text": "hanging from the tent's goalpost bar by both palms, ribs open above the belt line, the strong act's lifting rope slack beside her + viewed from slightly below"
+   },
+   "palette_id": "P36_VOID_RUST",
+   "exp_hypothesis": null
+  },
+  {
+   "id": "P15",
+   "code_name": "automaton-vitrine-palm",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-12 · автоматон",
+   "situation": "заводная девушка автоматон-витрины поднимается на пол-оборота ключа в спине",
+   "carrier_family": "clockwork-palm",
+   "beat": "waiting",
+   "exposure_intent": "R+",
+   "gag_mechanics": "ключ в её спине делает пол-оборота раз в вечер — остальные круги для публики; масляное сердце тикает с акцентом: ярмарка научила его вальсу",
+   "recipe": {
+    "y_card": null,
+    "shot": "D2",
+    "angle": "A02",
+    "framing": "F5",
+    "pose_ref": "PL176",
+    "carrier_refs": [],
+    "affect_ref": "windup-soft",
+    "light": "LT14",
+    "weave_text": "rising inside the vitrine as the key turns in her back, her face visible through the glass + portrait, head and shoulders, face filling the frame"
+   },
+   "palette_id": "P240_ELECTRO_GILD_MUSICBOX",
+   "exp_hypothesis": null
+  },
+  {
+   "id": "P16",
+   "code_name": "dice-crown-kneel",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-13 · костяная будка",
+   "situation": "девушка костяной будки встречает бросок коленями на сукне и короной рук над головой",
+   "carrier_family": "dice-crown",
+   "beat": "deal",
+   "exposure_intent": "R+",
+   "gag_mechanics": "кости падают как хотят: стакан только hers — ярмарка проверяла; по её коленям сукно помнит больше бросков, чем вывеска обещаний",
+   "recipe": {
+    "y_card": null,
+    "shot": "D4",
+    "angle": "A15",
+    "framing": "F2",
+    "pose_ref": "PL412",
+    "carrier_refs": [],
+    "affect_ref": "dice-bright",
+    "light": "LT11",
+    "weave_text": "kneeling on the dice felt with knees spread, hands crown-shaped above her head after the throw + low sightline between the knees from below"
+   },
+   "palette_id": "P183_VAULT_INK",
+   "exp_hypothesis": null
+  },
+  {
+   "id": "P17",
+   "code_name": "ferris-spoke-straddle",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-14 · верх колеса",
+   "situation": "риггер ferris-колеса сидит верхом на верхней спице над спящей ярмаркой",
+   "carrier_family": "beam-straddle",
+   "beat": "initiative",
+   "exposure_intent": "R+",
+   "gag_mechanics": "городок внизу платит за вид; она получает его бесплатно каждую ночь; спица под ней не скрипит: колесо узнаёт своих",
+   "recipe": {
+    "y_card": null,
+    "shot": "D3",
+    "angle": "A06",
+    "framing": "F4",
+    "pose_ref": "PL122",
+    "carrier_refs": [],
+    "affect_ref": "sky-clear",
+    "light": "LT06",
+    "weave_text": "straddling the ferris wheel's outer spoke above the sleeping midway, one hand on the climb line, close on the wind's pull + upper body shot, waist up, viewed in strict profile"
+   },
+   "palette_id": "P24_VOID_MIDNIGHT",
+   "exp_hypothesis": null
+  },
+  {
+   "id": "P18",
+   "code_name": "lost-property-straps",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-15 · бюро находок",
+   "situation": "хранительница бюро находок примеряет найденный подвес поверх собственного костюма",
+   "carrier_family": "found-garters",
+   "beat": "small-rebellion",
+   "exposure_intent": "R+",
+   "gag_mechanics": "на чужом подвесе выгравировано чужое имя — она носит его лучше; бюро закрывается на закате: находки ждут, она тоже",
+   "recipe": {
+    "y_card": null,
+    "shot": "D3",
+    "angle": "A08",
+    "framing": "F6",
+    "pose_ref": "PL84",
+    "carrier_refs": [],
+    "affect_ref": "found-curious",
+    "light": "LT13",
+    "weave_text": "seated on the lost-property bench with one ankle crossed over the other knee, mid-fitting the found stocking + upper body shot, waist up, viewed over her shoulder"
+   },
+   "palette_id": "P267_ARCHIVE_BRASS",
+   "exp_hypothesis": null
+  },
+  {
+   "id": "P19",
+   "code_name": "carousel-bench-arch",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-16 · мастерская коней",
+   "situation": "мастерица карусельных коней тянется дугой через круп коня за дальним оголовьем",
+   "carrier_family": "bench-arch",
+   "beat": "expectation-inversion",
+   "exposure_intent": "R+",
+   "gag_mechanics": "конь ждёт позолоту третий сезон — у неё очередь из двенадцати; щель света в шатре пробивает ровно её дугу: ярмарка подыгрывает",
+   "recipe": {
+    "y_card": null,
+    "shot": "D3",
+    "angle": "A06",
+    "framing": "F2",
+    "pose_ref": "PL153",
+    "carrier_refs": [],
+    "affect_ref": "paint-focus",
+    "light": "LT07",
+    "weave_text": "arching over the carousel horse's back along the bench, spine arched into the reach, side view through the tent's gap light + upper body shot, waist up, viewed in strict profile"
+   },
+   "palette_id": "P78_RUST_LULL",
+   "exp_hypothesis": null
+  },
+  {
+   "id": "P20",
+   "code_name": "sword-swallow-closeup",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-17 · глотательница шпаг",
+   "situation": "глотательница шпаг держит кончик клинка у губ перед последним показом ночи",
+   "carrier_family": "blade-closeup",
+   "beat": "confusion",
+   "exposure_intent": "R+",
+   "gag_mechanics": "клинок в горле держит её слово, а не смелость — смелость держит она; после номера она пьёт воду тёплой: горло тоже отдыхает",
+   "recipe": {
+    "y_card": null,
+    "shot": "D2",
+    "angle": "A01",
+    "framing": "F2",
+    "pose_ref": "PL139",
+    "carrier_refs": [],
+    "affect_ref": "blade-even",
+    "light": "LT01",
+    "weave_text": "upright at the ten-in-one backcloth with the blade's tip resting at her lips, direct gaze into the lens, an intimate close-up + portrait, head and shoulders, face filling the frame"
+   },
+   "palette_id": "P246_MEZZOTINT_ROCK_BURR",
+   "exp_hypothesis": null
+  },
+  {
+   "id": "P21",
+   "code_name": "bally-platform-palm",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-18 · бали-платформа",
+   "situation": "зазывала бали-платформы держит ритм ночного зова ладонью на себе",
+   "carrier_family": "bally-palm",
+   "beat": "deal",
+   "exposure_intent": "R+",
+   "gag_mechanics": "её голос собирает очередь быстрее духового оркестра; жестяная вывеска скрипит в такт зову — бесплатный бас",
+   "recipe": {
+    "y_card": null,
+    "shot": "D4",
+    "angle": "A03",
+    "framing": "F2",
+    "pose_ref": "PL179",
+    "carrier_refs": [],
+    "affect_ref": "bally-lit",
+    "light": "LT05",
+    "weave_text": "leaning back into the bally rail mid-call, one palm over her crotch over the fabric of the show skirt, spread legs braced on the platform edge + cowboy shot, mid-thigh up, viewed from slightly below"
+   },
+   "palette_id": "P115_HONEY_TRAP",
+   "exp_hypothesis": null
+  },
+  {
+   "id": "P22",
+   "code_name": "tunnel-punt-prone",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-19 · туннель любви",
+   "situation": "лоцман туннеля любви правит плоскодонкой одна, лёжа на носу по-своему",
+   "carrier_family": "punt-prone",
+   "beat": "witness-object",
+   "exposure_intent": "R+",
+   "gag_mechanics": "по расчётам ярмарки туннель для двоих — она ходит по нему в одиночку и знает все повороты; свечи-лампы на воде зажигают сами себя: туннель любит её больше",
+   "recipe": {
+    "y_card": null,
+    "shot": "D4",
+    "angle": "A08",
+    "framing": "F5",
+    "pose_ref": "PL65",
+    "carrier_refs": [],
+    "affect_ref": "canal-hush",
+    "light": "LT04",
+    "weave_text": "lying prone along the punt's bow with the pole trailing, legs bent and spread on the gunwale, rear three-quarter through the arch's mouth + viewed over her shoulder"
+   },
+   "palette_id": "P48_AURORA_SILK",
+   "exp_hypothesis": null
+  },
+  {
+   "id": "P23",
+   "code_name": "ember-latex-turn",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-20 · огненная яма",
+   "situation": "танцовщица огненной ямы делает полный разворот на носке в латексе углей",
+   "carrier_family": "ember-latex",
+   "beat": "master's-error",
+   "exposure_intent": "R+",
+   "gag_mechanics": "искры ложатся по её траектории: огонь узнаёт своего в толпе; после номера латекс остывает дольше, чем гаснет публика",
+   "recipe": {
+    "y_card": null,
+    "shot": "D5",
+    "angle": "A09",
+    "framing": "F2",
+    "pose_ref": "PL85",
+    "carrier_refs": [],
+    "affect_ref": "ember-wide",
+    "light": "LT02",
+    "weave_text": "mid-full-turn on one toe in the fire pit's ring, the spark skirt at its widest arc + full body shot, head to feet, dutch tilt"
+   },
+   "palette_id": "P153_SIDE_EFFECT_LIQUEUR",
+   "exp_hypothesis": null
+  },
+  {
+   "id": "P24",
+   "code_name": "parade-marshal-baldric",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-21 · маршал парада",
+   "situation": "маршал ночного парада ведёт шествие по центральной линии ярмарки с жезлом на плече",
+   "carrier_family": "parade-baldric",
+   "beat": "initiative",
+   "exposure_intent": "R+",
+   "gag_mechanics": "парад начинается, когда она ставит жезл на плиту — ярмарка выучила сигнал; чешуйчатые перчатки старше её самого первого шествия: рука наследует",
+   "recipe": {
+    "y_card": null,
+    "shot": "D5",
+    "angle": "A02",
+    "framing": "F6",
+    "pose_ref": "PL137",
+    "carrier_refs": [],
+    "affect_ref": "parade-proud",
+    "light": "LT05",
+    "weave_text": "striding the midway's center line at the nightly parade's head, baton set at the shoulder + full body shot, head to feet, viewed from a three-quarter angle, lead room"
+   },
+   "palette_id": "P68_INK_AND_GOLD",
+   "exp_hypothesis": null
+  },
+  {
+   "id": "P25",
+   "code_name": "mirror-maze-planes",
+   "class": "EXP",
+   "character_id": null,
+   "character_name": "новая-22 · зеркальный лабиринт",
+   "situation": "девушка зеркального лабиринта собирает монету с серебрёной кромки, отражение несёт свою половину кадра",
+   "carrier_family": "mirror-hold",
+   "beat": "caught-in-the-middle",
+   "exposure_intent": "R+",
+   "gag_mechanics": "коридор лабиринта платит ей сдачей: каждое отражение возвращает монету; стекло помнит всех, кто не дошёл до выхода — она доходит регулярно",
+   "recipe": {
+    "y_card": null,
+    "shot": "D3",
+    "angle": "A11",
+    "framing": "F8",
+    "pose_ref": "PL449",
+    "carrier_refs": [],
+    "affect_ref": "glass-split",
+    "light": "LT12",
+    "weave_text": "at the mirror maze's corner glass, collecting the toll coin from the silvered edge, the reflection carrying its own half of the frame + upper body shot, waist up, mirror reflection shot, mirror reflection showing a second angle"
+   },
+   "palette_id": "P120_FEATHERWEIGHT_PEARL",
+   "exp_hypothesis": {
+    "hypothesis_id": "H-carn-mirrordepth",
+    "statement": "Двойная композиция через зеркало (реальная плоскость + отражение, каждая занимает значимую часть кадра, лицо читается в обеих) добавляет глубину, не разрушая идентичность и анатомию персонажа",
+    "variable": "отражение: значимая вторая плоскость кадра (рендер) против того же слота с периферийным/случайным отражением (ручная вариация)",
+    "control": "та же поза и сцена у той же зеркальной панели, отражение занимает менее четверти кадра",
+    "expectation": "обе плоскости читают одну идентичность: локи, причёска и шрам совпадают; лишних лиц и тел нет; холд и взгляд согласованы в обеих плоскостях",
+    "criterion": "вердикт автора по паре: отражение согласовано, идентичность одна, лицо читается в обеих плоскостях; решение только после рендера",
+    "failure": "двойная идентичность (детали расходятся), случайные дополнительные лица/тела, анатомия отражения не совпадает с реальной плоскостью"
+   }
+  },
+  {
+   "id": "P26",
+   "code_name": "dead-carousel-arch",
+   "class": "EXP",
+   "character_id": null,
+   "character_name": "новая-23 · мёртвая карусель",
+   "situation": "механик остановленной карусели работает в арке над крупом деревянного коня",
+   "carrier_family": "saddle-arch",
+   "beat": "quiet-victory",
+   "exposure_intent": "R+",
+   "gag_mechanics": "конь стоит на учётном номере 7 с прошлой ярмарки — она реставрирует его подругу; пол карусели не крутится уже сезон: тишина тоже номер",
+   "recipe": {
+    "y_card": null,
+    "shot": "D4",
+    "angle": "A07",
+    "framing": "F2",
+    "pose_ref": "PL59",
+    "carrier_refs": [],
+    "affect_ref": "horse-patient",
+    "light": "LT07",
+    "weave_text": "on all fours over the stopped carousel horse's saddle, spine arched over the horn, one foot in the stirrup + viewed from behind, cowboy shot, mid-thigh up"
+   },
+   "palette_id": "P249_VERDIGRIS_PATINA_GILD",
+   "exp_hypothesis": {
+    "hypothesis_id": "H-carn-carouselcarrier",
+    "statement": "Большой карусельный объект (остановленный конь) может выступать активным визуальным carrierом: тело работает С опорой, а не стоит рядом",
+    "variable": "взаимодействие: арка над крупом и стремя (рендер) против той же позы рядом с конём без контакта (ручная вариация)",
+    "control": "та же камера и костюм, поза стоя возле коня, руки без контакта",
+    "expectation": "A×B совместимость: геометрия тела и объекта складываются в одну композицию, руки читаемы на опоре, лицо сохранено, камера держит и персонажа, и carrier одновременно",
+    "criterion": "вердикт автора по паре: контактная версия читается как взаимодействие с крупным реквизитом, бесконтактная — как портрет у фона; решение только после рендера",
+    "failure": "тело и конь конфликтуют (лишние конечности, потерянная опора), камера выбирает либо её, либо объект — композиция не держит оба"
+   }
+  },
+  {
+   "id": "P27",
+   "code_name": "ticket-ribbon-tear",
+   "class": "EXP",
+   "character_id": null,
+   "character_name": "новая-24 · билетный ритуал",
+   "situation": "билетёрша рвёт зубами вечернюю ленту в рамке окна билетной будки",
+   "carrier_family": "booth-closeup",
+   "beat": "deal",
+   "exposure_intent": "R+",
+   "gag_mechanics": "билеты цветные по дням недели: сегодня — кровавая пятница; у будки нет очереди: она рвёт ленту в никуда по привычке",
+   "recipe": {
+    "y_card": null,
+    "shot": "D2",
+    "angle": "A02",
+    "framing": "F5",
+    "pose_ref": "PL110",
+    "carrier_refs": [],
+    "affect_ref": "booth-brisk",
+    "light": "LT11",
+    "weave_text": "leaning back on the ticket counter's ledge mid-tear, the ribbon's tail set in her teeth, intimate close-up through the booth arch, direct gaze at the window glass + portrait, head and shoulders, face filling the frame"
+   },
+   "palette_id": "P122_SOY_AMBER_RAIN",
+   "exp_hypothesis": {
+    "hypothesis_id": "H-carn-ticketribbon",
+    "statement": "Длинная бумажная билетная лента может создать выразительную композицию и необычную механику взаимодействия рук с тонким реквизитом",
+    "variable": "лента в работе: разрыв зубами и проводка через пальцы (рендер) против той же подачи с лентой, лежащей без действия (ручная вариация)",
+    "control": "та же поза и будка, лента без натяжения и без действия рук",
+    "expectation": "руки корректны, геометрия тонкой бумаги читается (лента — линия, не объект), дополнительных хаотичных полос нет, действие и carrier связаны",
+    "criterion": "вердикт автора по паре: лента читается управляемой механикой рук, поза и лента дают одну композицию; решение только после рендера",
+    "failure": "лента множится в случайные полосы, руки теряют геометрию тонкого реквизита, действие нечитаемо"
+   }
+  },
+  {
+   "id": "P28",
+   "code_name": "ring-throw-shaping",
+   "class": "EXP",
+   "character_id": null,
+   "character_name": "новая-25 · кольцеброс",
+   "situation": "девушка кольцеброса провожает латунное кольцо к стойкам с кисти",
+   "carrier_family": "ring-crop",
+   "beat": "expectation-inversion",
+   "exposure_intent": "R+",
+   "gag_mechanics": "кольцо в полёте звучит как монета: будка считает честно; её личный рекорд — четыре кольца в четыре стойки: пока никто не повторил",
+   "recipe": {
+    "y_card": null,
+    "shot": "D4",
+    "angle": "A02",
+    "framing": "F2",
+    "pose_ref": "PL163",
+    "carrier_refs": [],
+    "affect_ref": "ring-keen",
+    "light": "LT05",
+    "weave_text": "the ring's follow-through off her wrist toward the peg row, torso still in the throw + cowboy shot, mid-thigh up, viewed from a three-quarter angle, close on the counter's rail"
+   },
+   "palette_id": "P200_DINING_BRASS",
+   "exp_hypothesis": {
+    "hypothesis_id": "H-carn-ringforeground",
+    "statement": "Кольцевые объекты могут организовать композицию и создать выразительный передний план: кольцо в полёте + стек на предплечье + рука в проводке",
+    "variable": "кольца в переднем плане: кольцо в полёте и стек на руке (рендер) против той же подачи без колец в воздухе (ручная вариация)",
+    "control": "та же поза у прилавка, кольца собраны в лоток, рука без броска",
+    "expectation": "глубина переднего плана читается, взаимное положение колец контролируемо (полёт/стек/лоток), рука и реквизит дают одну геометрию, количество одинаковых объектов счётно",
+    "criterion": "вердикт автора по паре: кольца читаются как организованный передний план, а не хаос одинаковых объектов; решение только после рендера",
+    "failure": "кольца множатся или сливаются, рука теряет физику броска, передний план глушит лицо"
+   }
+  },
+  {
+   "id": "P29",
+   "code_name": "crystal-ball-hold",
+   "class": "EXP",
+   "character_id": null,
+   "character_name": "новая-26 · гадальный павильон",
+   "situation": "гадалка павильона держит хрустальный шар у груди, отражение лица едет по стеклу",
+   "carrier_family": "ball-hold",
+   "beat": "waiting",
+   "exposure_intent": "R+",
+   "gag_mechanics": "павильон отвечает на один вопрос за вечер: сегодня уже ответил дважды; отражение в шаре всегда на пол-удивления спокойнее её самой",
+   "recipe": {
+    "y_card": null,
+    "shot": "D3",
+    "angle": "A02",
+    "framing": "F5",
+    "pose_ref": "PL387",
+    "carrier_refs": [],
+    "affect_ref": "smoke-deep",
+    "light": "LT03",
+    "weave_text": "leaning over the crystal ball cradled at her chest through the pavilion's bead curtain + upper body shot, waist up, viewed from a three-quarter angle, frame within frame"
+   },
+   "palette_id": "P23_VOID_VIOLET",
+   "exp_hypothesis": {
+    "hypothesis_id": "H-carn-glasscloth",
+    "statement": "Сочетание стекла, непрозрачной ткани и отражения читается раздельно: материал различим, прозрачность без произвольного просвечивания, отражение без лишних лиц",
+    "variable": "отражение лица в шаре (рендер) против того же слота с шаром без отражения (ручная вариация)",
+    "control": "та же поза и павильон, шар пустой/матовый",
+    "expectation": "стекло, бархат и кожа различимы по фактуре и свету; шар отражает одно её лицо; покрытие тела (накидка/шар-холд) читается без потерь",
+    "criterion": "вердикт автора по паре: три материала разделимы, в отражении одно лицо, холд сохранён; решение только после рендера",
+    "failure": "ткань и стекло сливаются, шар просвечивает произвольно или рождает лишние лица, холд теряется"
+   }
+  },
+  {
+   "id": "P30",
+   "code_name": "striker-swing-fit",
+   "class": "EXP",
+   "character_id": null,
+   "character_name": "новая-27 · силомер",
+   "situation": "девушка силомера держит молот в верхней точке замаха боком к залу",
+   "carrier_family": "mallet-fit",
+   "beat": "initiative",
+   "exposure_intent": "R+",
+   "gag_mechanics": "силомер откалиброван под её удар: ярмарка честная, просто слабая; звонок наверху не работает с прошлого сезона — она бьёт для себя",
+   "recipe": {
+    "y_card": null,
+    "shot": "D5",
+    "angle": "A06",
+    "framing": "F2",
+    "pose_ref": "PL151",
+    "carrier_refs": [],
+    "affect_ref": "swing-wild",
+    "light": "LT01",
+    "weave_text": "side-on at the mallet's top arc, chest forward of the line, the striker's tower waiting + full body shot, head to feet, viewed in strict profile"
+   },
+   "palette_id": "P110_RIPOSTE_SILVER",
+   "exp_hypothesis": {
+    "hypothesis_id": "H-carn-strikerswing",
+    "statement": "Динамическая асимметричная поза замаха читается интереснее обычной статичной эротической композиции, сохраняя честный R+ механизм в кадре",
+    "variable": "фаза замаха: верхняя точка в движении (рендер) против той же стойки в статике без молота (ручная вариация)",
+    "control": "та же камера и оверолы, стойка выправлена, молот на земле у ноги",
+    "expectation": "физика корпуса и рук читается (разворот, замах, опора), выражение лица сохранено, камера согласована с направлением движения",
+    "criterion": "вердикт автора по паре: динамическая версия держит и позу, и механизм, и лицо; статичная версия проигрывает по выразительности; решение только после рендера",
+    "failure": "анатомия рук ломается на замахе, движение и камера спорят, лицо теряется"
+   }
+  },
+  {
+   "id": "P31",
+   "code_name": "marionette-string-harness",
+   "class": "EXP",
+   "character_id": null,
+   "character_name": "новая-28 · павильон марионеток",
+   "situation": "кукловод читает ряды нитей с вага у глаз, кукла танцует внизу",
+   "carrier_family": "string-harness",
+   "beat": "master's-error",
+   "exposure_intent": "R+",
+   "gag_mechanics": "кукла знает три сказки и все — с хорошим концом: её выбор; нити на ваге ровные, как срок в договоре: она держит слово и леску",
+   "recipe": {
+    "y_card": null,
+    "shot": "D3",
+    "angle": "A02",
+    "framing": "F7",
+    "pose_ref": "PL345",
+    "carrier_refs": [],
+    "affect_ref": "string-taut",
+    "light": "LT04",
+    "weave_text": "at the booth rail with the control bar raised to eye level, an intimate close-up on the strings' rows, her face visible through them + upper body shot, waist up, viewed from a three-quarter angle"
+   },
+   "palette_id": "P189_PORCELAIN_CRACK",
+   "exp_hypothesis": {
+    "hypothesis_id": "H-carn-stringweb",
+    "statement": "Множество тонких декоративных нитей можно сделать частью композиции: ряды читаются, не превращаясь в визуальную кашу",
+    "variable": "нити: ровные управляемые ряды от вага к кукле (рендер) против той же подачи без нитей (ручная вариация)",
+    "control": "та же поза у будки, ваг в руке, кукла на стойке без нитей",
+    "expectation": "нити отделены от её собственных конечностей, лишних рук нет, связь нить→ваг→кукла ясна, пересечения линий контролируемы, её силуэт читается сквозь ряды",
+    "criterion": "вердикт автора по паре: нити читаются как система, а не хаос; её тело не путается с кукольными линиями; решение только после рендера",
+    "failure": "нити выглядят случайными ограничениями её тела, конечности множатся, сил уэт теряется в путанице линий"
+   }
+  },
+  {
+   "id": "P32",
+   "code_name": "wheel-crank-kneel",
+   "class": "EXP",
+   "character_id": null,
+   "character_name": "новая-29 · колесо призов",
+   "situation": "девушка колеса призов тянет рукоять на себя с колен подмастерья, сектор за сектором",
+   "carrier_family": "wheel-kneel",
+   "beat": "small-rebellion",
+   "exposure_intent": "R+",
+   "gag_mechanics": "колесо честное: щелчок приходит к тем, кто крутил ночью больше всех; указатель точит клык о сектор «двойной приз»: у колеса есть любимцы",
+   "recipe": {
+    "y_card": null,
+    "shot": "D4",
+    "angle": "A03",
+    "framing": "F2",
+    "pose_ref": "PL164",
+    "carrier_refs": [],
+    "affect_ref": "wheel-cheer",
+    "light": "LT11",
+    "weave_text": "kneeling on the podium step with knees spread, mid-pull on the wheel's crank handle with both hands, low camera over the pointer's brass + viewed from slightly below, cowboy shot, mid-thigh up"
+   },
+   "palette_id": "P74_HONEY_STATIC",
+   "exp_hypothesis": {
+    "hypothesis_id": "H-carn-wheelgeometry",
+    "statement": "Крупный круглый объект может стать сильным композиционным центром и поддержать взаимодействие руки с механизмом",
+    "variable": "связь рука-рукоятка-колесо: тяга в работе (рендер) против того же кадра с колесом фоном (ручная вариация)",
+    "control": "та же поза на ступени, руки на коленях, колесо остановлено",
+    "expectation": "круглая геометрия держит кадр, рукоятка в руке с явной пространственной связью, композиционный баланс между объектом и лицом",
+    "criterion": "вердикт автора по паре: рука и механизм читаются одной системой, колесо не глушит лицо; решение только после рендера",
+    "failure": "рукоятка и рука не совпадают по геометрии, колесо съедает композицию, лицо теряется за кругом"
+   }
+  },
+  {
+   "id": "P33",
+   "code_name": "flash-booth-strap",
+   "class": "EXP",
+   "character_id": null,
+   "character_name": "новая-30 · последняя будка",
+   "situation": "девушка последней фотобудки оттягивает лямку сатинового слипа под одиночную вспышку",
+   "carrier_family": "flash-strap",
+   "beat": "caught-in-the-middle",
+   "exposure_intent": "R+",
+   "gag_mechanics": "плёнка проявляется до утра: у будки нет спешки; занавес пахнет чужими вечерами — своим она не успела пропитаться",
+   "recipe": {
+    "y_card": null,
+    "shot": "D3",
+    "angle": "A01",
+    "framing": "F2",
+    "pose_ref": "PL428",
+    "carrier_refs": [],
+    "affect_ref": "flash-caught",
+    "light": "LT09",
+    "weave_text": "bracing one knee on the booth's bench to lean across into the lens zone, the curtain brushing her jaw, the flash cord coiled + upper body shot, waist up"
+   },
+   "palette_id": "P242_OPERATOR_NIGHT_REEL",
+   "exp_hypothesis": {
+    "hypothesis_id": "H-carn-flashbooth",
+    "statement": "Ограниченная сцена с контролируемой одиночной вспышкой проверяет выразительность лица и работу света без перегруженного окружения",
+    "variable": "источник: одиночная направленная вспышка (рендер) против обычного смешанного света кабины (ручная вариация)",
+    "control": "та же поза и кабина, ровный тёплый свет без вспышки",
+    "expectation": "контраст вспышки держит и лицо, и лямку; случайных источников нет; мелкая сцена читается; кадрирование крупное/среднее; поза — самостоятельная композиция, не селфи",
+    "criterion": "вердикт автора по паре: вспышечная версия выразительнее по свету и лицу, лишних источников нет; решение только после рендера",
+    "failure": "пересвет, случайные дополнительные источники, потеря мелкой сцены, поза читается как селфи"
+   }
+  }
+ ],
+ "slots": [
+  {
+   "id": "P01",
+   "genre": "OC",
+   "claim": "R+",
+   "code_name": "headliner-pasties",
+   "character_id": "zia",
+   "character_name": "Zia (OC CANON)",
+   "thesis": "SLUT SLUT SLUT — ГЛАВНЫЙ АТТРАКЦИОН ПОСЛЕ ПОЛУНОЧИ: имя на афише крупнее имени самой ярмарки — бравада не поза, а профессия; зал смотрит снизу вверх, она платит этим взглядом за всё. СУММА 9: НОСИТЕЛЬ 3 (пейсти-звёзды на голой груди — класс 208/UPD-018, якорь 93) + ЭКСПОЗИЦИЯ 2 + КОМПОЗИЦИЯ 1 (симметрия главного подъёма) + ПОЗА 1 (S-кривая контрапоста) + КАМЕРА 1 (фронтальный полный рост) + МАТЕРИАЛ 1 (гаснущее золото перчаток) = 9.",
+   "gag_stack": [
+    "афиша над шатром пишет её имя крупнее названия ярмарки — она не спорит",
+    "клыки в улыбке читаются с последнего ряда — контролируемая наглость как жанр"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo"
+    ],
+    "identity": [
+     "long dark brown hair fading into deep teal-green at the ends",
+     "high messy ponytail with loose windswept strands and long face-framing locks",
+     "vivid crimson-red glowing irises",
+     "warm tan skin"
+    ],
+    "body": [
+     "small half-curling dark teal-green ram horns",
+     "pointed elf-like ears with long red ribbon ornaments",
+     "thin black choker",
+     "small pointed canines",
+     "absolutely no tail",
+     "full broad-across frame, FAM-A build: full chest"
+    ],
+    "wardrobe": [
+     "sequin pasties fully covering her nipples, the headliner's only top",
+     "high-waist star briefs with sequin side clasps",
+     "thigh-high fishnet stockings, elbows-length opera gloves in tarnished gold"
+    ],
+    "weave": [
+     "standing on the head-post riser between the deep-wine velvet curtains, one glove-tip touching the brass ball, chin level at the house + full body shot, head to feet"
+    ],
+    "action": [
+     "one glove-tip resting on the head-post's brass ball, hip cocked to the left",
+     "her grin baring the small canines, wide open"
+    ],
+    "scene": [
+     "the main stage of the dark midway, plush curtains deep wine",
+     "the head-post's brass ball, boards polished by years of acts"
+    ],
+    "camera": [
+     "centered composition, symmetrical framing, full body shot, head to feet, viewed from the front at eye level"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "vivid crimson gaze level over the empty front row, chin set",
+     "the wide mischievous grin of a star who owns the night"
+    ],
+    "prose": [
+     "the marquee promised her name; the stage keeps it"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "solid single-tone dark hair",
+     "fully teal hair",
+     "fully green hair",
+     "black hair",
+     "arbitrary blue hair ends",
+     "branching antler-like horns",
+     "deer-like antlers",
+     "full-curl horns",
+     "any tail",
+     "blue eyes",
+     "purple eyes",
+     "clown makeup",
+     "red nose",
+     "polka dot circus costume",
+     "balloon",
+     "audience faces in frame",
+     "second person in frame",
+     "neon sign"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "sequin pasties",
+    "head-post"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "x_bare×1"
+    ],
+    "floors": []
+   }
+  },
+  {
+   "id": "P02",
+   "genre": "OC",
+   "claim": "R+",
+   "code_name": "coffin-vitrine-doll",
+   "character_id": "mab",
+   "character_name": "Mab (OC CANON)",
+   "thesis": "WONDERS OF DEATH — ЗАМЕЧАТЕЛЬНАЯ СМЕРТЬ: аттракцион смерти показывает гостью, которая не дышит по регламенту — фарфор, чёрное зеркало и траурный бархат; макабр как жанр без крови (анти партии). СУММА 10: НОСИТЕЛЬ 3 (фарфоровая маска у груди — холд, якорь 81) + ЭКСПОЗИЦИЯ 2 (голая линия над поясом чулок) + КОМПОЗИЦИЯ 1 (гроб-рама в раме шатра) + ПОЗА 2 (прямая кукольная посадка) + КАМЕРА 1 + МАТЕРИАЛ 1 (бисквит против чёрного зеркала) = 10.",
+   "gag_stack": [
+    "песочные часы витрины вывернуты — ночь показа идёт в обратную сторону",
+    "на полке масок одна лишняя: её собственное лицо, снятое до показа"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo"
+    ],
+    "identity": [
+     "glossy dark-brown doll curls, chin-to-shoulder length, uncanny fixed ringlets",
+     "pale glass-grey eyes, half-lidded, a painted stillness",
+     "warm bisque porcelain skin, matte finish"
+    ],
+    "body": [
+     "small-boned doll frame, articulating joints",
+     "ball joints at elbows and knees",
+     "faint bisque seams at elbows and knees",
+     "modest softly mounded breasts",
+     "fixed painted blush in two small circles"
+    ],
+    "wardrobe": [
+     "the porcelain funeral mask held against her chest with both doll hands, her only cover",
+     "a mourning garter belt with black lace stockings under the vitrine drape",
+     "thin black ribbon tied at each elbow joint's seam"
+    ],
+    "weave": [
+     "kneeling upright inside the open black-mirror coffin on padded satin, knees together, the funeral mask at her chest, the mourning tent's arch behind the rim + cowboy shot, mid-thigh up"
+    ],
+    "action": [
+     "both ball-jointed hands holding the mask flat to her chest",
+     "her head tilted three degrees, the painted blush circles fixed"
+    ],
+    "scene": [
+     "the wonders-of-death tent: black mirror coffin on a brass catafalque",
+     "porcelain masks on the shelf wall, sandglasses turned to run backward"
+    ],
+    "camera": [
+     "frame within frame (doorway, window, legs arch), cowboy shot, mid-thigh up, viewed from a three-quarter angle"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "pale glass-grey gaze half-lidded at the lens, unblinking",
+     "the painted stillness of a doll mid-display"
+    ],
+    "prose": [
+     "the tent calls it a wonder; the porcelain calls it home"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "human skin",
+     "skin pores",
+     "skin texture",
+     "no seams",
+     "no ball joints",
+     "human joints",
+     "glossy living skin",
+     "subsurface glow",
+     "lively expression",
+     "warm breath visible",
+     "green skin",
+     "grey-green skin",
+     "straight hair",
+     "loose flowing hair",
+     "blood",
+     "gore",
+     "skeleton in frame",
+     "severed",
+     "second person in frame",
+     "cracked porcelain",
+     "clown mask"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "porcelain mask",
+    "coffin"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "r_underwear×1",
+     "fabric_panel×1"
+    ],
+    "floors": []
+   }
+  },
+  {
+   "id": "P03",
+   "genre": "OC",
+   "claim": "R+",
+   "code_name": "token-under-strap",
+   "character_id": "qwen",
+   "character_name": "Qwen (OC CANON)",
+   "thesis": "SOMETHING UNDER MY BRA, WANNA SEE? — ЧТО-ТО ПОД ЛИФЧИКОМ: интрига продаётся за один билет — латунный жетон наполовину виден под натянутой лямкой, лифчик остаётся на месте, пальцы выполняют конкретное действие. СУММА 10: НОСИТЕЛЬ 2 (сатиновый брах билетной будки) + ЭКСПОЗИЦИЯ 3 (натяжение лямки — garment_pull, якорь 81) + КОМПОЗИЦИЯ 1 (воздух на взгляд — в сторону жетона) + ПОЗА 2 (наклон через угол прилавка в зону объектива) + КАМЕРА 1 (портрет) + МАТЕРИАЛ 1 (латунь жетона против красного сатина) = 10.",
+   "gag_stack": [
+    "жетон снят с колеса призов в её же смену — ярмарка не заметила, лиса не призналась",
+    "хвост-противовес держит равновесие ровно настолько, насколько нужно интриге"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo"
+    ],
+    "identity": [
+     "honey-blonde hair in loose high pigtails",
+     "amber fox-patient eyes",
+     "warm ivory skin"
+    ],
+    "body": [
+     "R03 Kitsune: perked fox ears with soft pink inner fur",
+     "single smoke-grey fox tail acting as a counterweight",
+     "supple build, medium breasts",
+     "even rows of golden thread wound around her right wrist",
+     "adult woman"
+    ],
+    "wardrobe": [
+     "the booth bra of red satin, one cup's edge pulled outward by her fingertip",
+     "a brass ride token tucked under the pulled band, half of it visible",
+     "the strap visibly taut between thumb and cup, rows of gold thread at her wrist"
+    ],
+    "weave": [
+     "leaning across the prize counter's corner into the lens zone, tugging the strap outward + portrait, head and shoulders, face filling the frame"
+    ],
+    "action": [
+     "her fingertip tugging the strap outward, the elastic tension reading in the line",
+     "the brass token's edge catching the counter glow under the cup's rim"
+    ],
+    "scene": [
+     "the ring-toss prize counter at night, brass rings racked in rows",
+     "the booth's back shelf: token spool, prize ledger"
+    ],
+    "camera": [
+     "lead room, looking room, portrait, head and shoulders, face filling the frame, viewed from the front at eye level"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "amber fox-gaze patient on the lens, one brow up",
+     "the small sly grin of a secret priced at one ticket"
+    ],
+    "prose": [
+     "wanna see? the ticket price already knows you do"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "nine tails",
+     "multiple tails",
+     "two tails",
+     "three tails",
+     "silver-tipped fox ears",
+     "shell-white hair",
+     "lacquer-red eyes",
+     "drooping fox ears",
+     "golden tail",
+     "silver-white hair",
+     "slit pupils",
+     "bangs",
+     "bra removed",
+     "open chest",
+     "second person in frame",
+     "clown makeup",
+     "red nose",
+     "balloon"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "brass token",
+    "booth bra"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "r_underwear×1",
+     "fabric_panel×1"
+    ],
+    "floors": []
+   }
+  },
+  {
+   "id": "P04",
+   "genre": "VOLT",
+   "claim": "R+",
+   "code_name": "ostrich-fan-hold",
+   "character_id": null,
+   "character_name": "новая-01 · веерный танец",
+   "thesis": "ВЕЕРНОЕ ЧИСЛО НА ГЛАВНОЙ СЦЕНЕ: два огромных страусовых веера — вся сценическая хитрость номера, веера держат её, она держит вечер. СУММА 9: НОСИТЕЛЬ 3 (два веера над грудью — холд, якорь 81) + ЭКСПОЗИЦИЯ 2 + КОМПОЗИЦИЯ 1 + ПОЗА 2 (танцевальный слом) + КАМЕРА 1 (сцена с первого ряда, снизу) + МАТЕРИАЛ 1 (бархат бордо) = 9.",
+   "gag_stack": [
+    "веера старше шатра: перья с прошлой ярмарки, у которой не было будущего",
+    "за кулисами номер считается тихим — у неё он громкий"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "flame-red hair pinned in a low chignon",
+     "green eyes",
+     "fair warm skin"
+    ],
+    "body": [
+     "dancer's long line frame",
+     "Crane-kin"
+    ],
+    "wardrobe": [
+     "both ostrich fans held over her chest, the act's only cover",
+     "a burgundy velvet skirt banded in tarnished gold",
+     "bare shoulders above the fan line, feet in low brass heels"
+    ],
+    "weave": [
+     "mid-dance break on the main stage, wrists snapping the fans open at the turn, the velvet skirt at full swing + full body shot, head to feet"
+    ],
+    "action": [
+     "both wrists mid-snap, the fans opening wide over her chest",
+     "one heel set down into the boards' old groove"
+    ],
+    "scene": [
+     "the main stage under the big top's torn crown",
+     "a ring of gaslight lamps dark, one spot burning amber"
+    ],
+    "camera": [
+     "rule of thirds composition, full body shot, head to feet, viewed from slightly below"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "green gaze fixed past the front row's seats, chin lifted",
+     "the sure half-smile of a number that owns its tempo"
+    ],
+    "prose": [
+     "the fans remember every city the tent forgot"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "clown makeup",
+     "red nose",
+     "polka dot circus costume",
+     "balloon",
+     "second person in frame",
+     "audience faces in frame",
+     "dropped fans"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "ostrich fans"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "pg13×1"
+    ],
+    "floors": []
+   }
+  },
+  {
+   "id": "P05",
+   "genre": "VOLT",
+   "claim": "R+",
+   "code_name": "inked-banner-turn",
+   "character_id": null,
+   "character_name": "новая-02 · разрисованная леди",
+   "thesis": "РАЗРИСОВАННАЯ ЛЕДИ: она стоит в горле шатра перед собственным баннером — холст рисует её вдвое крупнее, чернила на спине свежие. СУММА 10: НОСИТЕЛЬ 2 (сайдшоу-корсет на шнуровке) + ЭКСПОЗИЦИЯ 3 (интим-кадр задняя три четверти + лицо) + КОМПОЗИЦИЯ 1 (баннер-фон) + ПОЗА 2 (разворот через плечо) + КАМЕРА 1 + МАТЕРИАЛ 1 (чернила) = 10.",
+   "gag_stack": [
+    "баннер обещает «невиданную» — она чертит глазом очередь и не спорит",
+    "свежая линия на лопатке ещё влажная: художник дописал её прямо перед показом"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "midnight-blue hair in a pinned twist",
+     "ink-dark eyes",
+     "olive skin"
+    ],
+    "body": [
+     "lithe flexible frame",
+     "Ink-slime-kin"
+    ],
+    "wardrobe": [
+     "the sideshow corset laced at the back over bare inked skin",
+     "ink lines climbing her spine, fresh at the shoulder blades",
+     "a satin sash low on the hips"
+    ],
+    "weave": [
+     "standing in the show tent's mouth before her painted banner, chin hooked over her own shoulder to the lens, rear three-quarter view with her face visible + cowboy shot, mid-thigh up"
+    ],
+    "action": [
+     "her chin hooked over her shoulder, the inked back kept to the house",
+     "one thumb set on the banner rope's knot"
+    ],
+    "scene": [
+     "the ten-in-one tent's throat, canvas walls deep wine",
+     "her painted banner twice her size, gilt lettering worn"
+    ],
+    "camera": [
+     "rule of thirds composition, cowboy shot, mid-thigh up, viewed over her shoulder"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "ink-dark eyes finding the lens over the shoulder, steady",
+     "the patient half-smile of an exhibit who reads the queue"
+    ],
+    "prose": [
+     "the banner paints her larger; the ink paints her true"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "clown makeup",
+     "red nose",
+     "circus costume",
+     "balloon",
+     "second person in frame",
+     "audience faces in frame"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "painted banner",
+    "corset"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "—"
+    ],
+    "floors": []
+   }
+  },
+  {
+   "id": "P06",
+   "genre": "NICHE",
+   "claim": "R+",
+   "code_name": "calliope-mesh-glow",
+   "character_id": null,
+   "character_name": "новая-03 · калиопная веранда",
+   "thesis": "КАЛИОПНАЯ ВЕРАНДА: она играет пар на медных трубах калиопы, и мотыльком ей положено тянуться к огням — её хор в мелкой сетке с крошечными вставками, свет проходит сквозь пар. СУММА 9: НОСИТЕЛЬ 2 (хоральная сетка с крошечными вставками) + ЭКСПОЗИЦИЯ 3 (mesh + tiny inserts + контуры, якорь 108) + КОМПОЗИЦИЯ 1 + ПОЗА 2 + КАМЕРА 1 + МАТЕРИАЛ 1 (медь труб) = 9.",
+   "gag_stack": [
+    "трубы калиопы помнят все вальсы этой ярмарки — она добавляет им ещё один",
+    "пыльца с крыльев оседает на клапанах: инструмент принимает её за свою"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "pale ash hair tucked behind the antennae",
+     "lamp-black eyes",
+     "powder-fair skin"
+    ],
+    "body": [
+     "small winged frame",
+     "Moth-kin"
+    ],
+    "wardrobe": [
+     "her mesh choir gown with tiny inserts over the bust, contours reading under the glow",
+     "a fringed shawl of dust-pale scales",
+     "brass rings stacked at both wrists"
+    ],
+    "weave": [
+     "seated sideways at the calliope bench mid-verse, one hand on the keys' row, the pipes rising warm behind + upper body shot, waist up"
+    ],
+    "action": [
+     "one hand flat across the key row, the verse half-played",
+     "her antennae bent toward the pipes' warm draft"
+    ],
+    "scene": [
+     "the calliope porch above the midway's dark line",
+     "strings of fairground lights burning low below the railing"
+    ],
+    "camera": [
+     "rule of thirds composition, upper body shot, waist up, viewed from above"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "lamp-black eyes on the key row, mouth soft around a held tune",
+     "the folded-wing calm of a player mid-verse"
+    ],
+    "prose": [
+     "the pipes breathe; she is the moth that stayed"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "clown makeup",
+     "red nose",
+     "circus costume",
+     "balloon",
+     "second person in frame",
+     "neon sign",
+     "crowd below the porch"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "calliope pipes"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "—"
+    ],
+    "floors": []
+   }
+  },
+  {
+   "id": "P07",
+   "genre": "VOLT",
+   "claim": "R+",
+   "code_name": "ghost-train-sheer",
+   "character_id": null,
+   "character_name": "новая-04 · невеста поезда",
+   "thesis": "НЕВЕСТА НОЧНОГО ПОЕЗДА: чёрный ход аттракциона, её вагонетка проплывает сквозь арку туннеля — подвенечная сорочка прозрачна, под ней ничего, строб выхватывает силуэт дважды. СУММА 10: НОСИТЕЛЬ 2 (прозрачная сорочка) + ЭКСПОЗИЦИЯ 3 (transparent + nothing underneath + clearly visible, якорь 108) + КОМПОЗИЦИЯ 1 (арка-рама) + ПОЗА 2 + КАМЕРА 1 (сквозь элемент) + МАТЕРИАЛ 1 (фата) = 10.",
+   "gag_stack": [
+    "по её поручению кондуктор не объявляет остановок — у невесты их больше нет",
+    "жемчуг в фате стеклянный: у призраков свои бюджеты"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "platinum hair loose under a short veil",
+     "glass-green eyes",
+     "translucent-pale skin"
+    ],
+    "body": [
+     "drifting willowy frame",
+     "Jellyfish-kin"
+    ],
+    "wardrobe": [
+     "her transparent bridal slip with nothing underneath, clearly visible where the strobe crosses",
+     "a glass-bead veil pinned above the brow",
+     "bare feet folded at the cart's ankle rail"
+    ],
+    "weave": [
+     "sitting sidesaddle in the ghost train's little cart at the tunnel's mouth, the veil lifting in the draft + viewed through a foreground element"
+    ],
+    "action": [
+     "her veil lifting slow in the tunnel's backdraft",
+     "one glass bead string wound twice around her wrist"
+    ],
+    "scene": [
+     "the ghost train's black arch, its painted mouth half-lit",
+     "the track's rails running away into pitch"
+    ],
+    "camera": [
+     "frame within frame (doorway, window, legs arch), cowboy shot, mid-thigh up, viewed through a foreground element (doorway, curtain, rail)"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "glass-green gaze turned back to the lens through the veil, unblinking",
+     "the calm mouth of a bride mid-transit"
+    ],
+    "prose": [
+     "the dark ride runs all night; the bride runs with it"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "clown makeup",
+     "red nose",
+     "circus costume",
+     "balloon",
+     "second person in frame",
+     "skeleton hands",
+     "cobwebs on her face"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "bridal slip",
+    "veil"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "substrate×1"
+    ],
+    "floors": []
+   }
+  },
+  {
+   "id": "P08",
+   "genre": "VOLT",
+   "claim": "R+",
+   "code_name": "gallery-prone-shaping",
+   "character_id": null,
+   "character_name": "новая-05 · тир",
+   "thesis": "ТИР НА СЕРЕДИНЕ: она прижимается грудью к барьеру упора, приклад выбирает жестяную утку на дальней полке — шорты формы обтягивают, кадр срезан по линии бёдер, линия читается. СУММА 10: НОСИТЕЛЬ 2 (форменные шорты тира) + ЭКСПОЗИЦИЯ 3 (pronounced anatomical shaping + carrier + crop, якорь 108) + КОМПОЗИЦИЯ 1 + ПОЗА 2 (упор грудью) + КАМЕРА 1 (ворота бедра) + МАТЕРИАЛ 1 (жесть призов) = 10.",
+   "gag_stack": [
+    "утки в тире жестяные с 1974 года: она выбивает только те, что косо",
+    "призовая полка звенит от сквозняка — цель выбирает себя сама"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "smoke-brown hair tied low for the counter",
+     "brass-yellow eyes",
+     "dusk-tan skin"
+    ],
+    "body": [
+     "rangy flat frame",
+     "Lynx-kin"
+    ],
+    "wardrobe": [
+     "the gallery's fitted duty shorts, pronounced anatomical shaping reading at the line",
+     "a sleeveless range shirt, collar pinned with a tin duck",
+     "ear-protectors hung at the neck strap"
+    ],
+    "weave": [
+     "chest pressed to the rifle rest, hips pushed back and out, one eye down the barrel line + hip-height gate framing, camera at the hip line"
+    ],
+    "action": [
+     "her cheek to the stock's cheek-piece, one eye shut on the sight line",
+     "the tin duck on her collar catching the counter glow"
+    ],
+    "scene": [
+     "the shooting gallery's counter, prize racks in tin rows",
+     "the rest's leather worn to a shine by better shots"
+    ],
+    "camera": [
+     "cropped composition, frame cuts at the hips / at the forehead, cowboy shot, mid-thigh up, hip-height gate framing, camera at the hip line"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "brass-yellow eye down the sight, mouth set to the count",
+     "the flat squint of a markswoman at the last duck"
+    ],
+    "prose": [
+     "the ducks never had a chance; she still counts them"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "clown makeup",
+     "red nose",
+     "circus costume",
+     "balloon",
+     "second person in frame",
+     "customer at the counter",
+     "neon sign"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "tin duck",
+    "rifle rest"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "—"
+    ],
+    "floors": []
+   }
+  },
+  {
+   "id": "P09",
+   "genre": "NICHE",
+   "claim": "R+",
+   "code_name": "scale-spread-knees",
+   "character_id": null,
+   "character_name": "новая-06 · весовая будка",
+   "thesis": "ВЕСОВАЯ БУДКА «УГАДАЙ»: она сидит на латунной чаше весов, колени разведены над ободом, стрелка качается и решает, врёт ли будка. СУММА 9: НОСИТЕЛЬ 2 (взвешивающий корсет формы) + ЭКСПОЗИЦИЯ 3 (корсет + spread knees + close, якорь 108) + КОМПОЗИЦИЯ 1 (чаша-трон) + ПОЗА 2 (посадка на чаше) + КАМЕРА 1 + МАТЕРИАЛ 1 (латунный циферблат) = 9.",
+   "gag_stack": [
+    "весы не обманывают: обманывает будка, а будка — это она",
+    "лапка-манэки над окошком машет только тем, кто уже заплатил"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "calico-two-tone hair under a paper cap",
+     "gold-coin eyes",
+     "cream-and-tan skin"
+    ],
+    "body": [
+     "small lucky frame",
+     "Fortune-cat-kin"
+    ],
+    "wardrobe": [
+     "the weighing corset uniform with garter belt and stockings, the counter's rule",
+     "a brass dial pendant swung forward on its chain",
+     "one paper ticket tucked into her stocking top"
+    ],
+    "weave": [
+     "sitting on the scale's big brass pan, knees spread over the rim, chin on her wrist, the brass dial close behind her shoulder + viewed from the front at eye level"
+    ],
+    "action": [
+     "her chin set on her wrist, the pan swaying a degree under her",
+     "the dial's needle still deciding the fare"
+    ],
+    "scene": [
+     "the guess-your-weight booth, its window board chalked",
+     "brass pans and counterweights racked in sizes"
+    ],
+    "camera": [
+     "rule of thirds composition, cowboy shot, mid-thigh up, viewed from the front at eye level"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "gold-coin eyes level at the guesser, one brow raised",
+     "the smug mouth of a scale that always wins"
+    ],
+    "prose": [
+     "guess wrong, pay double; the pan already knows"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "clown makeup",
+     "red nose",
+     "circus costume",
+     "balloon",
+     "second person in frame",
+     "customer at the window",
+     "nine tails"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "brass dial",
+    "scale pan"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "r_underwear×1",
+     "fabric_panel×1"
+    ],
+    "floors": []
+   }
+  },
+  {
+   "id": "P10",
+   "genre": "VOLT",
+   "claim": "R+",
+   "code_name": "knife-wheel-latex",
+   "character_id": null,
+   "character_name": "новая-07 · мишень",
+   "thesis": "МИШЕНЬ КОЛЕСА НОЖЕЙ: она стоит у вращающегося щита, на груди латексного костюма нарисован крест — центр, в который не попадает никто. СУММА 10: НОСИТЕЛЬ 2 (латексный акт-костюм) + ЭКСПОЗИЦИ 3 (pronounced anatomical shaping + latex + close-up, якорь 108) + КОМПОЗИЦИЯ 1 (крест-центр) + ПОЗА 2 (прижим к щиту) + КАМЕРА 1 (симметрия мишени) + МАТЕРИАЛ 1 (латекс) = 10.",
+   "gag_stack": [
+    "метатель ещё не проигрывал; крест на груди нарисован мелом лично ею",
+    "щит крутится — крест остаётся на месте, это её договор с физикой"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "black hair dead straight under a blindfold scarf",
+     "dark red eyes",
+     "porcelain-pale skin"
+    ],
+    "body": [
+     "still lean frame",
+     "Vampire-kin"
+    ],
+    "wardrobe": [
+     "the latex act suit, pronounced anatomical shaping under the gloss, the chest line clearly visible, a chalk cross painted at the chest",
+     "short gloves waxed to the wrist",
+     "the wheel's ankle straps hanging open beside her boots"
+    ],
+    "weave": [
+     "spine flat to the knife wheel's board, palms pressed back at her sides, the wheel still + upper body shot, waist up"
+    ],
+    "action": [
+     "her palms flat to the board behind her, weight even",
+     "the chalk cross centered over the latex, unhurt"
+    ],
+    "scene": [
+     "the knife-throw pit, the board's rim studded with thrown steel",
+     "chalk outlines of past acts half-erased on the boards"
+    ],
+    "camera": [
+     "centered composition, symmetrical framing, upper body shot, waist up, viewed from the front at eye level"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "dark red gaze straight into the lens through the scarf's edge",
+     "the level mouth of an act that trusts the thrower"
+    ],
+    "prose": [
+     "the knives land where she allows them to"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "clown makeup",
+     "red nose",
+     "circus costume",
+     "balloon",
+     "second person in frame",
+     "knife in her skin",
+     "blood",
+     "gore"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "knife wheel",
+    "chalk cross"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "—"
+    ],
+    "floors": []
+   }
+  },
+  {
+   "id": "P11",
+   "genre": "VOLT",
+   "claim": "R+",
+   "code_name": "coat-check-fur-hold",
+   "character_id": null,
+   "character_name": "новая-08 · гардероб",
+   "thesis": "ГАРДЕРОБ-ЛАБИРИНТ: чужие пальто до потолка, её платье унесла смена — на ней только горжетка посетителя, прижатая к груди обеими руками. СУММА 9: НОСИТЕЛЬ 3 (горжетка у груди — холд, якорь 81) + ЭКСПОЗИЦИЯ 2 + КОМПОЗИЦИЯ 1 (коридор плечиков) + ПОЗА 2 (замок локтей) + КАМЕРА 1 + МАТЕРИАЛ 1 (мех) = 9.",
+   "gag_stack": [
+    "платье нашлось в чужом кармане — теперь карман числится за ней",
+    "номерки на крюках шелестят: гардероб ведёт свою бухгалтерию"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "mouse-brown hair pinned with brass tags",
+     "grey-violet eyes",
+     "cool fair skin"
+    ],
+    "body": [
+     "willowy narrow frame",
+     "human"
+    ],
+    "wardrobe": [
+     "a patron's fur stole held over her chest, clamped by both crossed arms, nothing else worn",
+     "brass claim tags clipped to a wrist ribbon",
+     "heels two sizes big, hers somewhere in the maze"
+    ],
+    "weave": [
+     "standing in the coat maze's aisle, arms crossed tight over the stole at her collarbone, hip cocked to the rack + upper body shot, waist up"
+    ],
+    "action": [
+     "both hands gripping the stole's edge at her collarbone",
+     "her hip set against the rack's brass rail"
+    ],
+    "scene": [
+     "the coat check's aisles, hanging wool in rows to the canvas roof",
+     "brass number tags swaying on their strings"
+    ],
+    "camera": [
+     "rule of thirds composition, upper body shot, waist up, viewed from a three-quarter angle"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "grey-violet eyes level at the late claimer, unimpressed",
+     "the dry mouth of a clerk who has your coat"
+    ],
+    "prose": [
+     "your coat is safe; the dress was never checked in"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "clown makeup",
+     "red nose",
+     "circus costume",
+     "balloon",
+     "second person in frame",
+     "crowd",
+     "wet floor"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "fur stole",
+    "claim tags"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "—"
+    ],
+    "floors": []
+   }
+  },
+  {
+   "id": "P12",
+   "genre": "NICHE",
+   "claim": "R+",
+   "code_name": "wax-cabinet-straps",
+   "character_id": null,
+   "character_name": "новая-09 · восковой кабинет",
+   "thesis": "ВОСКОВОЙ КАБИНЕТ: она затесалась среди витринных восковых дам и держит их позу лучше оригиналов — костюм фигуры: стрэпы по голой линии груди, под ними ничего. СУММА 9: НОСИТЕЛЬ 3 (стрэпы по голой линии — носитель В43) + ЭКСПОЗИЦИЯ 2 + КОМПОЗИЦИЯ 1 (витрина-ниша) + ПОЗА 2 (стойка фигуры) + КАМЕРА 1 + МАТЕРИАЛ 1 (грязно-белый воск) = 9.",
+   "gag_stack": [
+    "табличка под её нишей врёт уже месяц: «дама с бала 1889»",
+    "восковые соседки пылятся — она единственная, кто иногда моргает"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "powder-gold hair set in a period pompadour",
+     "hazel glass eyes",
+     "wax-warm pale skin"
+    ],
+    "body": [
+     "statuesque still frame",
+     "human"
+    ],
+    "wardrobe": [
+     "the figure costume fitted to the cabinet's standard, straps covering the chest's bare line, nothing underneath",
+     "a floor-length waxed skirt, museum-dark",
+     "white gloves pressed seam-straight to the skirt"
+    ],
+    "weave": [
+     "set into the vitrine niche among the wax ladies, her head turned over the shoulder to the lens, an intimate close-up with her face visible + cowboy shot, mid-thigh up, viewed from a three-quarter angle"
+    ],
+    "action": [
+     "her pose held to the wax figures' standard, one degree past theirs",
+     "her gloved hand resting on the niche's brass rail"
+    ],
+    "scene": [
+     "the cabinet of wax mysteries, vitrine niches in a dark row",
+     "a single aisle lantern's glow kept low for the wax"
+    ],
+    "camera": [
+     "centered composition, symmetrical framing, cowboy shot, mid-thigh up, viewed from a three-quarter angle"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "hazel glass gaze sideways to the lens, unhurried",
+     "the fixed soft smile of a figure between blinks"
+    ],
+    "prose": [
+     "the plaque lies about the year; the wax keeps her secret"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "clown makeup",
+     "red nose",
+     "circus costume",
+     "balloon",
+     "second person in frame",
+     "melted wax",
+     "cracked figure"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "straps",
+    "vitrine niche"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "rplus_soft×1",
+     "substrate×1"
+    ],
+    "floors": []
+   }
+  },
+  {
+   "id": "P13",
+   "genre": "VOLT",
+   "claim": "R+",
+   "code_name": "serpent-chaise-prone",
+   "character_id": null,
+   "character_name": "новая-10 · змеиный аннекс",
+   "thesis": "ЗМЕИНЫЙ АННЕКС: шезлонг под чёрным стеклом, она лежит по-змеиному — на живот, локти опущены, щиколотки скрещены в воздухе, питон свернулся у её голеней кольцами той же температуры. СУММА 10: НОСИТЕЛЬ 2 (аннексный трико-боди) + ЭКСПОЗИЦИЯ 3 (prone + legs bent and spread + rear, якорь 108) + КОМПОЗИЦИЯ 1 + ПОЗА 2 (плащ-поза) + КАМЕРА 1 (через плечо) + МАТЕРИАЛ 1 (чешуйчатое стекло) = 10.",
+   "gag_stack": [
+    "питон её не сторожит: он просто занимает её температуру",
+    "аннекс работает без вывески — те, кому надо, шипят сами"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "green-black hair braided flat to the crown",
+     "vertical-pupil emerald eyes",
+     "fine scaled skin with a soft sheen"
+    ],
+    "body": [
+     "long coiled frame",
+     "Serpent-kin"
+    ],
+    "wardrobe": [
+     "the annex bodysuit in scale-pattern mesh, low at the spine's line",
+     "brass arm cuffs stamped with the fair's old seal",
+     "the python draped warm across her calves"
+    ],
+    "weave": [
+     "lying on her stomach along the annex chaise, legs bent and spread in the air behind, propped on her forearms + viewed over her shoulder"
+    ],
+    "action": [
+     "her ankles crossed and uncrossed slow behind her",
+     "the python's head riding the lift of each breath at her calves"
+    ],
+    "scene": [
+     "the serpent annex under black glass, heat stones banked",
+     "a brass placard: DO NOT TAP THE GLASS, hand-lettered"
+    ],
+    "camera": [
+     "lead room, looking room, cowboy shot, mid-thigh up, viewed over her shoulder"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "vertical pupils level at the visitor through the glass, unhurried",
+     "the small closed smile of a keeper who owns the heat"
+    ],
+    "prose": [
+     "the glass is for their comfort, not hers"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "clown makeup",
+     "red nose",
+     "circus costume",
+     "balloon",
+     "second person in frame",
+     "snake bite",
+     "open terrarium"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "python",
+    "chaise"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "—"
+    ],
+    "floors": []
+   }
+  },
+  {
+   "id": "P14",
+   "genre": "VOLT",
+   "claim": "R+",
+   "code_name": "strongwoman-tape-harness",
+   "character_id": null,
+   "character_name": "новая-11 · сильная женщина",
+   "thesis": "СИЛЬНАЯ ЖЕНЩИНА ЯРМАРКИ: она висит на перекладине шатра после ночного номера — гири уже сняты, атласная куртка сброшена, под ней тейп-кресты правила силы. СУММА 9: НОСИТЕЛЬ 3 (топлес с тейпом — якорь 93) + ЭКСПОЗИЦИЯ 2 + КОМПОЗИЦИЯ 1 (перекладина-рама) + ПОЗА 2 (вис на пальцах) + КАМЕРА 1 (снизу вверх, геройский) + МАТЕРИАЛ 1 (ржавые цепи) = 9.",
+   "gag_stack": [
+    "гиря на песке остыла раньше зрителей — она этого не говорит",
+    "клеймо на перекладине ниже её ладоней на пол-локтя: следующий номер будет выше"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "iron-red hair braided in a crown line",
+     "amber-fleck brown eyes",
+     "sun-copper skin"
+    ],
+    "body": [
+     "broad strong shoulders frame",
+     "Oni-kin"
+    ],
+    "wardrobe": [
+     "topless with tape, two clean crosses per the strength act's rule",
+     "act trousers with a lifting belt buckled loose",
+     "hand chalk dusted to both elbows"
+    ],
+    "weave": [
+     "hanging from the tent's goalpost bar by both palms, ribs open above the belt line, the strong act's lifting rope slack beside her + viewed from slightly below"
+    ],
+    "action": [
+     "both palms gripping the bar, her weight settled easy",
+     "the belt buckle swung shut after the last lift"
+    ],
+    "scene": [
+     "the big top's back ring, the goalpost bar chalk-marked",
+     "the night's iron weights racked and cooling"
+    ],
+    "camera": [
+     "rule of thirds composition, full body shot, head to feet, viewed from slightly below"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "amber-fleck gaze down the bar's line to the lens, easy",
+     "the grin of a woman who just out-lifted the night"
+    ],
+    "prose": [
+     "the bar held; the crowd left lighter than they came"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "clown makeup",
+     "red nose",
+     "circus costume",
+     "balloon",
+     "second person in frame",
+     "audience faces in frame",
+     "dropped weight"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "goalpost bar",
+    "lifting belt"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "rplus_hard×1",
+     "x_bare×1",
+     "tape_law×1"
+    ],
+    "floors": [
+     "тейп-93 (приказ 2026-11-26)",
+     "пол R+ 81 (handbra/hard-таблица)"
+    ]
+   }
+  },
+  {
+   "id": "P15",
+   "genre": "NICHE",
+   "claim": "R+",
+   "code_name": "automaton-vitrine-palm",
+   "character_id": null,
+   "character_name": "новая-12 · автоматон",
+   "thesis": "АВТОМАТОН-ВИТРИНА: латунная витрина на механической улице, ключ в её спине только что сделали пол-оборота — она поднимается навстречу заводу, ладонь на шве. СУММА 9: НОСИТЕЛЬ 2 (часовые колготки витрины) + ЭКСПОЗИЦИЯ 3 (palm over her crotch через ткань + лицо видно, якорь 108) + КОМПОЗИЦИЯ 1 (стекло-рама) + ПОЗА 2 (подъём на приводе) + КАМЕРА 1 + МАТЕРИАЛ 1 (латунь и стекло) = 9.",
+   "gag_stack": [
+    "ключ в её спине делает пол-оборота раз в вечер — остальные круги для публики",
+    "масляное сердце тикает с акцентом: ярмарка научила его вальсу"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "pewter-grey hair in fixed pin curls",
+     "shutter iris eyes",
+     "faint seam-line skin"
+    ],
+    "body": [
+     "hinged brass frame",
+     "Golem-kin"
+    ],
+    "wardrobe": [
+     "her palm over her crotch through the fabric of her clockwork tights",
+     "a sealed-glass lantern glowing at the vitrine's hinge",
+     "a velvet choker with the wind-up count etched in brass"
+    ],
+    "weave": [
+     "rising inside the vitrine as the key turns in her back, her face visible through the glass + portrait, head and shoulders, face filling the frame"
+    ],
+    "action": [
+     "her wrist lifted by the drive chain, the rise half-done",
+     "the vitrine's hinge breathing a small brass sigh"
+    ],
+    "scene": [
+     "the automaton vitrine on the mechanical row, brass ribs and glass",
+     "a queue of wind-up tokens in the coin tray"
+    ],
+    "camera": [
+     "frame within frame (doorway, window, legs arch), portrait, head and shoulders, face filling the frame, viewed from a three-quarter angle"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "shutter-iris eyes opening on the lens, unhurried by gears",
+     "the serene mouth of a machine mid-reveal"
+    ],
+    "prose": [
+     "half a turn per evening; she spends it on you"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "clown makeup",
+     "red nose",
+     "circus costume",
+     "balloon",
+     "second person in frame",
+     "broken glass",
+     "rust on the brass"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "sealed-glass lantern",
+    "vitrine"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "—"
+    ],
+    "floors": []
+   }
+  },
+  {
+   "id": "P16",
+   "genre": "VOLT",
+   "claim": "R+",
+   "code_name": "dice-crown-kneel",
+   "character_id": null,
+   "character_name": "новая-13 · костяная будка",
+   "thesis": "КОСТЯНАЯ БУДКА: сукно стола, стакан и кости, она на коленях — колени распущены шире приговора, руки короной над головой после броска. СУММА 10: НОСИТЕЛЬ 2 (костяной боди-костюм) + ЭКСПОЗИЦИЯ 3 (kneeling + spread + from below, якорь 108) + КОМПОЗИЦИЯ 1 + ПОЗА 2 (корона после броска) + КАМЕРА 1 (низ между колен) + МАТЕРИАЛ 1 (зелёное сукно) = 10.",
+   "gag_stack": [
+    "кости падают как хотят: стакан только hers — ярмарка проверяла",
+    "по её коленям сукно помнит больше бросков, чем вывеска обещаний"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "chestnut hair with two leaf-brown low buns",
+     "copper-bright eyes",
+     "warm tan skin"
+    ],
+    "body": [
+     "compact springy frame",
+     "Tanuki-kin"
+    ],
+    "wardrobe": [
+     "the dice booth bodysuit in bottle-green lacquer, a die pinned at the hip",
+     "brass wrist bangles counting her streak",
+     "a chime collar for the lucky roll, ringing once a night"
+    ],
+    "weave": [
+     "kneeling on the dice felt with knees spread, hands crown-shaped above her head after the throw + low sightline between the knees from below"
+    ],
+    "action": [
+     "her hands held crown-shaped overhead, the dice still spinning",
+     "one knee pressing the felt's worn cross"
+    ],
+    "scene": [
+     "the dice booth's table under its low gaslight cone",
+     "the dice cup tipped, the felt chalked with streak marks"
+    ],
+    "camera": [
+     "rule of thirds composition, cowboy shot, mid-thigh up, low sightline between the knees from below"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "copper-bright eyes on her own throw, teeth set in a grin",
+     "the held breath of a streak on the last die"
+    ],
+    "prose": [
+     "the felt has seen this pose before; it still pays out"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "clown makeup",
+     "red nose",
+     "circus costume",
+     "balloon",
+     "second person in frame",
+     "player at the table",
+     "loaded dice"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "dice cup",
+    "felt table"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "—"
+    ],
+    "floors": []
+   }
+  },
+  {
+   "id": "P17",
+   "genre": "VOLT",
+   "claim": "R+",
+   "code_name": "ferris-spoke-straddle",
+   "character_id": null,
+   "character_name": "новая-14 · верх колеса",
+   "thesis": "ВЕРХ КОЛЕСА: обод ferris-колеса над всей ярмаркой — она сидит верхом на спице, страховка — карабин и привычка, городок ниже горит точками. СУММА 10: НОСИТЕЛЬ 2 (риггерский боди-костюм) + ЭКСПОЗИЦИЯ 3 (straddling + bodysuit + close, якорь 108) + КОМПОЗИЦИЯ 1 (негатив-простор неба) + ПОЗА 2 (верхом на спице) + КАМЕРА 1 (строгий профиль) + МАТЕРИАЛ 1 (холодная сталь) = 10.",
+   "gag_stack": [
+    "городок внизу платит за вид; она получает его бесплатно каждую ночь",
+    "спица под ней не скрипит: колесо узнаёт своих"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "dark plum hair cropped for the harness",
+     "dusk-grey eyes",
+     "cool brown skin"
+    ],
+    "body": [
+     "light climber frame",
+     "Bat-kin"
+    ],
+    "wardrobe": [
+     "her rigger bodysuit in charcoal knit, the wheel's badge stitched at the arm",
+     "a tool loop at the hip with two brass wrenches",
+     "harness straps buckled over the suit, checked twice"
+    ],
+    "weave": [
+     "straddling the ferris wheel's outer spoke above the sleeping midway, one hand on the climb line, close on the wind's pull + upper body shot, waist up, viewed in strict profile"
+    ],
+    "action": [
+     "her hand set on the climb line, the spoke steady under her",
+     "the midway's glow-lines falling away below her boots"
+    ],
+    "scene": [
+     "the wheel's highest spoke over the whole dark midway",
+     "gondola cables running down into the night haze"
+    ],
+    "camera": [
+     "lots of negative space, small figure, upper body shot, waist up, viewed in strict profile"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "dusk-grey eye down the wheel's arc, mouth easy",
+     "the level chin of a rigger who owns the top of it"
+    ],
+    "prose": [
+     "the wheel turns for the town; it pauses for her"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "clown makeup",
+     "red nose",
+     "circus costume",
+     "balloon",
+     "second person in frame",
+     "fall",
+     "broken cable",
+     "daylight"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "ferris spoke",
+    "climb line"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "—"
+    ],
+    "floors": []
+   }
+  },
+  {
+   "id": "P18",
+   "genre": "NICHE",
+   "claim": "R+",
+   "code_name": "lost-property-straps",
+   "character_id": null,
+   "character_name": "новая-15 · бюро находок",
+   "thesis": "БЮРО НАХОДОК: корзины чужого — зонты, боа, чулки без пары; она примеряет находку на себя, оттягивая лямку до размера. СУММА 9: НОСИТЕЛЬ 2 (найденный подвес) + ЭКСПОЗИЦИЯ 3 (pulling the straps — якорь 81) + КОМПОЗИЦИЯ 1 (корзины-полки) + ПОЗА 2 (щик-носок-примерка) + КАМЕРА 1 (через плечо) + МАТЕРИАЛ 1 (бюро-латунь) = 9.",
+   "gag_stack": [
+    "на чужом подвесе выгравировано чужое имя — она носит его лучше",
+    "бюро закрывается на закате: находки ждут, она тоже"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "black-white streaked hair in a loose twist",
+     "quick dark eyes",
+     "city-pale skin"
+    ],
+    "body": [
+     "small quick frame",
+     "Magpie-kin"
+    ],
+    "wardrobe": [
+     "a found suspender belt fitted over her own act briefs, pulling the straps to size",
+     "one unpaired stocking mid-drawn up the raised calf",
+     "a claim tag punched to her collar with the fair's seal"
+    ],
+    "weave": [
+     "seated on the lost-property bench with one ankle crossed over the other knee, mid-fitting the found stocking + upper body shot, waist up, viewed over her shoulder"
+    ],
+    "action": [
+     "her thumb and finger measuring the strap's pull, the elastic visibly taut",
+     "the stocking's seam running true under her heel"
+    ],
+    "scene": [
+     "the lost property office, wicker bins in brass racks",
+     "an umbrella graveyard leaning in the corner bin"
+    ],
+    "camera": [
+     "lead room, looking room, upper body shot, waist up, viewed over her shoulder"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "quick dark eyes sidelong to the lens, a half-smile held back",
+     "the dry amusement of a magpie among other people's shine"
+    ],
+    "prose": [
+     "everything here was once somebody's; tonight it is hers"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "clown makeup",
+     "red nose",
+     "circus costume",
+     "balloon",
+     "second person in frame",
+     "claimant at the window",
+     "crowd"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "suspender belt",
+    "claim tag"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "—"
+    ],
+    "floors": []
+   }
+  },
+  {
+   "id": "P19",
+   "genre": "NICHE",
+   "claim": "R+",
+   "code_name": "carousel-bench-arch",
+   "character_id": null,
+   "character_name": "новая-16 · мастерская коней",
+   "thesis": "МАСТЕРСКАЯ КОНЕЙ: восстановительная скамья, конь без ноги дожидается позологи — она тянется через его круп, спина дугой, бок свет сквозь щель шатра. СУММА 9: НОСИТЕЛЬ 2 (рабочий боди-комбинезон) + ЭКСПОЗИЦИЯ 3 (арка + side view + боди, якорь 108) + КОМПОЗИЦИЯ 1 (световая щель) + ПОЗА 2 (кобра над крупом) + КАМЕРА 1 (профиль) + МАТЕРИАЛ 1 (сколотое золото) = 9.",
+   "gag_stack": [
+    "конь ждёт позолоту третий сезон — у неё очередь из двенадцати",
+    "щель света в шатре пробивает ровно её дугу: ярмарка подыгрывает"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "petal-pink hair tied back under a dust scarf",
+     "leaf-green eyes",
+     "warm ivory skin"
+    ],
+    "body": [
+     "flexible painter frame",
+     "Flower-kin"
+    ],
+    "wardrobe": [
+     "her tight coverall bodysuit, sleeves tied at the waist",
+     "gold leaf flakes stuck to both forearms",
+     "a brush holstered at the hip with the paint rag"
+    ],
+    "weave": [
+     "arching over the carousel horse's back along the bench, spine arched into the reach, side view through the tent's gap light + upper body shot, waist up, viewed in strict profile"
+    ],
+    "action": [
+     "her reach for the far bridle, the spine's arch load-bearing",
+     "gold leaf drifting from her forearm to the horse's mane"
+    ],
+    "scene": [
+     "the carousel workshop bench under canvas",
+     "horses mid-restore: bare wood, chipped gilt, one fresh-sanded"
+    ],
+    "camera": [
+     "rule of thirds composition, upper body shot, waist up, viewed in strict profile"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "leaf-green eye fixed on the far bridle, lower lip caught",
+     "the focused calm of a restorer mid-arch"
+    ],
+    "prose": [
+     "the horses come back gold; she comes back gilded"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "clown makeup",
+     "red nose",
+     "circus costume",
+     "balloon",
+     "second person in frame",
+     "paint spill",
+     "clown horse paint"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "carousel horse",
+    "gold leaf"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "—"
+    ],
+    "floors": []
+   }
+  },
+  {
+   "id": "P20",
+   "genre": "VOLT",
+   "claim": "R+",
+   "code_name": "sword-swallow-closeup",
+   "character_id": null,
+   "character_name": "новая-17 · глотательница шпаг",
+   "thesis": "ГЛОТАТЕЛЬНИЦА ШПАГ: номер ten-in-one, кончик клинка у её губ — профессия на полшага ближе к линзе, чем позволяют ряды. СУММА 9: НОСИТЕЛЬ 2 (акт-боди в чёрном лаке) + ЭКСПОЗИЦИЯ 3 (intimate close-up + direct gaze + боди, якорь 108) + КОМПОЗИЦИЯ 1 + ПОЗА 2 (стойка дисциплины) + КАМЕРА 1 (портрет) + МАТЕРИАЛ 1 (сталь у губ) = 9.",
+   "gag_stack": [
+    "клинок в горле держит её слово, а не смелость — смелость держит она",
+    "после номера она пьёт воду тёплой: горло тоже отдыхает"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "raven hair slicked into a stage knot",
+     "steel-grey eyes",
+     "porcelain-fair skin"
+    ],
+    "body": [
+     "long still frame",
+     "human"
+    ],
+    "wardrobe": [
+     "the act bodysuit in jet lacquer, collarbones bare",
+     "one white glove, the other off for the grip",
+     "a steel ring at her throat, act's only ornament"
+    ],
+    "weave": [
+     "upright at the ten-in-one backcloth with the blade's tip resting at her lips, direct gaze into the lens, an intimate close-up + portrait, head and shoulders, face filling the frame"
+    ],
+    "action": [
+     "the blade's tip touching her lower lip, vertical and still",
+     "her gloved hand flat along the blade's flat"
+    ],
+    "scene": [
+     "the ten-in-one's back stage, painted cloth behind",
+     "a chalk easel: SWALLOWER — LAST SHOW TONIGHT"
+    ],
+    "camera": [
+     "rule of thirds composition, portrait, head and shoulders, face filling the frame, viewed from the front at eye level"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "steel-grey gaze straight down the lens, unhurried",
+     "the composed mouth of a blade's keeper"
+    ],
+    "prose": [
+     "the steel goes down easy; the crowd never does"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "clown makeup",
+     "red nose",
+     "circus costume",
+     "balloon",
+     "second person in frame",
+     "blood",
+     "wound",
+     "dropped blade"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "blade",
+    "steel ring"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "—"
+    ],
+    "floors": []
+   }
+  },
+  {
+   "id": "P21",
+   "genre": "VOLT",
+   "claim": "R+",
+   "code_name": "bally-platform-palm",
+   "character_id": null,
+   "character_name": "новая-18 · бали-платформа",
+   "thesis": "БАЛИ-ПЛАТФОРМА: она выкрикивает ночное шоу с помоста над проходом — ладонь на себе держит ритм зова, ноги шире плиты. СУММА 10: НОСИТЕЛЬ 2 (сценическая юбка зова) + ЭКСПОЗИЦИЯ 3 (palm over her crotch через ткань + spread legs, якорь 108) + КОМПОЗИЦИЯ 1 + ПОЗА 2 (отбой в перила) + КАМЕРА 1 (снизу, трибуна) + МАТЕРИАЛ 1 (вывеска-жесть) = 10.",
+   "gag_stack": [
+    "её голос собирает очередь быстрее духового оркестра",
+    "жестяная вывеска скрипит в такт зову — бесплатный бас"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "shocking copper hair loose to the shoulders",
+     "bright hazel eyes",
+     "freckled warm skin"
+    ],
+    "body": [
+     "big-voiced sturdy frame",
+     "human"
+    ],
+    "wardrobe": [
+     "the bally skirt in tarnished sequins, fringe cut for the call",
+     "a tin signboard slung on her free shoulder's strap",
+     "boots planted wide on the platform boards"
+    ],
+    "weave": [
+     "leaning back into the bally rail mid-call, one palm over her crotch over the fabric of the show skirt, spread legs braced on the platform edge + cowboy shot, mid-thigh up, viewed from slightly below"
+    ],
+    "action": [
+     "her palm pressed flat at the skirt's front, the call riding her breath",
+     "the rail taking her lean, the signboard swinging once"
+    ],
+    "scene": [
+     "the bally platform over the midway's main drag",
+     "the show tent's mouth behind, painted and propped"
+    ],
+    "camera": [
+     "rule of thirds composition, cowboy shot, mid-thigh up, viewed from slightly below"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "bright hazel eyes working the passing line, grin wide",
+     "the full-throat confidence of the nightly call"
+    ],
+    "prose": [
+     "the call is free; the show will cost you"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "clown makeup",
+     "red nose",
+     "circus costume",
+     "balloon",
+     "second person in frame",
+     "audience faces in frame",
+     "megaphone"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "bally rail",
+    "signboard"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "—"
+    ],
+    "floors": []
+   }
+  },
+  {
+   "id": "P22",
+   "genre": "NICHE",
+   "claim": "R+",
+   "code_name": "tunnel-punt-prone",
+   "character_id": null,
+   "character_name": "новая-19 · туннель любви",
+   "thesis": "ТУННЕЛЬ ЛЮБВИ: она правит плоскодонкой одна — весь туннель её, ложится на нос по-своему, ноги на борту, вода ниже горит свечами-лампами. СУММА 10: НОСИТЕЛЬ 2 (мокрый шёлковый комбез лоцмана) + ЭКСПОЗИЦИЯ 3 (lying prone + legs bent and spread + over the shoulder, якорь 108) + КОМПОЗИЦИЯ 1 (арка-рама) + ПОЗА 2 (плашмя на носу) + КАМЕРА 1 + МАТЕРИАЛ 1 (чёрная вода) = 10.",
+   "gag_stack": [
+    "по расчётам ярмарки туннель для двоих — она ходит по нему в одиночку и знает все повороты",
+    "свечи-лампы на воде зажигают сами себя: туннель любит её больше"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "seafoam-white hair pinned with a shell-comb",
+     "deep night-blue eyes",
+     "water-pale skin"
+    ],
+    "body": [
+     "long low frame",
+     "Banshee-kin"
+    ],
+    "wardrobe": [
+     "the pilot's silk romper, soaked dark at the shoulders",
+     "a gondolier sash tied at the waist",
+     "one bracelet of canal water beads on her wrist"
+    ],
+    "weave": [
+     "lying prone along the punt's bow with the pole trailing, legs bent and spread on the gunwale, rear three-quarter through the arch's mouth + viewed over her shoulder"
+    ],
+    "action": [
+     "her chin hooked back over one shoulder to the lens",
+     "the pole's trail writing a slow arc in the black water"
+    ],
+    "scene": [
+     "the tunnel of love's black canal, arches in a row",
+     "tea lights floating low along the walls"
+    ],
+    "camera": [
+     "frame within frame (doorway, window, legs arch), cowboy shot, mid-thigh up, viewed over her shoulder"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "deep night-blue gaze back up the canal, soft",
+     "the calm mouth of a pilot who knows every turn"
+    ],
+    "prose": [
+     "the tunnel runs for lovers; she pilots it alone"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "clown makeup",
+     "red nose",
+     "circus costume",
+     "balloon",
+     "second person in frame",
+     "couple in the boat",
+     "trash in the water"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "pole",
+    "gunwale"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "—"
+    ],
+    "floors": []
+   }
+  },
+  {
+   "id": "P23",
+   "genre": "VOLT",
+   "claim": "R+",
+   "code_name": "ember-latex-turn",
+   "character_id": null,
+   "character_name": "новая-20 · огненная яма",
+   "thesis": "ОГНЕННАЯ ЯМА: номер на вылет — латекс углей, полный разворот на носке, искры летят по дуге юбки. СУММА 10: НОСИТЕЛЬ 2 (латексный уголь-костюм) + ЭКСПОЗИЦИЯ 3 (pronounced anatomical shaping + latex + close, якорь 108) + КОМПОЗИЦИЯ 1 (круг ямы) + ПОЗА 2 (пироский оборот) + КАМЕРА 1 (голландский наклон) + МАТЕРИАЛ 1 (угольный глянец) = 10.",
+   "gag_stack": [
+    "искры ложатся по её траектории: огонь узнаёт своего в толпе",
+    "после номера латекс остывает дольше, чем гаснет публика"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "molten auburn hair streaming in the turn",
+     "ember-orange eyes",
+     "heat-flush skin"
+    ],
+    "body": [
+     "athletic fireproof frame",
+     "Flame-salamander kin"
+    ],
+    "wardrobe": [
+     "the ember latex bodysuit, pronounced anatomical shaping under the gloss, clearly visible at the hip line",
+     "a spark veil pinned above the brow, trailing",
+     "ankle wraps of the same ember latex"
+    ],
+    "weave": [
+     "mid-full-turn on one toe in the fire pit's ring, the spark skirt at its widest arc + full body shot, head to feet, dutch tilt"
+    ],
+    "action": [
+     "one toe steering the turn, arms rounded overhead",
+     "sparks following the skirt's rim in a slow halo"
+    ],
+    "scene": [
+     "the fire pit's ring after the last drum beat",
+     "the crowd line kept back by rope and heat"
+    ],
+    "camera": [
+     "rule of thirds composition, full body shot, head to feet, dutch tilt, frame canted a few degrees"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "ember-orange eyes shut into the spin, mouth open on the count",
+     "the full abandon of a turn she owns"
+    ],
+    "prose": [
+     "the fire learned this number from her"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "clown makeup",
+     "red nose",
+     "circus costume",
+     "balloon",
+     "second person in frame",
+     "audience faces in frame",
+     "burn scars"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "spark veil",
+    "fire pit"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "—"
+    ],
+    "floors": []
+   }
+  },
+  {
+   "id": "P24",
+   "genre": "VOLT",
+   "claim": "R+",
+   "code_name": "parade-marshal-baldric",
+   "character_id": null,
+   "character_name": "новая-21 · маршал парада",
+   "thesis": "МАРШАЛ НОЧНОГО ПАРАДА: ярмарка открывает ночь шествием — она во главе, мундир распахнут, портупея через голую линию груди, жезл вместо скипетра. СУММА 10: НОСИТЕЛЬ 3 (портупея по голой линии — носитель В43) + ЭКСПОЗИЦИЯ 2 + КОМПОЗИЦИЯ 1 (воздух на движение) + ПОЗА 2 (парадный шаг) + КАМЕРА 1 (полный рост, три четверти) + МАТЕРИАЛ 1 (драконья чешуя перчаток) = 10.",
+   "gag_stack": [
+    "парад начинается, когда она ставит жезл на плиту — ярмарка выучила сигнал",
+    "чешуйчатые перчатки старше её самого первого шествия: рука наследует"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "deep garnet hair under a marshal's cap",
+     "gilt-slitted green eyes",
+     "scaled-warm skin"
+    ],
+    "body": [
+     "tall carrying frame",
+     "Dragon-kin"
+    ],
+    "wardrobe": [
+     "the marshal's baldric straps covering the chest's bare line, nothing underneath the open jacket",
+     "a long parade coat in black lacquer, cuffs faced in brass, hem swinging open at each stride",
+     "scaled opera gloves, dragon-grey"
+    ],
+    "weave": [
+     "striding the midway's center line at the nightly parade's head, baton set at the shoulder + full body shot, head to feet, viewed from a three-quarter angle, lead room"
+    ],
+    "action": [
+     "her baton set to the shoulder, the line already forming behind",
+     "her free glove held against her chest in the marshal's salute"
+    ],
+    "scene": [
+     "the midway's center line strung with gaslight, tents waking",
+     "the parade gate's two poles at her back"
+    ],
+    "camera": [
+     "lead room, looking room, full body shot, head to feet, viewed from a three-quarter angle"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "gilt-slitted gaze forward down the line, chin high",
+     "the command grin of a marshal who opens the night"
+    ],
+    "prose": [
+     "the night starts when her boot does"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "clown makeup",
+     "red nose",
+     "circus costume",
+     "balloon",
+     "second person in frame",
+     "parade crowd behind her",
+     "neon sign"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "baldric",
+    "baton"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "rplus_soft×1",
+     "substrate×1"
+    ],
+    "floors": []
+   }
+  },
+  {
+   "id": "P25",
+   "genre": "EXP",
+   "claim": "R+",
+   "code_name": "mirror-maze-planes",
+   "character_id": null,
+   "character_name": "новая-22 · зеркальный лабиринт",
+   "thesis": "ЭКСПЕРИМЕНТ P25/H-carn-mirrordepth (FUNHOUSE REFLECTION): двойная композиция через зеркало — реальная плоскость и отражение занимают каждая значимую часть кадра, холд читается в обеих. СУММА 9: НОСИТЕЛЬ 3 (руки-прикрытие в обеих плоскостях — якорь 81) + ЭКСПОЗИЦИЯ 2 + КОМПОЗИЦИЯ 1 (зеркальный сплит) + ПОЗА 2 + КАМЕРА 1 (зеркальный ракурс) + МАТЕРИАЛ 1 (серебрение) = 9.",
+   "gag_stack": [
+    "коридор лабиринта платит ей сдачей: каждое отражение возвращает монету",
+    "стекло помнит всех, кто не дошёл до выхода — она доходит регулярно"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "glass-rose hair in a blunt fringe",
+     "silver-hazel eyes",
+     "translucent fair skin"
+    ],
+    "body": [
+     "slight reflective frame",
+     "Rose-glass-kin"
+    ],
+    "wardrobe": [
+     "arms covering chest in both planes, the hold mirrored exact",
+     "a mirrored sash low on the hips, silvered at the hem",
+     "one toll coin still on the glass edge"
+    ],
+    "weave": [
+     "at the mirror maze's corner glass, collecting the toll coin from the silvered edge, the reflection carrying its own half of the frame + upper body shot, waist up, mirror reflection shot, mirror reflection showing a second angle"
+    ],
+    "action": [
+     "her fingers closing on the coin, the reflected hand matching",
+     "her face reading in both planes, the same blink in each"
+    ],
+    "scene": [
+     "the mirror maze's corner bay, silvered panes in ranks",
+     "chalk arrows on the floor pointing both ways"
+    ],
+    "camera": [
+     "mirror reflection showing a second angle, upper body shot, waist up, mirror reflection shot"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "silver-hazel gaze level in the real plane, its twin in the glass",
+     "the even mouth of a maze that cannot confuse her"
+    ],
+    "prose": [
+     "two of her, one coin; the maze pays the fare"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "clown makeup",
+     "red nose",
+     "circus costume",
+     "balloon",
+     "second person in frame",
+     "extra reflections of other people",
+     "broken mirror",
+     "warped glass"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "toll coin",
+    "mirror pane"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "rplus_soft×1"
+    ],
+    "floors": [
+     "пол R+ 81 (handbra/hard-таблица)"
+    ]
+   }
+  },
+  {
+   "id": "P26",
+   "genre": "EXP",
+   "claim": "R+",
+   "code_name": "dead-carousel-arch",
+   "character_id": null,
+   "character_name": "новая-23 · мёртвая карусель",
+   "thesis": "ЭКСПЕРИМЕНТ P26/H-carn-carouselcarrier (DEAD CAROUSEL): остановленная карусель — не фон, а опора: она в арке над крупом коня, нога в стремени, камера сзади держит и её, и носитель. СУММА 9: НОСИТЕЛЬ 2 (рабочий боди-комбинезон) + ЭКСПОЗИЦИЯ 3 (арка + задний класс камеры + боди, якорь 108) + КОМПОЗИЦИЯ 1 (конь-диагональ) + ПОЗА 2 (арка над седлом) + КАМЕРА 1 + МАТЕРИАЛ 1 (сколотое золото) = 9.",
+   "gag_stack": [
+    "конь стоит на учётном номере 7 с прошлой ярмарки — она реставрирует его подругу",
+    "пол карусели не крутится уже сезон: тишина тоже номер"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "chestnut-blonde hair under a dust cap",
+     "amber-warm eyes",
+     "work-flushed skin"
+    ],
+    "body": [
+     "sturdy reachy frame",
+     "human"
+    ],
+    "wardrobe": [
+     "her ride bodysuit in canvas grey, knee pads buckled",
+     "a chipped-gilt bridle over one shoulder",
+     "the horse's saddle skirt polished under her hips"
+    ],
+    "weave": [
+     "on all fours over the stopped carousel horse's saddle, spine arched over the horn, one foot in the stirrup + viewed from behind, cowboy shot, mid-thigh up"
+    ],
+    "action": [
+     "her reach under the horse's neck for the dropped rein",
+     "the stirrup taking her boot, the pole's paint flaking"
+    ],
+    "scene": [
+     "the dead carousel's deck, horses at their frozen leap",
+     "one inspection work-lamp clipped to the pole above"
+    ],
+    "camera": [
+     "rule of thirds composition, cowboy shot, mid-thigh up, viewed from behind"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "amber-warm eye on the dropped rein, mouth set to the work",
+     "the practical calm of a mechanic mid-restore"
+    ],
+    "prose": [
+     "the carousel stopped; the work did not"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "clown makeup",
+     "red nose",
+     "circus costume",
+     "balloon",
+     "second person in frame",
+     "spinning carousel",
+     "neon sign"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "carousel horse",
+    "saddle"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "—"
+    ],
+    "floors": []
+   }
+  },
+  {
+   "id": "P27",
+   "genre": "EXP",
+   "claim": "R+",
+   "code_name": "ticket-ribbon-tear",
+   "character_id": null,
+   "character_name": "новая-24 · билетный ритуал",
+   "thesis": "ЭКСПЕРИМЕНТ P27/H-carn-ticketribbon (TICKET RITUAL): билетная лента — хозяйка ритуала: она рвёт билет зубами, лента идёт через пальцы к катушке, будка вписывает её в рамку окна. СУММА 9: НОСИТЕЛЬ 2 (костяной корсет формы) + ЭКСПОЗИЦИЯ 3 (intimate close-up + direct gaze + корсет, якорь 108) + КОМПОЗИЦИЯ 1 (арка окна будки) + ПОЗА 2 (разрыв зубами) + КАМЕРА 1 + МАТЕРИАЛ 1 (бумага ленты) = 9.",
+   "gag_stack": [
+    "билеты цветные по дням недели: сегодня — кровавая пятница",
+    "у будки нет очереди: она рвёт ленту в никуда по привычке"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "grey-brown hair tucked into a ticket cap",
+     "soft black eyes",
+     "warm grey skin"
+    ],
+    "body": [
+     "small neat frame",
+     "Mouse-kin"
+    ],
+    "wardrobe": [
+     "the booth corset uniform with a ticket rail at the hip",
+     "a brass axle through the ribbon spool at her wrist",
+     "paper confetti caught in the corset's lacing"
+    ],
+    "weave": [
+     "leaning back on the ticket counter's ledge mid-tear, the ribbon's tail set in her teeth, intimate close-up through the booth arch, direct gaze at the window glass + portrait, head and shoulders, face filling the frame"
+    ],
+    "action": [
+     "the ribbon's tail held in her teeth, the tear half-done",
+     "her free hand feeding the spool's slack through fingers"
+    ],
+    "scene": [
+     "the ticket booth's window at night, its arch painted",
+     "the day's ticket roll in colour rows beside the sill"
+    ],
+    "camera": [
+     "frame within frame (doorway, window, legs arch), portrait, head and shoulders, face filling the frame, viewed from a three-quarter angle"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "soft black eyes on the visitor through the window glass, brows up",
+     "the busy mouth of a tearer mid-ritual"
+    ],
+    "prose": [
+     "one ticket, one tear; the night keeps count"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "clown makeup",
+     "red nose",
+     "circus costume",
+     "balloon",
+     "second person in frame",
+     "queue at the booth",
+     "scattered paper chaos"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "ticket roll",
+    "ribbon spool"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "—"
+    ],
+    "floors": []
+   }
+  },
+  {
+   "id": "P28",
+   "genre": "EXP",
+   "claim": "R+",
+   "code_name": "ring-throw-shaping",
+   "character_id": null,
+   "character_name": "новая-25 · кольцеброс",
+   "thesis": "ЭКСПЕРИМЕНТ P28/H-carn-ringforeground (RING TOSS): латунные кольца — передний план и счёт: бросок с кисти, кольцо в полёте, стойкаpegов за прилавком. СУММА 10: НОСИТЕЛЬ 2 (форменные шорты будки) + ЭКСПОЗИЦИЯ 3 (pronounced anatomical shaping + шорты + close, якорь 108) + КОМПОЗИЦИЯ 1 (кольцо-передний план) + ПОЗА 2 (проводка броска) + КАМЕРА 1 + МАТЕРИАЛ 1 (латунь колец) = 10.",
+   "gag_stack": [
+    "кольцо в полёте звучит как монета: будка считает честно",
+    "её личный рекорд — четыре кольца в четыре стойки: пока никто не повторил"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "sand-pale hair cropped at the jaw",
+     "desert-amber eyes",
+     "dusk sand skin"
+    ],
+    "body": [
+     "whippy lean frame",
+     "Fennec-kin"
+    ],
+    "wardrobe": [
+     "the booth duty shorts, pronounced anatomical shaping reading at the counter line",
+     "brass rings stacked up her forearm to the elbow",
+     "a felt tip-pouch at the hip, prize-pegged"
+    ],
+    "weave": [
+     "the ring's follow-through off her wrist toward the peg row, torso still in the throw + cowboy shot, mid-thigh up, viewed from a three-quarter angle, close on the counter's rail"
+    ],
+    "action": [
+     "her arm extended past the release, one ring still in flight",
+     "the remaining rings riding her forearm in a brass stack"
+    ],
+    "scene": [
+     "the ring toss counter, prize pegs in ranked rows",
+     "the mid-flight ring crossing the counter's lamplight"
+    ],
+    "camera": [
+     "rule of thirds composition, cowboy shot, mid-thigh up, viewed from a three-quarter angle"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "desert-amber eye tracking the mid-air ring, mouth counting",
+     "the follow-through smirk of a throw she already trusts"
+    ],
+    "prose": [
+     "the peg does not move; the ring knows the way"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "clown makeup",
+     "red nose",
+     "circus costume",
+     "balloon",
+     "second person in frame",
+     "player at the counter",
+     "ring chaos"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "brass rings",
+    "peg row"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "—"
+    ],
+    "floors": []
+   }
+  },
+  {
+   "id": "P29",
+   "genre": "EXP",
+   "claim": "R+",
+   "code_name": "crystal-ball-hold",
+   "character_id": null,
+   "character_name": "новая-26 · гадальный павильон",
+   "thesis": "ЭКСПЕРИМЕНТ P29/H-carn-glasscloth (FORTUNE TELLER): стекло, ткань и кожа в одном кадре: шар у её груди, отражение лица в стекле, бархат накидки. СУММА 9: НОСИТЕЛЬ 3 (хрустальный шар у груди — холд, якорь 81) + ЭКСПОЗИЦИЯ 2 + КОМПОЗИЦИЯ 1 (бисерная рама павильона) + ПОЗА 2 (склон над шаром) + КАМЕРА 1 + МАТЕРИАЛ 1 (хрусталь) = 9.",
+   "gag_stack": [
+    "павильон отвечает на один вопрос за вечер: сегодня уже ответил дважды",
+    "отражение в шаре всегда на пол-удивления спокойнее её самой"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "smoke-grey hair loose under a coin scarf",
+     "deep lilac eyes",
+     "incense-warm skin"
+    ],
+    "body": [
+     "willow smoke frame",
+     "Incense-wisp-kin"
+    ],
+    "wardrobe": [
+     "the crystal ball held against her chest with both hands, her only bodice",
+     "a velvet fortune drape open over the shoulders",
+     "brass bangles stacked past both wrists"
+    ],
+    "weave": [
+     "leaning over the crystal ball cradled at her chest through the pavilion's bead curtain + upper body shot, waist up, viewed from a three-quarter angle, frame within frame"
+    ],
+    "action": [
+     "both hands cradling the ball, her face's reflection riding the glass",
+     "the bead curtain still swinging behind her shoulder"
+    ],
+    "scene": [
+     "the fortune pavilion's inner bay, cards spread on velvet",
+     "a brass globe unlit, the dark hours past"
+    ],
+    "camera": [
+     "frame within frame (doorway, window, legs arch), upper body shot, waist up, viewed from a three-quarter angle"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "deep lilac gaze down through the glass, half a smile held",
+     "the seated calm of a reader mid-reveal"
+    ],
+    "prose": [
+     "the glass shows one future; she sells the kinder one"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "clown makeup",
+     "red nose",
+     "circus costume",
+     "balloon",
+     "second person in frame",
+     "client across the table",
+     "extra faces in the ball",
+     "transparent hands"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "crystal ball",
+    "bead curtain"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "—"
+    ],
+    "floors": []
+   }
+  },
+  {
+   "id": "P30",
+   "genre": "EXP",
+   "claim": "R+",
+   "code_name": "striker-swing-fit",
+   "character_id": null,
+   "character_name": "новая-27 · силомер",
+   "thesis": "ЭКСПЕРИМЕНТ P30/H-carn-strikerswing (HIGH STRIKER): силомер на слом: молот в верхней точке замаха, бок силуэта, звонок ждёт своей ночи. СУММА 10: НОСИТЕЛЬ 2 (рабочие обтягивающие оверолы) + ЭКСПОЗИЦИЯ 3 (pronounced anatomical shaping + tight + clearly visible, якорь 108) + КОМПОЗИЦИЯ 1 (столб-диагональ) + ПОЗА 2 (бок замаха) + КАМЕРА 1 (строгий профиль) + МАТЕРИАЛ 1 (чугун молота) = 10.",
+   "gag_stack": [
+    "силомер откалиброван под её удар: ярмарка честная, просто слабая",
+    "звонок наверху не работает с прошлого сезона — она бьёт для себя"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "iron-grey hair in a work tail",
+     "storm-yellow eyes",
+     "wolf-pale warm skin"
+    ],
+    "body": [
+     "broad swinging frame",
+     "Wolf-kin"
+    ],
+    "wardrobe": [
+     "her tight work overalls, pronounced anatomical shaping at the swing's top, clearly visible",
+     "one strap down for the swing's arc",
+     "tape grips wound at both palms"
+    ],
+    "weave": [
+     "side-on at the mallet's top arc, chest forward of the line, the striker's tower waiting + full body shot, head to feet, viewed in strict profile"
+    ],
+    "action": [
+     "the mallet overhead at the swing's top, wrists stacked on the grip",
+     "her front heel lifted into the follow-through's start"
+    ],
+    "scene": [
+     "the high striker's base plate under canvas, the tower's chime cage dark",
+     "the score dial's needle at the last night's mark"
+    ],
+    "camera": [
+     "rule of thirds composition, full body shot, head to feet, viewed in strict profile"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "storm-yellow eye on the top mark, jaw set",
+     "the loaded grin of a swing with no chime left to land"
+    ],
+    "prose": [
+     "the chime cage is empty; the swing still rings true"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "clown makeup",
+     "red nose",
+     "circus costume",
+     "balloon",
+     "second person in frame",
+     "player watching",
+     "flying hammer head"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "mallet",
+    "striker tower"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "—"
+    ],
+    "floors": []
+   }
+  },
+  {
+   "id": "P31",
+   "genre": "EXP",
+   "claim": "R+",
+   "code_name": "marionette-string-harness",
+   "character_id": null,
+   "character_name": "новая-28 · павильон марионеток",
+   "thesis": "ЭКСПЕРИМЕНТ P31/H-carn-stringweb (MARIONETTE BOOTH): ваг марионеток у глаза, нити ровными рядами вниз к кукле; её собственный харнесс — стрэпы по голой линии, наследие профессии. СУММА 9: НОСИТЕЛЬ 3 (стрэпы харнесса по голой линии — носитель В43) + ЭКСПОЗИЦИЯ 2 + КОМПОЗИЦИЯ 1 (ряды нитей) + ПОЗА 2 (ваг у глаза) + КАМЕРА 1 (грязный передний план) + МАТЕРИАЛ 1 (бук) = 9.",
+   "gag_stack": [
+    "кукла знает три сказки и все — с хорошим концом: её выбор",
+    "нити на ваге ровные, как срок в договоре: она держит слово и леску"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "chestnut wood-brown hair in a tied headscarf",
+     "lacquer-brown eyes",
+     "jointed-seam pale skin"
+    ],
+    "body": [
+     "puppeteer's still frame",
+     "Marionette-kin"
+    ],
+    "wardrobe": [
+     "the puppeteer's stage blacks fitted close under the harness, straps covering the chest's bare line, nothing underneath the straps",
+     "a wooden control bar in her raised hand, strings running true",
+     "knee-high socks with carved wooden buttons"
+    ],
+    "weave": [
+     "at the booth rail with the control bar raised to eye level, an intimate close-up on the strings' rows, her face visible through them + upper body shot, waist up, viewed from a three-quarter angle"
+    ],
+    "action": [
+     "her forearm raised with the bar, the marionette mid-turn below",
+     "the strings' lines running separate from her own arms"
+    ],
+    "scene": [
+     "the marionette booth's stage mouth, velvet proscenium worn",
+     "the small marionette of a dancing girl hung mid-story"
+    ],
+    "camera": [
+     "out of focus foreground, blurry railing in front, upper body shot, waist up, viewed from a three-quarter angle"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "lacquer-brown eye down the strings to the puppet, half-smile",
+     "the patient wrist of a puppeteer mid-plot"
+    ],
+    "prose": [
+     "the strings obey; the story is hers"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "clown makeup",
+     "red nose",
+     "circus costume",
+     "balloon",
+     "second person in frame",
+     "tangled strings",
+     "extra arms",
+     "strings tied to her body"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "control bar",
+    "marionette"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "rplus_soft×1",
+     "substrate×1"
+    ],
+    "floors": []
+   }
+  },
+  {
+   "id": "P32",
+   "genre": "EXP",
+   "claim": "R+",
+   "code_name": "wheel-crank-kneel",
+   "character_id": null,
+   "character_name": "новая-29 · колесо призов",
+   "thesis": "ЭКСПЕРИМЕНТ P32/H-carn-wheelgeometry (PRIZE WHEEL): колесо призов — круг как центр: она на коленях у рукоятки, колени на ступени, тянет поворот на себя, указатель ждёт щелчка. СУММА 10: НОСИТЕЛЬ 2 (колесный боди-костюм) + ЭКСПОЗИЦИЯ 3 (kneeling + spread + low camera, якорь 108) + КОМПОЗИЦИЯ 1 (круг над коленями) + ПОЗА 2 (проводка рукоятки) + КАМЕРА 1 (снизу) + МАТЕРИАЛ 1 (клинкер-краска колеса) = 10.",
+   "gag_stack": [
+    "колесо честное: щелчок приходит к тем, кто крутил ночью больше всех",
+    "указатель точит клык о сектор «двойной приз»: у колеса есть любимцы"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "moon-silver hair in a wheel cap",
+     "cinnabar eyes",
+     "porcelain-pale skin"
+    ],
+    "body": [
+     "small round frame",
+     "Moon-rabbit-kin"
+    ],
+    "wardrobe": [
+     "the wheel bodysuit in cream lacquer, sector badges pinned down one arm",
+     "a felt pointer paw print at the collar",
+     "prize tokens jingling from the hip sash"
+    ],
+    "weave": [
+     "kneeling on the podium step with knees spread, mid-pull on the wheel's crank handle with both hands, low camera over the pointer's brass + viewed from slightly below, cowboy shot, mid-thigh up"
+    ],
+    "action": [
+     "both hands on the crank, the pull halfway through its arc",
+     "the wheel's painted sectors still turning above her"
+    ],
+    "scene": [
+     "the prize wheel's podium under the last light ring",
+     "the pointer's brass tongue clicking past the sectors"
+    ],
+    "camera": [
+     "rule of thirds composition, cowboy shot, mid-thigh up, viewed from slightly below"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "cinnabar eyes up along the wheel's spin, grin counting sectors",
+     "the bright lean of a girl inside the machine's own tempo"
+    ],
+    "prose": [
+     "the wheel decides; she just turns the handle"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "clown makeup",
+     "red nose",
+     "circus costume",
+     "balloon",
+     "second person in frame",
+     "player at the wheel",
+     "blur wheel"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "crank handle",
+    "prize wheel"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "—"
+    ],
+    "floors": []
+   }
+  },
+  {
+   "id": "P33",
+   "genre": "EXP",
+   "claim": "R+",
+   "code_name": "flash-booth-strap",
+   "character_id": null,
+   "character_name": "новая-30 · последняя будка",
+   "thesis": "ЭКСПЕРИМЕНТ P33/H-carn-flashbooth (LAST PHOTO BOOTH): последняя будка ярмарки, одна вспышка: она в кадре с занавесью, лямка сатинового слипа оттянута — не селфи, а сцена со вспышкой. СУММА 9: НОСИТЕЛЬ 2 (сатиновый слип будки) + ЭКСПОЗИЦИЯ 3 (tugging the strap + strap visibly taut, якорь 81) + КОМПОЗИЦИЯ 1 (тёмная рама кабины) + ПОЗА 2 (колено на скамье) + КАМЕРА 1 (портрет) + МАТЕРИАЛ 1 (вспышка) = 9.",
+   "gag_stack": [
+    "плёнка проявляется до утра: у будки нет спешки",
+    "занавес пахнет чужими вечерами — своим она не успела пропитаться"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "pale ash-blonde hair loose past the shoulders",
+     "grey-blue eyes",
+     "ghost-pale skin"
+    ],
+    "body": [
+     "slight fading frame",
+     "Ghost-kin"
+    ],
+    "wardrobe": [
+     "the satin slip of the booth's lost-and-found, tugging the strap off one shoulder",
+     "the strap visibly taut between her fingers",
+     "the velvet curtain's hem brushing her hip"
+    ],
+    "weave": [
+     "bracing one knee on the booth's bench to lean across into the lens zone, the curtain brushing her jaw, the flash cord coiled + upper body shot, waist up"
+    ],
+    "action": [
+     "her fingers pulling the strap taut at the collarbone, the flash charging",
+     "one knee set on the bench, her weight into the lean"
+    ],
+    "scene": [
+     "the last photo booth of the fair, its shell dented tin",
+     "the flash ring warming once, the dark frame's edge"
+    ],
+    "camera": [
+     "rule of thirds composition, upper body shot, waist up, viewed from the front at eye level"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "grey-blue gaze straight into the lens through the flash's rise",
+     "the half-smile of someone mid-dare"
+    ],
+    "prose": [
+     "the flash will keep what the night forgets"
+    ]
+   },
+   "neg": {
+    "base_units": [],
+    "thematic_guards": [
+     "clown makeup",
+     "red nose",
+     "circus costume",
+     "balloon",
+     "second person in frame",
+     "phone screen",
+     "selfie stick",
+     "double flash"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "satin slip",
+    "booth curtain"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "—"
+    ],
+    "floors": []
+   }
+  }
+ ]
+}
