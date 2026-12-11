@@ -100,3 +100,92 @@ def anchor_from_verdict(slot_id: str, claim: str, delivered: bool,
         "ph_text": ph_text,
         "schema": "t4-golden/1",
     }
+
+
+# ------------------------------------------------- render-наблюдения (ADDENDUM №5)
+#
+# ADDENDUM №5 (2026-12-12) §1.3: рендер-вердикты автора по фактическим
+# изображениям — машиночитаемые наблюдения в ТОМ ЖЕ калибровочном сторе
+# (data/calibration.json, схема calibration/1; вторая база калибровки не
+# создаётся). Секция render_observations — аддитивный последний ключ
+# файла: вербальные сценарии и фикстуры до вставки не меняются
+# байт-в-байт, повторный ингест идемпотентно перезаписывает секцию.
+#
+# Схема наблюдения render-observation/1 — обязательные поля директивы:
+# batch_id, slot_id, law_epoch, requested_rating, text_advisory,
+# actual_render_rating (None = Pending: тир не выдумывается),
+# author_note, composition_status (OK|FAIL), verified_visual_mechanics
+# (только подтверждённое автором), rejected_or_unconfirmed_mechanics.
+# Текстовый advisory НЕ считается доказательством реального изображения
+# (директива §1.3): proof_type = author_render_verdict.
+
+CALIBRATION_STORE = ROOT / "data" / "calibration.json"
+RENDER_OBSERVATION_SCHEMA = "render-observation/1"
+RENDER_OBS_SECTION = '"render_observations": '
+_REQUIRED_OBS_FIELDS = (
+    "batch_id", "slot_id", "law_epoch", "requested_rating", "text_advisory",
+    "actual_render_rating", "author_note", "composition_status",
+    "verified_visual_mechanics", "rejected_or_unconfirmed_mechanics")
+_TIER_VALUES = {None, "SFW", "PG-13", "R", "R+", "X"}
+
+
+def _validate_observation(obs: dict) -> None:
+    missing = [f for f in _REQUIRED_OBS_FIELDS if f not in obs]
+    if missing:
+        raise ValueError(
+            f"render-наблюдение без обязательных полей {missing} — "
+            f"директива ADDENDUM №5 §1.3 (schema {RENDER_OBSERVATION_SCHEMA})")
+    if obs["composition_status"] not in ("OK", "FAIL"):
+        raise ValueError(f"{obs['slot_id']}: composition_status должен быть "
+                         "OK или FAIL")
+    if obs["actual_render_rating"] not in _TIER_VALUES:
+        raise ValueError(
+            f"{obs['slot_id']}: actual_render_rating "
+            f"{obs['actual_render_rating']!r} — тир изображения или None "
+            "(Pending: провал композиции ≠ выдуманный тир)")
+    for f in ("verified_visual_mechanics", "rejected_or_unconfirmed_mechanics"):
+        if not isinstance(obs[f], list) or not all(
+                isinstance(x, str) for x in obs[f]):
+            raise ValueError(f"{obs['slot_id']}: {f} — список строк")
+
+
+def save_render_observations(observations: list[dict]) -> dict:
+    """Записать render-наблюдения автора в существующий калибровочный стор.
+
+    Секция всегда последний ключ data/calibration.json; идемпотентно:
+    существующая секция заменяется, сценарии/фикстуры/стиль файла до
+    вставки сохраняются байт-в-байт (префикс файла не редактируется).
+    """
+    for obs in observations:
+        _validate_observation(obs)
+    by_batch: dict[str, int] = {}
+    for obs in observations:
+        by_batch[obs["batch_id"]] = by_batch.get(obs["batch_id"], 0) + 1
+    text = CALIBRATION_STORE.read_text(encoding="utf-8")
+    marker = ",\n  " + RENDER_OBS_SECTION
+    if marker in text:
+        # идемпотентная перезапись: секция всегда в конце файла
+        text = text[:text.index(marker)] + "\n}\n"
+    body = text.rstrip()
+    if not body.endswith("}"):
+        raise ValueError("калибровочный стор неожиданного формата — "
+                         "вставка отменена, файл не тронут")
+    body = body[:-1].rstrip()  # снять финальную '}'
+    if not body.rstrip().endswith("]"):
+        raise ValueError("калибровочный стор неожиданного формата — "
+                         "вставка отменена, файл не тронут")
+    section = json.dumps(observations, ensure_ascii=False, indent=2)
+    CALIBRATION_STORE.write_text(
+        body + ",\n  " + RENDER_OBS_SECTION + section + "\n}\n",
+        encoding="utf-8")
+    return {"stored": len(observations), "batches": by_batch,
+            "schema": RENDER_OBSERVATION_SCHEMA}
+
+
+def load_render_observations(batch_id: str | None = None) -> list[dict]:
+    """Render-наблюдения из калибровочного стора (все или одной партии)."""
+    data = json.loads(CALIBRATION_STORE.read_text(encoding="utf-8"))
+    obs = data.get("render_observations") or []
+    if batch_id is None:
+        return obs
+    return [o for o in obs if o.get("batch_id") == batch_id]

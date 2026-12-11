@@ -1,0 +1,17 @@
+{
+ "purpose": "ADDENDUM №5 (2026-12-12): неизменяемый baseline generation-файлов партии T5-47 перед ингестом авторских рендер-вердиктов. Доказательство: после всей работы ADDENDUM №5 хэши обязаны совпасть байт-в-байт. Запрещено менять POS/NEG, contract prompt-поля, T5-47.md. verdicts.md в baseline НЕ входит — это LAB-интерфейс, который директива разрешает заполнять.",
+ "batch": "T5-47",
+ "branch": "v2-beta",
+ "baseline_commit": "6a42d0cfec93b9704f7e962670523bbf19315803",
+ "baseline_date": "2026-12-12",
+ "files": {
+  "T5-47.md": "79a9a035dfa4a7d09deecfed2dec6f716755136793a9c0a2fbd98718e421f01f",
+  "contract.json": "325137dc2404573ad4b385ba1b353fb3e8620836c6f65bb07e16783103011ec6",
+  "brief.md": "6f980bab748fb9b83c7cab43dce8501863c506c6feae0a3d7b1839e046c9639a",
+  "concepts.md": "ff235f876bb83b4630b2cd4e8fd749a2d69cf45e5782ef70b6a3170d9a5f4d6b",
+  "ab-pairs.md": "2e67843ce50d55e63b5a8c964e04b5e4a301b89dfd53210b2386b7be4d71b67f",
+  "rating-table.md": "949dc243b78096b460c86a6c68858cda90ca9ec87672611b74c201c0ff43e4f4",
+  "gate-report.md": "e129cb4aa60b7ec6ea5d533b770add9e09dd9c82b5c3a37ccaec616de4a13397",
+  "receipt.json": "1d07a53cca39780dd612021f1d1215148e1352d22876676bed6529869f8933ce"
+ }
+}

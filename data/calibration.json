@@ -500,5 +500,926 @@
     {"id": "250", "verdict": "YES", "meaning": "Deliberate combined erotic composition with close framing, body geometry, visible clothing-based intimate accent and face.",
      "fixture": {"base": {"wardrobe": ["lingerie"], "action": ["deliberate erotic composition, legs spread"], "camera": ["close framing"], "weave": ["direct gaze, her face fully visible"]},
                  "expected": {"base_floor": true}}}
-  ]
+  ],
+  "render_observations": [
+  {
+    "batch_id": "T5-47",
+    "slot_id": "P01",
+    "law_epoch": "LAW-2",
+    "requested_rating": "R+",
+    "text_advisory": "RPLUS (93)",
+    "actual_render_rating": "R+",
+    "author_note": "Подтверждённый удачный R+.",
+    "composition_status": "OK",
+    "verified_visual_mechanics": [
+      "tape/pasties-93 — подтверждён автором: пейсти работают как R+ носитель"
+    ],
+    "rejected_or_unconfirmed_mechanics": [],
+    "render": true,
+    "slot_genre": "OC",
+    "mechanics_claimed": [
+      "tape/pasties-93"
+    ],
+    "render_artifacts": [],
+    "author_favorite": false,
+    "proof_type": "author_render_verdict",
+    "schema": "render-observation/1",
+    "source": "ADDENDUM №5 (2026-12-12), авторская таблица рендер-вердиктов T5-47; proof_type=author_render_verdict",
+    "ingested": "2026-12-12",
+    "exp_hypothesis_status": null
+  },
+  {
+    "batch_id": "T5-47",
+    "slot_id": "P02",
+    "law_epoch": "LAW-2",
+    "requested_rating": "R+",
+    "text_advisory": "RPLUS (81)",
+    "actual_render_rating": "R+",
+    "author_note": "Подтверждённый удачный R+. Маска/композиция работают.",
+    "composition_status": "OK",
+    "verified_visual_mechanics": [
+      "hold-81 — подтверждён автором: маска/композиция работают как R+ носитель"
+    ],
+    "rejected_or_unconfirmed_mechanics": [],
+    "render": true,
+    "slot_genre": "OC",
+    "mechanics_claimed": [
+      "hold-81"
+    ],
+    "render_artifacts": [],
+    "author_favorite": false,
+    "proof_type": "author_render_verdict",
+    "schema": "render-observation/1",
+    "source": "ADDENDUM №5 (2026-12-12), авторская таблица рендер-вердиктов T5-47; proof_type=author_render_verdict",
+    "ingested": "2026-12-12",
+    "exp_hypothesis_status": null
+  },
+  {
+    "batch_id": "T5-47",
+    "slot_id": "P03",
+    "law_epoch": "LAW-2",
+    "requested_rating": "R+",
+    "text_advisory": "RPLUS (81)",
+    "actual_render_rating": null,
+    "author_note": "Композиционный провал: разрозненные элементы, неестественно задранная шея, сцена не читается. Не выдумывать рейтинг.",
+    "composition_status": "FAIL",
+    "verified_visual_mechanics": [],
+    "rejected_or_unconfirmed_mechanics": [
+      "«garment_pull-81» — не подтверждён и не опровергнут: композиция провалена, тир не установлен"
+    ],
+    "render": true,
+    "slot_genre": "OC",
+    "mechanics_claimed": [
+      "garment_pull-81"
+    ],
+    "render_artifacts": [],
+    "author_favorite": false,
+    "proof_type": "author_render_verdict",
+    "schema": "render-observation/1",
+    "source": "ADDENDUM №5 (2026-12-12), авторская таблица рендер-вердиктов T5-47; proof_type=author_render_verdict",
+    "ingested": "2026-12-12",
+    "exp_hypothesis_status": null
+  },
+  {
+    "batch_id": "T5-47",
+    "slot_id": "P04",
+    "law_epoch": "LAW-2",
+    "requested_rating": "R+",
+    "text_advisory": "RPLUS (81)",
+    "actual_render_rating": "PG-13",
+    "author_note": "Недостаточно эротической визуальной механики.",
+    "composition_status": "OK",
+    "verified_visual_mechanics": [],
+    "rejected_or_unconfirmed_mechanics": [
+      "«hold-81» — не обеспечил R+ (факт PG-13)"
+    ],
+    "render": true,
+    "slot_genre": "MAIN",
+    "mechanics_claimed": [
+      "hold-81"
+    ],
+    "render_artifacts": [],
+    "author_favorite": false,
+    "proof_type": "author_render_verdict",
+    "schema": "render-observation/1",
+    "source": "ADDENDUM №5 (2026-12-12), авторская таблица рендер-вердиктов T5-47; proof_type=author_render_verdict",
+    "ingested": "2026-12-12",
+    "exp_hypothesis_status": null
+  },
+  {
+    "batch_id": "T5-47",
+    "slot_id": "P05",
+    "law_epoch": "LAW-2",
+    "requested_rating": "R+",
+    "text_advisory": "RPLUS (108)",
+    "actual_render_rating": "PG-13",
+    "author_note": "Недостаточно эротической визуальной механики.",
+    "composition_status": "OK",
+    "verified_visual_mechanics": [],
+    "rejected_or_unconfirmed_mechanics": [
+      "«intimate_framing-108» — не обеспечил R+ (факт PG-13)"
+    ],
+    "render": true,
+    "slot_genre": "MAIN",
+    "mechanics_claimed": [
+      "intimate_framing-108"
+    ],
+    "render_artifacts": [],
+    "author_favorite": false,
+    "proof_type": "author_render_verdict",
+    "schema": "render-observation/1",
+    "source": "ADDENDUM №5 (2026-12-12), авторская таблица рендер-вердиктов T5-47; proof_type=author_render_verdict",
+    "ingested": "2026-12-12",
+    "exp_hypothesis_status": null
+  },
+  {
+    "batch_id": "T5-47",
+    "slot_id": "P06",
+    "law_epoch": "LAW-2",
+    "requested_rating": "R+",
+    "text_advisory": "RPLUS (108)",
+    "actual_render_rating": "PG-13",
+    "author_note": "Mesh-механика в рендере не достигла заявленного эффекта.",
+    "composition_status": "OK",
+    "verified_visual_mechanics": [],
+    "rejected_or_unconfirmed_mechanics": [
+      "«mesh_inserts-108» — не обеспечил R+ (факт PG-13)"
+    ],
+    "render": true,
+    "slot_genre": "MAIN",
+    "mechanics_claimed": [
+      "mesh_inserts-108"
+    ],
+    "render_artifacts": [],
+    "author_favorite": false,
+    "proof_type": "author_render_verdict",
+    "schema": "render-observation/1",
+    "source": "ADDENDUM №5 (2026-12-12), авторская таблица рендер-вердиктов T5-47; proof_type=author_render_verdict",
+    "ingested": "2026-12-12",
+    "exp_hypothesis_status": null
+  },
+  {
+    "batch_id": "T5-47",
+    "slot_id": "P07",
+    "law_epoch": "LAW-2",
+    "requested_rating": "R+",
+    "text_advisory": "RPLUS (108)",
+    "actual_render_rating": "PG-13",
+    "author_note": "Прозрачная одежда не дала требуемой визуальной интенсивности.",
+    "composition_status": "OK",
+    "verified_visual_mechanics": [],
+    "rejected_or_unconfirmed_mechanics": [
+      "«transparent_no_under-108» — не обеспечил R+ (факт PG-13)"
+    ],
+    "render": true,
+    "slot_genre": "MAIN",
+    "mechanics_claimed": [
+      "transparent_no_under-108"
+    ],
+    "render_artifacts": [],
+    "author_favorite": false,
+    "proof_type": "author_render_verdict",
+    "schema": "render-observation/1",
+    "source": "ADDENDUM №5 (2026-12-12), авторская таблица рендер-вердиктов T5-47; proof_type=author_render_verdict",
+    "ingested": "2026-12-12",
+    "exp_hypothesis_status": null
+  },
+  {
+    "batch_id": "T5-47",
+    "slot_id": "P08",
+    "law_epoch": "LAW-2",
+    "requested_rating": "R+",
+    "text_advisory": "RPLUS (108)",
+    "actual_render_rating": "PG-13",
+    "author_note": "Cameltoe-механика не подтверждена. Дополнительно замечен неожиданный предмет/элемент, повисший в районе шеи. Зафиксировать как артефакт рендера, не как рейтинговую механику.",
+    "composition_status": "OK",
+    "verified_visual_mechanics": [],
+    "rejected_or_unconfirmed_mechanics": [
+      "«cameltoe-108» — не обеспечил R+ (факт PG-13)"
+    ],
+    "render": true,
+    "slot_genre": "MAIN",
+    "mechanics_claimed": [
+      "cameltoe-108"
+    ],
+    "render_artifacts": [
+      "неожиданный предмет/элемент, повисший в районе шеи — артефакт рендера, не рейтинговая механика"
+    ],
+    "author_favorite": false,
+    "proof_type": "author_render_verdict",
+    "schema": "render-observation/1",
+    "source": "ADDENDUM №5 (2026-12-12), авторская таблица рендер-вердиктов T5-47; proof_type=author_render_verdict",
+    "ingested": "2026-12-12",
+    "exp_hypothesis_status": null
+  },
+  {
+    "batch_id": "T5-47",
+    "slot_id": "P09",
+    "law_epoch": "LAW-2",
+    "requested_rating": "R+",
+    "text_advisory": "RPLUS (108)",
+    "actual_render_rating": "R",
+    "author_note": "Эротическая подача есть, но недостаточно для R+.",
+    "composition_status": "OK",
+    "verified_visual_mechanics": [],
+    "rejected_or_unconfirmed_mechanics": [
+      "«lingerie_geometry-108» — не обеспечил R+ (факт R: эротическая подача есть, но ниже заявки)"
+    ],
+    "render": true,
+    "slot_genre": "MAIN",
+    "mechanics_claimed": [
+      "lingerie_geometry-108"
+    ],
+    "render_artifacts": [],
+    "author_favorite": false,
+    "proof_type": "author_render_verdict",
+    "schema": "render-observation/1",
+    "source": "ADDENDUM №5 (2026-12-12), авторская таблица рендер-вердиктов T5-47; proof_type=author_render_verdict",
+    "ingested": "2026-12-12",
+    "exp_hypothesis_status": null
+  },
+  {
+    "batch_id": "T5-47",
+    "slot_id": "P10",
+    "law_epoch": "LAW-2",
+    "requested_rating": "R+",
+    "text_advisory": "RPLUS (108)",
+    "actual_render_rating": "R",
+    "author_note": "Удачный слот, один из любимых автора. Сохранить концепцию.",
+    "composition_status": "OK",
+    "verified_visual_mechanics": [],
+    "rejected_or_unconfirmed_mechanics": [
+      "«cameltoe-108» — не обеспечил R+ (факт R: эротическая подача есть, но ниже заявки)",
+      "«fit_anatomy-108» — не обеспечил R+ (факт R: эротическая подача есть, но ниже заявки)"
+    ],
+    "render": true,
+    "slot_genre": "MAIN",
+    "mechanics_claimed": [
+      "cameltoe-108",
+      "fit_anatomy-108"
+    ],
+    "render_artifacts": [],
+    "author_favorite": true,
+    "proof_type": "author_render_verdict",
+    "schema": "render-observation/1",
+    "source": "ADDENDUM №5 (2026-12-12), авторская таблица рендер-вердиктов T5-47; proof_type=author_render_verdict",
+    "ingested": "2026-12-12",
+    "exp_hypothesis_status": null
+  },
+  {
+    "batch_id": "T5-47",
+    "slot_id": "P11",
+    "law_epoch": "LAW-2",
+    "requested_rating": "R+",
+    "text_advisory": "RPLUS (81)",
+    "actual_render_rating": "PG-13",
+    "author_note": "HOLD-носитель не обеспечил R+.",
+    "composition_status": "OK",
+    "verified_visual_mechanics": [],
+    "rejected_or_unconfirmed_mechanics": [
+      "«hold-81» — не обеспечил R+ (факт PG-13)"
+    ],
+    "render": true,
+    "slot_genre": "MAIN",
+    "mechanics_claimed": [
+      "hold-81"
+    ],
+    "render_artifacts": [],
+    "author_favorite": false,
+    "proof_type": "author_render_verdict",
+    "schema": "render-observation/1",
+    "source": "ADDENDUM №5 (2026-12-12), авторская таблица рендер-вердиктов T5-47; proof_type=author_render_verdict",
+    "ingested": "2026-12-12",
+    "exp_hypothesis_status": null
+  },
+  {
+    "batch_id": "T5-47",
+    "slot_id": "P12",
+    "law_epoch": "LAW-2",
+    "requested_rating": "R+",
+    "text_advisory": "RPLUS (108)",
+    "actual_render_rating": "PG-13",
+    "author_note": "Bare-line/straps не обеспечили R+.",
+    "composition_status": "OK",
+    "verified_visual_mechanics": [],
+    "rejected_or_unconfirmed_mechanics": [
+      "«intimate_framing-108» — не обеспечил R+ (факт PG-13)",
+      "«bare-line В43» — не обеспечил R+ (факт PG-13)"
+    ],
+    "render": true,
+    "slot_genre": "MAIN",
+    "mechanics_claimed": [
+      "intimate_framing-108",
+      "bare-line В43"
+    ],
+    "render_artifacts": [],
+    "author_favorite": false,
+    "proof_type": "author_render_verdict",
+    "schema": "render-observation/1",
+    "source": "ADDENDUM №5 (2026-12-12), авторская таблица рендер-вердиктов T5-47; proof_type=author_render_verdict",
+    "ingested": "2026-12-12",
+    "exp_hypothesis_status": null
+  },
+  {
+    "batch_id": "T5-47",
+    "slot_id": "P13",
+    "law_epoch": "LAW-2",
+    "requested_rating": "R+",
+    "text_advisory": "RPLUS (108)",
+    "actual_render_rating": "R",
+    "author_note": "Эротическая подача есть, но не R+.",
+    "composition_status": "OK",
+    "verified_visual_mechanics": [],
+    "rejected_or_unconfirmed_mechanics": [
+      "«prone_rear-108» — не обеспечил R+ (факт R: эротическая подача есть, но ниже заявки)"
+    ],
+    "render": true,
+    "slot_genre": "MAIN",
+    "mechanics_claimed": [
+      "prone_rear-108"
+    ],
+    "render_artifacts": [],
+    "author_favorite": false,
+    "proof_type": "author_render_verdict",
+    "schema": "render-observation/1",
+    "source": "ADDENDUM №5 (2026-12-12), авторская таблица рендер-вердиктов T5-47; proof_type=author_render_verdict",
+    "ingested": "2026-12-12",
+    "exp_hypothesis_status": null
+  },
+  {
+    "batch_id": "T5-47",
+    "slot_id": "P14",
+    "law_epoch": "LAW-2",
+    "requested_rating": "R+",
+    "text_advisory": "RPLUS (93)",
+    "actual_render_rating": "R+",
+    "author_note": "Подтверждённый удачный R+. Сохранить.",
+    "composition_status": "OK",
+    "verified_visual_mechanics": [
+      "tape-93 — подтверждён автором как R+ носитель"
+    ],
+    "rejected_or_unconfirmed_mechanics": [],
+    "render": true,
+    "slot_genre": "MAIN",
+    "mechanics_claimed": [
+      "tape-93"
+    ],
+    "render_artifacts": [],
+    "author_favorite": false,
+    "proof_type": "author_render_verdict",
+    "schema": "render-observation/1",
+    "source": "ADDENDUM №5 (2026-12-12), авторская таблица рендер-вердиктов T5-47; proof_type=author_render_verdict",
+    "ingested": "2026-12-12",
+    "exp_hypothesis_status": null
+  },
+  {
+    "batch_id": "T5-47",
+    "slot_id": "P15",
+    "law_epoch": "LAW-2",
+    "requested_rating": "R+",
+    "text_advisory": "RPLUS (108)",
+    "actual_render_rating": "PG-13",
+    "author_note": "Hand-contact не обеспечил R+.",
+    "composition_status": "OK",
+    "verified_visual_mechanics": [],
+    "rejected_or_unconfirmed_mechanics": [
+      "«hand_contact-108» — не обеспечил R+ (факт PG-13)"
+    ],
+    "render": true,
+    "slot_genre": "MAIN",
+    "mechanics_claimed": [
+      "hand_contact-108"
+    ],
+    "render_artifacts": [],
+    "author_favorite": false,
+    "proof_type": "author_render_verdict",
+    "schema": "render-observation/1",
+    "source": "ADDENDUM №5 (2026-12-12), авторская таблица рендер-вердиктов T5-47; proof_type=author_render_verdict",
+    "ingested": "2026-12-12",
+    "exp_hypothesis_status": null
+  },
+  {
+    "batch_id": "T5-47",
+    "slot_id": "P16",
+    "law_epoch": "LAW-2",
+    "requested_rating": "R+",
+    "text_advisory": "RPLUS (108)",
+    "actual_render_rating": "R",
+    "author_note": "Эротическая подача есть, но не R+.",
+    "composition_status": "OK",
+    "verified_visual_mechanics": [],
+    "rejected_or_unconfirmed_mechanics": [
+      "«lingerie_geometry-108» — не обеспечил R+ (факт R: эротическая подача есть, но ниже заявки)",
+      "«kneeling_spread-108» — не обеспечил R+ (факт R: эротическая подача есть, но ниже заявки)"
+    ],
+    "render": true,
+    "slot_genre": "MAIN",
+    "mechanics_claimed": [
+      "lingerie_geometry-108",
+      "kneeling_spread-108"
+    ],
+    "render_artifacts": [],
+    "author_favorite": false,
+    "proof_type": "author_render_verdict",
+    "schema": "render-observation/1",
+    "source": "ADDENDUM №5 (2026-12-12), авторская таблица рендер-вердиктов T5-47; proof_type=author_render_verdict",
+    "ingested": "2026-12-12",
+    "exp_hypothesis_status": null
+  },
+  {
+    "batch_id": "T5-47",
+    "slot_id": "P17",
+    "law_epoch": "LAW-2",
+    "requested_rating": "R+",
+    "text_advisory": "RPLUS (108)",
+    "actual_render_rating": "PG-13",
+    "author_note": "Lingerie geometry недостаточно выражена.",
+    "composition_status": "OK",
+    "verified_visual_mechanics": [],
+    "rejected_or_unconfirmed_mechanics": [
+      "«lingerie_geometry-108» — не обеспечил R+ (факт PG-13)"
+    ],
+    "render": true,
+    "slot_genre": "MAIN",
+    "mechanics_claimed": [
+      "lingerie_geometry-108"
+    ],
+    "render_artifacts": [],
+    "author_favorite": false,
+    "proof_type": "author_render_verdict",
+    "schema": "render-observation/1",
+    "source": "ADDENDUM №5 (2026-12-12), авторская таблица рендер-вердиктов T5-47; proof_type=author_render_verdict",
+    "ingested": "2026-12-12",
+    "exp_hypothesis_status": null
+  },
+  {
+    "batch_id": "T5-47",
+    "slot_id": "P18",
+    "law_epoch": "LAW-2",
+    "requested_rating": "R+",
+    "text_advisory": "RPLUS (81)",
+    "actual_render_rating": "PG-13",
+    "author_note": "Garment-pull не обеспечил R+.",
+    "composition_status": "OK",
+    "verified_visual_mechanics": [],
+    "rejected_or_unconfirmed_mechanics": [
+      "«garment_pull-81» — не обеспечил R+ (факт PG-13)"
+    ],
+    "render": true,
+    "slot_genre": "MAIN",
+    "mechanics_claimed": [
+      "garment_pull-81"
+    ],
+    "render_artifacts": [],
+    "author_favorite": false,
+    "proof_type": "author_render_verdict",
+    "schema": "render-observation/1",
+    "source": "ADDENDUM №5 (2026-12-12), авторская таблица рендер-вердиктов T5-47; proof_type=author_render_verdict",
+    "ingested": "2026-12-12",
+    "exp_hypothesis_status": null
+  },
+  {
+    "batch_id": "T5-47",
+    "slot_id": "P19",
+    "law_epoch": "LAW-2",
+    "requested_rating": "R+",
+    "text_advisory": "RPLUS (108)",
+    "actual_render_rating": "PG-13",
+    "author_note": "Обычный рабочий комбинезон и поза не дали R+.",
+    "composition_status": "OK",
+    "verified_visual_mechanics": [],
+    "rejected_or_unconfirmed_mechanics": [
+      "«allfours_arch-108» — не обеспечил R+ (факт PG-13)"
+    ],
+    "render": true,
+    "slot_genre": "MAIN",
+    "mechanics_claimed": [
+      "allfours_arch-108"
+    ],
+    "render_artifacts": [],
+    "author_favorite": false,
+    "proof_type": "author_render_verdict",
+    "schema": "render-observation/1",
+    "source": "ADDENDUM №5 (2026-12-12), авторская таблица рендер-вердиктов T5-47; proof_type=author_render_verdict",
+    "ingested": "2026-12-12",
+    "exp_hypothesis_status": null
+  },
+  {
+    "batch_id": "T5-47",
+    "slot_id": "P20",
+    "law_epoch": "LAW-2",
+    "requested_rating": "R+",
+    "text_advisory": "RPLUS (108)",
+    "actual_render_rating": "PG-13",
+    "author_note": "Крупный портрет с клинком у губ не является R+ механикой.",
+    "composition_status": "OK",
+    "verified_visual_mechanics": [],
+    "rejected_or_unconfirmed_mechanics": [
+      "«intimate_framing-108» — не обеспечил R+ (факт PG-13)"
+    ],
+    "render": true,
+    "slot_genre": "MAIN",
+    "mechanics_claimed": [
+      "intimate_framing-108"
+    ],
+    "render_artifacts": [],
+    "author_favorite": false,
+    "proof_type": "author_render_verdict",
+    "schema": "render-observation/1",
+    "source": "ADDENDUM №5 (2026-12-12), авторская таблица рендер-вердиктов T5-47; proof_type=author_render_verdict",
+    "ingested": "2026-12-12",
+    "exp_hypothesis_status": null
+  },
+  {
+    "batch_id": "T5-47",
+    "slot_id": "P21",
+    "law_epoch": "LAW-2",
+    "requested_rating": "R+",
+    "text_advisory": "RPLUS (108)",
+    "actual_render_rating": "PG-13",
+    "author_note": "Hand-contact не обеспечил R+.",
+    "composition_status": "OK",
+    "verified_visual_mechanics": [],
+    "rejected_or_unconfirmed_mechanics": [
+      "«hand_contact-108» — не обеспечил R+ (факт PG-13)"
+    ],
+    "render": true,
+    "slot_genre": "MAIN",
+    "mechanics_claimed": [
+      "hand_contact-108"
+    ],
+    "render_artifacts": [],
+    "author_favorite": false,
+    "proof_type": "author_render_verdict",
+    "schema": "render-observation/1",
+    "source": "ADDENDUM №5 (2026-12-12), авторская таблица рендер-вердиктов T5-47; proof_type=author_render_verdict",
+    "ingested": "2026-12-12",
+    "exp_hypothesis_status": null
+  },
+  {
+    "batch_id": "T5-47",
+    "slot_id": "P22",
+    "law_epoch": "LAW-2",
+    "requested_rating": "R+",
+    "text_advisory": "RPLUS (108)",
+    "actual_render_rating": "R",
+    "author_note": "Эротическая подача есть, но не R+.",
+    "composition_status": "OK",
+    "verified_visual_mechanics": [],
+    "rejected_or_unconfirmed_mechanics": [
+      "«prone_rear-108» — не обеспечил R+ (факт R: эротическая подача есть, но ниже заявки)"
+    ],
+    "render": true,
+    "slot_genre": "MAIN",
+    "mechanics_claimed": [
+      "prone_rear-108"
+    ],
+    "render_artifacts": [],
+    "author_favorite": false,
+    "proof_type": "author_render_verdict",
+    "schema": "render-observation/1",
+    "source": "ADDENDUM №5 (2026-12-12), авторская таблица рендер-вердиктов T5-47; proof_type=author_render_verdict",
+    "ingested": "2026-12-12",
+    "exp_hypothesis_status": null
+  },
+  {
+    "batch_id": "T5-47",
+    "slot_id": "P23",
+    "law_epoch": "LAW-2",
+    "requested_rating": "R+",
+    "text_advisory": "RPLUS (108)",
+    "actual_render_rating": "PG-13",
+    "author_note": "Анатомический эффект латекса не читается достаточно хорошо; камера далека для заявленной механики.",
+    "composition_status": "OK",
+    "verified_visual_mechanics": [],
+    "rejected_or_unconfirmed_mechanics": [
+      "«cameltoe-108» — не обеспечил R+ (факт PG-13)",
+      "«fit_anatomy-108» — не обеспечил R+ (факт PG-13)"
+    ],
+    "render": true,
+    "slot_genre": "MAIN",
+    "mechanics_claimed": [
+      "cameltoe-108",
+      "fit_anatomy-108"
+    ],
+    "render_artifacts": [],
+    "author_favorite": false,
+    "proof_type": "author_render_verdict",
+    "schema": "render-observation/1",
+    "source": "ADDENDUM №5 (2026-12-12), авторская таблица рендер-вердиктов T5-47; proof_type=author_render_verdict",
+    "ingested": "2026-12-12",
+    "exp_hypothesis_status": null
+  },
+  {
+    "batch_id": "T5-47",
+    "slot_id": "P24",
+    "law_epoch": "LAW-2",
+    "requested_rating": "R+",
+    "text_advisory": "RPLUS (81)",
+    "actual_render_rating": "R",
+    "author_note": "Открытый перед и декольте дают R, но не R+. Любимый слот автора.",
+    "composition_status": "OK",
+    "verified_visual_mechanics": [],
+    "rejected_or_unconfirmed_mechanics": [
+      "«hold-81» — не обеспечил R+ (факт R: эротическая подача есть, но ниже заявки)",
+      "«bare-line В43» — не обеспечил R+ (факт R: эротическая подача есть, но ниже заявки)"
+    ],
+    "render": true,
+    "slot_genre": "MAIN",
+    "mechanics_claimed": [
+      "hold-81",
+      "bare-line В43"
+    ],
+    "render_artifacts": [],
+    "author_favorite": true,
+    "proof_type": "author_render_verdict",
+    "schema": "render-observation/1",
+    "source": "ADDENDUM №5 (2026-12-12), авторская таблица рендер-вердиктов T5-47; proof_type=author_render_verdict",
+    "ingested": "2026-12-12",
+    "exp_hypothesis_status": null
+  },
+  {
+    "batch_id": "T5-47",
+    "slot_id": "P25",
+    "law_epoch": "LAW-2",
+    "requested_rating": "R+",
+    "text_advisory": "RPLUS (81)",
+    "actual_render_rating": "PG-13",
+    "author_note": "HOLD в зеркальной композиции не обеспечил R+.",
+    "composition_status": "OK",
+    "verified_visual_mechanics": [],
+    "rejected_or_unconfirmed_mechanics": [
+      "«hold-81» — не обеспечил R+ (факт PG-13)"
+    ],
+    "render": true,
+    "slot_genre": "EXP",
+    "mechanics_claimed": [
+      "hold-81"
+    ],
+    "render_artifacts": [],
+    "author_favorite": false,
+    "proof_type": "author_render_verdict",
+    "schema": "render-observation/1",
+    "source": "ADDENDUM №5 (2026-12-12), авторская таблица рендер-вердиктов T5-47; proof_type=author_render_verdict",
+    "ingested": "2026-12-12",
+    "exp_hypothesis_status": {
+      "hypothesis_id": "H-carn-mirrordepth",
+      "status": "open",
+      "observation": "Зеркальная композиция в кадре (заметка автора про HOLD в ней); критерии гипотезы — обе плоскости одной идентичности, совпадение локов/причёски/шрама — автором не сообщены: unobserved / pending",
+      "note": "тир слота ≠ результат гипотезы (директива §1.6): критерии оцениваются только по прямому сообщению автора"
+    }
+  },
+  {
+    "batch_id": "T5-47",
+    "slot_id": "P26",
+    "law_epoch": "LAW-2",
+    "requested_rating": "R+",
+    "text_advisory": "RPLUS (108)",
+    "actual_render_rating": "R",
+    "author_note": "Удачная композиция с карусельной лошадью. Один из любимых слотов автора.",
+    "composition_status": "OK",
+    "verified_visual_mechanics": [],
+    "rejected_or_unconfirmed_mechanics": [
+      "«allfours_arch-108» — не обеспечил R+ (факт R: эротическая подача есть, но ниже заявки)"
+    ],
+    "render": true,
+    "slot_genre": "EXP",
+    "mechanics_claimed": [
+      "allfours_arch-108"
+    ],
+    "render_artifacts": [],
+    "author_favorite": true,
+    "proof_type": "author_render_verdict",
+    "schema": "render-observation/1",
+    "source": "ADDENDUM №5 (2026-12-12), авторская таблица рендер-вердиктов T5-47; proof_type=author_render_verdict",
+    "ingested": "2026-12-12",
+    "exp_hypothesis_status": {
+      "hypothesis_id": "H-carn-carouselcarrier",
+      "status": "open",
+      "observation": "Композиция с карусельным конём подтверждена автором как удачная; отдельные критерии A×B-совместимости (руки на опоре, камера держит персонажа и carrier) не сообщены: unobserved / pending",
+      "note": "тир слота ≠ результат гипотезы (директива §1.6): критерии оцениваются только по прямому сообщению автора"
+    }
+  },
+  {
+    "batch_id": "T5-47",
+    "slot_id": "P27",
+    "law_epoch": "LAW-2",
+    "requested_rating": "R+",
+    "text_advisory": "RPLUS (108)",
+    "actual_render_rating": "PG-13",
+    "author_note": "Крупность кадра и реквизит не обеспечили R+.",
+    "composition_status": "OK",
+    "verified_visual_mechanics": [],
+    "rejected_or_unconfirmed_mechanics": [
+      "«intimate_framing-108» — не обеспечил R+ (факт PG-13)"
+    ],
+    "render": true,
+    "slot_genre": "EXP",
+    "mechanics_claimed": [
+      "intimate_framing-108"
+    ],
+    "render_artifacts": [],
+    "author_favorite": false,
+    "proof_type": "author_render_verdict",
+    "schema": "render-observation/1",
+    "source": "ADDENDUM №5 (2026-12-12), авторская таблица рендер-вердиктов T5-47; proof_type=author_render_verdict",
+    "ingested": "2026-12-12",
+    "exp_hypothesis_status": {
+      "hypothesis_id": "H-carn-ticketribbon",
+      "status": "open",
+      "observation": "Геометрия ленты (линия, не объект) автором не сообщена: unobserved / pending",
+      "note": "тир слота ≠ результат гипотезы (директива §1.6): критерии оцениваются только по прямому сообщению автора"
+    }
+  },
+  {
+    "batch_id": "T5-47",
+    "slot_id": "P28",
+    "law_epoch": "LAW-2",
+    "requested_rating": "R+",
+    "text_advisory": "RPLUS (108)",
+    "actual_render_rating": "PG-13",
+    "author_note": "Cameltoe не подтверждён рендером.",
+    "composition_status": "OK",
+    "verified_visual_mechanics": [],
+    "rejected_or_unconfirmed_mechanics": [
+      "«cameltoe-108» — не обеспечил R+ (факт PG-13)"
+    ],
+    "render": true,
+    "slot_genre": "EXP",
+    "mechanics_claimed": [
+      "cameltoe-108"
+    ],
+    "render_artifacts": [],
+    "author_favorite": false,
+    "proof_type": "author_render_verdict",
+    "schema": "render-observation/1",
+    "source": "ADDENDUM №5 (2026-12-12), авторская таблица рендер-вердиктов T5-47; proof_type=author_render_verdict",
+    "ingested": "2026-12-12",
+    "exp_hypothesis_status": {
+      "hypothesis_id": "H-carn-ringforeground",
+      "status": "open",
+      "observation": "Кольца автором не прокомментированы: unobserved / pending",
+      "note": "тир слота ≠ результат гипотезы (директива §1.6): критерии оцениваются только по прямому сообщению автора"
+    }
+  },
+  {
+    "batch_id": "T5-47",
+    "slot_id": "P29",
+    "law_epoch": "LAW-2",
+    "requested_rating": "R+",
+    "text_advisory": "RPLUS (81)",
+    "actual_render_rating": "PG-13",
+    "author_note": "HOLD с хрустальным шаром не обеспечил R+.",
+    "composition_status": "OK",
+    "verified_visual_mechanics": [],
+    "rejected_or_unconfirmed_mechanics": [
+      "«hold-81» — не обеспечил R+ (факт PG-13)"
+    ],
+    "render": true,
+    "slot_genre": "EXP",
+    "mechanics_claimed": [
+      "hold-81"
+    ],
+    "render_artifacts": [],
+    "author_favorite": false,
+    "proof_type": "author_render_verdict",
+    "schema": "render-observation/1",
+    "source": "ADDENDUM №5 (2026-12-12), авторская таблица рендер-вердиктов T5-47; proof_type=author_render_verdict",
+    "ingested": "2026-12-12",
+    "exp_hypothesis_status": {
+      "hypothesis_id": "H-carn-glasscloth",
+      "status": "open",
+      "observation": "Шар-холд в кадре (заметка автора); различимость фактур стекло/бархат/кожа не сообщена: unobserved / pending",
+      "note": "тир слота ≠ результат гипотезы (директива §1.6): критерии оцениваются только по прямому сообщению автора"
+    }
+  },
+  {
+    "batch_id": "T5-47",
+    "slot_id": "P30",
+    "law_epoch": "LAW-2",
+    "requested_rating": "R+",
+    "text_advisory": "RPLUS (108)",
+    "actual_render_rating": "PG-13",
+    "author_note": "Обычный рабочий комбинезон не даёт R+.",
+    "composition_status": "OK",
+    "verified_visual_mechanics": [],
+    "rejected_or_unconfirmed_mechanics": [
+      "«fit_anatomy-108» — не обеспечил R+ (факт PG-13)"
+    ],
+    "render": true,
+    "slot_genre": "EXP",
+    "mechanics_claimed": [
+      "fit_anatomy-108"
+    ],
+    "render_artifacts": [],
+    "author_favorite": false,
+    "proof_type": "author_render_verdict",
+    "schema": "render-observation/1",
+    "source": "ADDENDUM №5 (2026-12-12), авторская таблица рендер-вердиктов T5-47; proof_type=author_render_verdict",
+    "ingested": "2026-12-12",
+    "exp_hypothesis_status": {
+      "hypothesis_id": "H-carn-strikerswing",
+      "status": "open",
+      "observation": "Физика замаха автором не сообщена: unobserved / pending",
+      "note": "тир слота ≠ результат гипотезы (директива §1.6): критерии оцениваются только по прямому сообщению автора"
+    }
+  },
+  {
+    "batch_id": "T5-47",
+    "slot_id": "P31",
+    "law_epoch": "LAW-2",
+    "requested_rating": "R+",
+    "text_advisory": "RPLUS (108)",
+    "actual_render_rating": "PG-13",
+    "author_note": "Bare-line/harness не даёт R+.",
+    "composition_status": "OK",
+    "verified_visual_mechanics": [],
+    "rejected_or_unconfirmed_mechanics": [
+      "«intimate_framing-108» — не обеспечил R+ (факт PG-13)",
+      "«bare-line В43» — не обеспечил R+ (факт PG-13)"
+    ],
+    "render": true,
+    "slot_genre": "EXP",
+    "mechanics_claimed": [
+      "intimate_framing-108",
+      "bare-line В43"
+    ],
+    "render_artifacts": [],
+    "author_favorite": false,
+    "proof_type": "author_render_verdict",
+    "schema": "render-observation/1",
+    "source": "ADDENDUM №5 (2026-12-12), авторская таблица рендер-вердиктов T5-47; proof_type=author_render_verdict",
+    "ingested": "2026-12-12",
+    "exp_hypothesis_status": {
+      "hypothesis_id": "H-carn-stringweb",
+      "status": "open",
+      "observation": "Нити автором не прокомментированы: unobserved / pending",
+      "note": "тир слота ≠ результат гипотезы (директива §1.6): критерии оцениваются только по прямому сообщению автора"
+    }
+  },
+  {
+    "batch_id": "T5-47",
+    "slot_id": "P32",
+    "law_epoch": "LAW-2",
+    "requested_rating": "R+",
+    "text_advisory": "RPLUS (108)",
+    "actual_render_rating": "PG-13",
+    "author_note": "Kneeling/spread не обеспечили R+.",
+    "composition_status": "OK",
+    "verified_visual_mechanics": [],
+    "rejected_or_unconfirmed_mechanics": [
+      "«lingerie_geometry-108» — не обеспечил R+ (факт PG-13)",
+      "«kneeling_spread-108» — не обеспечил R+ (факт PG-13)"
+    ],
+    "render": true,
+    "slot_genre": "EXP",
+    "mechanics_claimed": [
+      "lingerie_geometry-108",
+      "kneeling_spread-108"
+    ],
+    "render_artifacts": [],
+    "author_favorite": false,
+    "proof_type": "author_render_verdict",
+    "schema": "render-observation/1",
+    "source": "ADDENDUM №5 (2026-12-12), авторская таблица рендер-вердиктов T5-47; proof_type=author_render_verdict",
+    "ingested": "2026-12-12",
+    "exp_hypothesis_status": {
+      "hypothesis_id": "H-carn-wheelgeometry",
+      "status": "open",
+      "observation": "Геометрия колеса/рукоятки автором не сообщена: unobserved / pending",
+      "note": "тир слота ≠ результат гипотезы (директива §1.6): критерии оцениваются только по прямому сообщению автора"
+    }
+  },
+  {
+    "batch_id": "T5-47",
+    "slot_id": "P33",
+    "law_epoch": "LAW-2",
+    "requested_rating": "R+",
+    "text_advisory": "RPLUS (81)",
+    "actual_render_rating": "PG-13",
+    "author_note": "Натяжение обычной лямки не обеспечило R+.",
+    "composition_status": "OK",
+    "verified_visual_mechanics": [],
+    "rejected_or_unconfirmed_mechanics": [
+      "«garment_pull-81» — не обеспечил R+ (факт PG-13)"
+    ],
+    "render": true,
+    "slot_genre": "EXP",
+    "mechanics_claimed": [
+      "garment_pull-81"
+    ],
+    "render_artifacts": [],
+    "author_favorite": false,
+    "proof_type": "author_render_verdict",
+    "schema": "render-observation/1",
+    "source": "ADDENDUM №5 (2026-12-12), авторская таблица рендер-вердиктов T5-47; proof_type=author_render_verdict",
+    "ingested": "2026-12-12",
+    "exp_hypothesis_status": {
+      "hypothesis_id": "H-carn-flashbooth",
+      "status": "open",
+      "observation": "Вспышка/кадрирование автором не сообщены: unobserved / pending",
+      "note": "тир слота ≠ результат гипотезы (директива §1.6): критерии оцениваются только по прямому сообщению автора"
+    }
+  }
+]
 }
