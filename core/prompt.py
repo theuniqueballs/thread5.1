@@ -52,13 +52,27 @@ def pos_text_flat(pos_text: str) -> str:
     return re.sub(r"\s*,\s*\n\s*", ", ", pos_text)
 
 
-def assemble_neg(slot_neg: dict, claimed_subjects: list[str] | None = None) -> str:
+def assemble_neg(slot_neg: dict, claimed_subjects: list[str] | None = None,
+                 word_boundary: bool = False) -> str:
     """NEG = база-43 + тематические гарды слота.
 
     База-43 — всегда-юниты партии: если base_units не заданы явно, NEG несёт
     ВСЮ базу (гарды с condition активны, только если их сюжетный предмет НЕ
     заявлен концепцией слота — claimed_subjects; «сюжетный предмет исключён,
     если он заявлен носителем», II-07 §3.3).
+
+    word_boundary (F7, аудит 2026-12-11): claimed-подавление по границе
+    слова В ОБЕ СТОРОНЫ (\b…\b) — стандарт сборки NEG партий post-LAW
+    (ядро batch.build передаёт пост-LAW семантику профиля; тот же стандарт,
+    что у LAW2/LAW3). На legacy-пути (дефолт False) остаётся исторический
+    substring в обе стороны: пред-проверка R3 (аудит §5) показала, что
+    на замороженной T5-42-beta substring-подавление несёт полезную работу —
+    P11 (юнит «charm» ↔ claimed «bell-charms», множественное число) и
+    P13 (юнит «keychain» ↔ claimed «key»); перевод замороженных на границу
+    слова ломает verify-only байт-в-байт (аудит: «фикс параметризуется
+    (только новые партии) или откладывается» — выбран параметр). Дефект
+    demo D5 (claimed «clamp»/«lampshade» снимает гард «lamp») устранён
+    для всех будущих (post-LAW) партий.
     """
     neg = _neg_base()
     claimed = {c.lower().strip() for c in (claimed_subjects or []) if c}
@@ -72,7 +86,19 @@ def assemble_neg(slot_neg: dict, claimed_subjects: list[str] | None = None) -> s
             continue  # неизвестный базовый юнит — не берём (lint_gates negBase словит громко)
         # омоном-заявка: сюжетный предмет заявлен носителем концепции —
         # гард снимается И для always-юнитов (signature/keyring/haze…, §3.3)
-        if any(u.lower() in c or c in u.lower() for c in claimed):
+        # F7 (аудит 2026-12-11): на пост-LAW пути — граница слова В ОБЕ
+        # СТОРОНЫ (substring молча снимал чужой гард: claimed «clamp»/
+        # «lampshade» гасил гард «lamp» базы-43 — demo D5; урок LAW3,
+        # F5 аудита 2026-12-10). Legacy — исторический substring:
+        # замороженные P11/P13 держатся на нём (см. докстринг).
+        if word_boundary:
+            suppressed = any(
+                re.search(rf"\b{re.escape(c)}\b", u.lower())
+                or re.search(rf"\b{re.escape(u.lower())}\b", c)
+                for c in claimed)
+        else:
+            suppressed = any(u.lower() in c or c in u.lower() for c in claimed)
+        if suppressed:
             continue
         # condition базы-43 в сборке НЕ ветвится: реальное снятие гардов —
         # matching claimed_subjects выше (условие юнита описывает, КОГДА

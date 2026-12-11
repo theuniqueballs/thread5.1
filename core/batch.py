@@ -80,12 +80,24 @@ def build(batch_id: str) -> dict:
     projections = json.loads(
         cc.PROJ_FILE.read_text(encoding="utf-8"))["projections"]
 
+    # --- эпоха/профиль закона (F2, аудит 2026-12-11): разрешается ОДИН
+    # раз из маркера law_epoch до сборки и анализа — сборка NEG (F7:
+    # word_boundary=post_law), advisory и LAW-гейт работают в одной эпохе;
+    # реестра/маркера нет — legacy-путь, артефакты байт-в-байт
+    profile, post_law = q.resolve_law_profile(contract.get("law_epoch"))
+
     # --- сборка слотов (ASSEMBLY): POS-текст из полей грамматики
     slots = []
     for s in contract["slots"]:
         pos_text = pp.assemble_pos(s["pos"])
+        # F7 (аудит 2026-12-11): сборка NEG по стандарту эпохи — post-LAW
+        # партия подавляет claimed по границе слова (как LAW2/LAW3),
+        # legacy — исторический substring (замороженные байт-в-байт:
+        # T5-42-beta P11/P13 держатся на substring-подавлении, см.
+        # докстринг assemble_neg и пред-проверку R3 аудита §5)
         neg_text = s.get("neg_text") or pp.assemble_neg(
-            s["neg"], claimed_subjects=s.get("claimed_subjects"))
+            s["neg"], claimed_subjects=s.get("claimed_subjects"),
+            word_boundary=post_law)
         slot = {**s, "pos_text": pos_text, "neg_text": neg_text}
         slots.append(slot)
     contract["slots"] = slots
@@ -98,17 +110,13 @@ def build(batch_id: str) -> dict:
 
     # --- сигнальный анализ (advisory, НЕ факт)
     # Эпоха закона (F1/F2, аудит 2026-12-10): контракт с маркером law_epoch
-    # (например «post-law-2026-12-10») анализируется post-LAW — термы
-    # law_non_evidence (LAW §4: не доказательство R+) вычитаются, матчинг
-    # по границе слова. Контракт БЕЗ маркера — legacy-путь: advisory
-    # печатается в артефакты замороженных партий, verify-only байт-в-байт
-    # обязателен; существующие партии (T5-42-beta…T5-46) маркера не несут.
+    # анализируется post-LAW — термы law_non_evidence (LAW §4: не
+    # доказательство R+) вычитаются, матчинг по границе слова. Контракт
+    # БЕЗ маркера — legacy-путь: advisory печатается в артефакты
+    # замороженных партий, verify-only байт-в-байт обязателен;
+    # существующие партии (T5-42-beta…T5-46) маркера не несут.
+    # F2: пост-LAW advisory атрибутируется профилем (ключ «profile»)
     analyzer = q.SignalAnalyzer()
-    # F2 (аудит 2026-12-11): маркер law_epoch разрешается через реестр
-    # law_profiles — пост-LAW advisory атрибутируется профилем (ключ
-    # «profile» в результате); реестра/маркера нет — legacy-путь,
-    # словари advisory байт-в-байт (замороженные verify-only)
-    profile, post_law = q.resolve_law_profile(contract.get("law_epoch"))
     for s in contract["slots"]:
         s["advisory"] = analyzer.analyze(s["pos"], post_law=post_law,
                                          profile=profile)

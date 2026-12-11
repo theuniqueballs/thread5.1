@@ -309,6 +309,163 @@ class TestF2ProfileIdPropagation(unittest.TestCase):
             False)
 
 
+class TestF7ClaimedWordBoundary(unittest.TestCase):
+    """F7 (аудит 2026-12-11, средний): claimed_subjects снимает чужой гард
+    по substring в обе стороны.
+
+    assemble_neg гасил гард, если claimed-токен и юнит совпадали как
+    подстроки В ЛЮБУЮ сторону: claimed «clamp» или «lampshade» молча
+    снимал гард «lamp» базы-43 (demo D5); claimed вида «young-looking
+    uniform» снял бы анти-юнинг гард «young girl». Конфликтный класс уже
+    чинился по границе слова в LAW3 (F5 аудита 2026-12-10).
+
+    Фикс параметризован (аудит §5, риск R3): пред-дифф-проверка показала,
+    что на замороженной T5-42-beta substring-подавление несёт полезную
+    работу (P11 «charm» ↔ «bell-charms» — множественное число, P13
+    «keychain» ↔ «key») — чистая граница слова ломает verify-only
+    байт-в-байт. Поэтому: пост-LAW партии собирают NEG по границе слова
+    (batch.build передаёт пост-LAW семантику профиля), legacy-путь —
+    исторический substring без изменений.
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        from core import prompt as pp
+        cls.pp = pp
+
+    def _neg(self, claimed, word_boundary=True, units=("lamp",)):
+        return self.pp.assemble_neg(
+            {"base_units": list(units), "thematic_guards": []},
+            claimed_subjects=claimed, word_boundary=word_boundary)
+
+    # -- пост-LAW стандарт (word_boundary=True)
+    def test_post_law_clamp_does_not_remove_lamp_guard(self):
+        """Доказательство аудита D5: сюжетный предмет «clamp» — не заявка
+        «lamp»; гард остаётся в NEG пост-LAW партии."""
+        self.assertIn("lamp", self._neg(["clamp"]))
+
+    def test_post_law_lampshade_does_not_remove_lamp_guard(self):
+        """Вторая сторона demo D5: «lampshade» содержит «lamp» как
+        подстроку — гард всё равно остаётся (граница слова)."""
+        self.assertIn("lamp", self._neg(["lampshade"]))
+
+    def test_post_law_young_looking_claim_keeps_young_guard(self):
+        """Опасный класс из аудита: claimed «young-looking uniform» больше
+        НЕ снимает анти-юнинг гард «young girl» базы-43."""
+        out = self._neg(["young-looking uniform"], units=("young girl",))
+        self.assertIn("young girl", out)
+
+    def test_post_law_exact_claim_removes_guard(self):
+        """Легальное снятие на границе слова: точная заявка «lamp»
+        убирает гард."""
+        self.assertEqual(self._neg(["lamp"]), "")
+
+    def test_post_law_unit_word_inside_phrase_claim_removes_guard(self):
+        """Обратное направление границы слова: заявка-фраза «hanging oil
+        lamp» называет лампу носителем — гард снимается."""
+        self.assertEqual(self._neg(["hanging oil lamp"]), "")
+
+    def test_post_law_hyphenated_claim_removes_guard(self):
+        """Граница слова через дефис: «candle-stub» называет свечу —
+        гард «candle» снимается (семантика \\b…\\b)."""
+        self.assertEqual(self._neg(["candle-stub"], units=("candle",)), "")
+
+    # -- legacy-путь (дефолт False): поведение замороженных байт-в-байт
+    def test_legacy_substring_suppression_preserved(self):
+        """Замороженные P11/P13 держатся на substring-подавлении: юнит
+        «keychain» снимается claimed «key», «charm» — «bell-charms»;
+        demo-дефект D5 на legacy-пути сохранён сознательно (историческая
+        сборка, verify-only байт-в-байт)."""
+        self.assertEqual(
+            self.pp.assemble_neg({"base_units": ["keychain"],
+                                  "thematic_guards": []},
+                                 claimed_subjects=["key"]), "")
+        self.assertEqual(
+            self.pp.assemble_neg({"base_units": ["charm"],
+                                  "thematic_guards": []},
+                                 claimed_subjects=["bell-charms"]), "")
+        self.assertEqual(self._neg(["clamp"], word_boundary=False), "")
+
+    def test_legacy_exact_claim_removes_guard(self):
+        """Легальное снятие работает и на legacy-пути."""
+        self.assertEqual(self._neg(["lamp"], word_boundary=False), "")
+
+    def test_empty_claimed_keeps_all_guards(self):
+        """Без заявок — все гарды активны (оба пути)."""
+        for wb in (False, True):
+            out = self.pp.assemble_neg(
+                {"base_units": ["lamp", "candle", "young girl"],
+                 "thematic_guards": []}, word_boundary=wb)
+            for guard in ("lamp", "candle", "young girl"):
+                self.assertIn(guard, out)
+
+    # -- живые данные: сборка НЕ изменилась ни на одном слоте
+    def _old_neg(self, slot_neg, claimed_subjects):
+        """Точная репликация старой логики (substring в обе стороны) —
+        эталон эквивалентности legacy-сборки живых слотов."""
+        neg = self.pp._neg_base()
+        claimed = {c.lower().strip() for c in (claimed_subjects or []) if c}
+        selected = list(slot_neg.get("base_units") or [])
+        if not selected:
+            selected = [b["signal"] for b in neg["base_units"]]
+        units = []
+        for u in selected:
+            if not any(b["signal"] == u for b in neg["base_units"]):
+                continue
+            if any(u.lower() in c or c in u.lower() for c in claimed):
+                continue
+            units.append(u)
+        groups = [units,
+                  [g for g in (slot_neg.get("thematic_guards") or []) if g],
+                  [g for g in (slot_neg.get("extra") or []) if g]]
+        lines = [", ".join(g) for g in groups if g]
+        return "\n".join(lines[:self.pp.NEG_LINES_MAX])
+
+    def test_live_party_neg_unchanged(self):
+        """Все 5 живых партий: legacy-сборка (дефолт) совпадает со старой
+        логикой substring на каждом слоте (включая случай пустых
+        base_units = вся база-43, пропущенный первой R3-проверкой —
+        он и нашёл T5-42-beta P11/P13)."""
+        for bid in ("T5-42-beta", "T5-43", "T5-44", "T5-45", "T5-46"):
+            contract = json.loads(
+                (ROOT / "batches" / bid / "contract.json").read_text(
+                    encoding="utf-8"))
+            for s in contract["slots"]:
+                rebuilt = self.pp.assemble_neg(
+                    s.get("neg") or {},
+                    claimed_subjects=s.get("claimed_subjects"))
+                expected = self._old_neg(s.get("neg") or {},
+                                         s.get("claimed_subjects"))
+                self.assertEqual(rebuilt, expected,
+                                 f"{bid}/{s['id']}: legacy-сборка изменилась")
+
+    def test_frozen_p11_p13_neg_text_exact(self):
+        """Точные строки замороженных слотов, найденных R3-диффом (негатив
+        от попытки перевести замороженные на границу слова): P11 — гард
+        «charm» снят substring-заявкой «bell-charms», P13 — «keychain»
+        снят «key»; legacy-дефолт воспроизводит это байт-в-байт, а
+        пост-LAW стандарт сборки дал бы другой NEG (гарды вернулись бы) —
+        поэтому фикс параметризован, замороженные не тронуты."""
+        contract = json.loads(
+            (ROOT / "batches" / "T5-42-beta" / "contract.json").read_text(
+                encoding="utf-8"))
+        by_id = {s["id"]: s for s in contract["slots"]}
+        for pid, guard in (("P11", "charm"), ("P13", "keychain")):
+            s = by_id[pid]
+            legacy = self.pp.assemble_neg(
+                s["neg"], claimed_subjects=s["claimed_subjects"])
+            post = self.pp.assemble_neg(
+                s["neg"], claimed_subjects=s["claimed_subjects"],
+                word_boundary=True)
+            self.assertEqual(legacy, self._old_neg(s["neg"],
+                                                   s["claimed_subjects"]),
+                             f"{pid}: legacy-сборка изменилась")
+            self.assertNotIn(guard, legacy,
+                             f"{pid}: гард «{guard}» должен быть снят заявкой")
+            self.assertIn(guard, post,
+                          f"{pid}: пост-LAW стандарт возвращает гард "
+                          f"«{guard}» (осознанное расхождение эпох)")
+
+
 if __name__ == "__main__":
     unittest.main()
-
