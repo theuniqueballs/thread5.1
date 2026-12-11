@@ -81,7 +81,7 @@ class TestF1LawEpochConsistency(unittest.TestCase):
         заявки); legacy-контракт с теми же слотами — LAW2 молчит."""
         from core.law import law_report
         advisory = self.sa.analyze(D1_POS, post_law=True)
-        post_contract = {"law_epoch": "post-law-2026-12-10",
+        post_contract = {"law_epoch": "LAW-1",
                          "slots": [self._slot(advisory=advisory)]}
         rep = law_report(post_contract)
         tags = {tag for tag, _ in rep["problems"]}
@@ -108,7 +108,7 @@ class TestF1LawEpochConsistency(unittest.TestCase):
             }
             return contract
 
-        post_row = [l for l in rating_table(_contract("post-law-2026-12-10"),
+        post_row = [l for l in rating_table(_contract("LAW-1"),
                                             post_law=True).splitlines()
                     if l.startswith("| P01 ")]
         self.assertEqual(len(post_row), 1)
@@ -126,7 +126,7 @@ class TestF1LawEpochConsistency(unittest.TestCase):
         from core import lab
         contract = {
             "batch_id": "T5-TEST-EPOCH",
-            "law_epoch": "post-law-2026-12-10",
+            "law_epoch": "LAW-1",
             "slots": [{"id": "P01", "character_id": "x",
                        "character_name": "Тест", "claim": "R+",
                        "pos": dict(D1_POS),
@@ -164,5 +164,151 @@ class TestF1LawEpochConsistency(unittest.TestCase):
                              f"{s['id']}: legacy-путь изменился")
 
 
+class TestF2ProfileIdPropagation(unittest.TestCase):
+    """F2 (аудит 2026-12-11, высокий): law_epoch — булев маркер без версии.
+
+    Маркер читался только как bool(contract.get("law_epoch")); профиль не
+    атрибутировался ни в advisory, ни в вердиктах, ни в receipt —
+    исторические advisory нельзя привязать к профилю, калибровка (аддендум
+    В4) теряла происхождение. Фикс: реестр law_profiles в signals.json
+    (additive — отсутствие ключа = старое поведение), resolve_law_profile()
+    (неизвестный id — громкий ValueError), analyze несёт «profile»,
+    gate-report печатает профиль. Дефолт любого пути — legacy: до-LAW
+    партии (включая замороженные) байт-в-байт.
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        from core.quality import SignalAnalyzer, resolve_law_profile
+        cls.sa = SignalAnalyzer()
+        cls.resolve = staticmethod(resolve_law_profile)
+        cls.spec = json.loads(
+            (ROOT / "data" / "signals.json").read_text(encoding="utf-8"))
+
+    # -- данные: реестр в signals.json
+    def test_registry_in_data_additive(self):
+        reg = self.spec["law_profiles"]
+        self.assertEqual(reg["legacy"]["post_law"], False)
+        self.assertEqual(reg["LAW-1"]["post_law"], True)
+        # additive-контракт: прежние ключи данных на месте
+        for key in ("bands", "dictionaries", "law_floors", "law_non_evidence",
+                    "x_override"):
+            self.assertIn(key, self.spec)
+
+    # -- разрешение маркера
+    def test_resolve_no_marker(self):
+        self.assertEqual(self.resolve(None), (None, False))
+        self.assertEqual(self.resolve(""), (None, False))
+        self.assertEqual(self.resolve(False), (None, False))
+
+    def test_resolve_bool_marker_maps_to_LAW1(self):
+        """Булев маркер (историческая форма) → пост-LAW профиль LAW-1."""
+        self.assertEqual(self.resolve(True), ("LAW-1", True))
+
+    def test_resolve_string_id(self):
+        self.assertEqual(self.resolve("LAW-1"), ("LAW-1", True))
+        self.assertEqual(self.resolve("legacy"), ("legacy", False))
+
+    def test_resolve_unknown_id_loud_valueerror(self):
+        with self.assertRaises(ValueError):
+            self.resolve("post-law-2026-12-10")  # пример-строка из старых док
+        with self.assertRaises(ValueError):
+            self.resolve("LAW-2")  # ещё не объявлен автором (BLOCKED F3–F6)
+
+    def test_resolve_registry_absent_bool_behavior(self):
+        """Реестра в данных нет → текущее булево поведение, атрибуции нет
+        (additive-контракт данных; tempfile вместо signals.json)."""
+        import tempfile
+        from unittest.mock import patch
+        from core import quality
+        with tempfile.TemporaryDirectory() as tmp:
+            fake = Path(tmp) / "signals.json"
+            fake.write_text(json.dumps({"law_non_evidence": []}),
+                            encoding="utf-8")
+            with patch.object(quality, "SIGNALS_FILE", fake):
+                self.assertEqual(self.resolve(True), (None, True))
+                self.assertEqual(self.resolve("X"), (None, True))
+                self.assertEqual(self.resolve(None), (None, False))
+
+    # -- атрибуция advisory
+    def test_analyze_carries_profile(self):
+        pos = dict(D1_POS)
+        r1 = self.sa.analyze(pos, profile="LAW-1")
+        self.assertEqual(r1["profile"], "LAW-1")
+        post = self.sa.analyze(pos, post_law=True)
+        self.assertEqual((r1["score"], r1["advisory_band"]),
+                         (post["score"], post["advisory_band"]),
+                         "семантика профиля LAW-1 ≠ булеву post_law=True")
+        r2 = self.sa.analyze(pos, profile="legacy")
+        self.assertEqual(r2["profile"], "legacy")
+        self.assertEqual((r2["score"], r2["advisory_band"]),
+                         (self.sa.analyze(pos)["score"],
+                          self.sa.analyze(pos)["advisory_band"]))
+
+    def test_analyze_legacy_has_no_profile_key(self):
+        """Булев путь результатов не атрибутирует: словарь advisory
+        legacy-вызовов байт-в-байт (замороженные sha256 не меняются)."""
+        pos = dict(D1_POS)
+        self.assertNotIn("profile", self.sa.analyze(pos))
+        self.assertNotIn("profile", self.sa.analyze(pos, post_law=True))
+
+    def test_analyze_unknown_profile_loud_valueerror(self):
+        with self.assertRaises(ValueError):
+            self.sa.analyze(dict(D1_POS), profile="no-such-profile")
+
+    # -- вердикт и gate-report печатают профиль
+    def test_law_report_carries_profile(self):
+        from core.law import law_report
+        advisory = self.sa.analyze(D1_POS, post_law=True)
+        contract = {"law_epoch": "LAW-1",
+                    "slots": [{"id": "P01", "claim": "R+", "pos": dict(D1_POS),
+                               "advisory": advisory}]}
+        rep = law_report(contract)
+        self.assertEqual(rep["profile"], "LAW-1")
+        legacy_rep = law_report({"slots": [
+            {"id": "P01", "claim": "R+", "pos": dict(D1_POS)}]})
+        self.assertIsNone(legacy_rep["profile"])
+
+    def test_gate_report_prints_profile(self):
+        from core.batch import render_gate_report
+        from core.law import law_report
+        advisory = self.sa.analyze(D1_POS, post_law=True)
+        con = {"batch_id": "T5-TEST-EPOCH", "law_epoch": "LAW-1",
+               "slots": [{"id": "P01", "claim": "R+", "pos": dict(D1_POS),
+                          "advisory": advisory}]}
+        gates = {"fail": [], "warn": [], "warn_budget": 60,
+                 "law": law_report(con),
+                 "report": {"distinct_beats": 0, "beat_counts": {},
+                            "carrier_families": 0, "carrier_family_counts": {},
+                            "distances": [], "angles": [], "framings": [],
+                            "cell_counts": {}, "affect_counts": {},
+                            "boundary_hits": {}}}
+        text = render_gate_report(con, gates)
+        self.assertIn("профиль закона: LAW-1", text)
+
+    # -- гард сигнатур (R1 аудита: обёртки замороженных билдеров)
+    def test_signature_guard_frozen_builders(self):
+        """Сигнатуры, на которых стоят замороженные билдеры и авторский
+        слой (analyze(pos), analyze(pos, post_law=...), law_floor_hits(pos),
+        law_floor_hits(pos, post_law=...)) — параметры и дефолты на месте."""
+        import inspect
+        from core.quality import law_floor_hits
+        a_params = inspect.signature(self.sa.analyze).parameters
+        self.assertEqual(list(a_params), ["pos", "post_law", "profile"])
+        self.assertIs(a_params["post_law"].default, False)
+        self.assertIs(a_params["profile"].default, None)
+        f_params = inspect.signature(law_floor_hits).parameters
+        self.assertEqual(list(f_params), ["pos", "post_law"])
+        self.assertIs(f_params["post_law"].default, False)
+        from core.law import check_rplus_evidence, check_claim_advisory
+        self.assertIs(
+            inspect.signature(check_rplus_evidence).parameters["post_law"].default,
+            False)
+        self.assertIs(
+            inspect.signature(check_claim_advisory).parameters["post_law"].default,
+            False)
+
+
 if __name__ == "__main__":
     unittest.main()
+

@@ -29,6 +29,16 @@
     "covered nipples",
     "clothed nipples"
   ],
+  "law_profiles": {
+    "legacy": {
+      "born": "2026-12-06",
+      "post_law": false
+    },
+    "LAW-1": {
+      "born": "2026-12-10",
+      "post_law": true
+    }
+  },
   "math": {
     "contribution": "min(count, 2) · w (фикс дефекта №1 док. 02)",
     "exclusive_group": "триггер в N словарях одной группы даёт ОДИН вклад min(count,2) · max(w группы); все совпадения — в features{}",

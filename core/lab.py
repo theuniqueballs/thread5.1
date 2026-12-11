@@ -22,13 +22,14 @@ def verdict_template(batch_id: str) -> str:
     # стоял жёсткий «—» — колонка притворялась данными; SignalAnalyzer —
     # тот же анализ текста, что в gate-report: advisory не решает судьбу,
     # вердикт автора — единственный судья)
-    from .quality import SignalAnalyzer
+    from .quality import SignalAnalyzer, resolve_law_profile
     analyzer = SignalAnalyzer()
-    # F1 (аудит 2026-12-11): эпоха контракта доезжает до вердикт-шаблона —
-    # раньше analyze звался с дефолтом legacy, и post-LAW партия получала
-    # advisory-колонку чужого профиля (demo D1). До-LAW партии (без
-    # маркера, включая замороженные) — legacy-путь, шаблон байт-в-байт.
-    post_law = bool(contract.get("law_epoch"))
+    # F1/F2 (аудит 2026-12-11): эпоха контракта доезжает до вердикт-шаблона
+    # и разрешается через реестр law_profiles — post-LAW партия получает
+    # advisory-колонку и атрибуцию своего профиля (demo D1: раньше analyze
+    # звался с дефолтом legacy). До-LAW партии (без маркера, включая
+    # замороженные) — legacy-путь, шаблон байт-в-байт.
+    profile, post_law = resolve_law_profile(contract.get("law_epoch"))
     lines = [
         f"# VERDICTS — {batch_id} (LAB, заполняет автор)",
         "",
@@ -40,7 +41,7 @@ def verdict_template(batch_id: str) -> str:
         "|---|---|---|---|---|---|---|",
     ]
     for s in contract["slots"]:
-        adv = analyzer.analyze(s["pos"], post_law=post_law)
+        adv = analyzer.analyze(s["pos"], post_law=post_law, profile=profile)
         adv_cell = f"{adv.get('advisory_band', '—')} ({adv.get('score', '—')})"
         lines.append(
             f"| {s['id']} | {s.get('character_name', s['character_id'])} "

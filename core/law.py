@@ -23,11 +23,13 @@
 
 Подключение (F5, аудит 2026-12-10; LAW §5 «a green structural report does
 not prove creative/rating compliance»): core/batch.py build() прогоняет
-law_report() для партий post-LAW (маркер law_epoch в контракте) и печатает
-вердикт в gate-report — уровень REPORT, конвейерные ярусы (FAIL/WARN) не
-меняются, перевод в FAIL — решение автора. До-LAW партии (без маркера,
-включая замороженные) LAW-гейтом в build не прогоняются. Ручной запуск —
-tools/law_check.py (CLI-обёртка + рейтинговая таблица, FROZEN-гард).
+    law_report() для партий post-LAW (маркер law_epoch в контракте,
+    разрешаемый реестром law_profiles — F2 аудита 2026-12-11) и печатает
+    вердикт в gate-report — уровень REPORT, конвейерные ярусы (FAIL/WARN)
+    не меняются, перевод в FAIL — решение автора. До-LAW партии (без
+    маркера, включая замороженные) LAW-гейтом в build не прогоняются.
+    Ручной запуск — tools/law_check.py (CLI-обёртка + рейтинговая
+    таблица, FROZEN-гард).
 
 Чистые функции: никакой записи на диск (I/O — только в CLI-обёртке).
 """
@@ -234,7 +236,9 @@ def law_report(contract: dict) -> dict:
     # контракта и пробрасывается во все проверки — один слот одного
     # вердикта проверяется одним профилем закона (требование аддендума В2;
     # раньше LAW2 и фолбэк LAW4 звали полы/analyze с дефолтом legacy).
-    post_law = bool(contract.get("law_epoch"))
+    # F2: маркер разрешается через реестр law_profiles — вердикт несёт
+    # id профиля (печатается в gate-report, атрибуция калибровки).
+    profile, post_law = q.resolve_law_profile(contract.get("law_epoch"))
     problems: list[tuple[str, str]] = []
     problems += [("LAW1", p) for p in check_literal_language(slots)]
     problems += [("LAW2", p) for p in check_rplus_evidence(slots, post_law=post_law)]
@@ -245,7 +249,7 @@ def law_report(contract: dict) -> dict:
     verdict = ("ЧИСТ — все пять проверок пройдены" if not problems
                else f"{len(problems)} нарушений")
     return {"problems": problems, "notes": notes, "clean": not problems,
-            "verdict": verdict}
+            "verdict": verdict, "profile": profile}
 
 
 def _rows_word(n: int) -> str:

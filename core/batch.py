@@ -104,9 +104,14 @@ def build(batch_id: str) -> dict:
     # печатается в артефакты замороженных партий, verify-only байт-в-байт
     # обязателен; существующие партии (T5-42-beta…T5-46) маркера не несут.
     analyzer = q.SignalAnalyzer()
-    post_law = bool(contract.get("law_epoch"))
+    # F2 (аудит 2026-12-11): маркер law_epoch разрешается через реестр
+    # law_profiles — пост-LAW advisory атрибутируется профилем (ключ
+    # «profile» в результате); реестра/маркера нет — legacy-путь,
+    # словари advisory байт-в-байт (замороженные verify-only)
+    profile, post_law = q.resolve_law_profile(contract.get("law_epoch"))
     for s in contract["slots"]:
-        s["advisory"] = analyzer.analyze(s["pos"], post_law=post_law)
+        s["advisory"] = analyzer.analyze(s["pos"], post_law=post_law,
+                                         profile=profile)
 
     # --- LAW-гейт (F5, аудит 2026-12-10; LAW §5): проверки подключены к
     # реальному build. Уровень REPORT: вердикт печатается в gate-report,
@@ -196,6 +201,11 @@ def build(batch_id: str) -> dict:
     }
     if contract.get("authoring_status"):
         receipt["authoring_status"] = contract["authoring_status"]
+    if profile:
+        # F2 (аудит 2026-12-11): квиток несёт профиль закона — доставка
+        # advisory привязана к версии калибровки (аддендум В1/В4);
+        # до-LAW партии — ключа нет, receipt байт-в-байт
+        receipt["law_profile"] = profile
     if batch_id in FROZEN:
         return _verify_frozen(batch_id, bdir, artifacts, receipt, gates)
     # Дата квитка — штамп СОСТОЯНИЯ, а не прогона (та же семантика летучего
@@ -395,10 +405,12 @@ def render_gate_report(con: dict, gates: dict) -> str:
     if law_rep:
         # F5 (аудит 2026-12-10): машиночитаемый след LAW-прогона — только у
         # post-LAW партий (маркер law_epoch); до-LAW партии артефактами не
-        # меняются. REPORT-уровень: FAIL из LAW — решение автора
+        # меняются. REPORT-уровень: FAIL из LAW — решение автора.
+        # F2 (аудит 2026-12-11): вердикт печатает профиль закона
         lines += [
             "", "## LAW (PROMPT AUTHORING LAW — REPORT, не гейт)",
-            f"- вердикт: {law_rep['verdict']} · перевод в FAIL — решение "
+            f"- вердикт: {law_rep['verdict']} · профиль закона: "
+            f"{law_rep.get('profile') or '—'} · перевод в FAIL — решение "
             "автора (F5 аудита 2026-12-10)",
         ]
         lines += [f"- {tag}: {msg}" for tag, msg in law_rep["problems"]] \

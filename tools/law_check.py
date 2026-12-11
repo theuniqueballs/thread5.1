@@ -19,7 +19,10 @@ F5 (аудит 2026-12-10) исправлено против первой вер
   - LAW2 non-evidence-детект — по границе слова (подстрока ловила
     «covered nipples» ⊂ «uncovered nipples»);
   - advisory заполняется с эпохой контракта (law_epoch): post-LAW партия
-    проверяется пост-LAW advisory, до-LAW — legacy-путём.
+    проверяется пост-LAW advisory, до-LAW — legacy-путём;
+  - F2 (аудит 2026-12-11): маркер разрешается реестром law_profiles
+    (signals.json) — шапка печатает профиль, advisory атрибутируется
+    (ключ «profile»), неизвестный id — громкий ValueError.
 
 Запуск: python3 tools/law_check.py <batch>   (или t5.py law <batch>)
 Код выхода: 0 — LAW чист, 1 — есть нарушения. Замороженные партии:
@@ -37,7 +40,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from core.batch import FROZEN            # noqa: E402 — единый реестр заморозки
 from core import law                     # noqa: E402
-from core.quality import SignalAnalyzer  # noqa: E402
+from core.quality import SignalAnalyzer, resolve_law_profile  # noqa: E402
 
 
 def load_contract(batch: str) -> dict:
@@ -49,12 +52,16 @@ def run(batch: str) -> int:
     """Пять LAW-проверок + рейтинговая таблица (FROZEN-гард на запись)."""
     contract = load_contract(batch)
     slots = contract["slots"]
-    post_law = bool(contract.get("law_epoch"))
+    # F2 (аудит 2026-12-11): маркер разрешается реестром law_profiles —
+    # CLI печатает профиль; до-LAW партия — legacy (булево поведение)
+    profile, post_law = resolve_law_profile(contract.get("law_epoch"))
     for s in slots:
         if not s.get("advisory"):
-            s["advisory"] = SignalAnalyzer().analyze(s["pos"], post_law=post_law)
+            s["advisory"] = SignalAnalyzer().analyze(
+                s["pos"], post_law=post_law, profile=profile)
     report = law.law_report(contract)
-    print(f"LAW-гейт {batch}: " + report["verdict"])
+    print(f"LAW-гейт {batch} (профиль: {profile or 'legacy'}): "
+          + report["verdict"])
     for tag, p in report["problems"]:
         print(f"  {tag}: {p}")
     for n in report["notes"]:

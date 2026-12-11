@@ -39,6 +39,39 @@ WARN_BUDGET = 60
 
 # ------------------------------------------------------- Signal Analyzer
 
+def resolve_law_profile(marker: object) -> tuple[str | None, bool]:
+    """Маркер law_epoch контракта → (id профиля, пост-LAW семантика).
+
+    F2 (аудит 2026-12-11): маркер исторически читался только как bool —
+    профиль не атрибутировался ни в advisory, ни в вердиктах, ни в
+    receipt; калибровка теряла происхождение. Реестр профилей —
+    data/signals.json:law_profiles (additive-ключ).
+
+    Правила разрешения:
+    - маркера нет → (None, False): legacy-путь, атрибуции нет —
+      артефакты до-LAW партий (включая замороженные) байт-в-байт;
+    - маркер есть, реестра в данных нет → (None, bool(marker)):
+      текущее булево поведение (additive-контракт данных);
+    - маркер есть, реестр есть → id из реестра; булев маркер True
+      маппится на пост-LAW профиль «LAW-1» (первая эпоха закона,
+      2026-12-10); неизвестный id — громкий ValueError, не молчаливый
+      legacy (первая же сборка с опечаткой падает, не пишет артефакты).
+    """
+    if not marker:
+        return None, False
+    spec = json.loads(SIGNALS_FILE.read_text(encoding="utf-8"))
+    registry = spec.get("law_profiles") or {}
+    if not registry:
+        return None, bool(marker)
+    pid = "LAW-1" if marker is True else str(marker)
+    if pid not in registry:
+        raise ValueError(
+            f"law_epoch «{pid}»: профиля нет в реестре law_profiles "
+            f"(signals.json: {sorted(registry)}) — громкий отказ, не "
+            "молчаливый legacy (F2 аудита 2026-12-11)")
+    return pid, bool(registry[pid].get("post_law"))
+
+
 class SignalAnalyzer:
     """Анализ текста промпта по словарям (II-08 §2-bis).
 
@@ -59,6 +92,13 @@ class SignalAnalyzer:
     «bra» ⊂ «membrane»/«cobra»/«brass»). Контракт БЕЗ маркера — legacy-путь:
     advisory печатается в артефакты замороженных партий, байт-в-байт
     verify-only обязателен (данные не переписываются задним числом).
+
+    Профиль закона (F2 аудита 2026-12-11): analyze(pos, profile="LAW-1") —
+    семантика из записи реестра law_profiles (signals.json), результат
+    несёт «profile»: id — атрибуция advisory к версии калибровки
+    (аддендум В1/В4). Профиль проверяется громко: неизвестный id или
+    имя вне реестра — ValueError. Булев путь (без profile) результатов
+    не атрибутирует — словарь результата для legacy-вызовов байт-в-байт.
     """
 
     def __init__(self) -> None:
@@ -105,7 +145,21 @@ class SignalAnalyzer:
                        if re.search(rf"\b{re.escape(t.lower())}\b", low))
         return sum(1 for t in terms if t.lower() in low)
 
-    def analyze(self, pos: dict, post_law: bool = False) -> dict:
+    def analyze(self, pos: dict, post_law: bool = False,
+                profile: str | None = None) -> dict:
+        profile_id: str | None = None
+        if profile is not None:
+            # явный id профиля (F2, аудит 2026-12-11): семантика — из
+            # записи реестра, результат — с атрибуцией; неизвестный id —
+            # громкий ValueError (контракт код↔данные)
+            spec = json.loads(SIGNALS_FILE.read_text(encoding="utf-8"))
+            registry = spec.get("law_profiles") or {}
+            if profile not in registry:
+                raise ValueError(
+                    f"law_profile «{profile}»: нет в реестре law_profiles "
+                    "(signals.json) — громкий отказ, не молчаливый legacy")
+            profile_id = profile
+            post_law = bool(registry[profile].get("post_law"))
         if post_law and not self.law_non_evidence:
             raise ValueError(
                 "signals.json: law_non_evidence отсутствует — post-LAW анализ "
@@ -203,7 +257,7 @@ class SignalAnalyzer:
         lo, hi = self.bands[band]
         dist = min(score - lo, hi - score) if hi > lo else 2
         confidence = "low" if dist <= 2 else ("mid" if dist <= 8 else "high")
-        return {
+        result = {
             "features": features,
             "fabric_stack": fabric_stack,
             "score": score,
@@ -212,6 +266,9 @@ class SignalAnalyzer:
             "note": "это анализ текста промпта, НЕ оценка изображения; "
                     "вердикт автора — единственный судья факта",
         }
+        if profile_id:
+            result["profile"] = profile_id
+        return result
 
 
 # --------------------------------------------------------- lint-гейты
