@@ -92,13 +92,22 @@ def check_literal_language(slots: list[dict]) -> list[str]:
     return problems
 
 
-def check_rplus_evidence(slots: list[dict]) -> list[str]:
+def check_rplus_evidence(slots: list[dict], post_law: bool = False) -> list[str]:
+    """LAW2: R+ слот несёт реальный механизм (пол приказа или bare-line В43).
+
+    post_law (F1, аудит 2026-12-11): полы считаются в ЭПОХЕ КОНТРАКТА —
+    термы law_non_evidence вычитаются, матчинг по границе слова. До фикса
+    LAW2 звал law_floor_hits с дефолтом legacy: post-LAW слот с non-evidence
+    фразой получал «пол R+ 81» внутри одного вердикта, которым LAW4
+    отклонял этот же слот (demo D1 аудита). Дефолт False = legacy-путь:
+    поведение до-LAW партий (и замороженных) байт-в-байт.
+    """
     problems: list[str] = []
     non_ev = non_evidence_terms()
     for s in slots:
         if s.get("claim") != "R+":
             continue
-        floors = q.law_floor_hits(s["pos"])
+        floors = q.law_floor_hits(s["pos"], post_law=post_law)
         blob = " ".join(
             (s["pos"].get("wardrobe") or []) + (s["pos"].get("weave") or [])
             + (s["pos"].get("action") or [])).lower()
@@ -155,11 +164,18 @@ def check_neg_contradiction(slots: list[dict]) -> list[str]:
     return problems
 
 
-def check_claim_advisory(slots: list[dict]) -> list[str]:
+def check_claim_advisory(slots: list[dict], post_law: bool = False) -> list[str]:
+    """LAW4: advisory подтверждает заявку (R+ → RPLUS, R → R).
+
+    post_law (F1, аудит 2026-12-11): фолбэк-анализ (слот без advisory —
+    CLI-путь до заполнения) считается в эпохе контракта, а не с дефолтом
+    legacy; в build advisory уже проставлен с эпохой (core/batch.py) —
+    ветка не срабатывает, поведение конвейера не меняется.
+    """
     problems: list[str] = []
     sa = q.SignalAnalyzer()
     for s in slots:
-        r = s.get("advisory") or sa.analyze(s["pos"])
+        r = s.get("advisory") or sa.analyze(s["pos"], post_law=post_law)
         band = r.get("advisory_band")
         claim = s.get("claim")
         if claim == "R+" and band != "RPLUS":
@@ -214,11 +230,16 @@ def law_report(contract: dict) -> dict:
     2026-12-10). Чистая функция: записи на диск нет.
     """
     slots = contract["slots"]
+    # F1 (аудит 2026-12-11): эпоха вычисляется ОДИН раз из маркера
+    # контракта и пробрасывается во все проверки — один слот одного
+    # вердикта проверяется одним профилем закона (требование аддендума В2;
+    # раньше LAW2 и фолбэк LAW4 звали полы/analyze с дефолтом legacy).
+    post_law = bool(contract.get("law_epoch"))
     problems: list[tuple[str, str]] = []
     problems += [("LAW1", p) for p in check_literal_language(slots)]
-    problems += [("LAW2", p) for p in check_rplus_evidence(slots)]
+    problems += [("LAW2", p) for p in check_rplus_evidence(slots, post_law=post_law)]
     problems += [("LAW3", p) for p in check_neg_contradiction(slots)]
-    problems += [("LAW4", p) for p in check_claim_advisory(slots)]
+    problems += [("LAW4", p) for p in check_claim_advisory(slots, post_law=post_law)]
     anomalies, notes = check_score_anomaly(slots)
     problems += [("LAW5", p) for p in anomalies]
     verdict = ("ЧИСТ — все пять проверок пройдены" if not problems
@@ -237,13 +258,18 @@ def _rows_word(n: int) -> str:
     return "строк"
 
 
-def rating_table(contract: dict) -> str:
+def rating_table(contract: dict, post_law: bool = False) -> str:
     """Рейтинговая таблица партии (ADDENDUM 02: «Deliver the full 33-row
     rating table before release»): Slot / Category / Requested rating /
     Concrete visual evidence / Text advisory. Заголовок, статус и
     распределение — ИЗ ДАННЫХ партии (F5: захардкоженные «T5-46» и
     «исполнен» для любого аргумента — источник подмены фактов). Запись
-    файла — только в CLI-обёртке с FROZEN-гардом."""
+    файла — только в CLI-обёртке с FROZEN-гардом.
+
+    post_law (F1, аудит 2026-12-11): evidence-колонка считается в эпохе
+    контракта — floors не цитируют «пол 81» от non-evidence фразы при
+    post-LAW анализе (demo D1: две колонки одной строки ссылались на
+    разные профили). Дефолт False = legacy-путь без изменений."""
     bid = contract.get("batch_id", "?")
     slots = contract["slots"]
     lines = [
@@ -262,7 +288,7 @@ def rating_table(contract: dict) -> str:
     ]
     for s in slots:
         c = next(x for x in contract["concepts"] if x["id"] == s["id"])
-        floors = q.law_floor_hits(s["pos"])
+        floors = q.law_floor_hits(s["pos"], post_law=post_law)
         blob = " ".join(
             (s["pos"].get("wardrobe") or []) + (s["pos"].get("weave") or [])).lower()
         if "handbra" in blob:

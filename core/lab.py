@@ -24,6 +24,11 @@ def verdict_template(batch_id: str) -> str:
     # вердикт автора — единственный судья)
     from .quality import SignalAnalyzer
     analyzer = SignalAnalyzer()
+    # F1 (аудит 2026-12-11): эпоха контракта доезжает до вердикт-шаблона —
+    # раньше analyze звался с дефолтом legacy, и post-LAW партия получала
+    # advisory-колонку чужого профиля (demo D1). До-LAW партии (без
+    # маркера, включая замороженные) — legacy-путь, шаблон байт-в-байт.
+    post_law = bool(contract.get("law_epoch"))
     lines = [
         f"# VERDICTS — {batch_id} (LAB, заполняет автор)",
         "",
@@ -35,7 +40,7 @@ def verdict_template(batch_id: str) -> str:
         "|---|---|---|---|---|---|---|",
     ]
     for s in contract["slots"]:
-        adv = analyzer.analyze(s["pos"])
+        adv = analyzer.analyze(s["pos"], post_law=post_law)
         adv_cell = f"{adv.get('advisory_band', '—')} ({adv.get('score', '—')})"
         lines.append(
             f"| {s['id']} | {s.get('character_name', s['character_id'])} "

@@ -64,7 +64,10 @@ def run(batch: str) -> int:
               "(FROZEN-гард — чтение контракта только; F5 аудита 2026-12-10)")
         return 1 if report["problems"] else 0
     out = ROOT / "batches" / batch / "rating-table.md"
-    out.write_text(law.rating_table(contract), encoding="utf-8", newline="\n")
+    # F1 (аудит 2026-12-11): evidence-колонка таблицы считается в эпохе
+    # контракта — та же эпоха, что у LAW-проверок и advisory выше
+    out.write_text(law.rating_table(contract, post_law=post_law),
+                   encoding="utf-8", newline="\n")
     print(f"рейтинговая таблица: {out}")
     return 1 if report["problems"] else 0
 
