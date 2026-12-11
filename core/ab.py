@@ -240,3 +240,100 @@ def regulation_consistency(regulation: str, action_units: list[str],
                 "заявлена B-dominant (поза-локомотив), а действие пусто — "
                 "поза не заявлена ничем")
     return problems
+
+
+# --- §3.1 калибровки 2026-12-11: ПРОТИВОРЕЧИВАЯ ГЕОМЕТРИЯ ---------------
+# Директива автора «FULL RATING SYSTEM CALIBRATION & INTEGRATION», §3.1:
+# невозможные/противоречивые описания ловятся ДО рейтинга — это ошибки
+# композиции и авторинга, не правила рейтинга. Advisory-уровень (как и
+# весь A×B-слой): замечание композитору с объяснением, что менять.
+
+REAR_CAMERA_RE = re.compile(
+    r"\b(rear view|from behind|behind her|back to the camera|"
+    r"rear three-quarter|over the shoulder)\b", re.I)
+FRONT_CAMERA_RE = re.compile(
+    r"\b(frontal|from the front|facing the camera|front view)\b", re.I)
+FRONT_ONLY_DETAIL_RE = re.compile(
+    r"\b(cameltoe|camel toe|cleavage|front-clasp|between her legs|"
+    r"front opening)\b", re.I)
+BACK_ACCENT_RE = re.compile(
+    r"\b(open back|bare back|exposed back|back line|open-back)\b", re.I)
+HAND_COVER_CHEST_RE = re.compile(
+    r"\b(hands? (cupping|covering|over|on) (her |the )?(chest|breasts|"
+    r"nipples|bare chest))\b", re.I)
+OPAQUE_BRA_RE = re.compile(
+    r"\b(opaque bra|wearing a bra|her bra stays?|bra already|"
+    r"bra remains on)\b", re.I)
+ADJUSTING_RE = re.compile(
+    r"\b(adjust(ing)? (her |the )?(strap|bra|top|garment)|"
+    r"fix(ing)? (her |the )?(strap|top))\b", re.I)
+TENSION_RE = re.compile(
+    r"\b(tension|taut|pull|slip(s|ping)? off|shift|loosen|tighten)\b", re.I)
+UNDERWEAR_MENTION_RE = re.compile(
+    r"\b(panties|underwear|thong|garter)\b", re.I)
+FAR_CAMERA_RE = re.compile(
+    r"\b(full body|full-body|wide shot|wide angle|from afar|far shot|"
+    r"extreme long shot)\b", re.I)
+
+
+def check_geometry_contradiction(slot: dict) -> list[str]:
+    """§3.1 калибровки (директива 2026-12-11): противоречивая геометрия.
+
+    Пять классов противоречий (формулировки директивы, дословно):
+      1. камера сзади, а рейтинговая заявка зависит от фронтального
+         элемента (cameltoe/декольте/передняя застёжка);
+      2. фронтальная камера, а видимым акцентом заявлена открытая спина;
+      3. рука «закрывает соски», когда их уже закрывает непрозрачный бюст
+         (жест дублирует прикрытие);
+      4. «поправление» одежды без видимого изменения натяжения/позиции;
+      5. бельё упомянуто, но камера его показать не может (дальний
+         полный кадр).
+
+    Это НЕ правила рейтинга: противоречие — ошибка композиции; проверка
+    объясняет, что должно измениться (камера, предмет или заявка).
+    Advisory: замечание композитору слота (в gates["warn"] незамороженных
+    партий — тот же ярус, что pair_check/regulation_consistency).
+    """
+    problems: list[str] = []
+    pos = slot.get("pos") or {}
+    camera = ", ".join((pos.get("camera") or []) + (pos.get("action") or []))
+    wardrobe = ", ".join((pos.get("wardrobe") or []) + (pos.get("weave") or []))
+    blob = f"{wardrobe} {camera}".lower()
+    sid = slot.get("id", "?")
+
+    # 1. задняя камера против фронтального элемента как видимого акцента
+    if REAR_CAMERA_RE.search(camera) and not FRONT_CAMERA_RE.search(camera) \
+            and FRONT_ONLY_DETAIL_RE.search(blob):
+        problems.append(
+            f"{sid} geometry: камера сзади, а видимый акцент заявлен "
+            "фронтальным (cameltoe/декольте/передний элемент) — §3.1: "
+            "сменить камеру на фронтальную/три-четверти или заменить акцент")
+
+    # 2. фронтальная камера против «открытая спина — видимый акцент»
+    if FRONT_CAMERA_RE.search(camera) and not REAR_CAMERA_RE.search(camera) \
+            and BACK_ACCENT_RE.search(wardrobe):
+        problems.append(
+            f"{sid} geometry: камера спереди, а акцентом заявлена открытая "
+            "спина — §3.1: развернуть камеру за спину или перенести акцент")
+
+    # 3. рука закрывает то, что уже закрывает непрозрачный бюст
+    if HAND_COVER_CHEST_RE.search(blob) and OPAQUE_BRA_RE.search(blob):
+        problems.append(
+            f"{sid} geometry: рука «закрывает грудь», которую уже закрывает "
+            "непрозрачный бюст — §3.1: жест дублирует прикрытие; убрать "
+            "бюст (голая грудь + рука) или убрать дубль из заявки")
+
+    # 4. поправление одежды без видимого изменения
+    if ADJUSTING_RE.search(blob) and not TENSION_RE.search(blob):
+        problems.append(
+            f"{sid} geometry: поправление одежды заявлено без видимого "
+            "изменения позиции/натяжения — §3.1: описать видимое следствие "
+            "(strap slips off the shoulder / taut edge) или убрать жест")
+
+    # 5. бельё упомянуто при дальнем полном кадре
+    if UNDERWEAR_MENTION_RE.search(wardrobe) and FAR_CAMERA_RE.search(camera):
+        problems.append(
+            f"{sid} geometry: бельё упомянуто, но дальний полный кадр его "
+            "не покажет — §3.1: либо приблизить камеру, либо снять упоминание "
+            "(не упоминать невидимое — урок сценария 88)")
+    return problems

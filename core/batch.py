@@ -170,6 +170,14 @@ def build(batch_id: str) -> dict:
             gates["warn"] += [f"{s['id']} ab: {w}"
                               for w in ab.regulation_consistency(
                                   ap.get("regulation", ""), act_units, cam_units)]
+        # §3.1 КАЛИБРОВКИ 2026-12-11: противоречивая геометрия — ошибки
+        # композиции (не правила рейтинга) ловятся до него: задняя камера
+        # против фронтального акцента, дубль прикрытия, поправление без
+        # следствия, невидимое бельё. Advisory-WARN, все слоты без
+        # исключения (замороженные партии гейтом не проходят — блок
+        # незамороженных)
+        for s in contract["slots"]:
+            gates["warn"] += ab.check_geometry_contradiction(s)
 
     # --- окно ротации (28 поз/89 палитр/Y последних 3 партий)
     window = vv.rotation_window(contract["rotation_window"]["batches"])
