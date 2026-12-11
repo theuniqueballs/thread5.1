@@ -1,0 +1,10 @@
+{
+  "batch": "T5-47",
+  "date": "2026-12-11",
+  "fail": 0,
+  "warn": 43,
+  "sha256": "f7b851bc157a4a8d",
+  "verdict": "PASS",
+  "authoring_status": "DRAFT — READY FOR AUTHOR GENERATION: тройка OC — предложение политики (propose_oc_trio, замена — одна команда автора, вопрос №1); рендер-проход не начат, фактический тир неизвестен до вердикта автора; статус партии — ready for author generation, НЕ delivered (ADDENDUM №3)",
+  "law_profile": "LAW-2"
+}
