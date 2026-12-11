@@ -9,23 +9,30 @@
 # --- РАСПИСАНИЕ (не менять без автора) ---
 # Формат: cron 6-полей (секунды минуты часы день месяц день_недели).
 
-stage_1: "0 5 3 * * ?"   # 03:05 MSK — AUDIT & DISCOVERY   (~35–45 мин)
-stage_2: "0 5 4 * * ?"   # 04:05 MSK — ENGINEERING & FIXES (~65–85 мин)
-stage_3: "0 5 6 * * ?"   # 06:05 MSK — QA & HANDOFF       (~20–30 мин)
+stage_1: "0 5 3 * * ?"   # 03:05 MSK — AUDIT & CALIBRATION REVIEW (~40–50 мин)
+stage_2: "0 5 4 * * ?"   # 04:05 MSK — ENGINEERING & TARGETED FIXES (~65–85 мин)
+stage_3: "0 5 6 * * ?"   # 06:05 MSK — QA & HANDOFF          (~25–35 мин)
 
 # --- КАК РАЗВЁРНУТО У ТЕКУЩЕГО АГЕНТА (планировщик cron) ---
-# Создано вечером 2026-12-07. Управление: cron list / cron delete <jobId>;
-# пересоздание — текстами из ops/maintenance-prompt.md (одна стадия = одно
-# задание, tz=Europe/Moscow).
+# Создано вечером 2026-12-07 (566400/566402/566401); ПЕРЕСОЗДАНО 2026-12-12
+# payload'ами ADDENDUM №5 (LAW CALIBRATION + NIGHT SHIFT) — планировщик не
+# умеет update, задачи удалены и созданы заново теми же расписаниями,
+# без дублей. Управление: cron list / cron delete <jobId>;
+# пересоздание — текстами из ops/maintenance-prompt.md (одна стадия =
+# одно задание, tz=Europe/Moscow).
 
-job_id 566400: THREAD5.1 Ночь 1/3 — AUDIT & DISCOVERY (03:05 МСК)
-job_id 566402: THREAD5.1 Ночь 2/3 — ENGINEERING & FIXES (04:05 МСК)
-job_id 566401: THREAD5.1 Ночь 3/3 — QA & HANDOFF (06:05 МСК)
+job_id 571862: THREAD5.1 Ночь 1/3 — AUDIT & CALIBRATION REVIEW (03:05 МСК)
+job_id 571863: THREAD5.1 Ночь 2/3 — ENGINEERING & TARGETED FIXES (04:05 МСК)
+job_id 571864: THREAD5.1 Ночь 3/3 — QA & HANDOFF (06:05 МСК)
 
 # Удалены 2026-12-07 как устаревшие (не дублировать):
 #   * «THREAD5.1 вечерняя проверка 03:05 / 04:05 / 06:05» — три одинаковые
 #     спокойные проверки (старая система);
 #   * «Ночная смена THREAD5 (02:00/04:00/06:00 МСК)» — задача V1-снимка.
+# Удалены 2026-12-12 при пересоздании ADDENDUM №5 (не дублировать):
+#   * 566400 (AUDIT & DISCOVERY) → 571862 (AUDIT & CALIBRATION REVIEW);
+#   * 566402 (ENGINEERING & FIXES) → 571863 (TARGETED FIXES);
+#   * 566401 (QA & HANDOFF) → 571864.
 
 # --- СЕКРЕТ: T5_GITHUB_PAT ---
 # Планировщик НЕ поддерживает защищённое поле секрета в payload — токен в
