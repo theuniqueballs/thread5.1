@@ -213,7 +213,10 @@ class TestF2ProfileIdPropagation(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.resolve("post-law-2026-12-10")  # пример-строка из старых док
         with self.assertRaises(ValueError):
-            self.resolve("LAW-2")  # ещё не объявлен автором (BLOCKED F3–F6)
+            # LAW-2 объявлен директивой автора 2026-12-11 (калибровка
+            # 250 сценариев) — гард переключён на следующий незаявленный id;
+            # семантика гарда не изменилась: неизвестный id — ValueError
+            self.resolve("LAW-3")
 
     def test_resolve_registry_absent_bool_behavior(self):
         """Реестра в данных нет → текущее булево поведение, атрибуции нет
@@ -290,7 +293,10 @@ class TestF2ProfileIdPropagation(unittest.TestCase):
     def test_signature_guard_frozen_builders(self):
         """Сигнатуры, на которых стоят замороженные билдеры и авторский
         слой (analyze(pos), analyze(pos, post_law=...), law_floor_hits(pos),
-        law_floor_hits(pos, post_law=...)) — параметры и дефолты на месте."""
+        law_floor_hits(pos, post_law=...)) — параметры и дефолты на месте.
+        LAW-2 (директива 2026-12-11): profile-параметр добавлен с дефолтом
+        None — все исторические вызовы без профиля работают без
+        изменений (обратно совместимое расширение, не смена контракта)."""
         import inspect
         from core.quality import law_floor_hits
         a_params = inspect.signature(self.sa.analyze).parameters
@@ -298,8 +304,9 @@ class TestF2ProfileIdPropagation(unittest.TestCase):
         self.assertIs(a_params["post_law"].default, False)
         self.assertIs(a_params["profile"].default, None)
         f_params = inspect.signature(law_floor_hits).parameters
-        self.assertEqual(list(f_params), ["pos", "post_law"])
+        self.assertEqual(list(f_params), ["pos", "post_law", "profile"])
         self.assertIs(f_params["post_law"].default, False)
+        self.assertIs(f_params["profile"].default, None)
         from core.law import check_rplus_evidence, check_claim_advisory
         self.assertIs(
             inspect.signature(check_rplus_evidence).parameters["post_law"].default,
@@ -307,6 +314,12 @@ class TestF2ProfileIdPropagation(unittest.TestCase):
         self.assertIs(
             inspect.signature(check_claim_advisory).parameters["post_law"].default,
             False)
+        self.assertIs(
+            inspect.signature(check_rplus_evidence).parameters["profile"].default,
+            None)
+        self.assertIs(
+            inspect.signature(check_claim_advisory).parameters["profile"].default,
+            None)
 
 
 class TestF7ClaimedWordBoundary(unittest.TestCase):

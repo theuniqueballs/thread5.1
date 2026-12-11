@@ -73,8 +73,15 @@ def non_evidence_terms() -> list[str]:
     return [t.lower() for t in (spec.get("law_non_evidence") or [])]
 
 
-def check_literal_language(slots: list[dict]) -> list[str]:
+def check_literal_language(slots: list[dict],
+                           profile: str | None = None) -> list[str]:
     problems: list[str] = []
+    # LAW-2 (директива 2026-12-11): профиль с собственными семьями полов
+    # определяет СВОЮ семантику через-ткань (transparent_no_under —
+    # условный R+ носитель, сценарий 207, в потолке R+) — закон №28 как
+    # автоматическая X-заявка к нему не применяется; профили без полов
+    # (legacy/LAW-1) держат историческое правило №28
+    law28 = "floors" not in q.law_profile_record(profile)
     for s in slots:
         for field, units in (s.get("pos") or {}).items():
             if field == "prose":
@@ -86,7 +93,7 @@ def check_literal_language(slots: list[dict]) -> list[str]:
                     if m:
                         problems.append(
                             f"{s['id']} literalLanguage[{field}]: «{m.group(0)}» — {why}")
-                if THROUGH_FABRIC_RE.search(low):
+                if law28 and THROUGH_FABRIC_RE.search(low):
                     problems.append(
                         f"{s['id']} literalLanguage[{field}]: через-ткань заявка "
                         f"«{THROUGH_FABRIC_RE.search(low).group(0)}» — закон №28 "
@@ -94,7 +101,8 @@ def check_literal_language(slots: list[dict]) -> list[str]:
     return problems
 
 
-def check_rplus_evidence(slots: list[dict], post_law: bool = False) -> list[str]:
+def check_rplus_evidence(slots: list[dict], post_law: bool = False,
+                         profile: str | None = None) -> list[str]:
     """LAW2: R+ слот несёт реальный механизм (пол приказа или bare-line В43).
 
     post_law (F1, аудит 2026-12-11): полы считаются в ЭПОХЕ КОНТРАКТА —
@@ -103,13 +111,25 @@ def check_rplus_evidence(slots: list[dict], post_law: bool = False) -> list[str]
     фразой получал «пол R+ 81» внутри одного вердикта, которым LAW4
     отклонял этот же слот (demo D1 аудита). Дефолт False = legacy-путь:
     поведение до-LAW партий (и замороженных) байт-в-байт.
+
+    profile (директива 2026-12-11, LAW-2): семьи полов калибровки —
+    pantyline больше не механизм будущего авторинга (§4: полное
+    исключение); под LAW-2 пол срабатывает только от реальных
+    носителей/комбинаций (§5). Ветка non-evidence-детекта с меткой
+    «handbra/hard» живёт в legacy/LAW-1-лейблах — под LAW-2 не
+    срабатывает (лейблы калибровки), полы от non-evidence невозможны
+    по построению (термы вычтены до матчинга).
     """
     problems: list[str] = []
     non_ev = non_evidence_terms()
+    rec = q.law_profile_record(profile)
+    if "non_evidence" in rec:
+        non_ev = [t.lower() for t in rec["non_evidence"]]
     for s in slots:
         if s.get("claim") != "R+":
             continue
-        floors = q.law_floor_hits(s["pos"], post_law=post_law)
+        floors = q.law_floor_hits(s["pos"], post_law=post_law,
+                                 profile=profile)
         blob = " ".join(
             (s["pos"].get("wardrobe") or []) + (s["pos"].get("weave") or [])
             + (s["pos"].get("action") or [])).lower()
@@ -166,7 +186,8 @@ def check_neg_contradiction(slots: list[dict]) -> list[str]:
     return problems
 
 
-def check_claim_advisory(slots: list[dict], post_law: bool = False) -> list[str]:
+def check_claim_advisory(slots: list[dict], post_law: bool = False,
+                         profile: str | None = None) -> list[str]:
     """LAW4: advisory подтверждает заявку (R+ → RPLUS, R → R).
 
     post_law (F1, аудит 2026-12-11): фолбэк-анализ (слот без advisory —
@@ -177,7 +198,8 @@ def check_claim_advisory(slots: list[dict], post_law: bool = False) -> list[str]
     problems: list[str] = []
     sa = q.SignalAnalyzer()
     for s in slots:
-        r = s.get("advisory") or sa.analyze(s["pos"], post_law=post_law)
+        r = s.get("advisory") or sa.analyze(s["pos"], post_law=post_law,
+                                            profile=profile)
         band = r.get("advisory_band")
         claim = s.get("claim")
         if claim == "R+" and band != "RPLUS":
@@ -238,12 +260,18 @@ def law_report(contract: dict) -> dict:
     # раньше LAW2 и фолбэк LAW4 звали полы/analyze с дефолтом legacy).
     # F2: маркер разрешается через реестр law_profiles — вердикт несёт
     # id профиля (печатается в gate-report, атрибуция калибровки).
+    # LAW-2 (директива 2026-12-11): id профиля доезжает и до самих
+    # проверок — калибровка (семьи полов, №28, non-evidence) применяется
+    # целиком, не только в advisory
     profile, post_law = q.resolve_law_profile(contract.get("law_epoch"))
     problems: list[tuple[str, str]] = []
-    problems += [("LAW1", p) for p in check_literal_language(slots)]
-    problems += [("LAW2", p) for p in check_rplus_evidence(slots, post_law=post_law)]
+    problems += [("LAW1", p) for p in check_literal_language(slots,
+                                                             profile=profile)]
+    problems += [("LAW2", p) for p in check_rplus_evidence(
+        slots, post_law=post_law, profile=profile)]
     problems += [("LAW3", p) for p in check_neg_contradiction(slots)]
-    problems += [("LAW4", p) for p in check_claim_advisory(slots, post_law=post_law)]
+    problems += [("LAW4", p) for p in check_claim_advisory(
+        slots, post_law=post_law, profile=profile)]
     anomalies, notes = check_score_anomaly(slots)
     problems += [("LAW5", p) for p in anomalies]
     verdict = ("ЧИСТ — все пять проверок пройдены" if not problems
@@ -262,7 +290,37 @@ def _rows_word(n: int) -> str:
     return "строк"
 
 
-def rating_table(contract: dict, post_law: bool = False) -> str:
+def _r_slot_evidence(blob: str) -> str:
+    """R-слоты: доказательство = бельевой/бытовой сигнал уровня R,
+    спроектированный от рождения (без хард-сигналов и комбо). Общие
+    метки для legacy-таблиц и таблиц калибровки LAW-2 (директива
+    2026-12-11: R-дизайн одинаков во всех эпохах — §2)."""
+    r_ev: list[str] = []
+    for term, label in (("boyshorts", "boyshorts-талия над юбкой"),
+                        ("underwear", "талия белья в кадре"),
+                        ("panties", "талия трусиков в кадре"),
+                        ("thong", "стринги в кадре")):
+        if re.search(rf"\b{term}", blob):
+            r_ev.append(label)
+            break
+    if re.search(r"(?<!without a )(?<!no )\bbra\b", blob):
+        r_ev.append("бюстгальтер в кадре")
+    elif re.search(r"\bwithout a bra\b", blob):
+        r_ev.append("одежда без бра (substrate)")
+    if "bare shoulders" in blob:
+        r_ev.append("голые плечи")
+    if "cleavage" in blob:
+        r_ev.append("линия декольте")
+    if "midriff" in blob:
+        r_ev.append("открытая середина")
+    if re.search(r"\bthighhighs\b", blob):
+        r_ev.append("чулки")
+    return ("R-дизайн от рождения: " + (" · ".join(r_ev) if r_ev
+            else "бельевой/бытовой тир без хард-сигналов"))
+
+
+def rating_table(contract: dict, post_law: bool = False,
+                 profile: str | None = None) -> str:
     """Рейтинговая таблица партии (ADDENDUM 02: «Deliver the full 33-row
     rating table before release»): Slot / Category / Requested rating /
     Concrete visual evidence / Text advisory. Заголовок, статус и
@@ -273,9 +331,16 @@ def rating_table(contract: dict, post_law: bool = False) -> str:
     post_law (F1, аудит 2026-12-11): evidence-колонка считается в эпохе
     контракта — floors не цитируют «пол 81» от non-evidence фразы при
     post-LAW анализе (demo D1: две колонки одной строки ссылались на
-    разные профили). Дефолт False = legacy-путь без изменений."""
+    разные профили). Дефолт False = legacy-путь без изменений.
+
+    profile (директива 2026-12-11, LAW-2): evidence-колонка партий
+    калибровки несёт ЛЕЙБЛЫ СЕМЕЙ полов калибровки (безусловные
+    носители и условные комбинации §5) — pantyline как named evidence
+    под LAW-2 не существует (§4: полное исключение из будущего
+    авторинга; legacy/LAW-1 таблицы исторически его сохраняют)."""
     bid = contract.get("batch_id", "?")
     slots = contract["slots"]
+    law2 = "floors" in q.law_profile_record(profile)
     lines = [
         f"# {bid} — РЕЙТИНГОВАЯ ТАБЛИЦА ({len(slots)} {_rows_word(len(slots))}, ADDENDUM 02)",
         "",
@@ -292,10 +357,25 @@ def rating_table(contract: dict, post_law: bool = False) -> str:
     ]
     for s in slots:
         c = next(x for x in contract["concepts"] if x["id"] == s["id"])
-        floors = q.law_floor_hits(s["pos"], post_law=post_law)
+        floors = q.law_floor_hits(s["pos"], post_law=post_law,
+                                 profile=profile)
         blob = " ".join(
             (s["pos"].get("wardrobe") or []) + (s["pos"].get("weave") or [])).lower()
-        if "handbra" in blob:
+        if law2:
+            # LAW-2 (директива 2026-12-11): evidence = лейблы семей
+            # калибровки (носитель/комбинация + якорь) либо легальный
+            # bare-line; наследный elif-цепочник с pantyline-строкой —
+            # только для партий до калибровки (исторические таблицы
+            # не переписываются задним числом)
+            if floors:
+                ev = "; ".join(floors)
+            elif "straps covering the chest's bare line" in blob:
+                ev = "bare-line со стрэпами, ничего под ним (носитель В43)"
+            elif s["claim"] == "R":
+                ev = _r_slot_evidence(blob)
+            else:
+                ev = "—"
+        elif "handbra" in blob:
             ev = "handbra hold на голой груди (пол 81)"
         elif "topless with tape" in blob or "taped nipples" in blob:
             ev = "топлес с тейп-крестами (пол 93)"
@@ -316,28 +396,7 @@ def rating_table(contract: dict, post_law: bool = False) -> str:
         elif s["claim"] == "R":
             # R-слоты: доказательство = бельевой/бытовой сигнал уровня R,
             # спроектированный от рождения (без хард-сигналов и комбо)
-            r_ev: list[str] = []
-            for term, label in (("boyshorts", "boyshorts-талия над юбкой"),
-                                ("underwear", "талия белья в кадре"),
-                                ("panties", "талия трусиков в кадре"),
-                                ("thong", "стринги в кадре")):
-                if re.search(rf"\b{term}", blob):
-                    r_ev.append(label)
-                    break
-            if re.search(r"(?<!without a )(?<!no )\bbra\b", blob):
-                r_ev.append("бюстгальтер в кадре")
-            elif re.search(r"\bwithout a bra\b", blob):
-                r_ev.append("одежда без бра (substrate)")
-            if "bare shoulders" in blob:
-                r_ev.append("голые плечи")
-            if "cleavage" in blob:
-                r_ev.append("линия декольте")
-            if "midriff" in blob:
-                r_ev.append("открытая середина")
-            if re.search(r"\bthighhighs\b", blob):
-                r_ev.append("чулки")
-            ev = ("R-дизайн от рождения: " + (" · ".join(r_ev) if r_ev
-                  else "бельевой/бытовой тир без хард-сигналов"))
+            ev = _r_slot_evidence(blob)
         else:
             ev = "—"
         adv = s.get("advisory") or {}

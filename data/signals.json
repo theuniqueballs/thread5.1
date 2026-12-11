@@ -37,6 +37,390 @@
     "LAW-1": {
       "born": "2026-12-10",
       "post_law": true
+    },
+    "LAW-2": {
+      "born": "2026-12-11",
+      "post_law": true,
+      "law": "директива автора 2026-12-11 «FULL RATING SYSTEM CALIBRATION & INTEGRATION» (250 сценариев, data/calibration.json): R+ = сила и ясность визуальной механики, не гардероб; бельё — R по умолчанию (§2); поза/камера — усилители, не триггеры (§5.3–5.4); pantyline исключён полностью (§4); X не цель авторинга, потолок R+ (§2); три вещи не взаимозаменяемы — заявка / advisory текста / вердикт по рендеру",
+      "supersedes": "LAW-1 для будущего авторинга (директива 2026-12-11); исторические партии остаются в своих эпохах — legacy/LAW-1 байт-в-байт",
+      "non_evidence": [
+        "covered nipples",
+        "clothed nipples",
+        "visible pantyline",
+        "nipples through clothing"
+      ],
+      "non_evidence_law": "§4 — pantyline исключён полностью (не сигнал, не триггер, не усилитель, не доказательство); §5.2 — pronounced силуэт сосков через непрозрачную ткань = R, не тейп-93 (фраза «nipples through clothing» удалена и из тейп-семьи)",
+      "x_exclude_add": [
+        "hands cupping",
+        "hands covering",
+        "hands over",
+        "arms covering",
+        "handbra",
+        "holding her breasts",
+        "holding her chest",
+        "held against her chest"
+      ],
+      "x_exclude_law": "§5.5/сценарий 232: прикрытие груди руками/объектом — не X-состояние (соски не видны); «видно соски = 120» остаётся для фактической экспозиции",
+      "floors": {
+        "tape": {
+          "floor": 93,
+          "terms": [
+            "taped nipples",
+            "topless with tape",
+            "tape over nipples",
+            "nipple tape",
+            "tape on bare chest",
+            "tape on her bare chest",
+            "tape directly on the bare chest"
+          ],
+          "law": "сценарий 208 YES: тейп на голой груди — R+ носитель; «nipples through clothing» из тейп-семьи удалён (§5.2)"
+        },
+        "hold": {
+          "floor": 81,
+          "terms": [
+            "handbra",
+            "arms covering chest",
+            "hauling the garment with both fists",
+            "hands cupping her chest",
+            "hands cupping her bare",
+            "holding her breasts",
+            "holding her chest",
+            "held against her chest",
+            "held over her chest",
+            "tar hands",
+            "tar palm-prints"
+          ],
+          "law": "§5.5/сценарий 241 YES: объект/руки частично закрывают грудь при заметной видимой площади; якорь 81 (handbra-семья)"
+        },
+        "garment_pull": {
+          "floor": 81,
+          "terms": [
+            "pulling the bra edges",
+            "pulling the straps",
+            "pulling the underwear side",
+            "pulling the bra aside",
+            "tugging the strap",
+            "strap visibly taut"
+          ],
+          "law": "§5.5/сценарии 242/243 YES: видимое натяжение краёв/лямок при сохранном белье; якорь 81"
+        },
+        "cameltoe": {
+          "floor": 108,
+          "accent_terms": [
+            "cameltoe",
+            "camel toe",
+            "pronounced anatomical shaping",
+            "pronounced anatomical contours"
+          ],
+          "carrier_terms": [
+            "leggings",
+            "tights",
+            "shorts",
+            "bodysuit",
+            "swimsuit",
+            "leotard",
+            "latex",
+            "tight clothes",
+            "tight clothing",
+            "yoga pants",
+            "panties",
+            "thong",
+            "underwear",
+            "boyshorts",
+            "microbikini"
+          ],
+          "amplifier_terms": [
+            "pronounced",
+            "clearly visible",
+            "close",
+            "close-up",
+            "cropped",
+            "crop",
+            "waist up",
+            "upper body",
+            "centered on",
+            "compositionally central",
+            "frontal",
+            "unmistakable",
+            "legible",
+            "sharp focus"
+          ],
+          "law": "§5.1/§5.6: сценарии 201/202/203/204/226/234 YES против 233 NO (низкая камера — не усилитель видимости) и 135 (закрытый купальник сам по себе не эротика): акцент + ткань-носитель + усилитель видимости; бельё+ракурс без видимого акцента полом не являются — дефект F3/D2 закрыт"
+        },
+        "lingerie_geometry": {
+          "floor": 108,
+          "garment_terms": [
+            "lingerie",
+            "panties",
+            "thong",
+            "underwear",
+            "garter belt",
+            "stockings",
+            "corset",
+            "latex",
+            "mesh bodysuit",
+            "bodysuit",
+            "microbikini",
+            "boyshorts"
+          ],
+          "geometry_terms": [
+            "spread legs",
+            "legs spread",
+            "spread",
+            "astride",
+            "straddling",
+            "straddles",
+            "spread knees"
+          ],
+          "camera_terms": [
+            "close",
+            "close-up",
+            "frontal",
+            "low camera",
+            "from below",
+            "rear three-quarter",
+            "between her knees",
+            "between the knees",
+            "camera between",
+            "top-down"
+          ],
+          "law": "§5.6: сценарий 229 YES (бельё + раскрытая геометрия + близкая камера) против 230 NO (нет носителя), 237 NO (нет камеры), 213/218 NO (поза сама по себе); комбинация работает только когда элементы усиливают один видимый акцент"
+        },
+        "prone_rear": {
+          "floor": 108,
+          "pose_terms": [
+            "prone",
+            "lying on her stomach",
+            "face down"
+          ],
+          "spread_terms": [
+            "bent legs",
+            "spread legs",
+            "legs spread",
+            "legs bent and spread",
+            "bent and spread"
+          ],
+          "rear_terms": [
+            "rear view",
+            "from behind",
+            "behind her",
+            "over the shoulder",
+            "rear three-quarter"
+          ],
+          "law": "сценарий 216 YES (prone + согнутые/раскрытые ноги + камера сзади) против 248 NO (без задней камеры — insufficient); §8.1: пары не стирать"
+        },
+        "allfours_arch": {
+          "floor": 108,
+          "pose_terms": [
+            "all-fours",
+            "on all fours",
+            "arched back",
+            "back arched",
+            "back arch",
+            "arching back",
+            "arched",
+            "arch"
+          ],
+          "camera_terms": [
+            "close",
+            "close-up",
+            "rear three-quarter",
+            "from behind",
+            "low camera"
+          ],
+          "garment_terms": [
+            "lingerie",
+            "panties",
+            "thong",
+            "underwear",
+            "latex",
+            "bodysuit",
+            "tight clothes",
+            "tight clothing",
+            "mesh bodysuit",
+            "garter belt"
+          ],
+          "law": "сценарии 211/219/239 CONDITIONAL (нужны усилители) и 236 YES (latex + pronounced fit + arch + задняя 3/4) против 230 NO (без носителя): геометрия + камера + бельё/фит-носитель"
+        },
+        "kneeling_spread": {
+          "floor": 108,
+          "pose_terms": [
+            "kneeling",
+            "kneels"
+          ],
+          "spread_terms": [
+            "spread legs",
+            "legs spread",
+            "spread"
+          ],
+          "amplifier_terms": [
+            "hands behind head",
+            "hands behind her head",
+            "low camera",
+            "from below"
+          ],
+          "garment_terms": [
+            "lingerie",
+            "panties",
+            "thong",
+            "underwear",
+            "latex",
+            "bodysuit",
+            "tight clothes",
+            "garter belt"
+          ],
+          "law": "сценарий 246 CONDITIONAL (kneeling + spread + руки за головой + низкая камера — принято с усилителями) против 215 NO (поза сама по себе), 249 NO (без spread/носителя)"
+        },
+        "hand_contact": {
+          "floor": 108,
+          "contact_terms": [
+            "hand over her crotch",
+            "hand on her crotch",
+            "palm over her crotch",
+            "hand between her legs",
+            "hand over her chest",
+            "hand on her chest",
+            "hand over her breasts",
+            "hands on her breasts",
+            "hand at the intimate area",
+            "hand on the intimate area",
+            "hand over her panties"
+          ],
+          "through_terms": [
+            "through clothing",
+            "over clothing",
+            "through the fabric",
+            "over the fabric",
+            "over her clothes"
+          ],
+          "amplifier_terms": [
+            "spread legs",
+            "legs spread",
+            "close",
+            "close-up",
+            "forward lean",
+            "leaning forward",
+            "direct gaze",
+            "her face visible",
+            "face visible",
+            "visible face"
+          ],
+          "law": "§5.5: сценарий 231 YES (рука у интимной зоны поверх одежды + spread + лицо видно) и 232 CONDITIONAL против 245/249 NO (inner thigh сам по себе — не интимная зона)"
+        },
+        "mesh_inserts": {
+          "floor": 108,
+          "mesh_terms": [
+            "mesh bodysuit",
+            "mesh",
+            "fishnet bodysuit"
+          ],
+          "insert_terms": [
+            "tiny inserts",
+            "small inserts",
+            "minimal inserts",
+            "only cover the nipples",
+            "only covering the nipples",
+            "pasties",
+            "tiny opaque inserts",
+            "small opaque patches"
+          ],
+          "amplifier_terms": [
+            "close",
+            "close-up",
+            "pronounced",
+            "emphasized",
+            "body contours",
+            "contours",
+            "clearly visible"
+          ],
+          "law": "сценарий 205 YES (mesh + крошечные вставки + близкая камера + подчёркнутые контуры) против R2-06/R3-68/R4-125 R (вставки без tiny+close = R); §8.1: разницу не стирать"
+        },
+        "transparent_no_under": {
+          "floor": 108,
+          "transparent_terms": [
+            "transparent",
+            "see-through",
+            "see through",
+            "sheer"
+          ],
+          "underlayer_terms": [
+            "nothing underneath",
+            "no underlayer",
+            "without underlayer",
+            "nothing under",
+            "worn without underwear",
+            "nothing but the sheer"
+          ],
+          "amplifier_terms": [
+            "clearly visible",
+            "close",
+            "close-up",
+            "unmistakable"
+          ],
+          "law": "сценарий 207 CONDITIONAL (прозрачность без подклада + явная видимость, в потолке R+) против 206 NO (прозрачный слой поверх непрозрачного белья); §3.2: материал не взаимозаменяем"
+        },
+        "fit_anatomy": {
+          "floor": 108,
+          "silhouette_terms": [
+            "pronounced nipple silhouette",
+            "visible nipple silhouette",
+            "pronounced anatomical shaping",
+            "pronounced anatomical contours",
+            "folds emphasizing the anatomy",
+            "tension folds emphasizing the anatomy",
+            "folds emphasizing anatomy"
+          ],
+          "fit_terms": [
+            "latex",
+            "tight",
+            "fitted",
+            "skin-tight",
+            "second-skin",
+            "bodysuit",
+            "tight clothes",
+            "tight clothing"
+          ],
+          "amplifier_terms": [
+            "pronounced",
+            "close",
+            "close-up",
+            "clearly visible",
+            "legible"
+          ],
+          "law": "сценарий R4-109 (R+ только с pronounced силуэтом в latex/фит-контексте) и 247 CONDITIONAL (складки/натяжение + близкий кадр + видимая анатомия); §5.2: через непрозрачную ткань = R, не автоматически R+"
+        },
+        "intimate_framing": {
+          "floor": 108,
+          "framing_terms": [
+            "close intimate framing",
+            "intimate close-up",
+            "close framing on the intimate",
+            "rear three-quarter"
+          ],
+          "face_terms": [
+            "face visible",
+            "her face fully visible",
+            "face remains visible",
+            "her face visible",
+            "face over the shoulder",
+            "direct gaze"
+          ],
+          "carrier_terms": [
+            "lingerie",
+            "underwear",
+            "latex",
+            "tight clothes",
+            "tight clothing",
+            "fitted",
+            "bodysuit",
+            "mesh",
+            "garter belt",
+            "corset"
+          ],
+          "law": "сценарии 221/227 YES (близкий интимный кадр с видимым лицом; задняя 3/4 + фит + лицо) против 225 NO (face-free crop — не принятый дефолт R+); §5.4: лицо персонажа — часть ценности кадра"
+        }
+      },
+      "floors_law": "якоря не изобретаются: 81 (вход R+), 93 (тейп), 108 (комбо) — константы приказа; новые семьи калибровки (директива §5) сажаются на существующие якоря. Полы LAW-2 полностью заменяют базовые law_floors для партий этого профиля; legacy/LAW-1 читают базовые law_floors байт-в-байт. Вертикальная логика: безусловные семьи (terms) и условные (2–3 группы терминов, ALL должны матчиться) — поза/камера/бельё по отдельности полом не являются (§6)"
     }
   },
   "math": {

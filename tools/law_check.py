@@ -72,8 +72,11 @@ def run(batch: str) -> int:
         return 1 if report["problems"] else 0
     out = ROOT / "batches" / batch / "rating-table.md"
     # F1 (аудит 2026-12-11): evidence-колонка таблицы считается в эпохе
-    # контракта — та же эпоха, что у LAW-проверок и advisory выше
-    out.write_text(law.rating_table(contract, post_law=post_law),
+    # контракта — та же эпоха, что у LAW-проверок и advisory выше;
+    # LAW-2 (директива 2026-12-11): таблица калибровки несёт лейблы
+    # семей полов (pantyline под LAW-2 не существует)
+    out.write_text(law.rating_table(contract, post_law=post_law,
+                                    profile=profile),
                    encoding="utf-8", newline="\n")
     print(f"рейтинговая таблица: {out}")
     return 1 if report["problems"] else 0

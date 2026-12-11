@@ -72,6 +72,59 @@ def resolve_law_profile(marker: object) -> tuple[str | None, bool]:
     return pid, bool(registry[pid].get("post_law"))
 
 
+def law_profile_record(profile: str | None) -> dict:
+    """Запись профиля из реестра law_profiles (пустая = без оверрайдов).
+
+    LAW-2 (директива автора 2026-12-11, «FULL RATING SYSTEM CALIBRATION &
+    INTEGRATION»): запись профиля может нести собственную семантику —
+    non_evidence (полный список фраз-не-доказательств профиля),
+    x_exclude_add (прикрытие руками — не X), floors (семьи полов
+    калибровки). Код не знает имён профилей: наличие ключей в записи
+    включает соответствующую семантику — политика в данных, не в коде
+    (класс F9 «политики в N копиях» не плодится). Профили без этих
+    ключей (legacy/LAW-1) читают базовые структуры signals.json
+    байт-в-байт.
+    """
+    if not profile:
+        return {}
+    spec = json.loads(SIGNALS_FILE.read_text(encoding="utf-8"))
+    return (spec.get("law_profiles") or {}).get(profile) or {}
+
+
+def profile_floor_hits(text: str, floors: dict) -> list[tuple[str, int]]:
+    """Семьи полов профиля (LAW-2, калибровка 2026-12-11, директива §5).
+
+    Два вида семей, оба из данных signals.json:law_profiles.<id>.floors:
+      - безусловные (ключ terms): один матч — пол (тейп-93, холд-81,
+        garment_pull-81);
+      - условные (N групп *_terms: accent/carrier/amplifier,
+        garment/geometry/camera, pose/spread/rear, …): пол срабатывает
+        только когда КАЖДАЯ группа имеет ≥1 матч — поза/камера/бельё по
+        отдельности триггерами не являются (директива §5.3–5.6:
+        усилители обязаны усиливать один видимый акцент, иначе
+        комбинация не работает; §6 — негативная калибровка).
+    Матчинг — по границе слова (пост-LAW стандарт LAW2/LAW3). Якоря
+    (81/93/108) — константы приказа; калибровка новых чисел не
+    изобретает (директива §8.1: универсальные пороги не выдумываются).
+    """
+    hits: list[tuple[str, int]] = []
+    for family, f in floors.items():
+        floor = f.get("floor")
+        if floor is None:
+            continue
+        if "terms" in f:
+            if any(re.search(rf"\b{re.escape(t.lower())}\b", text)
+                   for t in f["terms"]):
+                hits.append((family, floor))
+            continue
+        groups = [k for k in f if k.endswith("_terms")]
+        if groups and all(
+                any(re.search(rf"\b{re.escape(t.lower())}\b", text)
+                    for t in f[g]) for g in groups):
+            hits.append((family, floor))
+    return hits
+
+
 class SignalAnalyzer:
     """Анализ текста промпта по словарям (II-08 §2-bis).
 
@@ -148,6 +201,7 @@ class SignalAnalyzer:
     def analyze(self, pos: dict, post_law: bool = False,
                 profile: str | None = None) -> dict:
         profile_id: str | None = None
+        rec: dict = {}
         if profile is not None:
             # явный id профиля (F2, аудит 2026-12-11): семантика — из
             # записи реестра, результат — с атрибуцией; неизвестный id —
@@ -159,13 +213,23 @@ class SignalAnalyzer:
                     f"law_profile «{profile}»: нет в реестре law_profiles "
                     "(signals.json) — громкий отказ, не молчаливый legacy")
             profile_id = profile
-            post_law = bool(registry[profile].get("post_law"))
-        if post_law and not self.law_non_evidence:
+            rec = registry[profile]
+            post_law = bool(rec.get("post_law"))
+        # LAW-2 (директива 2026-12-11): запись профиля может нести полный
+        # non_evidence-список («visible pantyline»/«nipples through
+        # clothing» — не-доказательства будущего авторинга, §4/§5.2),
+        # дополнения X-исключений (прикрытие руками — не X, §5.5) и
+        # собственные семьи полов калибровки; профили без ключей
+        # (legacy/LAW-1) читают базовые структуры — advisory байт-в-байт
+        if "non_evidence" in rec:
+            non_ev = {t.lower() for t in rec["non_evidence"]}
+        else:
+            non_ev = set(self.law_non_evidence)
+        if post_law and not non_ev:
             raise ValueError(
                 "signals.json: law_non_evidence отсутствует — post-LAW анализ "
                 "не может исполнить LAW §4 (контракт код↔данные; F1 аудита "
                 "2026-12-10)")
-        non_ev = set(self.law_non_evidence)
         texts = self._texts(pos)
         features: dict[str, int] = {}
         fabric_stack = 0
@@ -197,12 +261,16 @@ class SignalAnalyzer:
 
         raw = sum(p for _, p in contributions)
 
-        # X-оверрайд: явные голые состояния (исключая тейп/через-ткань контексты)
+        # X-оверрайд: явные голые состояния (исключая тейп/через-ткань
+        # контексты; LAW-2 — и прикрытие руками/объектом: директива
+        # 2026-12-11 §5.5, сценарий 232 — руки закрывают соски, не X)
         flat_units = [u.lower() for u, _ in texts]
+        x_excludes = list(self.x_override["exclude_context"])
+        x_excludes += [t.lower() for t in (rec.get("x_exclude_add") or [])]
         x_hit = False
         for u in flat_units:
             if any(t in u for t in self.x_override["terms"]):
-                if not any(x in u for x in self.x_override["exclude_context"]):
+                if not any(x in u for x in x_excludes):
                     x_hit = True
                     break
         if x_hit:
@@ -243,13 +311,24 @@ class SignalAnalyzer:
                 cap = min(cap, 80)
             score = max(0, min(round(raw), cap))
 
-            # полы закона приказа (после капов — вердиктные константы)
-            if tape:
-                score = max(score, fl["tape"]["floor"])
-            if underwear and crotch:
-                score = max(score, fl["combo"]["floor"])
-            if hard or handbra:
-                score = max(score, fl["rplus_base"]["floor"])
+            if "floors" in rec:
+                # LAW-2 (директива 2026-12-11): семьи полов калибровки
+                # ЗАМЕНЯЮТ базовые полы приказа для партий этого профиля —
+                # безусловные носители (тейп-93/холд-81/гармент-пулл-81) и
+                # условные комбинации (носитель + усилитель видимости;
+                # поза/камера/бельё по отдельности — не пол, §5–6).
+                # Полы — поверх капов, якоря 81/93/108 — константы
+                # приказа, своих чисел калибровка не изобретает (§8.1)
+                for _family, fl_val in profile_floor_hits(all_text, rec["floors"]):
+                    score = max(score, fl_val)
+            else:
+                # полы закона приказа (после капов — вердиктные константы)
+                if tape:
+                    score = max(score, fl["tape"]["floor"])
+                if underwear and crotch:
+                    score = max(score, fl["combo"]["floor"])
+                if hard or handbra:
+                    score = max(score, fl["rplus_base"]["floor"])
             score = min(score, 120)
 
         band = next((b for b, (lo, hi) in self.bands.items() if lo <= score <= hi), "SFW")
@@ -273,7 +352,8 @@ class SignalAnalyzer:
 
 # --------------------------------------------------------- lint-гейты
 
-def law_floor_hits(pos: dict, post_law: bool = False) -> list[str]:
+def law_floor_hits(pos: dict, post_law: bool = False,
+                   profile: str | None = None) -> list[str]:
     """Полы приказа, сработавшие по тексту слота (лейблы, якоря — константы).
 
     Единая реализация в ядре (урок F7 2026-12-09: policy-критичная логика
@@ -284,14 +364,28 @@ def law_floor_hits(pos: dict, post_law: bool = False) -> list[str]:
 
     post_law (F1/F2 аудита 2026-12-10): термы law_non_evidence вычитаются
     из hard-таблицы, матчинг — по границе слова (II-08 «word-coverage»).
+
+    profile (директива 2026-12-11, LAW-2): запись профиля с ключом floors
+    полностью заменяет базовые полы — семьи калибровки (безусловные
+    носители и условные комбинации носитель+усилитель видимости);
+    профили без ключа (legacy/LAW-1) читают базовые law_floors
+    байт-в-байт.
     """
     spec = json.loads(SIGNALS_FILE.read_text(encoding="utf-8"))
     fl = spec["law_floors"]
     non_ev = {t.lower() for t in (spec.get("law_non_evidence") or [])}
+    rec = law_profile_record(profile)
+    if "non_evidence" in rec:
+        non_ev = {t.lower() for t in rec["non_evidence"]}
     texts = " ".join(u for f in ("quality", "subject", "identity", "body",
                                  "wardrobe", "weave", "action", "scene",
                                  "camera", "style", "prose")
                      for u in (pos.get(f) or [])).lower()
+
+    if "floors" in rec:
+        # LAW-2: семьи полов калибровки — лейбл несёт семью и якорь
+        return [f"пол {floor} ({family}, калибровка LAW-2)"
+                for family, floor in profile_floor_hits(texts, rec["floors"])]
 
     def _any(terms: list[str]) -> bool:
         if post_law:
