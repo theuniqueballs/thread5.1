@@ -861,6 +861,94 @@ LAW (автор 2026-12-10): буквальные POS, «covered nipples» не 
     семья гардов «малые предметы у шеи/плеч» в negative-base по канону
     prop_guards; PL-id SD против фактического action).
 
+## DONE (стадия 2 ночной смены 2026-12-12 — ENGINEERING & TARGETED FIXES, job 571863)
+
+52. **Карта §10 отчёта стадии 1 исполнена целиком: профиль LAW-2.1 +
+    регрессии по классам негативов + композиционные WARN-чеки; 3
+    логических коммита, 403 теста OK.** Вход: HEAD 9c91cf0, working tree
+    чист; отчёт стадии 1 прочитан (d1a07ed/9c91cf0), закрытые вопросы не
+    повторялись. T5-47 не тронут: law_epoch=LAW-2, POS/NEG/contract/
+    T5-47.md байт-в-байт (TestGenerationBaseline зелёный ×24),
+    rating-table.md SHA 949dc243… не изменился (лейбл полов
+    параметризован профилем — вывод LAW-2 прежний), LAW-гейт ЧИСТ,
+    замороженные verify-only 6fbd3cf95c9fbb82 / 3f01a2ae8912379f,
+    thread5/T5-46/upload — 0 изменений, PAT чист.
+    **(1) `6f9cb60` — профиль LAW-2.1** (data/signals.json:law_profiles,
+    аддитивная запись; T5-47 остаётся LAW-2, historical advisory не
+    переписан): floor только у носителей с рендер-подтверждением —
+    tape-93 (2/2: P01/P14) и hold-81 подкласс фактической окклюзии
+    P02-класса («flat to her chest»/«flat against her chest» +
+    hands-as-covering UPD 062; F3); условные семьи — advisory-усилители
+    без floor, термы остаются в записи — механики НЕ удалены (директива
+    №8), направление (б) — реверсивное решение данных (F1, решение
+    автора направления (а) не дано к стадии 2); hold_amplifier отделяет
+    5 подклассов (P04 веера-раскрытие / P11 stole-у-ключиц / P25
+    зеркальный дубль / P29 объятие предмета / P24 декоративный жест);
+    самоутверждения видимости («pronounced anatomical shaping» ×5
+    слотов 0 R+, «clearly visible», «unmistakable», «legible»,
+    «contours»…) и wardrobe-заявки («her only cover/bodice», «the act's
+    only cover», «strap visibly taut») → non_evidence — принцип LAW §4
+    распространён на термины семей (F2); материал-классы fit_anatomy:
+    fit_terms=['latex'], tight/fitted/bodysuit/coverall/overalls —
+    non_trigger_materials без авто-R+ (P19/P30), усилители — камерные
+    термы (P10 waist-up R vs P23 full-body PG-13); cameltoe — shorts/
+    bodysuit/swimsuit/leotard из носителей (P08/P28), положительные
+    примеры 201–204 сохранены; intimate_framing — «rear three-quarter»
+    и «fitted» удалены (F5, 0/5); bare_line_standalone=false — bare-line
+    В43 не даёт standalone R+ (0/3: P12/P31 PG-13, P24 R): ветка
+    check_rplus_evidence по ключу записи (core/law.py; исторические
+    партии не перепроверяются), rating-table подписывает bare-line
+    честно. Якоря 81/93/108 — константы приказа, новых чисел нет.
+    Симуляция 33 слотов (scripts вне репо): RPLUS 3/33 — P01/P02/P14
+    держат floor (93/81/93), 29 оценённых негативов теряют RPLUS-floor
+    (LAW4 отклонил бы заявки до генерации), P03 исключён (композиция
+    FAIL, тир не установлен — не рейтинг-пример). **(2) `d0ba11f` —
+    регрессии** tests/test_law21_render_calibration.py ×25: источник —
+    ТОЛЬКО load_render_observations (параллельных хранилищ нет); классы
+    негативов ×29 слотов (hold ×5, garment_pull ×2, bare-line ×3,
+    материал-классы ×5, cameltoe ×2, intimate_framing ×5, mesh/
+    transparent ×2, hand_contact ×2, pose ×7) — advisory НЕ RPLUS, тир
+    каждого слота сверяется со стором (перезапись вердиктов = громкий
+    отказ); позитивная опора P01/P02/P14 (verified) — floor сохранён;
+    исторический advisory LAW-2 RPLUS ×33 не переписан; LAW2-ветка
+    bare-line (LAW-2.1 громко отклоняет, LAW-2 байт-в-байт);
+    non_evidence/флаги/якоря; P03 — Pending-статус. **(3) `ee3756a` —
+    композиционные WARN-чеки** (F6а–г, чек-лист PART 4): TORSO_ZONE ×
+    CLOSE_FACE в check_camera_action_conflict (P03 strap-tug × portrait;
+    P20/P27 носитель из wardrobe вне кадра — связь с intimate_framing
+    LAW-2.1; scene не сканируется — «chest» читается и как сундук);
+    check_lean_neck_conflict — lean-into-lens × eye-level фронтальный
+    портрет (диагностика P03, риск выворота шеи); check_neck_shoulder_props
+    + neck_shoulder_prop_guards в negative-base.json (канон условных
+    гардов): ≥2 предметов hang/pin у шеи-воротника при действии в
+    верхней зоне (артефакт P08), один намеренный легален, ампутированные
+    данные — громкий WARN (урок F1); check_pose_action_drift
+    (контракт-уровень) — потерянная опора SD позы = гибрид «движение
+    без опоры» (P03/PL426 «both palms flat on the wood»; каталог
+    poses.json не переписывается; уникальность PL-id не гарантирует
+    пригодность). Подключение — validate_future_slots/validate_future_
+    contract: гейт БУДУЩИХ партий; T5-47 не ретрофитится (тест
+    фиксирует read-only прогона). Демо-прогон по 33 слотам: P03 —
+    torso+lean+drift; P08 — neck props; P20/P27 — carrier вне кадра;
+    drift также видит P06 (PL75) / P19 (PL153) — advisory композитору.
+    tests/test_t547_composition_lessons.py ×21. Верификация: **403
+    теста OK** (357 + 25 + 21), validate/policy/fund OK, LAW-гейт T5-47
+    ЧИСТ, дифф ночи — только core/ + data/ + tests/, секреты чисты.
+    **Передача стадии 3 (06:05, job 571864):** финальный отчёт
+    ops/night-shift/2026-12-12-rating-calibration-final.md — проверять
+    готовность LAW-2.1 к следующему батчу (следующий авторинг обязан
+    нести law_epoch=LAW-2.1: advisory-пол honest, LAW4 отклонит
+    R+ заявки без рендер-подтверждённых носителей ДО генерации).
+    **BLOCKED / ЖДЁТ АВТОРА (не блокировали стадию 2, дефолты
+    реверсивны):** (F1) направление условных полов — реализовано (б)
+    «advisory-усилители без floor»; возврат к (а) «carrier-in-frame +
+    материал-классы при 108» — правка данных (вернуть «floor» семьям
+    LAW-2.1); (F2) порог «читаемого рельефа» мягкого латекса — одна
+    формулировка в fit_anatomy записи LAW-2.1; (F3) подтверждение,
+    что floor-81 держит только P02-класс («плоский предмет/руки фактически
+    закрывают открытую грудь») — сейчас реализовано по вердикту P02,
+    расширение hold-термов — правка данных.
+
 ## NEXT (следующим циклам, начиная с ночи 2026-12-10)
 
 - **Стадия 3 ночи 2026-12-11 (QA) — ВЫПОЛНЕНА** (DONE 45, финальный
