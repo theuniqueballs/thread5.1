@@ -383,8 +383,12 @@ def law_floor_hits(pos: dict, post_law: bool = False,
                      for u in (pos.get(f) or [])).lower()
 
     if "floors" in rec:
-        # LAW-2: семьи полов калибровки — лейбл несёт семью и якорь
-        return [f"пол {floor} ({family}, калибровка LAW-2)"
+        # LAW-2/LAW-2.1: семьи полов калибровки — лейбл несёт семью, якорь
+        # и профиль атрибуции (стадия 2 ночи 2026-12-12: лейбл
+        # параметризован id профиля — артефакты LAW-2.1 не подписываются
+        # чужой калибровкой; вывод для LAW-2 байт-в-байт прежний, в т.ч.
+        # rating-table.md T5-47 против baseline ADDENDUM №5)
+        return [f"пол {floor} ({family}, калибровка {profile})"
                 for family, floor in profile_floor_hits(texts, rec["floors"])]
 
     def _any(terms: list[str]) -> bool:

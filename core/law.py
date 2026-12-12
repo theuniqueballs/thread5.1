@@ -119,12 +119,22 @@ def check_rplus_evidence(slots: list[dict], post_law: bool = False,
     «handbra/hard» живёт в legacy/LAW-1-лейблах — под LAW-2 не
     срабатывает (лейблы калибровки), полы от non-evidence невозможны
     по построению (термы вычтены до матчинга).
+
+    bare-line В43 (стадия 2 ночи 2026-12-12, F4 аудита
+    2026-12-12-rating-render-audit): под профилем с
+    bare_line_standalone=false (LAW-2.1) bare-line перестаёт
+    засчитываться как ЕДИНСТВЕННЫЙ механизм R+ — рендер T5-47 не
+    подтвердил носитель ни разу (0/3: P12/P31 PG-13, P24 R); слот
+    обязан нести другой подтверждённый носитель. Профили без ключа
+    (legacy/LAW-1/LAW-2) — прежнее поведение байт-в-байт (T5-30
+    rating_implied, исторические партии не перепроверяются).
     """
     problems: list[str] = []
     non_ev = non_evidence_terms()
     rec = q.law_profile_record(profile)
     if "non_evidence" in rec:
         non_ev = [t.lower() for t in rec["non_evidence"]]
+    bare_line_standalone = rec.get("bare_line_standalone", True)
     for s in slots:
         if s.get("claim") != "R+":
             continue
@@ -135,13 +145,21 @@ def check_rplus_evidence(slots: list[dict], post_law: bool = False,
             + (s["pos"].get("action") or [])).lower()
         # bare-line со стрэпами — легальный R+ носитель В43 (T5-30
         # rating_implied: «R+ = транзиентный холд объекта руками или
-        # bare-line со стрэпами»)
+        # bare-line со стрэпами»); под профилем с
+        # bare_line_standalone=false — не floor-механизм (F4, T5-47 0/3)
         bare_line = bool(re.search(
             r"straps covering the chest's bare line", blob))
-        if not floors and not bare_line:
-            problems.append(
-                f"{s['id']} rplusEvidence: R+ без сработавшего пола приказа и "
-                "без bare-line В43 — механизм не опознан")
+        if not floors and not (bare_line and bare_line_standalone):
+            if bare_line and not bare_line_standalone:
+                problems.append(
+                    f"{s['id']} rplusEvidence: bare-line В43 — единственный "
+                    f"механизм, а под профилем {profile} bare-line не даёт "
+                    "standalone R+ floor (T5-47: 0/3 — P12/P31 PG-13, P24 R); "
+                    "слот обязан нести другой подтверждённый носитель")
+            else:
+                problems.append(
+                    f"{s['id']} rplusEvidence: R+ без сработавшего пола приказа и "
+                    "без bare-line В43 — механизм не опознан")
         # закон: covered/clothed nipples — НЕ доказательство; по границе
         # слова (F2-класс: substring «covered nipples» ⊂ «uncovered nipples»)
         if floors and all("handbra/hard" in f for f in floors):
@@ -340,7 +358,18 @@ def rating_table(contract: dict, post_law: bool = False,
     авторинга; legacy/LAW-1 таблицы исторически его сохраняют)."""
     bid = contract.get("batch_id", "?")
     slots = contract["slots"]
-    law2 = "floors" in q.law_profile_record(profile)
+    rec = q.law_profile_record(profile)
+    law2 = "floors" in rec
+    bare_line_standalone = rec.get("bare_line_standalone", True)
+    # F4 (стадия 2 ночи 2026-12-12): под профилем с
+    # bare_line_standalone=false bare-line остаётся видимым
+    # доказательством, но подписывается честно — standalone R+ носитель
+    # под таким профилем не даёт (рендер T5-47 0/3); вывод LAW-2
+    # байт-в-байт прежний
+    bare_line_ev = ("bare-line со стрэпами, ничего под ним (носитель В43; "
+                    "standalone R+ не даёт: T5-47 0/3)"
+                    if not bare_line_standalone else
+                    "bare-line со стрэпами, ничего под ним (носитель В43)")
     lines = [
         f"# {bid} — РЕЙТИНГОВАЯ ТАБЛИЦА ({len(slots)} {_rows_word(len(slots))}, ADDENDUM 02)",
         "",
@@ -370,7 +399,7 @@ def rating_table(contract: dict, post_law: bool = False,
             if floors:
                 ev = "; ".join(floors)
             elif "straps covering the chest's bare line" in blob:
-                ev = "bare-line со стрэпами, ничего под ним (носитель В43)"
+                ev = bare_line_ev
             elif s["claim"] == "R":
                 ev = _r_slot_evidence(blob)
             else:
