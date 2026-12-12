@@ -20,13 +20,24 @@
   "forge_registry_v2": "bot-forge/specs/forge-bridge.json",
   "so_shelf_v2": {
     "path": "special/",
-    "status": "рабочая SO-полка V2 (AUTHOR DECISIONS 2026-12-09 §6): мигрирована байт-в-байт из thread5/special (25 заказов SO-01..SO-25, 13 квитанций гейтов, 14 вердиктов, шаблон _SO-TEMPLATE); снимок V1 — замороженная история; новые заказы (SO-26+) и синки живут здесь; отчёт соответствия — reports/SO-SHELF-MIGRATION-2026-12-09.md; прилавок читает полку через tools/run_ui.sh (симлинк .runtime-ui/special → special/)",
-    "orders": 25,
-    "next_free_t5_number": "SO-26"
+    "status": "рабочая SO-полка V2 (AUTHOR DECISIONS 2026-12-09 §6): мигрирована байт-в-байт из thread5/special; 2026-12-13 — директива автора ANA SO-25 REISSUE + DOE SO-26 DELIVERY: SO-25 переиздан (активное = FORGE SO-18 «СЕМЬ МИНУТ» B-10 Ana; прежняя версия «ЗАПИСКА ПОД ЖУРНАЛОМ»/FORGE SO-17 — special/archive/ byte-for-byte), SO-26 добавлен (FORGE SO-19 «ДЕВОЧКА У ОКНА» B-11 Doe); JSON-квитанции машины — special/gate-receipts/; снимок V1 — замороженная история; прилавок читает полку через tools/run_ui.sh (симлинк .runtime-ui/special → special/)",
+    "orders": 26,
+    "next_free_t5_number": "SO-27"
   },
-  "counter_batches": ["T5-42-beta", "T5-43", "T5-44", "T5-45", "T5-46", "T5-47", "T5-48"],
+  "counter_batches": [
+    "T5-42-beta",
+    "T5-43",
+    "T5-44",
+    "T5-45",
+    "T5-46",
+    "T5-47",
+    "T5-48"
+  ],
   "counter_batches_note": "Партии прилавка (V2-мост). T5-45 ДОСТАВЛЕН решением автора 2026-12-09 (AUTHOR DECISIONS §5.1: «доставить на сайт и сделать батч доступным для просмотра до вечера»; квитанция после дневного дедупа: PASS 0F/3W, sha 341a2be590a7bc19; рендер-проход НЕ запущен — автор рендерит сам и выбирает отдельные слоты, §5.2; WARN P03/P17/P25 сохранены осознанно, §5.3). T5-46 и T5-47 ДОСТАВЛЕНЫ решением автора 2026-12-12 (указание сессии: «надо тред 5.1 последний» — до этого обе партии ожиданно не были на прилавке: ready ≠ delivered, решение о доставке за автором; T5-46 ready for author review, sha 9dc47d6eb53df2c2; T5-47 READY FOR AUTHOR GENERATION, калибровка LAW-2, sha f7b851bc157a4a8d; рендер-проходы не начаты — вердикты за автором). T5-48 ДОСТАВЛЕН решением автора 2026-12-12 (указание сессии: «запусти версию UI, в которой будет T5-48, чтобы я приступил к рендерам» — доставка под рендер-проход автора; ADDENDUM №6 PART 4–7: MAIN-тема AGENTS, law_epoch=LAW-2.1 — первый батч нового профиля, READY FOR AUTHOR GENERATION, sha c03716206fa1f6af, сборка PASS 0F/42W SOFT; рендер-проход не начат — фактические тиры неизвестны до вердиктов автора). Редактирование списка — правка этого маркера (единая правда для tools/run_ui.sh и регресс-тестов).",
-  "frozen_batches": ["T5-42-beta", "T5-43"],
+  "frozen_batches": [
+    "T5-42-beta",
+    "T5-43"
+  ],
   "recovery_doc": "ops/RECOVERY.md",
   "born": "2026-12-09"
 }

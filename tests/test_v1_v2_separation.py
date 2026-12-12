@@ -106,21 +106,52 @@ class TestLauncherNoV1Fallback(unittest.TestCase):
 
 
 class TestForgeRegistryV2(unittest.TestCase):
-    """Реестр FORGE-ростера: живая правда в V2-зоне, снимок — история."""
+    """Реестр FORGE-ростера: живая правда в V2-зоне, снимок — история.
 
-    def test_v2_registry_exists_and_synced_with_snapshot(self):
+    До 2026-12-13 данные синка V2 обязаны были совпадать со снимком (новых
+    синков после миграции не было). Директива автора 2026-12-13 (ANA SO-25
+    REISSUE + DOE SO-26 DELIVERY) — первый легитимный раскол данных:
+    переиздание SO-25 (активная связь → FORGE SO-18) и новый синк SO-26
+    (FORGE SO-19). Инварианты нового состояния: снимок — подмножество
+    (строки SO-13..SO-24 неизменны), изменённые/новые строки правильны,
+    дублей активных маппингов нет."""
+
+    def test_v2_registry_supersedes_snapshot_legibly(self):
         self.assertTrue(V2_REGISTRY.exists())
         self.assertTrue(SNAP_REGISTRY.exists())
         v2 = json.loads(V2_REGISTRY.read_text(encoding="utf-8"))
         snap = json.loads(SNAP_REGISTRY.read_text(encoding="utf-8"))
-        # ДАННЫЕ реестра (соответствие заказов) обязаны совпадать со снимком;
-        # документационные поля (usage_policy/notes) живут и эволюционируют
-        # только в V2 (AUTHOR DECISIONS 2026-12-09 §6: usage_policy указывает
-        # на рабочую SO-полку V2 special/ — снимок заморожен как история).
-        self.assertEqual(v2["sync"], snap["sync"],
-                         "данные синка V2-реестра обязаны совпадать со снимком")
-        self.assertEqual(v2["not_synced"], snap["not_synced"])
         self.assertEqual(v2["version"], snap["version"])
+        # неизменные строки снимка сохранены в V2 дословно
+        v2_by_t5 = {r["t5"]: r for r in v2["sync"]}
+        for row in snap["sync"]:
+            if row["t5"] in ("SO-25",):
+                continue  # переиздан директивой 2026-12-13 (см. ниже)
+            self.assertEqual(v2_by_t5.get(row["t5"]), row,
+                             f"строка {row['t5']} изменилась без директивы")
+        self.assertEqual(v2["not_synced"], snap["not_synced"])
+
+    def test_reissue_so25_and_new_so26_directive(self):
+        """Директива 2026-12-13: SO-25 → FORGE SO-18; +SO-26 → FORGE SO-19."""
+        v2 = json.loads(V2_REGISTRY.read_text(encoding="utf-8"))
+        v2_by_t5 = {r["t5"]: r for r in v2["sync"]}
+        self.assertEqual(v2_by_t5["SO-25"]["forge"], "SO-18")
+        self.assertEqual(v2_by_t5["SO-25"]["bot"], "B-10-ana")
+        self.assertIn("СЕМЬ МИНУТ", v2_by_t5["SO-25"]["order"])
+        self.assertIn("ПЕРЕИЗДАНИЕ", v2_by_t5["SO-25"]["note"])
+        self.assertEqual(v2_by_t5["SO-26"]["forge"], "SO-19")
+        self.assertEqual(v2_by_t5["SO-26"]["bot"], "B-11-doe")
+        self.assertIn("ДЕВОЧКА У ОКНА", v2_by_t5["SO-26"]["order"])
+        # историческая связь SO-25 → FORGE SO-17 сохранена в notes
+        notes = " ".join(v2["notes"])
+        self.assertIn("FORGE SO-17", notes)
+        self.assertIn("special/archive/", notes)
+        # нет дублей активных маппингов
+        t5s = [r["t5"] for r in v2["sync"]]
+        forgs = [r["forge"] for r in v2["sync"]]
+        self.assertEqual(len(t5s), len(set(t5s)), "дубли T5-номеров")
+        self.assertEqual(len(forgs), len(set(forgs)),
+                         "дублирующие активные FORGE-маппинги")
 
     def test_registry_content_sane(self):
         v2 = json.loads(V2_REGISTRY.read_text(encoding="utf-8"))
@@ -135,6 +166,16 @@ class TestForgeRegistryV2(unittest.TestCase):
             self.assertTrue(bot_dir.exists() or bot_arc.exists(),
                             f"реестр ссылается на несуществующего бота "
                             f"{row['bot']}")
+        # каждый FORGE-заказ существует: в кузнице ИЛИ в архиве снимка
+        # (B-02 Rook архивирован решением автора — его SO-09 живёт в
+        # thread5/bot-forge/_archive, номер не занят и не реюзается)
+        archive = ROOT / "thread5" / "bot-forge" / "_archive"
+        for row in v2["sync"]:
+            so = (ROOT / "bot-forge" / "bots" / row["bot"] / "special"
+                  / f"{row['forge']}.md")
+            so_arc = archive / row["bot"] / "special" / f"{row['forge']}.md"
+            self.assertTrue(so.exists() or so_arc.exists(),
+                            f"{row['t5']} → {row['forge']}: заказа нет")
 
 
 class TestRecoveryDoc(unittest.TestCase):

@@ -1,10 +1,15 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """Квитанция-проверки SO-19 (B-11 Doe, титульник) — AUTHOR DECISIONS
-2026-12-09 §8. Запуск: python3 bot-forge/tools/so19_receipt.py (из корня
-репо thread5.1). Честные числа: токены cl100k (js-tiktoken), опенер, имя,
-канон-диф против L02 v1 BOT-DOC VERBATIM, закон очков, кафе-лок, физика
-слёз, PG-регистр, свободность ID, два стакана."""
+2026-12-09 §8, обновление 2026-12-13 (директива DOE SO-26 DELIVERY:
+NEG-2 + синк T5 SO-26). Запуск: python3 bot-forge/tools/so19_receipt.py
+(из корня репо thread5.1). Честные числа: токены cl100k (js-tiktoken),
+опенер, имя, канон-диф против L02 v1 BOT-DOC VERBATIM, закон очков,
+кафе-лок, физика слёз, PG-регистр, свободность ID, два стакана,
+семантика NEG-2 (ядро-15 / без «no X» / без необоснованных
+авто-юнитов / оправданные локальные гарды). ВНИМАНИЕ: кастомная
+квитанция — НЕ замена полной машине T5-гейтов (полная квитанция —
+special/SO-26.gate-report.md)."""
 import json, re, subprocess, sys
 from pathlib import Path
 
@@ -91,13 +96,15 @@ l02 = " ".join(l02_run.split())
 checks.append((f"канон-диф: Canon-блок SO-19 == L02 v1 BOT-DOC VERBATIM "
                f"({len(l02.split(','))} юнитов, 0 изменений)", c19 == l02))
 
-# 5. закон очков (урок SO-12): POS-токен у лица + NEG-щит
+# 5. закон очков (урок SO-12): POS-токен у лица — рендер-проверенная
+#    защита; в NEG — НИ ОДНОГО glasses-токена (В55: канон-токен glasses
+#    в NEG глушит очки рендером — гард-форма «glasses removed» уже
+#    теряла очки SO-20; у Doe очки пропадали — урок SO-12)
 glasses_ok = "round glasses worn at the face" in pos_flat
-glasses_neg = all(w in neg_flat for w in
-                  ["no glasses", "glasses taken off", "glasses in hand"])
-checks.append(("закон очков: round glasses worn at the face в POS + "
-               "no glasses/taken off/in hand в NEG",
-               glasses_ok and glasses_neg))
+glasses_neg_clean = not re.search(r"\bglasses", neg_flat)
+checks.append(("закон очков: round glasses worn at the face в POS + НИ ОДНОГО "
+               "glasses-токена в NEG (В55, уроки SO-12/SO-20)",
+               glasses_ok and glasses_neg_clean))
 
 # 6. кафе-лок: столик у окна + два стакана + телефон + снег/гирлянды
 cafe_pos = all(w in pos_flat for w in
@@ -139,7 +146,64 @@ two_glasses = ("one half-finished tea" in pos_flat
 checks.append(("два стакана (D-14): half-finished + full glass nobody drinks",
                two_glasses))
 
-print("=== SO-19 «ДЕВОЧКА У ОКНА» — КВИТАНЦИЯ-ПРОВЕРКИ (2026-12-09) ===")
+# 11. NEG-2 (директива 2026-12-12): компактное ядро-15 присутствует
+NEG2_CORE = [
+    "young girl", "immature body", "oversized head", "loli", "shota",
+    "signature", "watermark", "artist name", "logo", "1boy",
+    "3d face", "realistic facial structure", "bad anatomy",
+    "extra fingers", "bad hands",
+]
+neg_units = [u.strip().lower() for u in neg_flat.split(",") if u.strip()]
+missing_core = [u for u in NEG2_CORE if u not in neg_units]
+checks.append((f"NEG-2: компактное ядро-15 в NEG ({missing_core} отсутствуют)",
+               not missing_core))
+
+# 12. NEG-2: форма «no X» запрещена (линтер 8.2.1/neg-no-class)
+no_x = [u for u in neg_units
+        if re.match(r"^(no|missing|without|not)\s+", u)]
+checks.append((f"NEG-2: юнитов «no X» в NEG = 0 ({no_x})", not no_x))
+
+# 13. NEG-2: автоматические юниты старой базы-43 без локального
+#     обоснования — изъяты
+UNJUSTIFIED = [
+    "photorealistic", "whistle", "keychain", "keyring", "charm",
+    "flat colors", "muddy colors", "dull", "pastel colors",
+    "muted colors", "gray palette", "pale colors", "desaturated",
+    "overexposed", "underexposed",
+]
+leftover = [u for u in UNJUSTIFIED if u in neg_units]
+checks.append((f"NEG-2: необоснованные авто-юниты старой базы-43 изъяты "
+               f"({leftover})", not leftover))
+
+# 14. NEG-2: оправданные локальные гарды на месте (PG-границы,
+#     слёзы-физика, телефон/текст, кафе-лок, канон-локи без
+#     канон-токенов; очки/рога/серьга — ТОЛЬКО POS-токенами, В55)
+JUSTIFIED = [
+    "lingerie", "cleavage", "exposed navel", "areola", "nipples",  # PG
+    "rivers of tears", "dramatic crying", "sobbing", "makeup running",
+    "phone in hand", "phone screen lit", "readable text", "signage",
+    "menu", "neon signs",                                  # телефон/текст
+    "summer", "green trees", "rain", "daylight interior",
+    "large open space", "bedroom", "corridor",           # кафе-лок
+    "extra person", "crowd", "crowd in frame",           # без лишних людей
+    "black hair", "pink hair", "dark skin", "tan",
+    "contact lenses",                                    # канон-локи (без токенов канона)
+    "candle", "lamp", "washed-out", "faded colors", "low contrast",
+    "white haze", "milky fog", "soft focus", "hazy",
+    "yellow skin", "sallow skin",                       # свет/контраст/жёлть
+]
+miss_j = [u for u in JUSTIFIED if u not in neg_units]
+checks.append((f"NEG-2: оправданные локальные гарды в NEG ({miss_j} отсутствуют)",
+               not miss_j))
+
+# 15. В55: канон-токены Doe в NEG — 0 (очки/рога/серьга/glowing/golden)
+V55_BANNED = ["glasses", "antler", "horns", "branched", "backward",
+              "earring", "glowing", "golden"]
+v55_hits = [w for w in V55_BANNED if re.search(r"\b" + w, neg_flat)]
+checks.append((f"В55: канон-токены Doe в NEG = 0 ({v55_hits}) — защита "
+               "живёт POS-канон-раном VERBATIM", not v55_hits))
+
+print("=== SO-19 «ДЕВОЧКА У ОКНА» — КВИТАНЦИЯ-ПРОВЕРКИ (обновление 2026-12-13: NEG-2 + синк T5 SO-26) ===")
 print(f"POS: {tok['POS']} tok cl100k · NEG: {tok['NEG']} tok cl100k")
 fails = 0
 for name, ok in checks:

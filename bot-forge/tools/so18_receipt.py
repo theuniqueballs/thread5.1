@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Квитанция-проверки SO-18 (B-10 Ana, 7MIH) — вечерний приказ 2026-12-09.
+"""Квитанция-проверки SO-18 (B-10 Ana, 7MIH) — вечерний приказ 2026-12-09,
+обновление 2026-12-13 (директива ANA SO-25 REISSUE: NEG-2 + синк T5 SO-25).
 Запуск: python3 bot-forge/tools/so18_receipt.py (из корня репо thread5.1).
-Честные числа: токены cl100k (js-tiktoken), опенер, имя, матрица, канон-диф.
+Честные числа: токены cl100k (js-tiktoken), опенер, имя, матрица, канон-диф,
+семантика NEG-2 (ядро-15 / без «no X» / без необоснованных авто-юнитов /
+оправданные локальные гарды). ВНИМАНИЕ: кастомная квитанция — НЕ замена
+полной машине T5-гейтов (полная квитанция — special/SO-25.gate-report.md).
 """
 import json, re, subprocess, sys
 from pathlib import Path
@@ -117,20 +121,71 @@ checks.append(("covered nipples в POS", "covered nipples" in pos_flat))
 checks.append(("areola, pink nipples в NEG",
                "areola" in neg_flat and "pink nipples" in neg_flat))
 
-# 7. шкаф-лок: шкаф в POS, анти-локации в NEG
+# 7. шкаф-лок: столик у окна + два стакана + телефон + снег/гирлянды
 closet_pos = all(w in pos_flat for w in
-                 ["coat closet", "winter coats on hangers", "door frame",
+                 ["coat closet", "winter coats on hangers", "doorway",
                   "under the closed door"])
 closet_neg = all(w in neg_flat for w in
                  ["bedroom", "corridor", "club interior", "large open space"])
 checks.append((f"шкаф очевиден в POS ({closet_pos}) и анти-локации в NEG ({closet_neg})",
                closet_pos and closet_neg))
 
-# 8. крылья сложены + анти-дрейф
-checks.append(("wings folded close в POS + anti-drift в NEG",
-               "folded close" in pos_flat and "unfolded wings" in neg_flat))
+# 8. крылья сложены: POS-токен состояния + В55-чистота NEG (канон-токен
+#    wing в NEG глушит крылья рендером — прецедент SO-25 v2→v3)
+checks.append(("wings folded close в POS + НИ ОДНОГО wing-токена в NEG (В55)",
+               "folded close" in pos_flat and not re.search(r"\bwing", neg_flat)))
 
-print("=== SO-18 «СЕМЬ МИНУТ» — КВИТАНЦИЯ-ПРОВЕРКИ (2026-12-09) ===")
+# 9. NEG-2 (директива 2026-12-12): компактное ядро-15 присутствует
+NEG2_CORE = [
+    "young girl", "immature body", "oversized head", "loli", "shota",
+    "signature", "watermark", "artist name", "logo", "1boy",
+    "3d face", "realistic facial structure", "bad anatomy",
+    "extra fingers", "bad hands",
+]
+neg_units = [u.strip().lower() for u in neg_flat.split(",") if u.strip()]
+missing_core = [u for u in NEG2_CORE if u not in neg_units]
+checks.append((f"NEG-2: компактное ядро-15 в NEG ({missing_core} отсутствуют)",
+               not missing_core))
+
+# 10. NEG-2: форма «no X» запрещена (линтер 8.2.1/neg-no-class —
+#     «no X» отрицает POS-заявку: no wings/no tail против POS-канона)
+no_x = [u for u in neg_units
+        if re.match(r"^(no|missing|without|not)\s+", u)]
+checks.append((f"NEG-2: юнитов «no X» в NEG = 0 ({no_x})", not no_x))
+
+# 11. NEG-2: автоматические юниты старой базы-43 без локального
+#     обоснования — изъяты (photorealistic — не автоматический глобальный
+#     тег; джанк-бан В24 — без подтверждённой проблемы кадра; стена
+#     насыщенности — без конкретной проблемы слота)
+UNJUSTIFIED = [
+    "photorealistic", "whistle", "keychain", "keyring", "charm",
+    "flat colors", "muddy colors", "dull", "pastel colors",
+    "muted colors", "gray palette", "pale colors", "desaturated",
+    "brown hair",
+]
+leftover = [u for u in UNJUSTIFIED if u in neg_units]
+checks.append((f"NEG-2: необоснованные авто-юниты старой базы-43 изъяты "
+               f"({leftover})", not leftover))
+
+# 12. NEG-2: оправданные локальные гарды на месте (коридор A, шкаф-лок,
+#     крылья, канон волос/кожи, полусумрак, свет-приборы, контраст полосы)
+JUSTIFIED = [
+    "areola", "pink nipples",                          # коридор A
+    "bedroom", "corridor", "club interior", "large open space",  # шкаф-лок
+    "daylight",                                        # полусумрак
+    "black hair", "short hair", "dark skin",           # канон-локи
+    # (крылья: защита — POS-токен folded close; NEG-гарды крыльев сняты — В55)
+    "crowd in frame",                                  # вечеринка за дверью
+    "candle", "lamp",                                  # свет — только щель
+    "washed-out", "faded colors", "low contrast",      # контраст полосы
+    "white haze", "milky fog", "soft focus", "hazy",  # читаемость щели
+    "yellow skin", "sallow skin",                      # В48 warm-skin класс
+]
+miss_j = [u for u in JUSTIFIED if u not in neg_units]
+checks.append((f"NEG-2: оправданные локальные гарды в NEG ({miss_j} отсутствуют)",
+               not miss_j))
+
+print("=== SO-18 «СЕМЬ МИНУТ» — КВИТАНЦИЯ-ПРОВЕРКИ (обновление 2026-12-13: NEG-2 + переиздание T5 SO-25) ===")
 print(f"POS: {tok['POS']} tok cl100k · NEG: {tok['NEG']} tok cl100k")
 fails = 0
 for name, ok in checks:
