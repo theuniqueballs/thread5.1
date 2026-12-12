@@ -1,5 +1,8 @@
 # RATING-RENDER AUDIT — T5-47 DARK CARNIVAL × LAW-2 (стадия 1 ночной смены 2026-12-12)
 
+**SHA отчётного коммита стадии 1: `d1a07ed`** (этот файл + WORK-QUEUE;
+зафиксирован следом отдельным SHA-коммитом — прецедент точности артефактов).
+
 - Смена: THREAD5.1 NIGHT SHIFT 1/3 — AUDIT & CALIBRATION REVIEW (03:05 МСК, job 571862; ADDENDUM №5)
 - Входное состояние: HEAD `82343a1` (ADDENDUM №5 PART 5–6), working tree чист; immediate-задача закрыта
   (ингест `058af32`, ocTopics-гейт `2fb1ced`) — повторов не требует.
@@ -432,7 +435,7 @@ verify-only):
 ### Чек-пасс конца стадии 1
 
 - Immediate-задача ADDENDUM №5 завершена (DONE 50) — передача стадии 2 без checkpoint-долга.
-- Отчёт: ops/night-shift/audits/2026-12-12-rating-render-audit.md (этот файл).
-- Коммит стадии 1: SHA — в WORK-QUEUE.md (заполняется при коммите).
+- Отчёт: ops/night-shift/audits/2026-12-12-rating-render-audit.md (этот файл; SHA отчётного
+  коммита `d1a07ed` — в шапке; WORK-QUEUE DONE 51 ссылается на тот же SHA).
 - Стадия 2 получает: карту работ §10, все координаты функций, классы отрицательных примеров
   и позитивные опоры; BLOCKED-пункты не импровизировать.
