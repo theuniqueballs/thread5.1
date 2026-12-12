@@ -1,0 +1,10 @@
+{
+  "batch": "T5-48",
+  "date": "2026-12-12",
+  "fail": 0,
+  "warn": 42,
+  "sha256": "c03716206fa1f6af",
+  "verdict": "PASS",
+  "authoring_status": "DRAFT — READY FOR AUTHOR GENERATION: тройка OC — существующая утверждённая тройка T5-47 (Zia/Mab/Qwen, вердикты автора); OC-темы PART 3 самостоятельны (oc_topics CONFIRMED); рендер-проход не начат, фактический тир неизвестен до вердикта автора; статус партии — ready for author generation, НЕ delivered",
+  "law_profile": "LAW-2.1"
+}
