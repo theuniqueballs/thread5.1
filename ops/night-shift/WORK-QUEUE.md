@@ -805,6 +805,60 @@ LAW (автор 2026-12-10): буквальные POS, «covered nipples» не 
     поднимался — ADDENDUM №5 UI-работу прямо не требует, запуск —
     по отдельному указанию автора.
 
+## DONE (стадия 1 ночной смены 2026-12-12 — AUDIT & CALIBRATION REVIEW, job 571862)
+
+51. **Rating-render аудит: LAW-2 сверен с фактическими рендер-вердиктами
+    T5-47 (33/33); 9 находок; карта стадии 2 готова.** Отчёт:
+    ops/night-shift/audits/2026-12-12-rating-render-audit.md (коммит
+    стадии 1 — SHA в строке ниже; вход: HEAD 82343a1, 357 тестов OK,
+    LAW-гейт T5-47 ЧИСТ, замороженные байт-в-байт 6fbd3cf95c9fbb82 /
+    3f01a2ae8912379f, PAT чист). Заголовок доказательной базы (машинный
+    пересчёт floors-семей signals.json × POS × render_observations):
+    advisory RPLUS ×33 → R+ ×3 (9%); балл 108 (условные семьи) —
+    22 слота, R+ ×0 (PG-13 ×16, R ×6); балл 93 (тейп) — 2/2 R+ (100%);
+    балл 81 — 1/9. Находки: F1 условные семьи (якорь 108) не подтверждены
+    ни одним рендером — advisory завышает на 1–2 тира; F2 текстовые
+    самоутверждения видимости («pronounced anatomical shaping» ×5 слотов
+    0 R+, «clearly visible»…) стоят в триггерах семей — структурное
+    противоречие принципу LAW §4 внутри профиля; материал-класс не
+    различается (латекс vs tight vs bodysuit — одна fit-группа: P30
+    рабочий комбинезон получил 108); F3 HOLD-81 безусловный пол от одной
+    фразы смешивает 5 подклассов (P02 маска-окклюзия R+ vs P04 веера /
+    P11 stole-у-ключиц / P25 зеркальный дубль / P29 шар-«bodice» —
+    PG-13; «her only cover/bodice» — wardrobe-заявка, читается как
+    механика); F4 bare-line В43 — механизм-сирота: в LAW2-evidence
+    (core/law.py:139 hardcoded регекс) и словаре rplus_soft есть, в
+    семьях полов нет; standalone R+ 0/3 (P12/P31 PG-13, P24 R); F5
+    intimate_framing 0/5 — floor без «carrier в кадре» (P20: портрет
+    head-and-shoulders × bodysuit-терм вне кадра; правило уже открыто
+    ab.pair_check «face-filling против грудных A», урок P03 T5-42); F6
+    композиционные чеки прогнаны по факту — P03/P08/P20 все чисто:
+    chest-зона вне LEG_ZONE, PL426 «palms flat… lips at top frame edge»
+    против заменённого strap-tug-действия (гибрид не сверяется),
+    «ear-protectors hung at the neck strap»/«tin duck pinned at collar»
+    (артефакт P08) вне prop_guards; единая цепочка PART 4
+    POSE→ACTION→CARRIER→CAMERA→FRAME→FOCAL не существует; F7
+    garment_pull 0/2 оцениваемых (P03 исключён — композиция провалена);
+    F8 cameltoe/pose-семьи — совокупность F1/F2, механики НЕ удалять
+    (R-слоты P09/P13/P16/P22 подтверждают подачу); F9 сверка модулей:
+    полы единственной реализацией (profile_floor_hits), lab-схема
+    консистентна, render_observations ничем не читаются обратно (ожидаемо,
+    петля T4 — отдельная задача); вербальная калибровка (12 R+ + 18
+    условных-R+ сценариев) систематически щедрее изображения
+    (подтверждено 3). Блокировано/ждёт автора (не блокирует стадию 2,
+    у стадии 2 безопасный дефолт — направление (б)): направление
+    условных полов (а: условие carrier-in-frame + материал-классы при
+    сохранении 108 / б: условные семьи — advisory-усилители без floor),
+    порог «читаемого рельефа» мягкого латекса, подтверждение floor-81
+    только за P02-классом. Карта стадии 2 (§10 отчёта): профиль LAW-2.1
+    аддитивной записью signals.json (T5-47 остаётся LAW-2,
+    historical advisory не переписывается), регтест на каждый класс
+    отрицательных примеров (27 unconfirmed + P03 FAIL + 3 verified —
+    из load_render_observations, не из новых хранилищ), composition
+    WARN-чеки (TORSO_ZONE × CLOSE_FACE; lean-into-lens × eye-level;
+    семья гардов «малые предметы у шеи/плеч» в negative-base по канону
+    prop_guards; PL-id SD против фактического action).
+
 ## NEXT (следующим циклам, начиная с ночи 2026-12-10)
 
 - **Стадия 3 ночи 2026-12-11 (QA) — ВЫПОЛНЕНА** (DONE 45, финальный
@@ -888,16 +942,18 @@ LAW (автор 2026-12-10): буквальные POS, «covered nipples» не 
   учтён).
 - **План ночи 2026-12-12 (ПЕРЕСОБРАН под ADDENDUM №5, канон —
   ops/maintenance-prompt.md, job_id 571862/571863/571864)**: CRON 1
-  (03:05) — AUDIT & CALIBRATION REVIEW: семьи R+ против фактических
-  рендер-вердиктов T5-47 (22 PG-13 из 33 заявок R+ —
-  HOLD/GARMENT_PULL/bare-line/комбинезон≠латекс/cameltoe/
-  intimate_framing/pose-семьи по слотам из render_observations),
-  PENDING-AUTHOR и PART 4 композиционные кандидаты; отчёт
-  ops/night-shift/audits/2026-12-12-rating-render-audit.md. CRON 2
-  (04:05) — ENGINEERING & TARGETED FIXES: минимальные правки семей +
-  аддитивный профиль LAW-2.1 для БУДУЩИХ партий (T5-47 остаётся LAW-2,
-  generation inputs неприкосновенны), регрессионный тест на каждый
-  класс отрицательных примеров. CRON 3 (06:05) — QA & HANDOFF: полный
+  (03:05) — ВЫПОЛНЕН (DONE 51, отчёт
+  ops/night-shift/audits/2026-12-12-rating-render-audit.md: 9 находок
+  F1–F9, сводная статистика advisory×вердикт, карта стадии 2 §10;
+  закрытые вопросы не повторять). CRON 2 (04:05) — ENGINEERING &
+  TARGETED FIXES: по §10 отчёта — профиль LAW-2.1 аддитивной записью
+  law_profiles (fix-пункты F2/F3/F4/F5/F7 + направление условных полов:
+  дефолт (б), решение автора реверсивно), регрессионный тест на каждый
+  класс отрицательных примеров (источник — load_render_observations,
+  27 unconfirmed + P03 FAIL + 3 verified), composition WARN-чеки
+  (F6а–г); T5-47 остаётся LAW-2, generation inputs неприкосновенны,
+  historical advisory не переписывается; BLOCKED-пункты отчёта не
+  импровизировать. CRON 3 (06:05) — QA & HANDOFF: полный
   прогон, 33 render observations / P03 Pending, baseline
   ops/t5-47-generation-baseline.json байт-в-байт, замороженные
   verify-only, финальный отчёт
