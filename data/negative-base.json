@@ -447,5 +447,42 @@
         "pos_hint": "составная форма в каждом юните с токеном: «drawing the shell-comb through the kelp»"
       }
     }
+  },
+  "neck_shoulder_prop_guards": {
+    "born": "2026-12-12, post-flight T5-47 (артефакт P08: рендер добавил неожиданный предмет, повисший в районе шеи, при двух малых предметах в POS в шейно-плечевой зоне и действии cheek-to-stock; вердикт автора: АРТЕФАКТ рендера, не рейтинговая механика)",
+    "law": "Условные гарды малых предметов в шейно-плечевой зоне — НЕ глобальный запрет: предмет у шеи легален, когда слот заявляет его носителем с явной посадкой (один намеренный предмет — P20 «steel ring at her throat», composition OK). Линт core.prompt.check_neck_shoulder_props помечает будущую партию: ≥2 POS-юнита с паттернами hang/pin у шеи-воротника при действии в верхней зоне — риск неожиданного висящего предмета; NEG-гарды активирует композитор слота (канон prop_guards/scene_light_guards). Чек-лист PART 4 директивы ADDENDUM №5: лишние предметы возле шеи и плеч; реквизит, закрывающий главный carrier",
+    "pos_patterns": [
+      "hung at the neck strap",
+      "hung from the neck strap",
+      "hung at her neck",
+      "pinned at the collar",
+      "pinned to the collar",
+      "pinned with a",
+      "clipped at the collar",
+      "tied at the neck",
+      "collar pinned"
+    ],
+    "upper_zone_action": [
+      "cheek",
+      "jaw",
+      "neck",
+      "shoulder",
+      "shoulders",
+      "lips",
+      "mouth",
+      "face",
+      "chin",
+      "collar",
+      "throat"
+    ],
+    "neg_guards": [
+      "extra prop near the neck",
+      "floating object at the neck",
+      "detached prop at the shoulder",
+      "stray hanging object",
+      "duplicate prop at the neck",
+      "second object at the collar"
+    ],
+    "pos_hint": "предмет у шеи/плеч заявлять с явной посадкой и в единственном числе («ear-protectors worn over both ears, strap flat at her back», «one pin at the collar, nothing else at the neck»); избегать ≥2 предметов в шейно-плечевой зоне при действии в верхней зоне (артефакт P08)"
   }
 }

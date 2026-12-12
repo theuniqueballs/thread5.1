@@ -171,6 +171,13 @@ def check_conflicts(slot: dict, theme: dict | None = None) -> list[str]:
 LEG_ZONE = re.compile(
     r"\b(leg|legs|foot|feet|toe|toes|heel|ankle|calf|calves|thigh|thighs|"
     r"knee|knees|stocking|stockings|sock|socks)\b", re.I)
+# грудная зона носителя/действия (урок P03/P20 T5-47, F6а аудита
+# 2026-12-12: CLOSE_FACE-фрейминг не держит chest-зону — carrier в кадре
+# или шире кадр; одна семантика «carrier в кадре», что и семья
+# intimate_framing LAW-2.1, но в композиционной проекции)
+TORSO_ZONE = re.compile(
+    r"\b(bra|chest|breast|breasts|bust|cleavage|strap|straps|bodice|cup|"
+    r"cups|corset|bodysuit|midriff|torso|stomach)\b", re.I)
 # камеры, НЕ покрывающие ноги (лицо/голова-плечи/верхний план)
 CLOSE_FACE = re.compile(
     r"(head and shoulders|face filling the frame|extreme close-up on the face|"
@@ -188,6 +195,13 @@ def check_camera_action_conflict(slot: dict) -> list[str]:
     Проверяется конкретный текст камеры и действия, не тематика.
     Вызывается авторингом СЛЕДУЮЩИХ партий (замороженная T5-42 не
     пересматривается задним числом).
+
+    TORSO_ZONE (стадия 2 ночи 2026-12-12, F6а аудита 2026-12-12): тот же
+    конфликт для грудной зоны — действие/носитель в chest-зоне при
+    head-and-shoulders/портретной камере рендер не покажет (класс P03 T5-47:
+    strap-tug × portrait; класс P20 T5-47: bodysuit-носитель × head and
+    shoulders). Уровень WARN для композитора: если грудной носитель — R+
+    заявка, фрейминг обязан его держать (связь с intimate_framing LAW-2.1).
     """
     pos = slot.get("pos") or {}
     problems: list[str] = []
@@ -206,6 +220,23 @@ def check_camera_action_conflict(slot: dict) -> list[str]:
                 f"камера «{cam_text}» не держит leg-действие юнита «{u}» — "
                 "фрейминг должен показывать часть тела, несущую действие "
                 "(урок P03)")
+        # chest-действие вне портретного кадра (урок P03 T5-47)
+        if TORSO_ZONE.search(u) and not FACE_ZONE.search(u):
+            problems.append(
+                f"камера «{cam_text}» не держит chest-зону юнита «{u}» — "
+                "действие грудной зоны вне объявленного кадра "
+                "(урок P03/P20 T5-47, PART 4: carrier в кадре или шире кадр)")
+    # носитель грудной зоны в wardrobe вне кадра (класс P20 T5-47: act
+    # bodysuit × head-and-shoulders; связь с intimate_framing LAW-2.1 —
+    # «carrier в кадре» в композиционной проекции; scene не сканируется —
+    # «chest» в сцене читается и как сундук)
+    for field in ("wardrobe",):
+        for u in pos.get(field) or []:
+            if u and TORSO_ZONE.search(u) and not FACE_ZONE.search(u):
+                problems.append(
+                    f"камера «{cam_text}» не держит chest-носитель из "
+                    f"{field} «{u[:70]}» — если юнит несёт R+ носитель, "
+                    "фрейминг обязан его держать (урок P20 T5-47, F5)")
     # конфликтующие формулировки в нескольких POS-полях
     if close_face and any(LEG_ZONE.search(u) for u in (pos.get("scene") or [])):
         problems.append(
@@ -346,6 +377,164 @@ def check_bare_prop_tokens(slot: dict) -> list[str]:
                     f"({', '.join(spec.get('compounds') or [])}) — риск "
                     f"бытового чтения ({spec.get('mundane')}); уточнить юнит "
                     "или снять предмет")
+    return problems
+
+
+# --------------------------------------- послерендерные уроки T5-47 (post-flight, ADDENDUM №5)
+#
+# Стадия 2 ночи 2026-12-12 (F6 карты §10 аудита
+# 2026-12-12-rating-render-audit.md): чек-лист PART 4 директивы
+# POSE → ACTION → CARRIER → CAMERA → FRAME → VISUAL FOCAL POINT.
+# Диагностика P03 (композиционный провал партии, тир не установлен),
+# артефакт P08 (неожиданный предмет у шеи) и класс P20 (carrier вне
+# кадра) не видны ни одним из прежних чеков — WARN-уровень для
+# композитора БУДУЩИХ партий; T5-47 не ретрофитится (историческая
+# партия LAW-2, не пересобирается).
+
+# урок P03 (диагностика ADDENDUM №5): lean-into-lens формулировка ×
+# фронтальная eye-level камера — риск неестественно задранной/вывернутой
+# шеи (поза PL426 «lips at the top frame edge» × «viewed from the front
+# at eye level»)
+LEAN_INTO_LENS = re.compile(
+    r"\blean(ing|s)?\b[^.;]{0,80}\blens\b|\blens zone\b", re.I)
+EYE_LEVEL_FRONT = re.compile(
+    r"\b(at |from )?eye level\b|viewed from the front\b", re.I)
+
+
+def check_lean_neck_conflict(slot: dict) -> list[str]:
+    """Lean-into-lens × фронтальный eye-level портрет (диагностика P03,
+    T5-47; WARN-уровень).
+
+    Наклон «в зону объектива» при камере «viewed from the front at eye
+    level» в портретном фрейминге заставляет рендер выворачивать шею
+    (диагноз автора по P03: «неестественно задранная шея», кандидат —
+    не приговор; перегенерация запрещена). Требуются ВСЕ три фактора:
+    lean-в-линзу + eye-level фронт + CLOSE_FACE-фрейминг; полный кадр
+    с наклоном к объективу физически легален.
+    """
+    pos = slot.get("pos") or {}
+    problems: list[str] = []
+    cam_text = ", ".join(u for u in (pos.get("camera") or []) if u)
+    if not cam_text:
+        return problems
+    if not (CLOSE_FACE.search(cam_text) and EYE_LEVEL_FRONT.search(cam_text)):
+        return problems
+    for field in ("action", "weave"):
+        for u in pos.get(field) or []:
+            if u and LEAN_INTO_LENS.search(u):
+                problems.append(
+                    f"lean-into-lens «{u[:70]}» × фронтальная eye-level "
+                    f"камера «{cam_text}» — риск неестественно задранной/"
+                    "вывернутой шеи (диагностика P03 T5-47): совместимая "
+                    "дистанция/угол камеры или наклон без выворота шеи")
+    return problems
+
+
+def check_neck_shoulder_props(slot: dict) -> list[str]:
+    """Малые предметы в шейно-плечевой зоне при действии в верхней зоне
+    (артефакт P08, T5-47; WARN-уровень; данные — negative-base.json
+    neck_shoulder_prop_guards, канон условных гардов prop_guards).
+
+    Два и более POS-юнита с паттернами «hung/pinned у шеи-воротника» при
+    действии в верхней зоне — рендер-риск неожиданного висящего предмета
+    (вердикт автора P08: «АРТЕФАКТ рендера, не рейтинговая механика»).
+    Один намеренный предмет у шеи легален (P20 «steel ring at her throat»
+    — composition OK). Активируется композитором слота.
+    """
+    guards = _neg_base().get("neck_shoulder_prop_guards") or {}
+    patterns = [p.lower() for p in (guards.get("pos_patterns") or [])]
+    upper = [p.lower() for p in (guards.get("upper_zone_action") or [])]
+    if not patterns:
+        # F1 (аудит 2026-12-08): данные ампутированы — урок молча отключён.
+        # Громкий WARN, не []
+        return ["neck_shoulder_prop_guards отсутствуют в negative-base.json "
+                "— проверка малых предметов у шеи/плеч отключена (урок "
+                "артефакта P08, T5-47)"]
+    pos = slot.get("pos") or {}
+    neck_units: list[str] = []
+    upper_units: list[str] = []
+    for field in ("wardrobe", "weave", "action", "scene", "body", "style"):
+        for u in pos.get(field) or []:
+            if not u:
+                continue
+            low = u.lower()
+            if any(p in low for p in patterns):
+                neck_units.append(u)
+            if field in ("action", "weave") and any(
+                    re.search(rf"\b{re.escape(p)}\b", low) for p in upper):
+                upper_units.append(u)
+    if len(neck_units) >= 2 and upper_units:
+        shown = "; ".join(f"«{u[:50]}»" for u in neck_units[:3])
+        return [
+            f"≥2 малых предмета в шейно-плечевой зоне [{shown}] при действии "
+            f"в верхней зоне («{upper_units[0][:60]}») — риск неожиданного "
+            "висящего предмета в кадре (артефакт P08, T5-47): заявить посадку "
+            "каждого предмета явно / убрать лишний предмет из зоны шеи"]
+    return []
+
+
+# урок P03 (гибрид позы): опора SD позы выброшена, действие заменено —
+# «lean без опоры». Данные каталога poses.json не переписываются; сверка
+# по словарю опоры, WARN композитору
+POSE_SUPPORT_RE = re.compile(
+    r"\b(both\s+(palms|hands)|palms?\s+(flat|pressed|pressing)|"
+    r"hands?\s+(grip|gripping|flat|cupping|clasping)|palms?\s+(on|against)|"
+    r"kneeling|kneels|seated|sitting|lying|prone|crouched|crouching|"
+    r"perched)\b", re.I)
+_STOPWORDS = frozenset(
+    "the a an of her his its on in at to with and over under both from into "
+    "by for their that these those while then than more most".split())
+
+
+def _content_words(text: str) -> set[str]:
+    return {w for w in re.findall(r"[a-z]+", text.lower())
+            if len(w) > 3 and w not in _STOPWORDS}
+
+
+def check_pose_action_drift(contract: dict) -> list[str]:
+    """PL-id позы против фактического действия слота (диагностика P03,
+    T5-47; WARN-уровень; контракт-уровень).
+
+    Уникальность PL-id не гарантирует пригодность позы: билдер T5-47
+    (строки 133–135) проверял только существование карты в каталоге и окно
+    ротации — семантику позы против фактического действия не сверял никто
+    (гибрид P03: PL426 «both palms flat on the wood» выброшено, действие
+    заменено strap-tug — «lean без опоры»). Сверка: сегменты SD позы с
+    опорой (ладони/хват/колени/сидя/лёжа) обязаны иметь словарное
+    пересечение с action/weave слота; полная потеря опоры — WARN.
+    Каталог poses.json не переписывается.
+    """
+    from . import visual as vv  # ленивый импорт: каталог фонда, без циклов
+    problems: list[str] = []
+    concepts = {c.get("id"): c for c in contract.get("concepts") or []}
+    for s in contract.get("slots") or []:
+        c = concepts.get(s.get("id")) or {}
+        pl_id = ((c.get("recipe") or {}).get("pose_ref")) or None
+        if not pl_id:
+            continue
+        pose = vv.pose(pl_id)
+        if pose is None:
+            problems.append(
+                f"{s['id']}: позы {pl_id} нет в каталоге фонда — карта "
+                "удалена/переименована после сборки (сверка pose_ref)")
+            continue
+        sd = pose.get("sd") or ""
+        support_segments = [seg.strip() for seg in re.split(r"[,;]", sd)
+                            if seg.strip() and POSE_SUPPORT_RE.search(seg)]
+        if not support_segments:
+            continue  # поза без опорных сегментов — сверять нечего
+        slot_text = " ".join(
+            u for f in ("action", "weave", "body")
+            for u in (s.get("pos") or {}).get(f) or [])
+        dropped = [seg for seg in support_segments
+                   if not (_content_words(seg) & _content_words(slot_text))]
+        if dropped and len(dropped) == len(support_segments):
+            shown = "; ".join(f"«{seg[:50]}»" for seg in support_segments[:2])
+            problems.append(
+                f"{s['id']}: опора позы {pl_id} («{pose.get('name')}») "
+                f"потеряна в POS [{shown}] — гибрид «движение без опоры» "
+                "(диагностика P03 T5-47): вернуть опору в действие, заменить "
+                "позу или убрать противоречащий сегмент SD")
     return problems
 
 

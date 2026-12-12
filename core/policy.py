@@ -127,14 +127,19 @@ def validate_cast(concepts: list[dict]) -> list[str]:
 def validate_future_slots(slots: list[dict]) -> list[str]:
     """Послерендерные уроки композиции для будущих слотов (post-flight):
 
-    - T5-42: конфликт «камера × действие» (урок P03);
+    - T5-42: конфликт «камера × действие» (урок P03; с 2026-12-12 —
+      и chest-зона TORSO_ZONE, урок P03/P20 T5-47);
     - T5-43: конфликт архитектуры рук (урок P14 — скрещенные руки +
       ладони на поверхности = лишние руки на рендере);
     - T5-43: голые токены предметов без составной формы (урок
-      «колокольчик и расчёска» — bell/comb читаются бытовыми предметами).
+      «колокольчик и расчёска» — bell/comb читаются бытовыми предметами);
+    - T5-47 (стадия 2 ночи 2026-12-12, F6а–в): lean-into-lens ×
+      eye-level фронтальный портрет (диагностика P03 — риск выворота
+      шеи); ≥2 малых предметов в шейно-плечевой зоне при действии в
+      верхней зоне (артефакт P08).
 
     Вызывается конвейером и авторингом следующих партий; замороженные
-    T5-42/T5-43 не пересматриваются задним числом."""
+    T5-42/T5-43/T5-47 не пересматриваются задним числом."""
     problems: list[str] = []
     for s in slots:
         problems += [f"{s.get('id')}: {p}"
@@ -143,13 +148,19 @@ def validate_future_slots(slots: list[dict]) -> list[str]:
                      for p in pp.check_limb_pose_conflict(s)]
         problems += [f"{s.get('id')}: {p}"
                      for p in pp.check_bare_prop_tokens(s)]
+        problems += [f"{s.get('id')}: {p}"
+                     for p in pp.check_lean_neck_conflict(s)]
+        problems += [f"{s.get('id')}: {p}"
+                     for p in pp.check_neck_shoulder_props(s)]
     return problems
 
 
 def validate_future_contract(contract: dict) -> list[str]:
-    """Полный гейт БУДУЩЕЙ партии: каст + слоты. Один вход для новых билдеров."""
+    """Полный гейт БУДУЩЕЙ партии: каст + слоты + дрейф поз + темы.
+    Один вход для новых билдеров."""
     return (validate_cast(contract.get("concepts") or [])
             + validate_future_slots(contract.get("slots") or [])
+            + pp.check_pose_action_drift(contract)
             + check_oc_topics(contract))
 
 
