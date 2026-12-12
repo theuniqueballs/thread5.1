@@ -145,5 +145,45 @@ class TestBridgeMarkerListSync(unittest.TestCase):
                             for p in problems), problems)
 
 
+class TestBridgeHeaderVsPayloadMarkers(unittest.TestCase):
+    """Шапка моста ≠ полезная нагрузка слотов (доставка T5-48, 2026-12-12).
+
+    target_style партии T5-48 легально содержит слово «advisory» («заявка ≠
+    advisory ≠ факт», ADDENDUM №6 PART 5) — это мета батча в ШАПКЕ файла
+    моста, а не служебное поле, утёкшее в буфер POS/NEG. Самопроверка
+    экспортёра выравнена под паритет-верификатор (verify_bridge.ts проверяет
+    маркеры только в POS/NEG слотов): маркеры ищутся в области слотов — от
+    первого делителя секций, шапка не входит в область."""
+
+    def _payload_split(self, text: str) -> tuple[str, str]:
+        first_divider = re.search(r"═{3,}", text)
+        self.assertTrue(first_divider, "в мосте есть делители секций")
+        return text[:first_divider.start()], text[first_divider.start():]
+
+    def test_t548_export_passes_with_advisory_in_header(self):
+        """Прецедент: слово «advisory» в шапке не ломает доставку T5-48."""
+        text, _ = ex.build_bridge("T5-48")
+        header, _payload = self._payload_split(text)
+        self.assertIn("advisory", header.lower(),
+                      "T5-48: слово живёт в шапке (target_style)")
+        self.assertEqual(ex.self_check(text), [], "T5-48: self_check")
+
+    def test_t548_payload_clean_of_forbidden_markers(self):
+        """Область слотов T5-48 чиста от служебных маркеров."""
+        text, _ = ex.build_bridge("T5-48")
+        _header, payload = self._payload_split(text)
+        for marker in ex.FORBIDDEN_MARKERS:
+            self.assertNotIn(marker, payload, f"маркер «{marker}» в payload")
+
+    def test_advisory_in_slot_payload_still_refused(self):
+        """Тот же маркер в ПОЛЕЗНОЙ НАГРУЗКЕ слота — по-прежнему отказ."""
+        text, _ = ex.build_bridge("T5-48")
+        poisoned = text.replace("POS:\n", "POS:\nadvisory ", 1)
+        self.assertIn("advisory", poisoned.split("POS:\n", 1)[1][:40],
+                      "инъекция попала в payload после первого POS")
+        problems = ex.self_check(poisoned)
+        self.assertTrue(any("advisory" in p for p in problems), problems)
+
+
 if __name__ == "__main__":
     unittest.main()

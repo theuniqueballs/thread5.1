@@ -217,8 +217,18 @@ def self_check(text: str) -> list[str]:
         problems.append(f"заголовков слотов {len(headers)} (нужно 33)")
     if text.count("POS:\n") != 33 or text.count("NEG:\n") != 33:
         problems.append(f"полей POS {text.count('POS:')}/NEG {text.count('NEG:')} (нужно 33/33)")
+    # служебные маркеры — про ОБЛАСТЬ СЛОТОВ (заголовки/POS/NEG — то, что
+    # парсер прилавка мог бы съесть в буфер), не про шапку файла: шапка —
+    # authored-мета моста (title/target_style контракта). Прецедент T5-48
+    # (доставка 2026-12-12): target_style легально содержит «заявка ≠
+    # advisory ≠ факт» (ADDENDUM №6 PART 5) — слово в шапке ≠ утечка
+    # служебного поля в буфер; область самопроверки выравнена под
+    # паритет-верификатор (verify_bridge.ts проверяет маркеры только в
+    # POS/NEG слотов)
+    first_divider = re.search(r"═{3,}", text)
+    payload = text[first_divider.start():] if first_divider else text
     for marker in FORBIDDEN_MARKERS:
-        if marker in text:
+        if marker in payload:
             problems.append(f"служебный маркер «{marker}» попал в мост")
     ids = [h[0] for h in headers]
     # порядок секций (авторский post-flight T5-43 §5.1): OC CANON (3) → MAIN
