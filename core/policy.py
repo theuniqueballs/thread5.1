@@ -205,10 +205,11 @@ def check_oc_topics(contract: dict) -> list[str]:
     OC-слот обязан реализовывать СВОЮ тему пользователя; EXP —
     самостоятельная категория (без пользовательских тем OC).
 
-    oc_topics = {"status": "CONFIRMED",  # PENDING AUTHOR → отказ до генерации
+    oc_topics = {"status": "CONFIRMED",  # строго CONFIRMED (ADDENDUM №6): любой другой статус — отказ до генерации
                  "assignments": [        # ровно по числу OC-концептов
                    {"slot_id": "P01", "character_id": "zia",
                     "user_topic": "<тема автора вербатим>",
+                    "scene_reasoning": "<как тема проявляется в конкретной сцене слота — содержательное объяснение, не пересечение токенов>",
                     "realization": ["<видимый элемент>", ...]},  # ≥ 2
                  ]}
 
@@ -246,11 +247,15 @@ def check_oc_topics(contract: dict) -> list[str]:
         return problems
 
     status = (oc_topics.get("status") or "").strip().upper()
-    if not status or "PENDING" in status:
+    # ADDENDUM №6 PART 3: статус строго CONFIRMED — произвольный
+    # статус (DRAFT/TBD/MAYBE/пустой) не проходит; PENDING AUTHOR —
+    # неопределённость, автор фиксирует назначение до генерации
+    if status != "CONFIRMED":
         problems.append(
-            "ocTopics: назначение тем не зафиксировано (PENDING AUTHOR) — "
-            "неопределённость не выдумывается молча: автор фиксирует "
-            "«OC-слот → персонаж → тема» до генерации")
+            f"ocTopics: статус «{status or '—'}» ≠ CONFIRMED — назначение "
+            "тем не зафиксировано; неопределённость не выдумывается "
+            "молча: автор фиксирует «OC-слот → персонаж → тема» до "
+            "генерации")
         return problems
 
     assignments = oc_topics.get("assignments") or []
@@ -282,6 +287,12 @@ def check_oc_topics(contract: dict) -> list[str]:
         if not topic:
             problems.append(f"ocTopics: {sid} без темы пользователя")
             continue
+        if not (a.get("character_id") or "").strip():
+            problems.append(
+                f"ocTopics: {sid}: назначение без персонажа — явное "
+                "соответствие «слот → персонаж → тема» обязательно "
+                "(полнота распределения, §X.4)")
+            continue
         if topic.lower() in seen_topics:
             problems.append(
                 f"ocTopics: тема «{topic}» назначена дважды "
@@ -305,6 +316,30 @@ def check_oc_topics(contract: dict) -> list[str]:
         s = slot_by_id.get(sid) or {}
         pos_tokens = _distinctive_tokens(_pos_text(s))
         oc_pos_tokens[sid] = pos_tokens
+
+        # ADDENDUM №6 PART 3: содержательное объяснение КАК тема
+        # проявляется в конкретной сцене слота — не только пересечение
+        # токенов: уникальные слова ещё не доказывают, что смысл темы
+        # действительно перенесён в промпт
+        reasoning = (a.get("scene_reasoning") or "").strip()
+        r_tokens = _distinctive_tokens(reasoning)
+        if not reasoning:
+            problems.append(
+                f"ocTopics: {sid}: нет scene_reasoning — содержательного "
+                "объяснения того, как тема проявляется в конкретной сцене "
+                "слота (токены-пересечение темы и POS — недостаточное "
+                "доказательство смысла, ADDENDUM №6)")
+        elif r_tokens and r_tokens <= _distinctive_tokens(topic):
+            problems.append(
+                f"ocTopics: {sid}: scene_reasoning дословно повторяет "
+                "название темы — нужно объяснение реализации в сцене, "
+                "не повтор пользовательской темы")
+        elif not (r_tokens & pos_tokens):
+            problems.append(
+                f"ocTopics: {sid}: scene_reasoning не связано со сценой "
+                "слота (нет общих токенов с POS) — объяснение обязано "
+                "описывать фактическую сцену промпта, не абстрактную "
+                "тему")
         elems: list[set[str]] = []
         if len(realization) < 2:
             problems.append(

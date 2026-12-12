@@ -28,4 +28,7 @@ python3 -m unittest discover -s tests                         # 91 OK
 
 - `thread5/` — история: не переписывается (AGENTS V1 №3 действует и здесь).
 - Канон меняет только автор/писец по приказу; вердикты — append-only.
+- OC Canon topics are independent from the main batch theme. — три
+  индивидуальные темы OC CANON самостоятельны относительно MAIN-темы
+  (контракт `oc_topics`, гейт `check_oc_topics`; ADDENDUM №6, 2026-12-12).
 - Полная карта владения и решений — `docs/V2-CORE.md` и Phase II доки.

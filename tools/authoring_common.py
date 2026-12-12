@@ -147,10 +147,11 @@ def oc_topics_contract(status: str, assignments: list[dict],
 
     assignments = [{"slot_id": "P01", "character_id": "zia",
                     "user_topic": "<тема автора вербатим>",
+                    "scene_reasoning": "<как тема проявляется в конкретной сцене слота — содержательное объяснение (ADDENDUM №6)>",
                     "realization": ["<видимый элемент>", ...]}, ...]
-    status: "CONFIRMED" (назначение зафиксировано автором) или
-    "PENDING AUTHOR" (провал _precheck — неопределённость не
-    выдумывается молча).
+    status: "CONFIRMED" (назначение зафиксировано автором — строго
+    CONFIRMED, ADDENDUM №6) или "PENDING AUTHOR" (провал _precheck —
+    неопределённость не выдумывается молча).
     """
     out = {
         "status": status.strip().upper(),
@@ -159,6 +160,7 @@ def oc_topics_contract(status: str, assignments: list[dict],
                 "slot_id": a["slot_id"],
                 "character_id": a["character_id"],
                 "user_topic": str(a["user_topic"]).strip(),
+                "scene_reasoning": str(a.get("scene_reasoning", "")).strip(),
                 "realization": [str(x).strip() for x in a["realization"]],
             }
             for a in assignments

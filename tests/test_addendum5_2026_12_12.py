@@ -245,14 +245,17 @@ def _mini_oc_contract(**mutate):
             "assignments": [
                 {"slot_id": "P01", "character_id": "zia",
                  "user_topic": "SLUT SLUT SLUT",
+                 "scene_reasoning": "обнажение подано через реквизит номера: sequin pasties как единственный верх в кадре и glove-tip на латунном шаре",
                  "realization": ["sequin pasties as the only top",
                                  "glove-tip resting on the brass ball"]},
                 {"slot_id": "P02", "character_id": "liebe",
                  "user_topic": "WONDERS OF DEATH",
+                 "scene_reasoning": "тёмное прикосновение вместо кожи: latex apron на голой талии, ладони вплетены в свежую смолу рядом с tar",
                  "realization": ["latex apron over bare waist",
                                  "palms pressed into fresh tar"]},
                 {"slot_id": "P03", "character_id": "nier",
                  "user_topic": "SOMETHING UNDER MY BRA",
+                 "scene_reasoning": "прикрытие и намёк одним предметом: opera gloves с пряжками держат porcelain mask перед грудью",
                  "realization": ["opera gloves with silver buckles",
                                  "porcelain mask held before her chest"]},
             ],
@@ -288,8 +291,16 @@ class TestOcTopicGate(unittest.TestCase):
     def test_pending_author_refuses(self):
         c = _mini_oc_contract()
         c["oc_topics"]["status"] = "PENDING AUTHOR"
-        self.assertIn("PENDING AUTHOR",
-                      pol.check_oc_topics(c)[0])
+        self.assertIn("≠ CONFIRMED", pol.check_oc_topics(c)[0])
+
+    def test_arbitrary_status_refuses(self):
+        # ADDENDUM №6: строго CONFIRMED — произвольные статусы не проходят
+        for bad in ("", "DRAFT", "MAYBE", "confirmed-later", "OK"):
+            c = _mini_oc_contract()
+            c["oc_topics"]["status"] = bad
+            problems = pol.check_oc_topics(c)
+            self.assertEqual(len(problems), 1, bad)
+            self.assertIn("≠ CONFIRMED", problems[0])
 
     def test_wrong_assignment_count_and_coverage(self):
         c = _mini_oc_contract()
@@ -352,6 +363,35 @@ class TestOcTopicGate(unittest.TestCase):
         c = _mini_oc_contract()
         c["oc_topics"]["assignments"][0]["character_id"] = "liebe"
         self.assertIn("назначен liebe", pol.check_oc_topics(c)[0])
+
+    def test_missing_character_id_rejected(self):
+        # ADDENDUM №6: полнота «слот → персонаж → тема» — персонаж обязателен
+        c = _mini_oc_contract()
+        del c["oc_topics"]["assignments"][0]["character_id"]
+        self.assertIn("назначение без персонажа",
+                      pol.check_oc_topics(c)[0])
+
+    def test_scene_reasoning_required(self):
+        # ADDENDUM №6: содержательное объяснение как тема проявляется
+        # в конкретной сцене — не только пересечение токенов
+        c = _mini_oc_contract()
+        del c["oc_topics"]["assignments"][0]["scene_reasoning"]
+        self.assertIn("нет scene_reasoning", pol.check_oc_topics(c)[0])
+
+    def test_scene_reasoning_topic_repeat_rejected(self):
+        # объяснение = повтор названия темы — не объяснение реализации
+        c = _mini_oc_contract()
+        c["oc_topics"]["assignments"][0]["scene_reasoning"] = \
+            "SLUT SLUT SLUT"
+        self.assertIn("дословно повторяет", pol.check_oc_topics(c)[0])
+
+    def test_scene_reasoning_unlinked_to_scene_rejected(self):
+        # объяснение не связано с фактической сценой слота (нет общих
+        # токенов с POS) — абстракция вместо реализации
+        c = _mini_oc_contract()
+        c["oc_topics"]["assignments"][0]["scene_reasoning"] = \
+            "метафора исчезающей тьмы в отражении окна"
+        self.assertIn("не связано со сценой", pol.check_oc_topics(c)[0])
 
     def test_no_oc_batch_without_topics_is_silent(self):
         c = {"concepts": [{"id": "P01", "class": "MAIN"}],

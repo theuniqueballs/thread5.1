@@ -665,14 +665,25 @@ def _mini_contract():
             "assignments": [
                 {"slot_id": "P22", "character_id": "zia",
                  "user_topic": "ТЕНЬ ГЛАВНОЙ СЦЕНЫ",
+                 # ADDENDUM №6: scene_reasoning — как тема проявляется
+                 # в конкретной сцене слота (упоминает её элементы)
+                 "scene_reasoning": "номер живёт в тени сцены: sequin "
+                                   "pasties как единственный верх, glove-tip "
+                                   "ведёт взгляд по латунному шару",
                  "realization": _OC_MINI_POS["zia"]["wardrobe"]
                  + _OC_MINI_POS["zia"]["action"]},
                 {"slot_id": "P23", "character_id": "liebe",
                  "user_topic": "ЧЁРНЫЕ ОТПЕЧАТКИ",
+                 "scene_reasoning": "свежий tar принимает ладони: black tar "
+                                     "handprints на билетной стойке и palms "
+                                     "pressed в смоле — след вместо кожи",
                  "realization": _OC_MINI_POS["liebe"]["scene"]
                  + _OC_MINI_POS["liebe"]["action"]},
                 {"slot_id": "P24", "character_id": "nier",
                  "user_topic": "ФАРФОРОВАЯ МАСКА",
+                 "scene_reasoning": "opera gloves с пряжками держат "
+                                     "porcelain mask на velvet display "
+                                     "stand — витрина вместо лица",
                  "realization": _OC_MINI_POS["nier"]["scene"]
                  + _OC_MINI_POS["nier"]["wardrobe"]},
             ],
