@@ -166,24 +166,51 @@ class TestVerdictsFilled(unittest.TestCase):
         for fav in ("P10 (R)", "P24 (R)", "P26 (R)"):
             self.assertIn(fav, self.text)
 
-    def test_exp_hypotheses_unobserved_not_invented(self):
-        # §1.6: тир ≠ результат гипотезы; неподтверждённое — pending
+    def test_exp_observations_ingested_addendum6(self):
+        # §1.6: тир ≠ результат гипотезы; ADDENDUM №6 (2026-12-12) —
+        # автор просмотрел все девять EXP-рендеров; статусы по прямым
+        # наблюдениям автора, неоценённые критерии — unobserved / pending
         self.assertIn("тир ≠ результат гипотезы", self.text)
-        # 19 вхождений: вводная строка + 9 ячеек EXP-таблицы + 9 ячеек
-        # таблицы статусов гипотез (все — unobserved / pending)
-        self.assertEqual(self.text.count("unobserved / pending"), 19)
-        self.assertEqual(self.text.count("| open |"), 9)
-        # гипотезы не объявлены подтверждёнными/проваленными: слова
-        # confirmed/rejected встречаются только в шаблонных заголовках
-        scrub = self.text.replace(
-            "open→testing→confirmed/rejected/inconclusive", "").replace(
-            "worse / rejected", "")
-        self.assertNotIn("confirmed", scrub)
-        self.assertNotIn("rejected", scrub)
-        # ни одна гипотеза не получила статус подтверждена/провалена:
-        # все 9 строк статуса — open
-        self.assertNotIn("| confirmed |", self.text)
-        self.assertNotIn("| rejected |", self.text)
+        # статусы гипотез: confirmed ×2 / rejected ×3 / inconclusive ×4
+        # (каждый статус — в двух таблицах: EXP и таблице статусов)
+        self.assertEqual(self.text.count("| confirmed |"), 4)
+        self.assertEqual(self.text.count("| rejected |"), 6)
+        self.assertEqual(self.text.count("| inconclusive |"), 8)
+        self.assertEqual(self.text.count("| open |"), 0)
+        # A+ не поставлен ни одной; P26 — ближайший кандидат (не A+)
+        self.assertIn("A+ не поставлен ни одной", self.text)
+        # три независимых результата не смешиваются
+        self.assertIn("Три независимых результата", self.text)
+        # частичное подтверждение не превращается в полное: неоценённые
+        # автором критерии остаются unobserved / pending (внутри текстов
+        # наблюдений P26/P27/P29/P31 и статусной таблицы)
+        self.assertGreaterEqual(self.text.count("unobserved / pending"), 8)
+        # фактические тиры EXP не менялись: PG-13 ×8, R ×1 (P26)
+        exp_rows = [l for l in self.text.splitlines()
+                    if l.startswith("| P2") or l.startswith("| P3")]
+        tier_cells = [l.split("|")[3].strip() for l in exp_rows]
+        self.assertEqual(tier_cells.count("PG-13"), 8)
+        self.assertEqual(tier_cells.count("R"), 1)
+
+    def test_exp_observations_machine_store_addendum6(self):
+        # машинный контур: render_observations — те же статусы
+        from core import lab
+        obs = lab.load_render_observations("T5-47")
+        assert len(obs) == 33
+        dist = {}
+        for o in obs:
+            st = (o.get("exp_hypothesis_status") or {}).get("status")
+            dist[st] = dist.get(st, 0) + 1
+        self.assertEqual(dist.get("confirmed"), 2)
+        self.assertEqual(dist.get("rejected"), 3)
+        self.assertEqual(dist.get("inconclusive"), 4)
+        self.assertEqual(dist.get(None), 24)  # 24 не-EXP слота
+        # тиры P25–P33 не переписаны ингестом EXP-наблюдений
+        exp = {o["slot_id"]: o["actual_render_rating"] for o in obs
+               if o["slot_id"] in ("P25", "P26", "P27", "P28", "P29",
+                                   "P30", "P31", "P32", "P33")}
+        self.assertEqual(exp["P26"], "R")
+        self.assertEqual(sum(1 for t in exp.values() if t == "PG-13"), 8)
 
 
 def _mini_oc_contract(**mutate):
