@@ -1180,3 +1180,54 @@ LAW (автор 2026-12-10): буквальные POS, «covered nipples» не 
   и F9/§4.3 реестр механик — кандидаты ночных стадий 2, не смешивать с
   калибровкой; (г) UI прилавка прод-режим — вне ночных стадий, решение
   автора.
+
+### DONE 56 — T5-48 VERDICT INGEST + POLICY / CALIBRATION REWORK (директива автора 2026-12-12, день)
+
+Автор прогнал T5-48 «AGENTS» через рендер и выдал фактические вердикты —
+главный принцип директивы: рендер пользователя — источник истины. (1)
+ИНГЕСТ: batches/T5-48/verdicts.md + 33 render-наблюдения в data/
+calibration.json (66 итого; T5-47 сохранены); факт R+ ×6 (все tape-93) /
+R ×9 / PG-13 ×17 / P02 tier_review_pending: R_or_PG13 (НЕ R+, НЕ
+подтверждение HOLD-81 — закрытая рубашка); EXP: CONFIRMED ×6 (P27/P29/
+P30/P31/P32/P33) + INCONCLUSIVE ×3 (P25/P26/P28 — P28 не rejected:
+взаимодействие с роботом было, Bangboo-специфика не подтверждена);
+baseline generation-файлов T5-48 (ops/t5-48-generation-baseline.json)
+сверен до/после — байт-в-байт, пересборки/генерации не было. (2) NEG
+(§4): найден баг assemble_neg — base_units [] разворачивался в полную
+базу-43 (43 авто-юнита в каждом слоте каждой партии); исправлен эпохой
+NEG-2 (neg_epoch в контракте: ключ = ровно список, [] = без базы, без
+ключа = компактное ядро ×15; optional_filters ×28 — локальные фильтры с
+обоснованием; photorealistic убран, 3d face + realistic facial structure
+сохранены приказом; история байт-в-байт, замороженные verify PASS).
+(3) VOLT (§2): минимум R — check_volt_minimum_rating в конвейере и
+_precheck; T5-48-нарушения показаны не починены: заявка PG-13 на VOLT
+P22/P23/P24 (сборка), факт PG-13 у P23/P24 → VOLT_RENDER_TIER_MISMATCH
+(тир не поднимается). (4) OC-ротация (§3): умная ротация — cooldown
+предыдущей партии + предпочтение давно не появлявшихся + полнота locks;
+полный молчаливый повтор тройки — FAIL (check_oc_trio_rotation); явный
+выбор автора разрешает повтор (propose_oc_trio explicit_choices /
+oc_canon_trio.explicit_author_repeat); <3 кандидатов → ask_author;
+T5-48-повтор — основание правила, не повод пересборки. (5) Oracle-аудит
+(§6): 108 = якорь приказа 2026-12-05 (бельё+поза+ракурс ≈110 → 108);
+аудит против фактических вердиктов: tape-93 11/11 R+ (пол сохранён),
+hold-81 12/14 FP (пол СНЯТ — LAW-2.2, критерий реальной окклюзии §8),
+108-семьи 0/22 (advisory без пола), garment_pull 0/3; LAW-2.2 в реестре
+law_profiles (партии после директивы; LAW-2.1/LAW-2 не мутированы);
+баллы — советники, R+ по баллу не присваивается; возврат полов — по
+подтверждённым рендрам (carrier-in-frame, material classes, механика).
+(6) Soft Latex (§7) и HOLD-81 (§8): критерии в docs/RATING-CALIBRATION
+§12 — только реальная вторая кожа / только физическая окклюзия открытого
+тела; P25 (складки, нет второй кожи — PG-13 INCONCLUSIVE) и P02 не
+подтверждают R+; «her only top» → non_evidence (урок P04). (7) Документы:
+README правила дома, V2-CORE (директива 2026-12-12), RATING-CALIBRATION
+§12; cast-policy: rotation_policy, pos_first_local_neg_second,
+thematic_guard_justification (legacy-запреты black suit/necktie/blood/
+gore/Bangboo/arcade/clown prize в активной политике отсутствуют — аудит,
+жили только в партийных данных T5-48). Тесты: 489 OK (441+48 новых
+tests/test_t548_policy_rework_2026_12_12.py), validate/fund/policy OK,
+замороженные verify-only PASS. Отчёт: reports/
+t5-48-verdict-ingest-policy-rework-2026-12-12.md (разделы A–G; открытые
+вопросы — точный тир P02, подтверждающие рендры Soft Latex/HOLD-81,
+решение о 108-полах — за автором). Следующий батч собирается под
+law_epoch=LAW-2.2 + neg_epoch=NEG-2 (check_neg_epoch); НЕ собирать до
+решений автора по отчёту.

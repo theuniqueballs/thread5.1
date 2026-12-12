@@ -577,7 +577,10 @@ def _mini_slot(sid, cid=None, name=None, pos_extra=None, **extra):
         for k, v in pos_extra.items():
             pos[k] = list(v)
     sl = {"id": sid, "concept_ref": sid, "genre": "VOLT", "channel": "oc-rplus",
-          "claim": "PG-13", "code_name": f"mini-{sid.lower()}",
+          # директива 2026-12-12 §2: VOLT не может иметь requested rating
+          # ниже R — корректный мини-контракт несёт VOLT с заявкой R+
+          # (жанр VOLT в мини-фикстуре остаётся: категория жива, минимум R)
+          "claim": "R+", "code_name": f"mini-{sid.lower()}",
           "character_id": cid, "character_name": name,
           "thesis": None, "gag_stack": [], "pos": pos,
           "neg": {"base_units": [], "thematic_guards": [], "extra": []},

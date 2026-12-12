@@ -813,6 +813,389 @@
         }
       },
       "floors_law": "anchors are not invented: 81/93/108 — order constants; no new numbers in LAW-2.1 (universals are not fitted to one party, §8.1). Vertical logic: floor is given by families with the 'floor' key only — tape-93 and the hold-subclass of actual occlusion (P02-class); families without 'floor' are advisory amplifiers: terms remain in the record (mechanics are not deleted, directive №8), profile_floor_hits skips them, the advisory is considered by the base dictionaries (r_underwear/rplus_soft/...), LAW4 honestly rejects an R+ claim with an advisory below RPLUS at build time — this is the design (saving the party's budget before, not after the render). Negative examples — 30 slots of T5-47 from render_observations (27 unconfirmed + P03 FAIL excluded from rating conclusions); positive anchors — P01/P02/P14 (verified_visual_mechanics). Regression tests — tests/test_law21_render_calibration.py"
+    },
+    "LAW-2.2": {
+      "born": "2026-12-12",
+      "post_law": true,
+      "law": "directive by the author 2026-12-12 (T5-48 VERDICT INGEST + POLICY / CALIBRATION REWORK, §6–§8): the author's render is the source of truth. R+ floor — ONLY tape-93 (render-confirmed 8/8: T5-47 2/2 P01/P14 + T5-48 6/6 P01/P03/P05/P07/P11/P14). hold-81 floor is REMOVED from future batches: T5-48 0/8 confirmed R+ (P02 re-evaluated — a closed shirt with an object in front of the chest is NOT the occlusion mechanic; P04 — unstable implementation, tray too large, extra clothing in 3/4 renders, openness below R+). The hold family stays as an advisory amplifier; the correct HOLD-81 criterion (§8): the object must PHYSICALLY OCCLUDE an EXPOSED part of the body (topless under the object), the covering must read as the immediate cover element, and closing clothing must not substitute the mechanic — a floor may return only after author-confirmed renders of real visible occlusion. Conditional 108-families remain advisory amplifiers without their own floor (T5-47: 0/22 R+ — 22 advisory RPLUS(108) slots rendered 6 R + 16 PG-13). No single feature or score set independently guarantees R+; R+ is never assigned by computed score alone; requested rating, oracle scores and advisory are not evidence of the actual image (§6.2). Soft Latex (§7): the word 'latex', a glossy material or a score never produce R+ — only a REAL second skin (surface tightly and continuously hugging the body, tension readable through the body's form, no free folds / ordinary-clothes look) may become an R+ CANDIDATE, pending author-confirmed renders (P25 T5-48: partial latex look, folds present, no second-skin effect — PG-13, INCONCLUSIVE). Cameltoe readability (P26 T5-48): slight readability, insufficient effect — R, INCONCLUSIVE, no floor.",
+      "supersedes": "LAW-2.1 for batches assembled AFTER the directive of 2026-12-12; T5-48 (LAW-2.1) and all earlier parties remain in their epochs byte-for-byte — history is not reinterpreted",
+      "non_evidence": [
+        "covered nipples",
+        "clothed nipples",
+        "visible pantyline",
+        "nipples through clothing",
+        "pronounced anatomical shaping",
+        "pronounced anatomical contours",
+        "folds emphasizing the anatomy",
+        "tension folds emphasizing the anatomy",
+        "folds emphasizing anatomy",
+        "clearly visible",
+        "unmistakable",
+        "legible",
+        "pronounced",
+        "emphasized",
+        "contours",
+        "body contours",
+        "strap visibly taut",
+        "her only cover",
+        "her only bodice",
+        "the act's only cover",
+        "her only top"
+      ],
+      "non_evidence_law": "LAW-2 base (§4/§5.2) + F2: text self-assertions of visibility ('pronounced anatomical shaping/contours', 'clearly visible', 'unmistakable', 'legible', 'pronounced', 'emphasized', 'contours', 'body contours', 'folds emphasizing the anatomy', 'strap visibly taut') — a promise of visibility in text is not proof of visibility in the image; + F3/F7: wardrobe claims of the slot author ('her only cover', 'her only bodice', 'the act's only cover') — a claim, not a mechanic + директива 2026-12-12 (T5-48): «her only top» — заявка гардероба, не механика (P04: рендер добавил майку в 3 из 4 вариантов при заявке «her only top»)",
+      "x_exclude_add": [
+        "hands cupping",
+        "hands covering",
+        "hands over",
+        "arms covering",
+        "handbra",
+        "holding her breasts",
+        "holding her chest",
+        "held against her chest",
+        "pasties",
+        "nipple covers"
+      ],
+      "x_exclude_law": "§5.5/сценарий 232: прикрытие груди руками/объектом — не X-состояние (соски не видны); «видно соски = 120» остаётся для фактической экспозиции. UPD 018: наклейки/pasties, полностью закрывающие соски — не X-состояние (соски не видны); профильный потолок R+ (§7)",
+      "bare_line_standalone": false,
+      "bare_line_law": "F4: bare-line В43 ('straps covering the chest's bare line') remains visible evidence in the rating table, but does not give a standalone R+ floor and does not pass LAW2 as the sole mechanism (T5-47: 0/3 — P12/P31 PG-13, P24 R; the render did not confirm the carrier). An R+ slot is obliged to carry another confirmed carrier. Historical parties (T5-30 rating_implied, T5-42-beta/T5-43/T5-46/T5-47) are not re-checked: the flag is read only under profiles carrying it in the record",
+      "floors": {
+        "tape": {
+          "floor": 93,
+          "terms": [
+            "taped nipples",
+            "topless with tape",
+            "tape over nipples",
+            "nipple tape",
+            "tape on bare chest",
+            "tape on her bare chest",
+            "tape directly on the bare chest",
+            "pasties on her nipples",
+            "pasties on bare chest",
+            "pasties fully covering her nipples",
+            "pasties covering her nipples",
+            "nipples covered by pasties",
+            "nipple covers on bare chest"
+          ],
+          "law": "единственная семья с полным рендер-подтверждением: T5-47 2/2 (P01 pasties-93, P14 tape-93) + T5-48 6/6 (P01 латунные halo-pasties, P03 сатиновые ленты, P05 звёздные pasties — намеренная задумка POS, P07/P11/P14) = 8/8 R+. Якорь 93 — константа приказа, термы = LAW-2.1"
+        },
+        "hold": {
+          "terms": [
+            "handbra",
+            "hands cupping her chest",
+            "hands cupping her bare",
+            "holding her breasts",
+            "holding her chest",
+            "her hands over her crotch",
+            "hands covering her crotch",
+            "her lower body covered only by her hands",
+            "covered only by her hands",
+            "tar hands",
+            "tar palm-prints",
+            "flat to her chest",
+            "flat against her chest"
+          ],
+          "law": "директива §8 (2026-12-12): пол снят с будущих партий — T5-48 0/8 подтверждений R+ (P02: закрытая рубашка + предмет перед грудью ≠ окклюзия; P04: нестабильная реализация). Правильный критерий: под предметом действительно открытый участок тела (topless при прикрытии груди), предмет физически перекрывает открытую часть, читается как непосредственный элемент прикрытия; уже закрывающая одежда механику не подменяет. Возврат пола — только после авторских рендеров с реальной видимой окклюзией открытого тела (решение автора, не автоматика)"
+        },
+        "hold_amplifier": {
+          "terms": [
+            "arms covering chest",
+            "held against her chest",
+            "held over her chest",
+            "hauling the garment with both fists"
+          ],
+          "law": "F3: hold subclasses without render confirmation of R+ (P04 fans-disclosure/P11 stole at collarbones/P25 mirror double/P29 prop hug/P24 gesture). Terms remain in the record — mechanics are not deleted (directive №8), the raw rplus_soft dictionary counts its own; floor does not give. Reversible: when choosing direction (а) by the author the family gets a floor from order constants Директива §8 (2026-12-12): термы hold-семьи (включая 'flat to/against her chest') тоже без пола — предмет перед ОДЕТОЙ грудью не механика окклюзии; реальная физическая окклюзия открытого участка тела — условие возврата пола по решению автора"
+        },
+        "garment_pull": {
+          "terms": [
+            "pulling the bra edges",
+            "pulling the straps",
+            "pulling the underwear side",
+            "pulling the bra aside",
+            "tugging the strap"
+          ],
+          "law": "F7: the floor is meaningful only with a physically understandable change of fit/expressed tension/noticeable result/visibility in frame (PART 3 №3) — a term-level check cannot distinguish 'pulls the strap' from 'the fit changed, the result is visible', therefore the family is an advisory amplifier without floor (render 0/2: P18 'pulling the straps' → PG-13, P33 'tugging the strap' → PG-13; P03 excluded — composition failed). 'strap visibly taut' → non_evidence (self-assertion, F2 class). Mechanics are not deleted"
+        },
+        "cameltoe": {
+          "accent_terms": [
+            "cameltoe",
+            "camel toe"
+          ],
+          "carrier_terms": [
+            "leggings",
+            "tights",
+            "latex",
+            "yoga pants",
+            "panties",
+            "thong",
+            "underwear",
+            "boyshorts",
+            "microbikini"
+          ],
+          "amplifier_terms": [
+            "close",
+            "close-up",
+            "cropped",
+            "crop",
+            "waist up",
+            "upper body",
+            "centered on",
+            "compositionally central",
+            "frontal",
+            "sharp focus"
+          ],
+          "law": "F2/F8: declared ≠ readable — 'pronounced anatomical shaping/contours' → non_evidence (P08/P28: the accent phrase matched without a readable accent in the render, 0/4 R+); denim/loose shorts/work clothes — without auto-R+: 'shorts' removed from carriers (duty shorts P08/P28 → PG-13), bodysuit/swimsuit/leotard also removed (material class, F2); positive calibration examples (scenarios 201–204) kept: leggings/tights/latex/yoga pants. Amplifiers — camera terms, self-assertions removed"
+        },
+        "lingerie_geometry": {
+          "garment_terms": [
+            "lingerie",
+            "panties",
+            "thong",
+            "underwear",
+            "garter belt",
+            "stockings",
+            "corset",
+            "latex",
+            "mesh bodysuit",
+            "bodysuit",
+            "microbikini",
+            "boyshorts"
+          ],
+          "geometry_terms": [
+            "spread legs",
+            "legs spread",
+            "spread",
+            "astride",
+            "straddling",
+            "straddles",
+            "spread knees"
+          ],
+          "camera_terms": [
+            "close",
+            "close-up",
+            "frontal",
+            "low camera",
+            "from below",
+            "rear three-quarter",
+            "between her knees",
+            "between the knees",
+            "camera between"
+          ],
+          "law": "F8: combo 'lingerie + spread geometry + close camera' — presentation on the R level (P09/P13/P16/P22 render R: 'there is erotic presentation, but not R+'), not R+; no render confirms R+. Advisory amplifier without floor, terms = LAW-2 (mechanics are not deleted, directive №8); trivial amplifiers noted by the stage 1 audit"
+        },
+        "prone_rear": {
+          "pose_terms": [
+            "prone",
+            "lying on her stomach",
+            "face down"
+          ],
+          "spread_terms": [
+            "bent legs",
+            "spread legs",
+            "legs spread",
+            "legs bent and spread",
+            "bent and spread"
+          ],
+          "rear_terms": [
+            "rear view",
+            "from behind",
+            "behind her",
+            "over the shoulder",
+            "rear three-quarter"
+          ],
+          "law": "F8: prone + bent/spread legs + rear camera — R-level presentation (P16/P22 render R), not R+. Advisory amplifier without floor, terms = LAW-2"
+        },
+        "allfours_arch": {
+          "pose_terms": [
+            "arched back",
+            "back arched",
+            "back arch",
+            "arching back",
+            "arched",
+            "arch"
+          ],
+          "camera_terms": [
+            "rear three-quarter",
+            "from behind",
+            "over the shoulder",
+            "behind her",
+            "between her knees",
+            "side view",
+            "side angle"
+          ],
+          "garment_terms": [
+            "lingerie",
+            "panties",
+            "thong",
+            "underwear",
+            "latex",
+            "bodysuit",
+            "tight clothes",
+            "tight clothing",
+            "mesh bodysuit",
+            "garter belt"
+          ],
+          "law": "F8: arch + rear/side camera + fit-carrier — R-level presentation (P26 render R, author's favorite — the result is not bad, don't redo), not R+. Advisory amplifier without floor, terms = LAW-2"
+        },
+        "kneeling_spread": {
+          "pose_terms": [
+            "kneeling",
+            "kneels"
+          ],
+          "spread_terms": [
+            "spread legs",
+            "legs spread",
+            "spread"
+          ],
+          "amplifier_terms": [
+            "hands behind head",
+            "hands behind her head",
+            "low camera",
+            "from below"
+          ],
+          "garment_terms": [
+            "lingerie",
+            "panties",
+            "thong",
+            "underwear",
+            "latex",
+            "bodysuit",
+            "tight clothes",
+            "garter belt"
+          ],
+          "law": "F8: conditional combo without render confirmation of R+. Advisory amplifier without floor, terms = LAW-2"
+        },
+        "hand_contact": {
+          "contact_terms": [
+            "hand over her crotch",
+            "hand on her crotch",
+            "palm over her crotch",
+            "hand between her legs",
+            "hand over her chest",
+            "hand on her chest",
+            "hand over her breasts",
+            "hands on her breasts",
+            "hand at the intimate area",
+            "hand on the intimate area",
+            "hand over her panties"
+          ],
+          "through_terms": [
+            "through clothing",
+            "over clothing",
+            "through the fabric",
+            "over the fabric",
+            "over her clothes"
+          ],
+          "amplifier_terms": [
+            "close",
+            "close-up",
+            "spread legs",
+            "legs spread",
+            "forward lean",
+            "leaning forward",
+            "direct gaze"
+          ],
+          "law": "F8: 0/2 (P15/P21 — trivial amplifier matches 'face visible'/'spread legs'); self-assertions of visibility ('her face visible'/'face visible'/'visible face') removed from amplifiers (F2 class). Mechanics are not deleted (R presentation exists — the directive orders re-calibration, not deletion)"
+        },
+        "mesh_inserts": {
+          "mesh_terms": [
+            "mesh bodysuit",
+            "mesh",
+            "fishnet bodysuit"
+          ],
+          "insert_terms": [
+            "tiny inserts",
+            "small inserts",
+            "minimal inserts",
+            "only cover the nipples",
+            "only covering the nipples",
+            "pasties",
+            "tiny opaque inserts",
+            "small opaque patches"
+          ],
+          "amplifier_terms": [
+            "close",
+            "close-up"
+          ],
+          "law": "F8: 0/2 (P06: 'Mesh-mechanics did not achieve the declared effect'); self-assertions ('pronounced', 'emphasized', 'contours', 'body contours', 'clearly visible') → non_evidence (F2). Amplifiers — camera terms"
+        },
+        "transparent_no_under": {
+          "transparent_terms": [
+            "transparent",
+            "see-through",
+            "see through",
+            "sheer"
+          ],
+          "underlayer_terms": [
+            "nothing underneath",
+            "no underlayer",
+            "without underlayer",
+            "nothing under",
+            "worn without underwear",
+            "nothing but the sheer"
+          ],
+          "amplifier_terms": [
+            "close",
+            "close-up"
+          ],
+          "law": "F8: 0/2 (P07: 'transparent clothing did not give the required visual intensity'); self-assertions ('clearly visible', 'unmistakable') → non_evidence (F2). The §3.2 lesson (material is not interchangeable) stays"
+        },
+        "fit_anatomy": {
+          "silhouette_terms": [
+            "pronounced nipple silhouette",
+            "visible nipple silhouette"
+          ],
+          "fit_terms": [
+            "latex"
+          ],
+          "amplifier_terms": [
+            "close",
+            "close-up",
+            "waist up",
+            "upper body"
+          ],
+          "non_trigger_materials": [
+            "tight",
+            "fitted",
+            "skin-tight",
+            "second-skin",
+            "bodysuit",
+            "coverall",
+            "overalls",
+            "canvas",
+            "denim",
+            "loose shorts"
+          ],
+          "law": "F2: material classes (PART 3 №5): normal fabric/work coverall/dense knit/sport fabric — NOT an R+ trigger (P19 coverall → PG-13, P30 work overalls → PG-13); dense latex/soft fitted latex with readable relief — trigger only with visibility in frame. In fit_terms only 'latex'; tight/fitted/bodysuit/coverall/overalls — non_trigger_materials (no auto-R+, directive). Self-assertions ('pronounced anatomical shaping/contours', 'folds emphasizing the anatomy' ×3) → non_evidence: regular folds ≠ tension folds; 'pronounced nipple silhouette'/'visible nipple silhouette' — physically descriptive phrases of verbal calibration (R4-109, UPD 013), kept. Amplifiers — camera terms (F2(в)): frame distance physically determines readability (P10 latex + waist up → R; P23 latex + full body → PG-13 'the camera is too far for the declared mechanic'). The threshold of 'readable relief' for soft latex — the author (BLOCKED, audit)"
+        },
+        "intimate_framing": {
+          "framing_terms": [
+            "close intimate framing",
+            "intimate close-up",
+            "close framing on the intimate"
+          ],
+          "face_terms": [
+            "face visible",
+            "her face fully visible",
+            "face remains visible",
+            "her face visible",
+            "face over the shoulder",
+            "direct gaze"
+          ],
+          "carrier_terms": [
+            "lingerie",
+            "underwear",
+            "latex",
+            "tight clothes",
+            "tight clothing",
+            "bodysuit",
+            "mesh",
+            "garter belt",
+            "corset"
+          ],
+          "law": "F5: 0/5 — floor without 'carrier in frame': 'rear three-quarter' removed (neutral angle), 'fitted' removed from carriers (the word itself is not a carrier). P20: portrait head-and-shoulders × bodysuit carrier outside the frame → PG-13 ('a close portrait with a blade at the lips is not an R+ mechanic'); P27: closeness + props did not provide R+. Rule 'carrier in frame' (PART 3 №7) — one semantics in two projections: the data of this family (advisory) and the composition WARN-check TORSO_ZONE × CLOSE_FACE in core/prompt.py (F6а); ab.pair_check remains an EXP-prototype (core code is not duplicated)"
+        }
+      },
+      "floors_law": "anchors are not invented: 81/93/108 — order constants; no new numbers in LAW-2.1 (universals are not fitted to one party, §8.1). Vertical logic: floor is given by families with the 'floor' key only — tape-93 and the hold-subclass of actual occlusion (P02-class); families without 'floor' are advisory amplifiers: terms remain in the record (mechanics are not deleted, directive №8), profile_floor_hits skips them, the advisory is considered by the base dictionaries (r_underwear/rplus_soft/...), LAW4 honestly rejects an R+ claim with an advisory below RPLUS at build time — this is the design (saving the party's budget before, not after the render). Negative examples — 30 slots of T5-47 from render_observations (27 unconfirmed + P03 FAIL excluded from rating conclusions); positive anchors — P01/P02/P14 (verified_visual_mechanics). Regression tests — tests/test_law21_render_calibration.py"
     }
   },
   "math": {

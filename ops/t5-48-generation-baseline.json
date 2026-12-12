@@ -1,0 +1,17 @@
+{
+  "purpose": "Директива автора 2026-12-12 (T5-48 VERDICT INGEST + POLICY / CALIBRATION REWORK): неизменяемый baseline generation-файлов партии T5-48 перед ингестом авторских рендер-вердиктов. Доказательство: после всей работы хэши обязаны совпасть байт-в-байт. Запрещено менять готовые промпты T5-48, его contract.json, generation inputs и другие использованные входные данные; повторная генерация не запускается. verdicts.md в baseline НЕ входит — это LAB-интерфейс, который директива разрешает заполнять.",
+  "batch": "T5-48",
+  "branch": "v2-beta",
+  "baseline_commit": "782910a2471fe32d879e8969863030cf54c505ce",
+  "baseline_date": "2026-12-12",
+  "files": {
+    "T5-48.md": "91eef15aa9b10b1170518e4b7d8d3d6425e759ae5ff1e991c5907f3011a1f1ae",
+    "contract.json": "e4061b77a0129761abef90ff18f48c60d92e4c35d1889f3f3b31140166583427",
+    "brief.md": "670fb431f1c848c17c1a6caeb0f7c8c58b7967fabe2c913a1d914b7576496b90",
+    "concepts.md": "a085a6ccf4f75d45e5c8a2c37fb3f8e990735c22762f94ad2e1f8e5254ba469e",
+    "ab-pairs.md": "52ead3b40ee900b1c16c3c2799337164b35d78a542df6c3374c6804c42b556d9",
+    "rating-table.md": "2cb6099ccd7d6a5dc9a2c13e5b65ecdbaafdb3c4faaa39e6b4e631620f00fa92",
+    "gate-report.md": "286eea28800f1cad0d87428eba3969d2b5b4d234f436fba49f1b54bb7eb25815",
+    "receipt.json": "636c2d003f5d807c1b6608455eeac9d4d2ad466142b5d32838748f3cd76fa636"
+  }
+}

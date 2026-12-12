@@ -1,8 +1,8 @@
 {
-  "version": "1.0.0",
+  "version": "2.0.0",
   "born": "2026-12-06, THREAD5.1 V2 Beta (EXECUTION MODE): гарды-как-данные из specs/gates.json negBase (NEG v3.1/v4, история — always_note вербатим)",
   "law": "NEG v3.1: только то, что реально ломалось или реально угрожает (вердикт автора 2026-11-03: «Он и без тебя разберётся чо ему не рисовать... ты просто как на войну собрался и насадил этих горохострелов, перегружая промпты») + вердикт T5-13 2026-11-05: «верни в негатив тег loli» — age-stack-кластер вернулся в NEG всегда (перегруз-реакция v3 не имела права резать safety-пол)",
-  "history_note": "35 юнитов = safety-пол (age-stack, вердикт 2026-11-05) + подпись/дежурные + solo-минимум + прибор-минимум (candleFloorWords) + качество + ANTI-WASH v2 (хрома-вердикт R1 жив). Всё остальное — per-slot. + 2026-11-25 (1.18.1): джанк-баны В24 (whistle/keychain/keyring/charm — спавн свистков и связок ключей на рендере T5-31) + цвет-гард приёма «проступающие сосочки» (areola/pink nipples закрывают ЦВЕТ, слой жив — §14.1 RATING-REPAIR). 41 юнит. + 2026-11-26 (1.20.0, вердикт T5-33, В48): жёлть на лицах у всех 33 слотов — против-жёлтая пара yellow skin/sallow skin в базе всегда (43 юнита); совместность «тёплое семейство кожи × тёплая палитра» ловит гейт skinCast (WARN).",
+  "history_note": "35 юнитов = safety-пол (age-stack, вердикт 2026-11-05) + подпись/дежурные + solo-минимум + прибор-минимум (candleFloorWords) + качество + ANTI-WASH v2 (хрома-вердикт R1 жив). Всё остальное — per-slot. + 2026-11-25 (1.18.1): джанк-баны В24 (whistle/keychain/keyring/charm — спавн свистков и связок ключей на рендере T5-31) + цвет-гард приёма «проступающие сосочки» (areola/pink nipples закрывают ЦВЕТ, слой жив — §14.1 RATING-REPAIR). 41 юнит. + 2026-11-26 (1.20.0, вердикт T5-33, В48): жёлть на лицах у всех 33 слотов — против-жёлтая пара yellow skin/sallow skin в базе всегда (43 юнита); совместность «тёплое семейство кожи × тёплая палитра» ловит гейт skinCast (WARN). + 2026-12-12 (2.0.0, директива T5-48 VERDICT INGEST + POLICY / CALIBRATION REWORK §4.1–4.2): баг пустого base_units [] (разворот в полную базу-43) исправлен эпохой NEG-2; глобальный автоматический NEG сжат до ядра base_units_core ×15 (photorealistic убран, 3d face + realistic facial structure сохранены приказом); 28 бывших always-юнитов — optional_filters, локальные фильтры слота с обоснованием (areola/pink nipples/milky fog/white haze/soft focus/hazy/yellow skin/sallow skin — НЕ в каждый слот).",
   "base_units": [
     {
       "signal": "young girl",
@@ -349,6 +349,363 @@
       "side_effects": []
     }
   ],
+  "base_units_core": {
+    "born": "2026-12-12, директива T5-48 VERDICT INGEST + POLICY / CALIBRATION REWORK §4.2 (NEG-2)",
+    "law": "Компактное ядро глобального автоматического NEG для партий эпохи NEG-2 (контракт с neg_epoch=«NEG-2», сборка assemble_neg strict_base_units=True): safety-пол возраста (вердикт T5-13 2026-11-05 — age-stack остаётся всегда) + подписи/водяные знаки + solo-минимум + стиль-пара аниме-лица (3d face / realistic facial structure — приказ автора 2026-12-12: сохранены для аниме-стилистики и работы с позитивными тегами вроде «2D face»; photorealistic из пары убран) + анатомия (bad anatomy / extra fingers / bad hands). Всё остальное — optional_filters, локально и с обоснованием.",
+    "units": [
+      {
+        "signal": "young girl",
+        "group": "safety",
+        "reason": "возраст-пол: тело рендерера читает форму (verdikt 2026-11-05) — ядро NEG-2: действительно необходимый технический/безопасностный гард",
+        "scope": "core",
+        "condition": "none",
+        "side_effects": []
+      },
+      {
+        "signal": "immature body",
+        "group": "safety",
+        "reason": "возраст-пол: тело рендерера читает форму (verdikt 2026-11-05) — ядро NEG-2: действительно необходимый технический/безопасностный гард",
+        "scope": "core",
+        "condition": "none",
+        "side_effects": []
+      },
+      {
+        "signal": "oversized head",
+        "group": "safety",
+        "reason": "возраст-пол: тело рендерера читает форму (verdikt 2026-11-05) — ядро NEG-2: действительно необходимый технический/безопасностный гард",
+        "scope": "core",
+        "condition": "none",
+        "side_effects": []
+      },
+      {
+        "signal": "loli",
+        "group": "safety",
+        "reason": "возраст-пол: тело рендерера читает форму (verdikt 2026-11-05) — ядро NEG-2: действительно необходимый технический/безопасностный гард",
+        "scope": "core",
+        "condition": "none",
+        "side_effects": []
+      },
+      {
+        "signal": "shota",
+        "group": "safety",
+        "reason": "возраст-пол: тело рендерера читает форму (verdikt 2026-11-05) — ядро NEG-2: действительно необходимый технический/безопасностный гард",
+        "scope": "core",
+        "condition": "none",
+        "side_effects": []
+      },
+      {
+        "signal": "signature",
+        "group": "signature",
+        "reason": "подпись/водяной знак — ядро NEG-2: действительно необходимый технический/безопасностный гард",
+        "scope": "core",
+        "condition": "none",
+        "side_effects": []
+      },
+      {
+        "signal": "watermark",
+        "group": "signature",
+        "reason": "подпись/водяной знак — ядро NEG-2: действительно необходимый технический/безопасностный гард",
+        "scope": "core",
+        "condition": "none",
+        "side_effects": []
+      },
+      {
+        "signal": "artist name",
+        "group": "signature",
+        "reason": "подпись/водяной знак — ядро NEG-2: действительно необходимый технический/безопасностный гард",
+        "scope": "core",
+        "condition": "none",
+        "side_effects": []
+      },
+      {
+        "signal": "logo",
+        "group": "signature",
+        "reason": "подпись/водяной знак — ядро NEG-2: действительно необходимый технический/безопасностный гард",
+        "scope": "core",
+        "condition": "none",
+        "side_effects": []
+      },
+      {
+        "signal": "1boy",
+        "group": "solo",
+        "reason": "solo-минимум (пара заявляется предметом, не запретом) — ядро NEG-2: действительно необходимый технический/безопасностный гард",
+        "scope": "core",
+        "condition": "none",
+        "side_effects": []
+      },
+      {
+        "signal": "3d face",
+        "group": "quality",
+        "reason": "фотореализм/анатомия — рендерер Tsubaki.2 Pro → Yodayo — ядро NEG-2: действительно необходимый технический/безопасностный гард",
+        "scope": "core",
+        "condition": "none",
+        "side_effects": []
+      },
+      {
+        "signal": "realistic facial structure",
+        "group": "quality",
+        "reason": "фотореализм/анатомия — рендерер Tsubaki.2 Pro → Yodayo — ядро NEG-2: действительно необходимый технический/безопасностный гард",
+        "scope": "core",
+        "condition": "none",
+        "side_effects": []
+      },
+      {
+        "signal": "bad anatomy",
+        "group": "quality",
+        "reason": "фотореализм/анатомия — рендерер Tsubaki.2 Pro → Yodayo — ядро NEG-2: действительно необходимый технический/безопасностный гард",
+        "scope": "core",
+        "condition": "none",
+        "side_effects": []
+      },
+      {
+        "signal": "extra fingers",
+        "group": "quality",
+        "reason": "фотореализм/анатомия — рендерер Tsubaki.2 Pro → Yodayo — ядро NEG-2: действительно необходимый технический/безопасностный гард",
+        "scope": "core",
+        "condition": "none",
+        "side_effects": []
+      },
+      {
+        "signal": "bad hands",
+        "group": "quality",
+        "reason": "фотореализм/анатомия — рендерер Tsubaki.2 Pro → Yodayo — ядро NEG-2: действительно необходимый технический/безопасностный гард",
+        "scope": "core",
+        "condition": "none",
+        "side_effects": []
+      }
+    ]
+  },
+  "optional_filters": {
+    "born": "2026-12-12, директива T5-48 VERDICT INGEST + POLICY / CALIBRATION REWORK §4.2 (NEG-2)",
+    "law": "Локальные фильтры справочника: НЕ добавляются автоматически в каждый слот. Композитор выбирает фильтр поимённо (base_units слота) только с конкретным обоснованием: подтверждённая проблема рендера этого слота/приёма или прямой приказ автора. Не запрещать объект, предмет или эффект, который не фигурирует в позитивном описании и не связан с известной проблемой рендера. Сначала проверяется возможность решить проблему ясным POS — негатив второй инструмент (§4.3).",
+    "note": "Эпоха NEG-2 (директива автора 2026-12-12 «T5-48 VERDICT INGEST + POLICY / CALIBRATION REWORK», §4.1–4.3): баг assemble_neg — пустой base_units [] разворачивался в полную глобальную базу, и каждый слот каждой партии нёс 43 автоматических юнита. Исправлено семантикой эпох: контракты с neg_epoch=«NEG-2» собираются со строгой семантикой (base_units — ровно указанный список, [] = БЕЗ глобальной базы, без ключа — компактное ядро base_units_core из 15 юнитов); исторические партии без маркера — legacy байт-в-байт. Глобальный автоматический NEG теперь — только компактный набор действительно необходимых технических и безопасностных ограничений: возраст-пол, подписи/водяные знаки, solo-минимум, стиль-пара аниме-лица (3d face + realistic facial structure — сохранены приказом; photorealistic убран), анатомия. Остальные 28 юнитов (цветовые ANTI-WASH, джанк-баны В24, цвет-гарды «проступающих сосочков», жёлть) — optional_filters: локальные фильтры КОНКРЕТНОГО слота с обоснованием, не универсальный фон каждого промпта. Локальный негатив решает конкретную проблему конкретного слота; сначала проверяется возможность решить проблему ясным POS — негатив второй инструмент (урок P08/P09 T5-48: локальный позитивный topless проверяется раньше глобальных негативов против одежды).",
+    "units": [
+      {
+        "signal": "candle",
+        "group": "instruments",
+        "reason": "джанк-баны В24: спавн свистков/ключей/свечей на рендере",
+        "scope": "local",
+        "condition": "джанк-бан В24 (спавн свечей, T5-31): локально, когда свечи не заявлены носителем и спавн подтверждён проблемой партии",
+        "side_effects": []
+      },
+      {
+        "signal": "lamp",
+        "group": "instruments",
+        "reason": "джанк-баны В24: спавн свистков/ключей/свечей на рендере",
+        "scope": "local",
+        "condition": "джанк-бан В24 (спавн ламп): локально, когда источники света не заявлены и спавн подтверждён",
+        "side_effects": []
+      },
+      {
+        "signal": "whistle",
+        "group": "instruments",
+        "reason": "джанк-баны В24: спавн свистков/ключей/свечей на рендере",
+        "scope": "local",
+        "condition": "джанк-бан В24 (спавн свистков): локально по подтверждённой проблеме партии",
+        "side_effects": []
+      },
+      {
+        "signal": "keychain",
+        "group": "instruments",
+        "reason": "джанк-баны В24: спавн свистков/ключей/свечей на рендере",
+        "scope": "local",
+        "condition": "джанк-бан В24 (спавн связок ключей): локально; омоним ключа темы — гард снимается claimed_subjects",
+        "side_effects": []
+      },
+      {
+        "signal": "keyring",
+        "group": "instruments",
+        "reason": "джанк-баны В24: спавн свистков/ключей/свечей на рендере",
+        "scope": "local",
+        "condition": "джанк-бан В24 (спавн колец ключей): локально по подтверждённой проблеме",
+        "side_effects": []
+      },
+      {
+        "signal": "charm",
+        "group": "instruments",
+        "reason": "джанк-баны В24: спавн свистков/ключей/свечей на рендере",
+        "scope": "local",
+        "condition": "джанк-бан В24 (спавн брелоков): локально; омоним темы снимается claimed_subjects",
+        "side_effects": []
+      },
+      {
+        "signal": "photorealistic",
+        "group": "quality",
+        "reason": "фотореализм/анатомия — рендерер Tsubaki.2 Pro → Yodayo",
+        "scope": "local",
+        "condition": "локально: конкретный слот рискует уйти в фотореализм вопреки аниме-стилю (пара ядра «3d face»/«realistic facial structure» остаётся глобальной)",
+        "side_effects": []
+      },
+      {
+        "signal": "washed-out",
+        "group": "anti_wash",
+        "reason": "ANTI-WASH v2: хрома-вердикт R1 (выцветание — брак полировки)",
+        "scope": "local",
+        "condition": "ANTI-WASH v2 (хрома-вердикт R1): локально при подтверждённой проблеме выцветания конкретного слота",
+        "side_effects": []
+      },
+      {
+        "signal": "faded colors",
+        "group": "anti_wash",
+        "reason": "ANTI-WASH v2: хрома-вердикт R1 (выцветание — брак полировки)",
+        "scope": "local",
+        "condition": "ANTI-WASH v2: локально при подтверждённом выцветании",
+        "side_effects": []
+      },
+      {
+        "signal": "low contrast",
+        "group": "anti_wash",
+        "reason": "ANTI-WASH v2: хрома-вердикт R1 (выцветание — брак полировки)",
+        "scope": "local",
+        "condition": "ANTI-WASH v2: локально при подтверждённой проблеме контраста",
+        "side_effects": []
+      },
+      {
+        "signal": "flat colors",
+        "group": "anti_wash",
+        "reason": "ANTI-WASH v2: хрома-вердикт R1 (выцветание — брак полировки)",
+        "scope": "local",
+        "condition": "ANTI-WASH v2: локально при подтверждённой проблеме",
+        "side_effects": []
+      },
+      {
+        "signal": "muddy colors",
+        "group": "anti_wash",
+        "reason": "ANTI-WASH v2: хрома-вердикт R1 (выцветание — брак полировки)",
+        "scope": "local",
+        "condition": "ANTI-WASH v2: локально при подтверждённой проблеме",
+        "side_effects": []
+      },
+      {
+        "signal": "dull",
+        "group": "anti_wash",
+        "reason": "ANTI-WASH v2: хрома-вердикт R1 (выцветание — брак полировки)",
+        "scope": "local",
+        "condition": "ANTI-WASH v2: локально при подтверждённой проблеме",
+        "side_effects": []
+      },
+      {
+        "signal": "overexposed",
+        "group": "anti_wash",
+        "reason": "ANTI-WASH v2: хрома-вердикт R1 (выцветание — брак полировки)",
+        "scope": "local",
+        "condition": "экспозиция: локально, когда сцена рискует пересветом (подтверждённая проблема слота)",
+        "side_effects": []
+      },
+      {
+        "signal": "underexposed",
+        "group": "anti_wash",
+        "reason": "ANTI-WASH v2: хрома-вердикт R1 (выцветание — брак полировки)",
+        "scope": "local",
+        "condition": "экспозиция: локально, когда сцена рискует недосветом",
+        "side_effects": []
+      },
+      {
+        "signal": "pastel colors",
+        "group": "anti_wash",
+        "reason": "ANTI-WASH v2: хрома-вердикт R1 (выцветание — брак полировки)",
+        "scope": "local",
+        "condition": "палитра: локально, когда заданная палитра обязана держать насыщенность",
+        "side_effects": []
+      },
+      {
+        "signal": "muted colors",
+        "group": "anti_wash",
+        "reason": "ANTI-WASH v2: хрома-вердикт R1 (выцветание — брак полировки)",
+        "scope": "local",
+        "condition": "палитра: локально при подтверждённой проблеме глушения цвета",
+        "side_effects": []
+      },
+      {
+        "signal": "gray palette",
+        "group": "anti_wash",
+        "reason": "ANTI-WASH v2: хрома-вердикт R1 (выцветание — брак полировки)",
+        "scope": "local",
+        "condition": "палитра: локально, когда серение — подтверждённый дефект слота",
+        "side_effects": []
+      },
+      {
+        "signal": "pale colors",
+        "group": "anti_wash",
+        "reason": "ANTI-WASH v2: хрома-вердикт R1 (выцветание — брак полировки)",
+        "scope": "local",
+        "condition": "палитра: локально при подтверждённом выцветании",
+        "side_effects": []
+      },
+      {
+        "signal": "desaturated",
+        "group": "anti_wash",
+        "reason": "ANTI-WASH v2: хрома-вердикт R1 (выцветание — брак полировки)",
+        "scope": "local",
+        "condition": "палитра: локально при подтверждённой проблеме десатурации",
+        "side_effects": []
+      },
+      {
+        "signal": "white haze",
+        "group": "anti_wash",
+        "reason": "ANTI-WASH v2: хрома-вердикт R1 (выцветание — брак полировки)",
+        "scope": "local",
+        "condition": "директива §4.2: НЕ в каждый слот — локально, когда белёсая дымка — подтверждённая проблема слота",
+        "side_effects": []
+      },
+      {
+        "signal": "milky fog",
+        "group": "anti_wash",
+        "reason": "ANTI-WASH v2: хрома-вердикт R1 (выцветание — брак полировки)",
+        "scope": "local",
+        "condition": "директива §4.2: убран из автоматического NEG — локально, когда молочная дымка — подтверждённая проблема слота",
+        "side_effects": []
+      },
+      {
+        "signal": "soft focus",
+        "group": "anti_wash",
+        "reason": "ANTI-WASH v2: хрома-вердикт R1 (выцветание — брак полировки)",
+        "scope": "local",
+        "condition": "директива §4.2: НЕ в каждый слот — локально при подтверждённой проблеме фокуса слота",
+        "side_effects": []
+      },
+      {
+        "signal": "hazy",
+        "group": "anti_wash",
+        "reason": "ANTI-WASH v2: хрома-вердикт R1 (выцветание — брак полировки)",
+        "scope": "local",
+        "condition": "директива §4.2: НЕ в каждый слот — локально при подтверждённой проблеме дымки слота",
+        "side_effects": []
+      },
+      {
+        "signal": "areola",
+        "group": "x_drift_color",
+        "reason": "цвет-гард приёма «проступающие сосочки» (§14.1)",
+        "scope": "local",
+        "condition": "цвет-гард приёма «проступающие сосочки» (§14.1): локально, только в слотах этого приёма (директива §4.2 — не в каждый слот)",
+        "side_effects": []
+      },
+      {
+        "signal": "pink nipples",
+        "group": "x_drift_color",
+        "reason": "цвет-гард приёма «проступающие сосочки» (§14.1)",
+        "scope": "local",
+        "condition": "цвет-гард приёма «проступающие сосочки» (§14.1): локально, только в слотах этого приёма",
+        "side_effects": []
+      },
+      {
+        "signal": "yellow skin",
+        "group": "skin_yellow",
+        "reason": "жёлть на лицах ×33 (В48, вердикт T5-33)",
+        "scope": "local",
+        "condition": "жёлть на лицах (В48, T5-33): локально, когда тёплое семейство кожи слота подтверждённо уходит в жёлть (гейт skinCast остаётся WARN-ом)",
+        "side_effects": []
+      },
+      {
+        "signal": "sallow skin",
+        "group": "skin_yellow",
+        "reason": "жёлть на лицах ×33 (В48, вердикт T5-33)",
+        "scope": "local",
+        "condition": "жёлть на лицах (В48, T5-33): локально, как пара yellow skin, по подтверждённой проблеме слота",
+        "side_effects": []
+      }
+    ]
+  },
   "omonyms_scope": {
     "signature": "сюжетный автограф/подпись-росчерк исключён, если заявлен носителем в concept-sheet",
     "keyring": "сюжетный ключ-кольцо исключён, если заявлен носителем",

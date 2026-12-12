@@ -32,6 +32,43 @@ def _neg_base() -> dict:
     return json.loads(NEG_FILE.read_text(encoding="utf-8"))
 
 
+# --------------------------------------------- эпоха NEG (директива 2026-12-12)
+#
+# Директива автора «T5-48 VERDICT INGEST + POLICY / CALIBRATION REWORK»
+# (2026-12-12, §4.1/§4.2): assemble_neg() ошибочно разворачивал ПУСТОЙ
+# список base_units в полную глобальную базу — явное «без базы» было
+# невозможно, и каждый слот нес 43 глобальных юнита мусора. Семантика
+# разделена по эпохам (как law_epoch): исторические партии (T5-42…
+# T5-48, без маркера) держат legacy-поведение байт-в-байт — их NEG уже
+# отрендерен, история не переписывается; новые партии несут в контракте
+# neg_epoch="NEG-2" (strict): ключ base_units есть — ровно указанный
+# список, [] = БЕЗ глобальной базы; ключа нет — компактное ядро
+# base_units_core (15 юнитов: safety + подписи + solo + стиль-пара +
+# анатомия), всё остальное — локальные фильтры справочника с обоснованием.
+
+NEG_EPOCHS = {
+    None: "legacy — исторические партии (без маркера): base_units [] → вся база-43 (байт-в-байт)",
+    "NEG-2": "strict — ключ base_units = ровно указанный список ([] = без базы); без ключа — компактное ядро; optional_filters — только локально",
+}
+
+
+def resolve_neg_epoch(marker: object) -> bool:
+    """Маркер neg_epoch контракта → strict-семантика base_units (NEG-2).
+
+    Возвращает False (legacy) для контрактов без маркера — byte-совмести-
+    мость исторических партий. Громкий ValueError для неизвестного маркера:
+    контракт обязан называть известную эпоху, молчаливый legacy для
+    опечатки — та самая «тихая подмена», против которой директива.
+    """
+    if marker is None or marker == "":
+        return False
+    if marker == "NEG-2":
+        return True
+    raise ValueError(
+        f"neg_epoch «{marker}»: нет в реестре эпох NEG {tuple(NEG_EPOCHS)} — "
+        "громкий отказ, не молчаливый legacy (директива 2026-12-12, §4.1)")
+
+
 def assemble_pos(slot_pos: dict) -> str:
     """Поля грамматики → POS-текст (мультистрочный формат, ≥4 семантических
     строк; поле выпадает, если пустое). Возвращает текст для копировалки."""
@@ -53,13 +90,24 @@ def pos_text_flat(pos_text: str) -> str:
 
 
 def assemble_neg(slot_neg: dict, claimed_subjects: list[str] | None = None,
-                 word_boundary: bool = False) -> str:
-    """NEG = база-43 + тематические гарды слота.
+                 word_boundary: bool = False,
+                 strict_base_units: bool = False) -> str:
+    """NEG = базовые юниты + тематические гарды слота.
 
-    База-43 — всегда-юниты партии: если base_units не заданы явно, NEG несёт
-    ВСЮ базу (гарды с condition активны, только если их сюжетный предмет НЕ
-    заявлен концепцией слота — claimed_subjects; «сюжетный предмет исключён,
-    если он заявлен носителем», II-07 §3.3).
+    Эпоха NEG (директива автора 2026-12-12, §4.1):
+    - legacy (дефолт, исторические партии без маркера neg_epoch): база-43 —
+      если base_units не заданы явно, NEG несёт ВСЮ базу; ПУСТОЙ список
+      исторически разворачивался в полную базу (дефект §4.1 — сохранён
+      только как байт-в-байт поведение отрендеренных партий);
+    - strict_base_units=True (NEG-2, новые партии): ключ base_units
+      присутствует — используется РОВНО указанный список (пустой [] = БЕЗ
+      глобальной базы); ключ отсутствует — компактное ядро базы
+      base_units_core; optional_filters справочника выбираемы поимённо
+      как ЛОКАЛЬНЫЕ фильтры конкретного слота с обоснованием (§4.2).
+
+    База — всегда-юниты партии: гарды с condition активны, только если их
+    сюжетный предмет НЕ заявлен концепцией слота — claimed_subjects
+    («сюжетный предмет исключён, если он заявлен носителем», II-07 §3.3).
 
     word_boundary (F7, аудит 2026-12-11): claimed-подавление по границе
     слова В ОБЕ СТОРОНЫ (\b…\b) — стандарт сборки NEG партий post-LAW
@@ -76,12 +124,32 @@ def assemble_neg(slot_neg: dict, claimed_subjects: list[str] | None = None,
     """
     neg = _neg_base()
     claimed = {c.lower().strip() for c in (claimed_subjects or []) if c}
-    selected = list(slot_neg.get("base_units") or [])
-    if not selected:
-        selected = [b["signal"] for b in neg["base_units"]]
+    # Директива 2026-12-12 (§4.1): строгая семантика base_units по эпохе.
+    # strict (NEG-2): ключ присутствует — ровно указанный список; [] = БЕЗ
+    # глобальной базы (никаких автоматических разворачиваний пустого
+    # списка в полный глобальный NEG); ключ отсутствует — компактное ядро
+    # base_units_core. legacy: историческое поведение байт-в-байт —
+    # отсутствующий И пустой список = «настройки нет» → вся база-43
+    # (замороженные verify-only и отрендеренные партии не переписываются).
+    if "base_units" in slot_neg:
+        selected = list(slot_neg.get("base_units") or [])
+        if not selected and not strict_base_units:
+            selected = [b["signal"] for b in neg["base_units"]]
+    else:
+        _core = (neg.get("base_units_core") or {}).get("units") or []
+        selected = [b["signal"] for b in
+                    (_core if strict_base_units else neg["base_units"])]
     units: list[str] = []
     for u in selected:
         unit = next((b for b in neg["base_units"] if b["signal"] == u), None)
+        # strict (NEG-2, §4.2): локальные фильтры справочника выбираемы
+        # поимённо через base_units слота (обоснование — за композитором);
+        # опознание юнита — по всему справочнику, не только базе-43
+        if unit is None and strict_base_units:
+            _core = (neg.get("base_units_core") or {}).get("units") or []
+            _opt = (neg.get("optional_filters") or {}).get("units") or []
+            unit = next(
+                (b for b in _core + _opt if b["signal"] == u), None)
         if unit is None:
             continue  # неизвестный базовый юнит — не берём (lint_gates negBase словит громко)
         # омоном-заявка: сюжетный предмет заявлен носителем концепции —

@@ -86,6 +86,12 @@ def build(batch_id: str) -> dict:
     # реестра/маркера нет — legacy-путь, артефакты байт-в-байт
     profile, post_law = q.resolve_law_profile(contract.get("law_epoch"))
 
+    # --- эпоха NEG (директива автора 2026-12-12, §4.1): strict-семантика
+    # base_units для партий NEG-2 (компактное ядро + явные списки);
+    # исторические партии без маркера — legacy байт-в-байт (их NEG уже
+    # отрендерен, история не переписывается)
+    strict_neg = pp.resolve_neg_epoch(contract.get("neg_epoch"))
+
     # --- сборка слотов (ASSEMBLY): POS-текст из полей грамматики
     slots = []
     for s in contract["slots"]:
@@ -95,9 +101,11 @@ def build(batch_id: str) -> dict:
         # legacy — исторический substring (замороженные байт-в-байт:
         # T5-42-beta P11/P13 держатся на substring-подавлении, см.
         # докстринг assemble_neg и пред-проверку R3 аудита §5)
+        # Эпоха NEG (директива 2026-12-12, §4.1): strict-семантика
+        # base_units — параметром из маркера neg_epoch контракта
         neg_text = s.get("neg_text") or pp.assemble_neg(
             s["neg"], claimed_subjects=s.get("claimed_subjects"),
-            word_boundary=post_law)
+            word_boundary=post_law, strict_base_units=strict_neg)
         slot = {**s, "pos_text": pos_text, "neg_text": neg_text}
         slots.append(slot)
     contract["slots"] = slots

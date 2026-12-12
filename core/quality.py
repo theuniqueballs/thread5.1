@@ -554,7 +554,17 @@ def lint_gates(contract: dict, chars: dict, projections: dict) -> dict:
 
     # negBase: неизвестные базовые юниты — assemble_neg молча пропускает,
     # гейт делает это громким (комментарий сборщика больше не врёт, F6.4)
-    known_units = {b["signal"] for b in pp._neg_base()["base_units"]}
+    # Эпоха NEG (директива 2026-12-12, §4.2): строгая партия (neg_epoch
+    # NEG-2) может поимённо выбирать локальные фильтры справочника —
+    # известные юниты расширяются ядром и optional_filters; legacy-партии
+    # без маркера опознают только историческую базу-43 (байт-в-байт)
+    _nb = pp._neg_base()
+    known_units = {b["signal"] for b in _nb["base_units"]}
+    if contract.get("neg_epoch") == "NEG-2":
+        known_units |= {b["signal"] for b in
+                        (_nb.get("base_units_core") or {}).get("units") or []}
+        known_units |= {b["signal"] for b in
+                        (_nb.get("optional_filters") or {}).get("units") or []}
     for s in slots:
         unknown = [u for u in (s.get("neg") or {}).get("base_units") or []
                    if u not in known_units]

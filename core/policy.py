@@ -157,11 +157,215 @@ def validate_future_slots(slots: list[dict]) -> list[str]:
 
 def validate_future_contract(contract: dict) -> list[str]:
     """Полный гейт БУДУЩЕЙ партии: каст + слоты + дрейф поз + темы.
-    Один вход для новых билдеров."""
+    Один вход для новых билдеров.
+
+    Директива автора 2026-12-12 (T5-48 VERDICT INGEST + POLICY /
+    CALIBRATION REWORK): + VOLT minimum R (§2), + умная ротация тройки
+    OC (§3), + согласование эпох закона и NEG (§4.1/§6.2). Исторические
+    партии не пересматриваются: T5-48 (VOLT PG-13 ×3, повтор тройки
+    T5-47) — задокументированные несоответствия новой политике, зафик-
+    сированные в отчёте, не повод для пересборки отрендеренной партии.
+    """
     return (validate_cast(contract.get("concepts") or [])
             + validate_future_slots(contract.get("slots") or [])
             + pp.check_pose_action_drift(contract)
-            + check_oc_topics(contract))
+            + check_oc_topics(contract)
+            + check_volt_minimum_rating(contract)
+            + check_oc_trio_rotation(contract)
+            + check_neg_epoch(contract))
+
+
+# --------------------------------------------- VOLT minimum R (директива §2)
+#
+# Правило автора (2026-12-12): VOLT не может иметь requested rating ниже
+# R. VOLT — не просто категория необычной композиции: в ней присутствует
+# эротическое, возбуждающее или иное явно сексуально заряжённое
+# направление, соответствующее как минимум R. Задумка ниже R — NICHE,
+# не VOLT. Фактический тир после рендера НЕ переписывается ради статистики:
+# VOLT-слот с фактическим PG-13 помечается VOLT_RENDER_TIER_MISMATCH
+# (наблюдение в LAB-сторе), requested rating не подменяет факт.
+
+VOLT_MINIMUM_TIERS = ("R", "R+", "X")
+
+
+def check_volt_minimum_rating(contract: dict) -> list[str]:
+    """Запрет сборки VOLT-слота с заявкой ниже R (precheck/contract
+    validation, директива §2.1–2.3). Возвращает список проблем."""
+    problems: list[str] = []
+    for s in contract.get("slots") or []:
+        if (s.get("genre") or "").strip().upper() != "VOLT":
+            continue
+        claim = s.get("claim")
+        if claim in VOLT_MINIMUM_TIERS:
+            continue
+        problems.append(
+            f"{s.get('id')} VOLT: заявка {claim!r} ниже R — VOLT несёт явно "
+            "сексуально заряжённое направление уровня минимум R; концепция "
+            "ниже R — NICHE, не VOLT (директива 2026-12-12, §2)")
+    return problems
+
+
+def volt_render_mismatch_slots(contract: dict,
+                                observations: list[dict]) -> list[str]:
+    """После рендера: VOLT-слоты с фактическим тиром ниже R (§2.4).
+
+    Фактический PG-13/SFW сохраняется как реальный результат автора —
+    тир не исправляется ради красивой статистики и не подменяется
+    requested rating. Возвращает метки «PXX: VOLT_RENDER_TIER_MISMATCH
+    (факт <R, сохранён как есть)» для LAB/отчёта."""
+    by_slot = {o.get("slot_id"): o for o in observations or []}
+    marks: list[str] = []
+    for s in contract.get("slots") or []:
+        if (s.get("genre") or "").strip().upper() != "VOLT":
+            continue
+        obs = by_slot.get(s.get("id"))
+        if not obs:
+            continue
+        actual = obs.get("actual_render_rating")
+        if actual in (None, "R", "R+", "X"):
+            continue  # Pending — не выдумываем; R+ и выше — норма VOLT
+        marks.append(
+            f"{s['id']}: VOLT_RENDER_TIER_MISMATCH (факт {actual} < R — "
+            "сохранён как реальный результат, тир не поднимается и не "
+            "подменяется заявкой)")
+    return marks
+
+
+# --------------------------------------- умная ротация тройки OC (директива §3)
+#
+# Правило автора (2026-12-12, после повтора T5-47 → T5-48): по умолчанию
+# персонажи непосредственно предыдущей партии не выбираются; предпочитать
+# давно не появлявшихся; учитывать пригодность под тему и полноту канона;
+# НЕ абсолютный запрет и НЕ требование прокрутить весь каст; явный запрос
+# автора на конкретного OC всегда приоритетен и разрешает повтор; если
+# трёх подходящих без недавнего повтора нет — не добавлять случайных и не
+# повторять молча: вывести причину и запросить решение автора.
+
+
+def _batch_sort_key(batch_id: str) -> tuple:
+    """Ключ порядка партий: T5-42-beta < T5-43 < … < T5-48 (суффикс
+    «-beta» — ранняя вариация того же номера)."""
+    m = re.match(r"^T5-(\d+)(.*)$", str(batch_id or ""))
+    if not m:
+        return (0, 1, str(batch_id))
+    return (int(m.group(1)), 1 if m.group(2) else 0, str(batch_id))
+
+
+def oc_participation_history() -> dict[str, dict]:
+    """История участия OC в партиях по диску (batches/*/contract.json).
+
+    Возвращает {batch_id: {"oc_canon_trio": sorted ids тройки OC CANON,
+    "participants": sorted ids всех OC в любых слотах партии}}. Порядок
+    партий выводится сортировкой ключа (T5-42-beta < … < T5-48).
+    Повреждённый контракт партии — громкий ValueError (история ротации —
+    policy-критичные данные, тихий пропуск подменял бы факт)."""
+    batches_dir = ROOT / "batches"
+    active_oc = _active_oc_ids()
+    history: dict[str, dict] = {}
+    for cdir in sorted(batches_dir.iterdir()):
+        cfile = cdir / "contract.json"
+        if not cfile.is_file():
+            continue
+        try:
+            contract = json.loads(cfile.read_text(encoding="utf-8"))
+        except (ValueError, OSError) as e:
+            raise ValueError(
+                f"{cdir.name}: contract.json не читается — история ротации "
+                f"OC не собирается молча ({e})") from e
+        trio, participants = set(), set()
+        concepts = {c.get("id"): c for c in contract.get("concepts") or []}
+        for s in contract.get("slots") or []:
+            cid = s.get("character_id")
+            if cid not in active_oc:
+                continue
+            participants.add(cid)
+            c = concepts.get(s.get("id")) or {}
+            if c.get("class") == "OC_CANON":
+                trio.add(cid)
+        history[cdir.name] = {"oc_canon_trio": sorted(trio),
+                              "participants": sorted(participants)}
+    return history
+
+
+def _previous_batch(history: dict, current_batch: object) -> str | None:
+    """Непосредственно предыдущая партия по номеру (текущая исключается)."""
+    others = [b for b in history if b != current_batch]
+    if not others:
+        return None
+    return max(others, key=_batch_sort_key)
+
+
+def check_oc_trio_rotation(contract: dict,
+                           history: dict | None = None) -> list[str]:
+    """Полный молчаливый повтор тройки OC CANON предыдущей партии — FAIL.
+
+    Директива §3: не абсолютный запрет (частичное пересечение допустимо —
+    автор может намеренно вернуть конкретного персонажа), но полный повтор
+    «как в прошлый раз» молча не собирается. Явное решение автора
+    разрешает повтор: контракт несёт oc_canon_trio.explicit_author_repeat
+    = true (автор поимённо подтвердил повтор тройки — прецедент T5-48,
+    где повтор был прямым приказом автора, остаётся историей).
+    T5-48 задним числом не меняется: повтор зафиксирован как основание
+    нового правила (директива §3)."""
+    oc_concepts = [c for c in contract.get("concepts") or []
+                   if c.get("class") == "OC_CANON"]
+    if not oc_concepts:
+        return []
+    trio = {c.get("character_id") for c in oc_concepts if c.get("character_id")}
+    if len(trio) < 3:
+        return []  # неполную тройку ловит validate_cast — свой гейт
+    history = history if history is not None else oc_participation_history()
+    prev = _previous_batch(history, contract.get("batch_id"))
+    if not prev:
+        return []  # предыдущей партии нет — правилу нечего проверять
+    prev_trio = set(history[prev]["oc_canon_trio"])
+    if not prev_trio or trio != prev_trio:
+        return []  # не полный повтор
+    oc_meta = contract.get("oc_canon_trio") or {}
+    if oc_meta.get("explicit_author_repeat") is True:
+        return []  # явное решение автора — повтор разрешён (§3.5)
+    return [
+        f"тройка OC CANON {sorted(trio)} полностью повторяет тройку "
+        f"предыдущей партии {prev} — умная ротация по умолчанию не выбирает "
+        "персонажей предыдущей партии (директива 2026-12-12, §3): "
+        "ротация (propose_oc_trio) либо явное решение автора "
+        "(oc_canon_trio.explicit_author_repeat=true)"]
+
+
+# ------------------------------------- согласование эпох LAW × NEG (§4.1/§6.2)
+
+LAW_21_HISTORICAL_BATCHES = {"T5-48"}
+"""LAW-2.1 — историческая эпоха T5-48 (первая партия профиля). Новые партии
+не собираются под LAW-2.1: hold-81 floor снят с будущих партий директивой
+§8 (T5-48: 0/8 подтверждений R+ у hold-81-заявок, P02 пересмотрен)."""
+
+
+def check_neg_epoch(contract: dict) -> list[str]:
+    """Партия новой эпохи закона собирается со строгой семантикой NEG.
+
+    - law_epoch=LAW-2.2 (профиль после переработки R+ calibration) требует
+      neg_epoch=«NEG-2»: компактное ядро базы + явные списки base_units,
+      никакого автоматического разворачивания пустого списка (§4.1);
+    - law_epoch=LAW-2.1 вне исторической партии T5-48 — отказ: hold-81
+      floor не возвращается в будущие партии (§6.2/§8), T5-48 — история.
+    """
+    law = contract.get("law_epoch")
+    neg = contract.get("neg_epoch")
+    problems: list[str] = []
+    if law == "LAW-2.2" and neg != "NEG-2":
+        problems.append(
+            "контракт LAW-2.2 без neg_epoch=NEG-2 — новая эпоха закона "
+            "собирается со строгой семантикой NEG (компактное ядро + "
+            "явные списки base_units, §4.1 директивы 2026-12-12)")
+    if (law == "LAW-2.1"
+            and contract.get("batch_id") not in LAW_21_HISTORICAL_BATCHES):
+        problems.append(
+            f"контракт собран под LAW-2.1 вне исторической партии "
+            f"{sorted(LAW_21_HISTORICAL_BATCHES)} — новые партии несут "
+            "LAW-2.2 (директива §6.2: hold-81 floor снят с будущих партий "
+            "после T5-48 0/8; T5-48 — отрендеренная история, не "
+            "пересобирается)")
+    return problems
 
 
 # ------------------------------------------------ темы OC CANON (ADDENDUM №5 §X)
@@ -381,20 +585,56 @@ def check_oc_topics(contract: dict) -> list[str]:
 
 # --------------------------------------------------------------- предложение тройки
 
-def propose_oc_trio(theme_hints: list[str] | None = None) -> dict:
+def propose_oc_trio(theme_hints: list[str] | None = None,
+                    explicit_choices: list[str] | None = None,
+                    previous_batch: str | None = None) -> dict:
     """Предложить три кандидатуры в тройку OC CANON для авторского решения.
 
-    ПРАВИЛО: автор не назвал троицу — её НЕ выбирают молча и не подставляют
-    весь реестр. Ранжирование по теме — только ПОДСКАЗКА автору; ничего
-    не пишется ни в контракт, ни в ядро. Кандидатура без полных appearance
-    locks честно помечается: включение в тройку требует полных каноничных
-    ограничений внешности.
+    УМНАЯ РОТАЦИЯ (директива автора 2026-12-12, §3 — после повтора
+    T5-47 → T5-48):
+    1. По умолчанию НЕ предлагаются персонажи, участвовавшие в
+       непосредственно предыдущей партии (история по диску; предыдущая —
+       старший номер партии, не считая собираемой).
+    2. При прочих равных предпочитаются давно не появлявшиеся (сортировка
+       по давности последнего участия).
+    3. Пригодность под тему (theme_hints) — главный ранг; полнота канона
+       обязательна: кандидатом становится только OC с полными appearance
+       locks (тройка без полных locks не собирается — validate_cast).
+       Персонаж НЕ выбирается только ради формальной ротации.
+    4. Это не абсолютный запрет и не требование прокрутить весь каст:
+       явный запрос автора (explicit_choices) всегда приоритетен и
+       РАЗРЕШАЕТ ПОВТОР — поимённо выбранные автором OC идут первыми с
+       пометкой author_choice.
+    5. Если трёх подходящих кандидатов без недавнего повтора найти не
+       удалось — список короче трёх с ключом ask_author и причиной:
+       случайных/неподходящих OC не добавляем, старых молча не повторяем —
+       решение за автором.
+
+    Ранжирование детерминировано (тема → давность → алфавит); ничего не
+    пишется ни в контракт, ни в ядро.
     """
     hints = [h.lower() for h in (theme_hints or []) if h]
-    scored: list[tuple[int, str, str]] = []
+    history = oc_participation_history()
+    current = previous_batch  # собираемая партия в истории не значится
+    prev = _previous_batch(history, current)
+    recent = set(history[prev]["participants"]) if prev else set()
+    last_used: dict[str, int] = {}
+    for bid, rec in history.items():
+        n = _batch_sort_key(bid)[0]
+        for cid in rec["participants"]:
+            last_used[cid] = max(last_used.get(cid, 0), n)
+    explicit = [c for c in (explicit_choices or []) if c]
+
+    scored: list[tuple] = []
     for cid, c in cc.load_core().items():
         if c["kind"] != "OC" or c["status"] != "active":
             continue
+        if not cc.has_full_locks(cid):
+            continue  # полнота канона обязательна (§3.3) — тройка без locks не собирается
+        if cid in explicit:
+            continue  # явные выборы автора обрабатываются отдельно (первые)
+        if cid in recent and cid not in explicit:
+            continue  # default cooldown (§3.1); явный запрос автора — в explicit
         blob = " ".join(filter(None, [
             c["name"],
             " ".join(str(m) for m in c["appearance"].get("signature_marks") or []),
@@ -403,21 +643,54 @@ def propose_oc_trio(theme_hints: list[str] | None = None) -> dict:
             (c["usage"].get("notes") or "") if isinstance(c["usage"], dict) else "",
         ])).lower()
         score = sum(1 for h in hints if h and h in blob)
-        scored.append((score, cid, c["name"]))
-    scored.sort(key=lambda t: (-t[0], t[1]))  # тема → алфавит: детерминизм
-    proposals = [
-        {"character_id": cid, "name": name, "full_locks": cc.has_full_locks(cid)}
-        for _s, cid, name in scored[:3]
-    ]
-    return {
+        scored.append((-score, last_used.get(cid, 0), cid, c["name"]))
+    scored.sort()  # тема → давность (меньше = давно не появлялся) → алфавит
+
+    proposals: list[dict] = []
+    for cid in explicit:
+        c = cc.load_core().get(cid)
+        if c is None or c.get("kind") != "OC" or c.get("status") != "active":
+            continue
+        proposals.append({
+            "character_id": cid, "name": c["name"],
+            "full_locks": cc.has_full_locks(cid),
+            "author_choice": True,
+            "last_used_batch": last_used.get(cid),
+        })
+    for _s, _u, cid, name in scored[:max(0, 3 - len(proposals))]:
+        proposals.append({
+            "character_id": cid, "name": name,
+            "full_locks": True,
+            "last_used_batch": last_used.get(cid),
+        })
+    ask_author = len(proposals) < 3
+    out = {
         "proposal": proposals,
         "note": ("ПРЕДЛОЖЕНИЕ — решает автор. Молчание автора ≠ выбор. "
                  "Включение в тройку OC CANON требует полных каноничных "
-                 "ограничений внешности (essential appearance locks); "
-                 "кандидатура с full_locks=false требует их до включения."),
-        "source": "thread5/specs/oc-canon.json selection_rule "
-                  "(автор выбирает 3 активных OC под тему; ротации нет)",
+                 "ограничений внешности (essential appearance locks)."),
+        "source": ("умная ротация автора 2026-12-12 (§3): по умолчанию без "
+                   "участников предыдущей партии, предпочтение давно не "
+                   "появлявшимся, полные locks обязательны; явный выбор "
+                   "автора (author_choice) разрешает повтор; <3 "
+                   "подходящих → ask_author, без случайной подмены"),
+        "rotation": {
+            "previous_batch": prev,
+            "cooldown_default": sorted(recent) if prev else [],
+            "rule": ("не абсолютный запрет; полный молчаливый повтор тройки "
+                     "запрещён гейтом check_oc_trio_rotation; повтор по "
+                     "явному решению автора — oc_canon_trio."
+                     "explicit_author_repeat=true"),
+        },
     }
+    if ask_author:
+        out["ask_author"] = (
+            f"подходящих кандидатов без недавнего повтора меньше трёх "
+            f"({len(proposals)}/3"
+            + (f", предыдущая партия {prev}" if prev else "")
+            + "): случайные/неподходящие OC не добавляются и старые молча "
+            "не повторяются — решение за автором (директива §3.6)")
+    return out
 
 
 # --------------------------------------------------------------- честность рейтинга
