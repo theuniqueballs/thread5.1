@@ -18,6 +18,14 @@
     "v1_launch_forbidden": "cd thread5 && bun run dev — резолвер приложения считает 'cwd с batches/' каноничным, а в снимке есть batches/ T5-01..41: прилавок молча покажет данные V1 как актуальные (корень жалобы 'сайт показывает старое')"
   },
   "forge_registry_v2": "bot-forge/specs/forge-bridge.json",
+  "rplus_lab": {
+    "status": "READY FOR AUTHOR CALIBRATION (ADDENDUM 2026-12-13: R+ CALIBRATION LAB — 200-ENTRY RESEARCH AUDIT + INTERACTIVE UI)",
+    "data": "data/rplus-calibration/",
+    "overlay": "ui-rplus-lab/",
+    "builder": "tools/build_rplus_lab.py",
+    "session_runtime": ".runtime-ui/rplus-calibration-session.json",
+    "scope": "исследовательский ресурс калибровки автора: 200 техник × 10 категорий, квиз, вердикты, исследователь сочетаний, источники; НЕ интегрируется в продакшн-промпты без решения автора"
+  },
   "so_shelf_v2": {
     "path": "special/",
     "status": "рабочая SO-полка V2 (AUTHOR DECISIONS 2026-12-09 §6): мигрирована байт-в-байт из thread5/special; 2026-12-13 — директива автора ANA SO-25 REISSUE + DOE SO-26 DELIVERY: SO-25 переиздан (активное = FORGE SO-18 «СЕМЬ МИНУТ» B-10 Ana; прежняя версия «ЗАПИСКА ПОД ЖУРНАЛОМ»/FORGE SO-17 — special/archive/ byte-for-byte), SO-26 добавлен (FORGE SO-19 «ДЕВОЧКА У ОКНА» B-11 Doe); JSON-квитанции машины — special/gate-receipts/; снимок V1 — замороженная история; прилавок читает полку через tools/run_ui.sh (симлинк .runtime-ui/special → special/)",

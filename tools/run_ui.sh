@@ -177,6 +177,20 @@ if [ ! -d node_modules ]; then
   bun install --frozen-lockfile
 fi
 
+# --- 3.5 R+ CALIBRATION LAB (ADDENDUM 2026-12-13) ------------------------
+# Статичный справочник лаборатории (200 техник + источники + матрица связей)
+# — симлинк V2-каталога в runtime-дерево (как SO-полка; сессия автора —
+# отдельный записываемый файл rplus-calibration-session.json в runtime).
+# Оверлей приложения (новые страницы/роуты + нав-патч «R+ ЛАБ») —
+# аддитивно в runtime-копию; снимок thread5/ READ ONLY не редактируется.
+if [ -d "$ROOT/ui-rplus-lab" ] && [ -d "$ROOT/data/rplus-calibration" ]; then
+  ln -sfn "$ROOT/data/rplus-calibration" "$RUNTIME/rplus-calibration"
+  python3 "$ROOT/ui-rplus-lab/apply_overlay.py" --app "$APP" --root "$ROOT" || {
+    echo "✗ оверлей R+ Lab не применился — запуск остановлен (не прятать ошибку)"
+    exit 1
+  }
+fi
+
 # --- 4. запуск прилавка на runtime-дереве данных ---------------------------
 export T5_ROOT="$RUNTIME"
 echo "── прилавок: http://localhost:$PORT · T5_ROOT=$RUNTIME · партии: ${BATCHES[*]}"

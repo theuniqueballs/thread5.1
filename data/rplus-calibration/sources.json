@@ -1,0 +1,195 @@
+{
+  "schema": "rplus-sources/1",
+  "principle": "Никогда не запрещать тематически уместный визуальный элемент лишь за распространённость/узнаваемость (вердикт T5-49, 2026-12-13). Повтор управляется распределением, ротацией и вариацией — не глобальным баном. Негативное ограничение обосновывается конкретной продемонстрированной проблемой и по возможности локально.",
+  "sources": [
+    {
+      "id": "SRC-01",
+      "name": "Danbooru — Tag Groups (индекс таксономий)",
+      "url": "https://danbooru.donmai.us/wiki_pages/tag_groups",
+      "type": "public art-tagging taxonomy",
+      "strength": "high",
+      "note": "Индексный список тег-групп публичной арт-таксономии: одежда, аксессуары, композиционные и материальные конвенции. Подтверждает существование устойчивых групп визуальных конвенций как классов.",
+      "entries_supported": 2
+    },
+    {
+      "id": "SRC-02",
+      "name": "Danbooru — Tag Group: Attire",
+      "url": "https://danbooru.donmai.us/wiki_pages/tag_group:attire",
+      "type": "public art-tagging taxonomy",
+      "strength": "high",
+      "note": "Таксономия одежды: headwear/topwear/bottomwear/uniforms/swimsuits/traditional/jewelry. Подтверждает классы конструкций гарнитура как устойчивые словарные единицы.",
+      "entries_supported": 54
+    },
+    {
+      "id": "SRC-03",
+      "name": "Danbooru — Latex (tag wiki)",
+      "url": "https://danbooru.donmai.us/wiki_pages/latex",
+      "type": "public art-tagging taxonomy",
+      "strength": "high",
+      "note": "Материал-конвенция: плотный блестящий «second skin»-материал. Подтверждает чтение латекса как отдельного визуального класса.",
+      "entries_supported": 1
+    },
+    {
+      "id": "SRC-04",
+      "name": "Danbooru — Shiny Clothes (tag wiki)",
+      "url": "https://danbooru.donmai.us/wiki_pages/shiny_clothes",
+      "type": "public art-tagging taxonomy",
+      "strength": "high",
+      "note": "Блеск одежды: спандекс/лайкра/нейлон/латекс/кожа/шёлк/мокрая ткань. Подтверждает «блеск» как самостоятельный материал-механизм.",
+      "entries_supported": 14
+    },
+    {
+      "id": "SRC-05",
+      "name": "Wikipedia — Contrapposto",
+      "url": "https://en.wikipedia.org/wiki/Contrapposto",
+      "type": "definitional reference",
+      "strength": "high",
+      "note": "Классическое определение контрапоста: вес на одной ноге, плечи и бёдра в противофазе. Основа позовой механики.",
+      "entries_supported": 1
+    },
+    {
+      "id": "SRC-06",
+      "name": "Wikipedia — Kimono",
+      "url": "https://en.wikipedia.org/wiki/Kimono",
+      "type": "definitional reference",
+      "strength": "high",
+      "note": "Конструкция кимоно: прямой крой из одного полотна, оби, воротниковая линия. Основа традиционной обёрточной одежды.",
+      "entries_supported": 3
+    },
+    {
+      "id": "SRC-07",
+      "name": "Wikipedia — Yukata",
+      "url": "https://en.wikipedia.org/wiki/Yukata",
+      "type": "definitional reference",
+      "strength": "high",
+      "note": "Юката: летний облегчённый кимono-класс, прямые швы, летняя носка. Основа фестивальной конвенции.",
+      "entries_supported": 2
+    },
+    {
+      "id": "SRC-08",
+      "name": "Clip Studio Paint (Art Rocket) — fabric folds",
+      "url": "https://www.clipstudio.net/how-to-draw/archives/157926",
+      "type": "practitioner tutorial",
+      "strength": "medium",
+      "note": "Поведение складок по материалам: толстые — широкие редкие, тонкие — многочисленные; жёсткость определяет точки натяжения. Подтверждает материал-зависимую драпировку.",
+      "entries_supported": 5
+    },
+    {
+      "id": "SRC-09",
+      "name": "Anime Art Academy — shading clothes",
+      "url": "https://animeartacademy.com/p/how-to-draw-shadows-on-anime-clothes",
+      "type": "practitioner tutorial",
+      "strength": "medium",
+      "note": "Затенение одежды в аниме-стиле: тёмные пятна, складки, мягкие ткани, влияние углов камеры. Практическая опора материальных и световых записей.",
+      "entries_supported": 2
+    },
+    {
+      "id": "SRC-10",
+      "name": "StudioBinder — camera shots guide",
+      "url": "https://www.studiobinder.com/blog/ultimate-guide-to-camera-shots",
+      "type": "professional reference",
+      "strength": "high",
+      "note": "Систематика крупностей и углов (вкл. cowboy shot). Основа кадровой терминологии.",
+      "entries_supported": 16
+    },
+    {
+      "id": "SRC-11",
+      "name": "Adobe — camera shots & angles",
+      "url": "https://www.adobe.com/creativecloud/video/production/cinematography/camera-shots-and-angles.html",
+      "type": "professional reference",
+      "strength": "high",
+      "note": "Нижний/верхний/оверхед ракурсы и их читаемость. Подтверждает эффекты направлений камеры.",
+      "entries_supported": 5
+    },
+    {
+      "id": "SRC-12",
+      "name": "StudioBinder — rim light",
+      "url": "https://www.studiobinder.com/blog/what-is-a-rim-light-photography-definition",
+      "type": "professional reference",
+      "strength": "high",
+      "note": "Контровой контур-свет и отделение от фона. Основа световых записей категории E.",
+      "entries_supported": 5
+    },
+    {
+      "id": "SRC-13",
+      "name": "Lightfolio — boudoir posing guide",
+      "url": "https://www.lightfolio.com/guides/boudoir-photography",
+      "type": "practitioner guide",
+      "strength": "medium",
+      "note": "Позирование будуарной съёмки: recline/lean/детали белья, вкл. pin-up стили. Основа интимных поз и будуарного компаунда.",
+      "entries_supported": 39
+    },
+    {
+      "id": "SRC-14",
+      "name": "FixThePhoto — pin-up poses",
+      "url": "https://fixthephoto.com/pin-up-poses.html",
+      "type": "practitioner guide",
+      "strength": "medium",
+      "note": "Классические pin-up позы (S-поза, руки у груди/талии). Подтверждает устойчивость винтажных позовых конвенций.",
+      "entries_supported": 26
+    },
+    {
+      "id": "SRC-15",
+      "name": "Stable Diffusion Art — anime prompts",
+      "url": "https://stable-diffusion-art.com/anime-models-and-prompts",
+      "type": "prompt-design discussion",
+      "strength": "medium",
+      "note": "Тег-ориентированное промпт-строение для аниме-моделей: субъект/ракурс/композиция управляются словарём. Основа нейтрального prompt_language.",
+      "entries_supported": 3
+    },
+    {
+      "id": "SRC-16",
+      "name": "MonAI wiki — anime prompting",
+      "url": "https://wiki.monai.art/en/tutorials/anime_prompting",
+      "type": "prompt-design discussion",
+      "strength": "medium",
+      "note": "Словарь тегов как язык промпта. Подтверждает переносимость нейтральных формулировок в генерацию.",
+      "entries_supported": 3
+    },
+    {
+      "id": "SRC-17",
+      "name": "80Level — shape language & readability",
+      "url": "https://medium.com/@EightyLevel/character-design-shape-language-and-readability-6ee4bb6f98a6",
+      "type": "practitioner editorial",
+      "strength": "medium",
+      "note": "Силуэт и читаемость в персонажном дизайне: силуэт обязан читаться мгновенно. Основа записей о силуэтных рисках.",
+      "entries_supported": 3
+    },
+    {
+      "id": "SRC-18",
+      "name": "Walt Disney Family Museum — Shape Language (PDF)",
+      "url": "https://www.waltdisney.org/sites/default/files/2020-04/T%26T_ShapeLang_v9.pdf",
+      "type": "institutional teaching material",
+      "strength": "medium",
+      "note": "Форма как язык персонажа: базовые силуэтные коды. Поддержка силуэт-категории.",
+      "entries_supported": 2
+    },
+    {
+      "id": "SRC-19",
+      "name": "THREAD5.1 — render observations (data/calibration.json)",
+      "url": "data/calibration.json",
+      "type": "existing project dataset (author verdicts)",
+      "strength": "highest",
+      "note": "99 машинно-читаемых рендер-наблюдений T5-47/48/49 (вердикты автора): tape-93 18/20, latex P25, cameltoe P27, prone+arch P29, туника P26, смешанный стек P33. Сильнейшая проектная доказательная база.",
+      "entries_supported": 101
+    },
+    {
+      "id": "SRC-20",
+      "name": "THREAD5.1 — T5-49 AUTHOR VERDICT (2026-12-13)",
+      "url": "batches/T5-49/verdicts.md",
+      "type": "previous author feedback",
+      "strength": "highest",
+      "note": "Вердикт автора по T5-49: уроки разнообразия носителей, не-наслоения механик, сохранения тематических идентификаторов. Прямые эмпирические ориентиры каталога.",
+      "entries_supported": 21
+    },
+    {
+      "id": "SRC-21",
+      "name": "THREAD5.1 — T5-48 verdict ingest (hold-81 misses)",
+      "url": "batches/T5-48/verdicts.md",
+      "type": "existing project dataset (author verdicts)",
+      "strength": "high",
+      "note": "Провалы hold-81-семьи (P02/P04/P08/P09): предмет перед грудью ≠ R+ без открытого тела. Ограничение: подтверждений окклюзии-как-прикрытия нет — записям про окклюзию присвоен осторожный вес.",
+      "entries_supported": 2
+    }
+  ]
+}
