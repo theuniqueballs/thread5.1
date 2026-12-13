@@ -122,7 +122,7 @@ def check_rplus_evidence(slots: list[dict], post_law: bool = False,
 
     bare-line В43 (стадия 2 ночи 2026-12-12, F4 аудита
     2026-12-12-rating-render-audit): под профилем с
-    bare_line_standalone=false (LAW-2.1) bare-line перестаёт
+    bare_line_standalone=false (LAW-2.1/LAW-2.2) bare-line перестаёт
     засчитываться как ЕДИНСТВЕННЫЙ механизм R+ — рендер T5-47 не
     подтвердил носитель ни разу (0/3: P12/P31 PG-13, P24 R); слот
     обязан нести другой подтверждённый носитель. Профили без ключа
