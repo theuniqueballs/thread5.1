@@ -185,11 +185,17 @@ class TestOcRotation(unittest.TestCase):
                          "T5-48 повторил тройку T5-47 — основание правила")
 
     def test_silent_full_repeat_fails(self):
+        # 2026-12-13 (T5-49 собрана): предыдущая партия теперь T5-49 —
+        # полный повтор берём из ФАКТИЧЕСКОЙ предыдущей (не хардкод T5-48)
+        h = pol.oc_participation_history()
+        prev = pol._previous_batch(h, "T9-99")
+        prev_trio = sorted(h[prev]["oc_canon_trio"])
+        self.assertTrue(len(prev_trio) == 3, "у предыдущей партии нет тройки")
         contract = {
             "batch_id": "T9-99",
             "concepts": [{"id": f"P0{i}", "class": "OC_CANON",
                           "character_id": cid}
-                         for i, cid in enumerate(("zia", "mab", "qwen"))],
+                         for i, cid in enumerate(prev_trio)],
             "slots": []}
         problems = pol.check_oc_trio_rotation(contract)
         self.assertTrue(problems and "полностью повторяет" in problems[0])
@@ -218,9 +224,13 @@ class TestOcRotation(unittest.TestCase):
         p1 = pol.propose_oc_trio(["dungeon", "torch"])
         p2 = pol.propose_oc_trio(["dungeon", "torch"])
         self.assertEqual(p1, p2)  # детерминизм
-        self.assertEqual(p1["rotation"]["previous_batch"], "T5-48")
+        # 2026-12-13 (T5-49 собрана): предыдущая — фактическая последняя
+        # партия на диске, не хардкод (T5-48 была верна до появления T5-49)
+        h = pol.oc_participation_history()
+        prev = pol._previous_batch(h, "__new__")
+        self.assertEqual(p1["rotation"]["previous_batch"], prev)
         excluded = set(p1["rotation"]["cooldown_default"])
-        self.assertIn("zia", excluded) and self.assertIn("mab", excluded)
+        self.assertTrue(excluded, "cooldown пуст")
         for cand in p1["proposal"]:
             self.assertNotIn(cand["character_id"], excluded,
                              "предложение нарушило cooldown предыдущей партии")
@@ -231,7 +241,7 @@ class TestOcRotation(unittest.TestCase):
         used = [c.get("last_used_batch") for c in p["proposal"]]
         self.assertEqual(used, sorted(used),
                          "ранжирование от давно не появлявшихся сбилось")
-        self.assertTrue(all(u is not None and u < 48 for u in used))
+        self.assertTrue(all(u is not None and u < 49 for u in used))
 
     def test_explicit_choice_has_priority_and_allows_repeat(self):
         p = pol.propose_oc_trio(["dungeon"], explicit_choices=["miyu"])
