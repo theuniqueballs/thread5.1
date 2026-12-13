@@ -1,0 +1,17 @@
+{
+  "purpose": "Вердикт автора 2026-12-13 (T5-49 AUTHOR VERDICT: EXCELLENT WORK — партия принята as-is, без правок/пересборки/регенерации): неизменяемый baseline generation-файлов партии T5-49 перед ингестом авторских рендер-вердиктов. Доказательство: после всей работы хэши обязаны совпадать байт-в-байт. Запрещено менять готовые промпты T5-49, его contract.json, generation inputs и другие использованные входные данные; повторная генерация изображений не запускается. verdicts.md в baseline НЕ входит — это LAB-интерфейс, который заполняется по вердикту автора.",
+  "batch": "T5-49",
+  "branch": "v2-beta",
+  "baseline_commit": "0ef01012ac29b06c07199a42e3fb188a31fe7f67",
+  "baseline_date": "2026-12-13",
+  "files": {
+    "T5-49.md": "cb4a79b54db197af0080c4384774ccb3d5cff13e68b4c7c52e8444799c233d44",
+    "contract.json": "0ee7d64cbb66fa9bb8664757641de2c892e6d219a476c8e2c96a15eac27a2e4b",
+    "brief.md": "ed1a93077080ad40fa896e15dd20b22e9ac5fad3c699046b27610f35e4e31d74",
+    "concepts.md": "016cf29df1323151f7eded353cece7840ca32599879c15aaf1c7421eb9fa3c92",
+    "ab-pairs.md": "0017b62c1788c6426191773cd244f9e6ce7168b59449100211ecb75b0751aec6",
+    "rating-table.md": "939341a82b4ba02c36d3b7aa10afbeafb9249d119469c4c2e8240fcc2cacd67a",
+    "gate-report.md": "32627b03a6b9c8a702fad0b46a24644a342049746cb92ce839cbc999f0bb78a6",
+    "receipt.json": "c2c7cd5f8517ba9af88684fb3f580a2f59f3e72dff3fb71c8e879fefaeb10e63"
+  }
+}
