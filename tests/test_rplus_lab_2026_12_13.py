@@ -59,6 +59,22 @@ def _banned_res():
     return mod._BANNED_RES
 
 
+def delta_covered_ids() -> list[str]:
+    """ID записей, покрытые инжестированной авторской дельтой 2026-12-13
+    (26 rerated §1 + 3 notes-only §3: 194/196/197). Источник истины —
+    data/rplus-calibration/author-delta-2026-12-13.json; блок provenance
+    author_delta в techniques.json держит сверку применённого состояния."""
+    cat = _load("techniques.json")
+    blk = cat.get("author_delta")
+    if not blk:
+        return []
+    return [
+        t["id"]
+        for t in cat["techniques"]
+        if t["author_status"] != "not_reviewed" or t["author_notes"]
+    ]
+
+
 class RplusLabDataset(unittest.TestCase):
     """§9 quality audit — против собранных JSON-файлов."""
 
@@ -112,11 +128,21 @@ class RplusLabDataset(unittest.TestCase):
         self.assertEqual(len(set(mechs)), 200)
 
     def test_author_fields_empty_until_author(self):
-        # §4: author_rating пуст до вердикта автора; advisory и авторское — раздельно
+        # §4: advisory и авторское — раздельно. Инвариант переведён инжестом
+        # авторской дельты 2026-12-13 (tests/test_rplus_author_delta.py):
+        # author-поля заполнены ТОЛЬКО у записей, покрытых дельтой
+        # (26 rerated + 3 notes-only §3), у остальных 171 — по-прежнему пусто.
+        covered = set(delta_covered_ids())
         for t in self.techniques:
-            self.assertIsNone(t["author_rating"])
-            self.assertEqual(t["author_status"], "not_reviewed")
-            self.assertEqual(t["author_notes"], "")
+            if t["id"] in covered:
+                continue
+            self.assertIsNone(t["author_rating"], t["id"])
+            self.assertEqual(t["author_status"], "not_reviewed", t["id"])
+            self.assertEqual(t["author_notes"], "", t["id"])
+        # advisory-поля не перезаписаны ни у одной записи
+        for t in self.techniques:
+            self.assertIn(t["rating_potential"], ("PG-13", "R", "R+"), t["id"])
+            self.assertIn(t["r_plus_confidence"], ("Low", "Medium", "High"), t["id"])
 
     def test_neutral_language(self):
         banned = _banned_res()

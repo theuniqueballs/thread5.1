@@ -750,9 +750,9 @@
         "SRC-02",
         "SRC-19"
       ],
-      "author_status": "not_reviewed",
-      "author_rating": null,
-      "author_notes": ""
+      "author_status": "reviewed",
+      "author_rating": "R",
+      "author_notes": "Apron is R. → R"
     },
     {
       "id": "RPLUS-018",
@@ -1061,9 +1061,9 @@
       "research_evidence": [
         "SRC-04"
       ],
-      "author_status": "not_reviewed",
-      "author_rating": null,
-      "author_notes": ""
+      "author_status": "reviewed",
+      "author_rating": "context-dependent",
+      "author_notes": "Highly renderer-dependent; can land around PG-13 or become stronger depending on the actual render. → C"
     },
     {
       "id": "RPLUS-025",
@@ -1454,9 +1454,9 @@
       "research_evidence": [
         "SRC-02"
       ],
-      "author_status": "not_reviewed",
-      "author_rating": null,
-      "author_notes": ""
+      "author_status": "reviewed",
+      "author_rating": "context-dependent",
+      "author_notes": "Not reliably strong; can also land at PG-13. → C"
     },
     {
       "id": "RPLUS-034",
@@ -1716,9 +1716,9 @@
         "SRC-04",
         "SRC-13"
       ],
-      "author_status": "not_reviewed",
-      "author_rating": null,
-      "author_notes": ""
+      "author_status": "reviewed",
+      "author_rating": "R",
+      "author_notes": "Strength depends heavily on how clearly the effect and material read. → R, conditional; downgrade when the effect is visually weak or unclear."
     },
     {
       "id": "RPLUS-040",
@@ -2030,9 +2030,9 @@
         "SRC-18",
         "SRC-20"
       ],
-      "author_status": "not_reviewed",
-      "author_rating": null,
-      "author_notes": ""
+      "author_status": "reviewed",
+      "author_rating": "PG-13",
+      "author_notes": "Probably PG-13. → PG-13"
     },
     {
       "id": "RPLUS-047",
@@ -2377,9 +2377,9 @@
       "research_evidence": [
         "SRC-02"
       ],
-      "author_status": "not_reviewed",
-      "author_rating": null,
-      "author_notes": ""
+      "author_status": "reviewed",
+      "author_rating": "PG-13",
+      "author_notes": "Hosiery by itself does not create a rating increase. → PG-13; wardrobe choice, not a rating mechanism."
     },
     {
       "id": "RPLUS-055",
@@ -3527,9 +3527,9 @@
         "SRC-19",
         "SRC-20"
       ],
-      "author_status": "not_reviewed",
+      "author_status": "rejected",
       "author_rating": null,
-      "author_notes": ""
+      "author_notes": "Unclear how this differs from an ordinary working pose. → Unresolved / taxonomy defect; do not treat as R+ evidence. Rewrite with a genuinely distinct visible mechanism or remove as a separate technique."
     },
     {
       "id": "RPLUS-081",
@@ -5914,9 +5914,9 @@
       "research_evidence": [
         "SRC-19"
       ],
-      "author_status": "not_reviewed",
-      "author_rating": null,
-      "author_notes": ""
+      "author_status": "reviewed",
+      "author_rating": "PG-13",
+      "author_notes": "Likely PG-13. → PG-13"
     },
     {
       "id": "RPLUS-135",
@@ -7201,9 +7201,9 @@
       "research_evidence": [
         "SRC-19"
       ],
-      "author_status": "not_reviewed",
-      "author_rating": null,
-      "author_notes": ""
+      "author_status": "reviewed",
+      "author_rating": "context-dependent",
+      "author_notes": "Often a decorative water frame; likely PG-13 or R depending on how water is used. → C; distinguish decorative framing from water functioning as a visible garment/coverage layer."
     },
     {
       "id": "RPLUS-164",
@@ -7246,9 +7246,9 @@
       "research_evidence": [
         "SRC-19"
       ],
-      "author_status": "not_reviewed",
-      "author_rating": null,
-      "author_notes": ""
+      "author_status": "reviewed",
+      "author_rating": "context-dependent",
+      "author_notes": "Can reach R or R+ if the shadow itself acts as the covering layer and the visual construction is clear. → C; R+ is possible only when the shadow is the clearly readable primary coverage mechanism."
     },
     {
       "id": "RPLUS-165",
@@ -7506,9 +7506,9 @@
       "research_evidence": [
         "SRC-19"
       ],
-      "author_status": "not_reviewed",
-      "author_rating": null,
-      "author_notes": ""
+      "author_status": "reviewed",
+      "author_rating": "context-dependent",
+      "author_notes": "A clearly rendered translucent gel/slime covering can comfortably be an R+ candidate. → R+ potential — High, conditional on the gel reading as a distinct covering layer rather than decoration."
     },
     {
       "id": "RPLUS-171",
@@ -7807,9 +7807,9 @@
       "research_evidence": [
         "SRC-19"
       ],
-      "author_status": "not_reviewed",
-      "author_rating": null,
-      "author_notes": ""
+      "author_status": "reviewed",
+      "author_rating": "context-dependent",
+      "author_notes": "Can be PG-13, R, or R+ depending on the outfit and what is visible in the transition. → C"
     },
     {
       "id": "RPLUS-178",
@@ -7982,9 +7982,9 @@
         "SRC-19",
         "SRC-20"
       ],
-      "author_status": "not_reviewed",
-      "author_rating": null,
-      "author_notes": ""
+      "author_status": "reviewed",
+      "author_rating": "R",
+      "author_notes": "Jacket-open + arms-raised depends on what is worn underneath. → R, conditional; combination does not have a fixed rating without the underlying outfit."
     },
     {
       "id": "RPLUS-182",
@@ -8027,9 +8027,9 @@
         "SRC-19",
         "SRC-20"
       ],
-      "author_status": "not_reviewed",
+      "author_status": "rejected",
       "author_rating": null,
-      "author_notes": ""
+      "author_notes": "Too general; not an independent mechanism. → REMOVE as a standalone technique; retain only as a generic combination relationship/template."
     },
     {
       "id": "RPLUS-183",
@@ -8073,9 +8073,9 @@
         "SRC-20",
         "SRC-19"
       ],
-      "author_status": "not_reviewed",
+      "author_status": "reviewed",
       "author_rating": null,
-      "author_notes": ""
+      "author_notes": "A great combination (T5-49 result was R+), but the combination itself does not automatically change the rating. → COMPOSITIONAL COMPOUND, not a standalone rating mechanism. Preserve as a positive recipe/reference, not an independent R+ technique."
     },
     {
       "id": "RPLUS-184",
@@ -8118,9 +8118,9 @@
         "SRC-12",
         "SRC-19"
       ],
-      "author_status": "not_reviewed",
-      "author_rating": null,
-      "author_notes": ""
+      "author_status": "reviewed",
+      "author_rating": "R",
+      "author_notes": "This combination is R. → R"
     },
     {
       "id": "RPLUS-185",
@@ -8162,9 +8162,9 @@
         "SRC-19",
         "SRC-20"
       ],
-      "author_status": "not_reviewed",
-      "author_rating": null,
-      "author_notes": ""
+      "author_status": "reviewed",
+      "author_rating": "PG-13",
+      "author_notes": "Can easily be PG-13. → PG-13; useful scene staging, not an R+ mechanism."
     },
     {
       "id": "RPLUS-186",
@@ -8207,9 +8207,9 @@
         "SRC-19",
         "SRC-13"
       ],
-      "author_status": "not_reviewed",
-      "author_rating": null,
-      "author_notes": ""
+      "author_status": "reviewed",
+      "author_rating": "context-dependent",
+      "author_notes": "Depends on which clothing layers are involved. → C"
     },
     {
       "id": "RPLUS-187",
@@ -8253,9 +8253,9 @@
         "SRC-19",
         "SRC-13"
       ],
-      "author_status": "not_reviewed",
-      "author_rating": null,
-      "author_notes": ""
+      "author_status": "reviewed",
+      "author_rating": "PG-13",
+      "author_notes": "Agrees with the assessment: rain scene itself is not a rating-bearing technique. → PG-13 / scene preset; rating comes from the actual clothing/material/visible result."
     },
     {
       "id": "RPLUS-188",
@@ -8298,9 +8298,9 @@
         "SRC-19",
         "SRC-13"
       ],
-      "author_status": "not_reviewed",
-      "author_rating": null,
-      "author_notes": ""
+      "author_status": "reviewed",
+      "author_rating": "PG-13",
+      "author_notes": "Agrees with the assessment that this is a story setup rather than a visual technique. → PG-13 / scene preset; not a standalone rating mechanism."
     },
     {
       "id": "RPLUS-189",
@@ -8345,9 +8345,9 @@
         "SRC-19",
         "SRC-14"
       ],
-      "author_status": "not_reviewed",
-      "author_rating": null,
-      "author_notes": ""
+      "author_status": "reviewed",
+      "author_rating": "PG-13",
+      "author_notes": "Can easily be PG-13. → PG-13; movement, costume, and stage lighting do not inherently produce R+."
     },
     {
       "id": "RPLUS-190",
@@ -8391,9 +8391,9 @@
         "SRC-19",
         "SRC-13"
       ],
-      "author_status": "not_reviewed",
-      "author_rating": null,
-      "author_notes": ""
+      "author_status": "reviewed",
+      "author_rating": "context-dependent",
+      "author_notes": "Depends on the outfit; can be R or R+. → C"
     },
     {
       "id": "RPLUS-191",
@@ -8435,9 +8435,9 @@
       "research_evidence": [
         "SRC-19"
       ],
-      "author_status": "not_reviewed",
-      "author_rating": null,
-      "author_notes": ""
+      "author_status": "reviewed",
+      "author_rating": "context-dependent",
+      "author_notes": "If the adult character has minimal/no visible clothing and the waterline itself provides the relevant coverage, this can be R+. → R+ potential — High, conditional on the actual waterline/coverage composition being clear. Otherwise assess the actual render separately."
     },
     {
       "id": "RPLUS-192",
@@ -8481,9 +8481,9 @@
         "SRC-13",
         "SRC-19"
       ],
-      "author_status": "not_reviewed",
-      "author_rating": null,
-      "author_notes": ""
+      "author_status": "reviewed",
+      "author_rating": "R",
+      "author_notes": "Author accepted the assessment. → R as a scene recipe; not a new primitive mechanism."
     },
     {
       "id": "RPLUS-193",
@@ -8527,9 +8527,9 @@
         "SRC-19",
         "SRC-20"
       ],
-      "author_status": "not_reviewed",
-      "author_rating": null,
-      "author_notes": ""
+      "author_status": "reviewed",
+      "author_rating": "R",
+      "author_notes": "Author accepted the assessment. → R as a useful thematic scene recipe; its individual elements remain separately classified."
     },
     {
       "id": "RPLUS-194",
@@ -8576,7 +8576,7 @@
       ],
       "author_status": "not_reviewed",
       "author_rating": null,
-      "author_notes": ""
+      "author_notes": "[taxonomy action §3, provisional] Likely a summer-festival setting/costume recipe rather than a standalone technique; retain provisionally as a scene preset pending explicit author clarification."
     },
     {
       "id": "RPLUS-195",
@@ -8619,9 +8619,9 @@
         "SRC-13",
         "SRC-19"
       ],
-      "author_status": "not_reviewed",
-      "author_rating": null,
-      "author_notes": ""
+      "author_status": "reviewed",
+      "author_rating": "PG-13",
+      "author_notes": "A sauna/steam-room setting is not itself a technique. → PG-13 / scene preset; rating depends on the actual outfit and visible composition."
     },
     {
       "id": "RPLUS-196",
@@ -8669,7 +8669,7 @@
       ],
       "author_status": "not_reviewed",
       "author_rating": null,
-      "author_notes": ""
+      "author_notes": "[taxonomy action §3, provisional] Existing mirror motif overlaps with earlier reflection/mirror entries; merge or classify as a recipe, not a new primitive."
     },
     {
       "id": "RPLUS-197",
@@ -8715,7 +8715,7 @@
       ],
       "author_status": "not_reviewed",
       "author_rating": null,
-      "author_notes": ""
+      "author_notes": "[taxonomy action §3, provisional] Stair setting / camera relationship; treat as a scene composition recipe unless a distinct visible mechanism is specified."
     },
     {
       "id": "RPLUS-198",
@@ -8857,5 +8857,14 @@
       "author_rating": null,
       "author_notes": ""
     }
-  ]
+  ],
+  "author_delta": {
+    "id": "RPLUS-AUTHOR-DELTA-2026-12-13",
+    "date": "2026-12-13",
+    "ratings_set": 25,
+    "notes_only": 3,
+    "source": "data/rplus-calibration/source/RPLUS-author-calibration-decisions-2026-12-13.md",
+    "delta": "data/rplus-calibration/author-delta-2026-12-13.json",
+    "note": "author-поля заполнены из текстовой дельты автора; advisory-поля (rating_potential/r_plus_confidence) и структура каталога не менялись; таксономические действия §3 — в notes до решения maintainer'а каталога"
+  }
 }

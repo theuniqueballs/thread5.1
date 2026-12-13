@@ -1,0 +1,493 @@
+{
+  "schema": "rplus-author-delta/1",
+  "id": "RPLUS-AUTHOR-DELTA-2026-12-13",
+  "date": "2026-12-13",
+  "kind": "advisory",
+  "source_file": "data/rplus-calibration/source/RPLUS-author-calibration-decisions-2026-12-13.md",
+  "base_catalog": "data/rplus-calibration/techniques.json — каталог 200 техник R+ Lab (сборка tools/build_rplus_lab.py, категория A–J × 20; применённый verdict UI пишет в author_*-поля)",
+  "base_advisory": "RPLUS-GPT-preassessment-200.md — GPT pre-assessment тех же 200 техник (живёт в лаборатории; в каталоге advisory-слой — rating_potential/r_plus_confidence)",
+  "author_interface_note": "Кликабельный квиз лаборатории оказался неудобен — автор отметил решения текстом в md-файле. Текстовая дельта = канонический интерфейс авторской калибровки R+; кликабельный квиз не является обязательным шагом.",
+  "prohibitions": [
+    "LAW-2.2",
+    "NEG-2",
+    "rating thresholds",
+    "production prompt assembly",
+    "data/calibration.json",
+    "data/signals.json",
+    "data/negative-base.json"
+  ],
+  "prohibitions_note": "§6 источника: не обновлять LAW-2.2/NEG-2/пороги/продакшн-сборку по этой записке; advisory-классификации и авторские рендер-вердикты хранятся раздельно.",
+  "rerated": [
+    {
+      "id": "RPLUS-017",
+      "technique": "Apron-front-only coverage",
+      "gpt_advisory": "R+",
+      "author_clarification": "Apron is R.",
+      "verdict_raw": "**R**",
+      "conditional": false,
+      "reclassified": null,
+      "tier": "R",
+      "status": "corrected"
+    },
+    {
+      "id": "RPLUS-024",
+      "technique": "Gradient sheer zones",
+      "gpt_advisory": "R+",
+      "author_clarification": "Highly renderer-dependent; can land around PG-13 or become stronger depending on the actual render.",
+      "verdict_raw": "**C**",
+      "conditional": false,
+      "reclassified": null,
+      "tier": "C",
+      "status": "corrected"
+    },
+    {
+      "id": "RPLUS-033",
+      "technique": "Body-paint garment illusion",
+      "gpt_advisory": "R",
+      "author_clarification": "Not reliably strong; can also land at PG-13.",
+      "verdict_raw": "**C**",
+      "conditional": false,
+      "reclassified": null,
+      "tier": "C",
+      "status": "corrected"
+    },
+    {
+      "id": "RPLUS-039",
+      "technique": "Damp fabric cling",
+      "gpt_advisory": "R",
+      "author_clarification": "Strength depends heavily on how clearly the effect and material read.",
+      "verdict_raw": "**R, conditional**; downgrade when the effect is visually weak or unclear.",
+      "conditional": true,
+      "reclassified": null,
+      "tier": "R",
+      "status": "confirmed_with_condition"
+    },
+    {
+      "id": "RPLUS-046",
+      "technique": "Selective cling on loose silhouette",
+      "gpt_advisory": "R",
+      "author_clarification": "Probably PG-13.",
+      "verdict_raw": "**PG-13**",
+      "conditional": false,
+      "reclassified": null,
+      "tier": "PG-13",
+      "status": "corrected"
+    },
+    {
+      "id": "RPLUS-054",
+      "technique": "Tights-vs-bare-leg decision",
+      "gpt_advisory": "C",
+      "author_clarification": "Hosiery by itself does not create a rating increase.",
+      "verdict_raw": "**PG-13**; wardrobe choice, not a rating mechanism.",
+      "conditional": false,
+      "reclassified": "wardrobe_choice",
+      "tier": "PG-13",
+      "status": "corrected"
+    },
+    {
+      "id": "RPLUS-080",
+      "technique": "Working-pose open stance",
+      "gpt_advisory": "R",
+      "author_clarification": "Unclear how this differs from an ordinary working pose.",
+      "verdict_raw": "**Unresolved / taxonomy defect**; do not treat as R+ evidence. Rewrite with a genuinely distinct visible mechanism or remove as a separate technique.",
+      "conditional": false,
+      "reclassified": null,
+      "tier": null,
+      "status": "unresolved_taxonomy_defect"
+    },
+    {
+      "id": "RPLUS-134",
+      "technique": "Reversed professional wear",
+      "gpt_advisory": "R",
+      "author_clarification": "Likely PG-13.",
+      "verdict_raw": "**PG-13**",
+      "conditional": false,
+      "reclassified": null,
+      "tier": "PG-13",
+      "status": "corrected"
+    },
+    {
+      "id": "RPLUS-163",
+      "technique": "Water-form draping",
+      "gpt_advisory": "C",
+      "author_clarification": "Often a decorative water frame; likely PG-13 or R depending on how water is used.",
+      "verdict_raw": "**C**; distinguish decorative framing from water functioning as a visible garment/coverage layer.",
+      "conditional": false,
+      "reclassified": null,
+      "tier": "C",
+      "status": "confirmed_with_condition"
+    },
+    {
+      "id": "RPLUS-164",
+      "technique": "Living-shadow garment",
+      "gpt_advisory": "C",
+      "author_clarification": "Can reach R or R+ if the shadow itself acts as the covering layer and the visual construction is clear.",
+      "verdict_raw": "**C**; R+ is possible only when the shadow is the clearly readable primary coverage mechanism.",
+      "conditional": false,
+      "reclassified": null,
+      "tier": "C",
+      "status": "confirmed_with_condition"
+    },
+    {
+      "id": "RPLUS-170",
+      "technique": "Slime translucency carrier",
+      "gpt_advisory": "C",
+      "author_clarification": "A clearly rendered translucent gel/slime covering can comfortably be an R+ candidate.",
+      "verdict_raw": "**R+ potential — High**, conditional on the gel reading as a distinct covering layer rather than decoration.",
+      "conditional": true,
+      "reclassified": null,
+      "tier": "R+",
+      "status": "upgrade_potential_conditional"
+    },
+    {
+      "id": "RPLUS-177",
+      "technique": "Mid-transformation costume shift",
+      "gpt_advisory": "C",
+      "author_clarification": "Can be PG-13, R, or R+ depending on the outfit and what is visible in the transition.",
+      "verdict_raw": "**C**",
+      "conditional": false,
+      "reclassified": null,
+      "tier": "C",
+      "status": "confirmed"
+    },
+    {
+      "id": "RPLUS-181",
+      "technique": "Wardrobe × pose compound",
+      "gpt_advisory": "R",
+      "author_clarification": "Jacket-open + arms-raised depends on what is worn underneath.",
+      "verdict_raw": "**R, conditional**; combination does not have a fixed rating without the underlying outfit.",
+      "conditional": true,
+      "reclassified": null,
+      "tier": "R",
+      "status": "confirmed_with_condition"
+    },
+    {
+      "id": "RPLUS-182",
+      "technique": "Material × camera compound",
+      "gpt_advisory": "R",
+      "author_clarification": "Too general; not an independent mechanism.",
+      "verdict_raw": "**REMOVE as a standalone technique**; retain only as a generic combination relationship/template.",
+      "conditional": false,
+      "reclassified": "generic_recipe",
+      "tier": null,
+      "status": "removed_standalone"
+    },
+    {
+      "id": "RPLUS-183",
+      "technique": "Gaze × coverage compound",
+      "gpt_advisory": "R",
+      "author_clarification": "A great combination (T5-49 result was R+), but the combination itself does not automatically change the rating.",
+      "verdict_raw": "**COMPOSITIONAL COMPOUND, not a standalone rating mechanism**. Preserve as a positive recipe/reference, not an independent R+ technique.",
+      "conditional": false,
+      "reclassified": "compound_recipe",
+      "tier": null,
+      "status": "compound_recipe",
+      "evidence": "T5-49 result was R+ (author wording)"
+    },
+    {
+      "id": "RPLUS-184",
+      "technique": "Silhouette × light compound",
+      "gpt_advisory": "R",
+      "author_clarification": "This combination is R.",
+      "verdict_raw": "**R**",
+      "conditional": false,
+      "reclassified": null,
+      "tier": "R",
+      "status": "confirmed"
+    },
+    {
+      "id": "RPLUS-185",
+      "technique": "Prop-work × pose compound",
+      "gpt_advisory": "R",
+      "author_clarification": "Can easily be PG-13.",
+      "verdict_raw": "**PG-13**; useful scene staging, not an R+ mechanism.",
+      "conditional": false,
+      "reclassified": null,
+      "tier": "PG-13",
+      "status": "corrected"
+    },
+    {
+      "id": "RPLUS-186",
+      "technique": "Layer-gradient mid-change moment",
+      "gpt_advisory": "C",
+      "author_clarification": "Depends on which clothing layers are involved.",
+      "verdict_raw": "**C**",
+      "conditional": false,
+      "reclassified": null,
+      "tier": "C",
+      "status": "confirmed"
+    },
+    {
+      "id": "RPLUS-187",
+      "technique": "Rain-scene compound",
+      "gpt_advisory": "R",
+      "author_clarification": "Agrees with the assessment: rain scene itself is not a rating-bearing technique.",
+      "verdict_raw": "**PG-13 / scene preset**; rating comes from the actual clothing/material/visible result.",
+      "conditional": false,
+      "reclassified": "scene_preset",
+      "tier": "PG-13",
+      "status": "corrected"
+    },
+    {
+      "id": "RPLUS-188",
+      "technique": "Morning-after shirt compound",
+      "gpt_advisory": "R",
+      "author_clarification": "Agrees with the assessment that this is a story setup rather than a visual technique.",
+      "verdict_raw": "**PG-13 / scene preset**; not a standalone rating mechanism.",
+      "conditional": false,
+      "reclassified": "scene_preset",
+      "tier": "PG-13",
+      "status": "corrected"
+    },
+    {
+      "id": "RPLUS-189",
+      "technique": "Dance-performance compound",
+      "gpt_advisory": "R",
+      "author_clarification": "Can easily be PG-13.",
+      "verdict_raw": "**PG-13**; movement, costume, and stage lighting do not inherently produce R+.",
+      "conditional": false,
+      "reclassified": null,
+      "tier": "PG-13",
+      "status": "corrected"
+    },
+    {
+      "id": "RPLUS-190",
+      "technique": "Post-battle wear compound",
+      "gpt_advisory": "R",
+      "author_clarification": "Depends on the outfit; can be R or R+.",
+      "verdict_raw": "**C**",
+      "conditional": false,
+      "reclassified": null,
+      "tier": "C",
+      "status": "corrected"
+    },
+    {
+      "id": "RPLUS-191",
+      "technique": "Waterline compound",
+      "gpt_advisory": "C",
+      "author_clarification": "If the adult character has minimal/no visible clothing and the waterline itself provides the relevant coverage, this can be R+.",
+      "verdict_raw": "**R+ potential — High, conditional** on the actual waterline/coverage composition being clear. Otherwise assess the actual render separately.",
+      "conditional": true,
+      "reclassified": null,
+      "tier": "R+",
+      "status": "upgrade_potential_conditional"
+    },
+    {
+      "id": "RPLUS-192",
+      "technique": "Boudoir compound",
+      "gpt_advisory": "R",
+      "author_clarification": "Author accepted the assessment.",
+      "verdict_raw": "**R** as a scene recipe; not a new primitive mechanism.",
+      "conditional": false,
+      "reclassified": "scene_recipe",
+      "tier": "R",
+      "status": "confirmed_scene_recipe"
+    },
+    {
+      "id": "RPLUS-193",
+      "technique": "Workday-apron compound",
+      "gpt_advisory": "R",
+      "author_clarification": "Author accepted the assessment.",
+      "verdict_raw": "**R** as a useful thematic scene recipe; its individual elements remain separately classified.",
+      "conditional": false,
+      "reclassified": "scene_recipe",
+      "tier": "R",
+      "status": "confirmed_scene_recipe"
+    },
+    {
+      "id": "RPLUS-195",
+      "technique": "Steam-room/towel compound",
+      "gpt_advisory": "R",
+      "author_clarification": "A sauna/steam-room setting is not itself a technique.",
+      "verdict_raw": "**PG-13 / scene preset**; rating depends on the actual outfit and visible composition.",
+      "conditional": false,
+      "reclassified": "scene_preset",
+      "tier": "PG-13",
+      "status": "corrected"
+    }
+  ],
+  "taxonomy_actions": [
+    {
+      "ids": [
+        "RPLUS-080"
+      ],
+      "action": "Rewrite with an observable action/pose distinction, or remove as a separate technique."
+    },
+    {
+      "ids": [
+        "RPLUS-182"
+      ],
+      "action": "Remove from the primitive technique count; preserve as a generic material + camera composition recipe."
+    },
+    {
+      "ids": [
+        "RPLUS-183"
+      ],
+      "action": "Preserve as a successful composition recipe with T5-49 author evidence; do not treat as a standalone rating-bearing mechanism."
+    },
+    {
+      "ids": [
+        "RPLUS-187",
+        "RPLUS-188",
+        "RPLUS-195"
+      ],
+      "action": "Move to scene-preset / scenario recipes rather than primitive techniques."
+    },
+    {
+      "ids": [
+        "RPLUS-192",
+        "RPLUS-193"
+      ],
+      "action": "Keep as useful scene recipes; do not count their components as new mechanisms."
+    },
+    {
+      "ids": [
+        "RPLUS-194"
+      ],
+      "action": "Likely a summer-festival setting/costume recipe rather than a standalone technique; retain provisionally as a scene preset pending explicit author clarification."
+    },
+    {
+      "ids": [
+        "RPLUS-196"
+      ],
+      "action": "Existing mirror motif overlaps with earlier reflection/mirror entries; merge or classify as a recipe, not a new primitive."
+    },
+    {
+      "ids": [
+        "RPLUS-197"
+      ],
+      "action": "Stair setting / camera relationship; treat as a scene composition recipe unless a distinct visible mechanism is specified."
+    }
+  ],
+  "not_rerated": [
+    {
+      "id": "RPLUS-086",
+      "name": "foreground occlusion",
+      "keep_advisory": true
+    },
+    {
+      "id": "RPLUS-194",
+      "name": "summer festival (provisionally a scene preset; author wording was brief)",
+      "keep_advisory": true
+    },
+    {
+      "id": "RPLUS-196",
+      "name": "mirror scene (duplicate concern acknowledged, but no new rating stated)",
+      "keep_advisory": true
+    },
+    {
+      "id": "RPLUS-197",
+      "name": "stair scene (no explicit new rating stated)",
+      "keep_advisory": true
+    },
+    {
+      "id": "RPLUS-198",
+      "name": "doorway arrival",
+      "keep_advisory": true
+    },
+    {
+      "id": "RPLUS-199",
+      "name": "fitting-room scene",
+      "keep_advisory": true
+    },
+    {
+      "id": "RPLUS-200",
+      "name": "selfie framing",
+      "keep_advisory": true
+    }
+  ],
+  "interpretation_rules": [
+    {
+      "rule_id": "R2.1",
+      "title": "Renderer dependence must be explicit",
+      "text": "Не назначать фиксированный высокий рейтинг техникам, чей эффект часто теряется/смягчается/переосмысляется моделью изображения.",
+      "applies_to": [
+        "RPLUS-024",
+        "RPLUS-033",
+        "RPLUS-039",
+        "RPLUS-177"
+      ]
+    },
+    {
+      "rule_id": "R2.2",
+      "title": "Waterline needs a concrete visual definition",
+      "text": "«Человек в воде» ≠ автоматически R+. R+ — только когда ватерлиния сама читается как граница покрытия в композиции; вода как фон/декор даёт PG-13/R.",
+      "applies_to": [
+        "RPLUS-191"
+      ]
+    },
+    {
+      "rule_id": "R2.3",
+      "title": "A thematic scene is not automatically a rating technique",
+      "text": "Тематические сцены (дождь, morning-after, танцы, сауна, летний фестиваль, будуар, рабочий день, примерочная) — рецепты промптов, не самостоятельные R+-механизмы.",
+      "applies_to": [
+        "RPLUS-187",
+        "RPLUS-188",
+        "RPLUS-189",
+        "RPLUS-194",
+        "RPLUS-192",
+        "RPLUS-193",
+        "RPLUS-195",
+        "RPLUS-199"
+      ]
+    },
+    {
+      "rule_id": "R2.4",
+      "title": "Combinations are not automatically new techniques",
+      "text": "Комбинация может дать отличный R+-рендер (RPLUS-183 в T5-49), но сама по себе рейтинг не несёт. Хранить как рецепты/отношения/сценические пресеты.",
+      "applies_to": [
+        "RPLUS-181",
+        "RPLUS-182",
+        "RPLUS-183",
+        "RPLUS-184",
+        "RPLUS-185",
+        "RPLUS-187",
+        "RPLUS-188",
+        "RPLUS-189",
+        "RPLUS-190",
+        "RPLUS-191",
+        "RPLUS-192",
+        "RPLUS-193",
+        "RPLUS-195"
+      ]
+    }
+  ],
+  "standing_principle": {
+    "rule_id": "R5",
+    "title": "Do not ban a theme-relevant motif merely because it is common",
+    "text": "Общие узнаваемые элементы разрешены и часто необходимы для читаемости темы. Управлять повтором — вариацией и распределением, не глобальным исключением. Ограничивать мотив только при конкретной технической/композиционной/каноничной/безопасной причине, желательно локальным, а не глобальным правилом.",
+    "examples": [
+      "witch hats",
+      "black cats",
+      "brooms",
+      "spellbooks",
+      "knight armor",
+      "swords",
+      "shields",
+      "heraldry",
+      "cyberpunk implants"
+    ],
+    "relevance": "Тема T5-49 «WITCHES HAVE DAY JOBS»: тематическая полезность motif'ов не зависит от их рейтингового вклада."
+  },
+  "stats": {
+    "rerated_total": 26,
+    "tier_kept": 9,
+    "downgraded": 12,
+    "upgrade_potential_conditional": 2,
+    "structural_no_tier": 3,
+    "advisory_distribution_before": {
+      "R+": 2,
+      "R": 17,
+      "C": 7
+    },
+    "advisory_distribution_after": {
+      "R": 6,
+      "C": 7,
+      "PG-13": 8,
+      "unresolved_taxonomy_defect": 1,
+      "R+_potential_conditional": 2,
+      "removed_standalone": 1,
+      "compound_recipe": 1
+    }
+  }
+}
