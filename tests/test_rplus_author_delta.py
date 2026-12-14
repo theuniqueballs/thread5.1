@@ -225,10 +225,10 @@ class TestAdvisoryIsolation(unittest.TestCase):
         cal = json.loads(cal_raw)
         self.assertEqual(cal["schema"], "calibration/1")
         # инварианты факта: 300 сценариев калибровки LAW-2; render_observations
-        # 99 = 33×3 (T5-47/48/49 — инжест вердиктов T5-49, коммит 1cfd0b2);
-        # дельта RPLUS их не двигала
+        # 132 = 33×4 (T5-47/48/49 + T5-50 — инжест вердиктов директивой
+        # POST-MORTEM T5-50 PART 2, 2026-12-15); дельта RPLUS их не двигала
         self.assertEqual(len(cal["scenarios"]), 300)
-        self.assertEqual(len(cal["render_observations"]), 99)
+        self.assertEqual(len(cal["render_observations"]), 132)
 
     def test_core_code_does_not_reference_delta(self):
         hits = [

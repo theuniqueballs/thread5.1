@@ -102,7 +102,7 @@
     },
     "mab": {
       "name": "Mab",
-      "source": "канон ядра data/characters.json + thread5/specs/oc-canon.json — вечерний приказ автора 2026-12-09 (тройка T5-45 NO FILTER), дословно",
+      "source": "канон ядра data/characters.json + thread5/specs/oc-canon.json — вечерний приказ автора 2026-12-09 (тройка T5-45 NO FILTER), дословно + правка пост-мортема T5-50 2026-12-15 (снятие самоконфликта NEG)",
       "identity_units": [
         "glossy dark-brown doll curls, chin-to-shoulder length, uncanny fixed ringlets",
         "pale glass-grey eyes, half-lidded, a painted stillness",
@@ -122,8 +122,6 @@
         "human skin",
         "skin pores",
         "skin texture",
-        "no seams",
-        "no ball joints",
         "human joints",
         "glossy living skin",
         "subsurface glow",
@@ -134,7 +132,7 @@
         "straight hair",
         "loose flowing hair"
       ],
-      "identity_note": "инструкция канона «no subsurface glow» уехала в neg_guards по её же смыслу (анти-щит), POS несёт позитивную форму «matte finish»"
+      "identity_note": "инструкция канона «no subsurface glow» уехала в neg_guards по её же смыслу (анти-щит), POS несёт позитивную форму «matte finish» POST-MORTEM T5-50 (2026-12-15, PART 3): «no seams»/«no ball joints» убраны из neg_guards — они глушили СОБСТВЕННЫЕ канонические signature_marks (ball joints/seams — «всегда» по critical_lock); источник противоречия — anti_shield V1-канона (oc-canon.json, READ ONLY) скопирован дословно; противоречие поймано рендером P03 T5-50."
     },
     "meine": {
       "name": "Meine",

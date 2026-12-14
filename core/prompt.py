@@ -672,9 +672,15 @@ EXPRESSION_RE = re.compile(
 # незамороженной ветке prose_gate (batch.py) — замороженные партии его не
 # прогоняют; live-эффект на партии без этой фразы — ноль (счётчик
 # T5-46: 0 вхождений; замороженные не пересобираются)
+# POST-MORTEM T5-50 (2026-12-15): добавлены tape-носители LAW-2.2 —
+# «tape over/on/across her …» и «nipple tape» суть ЯВНАЯ механика прикрытия
+# кадра (10 ложных WARN T5-50 на tape-слотах: регекс эпохи LAW-2.1 их не
+# знал). «covered nipples» по-прежнему НЕ механика (LAW §4 не меняется):
 RPLUS_MECHANICS_RE = re.compile(
     r"(handbra|with tape|palms covering|tar hands|"
-    r"tar prints|cupped ink)", re.I)
+    r"tar prints|cupped ink|"
+    r"tape\s+(?:over|on|across|covering)\s+(?:her\s+|the\s+|his\s+)?"
+    r"[a-z]+|nipple\s+tape|\btape\b[^,;]{0,30}\bnipple)", re.I)
 
 # 4) повторяющиеся смысловые единицы: near-дубли между РАЗНЫМИ КОНТЕНТНЫМИ
 #    полями. Поля-объявления (identity — цвет глаз/волос, body — анатомия и
@@ -780,4 +786,358 @@ def prose_gate(slot: dict) -> list[str]:
             f"доля прозы {w_prose + w_micro}/{w_all} слов "
             f"({100 * (w_prose + w_micro) / w_all:.0f}%) > 30% (II-04 §F) — "
             "поэтика занимает кадр; переложи прозу в поле prose (≤2) или теги")
+    return problems
+
+
+# ============================ POST-MORTEM T5-50 (директива 2026-12-15) ===
+#
+# Директива «POST-MORTEM T5-50 + NEG-2 / EXP QUALITY REPAIR» (PART 3/4/6/10)
+# — классы дефектов, найденных рендер-проходом автора:
+#   1. P03: гард «no ball joints» гасил канонические ball joints POS —
+#      буквальный check_conflicts такого не ловит (префикс «no »);
+#   2. P05/P28–P30: гард «second person in frame» гасил вторичную сущность —
+#      ключ сцены (голограмма-компаньон);
+#   3. «gore»/«child»/«second person in frame» руками повторены в 33 слотах
+#      без слот-основания (per_slot_guards_max=4 в справочнике никем не
+#      исполнялся — декоративная константа);
+#   4. EXP-триплеты: карточка заявляла контролируемую позу, фактически
+#      PL-id менялись — «грязное сравнение за чистый эксперимент»;
+#   5. weave и camera задавали РАЗНЫЕ кадры в 14 слотах («+ full body shot»
+#      в клейме против «cowboy shot» в камере; P28–P30 — три инструкции
+#      кропа одновременно).
+# Все проверки — WARN-уровень для композитора будущих партий; перевод в
+# FAIL — решение автора (принцип PART 10: предупреждение ≠ жёсткий запрет).
+# Замороженные партии не пересматриваются (проводка — только в блоке
+# незамороженных batch.build; байт-в-байт verify не задет).
+
+# --- 1) инверсные гарды: «no X» против явного X в POS ----------------------
+_NEGATION_PREFIX_RE = re.compile(r"^(no|not|never|without|non)\s+", re.I)
+_GUARD_NOISE_WORDS = frozenset(
+    "the a an her his their of in on at to with from into frame shot "
+    "composition".split())
+
+
+def _guard_object_phrase(guard: str) -> list[str]:
+    """Часть запрета после отрицания: «no ball joints» → [ball, joints].
+
+    Возвращает содержательные токены объекта запрета в порядке фразы
+    (шумные слова сняты, короткие — от 3 букв — СОХРАНЯЮТСЯ: без «tan»
+    гард «tan skin» деградирует до «skin» и ложно матчит «pale skin»).
+    Гард без префикса-отрицания («jacket on», «towel covering chest») —
+    тоже запрет сцены: его токены берутся как есть.
+    """
+    obj = guard.strip().lower()
+    while True:
+        m = _NEGATION_PREFIX_RE.match(obj)
+        if not m:
+            break
+        obj = obj[m.end():]
+    tokens = [t for t in re.findall(r"[a-z-]+", obj)
+              if len(t) >= 3 and t not in _GUARD_NOISE_WORDS]
+    return tokens
+
+
+def check_negation_conflicts(slot: dict) -> list[str]:
+    """Инверсный гард против явного POS (урок P03 T5-50; WARN).
+
+    «no seams» / «no ball joints» — гард запрещает ровно то, что POS
+    заявляет носителем концепции. Буквальный check_conflicts не ловит
+    (текст гарда «no X» не встречается в POS как подстрока). Здесь:
+    объект запрета (после снятия «no») ищется в POS-тексте фразой
+    в исходном порядке токенов. Ретро-скан T5-46…T5-50 (165 слотов):
+    реальные находки — T5-46 P02 «no key pendant» против канонного
+    key pendant, T5-47/48/50 «no ball joints» против ball joints POS
+    (класс Mab-порцелана), T5-49 P02 «no glasses» против канонных
+    очков Nun Harrow; шум — 0 (все совпадения — содержательные).
+    """
+    pos_text = (slot.get("pos_text") or
+                assemble_pos(slot.get("pos") or {})).lower()
+    if not pos_text:
+        return []
+    problems: list[str] = []
+    guards = ((slot.get("neg") or {}).get("thematic_guards") or []) + \
+             ((slot.get("neg") or {}).get("extra") or [])
+    for g in guards:
+        if not g:
+            continue
+        tokens = _guard_object_phrase(g)
+        if not tokens:
+            continue
+        if len(tokens) < 2:
+            # одиночный токен объекта запрета («no seams», «no gore») —
+            # целое слово: вхождение в POS = прямой запрет заявленного
+            # предмета; шум-слова сняты фильтром _GUARD_NOISE
+            if re.search(rf"\b{re.escape(tokens[0])}\b", pos_text):
+                problems.append(
+                    f"инверсный гард «{g}» гасит POS-юнит с «{tokens[0]}» — "
+                    "запрет объекта, явно заявленного в POS (урок P03 "
+                    "T5-50): снять гард или убрать предмет из POS")
+            continue
+        # фраза объекта запрета: токены в исходном порядке, между ними
+        # до 3 слов-заполнителей («loaded gun aimed at camera» — «at»)
+        gap = r"(?:\W+\w+){0,3}\W+"
+        phrase_re = re.compile(
+            r"\b" + gap.join(map(re.escape, tokens)), re.I)
+        if phrase_re.search(pos_text):
+            problems.append(
+                f"инверсный гард «{g}» гасит POS-фразу «{' '.join(tokens)}» — "
+                "запрет объекта, явно заявленного в POS (урок P03 T5-50): "
+                "снять гард или убрать предмет из POS")
+    return problems
+
+
+# --- 2) запрет вторичного персонажа против ключевой сущности сцены ---------
+_SECOND_PERSON_GUARD_RE = re.compile(
+    r"\b(second|another|other)\s+(person|people|figure)s?\b", re.I)
+# вторичная сущность — АКТОР кадра, а не упоминание материала/идиома:
+# «toward the hologram», «the hologram's hand», «her reflection» — сущность
+# участвует в происходящем; «mecha hangar», «a ghost of a smile» — не акторы
+_ENTITY_ACTOR_RE = re.compile(
+    r"((toward|at|through|beside|with)\s+(the\s+|her\s+)?"
+    r"(hologram|projection|android|robot|automaton|companion|familiar|"
+    r"ghost|reflection|mecha)\b"
+    r"|\b(hologram|projection|android|robot|automaton|companion|familiar|"
+    r"ghost|reflection|mecha)('s|’s)"
+    r"|\bher\s+(reflection|hologram|projection)\b)", re.I)
+
+
+def check_entity_guard_suppression(slot: dict) -> list[str]:
+    """«second person in frame» против вторичной сущности (урок P05; WARN).
+
+    Гард «second person…» при POS с голографическим компаньоном/роботом/
+    отражением гасит КЛЮЧ сцены: solo-персонаж ≠ стерильность кадра от
+    вторичных визуальных сущностей (директива PART 3). Сущность берётся
+    АКТОРОМ кадра («toward the hologram», «the hologram's hand», «her
+    reflection») — сцено-атрибутивные упоминания («mecha hangar») и идиомы
+    («a ghost of a smile») шумом не считаются. Поля: action/scene/style/
+    weave — там сущность участвует в кадре.
+    """
+    pos = slot.get("pos") or {}
+    guards = ((slot.get("neg") or {}).get("thematic_guards") or []) + \
+             ((slot.get("neg") or {}).get("extra") or [])
+    if not any(_SECOND_PERSON_GUARD_RE.search(g or "") for g in guards):
+        return []
+    entity_blob = " ".join(
+        u for f in ("action", "scene", "style", "weave")
+        for u in (pos.get(f) or []) if u)
+    m = _ENTITY_ACTOR_RE.search(entity_blob)
+    if not m:
+        return []
+    hit = m.group(0)
+    return [
+        f"гард «second person in frame» гасит вторичную сущность сцены "
+        f"«{hit}» — ключ сцены (урок P05 T5-50): solo ≠ стерильность "
+        "от компаньона/голограммы/робота/отражения; снять гард или "
+        "переформулировать запрет точнее («no second PHYSICAL person»)"]
+
+
+# --- 3) кадр weave × camera ------------------------------------------------
+_CROP_CLASSES: tuple[tuple[str, re.Pattern[str]], ...] = (
+    ("FULL", re.compile(r"\b(full body|whole body|head to toe|head to feet)\b",
+                        re.I)),
+    ("COWBOY", re.compile(r"\b(cowboy shot|mid-thigh)\b", re.I)),
+    ("UPPER", re.compile(r"\b(upper body|waist up)\b", re.I)),
+    ("CLOSE", re.compile(r"\b(head and shoulders|bust shot|face only|portrait)\b",
+                         re.I)),
+    ("CROP", re.compile(r"\b(cropped composition|frame cuts|cut at the)\b",
+                         re.I)),
+)
+
+
+def _crop_classes(text: str) -> set[str]:
+    return {name for name, rx in _CROP_CLASSES if rx.search(text or "")}
+
+
+def check_weave_camera_crop(slot: dict) -> list[str]:
+    """Кадрирование weave × camera (урок P02…P30 T5-50; WARN).
+
+    Y-клеймо несёт суффикс кадра («+ full body shot, head to toe»), поле
+    camera — свой кроп; в T5-50 они расходились в 14 слотах, в P28–P30
+    камера несла ТРИ инструкции кропа одновременно («frame cuts at the
+    hips / at the forehead» + «cowboy shot, mid-thigh up»). Классы
+    кадра: FULL / COWBOY / UPPER / CLOSE / CROP — разные классы в weave
+    и camera = противоречие; CROP вместе с другим классом в ОДНОЙ
+    камере = противоречие внутри камеры.
+    """
+    pos = slot.get("pos") or {}
+    cam_text = ", ".join(u for u in (pos.get("camera") or []) if u)
+    weave_text = " ".join(u for u in (pos.get("weave") or []) if u)
+    if not cam_text or not weave_text:
+        return []
+    problems: list[str] = []
+    cam_classes = _crop_classes(cam_text)
+    weave_classes = _crop_classes(weave_text)
+    if "CROP" in cam_classes and len(cam_classes) > 1:
+        problems.append(
+            f"камера несёт противоречивые crop-инструкции [{cam_text[:90]}] — "
+            "«frame cuts» + другой класс кадра в одном списке (урок "
+            "P28–P30 T5-50): одна инструкция кропа на камеру")
+    if weave_classes and cam_classes and not (weave_classes & cam_classes):
+        problems.append(
+            f"кадр weave [{sorted(weave_classes)}] ≠ кадр camera "
+            f"[{sorted(cam_classes)}] — клеймо и камера задают разные "
+            "кропы (урок 14 слотов T5-50): сверить суффикс клейма с полем "
+            "camera до сборки")
+    return problems
+
+
+# --- 4) гигиена тематических гардов партии ---------------------------------
+GUARD_UNIVERSALITY_THRESHOLD = 8
+# гард → работа ядра NEG-2, которую он дублирует (PART 3: «child» — возраст
+# уже в ядре; «second person in frame» — solo уже в ядре 1boy)
+_CORE_DUPLICATE_GUARDS = {
+    "child": "возрастной safety-кластер ядра (young girl / immature body / "
+             "oversized head / loli / shota)",
+    "second person in frame": "solo-минимум ядра (1boy: пара заявляется "
+                              "предметом концепции, не запретом)",
+}
+
+
+def check_thematic_guard_hygiene(contract: dict) -> list[str]:
+    """Гигиена локальных тематических гардов (PART 3 пост-мортема; WARN).
+
+    Три класса:
+      1. перебор per_slot_guards_max справочника (лимит существовал в
+         negative-base.json, но никем не исполнялся — T5-50 носил 5–15
+         гардов на слот);
+      2. гард, повторённый в ≥8 слотах, — универсальный запрет без
+         слот-основания («gore»/«child»/«second person in frame» ×33
+         T5-50);
+      3. гард, дублирующий работу ядра NEG-2.
+    Канонические neg_guards персонажей (appearance-locks) — exempt:
+    сущность лока не пересчитывается гейтом гигиены.
+    """
+    from . import characters as cc  # лениво: без циклов импорта
+    slots = contract.get("slots") or []
+    max_guards = (_neg_base().get("per_slot_guards_max") or 4)
+    canon: dict[str, set[str]] = {}
+    for s in slots:
+        cid = s.get("character_id")
+        if cid and cid not in canon:
+            lk = cc.appearance_locks(cid)
+            canon[cid] = {g.lower() for g in (lk or {}).get("neg_guards") or []}
+
+    problems: list[str] = []
+    counts: dict[str, int] = {}
+    core_dups: dict[str, int] = {}
+    for s in slots:
+        guards = [g for g in ((s.get("neg") or {}).get("thematic_guards")
+                              or []) if g]
+        canon_set = canon.get(s.get("character_id") or "", set())
+        local = [g for g in guards if g.lower() not in canon_set]
+        if len(local) > max_guards:
+            problems.append(
+                f"{s['id']}: локальных тематических гардов {len(local)} > "
+                f"{max_guards} (per_slot_guards_max справочника) — каждый "
+                "гард обязан иметь слот-основание; обосновать или снять")
+        for g in local:
+            counts[g.lower()] = counts.get(g.lower(), 0) + 1
+        for g in guards:
+            if g.lower() in _CORE_DUPLICATE_GUARDS:
+                core_dups[g.lower()] = core_dups.get(g.lower(), 0) + 1
+    for g, n in sorted(core_dups.items()):
+        problems.append(
+            f"гард «{g}» в {n} слотах дублирует "
+            f"{_CORE_DUPLICATE_GUARDS[g]} — ядро NEG-2 уже несёт эту "
+            "работу; повтор без отдельной причины избыточен "
+            "(PART 3 пост-мортема)")
+    for g, n in sorted(counts.items()):
+        if n >= GUARD_UNIVERSALITY_THRESHOLD:
+            problems.append(
+                f"универсальный гард «{g}» в {n} слотах без слот-основания — "
+                "одинаковый дополнительный гард во многих слотах обязан "
+                "поднимать вопрос на аудит (PART 3): перевести в основание "
+                "партии (осознанным решением), в локальную причину или снять")
+    return problems
+
+
+# --- 5) заявленные контроли EXP против фактических промптов ------------------
+_EXP_CONTROL_SIMILARITY = 0.5   # Жаккар по содержательным словам поля
+
+
+def check_exp_controlled_variables(contract: dict) -> list[str]:
+    """Заявленные контроли EXP против фактических промптов (PART 4; WARN).
+
+    Гипотеза со scenario_group/related_slots образует группу сравнения.
+    Каждая запись controlled_variables вида «pose geometry (…)» /
+    «camera …» / «core scene» / «main action» / «wardrobe» проверяется
+    против фактических слотов группы:
+      - «pose» → pose_ref концептов группы обязан быть ОДИНАКОВЫМ;
+      - «camera» → текст поля camera группы обязан совпадать;
+      - прочие — Жаккар содержательных слов поля ≥ 0.5 между парами.
+    Расхождение = протокол описывает одну переменную, а фактические
+    промпты меняют несколько (T5-50: карточка заявляла «pose geometry»,
+    фактически PL23/PL296/PL526). Группа без declared-controls не
+    проверяется (T5-48/49 — одиночные гипотезы, не задеты).
+    """
+    concepts = {c.get("id"): c for c in contract.get("concepts") or []}
+    slots = {s.get("id"): s for s in contract.get("slots") or []}
+    groups: dict[str, list[str]] = {}
+    for cid, c in concepts.items():
+        h = c.get("exp_hypothesis")
+        if not h or c.get("class") != "EXP":
+            continue
+        key = h.get("scenario_group") or h.get("related_slots")
+        if isinstance(key, list):
+            key = "|".join(sorted(key)) or None
+        if not key:
+            continue
+        groups.setdefault(str(key), []).append(cid)
+
+    problems: list[str] = []
+    for key, sids in groups.items():
+        if len(sids) < 2:
+            continue
+        sids = sorted(sids)
+        # заявленные контроли берём из первой карточки группы
+        h0 = (concepts[sids[0]] or {}).get("exp_hypothesis") or {}
+        declared = [str(v) for v in (h0.get("controlled_variables") or [])]
+        if not declared:
+            continue
+        dl = " | ".join(d.lower() for d in declared)
+        if "pose" in dl:
+            poses = [(concepts[sid] or {}).get("recipe", {}).get("pose_ref")
+                     for sid in sids]
+            if len({p for p in poses if p}) > 1:
+                problems.append(
+                    f"expControl {sids[0]}–{sids[-1]}: заявлен контроль "
+                    f"«pose», фактически pose_ref {poses} — сравнение не "
+                    "изолирует переменную (урок T5-50 PART 4): одинаковый "
+                    "PL-id, пометить переменную как меняющуюся или "
+                    "обозначить серию exploratory")
+        if "camera" in dl:
+            cams = [" ".join(sorted((slots[sid] or {}).get("pos", {})
+                                    .get("camera") or [])) for sid in sids]
+            if len({c for c in cams if c}) > 1:
+                problems.append(
+                    f"expControl {sids[0]}–{sids[-1]}: заявлен контроль "
+                    "«camera», фактически камеры группы различаются — "
+                    "сверить или честно заявить второй переменной")
+        for field, marks in (("action", ("action", "main action")),
+                             ("scene", ("scene", "core scene")),
+                             ("wardrobe", ("wardrobe",))):
+            if not any(m in dl for m in marks):
+                continue
+            texts = {}
+            for sid in sids:
+                units = ((slots[sid] or {}).get("pos", {}) or {}).get(field) or []
+                blob = " ".join(units)
+                if blob:
+                    texts[sid] = _content_words(blob)
+            worst = 1.0
+            ids = sorted(texts)
+            for i in range(len(ids)):
+                for j in range(i + 1, len(ids)):
+                    w1, w2 = texts[ids[i]], texts[ids[j]]
+                    inter = len(w1 & w2)
+                    union = len(w1 | w2) or 1
+                    worst = min(worst, inter / union)
+            if worst < _EXP_CONTROL_SIMILARITY:
+                problems.append(
+                    f"expControl {sids[0]}–{sids[-1]}: заявлен контроль "
+                    f"«{field}», фактическая близость пары {worst:.2f} < "
+                    f"{_EXP_CONTROL_SIMILARITY} — поле фактически меняется "
+                    "(урок T5-50 PART 4): честно заявить переменной или "
+                    "обозначить серию exploratory, не выдавать грязное "
+                    "сравнение за чистый эксперимент")
     return problems

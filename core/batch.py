@@ -187,6 +187,32 @@ def build(batch_id: str) -> dict:
         for s in contract["slots"]:
             gates["warn"] += ab.check_geometry_contradiction(s)
 
+        # POST-MORTEM T5-50 (директива 2026-12-15, PART 3/4/6/10): классы
+        # дефектов, найденных рендер-проходом автора — WARN для композитора
+        # БУДУЩИХ партий (перевод в FAIL — решение автора; замороженные
+        # партии этим блоком не проходят, байт-в-байт verify не задет):
+        #   - инверсные гарды («no ball joints» против ball joints POS —
+        #     прямой конфликт P03);
+        #   - «second person in frame» против вторичной сущности сцены
+        #     (голограмма-компаньон P05, робот, отражение);
+        #   - кадр weave × camera (суффикс клейма против кропа камеры,
+        #     три инструкции кропа в одной камере — 14 слотов T5-50);
+        #   - гигиена локальных тематических гардов (per_slot_guards_max,
+        #     универсальные гарды без слот-основания, дубликаты ядра);
+        #   - заявленные контроли EXP против фактических промптов (поза
+        #     «контролируема», а PL-id меняются — PART 4).
+        for s in contract["slots"]:
+            gates["warn"] += [f"{s['id']} neg: {w}"
+                              for w in pp.check_negation_conflicts(s)]
+            gates["warn"] += [f"{s['id']} neg: {w}"
+                              for w in pp.check_entity_guard_suppression(s)]
+            gates["warn"] += [f"{s['id']} camera: {w}"
+                              for w in pp.check_weave_camera_crop(s)]
+        gates["warn"] += [f"negHygiene: {w}"
+                          for w in pp.check_thematic_guard_hygiene(contract)]
+        gates["warn"] += [f"expControl: {w}"
+                          for w in pp.check_exp_controlled_variables(contract)]
+
     # --- окно ротации (28 поз/89 палитр/Y последних 3 партий)
     window = vv.rotation_window(contract["rotation_window"]["batches"])
     hits = []
