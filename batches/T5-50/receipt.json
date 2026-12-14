@@ -1,0 +1,10 @@
+{
+  "batch": "T5-50",
+  "date": "2026-12-14",
+  "fail": 1,
+  "warn": 62,
+  "sha256": "6ee3af8073c410c8",
+  "verdict": "FAIL",
+  "authoring_status": "DRAFT — READY FOR AUTHOR GENERATION: тройка OC — Meine / Qwen / Mab (propose_oc_trio, PENDING AUTHOR: автор не назвал персонажей); OC-темы PART 6 самостоятельны; EXP — 3×3 матрица style_mix_profile; рендер-проход не начат, фактический тир неизвестен до вердикта автора; статус партии — ready for author generation, НЕ delivered",
+  "law_profile": "LAW-2.2"
+}

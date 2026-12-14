@@ -288,8 +288,21 @@ def oc_participation_history() -> dict[str, dict]:
 
 
 def _previous_batch(history: dict, current_batch: object) -> str | None:
-    """Непосредственно предыдущая партия по номеру (текущая исключается)."""
-    others = [b for b in history if b != current_batch]
+    """Непосредственно предыдущая партия по номеру (текущая исключается).
+
+    T5-50 (2026-12-14): «предыдущая» — старший номер НИЖЕ собираемой
+    партии, а не просто максимум по остальным — иначе сборка T5-50
+    превращала T5-49 в «следующую» и cooldown считался от будущего.
+    Батчи с номером выше текущего (собираемые позже/параллельно)
+    исключаются; равные (T5-42-beta vs T5-42) не «предыдущие» сами себе.
+    """
+    cur = _batch_sort_key(current_batch)
+    if cur[0] == 0:  # небатчевый сентинел («__new__», T9-99 вне диска) —
+        # партия ЕЩЁ не в истории: её номер выше всех существующих
+        # (тесты и proposal используют такие маркеры для «собираемой»)
+        cur = (10 ** 9, 1, "")
+    others = [b for b in history if b != current_batch
+              and _batch_sort_key(b) < cur]
     if not others:
         return None
     return max(others, key=_batch_sort_key)
