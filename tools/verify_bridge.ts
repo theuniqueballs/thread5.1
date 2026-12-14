@@ -4,20 +4,30 @@
  * Запуск из корня thread5.1: bun tools/verify_bridge.ts [batch_id]
  * (по умолчанию T5-42-beta).
  *
- * Прогоняет .runtime-ui/batches/<ID>.md через НАСТОЯЩИЙ парсер прилавка
- * (thread5/src/lib/t5/parse.ts — тот же код, что крутит витрину) и сверяет
- * каждый слот с эталоном сборки ядра V2 (.<ID>.expected.json, пишется
- * tools/export_v2_ui.py из core.prompt.assemble_pos/assemble_neg):
+ * Прогоняет .runtime-ui/batches/<ID>.md через НАСТОЯЩИЙ парсер прилавка и
+ * сверяет каждый слот с эталоном сборки ядра V2 (.<ID>.expected.json,
+ * пишется tools/export_v2_ui.py из core.prompt.assemble_pos/assemble_neg):
  *   - 33 слота, ID/жанр/персонаж/рейтинг/code_name из контракта;
  *   - метаданные таксономии прилавка: жанр (VOLT/NICHE/EXQUISITE/OC/EXP),
- *     рейтинг (PG-13/R/R+/X), поза PL-id, Y-карта, палитра, ⚗-метка EXP —
+ *     рейтинг (SFW/PG-13/R/R+/X), поза PL-id, Y-карта, палитра, ⚗-метка EXP —
  *     всё, что прилавок показывает бейджами, доехало из контракта (NIGHT
  *     SHIFT 2.0: метки больше не теряются при экспорте);
  *   - slot.pos == pos_flat сборки V2 — посимвольно;
  *   - slot.neg == neg_flat сборки V2 — посимвольно;
  *   - thesis/gag/stack/canon — null: служебное не едет в буфер.
+ *
+ * Парсер для паритета — «тот же код, что крутит витрину»: ПРЕДПОЧТИТЕЛЬНО
+ * парсер RUNTIME-КОПИИ (.runtime-ui-app/src/lib/t5/parse.ts — канонический
+ * лаунчер tools/run_ui.sh разворачивает копию и применяет оверлеи ДО
+ * верификации моста; с доставки T5-50 оверлей 2.6 несёт SFW-алфавит).
+ * Фолбэк — снимок thread5/ (алфавит V1 без SFW: SFW-партии в одиночном
+ * запуске без runtime-копии честно FAIL — запускай канонический лаунчер).
  */
-import { parseBatch } from '../thread5/src/lib/t5/parse';
+const parseBatch: typeof import('../thread5/src/lib/t5/parse').parseBatch =
+  await (import('../.runtime-ui-app/src/lib/t5/parse').then(
+    (m) => m.parseBatch,
+    () => import('../thread5/src/lib/t5/parse').then((m) => m.parseBatch),
+  ));
 
 interface ExpectedSlot {
   id: string;
@@ -42,8 +52,9 @@ interface Expected {
 
 async function main(): Promise<number> {
   const batchId = process.argv[2] ?? 'T5-42-beta';
-  const BRIDGE = `.runtime-ui/batches/${batchId}.md`;
-  const EXPECTED = `.runtime-ui/batches/.${batchId}.expected.json`;
+  const REPO_ROOT = `${import.meta.dir}/..`;
+  const BRIDGE = `${REPO_ROOT}/.runtime-ui/batches/${batchId}.md`;
+  const EXPECTED = `${REPO_ROOT}/.runtime-ui/batches/.${batchId}.expected.json`;
 
   const expected = JSON.parse(await Bun.file(EXPECTED).text()) as Expected;
   const batch = parseBatch(await Bun.file(BRIDGE).text());

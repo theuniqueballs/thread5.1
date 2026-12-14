@@ -185,5 +185,72 @@ class TestBridgeHeaderVsPayloadMarkers(unittest.TestCase):
         self.assertTrue(any("advisory" in p for p in problems), problems)
 
 
+class TestBridgeSfwAlphabet(unittest.TestCase):
+    """Доставка T5-50 (2026-12-14): первая V2-партия с честными SFW-слотами.
+
+    Алфавит моста расширен SFW (LEGACY_RATINGS); парсер прилавка получает
+    SFW оверлеем tools/overlay_sfw_rating.py в runtime-копию (снимок
+    thread5/ READ ONLY не редактируется). Тир-расклад — ровно заявке
+    партии: 10 R+ / 16 R / 1 PG-13 / 6 SFW; X — 0 (X не целевой)."""
+
+    def test_t550_self_check_passes(self):
+        text, _ = ex.build_bridge("T5-50")
+        self.assertEqual(ex.self_check(text), [], "T5-50: self_check")
+
+    def test_t550_rating_distribution(self):
+        _, expected = ex.build_bridge("T5-50")
+        ratings = {s["rating"] for s in expected["slots"]}
+        self.assertEqual(ratings, {"R+", "R", "PG-13", "SFW"},
+                         "T5-50: честный расклад без X")
+        counts: dict[str, int] = {}
+        for s in expected["slots"]:
+            counts[s["rating"]] = counts.get(s["rating"], 0) + 1
+        self.assertEqual(counts, {"R": 16, "R+": 10, "SFW": 6, "PG-13": 1},
+                         "T5-50: 10 R+ / 16 R / 1 PG-13 / 6 SFW")
+
+    def test_sfw_in_legacy_alphabet(self):
+        """SFW — легальный тир прилавка с доставки T5-50 (тихие сцены)."""
+        self.assertIn("SFW", ex.LEGACY_RATINGS)
+
+    def test_sfw_overlay_patches_and_is_idempotent(self):
+        """Оверлей SFW применяет ровно задокументированные якоря и
+        идемпотентен при повторном применении (механизм — как R+ Lab)."""
+        ov = importlib.import_module("tools.overlay_sfw_rating")
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            app = Path(tmp)
+            pdir = app / "src/lib/t5"
+            pdir.mkdir(parents=True)
+            cdir = app / "src/components/t5"
+            cdir.mkdir(parents=True)
+            snap_parse = (ROOT / "thread5/src/lib/t5/parse.ts").read_text(
+                encoding="utf-8")
+            snap_bits = (ROOT / "thread5/src/components/t5/bits.tsx"
+                         ).read_text(encoding="utf-8")
+            (pdir / "parse.ts").write_text(snap_parse, encoding="utf-8")
+            (cdir / "bits.tsx").write_text(snap_bits, encoding="utf-8")
+            # первый прогон — патч применён по якорям
+            self.assertTrue(ov._patch_file(
+                app, ov.PARSE_PATH, ov.PARSE_ANCHOR_NEW, ov._patch_parse))
+            self.assertTrue(ov._patch_file(
+                app, ov.BITS_PATH, ov.BITS_ENTRY, ov._patch_bits))
+            patched_parse = (pdir / "parse.ts").read_text(encoding="utf-8")
+            patched_bits = (cdir / "bits.tsx").read_text(encoding="utf-8")
+            self.assertIn(ov.PARSE_ANCHOR_NEW, patched_parse)
+            self.assertIn("'SFW': 't5-badge--mint'", patched_bits)
+            # снимок не тронут (патч — только в копии)
+            self.assertEqual((ROOT / "thread5/src/lib/t5/parse.ts").read_text(
+                encoding="utf-8"), snap_parse)
+            # второй прогон — skip, содержимое не меняется (идемпотентность)
+            self.assertTrue(ov._patch_file(
+                app, ov.PARSE_PATH, ov.PARSE_ANCHOR_NEW, ov._patch_parse))
+            self.assertTrue(ov._patch_file(
+                app, ov.BITS_PATH, ov.BITS_ENTRY, ov._patch_bits))
+            self.assertEqual((pdir / "parse.ts").read_text(
+                encoding="utf-8"), patched_parse)
+            self.assertEqual((cdir / "bits.tsx").read_text(
+                encoding="utf-8"), patched_bits)
+
+
 if __name__ == "__main__":
     unittest.main()
