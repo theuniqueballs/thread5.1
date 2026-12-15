@@ -675,12 +675,26 @@ EXPRESSION_RE = re.compile(
 # POST-MORTEM T5-50 (2026-12-15): добавлены tape-носители LAW-2.2 —
 # «tape over/on/across her …» и «nipple tape» суть ЯВНАЯ механика прикрытия
 # кадра (10 ложных WARN T5-50 на tape-слотах: регекс эпохи LAW-2.1 их не
-# знал). «covered nipples» по-прежнему НЕ механика (LAW §4 не меняется):
+# знал). «covered nipples» по-прежнему НЕ механика (LAW §4 не меняется).
+# СТАДИЯ 2 ночи 2026-12-15 (F1, аудит 2026-12-15 §3 — завершение
+# собственного фикса постмортема PART 10, 9/10 ложных WARN снято, живой
+# R+ P09 T5-50 остался): добавлены «pasties» (носитель той же tape-семьи
+# LAW-2.2 — пол 93 signals.json узнаёт, регекс нет; «black pasties on her
+# nipples» / «pasties on bare chest») и реверсивный порядок
+# «(over|across) the tape» («steam curling over the tape»: прежняя
+# альтернатива требует tape ПЕРЕД предлогом). Расширение только
+# распознаёт — WARN снимается; полы/словари/LAW §4 не тронуты. Корпус 165
+# слотов (стадия 2, скан всех contracts): recognition строго аддитивен —
+# 13 R+-слотов теряют ложный WARN, 0 потерянных матчей. Полномочие:
+# явное распространение полномочий постмортема PART 10 («снимает 10
+# ложных WARN») на завершение его же регрессии — условие передачи
+# стадии 1 (§6.3 отчёта аудита 2026-12-15):
 RPLUS_MECHANICS_RE = re.compile(
     r"(handbra|with tape|palms covering|tar hands|"
-    r"tar prints|cupped ink|"
+    r"tar prints|cupped ink|\bpasties\b|"
     r"tape\s+(?:over|on|across|covering)\s+(?:her\s+|the\s+|his\s+)?"
-    r"[a-z]+|nipple\s+tape|\btape\b[^,;]{0,30}\bnipple)", re.I)
+    r"[a-z]+|nipple\s+tape|\btape\b[^,;]{0,30}\bnipple|"
+    r"(?:over|across)\s+(?:the\s+)?tape\b)", re.I)
 
 # 4) повторяющиеся смысловые единицы: near-дубли между РАЗНЫМИ КОНТЕНТНЫМИ
 #    полями. Поля-объявления (identity — цвет глаз/волос, body — анатомия и

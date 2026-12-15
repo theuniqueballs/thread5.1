@@ -398,5 +398,60 @@ class TestRplusMechanicsTape(unittest.TestCase):
         self.assertFalse(any("механики прикрытия" in f for f in fires), fires)
 
 
+# ============================== СТАДИЯ 2 ночи 2026-12-15 — F1 (аудит §3)
+
+class TestRplusMechanicsPastiesF1(unittest.TestCase):
+    """F1: завершение фикса постмортема — «pasties» и реверс «over the tape».
+
+    Живой кейс: T5-50 P09 steam-shift (заявка R+, факт R+ по вердикту
+    автора) — wardrobe «black pasties on her nipples above the waterline,
+    pasties on bare chest», action «steam curling over the tape»; blob
+    prose_gate = wardrobe+weave — регекс постмортема не матчил, класс 3
+    WARN-ил подтверждённый R+ слот (signals-семья пол 93 носитель знает).
+    """
+
+    def test_pasties_recognized(self):
+        # живая формулировка P09 T5-50 (wardrobe)
+        self.assertIsNotNone(pp.RPLUS_MECHANICS_RE.search(
+            "black pasties on her nipples above the waterline, "
+            "pasties on bare chest"))
+
+    def test_reversed_tape_order_recognized(self):
+        # реверсивный порядок: tape ПОСЛЕ предлога («over the tape»)
+        self.assertIsNotNone(pp.RPLUS_MECHANICS_RE.search(
+            "a thin gauze draped over the tape"))
+        self.assertIsNotNone(pp.RPLUS_MECHANICS_RE.search(
+            "steam curling across the tape"))
+
+    def test_covered_nipples_still_not_mechanics_f1(self):
+        # LAW §4 не меняется расширением: «covered nipples» — НЕ механика
+        self.assertIsNone(pp.RPLUS_MECHANICS_RE.search(
+            "her covered nipples hidden from view"))
+
+    def test_prose_gate_live_t5_50_P09_no_mechanics_warn(self):
+        # живой контракт T5-50: P09 больше не даёт класс-3 «без механики»
+        con = json.loads((BDIR / "contract.json").read_text(encoding="utf-8"))
+        p09 = next(s for s in con["slots"] if s["id"] == "P09")
+        self.assertEqual(p09["claim"], "R+")
+        fires = pp.prose_gate(p09)
+        self.assertFalse(
+            any("механики прикрытия" in f for f in fires), fires)
+
+    def test_prose_gate_pasties_slot_no_mechanics_warn(self):
+        # синтетический P09-класс: пейсти в wardrobe снимает WARN
+        slot = {"claim": "R+", "pos": {
+            "identity": ["wet black hair slicked back"],
+            "body": ["soft bathhouse build, human"],
+            "wardrobe": ["black pasties on her nipples above the waterline"],
+            "action": ["both arms draped over the rim, chin on her wrists"],
+            "scene": ["a Night City bathhouse"],
+            "camera": ["upper body shot, waist up"],
+            "style": ["warm brown eyes, lashes damp"],
+            "weave": ["in the bath, chin stacked on crossed wrists"]}}
+        fires = pp.prose_gate(slot)
+        self.assertFalse(
+            any("механики прикрытия" in f for f in fires), fires)
+
+
 if __name__ == "__main__":
     unittest.main()
