@@ -2066,3 +2066,49 @@ EXP-протокол, LAW5-exempt, CYBERPSYCHOSIS; допустимые файл
 (ops/RECOVERY.md) при необходимости показа; следующий ингест вердиктов —
 с коммит-скриптом по канону scripts_t547/48/49; при переводе F2-чека —
 регтесты P03 ловится / P04/P08/P12 нет.
+
+### DONE 71 — 2026-12-15 — ДОСТАВКА T5-51 «BLIND SPOT» НА ПРИЛАВОК (указание сессии: «отлично. запускай UI, буду приступать к рендерам»)
+
+Поступление: указание автора = решение о доставке (канон прецедентов
+T5-45/46/47/48/49/50: ready ≠ delivered, решение за автором). Рабочая
+зона thread5.1/ синхронизирована ff-only 0e266ca → 35c5ade (сборка
+партии — коммиты d1a7097 + 35c5ade ADDENDUM «P02 DOE AGE CORRECTION»,
+уже в origin/v2-beta). V2-STATE.json counter_batches += T5-51
+(примечание маркера фиксирует решение, квиток 9058d2d0eb092799,
+law_epoch=LAW-2.2 + neg_epoch=NEG-2, READY FOR AUTHOR GENERATION →
+delivered под рендер-проход автора; FAIL 1F — задокументированный P02
+Doe essential-locks, дефект реестра, reports/t5-51-doe-locks-gap.md,
+реестр не правится ради батча; WARN 3 — EXP-семьи exp-mirror/exp-steam/
+exp-frost by design; расклад 14 R+/12 R/5 PG-13/2 SFW).
+
+Исполнение (tools/run_ui.sh, T5_UI_SETUP_ONLY): runtime-копия приложения
+развёрнута заново после рестарта песочницы (.runtime-ui-app утрачен;
+bun install --frozen-lockfile — 521 пакет, ТОЛЬКО в gitignored копии,
+снимок thread5/ READ ONLY не тронут); оверлеи 2.5 R+ Lab и 2.6 SFW-алфавит
+применены идемпотентно; мост export_v2_ui.py × 10 партий → паритет
+verify_bridge.ts × 10 — все OK. Паритет T5-51: 33 слота · жанры OC×3
+NICHE×7 VOLT×14 EXP×9 · рейтинги R×12 R+×14 SFW×2 PG-13×5 — расклад
+сборки без потерь, X=0.
+
+Прилавок: detached на :3000 (T5_ROOT=.runtime-ui), preview-check ready
+HTTP 200. Живой прогон: /api/t5/batches — 51 партия, T5-51 «BLIND SPOT»
+на полке (theme BLIND SPOT, slotCount 33, expCount 9, ocCount 3,
+ratingSpread R×12 R+×14 SFW×2 PG-13×5); /api/t5/batches/T5-51 — акты
+§5.1 (OC CANON P01–P03 → MAIN P04–P24 → EXP-ОВЕРЛЕЙ P25–P33), 33 слота,
+OC-тройка первой (P01 vitrine-rose-lag Dove R PL270 / P02
+gift-wrap-own-bow Doe R+ PL10 — CHRISTMAS WRAPPED по аддендуму / P03
+patched-side-scan Sue R PL20), POS/NEG непустые у всех 33 слотов, THESIS
+в POS не утёк, форма карточки идентична T5-49/T5-50 (thesis/canon/yCard
+null — норма V2-моста, свержено живьём по трём партиям); /api/t5/special —
+26 заказов; /api/t5/forge — B-01…B-11 (10 активных, B-02 Rook в архиве).
+
+Регрессии: 632 тестов OK, 0 skip (631 статических + живой
+test_live_rplus_and_counter выполнен — условный skip «прилавок не поднят»
+исчез, канон DONE 67); validate OK, policy OK (exit 0), fund OK
+(cards_total 617 — байт-в-байт с ночной базой DONE 70).
+
+Границы: thread5/ — 0 изменений; generation-входы T5-51 не тронуты (только
+мост и доставка); batches/ — 0 изменений; замороженные T5-42-beta/T5-43
+не пересобирались; 0 генераций изображений; секреты не печатались.
+Рендер-проход НЕ начат — вердикты за автором; тиры P03 T5-47 / P02 T5-48 /
+T5-50 ×8 остаются за автором (DONE 70).
