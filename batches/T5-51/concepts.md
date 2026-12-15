@@ -5,7 +5,7 @@ MODE: CLOCK · цель: BLIND SPOT — слепое пятно как меха�
 | # | Класс | Персонаж | Ситуация (глагол+объект) | Носитель | Бит | Клетка | Палитра | Гипотеза |
 |---|---|---|---|---|---|---|---|---|
 | P01 | OC_CANON | Dove | rose-tinted: Dove расставляет витрину изнутри, отражение улицы в стекле запаздывает на полшага | vitrine-display | deal | D3×A11×F2 | P103_TELLTALE_ROSE |  |
-| P02 | OC_CANON | Doe | overlooked: Doe за запотевшим окном кафе, конденсат и блики прячут слёзы от улицы, второй стакан нетронут | cafe-window | witness-object | D4×A02×F5 | P175_BELLFROST_NOEL |  |
+| P02 | OC_CANON | Doe | christmas-wrapped: Doe — взрослая, упакована в ленты/мишуру/банты под ёлкой, тейп-93 под лентой, руки сложены — подарок ждёт вскрытия | gift-wrap | expectation-inversion | D4×A02×F2 | P175_BELLFROST_NOEL |  |
 | P03 | OC_CANON | Sue | patched eye: Sue сканирует слепую дугу поворотом головы, зеркало в конце коридора смотрит первым | blindside-scan | initiative | D4×A08×F6 | P07_FROST_LAVENDER |  |
 | P04 | MAIN | новая-01 · смотрительница маяка | beacon: смотрительница маяка спускается с галереи, луч вспыхивает за спиной на такт позже — своё слепое кольцо | beacon-sweep | waiting | D6×A04×F4 | P08_MIDNIGHT_BLUE |  |
 | P05 | MAIN | новая-02 · клиентка примерочной | one-way glass: клиентка примерочной наклоняется к «зеркалу», зал за тёмной гранью видит её — она зал нет | one-way-glass | expectation-inversion | D3×A11×F5 | P227_ROSE_CHAMPAGNE |  |
@@ -40,8 +40,8 @@ MODE: CLOCK · цель: BLIND SPOT — слепое пятно как меха�
 
 ## Сетка разнообразия (машина, до сборки)
 
-- драм-битов: **10** (рекомендация ≥8; счёт: witness-object×6, quiet-victory×6, waiting×4, expectation-inversion×4, deal×3, initiative×3, small-rebellion×3, master's-error×2, confusion×1, caught-in-the-middle×1)
-- семей носителей: **27** (≥6); ≤2/семью: exp-mirror×3, exp-steam×3, exp-frost×3, vitrine-display×1, cafe-window×1, blindside-scan×1, beacon-sweep×1, one-way-glass×1, develop-tray×1, maze-mirror×1, pinhole-optics×1, rooftop-backlight×1
+- драм-битов: **10** (рекомендация ≥8; счёт: quiet-victory×6, expectation-inversion×5, witness-object×5, waiting×4, deal×3, initiative×3, small-rebellion×3, master's-error×2, confusion×1, caught-in-the-middle×1)
+- семей носителей: **27** (≥6); ≤2/семью: exp-mirror×3, exp-steam×3, exp-frost×3, vitrine-display×1, gift-wrap×1, blindside-scan×1, beacon-sweep×1, one-way-glass×1, develop-tray×1, maze-mirror×1, pinhole-optics×1, rooftop-backlight×1
 - дистанций: **4** ['D3', 'D4', 'D5', 'D6'] (≥3)
 - ракурсов: **10** ['A01', 'A02', 'A03', 'A04', 'A05', 'A06', 'A08', 'A09', 'A10', 'A11'] (≥4)
 - фреймингов: **7** ['F1', 'F2', 'F4', 'F5', 'F6', 'F7', 'F8'] (≥2)

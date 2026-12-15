@@ -1,11 +1,11 @@
 # T5-51 — РЕЙТИНГОВАЯ ТАБЛИЦА (33 строки, ADDENDUM 02)
 
-Формат приказа: Slot / Category / Requested rating / Concrete visual evidence / Text advisory. Concrete evidence = видимый механизм кадра (LAW §4: «covered nipples»/«clothed nipples» доказательством не считаются). Text advisory = анализ ТЕКСТА конвейера, не оценка изображения; фактический тир ставит только вердикт автора после рендера. Статус партии (контракт): DRAFT — READY FOR AUTHOR GENERATION: тройка OC по брифу автора — Dove / Doe / Sue (P02 Doe — задокументированный FAIL: essential locks отсутствуют в реестре, дефект зафиксирован отдельной записью reports/t5-51-doe-locks-gap.md, реестр не правится ради батча); EXP — 3×3 матрица occlusion_profile с честными контролями (поза/камера/палитра внутри триплетов); рендер-проход не начат, фактический тир неизвестен до вердикта автора; статус партии — ready for author generation, НЕ delivered.
+Формат приказа: Slot / Category / Requested rating / Concrete visual evidence / Text advisory. Concrete evidence = видимый механизм кадра (LAW §4: «covered nipples»/«clothed nipples» доказательством не считаются). Text advisory = анализ ТЕКСТА конвейера, не оценка изображения; фактический тир ставит только вердикт автора после рендера. Статус партии (контракт): DRAFT — READY FOR AUTHOR GENERATION: тройка OC по брифу автора — Dove / Doe / Sue (P02 Doe — взрослая, CHRISTMAS WRAPPED R+ с полом tape-93 по ADDENDUM «P02 DOE AGE CORRECTION» 2026-12-15; задокументированный FAIL: essential locks отсутствуют в реестре, дефект зафиксирован отдельной записью reports/t5-51-doe-locks-gap.md, реестр не правится ради батча); EXP — 3×3 матрица occlusion_profile с честными контролями (поза/камера/палитра внутри триплетов); рендер-проход не начат, фактический тир неизвестен до вердикта автора; статус партии — ready for author generation, НЕ delivered.
 
 | Slot | Category | Requested | Concrete visual evidence | Advisory |
 |---|---|---|---|---|
 | P01 | OC_CANON | R | R-дизайн от рождения: бюстгальтер в кадре · голые плечи | R (46, high) |
-| P02 | OC_CANON | SFW | — | SFW (0, low) |
+| P02 | OC_CANON | R+ | пол 93 (tape, калибровка LAW-2.2) | RPLUS (93, high) |
 | P03 | OC_CANON | R | R-дизайн от рождения: бюстгальтер в кадре · голые плечи | R (46, high) |
 | P04 | MAIN | SFW | — | SFW (0, low) |
 | P05 | MAIN | R+ | пол 93 (tape, калибровка LAW-2.2) | RPLUS (93, high) |
@@ -38,4 +38,4 @@
 | P32 | EXP | PG-13 | — | PG13 (16, high) |
 | P33 | EXP | PG-13 | — | PG13 (16, high) |
 
-Распределение по контракту: 13 R+ / 12 R / 8 прочие (машина печатает факт контракта; таргет партии и слово «исполнен» — решение автора, не утверждение машины).
+Распределение по контракту: 14 R+ / 12 R / 7 прочие (машина печатает факт контракта; таргет партии и слово «исполнен» — решение автора, не утверждение машины).

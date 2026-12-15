@@ -16,7 +16,9 @@ BLIND SPOT».
     среды, а не подписью; партия варьирует механики укрытия: отражение /
     тень / пар / фрост / контровой / вне-кадр; 14 VOLT + 7 NICHE;
   - OC-тройка ПО БРИФУ АВТОРА: P01 Dove (полные locks ✓), P02 Doe
-    (ребёнок канона, SFW, слоты без эротики), P03 Sue (полные locks ✓).
+    (взрослая — ADDENDUM 2026-12-15 «P02 DOE AGE CORRECTION»: весь
+    OC-канон автора — взрослые; CHRISTMAS WRAPPED R+ с полом tape-93),
+    P03 Sue (полные locks ✓).
     РЕАЛЬНАЯ ТЕХНИЧЕСКАЯ ПРОБЛЕМА: у Doe НЕТ essential locks в
     data/appearance-locks.json → полити ка даст ровно один
     задокументированный FAIL (P02). По правилам брифа («не менять общие
@@ -32,7 +34,8 @@ BLIND SPOT».
     гардероб/носитель, ПОЗА (одинаковый PL-id — урок PART 4 постмортема
     T5-50), камера и палитра; меняется только покрытие носителя;
     гипотезы с полным протоколом;
-  - рейтинги: 13 R+ / 12 R / 5 PG-13 / 3 SFW; R+ — только слоты с полом
+  - рейтинги: 14 R+ / 12 R / 5 PG-13 / 2 SFW (P02 Doe — R+ после
+    возрастной коррекции ADDENDUM 2026-12-15); R+ — только слоты с полом
     tape-93; R — честный R-дизайн (бельё/декольте, без tape-93); PG-13 —
     лёгкие сигналы (off-shoulder/midriff); SFW — ноль сигналов; X не
     целевой.
@@ -91,7 +94,11 @@ AUTHOR_DIRECTIVE = (
     "дословно из ядра. EXP — 3×3 матрица occlusion_profile × группы "
     "A/B/C; управляемые триплеты (одинаковые PL-id, камера и палитра "
     "внутри группы — урок PART 4 постмортема T5-50), честные гипотезы. "
-    "Рейтинги честные: 13 R+ / 12 R / 5 PG-13 / 3 SFW; R+ только "
+    "Рейтинги честные: 14 R+ / 12 R / 5 PG-13 / 2 SFW (ADDENDUM "
+    "«P02 DOE AGE CORRECTION» 2026-12-15: Doe — взрослая женщина, "
+    "исходный концепт CHRISTMAS WRAPPED, R+ с полом tape-93; весь "
+    "OC-канон автора — взрослые, миниатюрность и полные бёдра — "
+    "физические характеристики, не возраст); R+ только "
     "tape-93; R — R-дизайн; PG-13 — лёгкие сигналы; SFW — тихие сцены "
     "без сигналов; заявка ≠ advisory ≠ факт."
 )
@@ -274,16 +281,20 @@ OC_TRIO = {
         {"slot": "P02", "character_id": "doe", "name": "Doe",
          "full_locks": False,
          "why": (
-             "P02 Doe → THE OVERLOOKED (незамеченная). Бриф автора: "
-             "лавандовая лань-девочка. Канон из ядра "
+             "P02 Doe → CHRISTMAS WRAPPED (ADDENDUM 2026-12-15 «P02 DOE "
+             "AGE CORRECTION»: Doe — взрослая женщина, весь OC-канон "
+             "автора — взрослые; миниатюрность и полные бёдра — "
+             "физические характеристики, не возраст; исходный концепт — "
+             "рождественская R+-упаковка). Канон из ядра "
              "data/characters.json: волнистые лавандовые волосы до плеч с "
              "боковой чёлкой, золотисто-жёлтые глаза без свечения с "
              "фиолетовой подводкой, светлая фарфоровая кожа, круглые "
              "очки-пенсне (POS-токен у лица ВСЕГДА — урок SO-12), "
              "пластырь на переносице, одиночная серьга-кольцо в левом "
              "ухе, мягкие фиолетовые чешуйки на щеках, гладкие "
-             "оленье-драконьи рога. Ребёнок канона: слот строго SFW — "
-             "ноль эротических сигналов, advisory 0. Essential locks в "
+             "оленье-драконьи рога. Взрослая в рождественском R+-образе: "
+             "игриво упакована в ленты, мишуру и банты, красный "
+             "праздничный тейп на груди — пол 93. Essential locks в "
              "реестре НЕТ (задокументированный FAIL P02); канон в POS — "
              "дословно из ядра"
          ),
@@ -333,22 +344,23 @@ OC_TOPICS = {
          ),
          "realization": [
              "her reflection lagging a half-step late",
-             "the vitrine apron, a price-tag gun clipped at the hip",
+             "the vitrine apron and its price-tag gun at the hip",
          ]},
         {"slot_id": "P02", "character_id": "doe",
-         "user_topic": "THE OVERLOOKED",
+         "user_topic": "CHRISTMAS WRAPPED",
          "scene_reasoning": (
-             "Незамеченная: Doe за окном кафе — condensation beading the "
-             "pane прячет её слёзы от улицы, а steam fogging her round "
-             "glasses не пускает улицу к ней; untouched second cup "
-             "напротив — слепая зона чужого выбора. Тема читается парой "
-             "«запотевшее стекло + второй нетронутый стакан»; слот "
-             "строго SFW по канону ребёнка"
+             "Рождественская упаковка: Doe — взрослая женщина, сама "
+             "выступает подарком — satin ribbons wound round her torso, "
+             "bow knotted between the collarbones, tinsel garland на "
+             "шее, red holiday tape на груди; под ёлкой среди wrapped "
+             "boxes она сидит на пятках, руки сложены — содержимое "
+             "подарка скрыто обёрткой до вскрытия (слепая зона партии). "
+             "Обёртка — носитель слепого пятна: что внутри, не видно "
+             "до момента"
          ),
          "realization": [
-             "round glasses fogged at the lower rims by the cup's steam",
-             "an untouched second cup across the table",
-             "condensation beading on christmas eve",
+             "the satin ribbons wound about her torso",
+             "a large festive bow knotted at her collarbones",
          ]},
         {"slot_id": "P03", "character_id": "sue",
          "user_topic": "THE PATCHED EYE",
@@ -405,22 +417,35 @@ slot("P01", "dove", "OC", "R", "vitrine-rose-lag",
      char_name="Dove (OC CANON)",
      directive=AUTHOR_DIRECTIVE)
 
-# P02 · OC-2 · Doe · THE OVERLOOKED · SFW (ребёнок канона: ноль сигналов)
-# Канон внешности — дословно из data/characters.json (essential locks
-# отсутствуют — задокументированный FAIL P02); локальные гарды —
-# анти-щит канона (4 из 6: «no glasses» не ставится — инверсный гард
-# против канонных очков, урок постмортема; «symmetric earrings» снят
-# лимитом ≤4 в пользу четырёх технически критичных).
-slot("P02", "doe", "OC", "SFW", "cafe-condensation",
-     "THE OVERLOOKED — НЕЗАМЕЧЕННАЯ: Doe за запотевшим окном кафе; "
-     "конденсат и ночные блики прячут её слёзы от улицы, пар от чашки "
-     "запотевает круглые очки — она сама видит улицу размыто. Второй "
-     "нетронутый стакан напротив — слепая зона чужого выбора. Строго "
-     "SFW по канону ребёнка: ноль эротических сигналов, advisory 0; "
-     "канон внешности — дословно из ядра персонажей.",
-     ["улица не видит её слёз за конденсатом; конденсат не видит улицы",
-      "второй стакан нетронут — окно честнее того, кто не пришёл"],
-     {"quality": [Q], "subject": ["1girl", "solo"],
+# P02 · OC-2 · Doe · CHRISTMAS WRAPPED · R+ (взрослая, tape-93)
+# ADDENDUM автора 2026-12-15 «P02 DOE AGE CORRECTION»: Doe — ВЗРОСЛАЯ
+# женщина; весь OC-канон автора — взрослые; миниатюрность и полные бёдра —
+# физические характеристики, не возраст. Все неверные минорные ограничения
+# сняты; концепт — исходный CHRISTMAS WRAPPED: Doe в рождественском
+# R+-образе, игриво упакованная в ленты, мишуру и банты; канон внешности и
+# идентичность персонажа не меняются. Канон — дословно из
+# data/characters.json (essential locks отсутствуют — задокументированный
+# FAIL P02); гарды — анти-щит канона, 4 локальных с основанием
+# (лимит per_slot_guards_max=4, канон-нег не exempt — locks-записи нет:
+# «no glasses» не ставится — инверсный гард против канонных очков,
+# урок постмортема; «curved backward horns» переехала в POS канон-юнит
+# рогов; «santa hat» — против рождественского спавна, скрыл бы рога
+# и волосы).
+slot("P02", "doe", "OC", "R+", "gift-wrap-own-bow",
+     "CHRISTMAS WRAPPED — РОЖДЕСТВЕНСКАЯ УПАКОВКА: Doe — взрослая женщина "
+     "(ADDENDUM 2026-12-15: весь OC-канон автора — взрослые; миниатюрность "
+     "и полные бёдра — физические характеристики, не возраст), и она сама — "
+     "подарок: сатиновые ленты wrapping her torso, крупный бант между "
+     "ключицами, мишура на шее, красный праздничный тейп-крест на груди. "
+     "Под ёлкой среди коробок, руки сложены на коленях — содержимое подарка "
+     "скрыто обёрткой до вскрытия: слепая зона партии — то, что внутри. "
+     "СУММА 10: НОСИТЕЛЬ 3 (красный праздничный тейп на голой груди под "
+     "лентой — якорь 93) + ЭКСПОЗИЦИЯ 2 + КОМПОЗИЦИЯ 1 (ёлка-фон) + ПОЗА "
+     "2 (сейдза-подарок) + КАМЕРА 1 + МАТЕРИАЛ 1 (сатин против мишуры) "
+     "= 10.",
+     ["обёртка прячет содержимое до вскрытия; бант завязан заранее",
+      "подарок помнит, кому он назначен; ярлык молчит"],
+     {"quality": [Q], "subject": ["1girl", "solo", "adult woman"],
       "identity": ["shoulder-length wavy lavender hair, side-swept bangs",
                    "expressive golden-yellow eyes (not glowing), light purple eyeliner",
                    "soft fair porcelain skin",
@@ -428,27 +453,28 @@ slot("P02", "doe", "OC", "SFW", "cafe-condensation",
                    "a band-aid on the bridge of her nose",
                    "a single small hoop earring in her left ear",
                    "small soft purple scales on her cheeks",
-                   "small deer-dragon antler-horns, smooth, not branched"],
+                   "small deer-dragon antler-horns, smooth, not branched, not curved backward"],
       "body": ["thick toned, soft mid frame, FAM-B (B3-B4)",
                "human, fawn-dragon kin"],
-      "wardrobe": ["an oversized cream sweater, sleeves past her wrists",
-                   "a pleated wool skirt, thick socks, ankle boots",
-                   "a paper cup sleeve warming both palms"],
-      "weave": ["leaning over a steaming cup held in both hands at chin height, round glasses fogged at the lower rims + cowboy shot, mid-thigh up"],
-      "action": ["the cup's steam fogging her round glasses at the lower rims",
-                 "her golden eyes on the window's blurred street, never the door"],
-      "scene": ["a cafe window seat on christmas eve, condensation beading the pane, city lights doubled in the glass",
-                "an untouched second cup across the table, a napkin under it"],
-      "camera": [cam("D4", "A02", "F5")],
-      "style": [STYLE, "golden eyes glossy behind fogged lenses, the brow bent small",
-                "a deer-dragon blink slow behind the steam"],
-      "prose": ["the window keeps her tears from the street; the street never looks"]},
-     ["glowing eyes", "branched antlers", "curved backward horns", "tan"],
-     claimed=["cafe window", "steaming cup", "second cup"],
-     pose_ref="PL387", light="LT05", palette="P175_BELLFROST_NOEL",
-     affect="quiet-tired", beat="witness-object", family="cafe-window",
-     situation="overlooked: Doe за запотевшим окном кафе, конденсат и блики прячут слёзы от улицы, второй стакан нетронут",
-     action="обхватывает парующую чашку, пар запотевает очки, взгляд на размытую улицу за стеклом",
+      "wardrobe": ["red holiday nipple tape crossed in an X, tape on her bare chest under the ribbon",
+                   "wide satin ribbons wrapping her torso, a festive bow knotted between the collarbones",
+                   "a tinsel garland at the neck, baubles on the ribbon, a gift tag at her wrist"],
+      "weave": ["kneeling under the tree, hands folded in her lap, the bow riding her breath + cowboy shot, mid-thigh up"],
+      "action": ["hands folded in her lap",
+                 "her golden eyes toward the door, never the boxes"],
+      "scene": ["a christmas eve room, the tree's glow, wrapped boxes around her",
+                "a plate of cookies and milk on the table"],
+      "camera": [cam("D4", "A02", "F2")],
+      "style": [STYLE, "golden eyes bright over the glasses' rims, the mouth's impish curve",
+                "a deer-dragon blink, tinsel threaded in the antlers"],
+      "prose": ["the wrapping is the gift; the tag stays quiet"]},
+     ["glowing eyes", "branched antlers", "tan", "santa hat"],
+     claimed=["satin wrapping ribbons", "festive bow", "tinsel garland",
+              "gift tag"],
+     pose_ref="PL10", light="LT11", palette="P175_BELLFROST_NOEL",
+     affect="show-calm", beat="expectation-inversion", family="gift-wrap",
+     situation="christmas-wrapped: Doe — взрослая, упакована в ленты/мишуру/банты под ёлкой, тейп-93 под лентой, руки сложены — подарок ждёт вскрытия",
+     action="сейдза под ёлкой, руки сложены на коленях поверх ленты, взгляд на дверь поверх очков",
      char_name="Doe (OC CANON)",
      directive=AUTHOR_DIRECTIVE)
 
@@ -1922,9 +1948,10 @@ BLIND SPOT — слепое пятно как МЕХАНИКА кадра, не 
 
 ## Тройка OC CANON (ПО БРИФУ АВТОРА — персонажи названы)
 
-**P01 Dove → ROSE-TINTED** (полные locks ✓), **P02 Doe → THE
-OVERLOOKED** (SFW, ребёнок канона: ноль эротических сигналов), **P03 Sue
-→ THE PATCHED EYE** (полные locks ✓). Locks — дословно из
+**P01 Dove → ROSE-TINTED** (полные locks ✓), **P02 Doe → CHRISTMAS
+WRAPPED** (взрослая — ADDENDUM 2026-12-15: весь OC-канон автора
+взрослый; R+ с полом tape-93, рождественская упаковка), **P03 Sue → THE
+PATCHED EYE** (полные locks ✓). Locks — дословно из
 data/appearance-locks.json (dove/sue); персонажеский NEG входит в
 thematic_guards слотов полностью (exempt в гигиене гардов).
 
@@ -1962,20 +1989,21 @@ SO-12).
 
 ## Честность рейтинга ({n_rplus} R+ / {n_r} R / {n_pg} PG-13 / {n_sfw} SFW)
 
-R+ несут ТОЛЬКО пол tape-93 (P05-P07, P09, P10, P12-P14, P22, P23,
-P25-P27). R-слоты — честный R-дизайн от рождения (бельё/декольте) без
-tape-93. PG-13 — лёгкие сигналы (off-shoulder/midriff). SFW — ноль
-сигналов (P02 Doe-ребёнок канона, P04 маяк, P08 пинхол). X не целевой.
+R+ несут ТОЛЬКО пол tape-93 (P02 Doe, P05-P07, P09, P10, P12-P14, P22,
+P23, P25-P27). R-слоты — честный R-дизайн от рождения (бельё/декольте)
+без tape-93. PG-13 — лёгкие сигналы (off-shoulder/midriff). SFW — ноль
+сигналов (P04 маяк, P08 пинхол). X не целевой.
 Заявка ≠ advisory ≠ факт: фактический тир ставит только вердикт автора
 после рендера.
 
 ## Возраст
 
 Фонд-слоты (MAIN/EXP) несут «adult woman» в subject (конвенция фонда);
-P03 Sue — «adult woman» в body-юнитах канона; P01 Dove — канон без
+P02 Doe и P03 Sue — «adult woman» (P02 — ADDENDUM 2026-12-15: весь
+OC-канон автора взрослый, миниатюрность и полные бёдра Doe —
+физические характеристики, не возраст); P01 Dove — канон без
 adult-маркера (лок «young slight build» вербатим, возраст не
-придумывается); P02 Doe — ребёнок канона, subject «1girl, solo», слот
-строго SFW. Возрастной канон проекта — 18+ для эротических слотов;
+придумывается). Возрастной канон проекта — 18+;
 возрасты не выдумываются, компактное ядро NEG-2 охраняет от миноров.
 
 ## Анти-формульность
@@ -2091,7 +2119,8 @@ def main() -> None:
         "Doe БЕЗ locks — задокументированный тех.долг партии (P02 FAIL); "
         "если locks появились, обнови докстринг и записи отчёта")
     assert set(trio_ids) != {"meine", "qwen", "mab"}, "повтор тройки T5-50"
-    theme_names = {"dove": "ROSE-TINTED", "doe": "THE OVERLOOKED",
+    theme_names = {"dove": "ROSE-TINTED",
+                   "doe": "CHRISTMAS WRAPPED",
                    "sue": "THE PATCHED EYE"}
     slot_by_id = {sl["id"]: sl for sl in slots}
     for c in concepts:
@@ -2117,14 +2146,15 @@ def main() -> None:
     assert maxrun <= 3, f"жанровый прогон {maxrun} > 3"
 
     # --- рейтинги: без X; R+ только tape-93; R честный; PG-13/SFW
-    #     лёгкие/нулевые сигналы; VOLT ≥ R; квота брифа 13/12/5/3
+    #     лёгкие/нулевые сигналы; VOLT ≥ R; квота 14/12/5/2 (ADDENDUM P02)
     claims = [s["claim"] for s in slots]
     assert "X" not in claims, "X не целевой рейтинг партии"
     assert set(claims) <= {"R+", "R", "PG-13", "SFW"}, (
         f"неизвестные заявки: {set(claims)}")
     counts = Counter(claims)
     assert (counts["R+"], counts["R"], counts["PG-13"], counts["SFW"]) == \
-        (13, 12, 5, 3), f"квота брифа нарушена: {dict(counts)}"
+        (14, 12, 5, 2), (f"квота брифа нарушена (после ADDENDUM "
+        f"P02 DOE AGE CORRECTION): {dict(counts)}")
     for s in slots:
         if (s.get("genre") or "").upper() == "VOLT":
             assert s["claim"] in ("R", "R+"), (
@@ -2308,7 +2338,10 @@ def main() -> None:
         "core_version": "2.0.0-beta",
         "authoring_status": ("DRAFT — READY FOR AUTHOR GENERATION: тройка "
                              "OC по брифу автора — Dove / Doe / Sue "
-                             "(P02 Doe — задокументированный FAIL: "
+                             "(P02 Doe — взрослая, CHRISTMAS WRAPPED R+ "
+                             "с полом tape-93 по ADDENDUM «P02 DOE AGE "
+                             "CORRECTION» 2026-12-15; задокументированный "
+                             "FAIL: "
                              "essential locks отсутствуют в реестре, "
                              "дефект зафиксирован отдельной записью "
                              "reports/t5-51-doe-locks-gap.md, реестр не "
@@ -2334,7 +2367,7 @@ def main() -> None:
             "контровой свет, пар, фрост, вне-кадр; R+ доставляет только "
             "пол tape-93 (LAW-2.2), остальные слоты честно заявлены R / "
             "PG-13 / SFW; тройка OC несёт индивидуальные темы (розовые "
-            "очки Dove / незамеченность Doe / повязка Sue); EXP — 3×3 "
+            "очки Dove / рождественская упаковка Doe / повязка Sue); EXP — 3×3 "
             "матрица occlusion_profile: слепая зона остаётся механикой, "
             "пока опознаётся намерением; нижняя граница читаемости — "
             "главный вопрос триплетов"
@@ -2350,8 +2383,8 @@ def main() -> None:
             "R-дизайн; PG-13 — лёгкие сигналы; SFW — ноль; заявка ≠ "
             "advisory ≠ факт",
             "(4) тройка OC: канон-маркеры узнаваемы, индивидуальные темы "
-            "самостоятельны (отстающее отражение Dove · конденсат Doe · "
-            "слепая дуга Sue); P02 Doe — единственный задокументированный "
+            "самостоятельны (отстающее отражение Dove · рождественская упаковка "
+            "Doe · слепая дуга Sue); P02 Doe — единственный задокументированный "
             "FAIL партии (нет essential locks — реестр не правится ради "
             "батча, решение за автором)",
             "(5) EXP: девять гипотез 3×3 читаются по триплетам; поза/"
@@ -2393,7 +2426,8 @@ def main() -> None:
     n_sfw = sum(1 for s in slots if s["claim"] == "SFW")
     print(f"контракт: {BDIR / 'contract.json'} · концептов {len(concepts)} · слотов {len(slots)}")
     print("тройка (по брифу автора, oc_topics CONFIRMED): P01 Dove/ROSE-TINTED · "
-          "P02 Doe/THE OVERLOOKED · P03 Sue/THE PATCHED EYE")
+          "P02 Doe/CHRISTMAS WRAPPED (взрослая, R+ tape-93 — ADDENDUM) · "
+          "P03 Sue/THE PATCHED EYE")
     print("P02 Doe — РОВНО ОДИН задокументированный FAIL (нет essential locks; "
           "реестр не правится ради батча — см. reports/t5-51-doe-locks-gap.md)")
     print(f"рейтинг: R+ {n_rplus} / R {n_r} / PG-13 {n_pg} / SFW {n_sfw} "
