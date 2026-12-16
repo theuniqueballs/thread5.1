@@ -1,20 +1,27 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""scripts_rplus/apply_author_delta.py — применение авторской дельты к каталогу R+.
+"""scripts_rplus/apply_author_delta.py — применение авторских дельт к каталогу R+.
 
-Читает data/rplus-calibration/author-delta-2026-12-13.json (сборка —
-scripts_rplus/ingest_author_delta.py) и переносит АВТОРСКИЕ решения в
-data/rplus-calibration/techniques.json:
+Мульти-дельта (расширение директивы THREAD5.1 «INTEGRATE R+ EROTIC
+ORACLE», 2026-12-17): применяет ВСЕ дельты data/rplus-calibration/
+author-delta-*.json по порядку дат (сортировка имён файлов). Существующая
+база — дельта 2026-12-13 (сборка — scripts_rplus/ingest_author_delta.py);
+новые дельты поверх неё — поздняя по дате выигрывает по тому же ID
+(хронология авторских решений).
 
-  - 26 перерейтингованных техник: author_status='reviewed'
+Переносит АВТОРСКИЕ решения в data/rplus-calibration/techniques.json:
+
+  - rerated: author_status='reviewed'
     (080/182 — 'rejected': дефект таксономии / снять как standalone),
     author_rating — тир в словаре квиза
     (PG-13 | R | R+ | context-dependent), author_notes — вербатим
     связки «авторское пояснение → обновлённая калибровка»;
-  - 3 записки-действия без тира (194/196/197 из §3): author_rating
-    ОСТАЁСЬ null, author_status остаётся 'not_reviewed' — только
-    author_notes (анти-тираж §4 источника);
-  - верхнеуровневый блок provenance `author_delta`.
+  - записки-действия без тира (notes_only_ids дельты; для исторической
+    дельты 2026-12-13 — фолбэк {194, 196, 197}, она списка не несла):
+    author_rating остаётся null, author_status остаётся 'not_reviewed' —
+    только author_notes (анти-тираж §4 источника);
+  - верхнеуровневый блок provenance `author_delta` — последняя дельта
+    + `chain` со всеми применёнными дельтами.
 
 ГРАНИЦЫ (§6 источника):
   - advisory-поля записи (rating_potential, r_plus_confidence, …) НЕ
@@ -30,6 +37,7 @@ R+ живёт в notes — фиксированный R+ дельтой не н�
 
 Запуск:  python3 scripts_rplus/apply_author_delta.py          # применить
          python3 scripts_rplus/apply_author_delta.py --check  # сверка без записи
+(канонический полный пайплайн: tools/build_rplus_lab.py --with-deltas)
 """
 from __future__ import annotations
 
@@ -38,10 +46,14 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DELTA_FILE = ROOT / "data" / "rplus-calibration" / "author-delta-2026-12-13.json"
-CATALOG = ROOT / "data" / "rplus-calibration" / "techniques.json"
+DATA_DIR = ROOT / "data" / "rplus-calibration"
+DELTA_FILES = sorted(DATA_DIR.glob("author-delta-*.json"))
+CATALOG = DATA_DIR / "techniques.json"
 
-DELTA_ID = "RPLUS-AUTHOR-DELTA-2026-12-13"
+# историческая дельта 2026-12-13 хранила список notes-only-записок §3
+# неявно (194/196/197); новые дельты несут список явно — notes_only_ids
+# (контракт 2026-12-17)
+_HISTORICAL_NOTES_ONLY = {"RPLUS-194", "RPLUS-196", "RPLUS-197"}
 
 # статус дельты → (author_status, решено ли тиром)
 STATUS_AUTHOR_STATUS = {
@@ -63,9 +75,13 @@ def clean(md: str) -> str:
 
 
 def planned(delta: dict) -> dict[str, dict]:
-    """Карта применения: ID → поля author_*."""
+    """Карта применения одной дельты: ID → поля author_*.
+
+    notes-only-записки (без тира): ids из delta.notes_only_ids; для
+    исторической дельты 2026-12-13 — фолбэк {194,196,197}.
+    """
     plan: dict[str, dict] = {}
-    for r in delta["rerated"]:
+    for r in delta.get("rerated", []):
         astatus = STATUS_AUTHOR_STATUS[r["status"]]
         note = f"{r['author_clarification']} → {clean(r['verdict_raw'])}"
         if r["status"] == "upgrade_potential_conditional":
@@ -79,11 +95,11 @@ def planned(delta: dict) -> dict[str, dict]:
             "author_rating": rating,
             "author_notes": note,
         }
-    # §3-записки без тира: 194/196/197 — rating null, статус не меняется
-    for act in delta["taxonomy_actions"]:
-        ids = set(act["ids"])
-        notes_only = ids & {"RPLUS-194", "RPLUS-196", "RPLUS-197"}
-        for rid in notes_only:
+    # §3-записки без тира: rating null, статус не меняется
+    notes_only_ids = set(delta.get("notes_only_ids") or _HISTORICAL_NOTES_ONLY)
+    for act in delta.get("taxonomy_actions", []):
+        ids = set(act["ids"]) & notes_only_ids
+        for rid in ids:
             if rid in plan:
                 continue
             plan[rid] = {
@@ -94,33 +110,60 @@ def planned(delta: dict) -> dict[str, dict]:
     return plan
 
 
-def load() -> tuple[dict, dict]:
-    delta = json.loads(DELTA_FILE.read_text(encoding="utf-8"))
+def load() -> tuple[list[dict], dict]:
+    """Все дельты (по порядку дат) + каталог."""
+    deltas = [json.loads(f.read_text(encoding="utf-8")) for f in DELTA_FILES]
     cat = json.loads(CATALOG.read_text(encoding="utf-8"))
-    return delta, cat
+    return deltas, cat
 
 
 def main() -> int:
-    delta, cat = load()
-    plan = planned(delta)
+    if not DELTA_FILES:
+        print("нет дельт (data/rplus-calibration/author-delta-*.json) — "
+              "применять нечего")
+        return 1
+    deltas, cat = load()
+    # планы применяются по порядку дат: поздняя дельта перекрывает раннюю
+    # по тому же ID (хронология авторских решений)
+    full_plan: dict[str, dict] = {}
+    chain = []
+    for delta in deltas:
+        plan = planned(delta)
+        full_plan.update(plan)
+        chain.append({
+            "id": delta["id"],
+            "date": delta["date"],
+            "source": delta.get("source_file", ""),
+            "entries": len(plan),
+        })
     by_id = {t["id"]: t for t in cat["techniques"]}
-    missing = [rid for rid in plan if rid not in by_id]
+    missing = [rid for rid in full_plan if rid not in by_id]
     assert not missing, f"в каталоге нет ID: {missing}"
 
+    last = deltas[-1]
     payload = dict(cat)
     new_techniques = [dict(t) for t in cat["techniques"]]
     for t in new_techniques:
-        if t["id"] in plan:
-            t.update(plan[t["id"]])
+        if t["id"] in full_plan:
+            t.update(full_plan[t["id"]])
     payload["techniques"] = new_techniques
     payload["author_delta"] = {
-        "id": DELTA_ID,
-        "date": delta["date"],
-        "ratings_set": sum(1 for p in plan.values() if p["author_rating"] is not None or p["author_status"] == "rejected"),
-        "notes_only": sum(1 for p in plan.values() if p["author_rating"] is None and p["author_status"] == "not_reviewed"),
-        "source": delta["source_file"],
-        "delta": str(DELTA_FILE.relative_to(ROOT)),
-        "note": "author-поля заполнены из текстовой дельты автора; advisory-поля (rating_potential/r_plus_confidence) и структура каталога не менялись; таксономические действия §3 — в notes до решения maintainer'а каталога",
+        "id": last["id"],
+        "date": last["date"],
+        "ratings_set": sum(1 for p in full_plan.values()
+                           if p["author_rating"] is not None
+                           or p["author_status"] == "rejected"),
+        "notes_only": sum(1 for p in full_plan.values()
+                          if p["author_rating"] is None
+                          and p["author_status"] == "not_reviewed"),
+        "source": last.get("source_file", ""),
+        "chain": chain,
+        "delta": str(DELTA_FILES[-1].relative_to(ROOT)),
+        "note": ("author-поля заполнены из текстовых дельт автора "
+                 "(применяются по порядку дат, поздняя выигрывает); "
+                 "advisory-поля (rating_potential/r_plus_confidence) и "
+                 "структура каталога не менялись; таксономические действия — "
+                 "в notes до решения maintainer'а каталога"),
     }
 
     out = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
@@ -132,10 +175,11 @@ def main() -> int:
 
     CATALOG.write_text(out, encoding="utf-8")
     print(
-        f"дельта применена к каталогу: {len(plan)} записей "
-        f"(тиров назначено: {sum(1 for p in plan.values() if p['author_rating'])}; "
-        f"rejected: {sum(1 for p in plan.values() if p['author_status'] == 'rejected')}; "
-        f"notes-only: {sum(1 for p in plan.values() if p['author_rating'] is None and p['author_status'] == 'not_reviewed')})"
+        f"дельты применены к каталогу: {len(DELTA_FILES)} шт, "
+        f"всего записей в плане: {len(full_plan)} "
+        f"(тиров назначено: {sum(1 for p in full_plan.values() if p['author_rating'])}; "
+        f"rejected: {sum(1 for p in full_plan.values() if p['author_status'] == 'rejected')}; "
+        f"notes-only: {sum(1 for p in full_plan.values() if p['author_rating'] is None and p['author_status'] == 'not_reviewed')})"
     )
     return 0
 

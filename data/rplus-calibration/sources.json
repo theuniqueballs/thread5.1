@@ -190,6 +190,33 @@
       "strength": "high",
       "note": "Провалы hold-81-семьи (P02/P04/P08/P09): предмет перед грудью ≠ R+ без открытого тела. Ограничение: подтверждений окклюзии-как-прикрытия нет — записям про окклюзию присвоен осторожный вес.",
       "entries_supported": 2
+    },
+    {
+      "id": "SRC-22",
+      "name": "THREAD5 — V1 specs: rating-techniques.json (166)",
+      "url": "thread5/specs/rating-techniques.json",
+      "type": "historical project taxonomy (V1 arsenal, READ ONLY)",
+      "strength": "high",
+      "note": "Исторический арсенал V1: 166 техник в 7 визуальных блоках с тировыми отметками (pg13/r/rplus/x) и ловушками. Источник восстановления R-механик (бельё/чулки/процесс снятия/fanservice-классика) и анти-паттернов (ЛОВУШКА-маркеры). Тировые отметки V1 — исторический контекст, НЕ законы V2.",
+      "entries_supported": 29
+    },
+    {
+      "id": "SRC-23",
+      "name": "Issue #1 — R+ Erotic Oracle (advisory research)",
+      "url": "https://github.com/theuniqueballs/thread5.1/issues/1",
+      "type": "advisory research package",
+      "strength": "medium",
+      "note": "Исследовательский пакет Oracle (2026-12-16, advisory only): канон R+ как функции носителя, анти-паттерн dual-layer, направляющие позы/камеры/взгляда, сборочная эвристика «1 носитель + намерение». Не меняет LAW-2.2/NEG-2/пороги/сборку; идейная рамка восстановления V1-арсенала.",
+      "entries_supported": 29
+    },
+    {
+      "id": "SRC-24",
+      "name": "T5-52 — авторские рендер-вердикты (2026-12-16)",
+      "url": "batches/T5-52/verdicts.md",
+      "type": "existing project dataset (author verdicts)",
+      "strength": "highest",
+      "note": "Рендер-проход автора T5-52 (33 слота; 7 R+ / 16 R / 9 PG-13 / 1 SFW): A-подтверждённые носители без tape-93 — mesh-узлы P25, harness-лямки P26, латекс-вторая-кожа P29, сценический harness OC P01; оговорки P03 (dual-layer) и P27–P33. Матрица «заявка ↔ advisory ↔ факт» — прямые эмпирические ориентиры для карточек-носителей.",
+      "entries_supported": 2
     }
   ]
 }

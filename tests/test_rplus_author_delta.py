@@ -225,10 +225,11 @@ class TestAdvisoryIsolation(unittest.TestCase):
         cal = json.loads(cal_raw)
         self.assertEqual(cal["schema"], "calibration/1")
         # инварианты факта: 300 сценариев калибровки LAW-2; render_observations
-        # 132 = 33×4 (T5-47/48/49 + T5-50 — инжест вердиктов директивой
-        # POST-MORTEM T5-50 PART 2, 2026-12-15); дельта RPLUS их не двигала
+        # 165 = 33×5 (T5-47/48/49/50 + T5-52 — инжест вердиктов директивой
+        # THREAD5.1 INTEGRATE R+ EROTIC ORACLE, 2026-12-17); дельта RPLUS их
+        # не двигала
         self.assertEqual(len(cal["scenarios"]), 300)
-        self.assertEqual(len(cal["render_observations"]), 132)
+        self.assertEqual(len(cal["render_observations"]), 165)
 
     def test_core_code_does_not_reference_delta(self):
         hits = [
@@ -277,18 +278,25 @@ class TestDeltaApplication(unittest.TestCase):
 
     def test_catalog_structure_untouched(self):
         self.assertEqual(self.cat["schema"], "rplus-techniques/1")
-        self.assertEqual(self.cat["count"], 200)
-        self.assertEqual(len(self.cat["techniques"]), 200)
+        self.assertEqual(self.cat["count"], 229)
+        self.assertEqual(len(self.cat["techniques"]), 229)
 
     def test_provenance_block(self):
         blk = self.cat["author_delta"]
-        self.assertEqual(blk["id"], "RPLUS-AUTHOR-DELTA-2026-12-13")
-        self.assertEqual(blk["date"], "2026-12-13")
+        # мульти-дельта 2026-12-17: блок — ПОСЛЕДНЯЯ дельта + chain;
+        # 2026-12-13 остаётся в chain (инвариант истории)
+        self.assertEqual(blk["id"], "RPLUS-AUTHOR-DELTA-2026-12-17")
+        self.assertEqual(blk["date"], "2026-12-17")
         self.assertIn("rating_potential", blk["note"])
+        self.assertEqual(
+            [c["id"] for c in blk["chain"]],
+            ["RPLUS-AUTHOR-DELTA-2026-12-13", "RPLUS-AUTHOR-DELTA-2026-12-17"])
 
     def test_touched_count_29(self):
         touched = [t for t in self.cat["techniques"] if t["author_status"] != "not_reviewed" or t["author_notes"]]
-        self.assertEqual(len(touched), 29)  # 26 rerated + 3 notes-only (194/196/197)
+        # 2026-12-13: 26 rerated + 3 notes-only; 2026-12-17: +10 T5-52
+        # (два перекрываются: 170/191) → 29 + 10 − 2 = 37
+        self.assertEqual(len(touched), 37)
 
     def test_rating_vocabulary_and_map(self):
         # тиры квиза; карты подтверждены мёпингом скрипта применения
@@ -300,9 +308,13 @@ class TestDeltaApplication(unittest.TestCase):
             "RPLUS-189": "PG-13", "RPLUS-195": "PG-13",
             "RPLUS-024": "context-dependent", "RPLUS-033": "context-dependent",
             "RPLUS-163": "context-dependent", "RPLUS-164": "context-dependent",
-            "RPLUS-170": "context-dependent", "RPLUS-177": "context-dependent",
+            "RPLUS-170": "R", "RPLUS-177": "context-dependent",
             "RPLUS-186": "context-dependent", "RPLUS-190": "context-dependent",
             "RPLUS-191": "context-dependent",
+            # дельта 2026-12-17 (T5-52): A-носители и коррекции EXP
+            "RPLUS-028": "R+", "RPLUS-137": "R+", "RPLUS-021": "R+",
+            "RPLUS-206": "R+", "RPLUS-218": "R", "RPLUS-020": "R",
+            "RPLUS-022": "PG-13", "RPLUS-086": "R",
         }
         for rid, rating in expected.items():
             self.assertEqual(self.by_id[rid]["author_rating"], rating, rid)
@@ -319,12 +331,14 @@ class TestDeltaApplication(unittest.TestCase):
         self.assertIn("T5-49", t["author_notes"])
 
     def test_upgrade_potential_carries_rplus_in_notes_not_rating(self):
-        # R+ только как условный потенциал: фиксированный R+ дельтой не назначается
-        for rid in ("RPLUS-170", "RPLUS-191"):
-            t = self.by_id[rid]
-            self.assertEqual(t["author_rating"], "context-dependent", rid)
-            self.assertIn("R+", t["author_notes"], rid)
-            self.assertIn("conditional", t["author_notes"].lower(), rid)
+        # R+ только как условный потенциал: фиксированный R+ дельтой не назначается.
+        # 2026-12-17: 170 — corrected/R (T5-52 P32); условный потенциал живёт у 191
+        t = self.by_id["RPLUS-191"]
+        self.assertEqual(t["author_rating"], "context-dependent", "191")
+        self.assertIn("R+", t["author_notes"], "191")
+        self.assertIn("гипотеза", t["author_notes"], "191")
+        self.assertIn("ретест", t["author_notes"].lower(), "191")
+        self.assertEqual(self.by_id["RPLUS-170"]["author_rating"], "R")
 
     def test_advisory_not_overwritten(self):
         # ядро §6: advisory и авторское — раздельно; advisory-поля не тронуты
@@ -336,7 +350,8 @@ class TestDeltaApplication(unittest.TestCase):
 
     def test_not_rerated_stay_empty(self):
         # анти-тираж §4: не перерейтингованное не получает авторский тир
-        for rid in ("RPLUS-086", "RPLUS-198", "RPLUS-199", "RPLUS-200"):
+        # (2026-12-17: 086 получил тир T5-52 — заменён на нетронутую 201)
+        for rid in ("RPLUS-198", "RPLUS-199", "RPLUS-200", "RPLUS-201"):
             t = self.by_id[rid]
             self.assertIsNone(t["author_rating"], rid)
             self.assertEqual(t["author_status"], "not_reviewed", rid)

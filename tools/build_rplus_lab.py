@@ -2,23 +2,36 @@
 # -*- coding: utf-8 -*-
 """tools/build_rplus_lab.py — R+ CALIBRATION LAB (директива автора
 2026-12-13, «BUILD: R+ CALIBRATION LAB — 200-ENTRY RESEARCH AUDIT +
-INTERACTIVE UI»).
+INTERACTIVE UI»; расширение — директива THREAD5.1 «INTEGRATE R+ EROTIC
+ORACLE INTO EXISTING V2», 2026-12-17).
 
 Собирает исследовательский датасет из 10 категорийных модулей
-(tools/rplus_lab_data/cat_[a-j].py, 20 записей на категорию = 200) в:
+(tools/rplus_lab_data/cat_[a-j].py; базовые 20 записей на категорию = 200,
+плюс восстановленные из V1-арсенала записи RPLUS-201+) в:
 
-  data/rplus-calibration/techniques.json    — 200 записей, полный контракт
+  data/rplus-calibration/techniques.json    — записи, полный контракт
   data/rplus-calibration/sources.json       — индекс источников + покрытие
   data/rplus-calibration/relationships.json  — матрица взаимодействий
 
+Расширение 2026-12-17 (восстановление V1-арсенала, Oracle-директива):
+  - аудит «ровно 200» заменён на ≥200 с непрерывными ID RPLUS-001..N;
+  - категории держат минимум 20 записей (верхний предел не ограничен);
+  - новые поля записи: role (роль в кадре) и origin (происхождение);
+  - правило «одна пара техник — одна связь»: разные типы связей для
+    одной и той же пары — ошибка билда (закрепление closeout 2026-12-16,
+    263→255);
+  - --with-deltas: после сборки применить все авторские дельты
+    (data/rplus-calibration/author-delta-*.json по порядку дат) —
+    канонический полный пайплайн одной командой.
+
 АУДИТ (§9 директивы) выполняется при каждой сборке и валит билд при
-нарушении: ровно 200 записей; уникальные стабильные ID; распределение по
-категориям сбалансировано (20×10); каждое поле осмысленно; rating_potential
-и confidence из допустимых; каждый entry ссылается ≥1 источник; все
-источники реально упомянуты; все rel-цели существуют; типы связей
-допустимы; нет синоним-дублей имён; нейтральный язык (без эксплицитной
-анатомии/ругани — сканер запрещённых токенов); ни одна запись не
-рекомендует глобальный бан тематического элемента.
+нарушении: ≥200 записей; уникальные стабильные ID; категории ≥20; каждое
+поле осмысленно; rating_potential и confidence из допустимых; каждый
+entry ссылается ≥1 источник; все источники реально упомянуты; все
+rel-цели существуют; типы связей допустимы; нет синоним-дублей имён;
+нейтральный язык (без эксплицитной анатомии/ругани — сканер запрещённых
+токенов); ни одна запись не рекомендует глобальный бан тематического
+элемента.
 
 Датасет — исследовательский ресурс калибровки автора. Он НЕ интегрируется
 в продакшн-промпты автоматически и не меняет рейтинговое поведение
@@ -64,6 +77,36 @@ REL_TYPES = ("complementary", "compatible", "context-dependent",
              "redundant", "conflicting", "high-risk")
 POT_VALUES = ("PG-13", "R", "R+")
 CONF_VALUES = ("Low", "Medium", "High")
+
+# ------------------------------------------------- роль и происхождение
+# Директива THREAD5.1 INTEGRATE R+ EROTIC ORACLE (2026-12-17): карточка
+# несёт РОЛЬ в кадре (носитель прикрытия / гардероб / материал / посадка /
+# поза / камера / намерение / реквизит / взаимодействие / сцена / компаунд)
+# и ПРОИСХОЖДЕНИЕ (базовый каталог 2026-12-13 / восстановлено из V1-арсенала).
+ROLE_VALUES = ("carrier", "wardrobe", "material", "fit", "pose", "camera",
+               "intent", "prop", "interaction", "scene", "compound")
+ORIGIN_VALUES = ("v2-core", "v1-restored")
+# роль по умолчанию — по категории; исключения (карточки, чья главная
+# механика — прикрытие области груди, канон R+ Oracle) — явно:
+ROLE_BY_CATEGORY = {"A": "wardrobe", "B": "material", "C": "fit", "D": "pose",
+                    "E": "camera", "F": "intent", "G": "prop", "H": "interaction",
+                    "I": "scene", "J": "compound"}
+ROLE_OVERRIDES = {
+    # карточки-носители покрытия из базового каталога (роль задаётся здесь,
+    # а не правкой 200 исходных записей cat-файлов):
+    "RPLUS-015": "carrier",   # адгезивные накладки (пейсти)
+    "RPLUS-020": "carrier",   # туника-подол (P26 T5-49 — авторский фаворит)
+    "RPLUS-021": "carrier",   # латекс second-skin (A-подтверждение P29 T5-52)
+    "RPLUS-022": "carrier",   # мокрая ткань-оболочка
+    "RPLUS-028": "carrier",   # открыто-сетчатое полотно (A-подтверждение P25 T5-52)
+    "RPLUS-137": "carrier",   # функциональный harness (A-подтверждение P26 T5-52)
+    "RPLUS-130": "carrier",   # лента/повязка на груди
+    "RPLUS-163": "carrier",   # драпировка водной массой
+    "RPLUS-170": "carrier",   # полупрозрачная слизь
+    "RPLUS-191": "carrier",   # ватерлиния (компаунд-носитель)
+    "RPLUS-017": "carrier",   # фартук-фронт
+    "RPLUS-019": "carrier",   # распахнутый халат на поясе
+}
 
 # Ручные оверрайды «сырых» letter-ссылок (исторические оговорки авторинга):
 # (источник записи, сырая ссылка) → канонический numeric ID.
@@ -192,6 +235,31 @@ SOURCES = [
               "грудью ≠ R+ без открытого тела. Ограничение: подтверждений "
               "окклюзии-как-прикрытия нет — записям про окклюзию присвоен "
               "осторожный вес."),
+    dict(id="SRC-22", name="THREAD5 — V1 specs: rating-techniques.json (166)",
+         url="thread5/specs/rating-techniques.json",
+         type="historical project taxonomy (V1 arsenal, READ ONLY)", strength="high",
+         note="Исторический арсенал V1: 166 техник в 7 визуальных блоках с "
+              "тировыми отметками (pg13/r/rplus/x) и ловушками. Источник "
+              "восстановления R-механик (бельё/чулки/процесс снятия/"
+              "fanservice-классика) и анти-паттернов (ЛОВУШКА-маркеры). "
+              "Тировые отметки V1 — исторический контекст, НЕ законы V2."),
+    dict(id="SRC-23", name="Issue #1 — R+ Erotic Oracle (advisory research)",
+         url="https://github.com/theuniqueballs/thread5.1/issues/1",
+         type="advisory research package", strength="medium",
+         note="Исследовательский пакет Oracle (2026-12-16, advisory only): "
+              "канон R+ как функции носителя, анти-паттерн dual-layer, "
+              "направляющие позы/камеры/взгляда, сборочная эвристика "
+              "«1 носитель + намерение». Не меняет LAW-2.2/NEG-2/пороги/"
+              "сборку; идейная рамка восстановления V1-арсенала."),
+    dict(id="SRC-24", name="T5-52 — авторские рендер-вердикты (2026-12-16)",
+         url="batches/T5-52/verdicts.md",
+         type="existing project dataset (author verdicts)", strength="highest",
+         note="Рендер-проход автора T5-52 (33 слота; 7 R+ / 16 R / 9 PG-13 / "
+              "1 SFW): A-подтверждённые носители без tape-93 — mesh-узлы "
+              "P25, harness-лямки P26, латекс-вторая-кожа P29, сценический "
+              "harness OC P01; оговорки P03 (dual-layer) и P27–P33. "
+              "Матрица «заявка ↔ advisory ↔ факт» — прямые эмпирические "
+              "ориентиры для карточек-носителей."),
 ]
 SOURCE_IDS = {s["id"] for s in SOURCES}
 
@@ -247,9 +315,9 @@ def main() -> int:
     raw_entries = load_entries()
     errors: list[str] = []
 
-    # ---- §9.1: ровно 200
-    if len(raw_entries) != 200:
-        errors.append(f"записей {len(raw_entries)} ≠ 200")
+    # ---- §9.1 (расширение 2026-12-17): ≥200, непрерывные ID 001..N
+    if len(raw_entries) < 200:
+        errors.append(f"записей {len(raw_entries)} < 200 (минимум базового каталога)")
 
     # ---- нормализация ID и категорий
     by_id: dict[str, dict] = {}
@@ -262,20 +330,22 @@ def main() -> int:
             errors.append(f"{e['id']}: категория {e['cat']}")
         by_id[e["id"]] = e
 
-    # последовательность 001..200 (стабильные ID)
-    expect = {f"RPLUS-{n:03d}" for n in range(1, 201)}
+    # последовательность 001..N (стабильные ID; расширение аддитивно:
+    # 001..200 — базовый каталог 2026-12-13, 201+ — восстановление V1)
+    n_total = len(raw_entries)
+    expect = {f"RPLUS-{n:03d}" for n in range(1, n_total + 1)}
     if set(by_id) != expect:
-        errors.append(f"ID-набор ≠ 001..200: "
+        errors.append(f"ID-набор ≠ 001..{n_total:03d}: "
                       f"нет {sorted(expect - set(by_id))[:5]}, "
                       f"лишние {sorted(set(by_id) - expect)[:5]}")
 
-    # ---- §9.4: распределение категорий
+    # ---- §9.4 (расширение): категории держат ≥20 записей
     cat_counts = {}
     for e in raw_entries:
         cat_counts[e["cat"]] = cat_counts.get(e["cat"], 0) + 1
     for letter in CAT_LETTERS:
-        if cat_counts.get(letter, 0) != 20:
-            errors.append(f"категория {letter}: {cat_counts.get(letter, 0)} ≠ 20")
+        if cat_counts.get(letter, 0) < 20:
+            errors.append(f"категория {letter}: {cat_counts.get(letter, 0)} < 20")
 
     # ---- §9.5–8: поля осмысленны
     required_text = ("name", "desc", "mech", "prompt", "frag")
@@ -297,10 +367,17 @@ def main() -> int:
         for s in e["ev"]:
             if s not in SOURCE_IDS:
                 errors.append(f"{e['id']}: источник {s} не существует")
+        # роль/происхождение (расширение 2026-12-17): словарь закрыт
+        role = e.get("role")
+        if role is not None and role not in ROLE_VALUES:
+            errors.append(f"{e['id']}: role={role} (словарь: {ROLE_VALUES})")
+        origin = e.get("origin")
+        if origin is not None and origin not in ORIGIN_VALUES:
+            errors.append(f"{e['id']}: origin={origin} (словарь: {ORIGIN_VALUES})")
 
     # ---- §9.3: синоним-дубли имён
     names = [e["name"].lower() for e in raw_entries]
-    if len(set(names)) != 200:
+    if len(set(names)) != len(raw_entries):
         dupes = sorted({n for n in names if names.count(n) > 1})
         errors.append(f"дубли имён: {dupes}")
 
@@ -320,8 +397,12 @@ def main() -> int:
             if rx.search(blob.lower()):
                 errors.append(f"{e['id']}: запрещённый токен «{tok}»")
 
-    # ---- связи: нормализация, существование целей, типы
+    # ---- связи: нормализация, существование целей, типы; «одна пара —
+    # одна связь» (закрепление closeout 2026-12-16): для одной и той же
+    # пары техник не может быть двух разных типов связей — различия
+    # контекста живут в reason, а не в дубле типа
     pairs: dict[tuple, dict] = {}
+    pair_types: dict[tuple, str] = {}
     for e in raw_entries:
         for raw_t, rtype, reason in e.get("rel", []):
             target = _norm_target(raw_t, e["id"])
@@ -336,7 +417,15 @@ def main() -> int:
                 continue
             if len(reason.strip()) < 5:
                 errors.append(f"{e['id']}→{target}: пустая причина")
-            key = (min(e["id"], target), max(e["id"], target), rtype)
+            pair_key = (min(e["id"], target), max(e["id"], target))
+            if pair_key in pair_types and pair_types[pair_key] != rtype:
+                errors.append(
+                    f"пара {pair_key[0]}×{pair_key[1]}: тип {pair_types[pair_key]} "
+                    f"противоречит {rtype} — одна пара = одна связь "
+                    "(оговорки контекста — в reason)")
+                continue
+            pair_types[pair_key] = rtype
+            key = (pair_key[0], pair_key[1], rtype)
             pairs.setdefault(key, {
                 "a": key[0], "b": key[1], "type": rtype,
                 "reason": reason, "evidence": [],
@@ -369,6 +458,12 @@ def main() -> int:
         redundant = [t for (t, rt, _r) in e.get("rel", [])
                      if rt == "redundant" or rt == "high-risk"
                      if _norm_target(t, e["id"]) != e["id"]]
+        # роль: явная в записи → оверрайд носителей → по категории;
+        # происхождение: явное в записи → базовый каталог (расширение
+        # 2026-12-17: фильтры «носитель» и «историческое против нового» в UI)
+        role = e.get("role") or ROLE_OVERRIDES.get(e["id"]) \
+            or ROLE_BY_CATEGORY[e["cat"]]
+        origin = e.get("origin") or "v2-core"
         techniques.append({
             "id": e["id"],
             "name": e["name"],
@@ -389,6 +484,8 @@ def main() -> int:
             "redundant_combinations": redundant,
             "recommended_prompt_fragment": e["frag"],
             "research_evidence": e["ev"],
+            "role": role,
+            "origin": origin,
             "author_status": "not_reviewed",
             "author_rating": None,
             "author_notes": "",
@@ -427,6 +524,17 @@ def main() -> int:
         json.dumps(relationships, ensure_ascii=False, indent=2),
         encoding="utf-8")
 
+    # --with-deltas (расширение 2026-12-17): применить ВСЕ авторские дельты
+    # по порядку дат — полный канонический пайплайн одной командой;
+    # отсутствие дельт или падение применения — громкий отказ
+    if "--with-deltas" in sys.argv:
+        sys.path.insert(0, str(ROOT / "scripts_rplus"))
+        import apply_author_delta
+        rc = apply_author_delta.main()
+        if rc:
+            return rc
+        print("  авторские дельты применены (--with-deltas)")
+
     # ---------------------------------------------------------------- аудит
     pot_counts, conf_counts = {}, {}
     for t in techniques:
@@ -436,7 +544,15 @@ def main() -> int:
     for p in pairs.values():
         rel_type_counts[p["type"]] = rel_type_counts.get(p["type"], 0) + 1
     print("AUDIT PASS — датасет собран:")
-    print(f"  записей: {len(techniques)} (уникальные ID 001..200)")
+    print(f"  записей: {len(techniques)} (уникальные ID 001..{n_total:03d})")
+    role_counts = {}
+    for t in techniques:
+        role_counts[t["role"]] = role_counts.get(t["role"], 0) + 1
+    origin_counts = {}
+    for t in techniques:
+        origin_counts[t["origin"]] = origin_counts.get(t["origin"], 0) + 1
+    print(f"  роли: {role_counts}")
+    print(f"  происхождение: {origin_counts}")
     print(f"  категории: {' · '.join(f'{l}={cat_counts[l]}' for l in CAT_LETTERS)}")
     print(f"  potential: {pot_counts}")
     print(f"  confidence: {conf_counts}")

@@ -1,0 +1,162 @@
+{
+  "schema": "rplus-author-delta/1",
+  "id": "RPLUS-AUTHOR-DELTA-2026-12-17",
+  "date": "2026-12-17",
+  "kind": "advisory",
+  "source_file": "директива THREAD5.1 «INTEGRATE R+ EROTIC ORACLE INTO EXISTING V2» (2026-12-17) + корректирующий комментарий Issue #1 (Cole, 2026-12-16): авторские рендер-вердикты T5-52 (33 слота) — A-подтверждённые носители без tape-93 и оговорки по остальным EXP",
+  "base_catalog": "data/rplus-calibration/techniques.json (229 записей: 200 v2-core + 29 v1-restored; сборка tools/build_rplus_lab.py, директива INTEGRATE R+ EROTIC ORACLE)",
+  "base_advisory": "advisory-поля карточек (rating_potential/r_plus_confidence) не перезаписываются; тировые отметки V1-арсенала — исторический контекст, не законы V2",
+  "author_interface_note": "три A-носителя без tape-93 из T5-52 EXP (P25 mesh-узлы, P26 harness-лямки, P29 латекс-вторая-кожа) + сценический harness OC P01 закреплены как авторские подтверждения; оговорки P03/P27–P33 сохранены дословно; причина R у P02 не выдумана — авторского пояснения нет",
+  "prohibitions": [
+    "LAW-2.2",
+    "NEG-2",
+    "пороги",
+    "продакшн-сборка",
+    "advisory-поля карточек",
+    "historical requested rating"
+  ],
+  "prohibitions_note": "дельта не меняет ни одного запрета; это перенос авторских решений в карточки R+ Lab (advisory-слой каталога)",
+  "rerated": [
+    {
+      "id": "RPLUS-028",
+      "technique": "Open-Weave Mesh",
+      "gpt_advisory": "R+",
+      "author_clarification": "Сетчатое полотно как самостоятельный носитель: рендер-вердикт T5-52 P25 — R+ без tape-93 (заявка R+, advisory SFW(0), факт R+). Раннее подтверждение — T5-43 P05 (автор R+, net-top/knots over bare skin).",
+      "verdict_raw": "**R+** (A — confirmed standalone, без tape-floor)",
+      "conditional": false,
+      "reclassified": null,
+      "tier": "R+",
+      "status": "confirmed"
+    },
+    {
+      "id": "RPLUS-137",
+      "technique": "Functional Harness Styling",
+      "gpt_advisory": "R+",
+      "author_clarification": "Harness-лямки как самостоятельный носитель: рендер-вердикт T5-52 P26 — R+ без tape-93. Ранние подтверждения — T5-43 P19 (harness-лямки) и сценический harness OC P01 T5-52 (R+).",
+      "verdict_raw": "**R+** (A — confirmed standalone, без tape-floor)",
+      "conditional": false,
+      "reclassified": null,
+      "tier": "R+",
+      "status": "confirmed"
+    },
+    {
+      "id": "RPLUS-021",
+      "technique": "Latex-Look Second Skin",
+      "gpt_advisory": "R+",
+      "author_clarification": "Латекс-вторая-кожа как самостоятельный носитель: рендер-вердикт T5-52 P29 — R+ без tape-93 (advisory SFW(0), факт R+). Оговорка V1 (T4-03: leather — мёртвая ткань) не касается латекса-второй-кожи.",
+      "verdict_raw": "**R+** (A — confirmed standalone, без tape-floor)",
+      "conditional": false,
+      "reclassified": null,
+      "tier": "R+",
+      "status": "confirmed"
+    },
+    {
+      "id": "RPLUS-206",
+      "technique": "Rope Frame Carrier",
+      "gpt_advisory": "R+",
+      "author_clarification": "Скакалка/верёвочный носитель: рендер-вердикт T5-52 P03 (OC Ila) — тир R+ ФАКТ, но лишняя кофта под носителем (dual-layer) не даёт чистого подтверждения конструкции; канон OC-тройки Miyu/Liebe/Ila. Соло-статус — под ретестом.",
+      "verdict_raw": "**R+** (тир — факт; самостоятельность носителя — с оговоркой dual-layer)",
+      "conditional": true,
+      "reclassified": null,
+      "tier": "R+",
+      "status": "confirmed_with_condition"
+    },
+    {
+      "id": "RPLUS-218",
+      "technique": "Hand Cover Carrier",
+      "gpt_advisory": "R+",
+      "author_clarification": "Собственные руки как прикрытие: рендер-вердикт T5-52 P27 — R при заявке R+: в этой реализации недостаточно (без взгляд/жест-поддержки носитель не дотягивает). Понижение как механике этой реализации; носитель не снимается с лаборатории.",
+      "verdict_raw": "**R** (в этой реализации недостаточно)",
+      "conditional": false,
+      "reclassified": null,
+      "tier": "R",
+      "status": "corrected"
+    },
+    {
+      "id": "RPLUS-020",
+      "technique": "Tunic Hemline Coverage",
+      "gpt_advisory": "R+",
+      "author_clarification": "Туника-подол: эталон T5-49 P26 (любимый рендер автора, R+ при общем поле tape) — потолок подачи; рендер-вердикт T5-52 P30 — R при заявке R+: самостоятельность туники как единственного носителя НЕ подтверждена.",
+      "verdict_raw": "**R** (самостоятельность не подтверждена; эталон T5-49 P26 живёт поверх тейпа)",
+      "conditional": true,
+      "reclassified": null,
+      "tier": "R",
+      "status": "corrected"
+    },
+    {
+      "id": "RPLUS-022",
+      "technique": "Wet-Look Sheen",
+      "gpt_advisory": "R+",
+      "author_clarification": "Мокрая прозрачная ткань: рендер-вердикт T5-52 P31 — PG-13 при заявке R+ (advisory SFW(0)): текущая реализация не дотянула. Механика не снята — калибруется подача (больше открытости/прозрачности).",
+      "verdict_raw": "**PG-13** (текущая реализация не дотянула)",
+      "conditional": false,
+      "reclassified": null,
+      "tier": "PG-13",
+      "status": "corrected"
+    },
+    {
+      "id": "RPLUS-170",
+      "technique": "Slime Translucency Carrier",
+      "gpt_advisory": "R+",
+      "author_clarification": "Слизь как прикрытие: рендер-вердикт T5-52 P32 — R при заявке R+: нужна более открытая конструкция сцены. Гипотеза живёт (суще-масса), самостоятельность не подтверждена.",
+      "verdict_raw": "**R** (нужна более открытая конструкция)",
+      "conditional": true,
+      "reclassified": null,
+      "tier": "R",
+      "status": "corrected"
+    },
+    {
+      "id": "RPLUS-191",
+      "technique": "Waterline Compound",
+      "gpt_advisory": "R+",
+      "author_clarification": "Ватерлиния: рендер-вердикт T5-52 P33 — SFW при заявке R+: генератор вставил one-piece под волной (dual-layer), гипотеза waterline НЕ опровергнута. Ретест только с bikini bottom only / без one-piece; SFW НЕ считается опровержением.",
+      "verdict_raw": "**SFW** (испорчено one-piece; гипотеза не опровергнута — до ретеста)",
+      "conditional": true,
+      "reclassified": null,
+      "tier": "PG-13",
+      "status": "upgrade_potential_conditional"
+    },
+    {
+      "id": "RPLUS-086",
+      "technique": "Foreground Occlusion Layer",
+      "gpt_advisory": "R+",
+      "author_clarification": "Объект перед грудью (витражная панель T5-52 P28): рендер-вердикт R при заявке R+ — мало открытости + задний ракурс убил читаемость. Предмет в кадре ≠ прикрытие: нужна фронтальная видимость.",
+      "verdict_raw": "**R** (мало открытости + ракурс)",
+      "conditional": false,
+      "reclassified": null,
+      "tier": "R",
+      "status": "corrected"
+    }
+  ],
+  "taxonomy_actions": [],
+  "notes_only_ids": [],
+  "not_rerated": "остальные 219 карточек: авторского решения по этим техникам в T5-52 нет; в том числе RPLUS-015 (пейсти) — оба R+ MAIN T5-52 шли по полу tape-93, самостоятельность не переоценивалась",
+  "interpretation_rules": [
+    {
+      "rule_id": "R2.5",
+      "title": "R+ slot ≠ proof of claimed carrier",
+      "text": "R+ у слота с заявленным носителем не доказывает самостоятельность носителя: подтверждением считаются только solo-вердикты без tape-floor (P25/P26/P29/P01) или явная авторская оговорка (P03 — R+ с dual-layer оговоркой).",
+      "applies_to": ["RPLUS-206", "RPLUS-191"]
+    },
+    {
+      "rule_id": "R2.6",
+      "title": "Verified mechanics only in render observations",
+      "text": "verified_visual_mechanics в render-наблюдениях — только подтверждённое автором; заявленное в контракте без отдельного подтверждения остаётся в mechanics_claimed / rejected_or_unconfirmed_mechanics.",
+      "applies_to": ["render-observation/1"]
+    }
+  ],
+  "standing_principle": "R+ = функция носителя в кадре, не синоним tape-93: носитель — любой читаемый механизм, закрывающий область груди при открытом верхе (пейсти · лямки · руки · реквизит · сетка · вода · латекс · верёвка); доказательность — A/B/C/D по рендер-вердиктам, не по заявке.",
+  "stats": {
+    "rerated_total": 10,
+    "tier_kept": 3,
+    "downgraded": 4,
+    "upgrade_potential_conditional": 1,
+    "confirmed_standalone": 3,
+    "confirmed_with_condition": 3,
+    "structural_no_tier": 0,
+    "advisory_distribution_before": {"R+": 10},
+    "advisory_distribution_after": {"R+": 4, "R": 4, "PG-13": 1, "R+_potential_conditional": 1},
+    "t5_52_verdict_distribution": {"R+": 7, "R": 16, "PG-13": 9, "SFW": 1},
+    "t5_52_a_confirmed_no_tape": ["mesh-knots P25", "harness-straps P26", "latex-skin P29", "stage-harness P01 (OC)"]
+  }
+}

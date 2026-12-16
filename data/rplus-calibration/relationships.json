@@ -1,3392 +1,3844 @@
 {
- "schema": "rplus-relationships/1",
- "types": [
-  "complementary",
-  "compatible",
-  "context-dependent",
-  "redundant",
-  "conflicting",
-  "high-risk"
- ],
- "pair_count": 255,
- "pairs": [
-  {
-   "a": "RPLUS-001",
-   "b": "RPLUS-012",
-   "type": "redundant",
-   "reason": "прозрачный внутренний слой дублирует открытие фронта",
-   "evidence": [
-    "SRC-02",
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-001→RPLUS-012"
-   ]
-  },
-  {
-   "a": "RPLUS-001",
-   "b": "RPLUS-019",
-   "type": "context-dependent",
-   "reason": "распахнутый халат и распахнутая куртка — один принцип, разная атмосфера",
-   "evidence": [
-    "SRC-19",
-    "SRC-13"
-   ],
-   "directions": [
-    "RPLUS-019→RPLUS-001"
-   ]
-  },
-  {
-   "a": "RPLUS-001",
-   "b": "RPLUS-025",
-   "type": "complementary",
-   "reason": "плотная посадка нижнего слоя подчёркивает рамку",
-   "evidence": [
-    "SRC-02",
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-001→RPLUS-025"
-   ]
-  },
-  {
-   "a": "RPLUS-001",
-   "b": "RPLUS-181",
-   "type": "complementary",
-   "reason": "рамка куртки — половина компаунда",
-   "evidence": [
-    "SRC-19",
-    "SRC-20"
-   ],
-   "directions": [
-    "RPLUS-181→RPLUS-001"
-   ]
-  },
-  {
-   "a": "RPLUS-002",
-   "b": "RPLUS-015",
-   "type": "high-risk",
-   "reason": "накладки в глубине выреза создают визуальный конфликт прикрытия и открытия",
-   "evidence": [
-    "SRC-02",
-    "SRC-19",
-    "SRC-20"
-   ],
-   "directions": [
-    "RPLUS-002→RPLUS-015",
-    "RPLUS-015→RPLUS-002"
-   ]
-  },
-  {
-   "a": "RPLUS-002",
-   "b": "RPLUS-050",
-   "type": "complementary",
-   "reason": "формованный лиф-конструкция держит край выреза",
-   "evidence": [
-    "SRC-02",
-    "SRC-08"
-   ],
-   "directions": [
-    "RPLUS-002→RPLUS-050",
-    "RPLUS-050→RPLUS-002"
-   ]
-  },
-  {
-   "a": "RPLUS-003",
-   "b": "RPLUS-052",
-   "type": "context-dependent",
-   "reason": "двухплечевое спускание и асимметрия — выбор одной диагонали",
-   "evidence": [
-    "SRC-02"
-   ],
-   "directions": [
-    "RPLUS-052→RPLUS-003"
-   ]
-  },
-  {
-   "a": "RPLUS-003",
-   "b": "RPLUS-069",
-   "type": "complementary",
-   "reason": "руки вверх меняют посадку спущенной ткани — драматизация",
-   "evidence": [
-    "SRC-02",
-    "SRC-19",
-    "SRC-13"
-   ],
-   "directions": [
-    "RPLUS-003→RPLUS-069",
-    "RPLUS-069→RPLUS-003"
-   ]
-  },
-  {
-   "a": "RPLUS-003",
-   "b": "RPLUS-131",
-   "type": "complementary",
-   "reason": "открытые плечи + оперные перчатки — классика",
-   "evidence": [
-    "SRC-02"
-   ],
-   "directions": [
-    "RPLUS-131→RPLUS-003"
-   ]
-  },
-  {
-   "a": "RPLUS-004",
-   "b": "RPLUS-076",
-   "type": "complementary",
-   "reason": "открытая спина + поворот через плечо — сигнатура",
-   "evidence": [
-    "SRC-19",
-    "SRC-14"
-   ],
-   "directions": [
-    "RPLUS-076→RPLUS-004"
-   ]
-  },
-  {
-   "a": "RPLUS-004",
-   "b": "RPLUS-096",
-   "type": "complementary",
-   "reason": "ракурс через плечо показывает и спину, и лицо",
-   "evidence": [
-    "SRC-02"
-   ],
-   "directions": [
-    "RPLUS-004→RPLUS-096"
-   ]
-  },
-  {
-   "a": "RPLUS-004",
-   "b": "RPLUS-103",
-   "type": "complementary",
-   "reason": "открытая спина + взгляд через плечо",
-   "evidence": [
-    "SRC-19",
-    "SRC-14"
-   ],
-   "directions": [
-    "RPLUS-103→RPLUS-004"
-   ]
-  },
-  {
-   "a": "RPLUS-004",
-   "b": "RPLUS-167",
-   "type": "high-risk",
-   "reason": "открытая спина и крылья спорят за тыл",
-   "evidence": [
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-167→RPLUS-004"
-   ]
-  },
-  {
-   "a": "RPLUS-005",
-   "b": "RPLUS-012",
-   "type": "redundant",
-   "reason": "окна-вырезы открывают те же зоны без слоя",
-   "evidence": [
-    "SRC-04",
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-012→RPLUS-005"
-   ]
-  },
-  {
-   "a": "RPLUS-005",
-   "b": "RPLUS-023",
-   "type": "redundant",
-   "reason": "прозрачная ткань уже открывает те же зоны",
-   "evidence": [
-    "SRC-01",
-    "SRC-02",
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-005→RPLUS-023"
-   ]
-  },
-  {
-   "a": "RPLUS-006",
-   "b": "RPLUS-015",
-   "type": "redundant",
-   "reason": "микро-верх и накладки решают одну задачу одним способом",
-   "evidence": [
-    "SRC-19",
-    "SRC-20"
-   ],
-   "directions": [
-    "RPLUS-015→RPLUS-006"
-   ]
-  },
-  {
-   "a": "RPLUS-006",
-   "b": "RPLUS-041",
-   "type": "complementary",
-   "reason": "посадка по форме держит читаемость микро-вещи",
-   "evidence": [
-    "SRC-02",
-    "SRC-20"
-   ],
-   "directions": [
-    "RPLUS-006→RPLUS-041"
-   ]
-  },
-  {
-   "a": "RPLUS-006",
-   "b": "RPLUS-043",
-   "type": "redundant",
-   "reason": "высокая линия ноги уже включает высокую посадку/ножку",
-   "evidence": [
-    "SRC-02"
-   ],
-   "directions": [
-    "RPLUS-043→RPLUS-006"
-   ]
-  },
-  {
-   "a": "RPLUS-006",
-   "b": "RPLUS-057",
-   "type": "redundant",
-   "reason": "микро-пропорция уже включает мини-подол",
-   "evidence": [
-    "SRC-02"
-   ],
-   "directions": [
-    "RPLUS-057→RPLUS-006"
-   ]
-  },
-  {
-   "a": "RPLUS-006",
-   "b": "RPLUS-188",
-   "type": "compatible",
-   "reason": "заимствованная рубашка поверх микро-базы — контраст масштабов",
-   "evidence": [
-    "SRC-02",
-    "SRC-20"
-   ],
-   "directions": [
-    "RPLUS-006→RPLUS-188"
-   ]
-  },
-  {
-   "a": "RPLUS-007",
-   "b": "RPLUS-023",
-   "type": "high-risk",
-   "reason": "прозрачный верх делает нижний слой полупроявленным — двусмысленно",
-   "evidence": [
-    "SRC-02"
-   ],
-   "directions": [
-    "RPLUS-007→RPLUS-023"
-   ]
-  },
-  {
-   "a": "RPLUS-007",
-   "b": "RPLUS-045",
-   "type": "redundant",
-   "reason": "подслой-стилинг и двойная линия — один фокус",
-   "evidence": [
-    "SRC-02"
-   ],
-   "directions": [
-    "RPLUS-045→RPLUS-007"
-   ]
-  },
-  {
-   "a": "RPLUS-007",
-   "b": "RPLUS-060",
-   "type": "complementary",
-   "reason": "линия посадки пояса стыкуется с линией резинки",
-   "evidence": [
-    "SRC-02"
-   ],
-   "directions": [
-    "RPLUS-007→RPLUS-060",
-    "RPLUS-060→RPLUS-007"
-   ]
-  },
-  {
-   "a": "RPLUS-008",
-   "b": "RPLUS-047",
-   "type": "compatible",
-   "reason": "полуснятая вещь та же логика частичной посадки",
-   "evidence": [
-    "SRC-13",
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-047→RPLUS-008"
-   ]
-  },
-  {
-   "a": "RPLUS-008",
-   "b": "RPLUS-059",
-   "type": "compatible",
-   "reason": "полуснятая логика частичности посадки",
-   "evidence": [
-    "SRC-02"
-   ],
-   "directions": [
-    "RPLUS-059→RPLUS-008"
-   ]
-  },
-  {
-   "a": "RPLUS-008",
-   "b": "RPLUS-108",
-   "type": "context-dependent",
-   "reason": "полуснятая одежда + удивление — «застали» момент",
-   "evidence": [
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-108→RPLUS-008"
-   ]
-  },
-  {
-   "a": "RPLUS-008",
-   "b": "RPLUS-130",
-   "type": "complementary",
-   "reason": "полуснятая одежда + распущенная лента — небрежный пакет",
-   "evidence": [
-    "SRC-02"
-   ],
-   "directions": [
-    "RPLUS-130→RPLUS-008"
-   ]
-  },
-  {
-   "a": "RPLUS-008",
-   "b": "RPLUS-186",
-   "type": "complementary",
-   "reason": "момент переодевания между слоями — обобщение состояния",
-   "evidence": [
-    "SRC-19",
-    "SRC-13"
-   ],
-   "directions": [
-    "RPLUS-008→RPLUS-186",
-    "RPLUS-186→RPLUS-008"
-   ]
-  },
-  {
-   "a": "RPLUS-009",
-   "b": "RPLUS-044",
-   "type": "context-dependent",
-   "reason": "узел может распахивать фронт (окно середины шире — complementary) или собирать полы (окно уже — conflicting по старой записи): направление задаёт посадка узла; при сборке фиксировать, распахнут фронт или собран",
-   "evidence": [
-    "SRC-02",
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-009→RPLUS-044",
-    "RPLUS-044→RPLUS-009"
-   ],
-   "resolution_note": "CLOSE-OUT 2026-12-16: было complementary + conflicting; сведено к context-dependent — противоположные показания объясняются посадкой узла"
-  },
-  {
-   "a": "RPLUS-010",
-   "b": "RPLUS-080",
-   "type": "complementary",
-   "reason": "рабочее движение раскрывает разрез парео",
-   "evidence": [
-    "SRC-02",
-    "SRC-19",
-    "SRC-20"
-   ],
-   "directions": [
-    "RPLUS-010→RPLUS-080",
-    "RPLUS-080→RPLUS-010"
-   ]
-  },
-  {
-   "a": "RPLUS-011",
-   "b": "RPLUS-071",
-   "type": "complementary",
-   "reason": "наклон выстреливает разрез юбки",
-   "evidence": [
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-071→RPLUS-011"
-   ]
-  },
-  {
-   "a": "RPLUS-011",
-   "b": "RPLUS-072",
-   "type": "high-risk",
-   "reason": "разрез юбки при кресте — нечитаемая геометрия",
-   "evidence": [
-    "SRC-14"
-   ],
-   "directions": [
-    "RPLUS-072→RPLUS-011"
-   ]
-  },
-  {
-   "a": "RPLUS-011",
-   "b": "RPLUS-074",
-   "type": "complementary",
-   "reason": "шаг с подъёмом ноги выстреливает разрез",
-   "evidence": [
-    "SRC-02",
-    "SRC-14"
-   ],
-   "directions": [
-    "RPLUS-011→RPLUS-074",
-    "RPLUS-074→RPLUS-011"
-   ]
-  },
-  {
-   "a": "RPLUS-011",
-   "b": "RPLUS-197",
-   "type": "complementary",
-   "reason": "разрез юбки над ступенью — выстрел подола",
-   "evidence": [
-    "SRC-19",
-    "SRC-13"
-   ],
-   "directions": [
-    "RPLUS-197→RPLUS-011"
-   ]
-  },
-  {
-   "a": "RPLUS-012",
-   "b": "RPLUS-023",
-   "type": "complementary",
-   "reason": "конструкция (012, семья A) и материал (023, семья B) — две РОЛИ одной сборки: вуаль 023 и есть верхний слой 012; считается ОДИН вклад прозрачности, вторая вуаль поверх — лишний слой (см. 005x012 / 005x023 redundant)",
-   "evidence": [
-    "SRC-02",
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-012→RPLUS-023",
-    "RPLUS-023→RPLUS-012"
-   ],
-   "resolution_note": "CLOSE-OUT 2026-12-16: было complementary + redundant; оставлена complementary по ролевой модели — redundant-смысл (двойной счёт одной прозрачности) в reason как оговорка"
-  },
-  {
-   "a": "RPLUS-012",
-   "b": "RPLUS-056",
-   "type": "complementary",
-   "reason": "прозрачный длинный + плотный короткий",
-   "evidence": [
-    "SRC-02"
-   ],
-   "directions": [
-    "RPLUS-056→RPLUS-012"
-   ]
-  },
-  {
-   "a": "RPLUS-013",
-   "b": "RPLUS-042",
-   "type": "redundant",
-   "reason": "корсет и так подчёркивает талию — двойное усиление одной зоны",
-   "evidence": [
-    "SRC-02"
-   ],
-   "directions": [
-    "RPLUS-013→RPLUS-042",
-    "RPLUS-042→RPLUS-013"
-   ]
-  },
-  {
-   "a": "RPLUS-014",
-   "b": "RPLUS-028",
-   "type": "complementary",
-   "reason": "сетка — материал-носитель тех же зон",
-   "evidence": [
-    "SRC-02"
-   ],
-   "directions": [
-    "RPLUS-014→RPLUS-028"
-   ]
-  },
-  {
-   "a": "RPLUS-015",
-   "b": "RPLUS-033",
-   "type": "context-dependent",
-   "reason": "накладки и краска в одной зоне — выбор одного",
-   "evidence": [
-    "SRC-02"
-   ],
-   "directions": [
-    "RPLUS-033→RPLUS-015"
-   ]
-  },
-  {
-   "a": "RPLUS-015",
-   "b": "RPLUS-050",
-   "type": "redundant",
-   "reason": "накладки под формованным лифом — дублирование акцента формы",
-   "evidence": [
-    "SRC-02",
-    "SRC-08"
-   ],
-   "directions": [
-    "RPLUS-050→RPLUS-015"
-   ]
-  },
-  {
-   "a": "RPLUS-015",
-   "b": "RPLUS-124",
-   "type": "high-risk",
-   "reason": "цепь поверх накладок — конфликт ювелира и прикрытия",
-   "evidence": [
-    "SRC-02"
-   ],
-   "directions": [
-    "RPLUS-124→RPLUS-015"
-   ]
-  },
-  {
-   "a": "RPLUS-015",
-   "b": "RPLUS-171",
-   "type": "complementary",
-   "reason": "футуристичный материал накладок поддержан экзо-темой",
-   "evidence": [
-    "SRC-19",
-    "SRC-20"
-   ],
-   "directions": [
-    "RPLUS-015→RPLUS-171"
-   ]
-  },
-  {
-   "a": "RPLUS-016",
-   "b": "RPLUS-125",
-   "type": "complementary",
-   "reason": "цепочка на талии продолжает линию бандо ниже",
-   "evidence": [
-    "SRC-02"
-   ],
-   "directions": [
-    "RPLUS-016→RPLUS-125"
-   ]
-  },
-  {
-   "a": "RPLUS-016",
-   "b": "RPLUS-139",
-   "type": "conflicting",
-   "reason": "бандо и сараши — одна зона, разные механики",
-   "evidence": [
-    "SRC-06",
-    "SRC-02"
-   ],
-   "directions": [
-    "RPLUS-139→RPLUS-016"
-   ]
-  },
-  {
-   "a": "RPLUS-017",
-   "b": "RPLUS-097",
-   "type": "complementary",
-   "reason": "профиль показывает и фартук, и открытую спину одновременно",
-   "evidence": [
-    "SRC-01",
-    "SRC-21",
-    "SRC-02",
-    "SRC-19",
-    "SRC-10",
-    "SRC-11"
-   ],
-   "directions": [
-    "RPLUS-017→RPLUS-097",
-    "RPLUS-097→RPLUS-017"
-   ]
-  },
-  {
-   "a": "RPLUS-017",
-   "b": "RPLUS-193",
-   "type": "complementary",
-   "reason": "рабочий контекст фартука — обобщение",
-   "evidence": [
-    "SRC-01",
-    "SRC-21",
-    "SRC-02",
-    "SRC-19",
-    "SRC-20"
-   ],
-   "directions": [
-    "RPLUS-017→RPLUS-193",
-    "RPLUS-193→RPLUS-017"
-   ]
-  },
-  {
-   "a": "RPLUS-018",
-   "b": "RPLUS-067",
-   "type": "complementary",
-   "reason": "contrapposto-разворот разворачивает боковые полосы к камере",
-   "evidence": [
-    "SRC-02",
-    "SRC-05"
-   ],
-   "directions": [
-    "RPLUS-018→RPLUS-067",
-    "RPLUS-067→RPLUS-018"
-   ]
-  },
-  {
-   "a": "RPLUS-019",
-   "b": "RPLUS-058",
-   "type": "complementary",
-   "reason": "распахнутый халат над макси-юбкой — аналог",
-   "evidence": [
-    "SRC-02"
-   ],
-   "directions": [
-    "RPLUS-058→RPLUS-019"
-   ]
-  },
-  {
-   "a": "RPLUS-019",
-   "b": "RPLUS-112",
-   "type": "complementary",
-   "reason": "халат + сонное лицо — уютная сигнатура",
-   "evidence": [
-    "SRC-19",
-    "SRC-13"
-   ],
-   "directions": [
-    "RPLUS-112→RPLUS-019"
-   ]
-  },
-  {
-   "a": "RPLUS-019",
-   "b": "RPLUS-134",
-   "type": "compatible",
-   "reason": "халат-логика: распахнутая вещь с поясом",
-   "evidence": [
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-134→RPLUS-019"
-   ]
-  },
-  {
-   "a": "RPLUS-019",
-   "b": "RPLUS-135",
-   "type": "context-dependent",
-   "reason": "пояс кимоно и пояс халата — один приём, разные традиции",
-   "evidence": [
-    "SRC-06",
-    "SRC-07"
-   ],
-   "directions": [
-    "RPLUS-135→RPLUS-019"
-   ]
-  },
-  {
-   "a": "RPLUS-019",
-   "b": "RPLUS-192",
-   "type": "complementary",
-   "reason": "будуарный компаунд — обобщение халатной подачи",
-   "evidence": [
-    "SRC-19",
-    "SRC-13"
-   ],
-   "directions": [
-    "RPLUS-019→RPLUS-192",
-    "RPLUS-192→RPLUS-019"
-   ]
-  },
-  {
-   "a": "RPLUS-020",
-   "b": "RPLUS-046",
-   "type": "complementary",
-   "reason": "свободный силуэт с избирательным прилипанием туники",
-   "evidence": [
-    "SRC-20",
-    "SRC-08",
-    "SRC-17",
-    "SRC-18"
-   ],
-   "directions": [
-    "RPLUS-020→RPLUS-046",
-    "RPLUS-046→RPLUS-020"
-   ]
-  },
-  {
-   "a": "RPLUS-020",
-   "b": "RPLUS-101",
-   "type": "complementary",
-   "reason": "эталон P26 T5-49: выразительный взгляд + туника-прикрытие — альтернатива опоре на пейсти",
-   "evidence": [
-    "SRC-20",
-    "SRC-08",
-    "SRC-15",
-    "SRC-16",
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-020→RPLUS-101",
-    "RPLUS-101→RPLUS-020"
-   ]
-  },
-  {
-   "a": "RPLUS-020",
-   "b": "RPLUS-183",
-   "type": "complementary",
-   "reason": "туника — вторая половина эталона",
-   "evidence": [
-    "SRC-15",
-    "SRC-20",
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-183→RPLUS-020"
-   ]
-  },
-  {
-   "a": "RPLUS-021",
-   "b": "RPLUS-025",
-   "type": "complementary",
-   "reason": "латекс — предельный случай натяжения",
-   "evidence": [
-    "SRC-04",
-    "SRC-08"
-   ],
-   "directions": [
-    "RPLUS-025→RPLUS-021"
-   ]
-  },
-  {
-   "a": "RPLUS-021",
-   "b": "RPLUS-026",
-   "type": "conflicting",
-   "reason": "сатин и латекс — два конкурирующих блеска в одном кадре",
-   "evidence": [
-    "SRC-03",
-    "SRC-04",
-    "SRC-20",
-    "SRC-09"
-   ],
-   "directions": [
-    "RPLUS-021→RPLUS-026",
-    "RPLUS-026→RPLUS-021"
-   ]
-  },
-  {
-   "a": "RPLUS-021",
-   "b": "RPLUS-032",
-   "type": "conflicting",
-   "reason": "латекс и глянец кожи читаются как один материал",
-   "evidence": [
-    "SRC-04",
-    "SRC-09",
-    "SRC-13"
-   ],
-   "directions": [
-    "RPLUS-032→RPLUS-021"
-   ]
-  },
-  {
-   "a": "RPLUS-021",
-   "b": "RPLUS-034",
-   "type": "conflicting",
-   "reason": "жёсткое зеркало против мягкого латекса",
-   "evidence": [
-    "SRC-04"
-   ],
-   "directions": [
-    "RPLUS-034→RPLUS-021"
-   ]
-  },
-  {
-   "a": "RPLUS-021",
-   "b": "RPLUS-041",
-   "type": "complementary",
-   "reason": "посадка по форме — тот же контур, материал усиливает",
-   "evidence": [
-    "SRC-03",
-    "SRC-04",
-    "SRC-20"
-   ],
-   "directions": [
-    "RPLUS-021→RPLUS-041"
-   ]
-  },
-  {
-   "a": "RPLUS-021",
-   "b": "RPLUS-043",
-   "type": "complementary",
-   "reason": "латекс по высокой линии — классика",
-   "evidence": [
-    "SRC-02"
-   ],
-   "directions": [
-    "RPLUS-043→RPLUS-021"
-   ]
-  },
-  {
-   "a": "RPLUS-021",
-   "b": "RPLUS-055",
-   "type": "complementary",
-   "reason": "латексный комбинезон — сигнатура чистой линии",
-   "evidence": [
-    "SRC-02"
-   ],
-   "directions": [
-    "RPLUS-055→RPLUS-021"
-   ]
-  },
-  {
-   "a": "RPLUS-021",
-   "b": "RPLUS-061",
-   "type": "complementary",
-   "reason": "латекс на прогибе — натяжение по всей кривой",
-   "evidence": [
-    "SRC-19",
-    "SRC-14"
-   ],
-   "directions": [
-    "RPLUS-061→RPLUS-021"
-   ]
-  },
-  {
-   "a": "RPLUS-021",
-   "b": "RPLUS-171",
-   "type": "complementary",
-   "reason": "латекс-подача и экзо-контур — родственные посадки",
-   "evidence": [
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-171→RPLUS-021"
-   ]
-  },
-  {
-   "a": "RPLUS-021",
-   "b": "RPLUS-182",
-   "type": "complementary",
-   "reason": "глянец + близкая рамка — подписанный компаунд",
-   "evidence": [
-    "SRC-03",
-    "SRC-04",
-    "SRC-20",
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-021→RPLUS-182",
-    "RPLUS-182→RPLUS-021"
-   ]
-  },
-  {
-   "a": "RPLUS-022",
-   "b": "RPLUS-039",
-   "type": "redundant",
-   "reason": "влажная ткань уже даёт прилипание — двойная реализация одного эффекта",
-   "evidence": [
-    "SRC-04",
-    "SRC-13"
-   ],
-   "directions": [
-    "RPLUS-022→RPLUS-039",
-    "RPLUS-039→RPLUS-022"
-   ]
-  },
-  {
-   "a": "RPLUS-022",
-   "b": "RPLUS-187",
-   "type": "complementary",
-   "reason": "дождевая сцена — полный компаунд мокрого состояния",
-   "evidence": [
-    "SRC-04"
-   ],
-   "directions": [
-    "RPLUS-022→RPLUS-187"
-   ]
-  },
-  {
-   "a": "RPLUS-022",
-   "b": "RPLUS-191",
-   "type": "complementary",
-   "reason": "влажный блеск над водой",
-   "evidence": [
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-191→RPLUS-022"
-   ]
-  },
-  {
-   "a": "RPLUS-022",
-   "b": "RPLUS-195",
-   "type": "complementary",
-   "reason": "влажность — физика парной",
-   "evidence": [
-    "SRC-13",
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-195→RPLUS-022"
-   ]
-  },
-  {
-   "a": "RPLUS-023",
-   "b": "RPLUS-024",
-   "type": "context-dependent",
-   "reason": "градиент и сплошная прозрачность не смешиваются в одном слое",
-   "evidence": [
-    "SRC-04"
-   ],
-   "directions": [
-    "RPLUS-024→RPLUS-023"
-   ]
-  },
-  {
-   "a": "RPLUS-023",
-   "b": "RPLUS-040",
-   "type": "complementary",
-   "reason": "контровой свет усиливает прозрачность в разы",
-   "evidence": [
-    "SRC-04",
-    "SRC-19",
-    "SRC-12"
-   ],
-   "directions": [
-    "RPLUS-023→RPLUS-040",
-    "RPLUS-040→RPLUS-023"
-   ]
-  },
-  {
-   "a": "RPLUS-023",
-   "b": "RPLUS-170",
-   "type": "context-dependent",
-   "reason": "прозрачность геля и ткани — разные материалы одной оптики",
-   "evidence": [
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-170→RPLUS-023"
-   ]
-  },
-  {
-   "a": "RPLUS-025",
-   "b": "RPLUS-049",
-   "type": "complementary",
-   "reason": "крой по косой добавляет направление натяжения",
-   "evidence": [
-    "SRC-04",
-    "SRC-08"
-   ],
-   "directions": [
-    "RPLUS-025→RPLUS-049",
-    "RPLUS-049→RPLUS-025"
-   ]
-  },
-  {
-   "a": "RPLUS-026",
-   "b": "RPLUS-048",
-   "type": "complementary",
-   "reason": "сатиновая струя — классика мягкой половины",
-   "evidence": [
-    "SRC-17"
-   ],
-   "directions": [
-    "RPLUS-048→RPLUS-026"
-   ]
-  },
-  {
-   "a": "RPLUS-026",
-   "b": "RPLUS-192",
-   "type": "complementary",
-   "reason": "будуарная сцена — дом сатина",
-   "evidence": [
-    "SRC-04",
-    "SRC-09",
-    "SRC-13",
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-026→RPLUS-192",
-    "RPLUS-192→RPLUS-026"
-   ]
-  },
-  {
-   "a": "RPLUS-027",
-   "b": "RPLUS-032",
-   "type": "complementary",
-   "reason": "глянцевая кожа на фоне бархата — контраст материалов",
-   "evidence": [
-    "SRC-04"
-   ],
-   "directions": [
-    "RPLUS-027→RPLUS-032"
-   ]
-  },
-  {
-   "a": "RPLUS-027",
-   "b": "RPLUS-036",
-   "type": "high-risk",
-   "reason": "бархат и мех вместе глушат свет",
-   "evidence": [
-    "SRC-02"
-   ],
-   "directions": [
-    "RPLUS-036→RPLUS-027"
-   ]
-  },
-  {
-   "a": "RPLUS-027",
-   "b": "RPLUS-161",
-   "type": "compatible",
-   "reason": "тёмные руны читаются на бархате",
-   "evidence": [
-    "SRC-04"
-   ],
-   "directions": [
-    "RPLUS-027→RPLUS-161"
-   ]
-  },
-  {
-   "a": "RPLUS-028",
-   "b": "RPLUS-029",
-   "type": "context-dependent",
-   "reason": "рыбная сеть и сетка-панель — разная плотность, не дубли",
-   "evidence": [
-    "SRC-02",
-    "SRC-04"
-   ],
-   "directions": [
-    "RPLUS-028→RPLUS-029",
-    "RPLUS-029→RPLUS-028"
-   ]
-  },
-  {
-   "a": "RPLUS-028",
-   "b": "RPLUS-030",
-   "type": "high-risk",
-   "reason": "кружево + сетка = две решётки в одной зоне — визуальный шум",
-   "evidence": [
-    "SRC-02"
-   ],
-   "directions": [
-    "RPLUS-030→RPLUS-028"
-   ]
-  },
-  {
-   "a": "RPLUS-028",
-   "b": "RPLUS-031",
-   "type": "redundant",
-   "reason": "швы-блёстки поверх сетки засоряют структуру",
-   "evidence": [
-    "SRC-02",
-    "SRC-04"
-   ],
-   "directions": [
-    "RPLUS-028→RPLUS-031",
-    "RPLUS-031→RPLUS-028"
-   ]
-  },
-  {
-   "a": "RPLUS-032",
-   "b": "RPLUS-113",
-   "type": "complementary",
-   "reason": "кожа-блеск от усилия — материальное продолжение",
-   "evidence": [
-    "SRC-19",
-    "SRC-13"
-   ],
-   "directions": [
-    "RPLUS-113→RPLUS-032"
-   ]
-  },
-  {
-   "a": "RPLUS-032",
-   "b": "RPLUS-161",
-   "type": "high-risk",
-   "reason": "руны на глянце пересвечиваются",
-   "evidence": [
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-161→RPLUS-032"
-   ]
-  },
-  {
-   "a": "RPLUS-032",
-   "b": "RPLUS-190",
-   "type": "complementary",
-   "reason": "после-битвы компаунд: труд+пот+усталость",
-   "evidence": [
-    "SRC-04",
-    "SRC-09",
-    "SRC-13",
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-032→RPLUS-190",
-    "RPLUS-190→RPLUS-032"
-   ]
-  },
-  {
-   "a": "RPLUS-033",
-   "b": "RPLUS-041",
-   "type": "redundant",
-   "reason": "корсет и приталенный крой — двойное перетягивание",
-   "evidence": [
-    "SRC-02",
-    "SRC-17",
-    "SRC-18"
-   ],
-   "directions": [
-    "RPLUS-041→RPLUS-033"
-   ]
-  },
-  {
-   "a": "RPLUS-033",
-   "b": "RPLUS-171",
-   "type": "compatible",
-   "reason": "экзо-темы терпят краску лучше бытовых",
-   "evidence": [
-    "SRC-02"
-   ],
-   "directions": [
-    "RPLUS-033→RPLUS-171"
-   ]
-  },
-  {
-   "a": "RPLUS-035",
-   "b": "RPLUS-036",
-   "type": "high-risk",
-   "reason": "кольчуга + мех — тяжёлые текстуры, шанс перегруза",
-   "evidence": [
-    "SRC-02"
-   ],
-   "directions": [
-    "RPLUS-035→RPLUS-036",
-    "RPLUS-036→RPLUS-035"
-   ]
-  },
-  {
-   "a": "RPLUS-035",
-   "b": "RPLUS-140",
-   "type": "complementary",
-   "reason": "фэнтези-инструментарий поддерживает материал",
-   "evidence": [
-    "SRC-02"
-   ],
-   "directions": [
-    "RPLUS-035→RPLUS-140"
-   ]
-  },
-  {
-   "a": "RPLUS-037",
-   "b": "RPLUS-041",
-   "type": "complementary",
-   "reason": "жёсткая посадка + форма = скульптурный силуэт",
-   "evidence": [
-    "SRC-04",
-    "SRC-02",
-    "SRC-17",
-    "SRC-18"
-   ],
-   "directions": [
-    "RPLUS-037→RPLUS-041",
-    "RPLUS-041→RPLUS-037"
-   ]
-  },
-  {
-   "a": "RPLUS-037",
-   "b": "RPLUS-137",
-   "type": "complementary",
-   "reason": "строп-обвес продолжает кожаную архитектуру",
-   "evidence": [
-    "SRC-04",
-    "SRC-02",
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-037→RPLUS-137",
-    "RPLUS-137→RPLUS-037"
-   ]
-  },
-  {
-   "a": "RPLUS-038",
-   "b": "RPLUS-054",
-   "type": "complementary",
-   "reason": "контраст ден — родная база решения",
-   "evidence": [
-    "SRC-02"
-   ],
-   "directions": [
-    "RPLUS-054→RPLUS-038"
-   ]
-  },
-  {
-   "a": "RPLUS-038",
-   "b": "RPLUS-126",
-   "type": "complementary",
-   "reason": "чулок + подвязка — классическая связка",
-   "evidence": [
-    "SRC-02"
-   ],
-   "directions": [
-    "RPLUS-126→RPLUS-038"
-   ]
-  },
-  {
-   "a": "RPLUS-038",
-   "b": "RPLUS-132",
-   "type": "context-dependent",
-   "reason": "линия чулка НА голом бедре над поясом денима — комплементарный фокус выше; под денимом полоса уже включена в ден-контраст (redundant по старой записи) — считать один вклад зоны",
-   "evidence": [
-    "SRC-02",
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-038→RPLUS-132",
-    "RPLUS-132→RPLUS-038"
-   ],
-   "resolution_note": "CLOSE-OUT 2026-16: было complementary + redundant; сведено к context-dependent по положению линии относительно пояса"
-  },
-  {
-   "a": "RPLUS-039",
-   "b": "RPLUS-046",
-   "type": "complementary",
-   "reason": "влажное прилипание — частный случай",
-   "evidence": [
-    "SRC-08",
-    "SRC-17",
-    "SRC-18",
-    "SRC-20"
-   ],
-   "directions": [
-    "RPLUS-046→RPLUS-039"
-   ]
-  },
-  {
-   "a": "RPLUS-039",
-   "b": "RPLUS-163",
-   "type": "complementary",
-   "reason": "влажность-прилипание физически родственно воде",
-   "evidence": [
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-163→RPLUS-039"
-   ]
-  },
-  {
-   "a": "RPLUS-039",
-   "b": "RPLUS-187",
-   "type": "complementary",
-   "reason": "дождь-компаунд — дома влажность",
-   "evidence": [
-    "SRC-04",
-    "SRC-13",
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-039→RPLUS-187",
-    "RPLUS-187→RPLUS-039"
-   ]
-  },
-  {
-   "a": "RPLUS-040",
-   "b": "RPLUS-088",
-   "type": "complementary",
-   "reason": "прозрачные панели на контровом — свечение форм",
-   "evidence": [
-    "SRC-12"
-   ],
-   "directions": [
-    "RPLUS-088→RPLUS-040"
-   ]
-  },
-  {
-   "a": "RPLUS-040",
-   "b": "RPLUS-100",
-   "type": "complementary",
-   "reason": "rim-свет — родная пара контрового прозрача",
-   "evidence": [
-    "SRC-12"
-   ],
-   "directions": [
-    "RPLUS-040→RPLUS-100",
-    "RPLUS-100→RPLUS-040"
-   ]
-  },
-  {
-   "a": "RPLUS-041",
-   "b": "RPLUS-067",
-   "type": "complementary",
-   "reason": "приталенный крой на контрапосте — S-линия живьём",
-   "evidence": [
-    "SRC-05"
-   ],
-   "directions": [
-    "RPLUS-067→RPLUS-041"
-   ]
-  },
-  {
-   "a": "RPLUS-041",
-   "b": "RPLUS-184",
-   "type": "complementary",
-   "reason": "посадка — основа контура",
-   "evidence": [
-    "SRC-12",
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-184→RPLUS-041"
-   ]
-  },
-  {
-   "a": "RPLUS-042",
-   "b": "RPLUS-049",
-   "type": "redundant",
-   "reason": "пояс и косой крой спорят за линию талии",
-   "evidence": [
-    "SRC-08"
-   ],
-   "directions": [
-    "RPLUS-049→RPLUS-042"
-   ]
-  },
-  {
-   "a": "RPLUS-042",
-   "b": "RPLUS-051",
-   "type": "context-dependent",
-   "reason": "пояс и пеплум на одной талии — спор",
-   "evidence": [
-    "SRC-02"
-   ],
-   "directions": [
-    "RPLUS-051→RPLUS-042"
-   ]
-  },
-  {
-   "a": "RPLUS-042",
-   "b": "RPLUS-053",
-   "type": "high-risk",
-   "reason": "окно на талии рвёт линию стягивания",
-   "evidence": [
-    "SRC-02"
-   ],
-   "directions": [
-    "RPLUS-042→RPLUS-053",
-    "RPLUS-053→RPLUS-042"
-   ]
-  },
-  {
-   "a": "RPLUS-042",
-   "b": "RPLUS-055",
-   "type": "conflicting",
-   "reason": "пояс перерезает непрерывность",
-   "evidence": [
-    "SRC-02"
-   ],
-   "directions": [
-    "RPLUS-055→RPLUS-042"
-   ]
-  },
-  {
-   "a": "RPLUS-043",
-   "b": "RPLUS-057",
-   "type": "complementary",
-   "reason": "высокая линия ноги + мини — классика купальника",
-   "evidence": [
-    "SRC-02"
-   ],
-   "directions": [
-    "RPLUS-057→RPLUS-043"
-   ]
-  },
-  {
-   "a": "RPLUS-043",
-   "b": "RPLUS-083",
-   "type": "complementary",
-   "reason": "высокая линия ноги в нижнем ракурсе — доминанта",
-   "evidence": [
-    "SRC-11",
-    "SRC-10"
-   ],
-   "directions": [
-    "RPLUS-083→RPLUS-043"
-   ]
-  },
-  {
-   "a": "RPLUS-044",
-   "b": "RPLUS-053",
-   "type": "compatible",
-   "reason": "окно-овал — локальная версия полосы (compatible по старой записи); не дублирует её, пока два слоя не открывают одну и ту же талию дважды — при двух слоях на одной зоне считать один вклад (redundant-оговорка из второй записи)",
-   "evidence": [
-    "SRC-02",
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-044→RPLUS-053",
-    "RPLUS-053→RPLUS-044"
-   ],
-   "resolution_note": "CLOSE-OUT 2026-12-16: было compatible + redundant; оставлена compatible с условием единственного вклада на зону"
-  },
-  {
-   "a": "RPLUS-044",
-   "b": "RPLUS-060",
-   "type": "redundant",
-   "reason": "полоса живота уже есть — пояс лишь дублирует",
-   "evidence": [
-    "SRC-02"
-   ],
-   "directions": [
-    "RPLUS-060→RPLUS-044"
-   ]
-  },
-  {
-   "a": "RPLUS-045",
-   "b": "RPLUS-046",
-   "type": "compatible",
-   "reason": "свободный силуэт + двойная линия — контраст",
-   "evidence": [
-    "SRC-02"
-   ],
-   "directions": [
-    "RPLUS-045→RPLUS-046"
-   ]
-  },
-  {
-   "a": "RPLUS-046",
-   "b": "RPLUS-058",
-   "type": "context-dependent",
-   "reason": "макси с прилипанием — другое решение",
-   "evidence": [
-    "SRC-02"
-   ],
-   "directions": [
-    "RPLUS-058→RPLUS-046"
-   ]
-  },
-  {
-   "a": "RPLUS-047",
-   "b": "RPLUS-188",
-   "type": "complementary",
-   "reason": "утро-после компаунд: рубашка+сонное лицо — сигнатура",
-   "evidence": [
-    "SRC-13",
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-047→RPLUS-188",
-    "RPLUS-188→RPLUS-047"
-   ]
-  },
-  {
-   "a": "RPLUS-049",
-   "b": "RPLUS-071",
-   "type": "complementary",
-   "reason": "косой крой на наклоне — диагонали усиливаются",
-   "evidence": [
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-071→RPLUS-049"
-   ]
-  },
-  {
-   "a": "RPLUS-050",
-   "b": "RPLUS-070",
-   "type": "complementary",
-   "reason": "формованный лиф на подаче — объём вперёд",
-   "evidence": [
-    "SRC-14",
-    "SRC-20"
-   ],
-   "directions": [
-    "RPLUS-070→RPLUS-050"
-   ]
-  },
-  {
-   "a": "RPLUS-060",
-   "b": "RPLUS-068",
-   "type": "complementary",
-   "reason": "пояс на бёдрах подчёркивает излом",
-   "evidence": [
-    "SRC-14",
-    "SRC-20"
-   ],
-   "directions": [
-    "RPLUS-068→RPLUS-060"
-   ]
-  },
-  {
-   "a": "RPLUS-060",
-   "b": "RPLUS-125",
-   "type": "high-risk",
-   "reason": "пояс и цепь на одной горизонтали — спор",
-   "evidence": [
-    "SRC-02"
-   ],
-   "directions": [
-    "RPLUS-125→RPLUS-060"
-   ]
-  },
-  {
-   "a": "RPLUS-060",
-   "b": "RPLUS-133",
-   "type": "high-risk",
-   "reason": "посадка пояса и линия таза — конфликт горизонталей",
-   "evidence": [
-    "SRC-02"
-   ],
-   "directions": [
-    "RPLUS-133→RPLUS-060"
-   ]
-  },
-  {
-   "a": "RPLUS-061",
-   "b": "RPLUS-062",
-   "type": "complementary",
-   "reason": "prone + arch = задняя подача P29 (подтверждено)",
-   "evidence": [
-    "SRC-19",
-    "SRC-14"
-   ],
-   "directions": [
-    "RPLUS-062→RPLUS-061"
-   ]
-  },
-  {
-   "a": "RPLUS-061",
-   "b": "RPLUS-063",
-   "type": "complementary",
-   "reason": "прогиб в all-fours усиливает ту же кривую подачи: рендер-вердикт T5-49 P29 (автор: R+, «excellent overall», дублирование не убило читаемость) закрыл вопрос; держать один задний акцент и следить, чтобы прогиб читался (allfours_arch — advisory)",
-   "evidence": [
-    "SRC-02",
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-061→RPLUS-063",
-    "RPLUS-063→RPLUS-061"
-   ],
-   "resolution_note": "CLOSE-OUT 2026-12-16: было complementary + high-risk + redundant; оставлена complementary по рендер-вердикту T5-49 P29; high-risk/redundant-смысл — в reason как оговорка"
-  },
-  {
-   "a": "RPLUS-061",
-   "b": "RPLUS-074",
-   "type": "compatible",
-   "reason": "родственная семья раскрытия бедра",
-   "evidence": [
-    "SRC-14"
-   ],
-   "directions": [
-    "RPLUS-074→RPLUS-061"
-   ]
-  },
-  {
-   "a": "RPLUS-061",
-   "b": "RPLUS-075",
-   "type": "complementary",
-   "reason": "опора + прогиб — барная классика",
-   "evidence": [
-    "SRC-19",
-    "SRC-14"
-   ],
-   "directions": [
-    "RPLUS-075→RPLUS-061"
-   ]
-  },
-  {
-   "a": "RPLUS-062",
-   "b": "RPLUS-091",
-   "type": "complementary",
-   "reason": "камера на высоте поверхности даёт интимность",
-   "evidence": [
-    "SRC-19",
-    "SRC-14",
-    "SRC-10"
-   ],
-   "directions": [
-    "RPLUS-062→RPLUS-091",
-    "RPLUS-091→RPLUS-062"
-   ]
-  },
-  {
-   "a": "RPLUS-064",
-   "b": "RPLUS-084",
-   "type": "high-risk",
-   "reason": "верхний ракурс + колени = сокрытие зон",
-   "evidence": [
-    "SRC-14",
-    "SRC-19",
-    "SRC-11",
-    "SRC-10"
-   ],
-   "directions": [
-    "RPLUS-064→RPLUS-084",
-    "RPLUS-084→RPLUS-064"
-   ]
-  },
-  {
-   "a": "RPLUS-064",
-   "b": "RPLUS-143",
-   "type": "compatible",
-   "reason": "уровень колен удобен для взаимодействия",
-   "evidence": [
-    "SRC-14",
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-064→RPLUS-143"
-   ]
-  },
-  {
-   "a": "RPLUS-065",
-   "b": "RPLUS-081",
-   "type": "complementary",
-   "reason": "наклон + близкая рамка — двойное приближение",
-   "evidence": [
-    "SRC-14",
-    "SRC-19",
-    "SRC-10"
-   ],
-   "directions": [
-    "RPLUS-065→RPLUS-081",
-    "RPLUS-081→RPLUS-065"
-   ]
-  },
-  {
-   "a": "RPLUS-065",
-   "b": "RPLUS-101",
-   "type": "complementary",
-   "reason": "наклон к камере + прямой взгляд — эталон P26 T5-49",
-   "evidence": [
-    "SRC-14",
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-065→RPLUS-101"
-   ]
-  },
-  {
-   "a": "RPLUS-066",
-   "b": "RPLUS-083",
-   "type": "context-dependent",
-   "reason": "нижний ракурс против бокового лежания",
-   "evidence": [
-    "SRC-14",
-    "SRC-13",
-    "SRC-11",
-    "SRC-10"
-   ],
-   "directions": [
-    "RPLUS-066→RPLUS-083",
-    "RPLUS-083→RPLUS-066"
-   ]
-  },
-  {
-   "a": "RPLUS-066",
-   "b": "RPLUS-093",
-   "type": "complementary",
-   "reason": "боковое лежание ложится в диагональ кадра",
-   "evidence": [
-    "SRC-10"
-   ],
-   "directions": [
-    "RPLUS-093→RPLUS-066"
-   ]
-  },
-  {
-   "a": "RPLUS-066",
-   "b": "RPLUS-110",
-   "type": "compatible",
-   "reason": "лежание на боку + закрытые глаза — отдых",
-   "evidence": [
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-110→RPLUS-066"
-   ]
-  },
-  {
-   "a": "RPLUS-066",
-   "b": "RPLUS-192",
-   "type": "complementary",
-   "reason": "будуарная сцена — дом бокового лежания",
-   "evidence": [
-    "SRC-14",
-    "SRC-13",
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-066→RPLUS-192",
-    "RPLUS-192→RPLUS-066"
-   ]
-  },
-  {
-   "a": "RPLUS-067",
-   "b": "RPLUS-068",
-   "type": "compatible",
-   "reason": "контрапост включает излом таза — родственная семья",
-   "evidence": [
-    "SRC-14",
-    "SRC-20"
-   ],
-   "directions": [
-    "RPLUS-068→RPLUS-067"
-   ]
-  },
-  {
-   "a": "RPLUS-067",
-   "b": "RPLUS-127",
-   "type": "complementary",
-   "reason": "контрапост растягивает шею — чокер в кадре",
-   "evidence": [
-    "SRC-02"
-   ],
-   "directions": [
-    "RPLUS-127→RPLUS-067"
-   ]
-  },
-  {
-   "a": "RPLUS-069",
-   "b": "RPLUS-078",
-   "type": "complementary",
-   "reason": "руки за головой на спине — полная открытость",
-   "evidence": [
-    "SRC-14",
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-078→RPLUS-069"
-   ]
-  },
-  {
-   "a": "RPLUS-069",
-   "b": "RPLUS-181",
-   "type": "complementary",
-   "reason": "вытяжение рук — вторая половина",
-   "evidence": [
-    "SRC-19",
-    "SRC-20"
-   ],
-   "directions": [
-    "RPLUS-181→RPLUS-069"
-   ]
-  },
-  {
-   "a": "RPLUS-069",
-   "b": "RPLUS-189",
-   "type": "complementary",
-   "reason": "танец-компаунд — руки вверх как жест движения",
-   "evidence": [
-    "SRC-19",
-    "SRC-13",
-    "SRC-14"
-   ],
-   "directions": [
-    "RPLUS-069→RPLUS-189",
-    "RPLUS-189→RPLUS-069"
-   ]
-  },
-  {
-   "a": "RPLUS-070",
-   "b": "RPLUS-106",
-   "type": "complementary",
-   "reason": "уверенная стойка + уверенное лицо — парный сигнал",
-   "evidence": [
-    "SRC-14",
-    "SRC-20",
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-070→RPLUS-106",
-    "RPLUS-106→RPLUS-070"
-   ]
-  },
-  {
-   "a": "RPLUS-072",
-   "b": "RPLUS-082",
-   "type": "complementary",
-   "reason": "ковбой-кадр + крест ног — устойчивая пара",
-   "evidence": [
-    "SRC-14",
-    "SRC-10",
-    "SRC-11",
-    "SRC-16"
-   ],
-   "directions": [
-    "RPLUS-072→RPLUS-082",
-    "RPLUS-082→RPLUS-072"
-   ]
-  },
-  {
-   "a": "RPLUS-073",
-   "b": "RPLUS-084",
-   "type": "context-dependent",
-   "reason": "верхний ракурс на приседе — выборочная видимость зон",
-   "evidence": [
-    "SRC-20"
-   ],
-   "directions": [
-    "RPLUS-073→RPLUS-084"
-   ]
-  },
-  {
-   "a": "RPLUS-075",
-   "b": "RPLUS-081",
-   "type": "complementary",
-   "reason": "наклон на опору + близкая рамка",
-   "evidence": [
-    "SRC-19",
-    "SRC-14"
-   ],
-   "directions": [
-    "RPLUS-075→RPLUS-081"
-   ]
-  },
-  {
-   "a": "RPLUS-076",
-   "b": "RPLUS-103",
-   "type": "redundant",
-   "reason": "взгляд через плечо и скручивающаяся поза — один фокус поворота",
-   "evidence": [
-    "SRC-19",
-    "SRC-14"
-   ],
-   "directions": [
-    "RPLUS-076→RPLUS-103",
-    "RPLUS-103→RPLUS-076"
-   ]
-  },
-  {
-   "a": "RPLUS-077",
-   "b": "RPLUS-102",
-   "type": "complementary",
-   "reason": "стеснительная поза + робкий взгляд — парный сигнал",
-   "evidence": [
-    "SRC-14",
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-077→RPLUS-102",
-    "RPLUS-102→RPLUS-077"
-   ]
-  },
-  {
-   "a": "RPLUS-077",
-   "b": "RPLUS-188",
-   "type": "compatible",
-   "reason": "утренняя сцена дружит с компактной посадкой",
-   "evidence": [
-    "SRC-14"
-   ],
-   "directions": [
-    "RPLUS-077→RPLUS-188"
-   ]
-  },
-  {
-   "a": "RPLUS-078",
-   "b": "RPLUS-084",
-   "type": "complementary",
-   "reason": "верхний ракурс на лежащей — фронт целиком",
-   "evidence": [
-    "SRC-14",
-    "SRC-19",
-    "SRC-11",
-    "SRC-10"
-   ],
-   "directions": [
-    "RPLUS-078→RPLUS-084",
-    "RPLUS-084→RPLUS-078"
-   ]
-  },
-  {
-   "a": "RPLUS-079",
-   "b": "RPLUS-101",
-   "type": "complementary",
-   "reason": "прямой взгляд завершает осознанную подачу",
-   "evidence": [
-    "SRC-14",
-    "SRC-20"
-   ],
-   "directions": [
-    "RPLUS-079→RPLUS-101"
-   ]
-  },
-  {
-   "a": "RPLUS-079",
-   "b": "RPLUS-118",
-   "type": "context-dependent",
-   "reason": "полный позинг и порог-осознание — режимы одной оси",
-   "evidence": [
-    "SRC-14",
-    "SRC-13"
-   ],
-   "directions": [
-    "RPLUS-118→RPLUS-079"
-   ]
-  },
-  {
-   "a": "RPLUS-079",
-   "b": "RPLUS-200",
-   "type": "complementary",
-   "reason": "осознанное позирование — ядро селфи-кадра; запись context-dependent («обобщение») противоречия не несёт: пока позирование осознанно, оно и есть содержимое кадра 200; без осознанной подачи селфи вырождается в случайный снимок",
-   "evidence": [
-    "SRC-02",
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-079→RPLUS-200",
-    "RPLUS-200→RPLUS-079"
-   ],
-   "resolution_note": "CLOSE-OUT 2026-12-16: было complementary + context-dependent; оставлена complementary — вторая запись описывала направление обобщения, а не другой тип связи"
-  },
-  {
-   "a": "RPLUS-080",
-   "b": "RPLUS-123",
-   "type": "complementary",
-   "reason": "инструмент в руках подтверждает задачу",
-   "evidence": [
-    "SRC-19",
-    "SRC-20"
-   ],
-   "directions": [
-    "RPLUS-080→RPLUS-123",
-    "RPLUS-123→RPLUS-080"
-   ]
-  },
-  {
-   "a": "RPLUS-080",
-   "b": "RPLUS-140",
-   "type": "complementary",
-   "reason": "рабочая поза держит предмет-инструмент",
-   "evidence": [
-    "SRC-20",
-    "SRC-02"
-   ],
-   "directions": [
-    "RPLUS-140→RPLUS-080"
-   ]
-  },
-  {
-   "a": "RPLUS-080",
-   "b": "RPLUS-185",
-   "type": "complementary",
-   "reason": "рабочая поза — половина пары",
-   "evidence": [
-    "SRC-19",
-    "SRC-20"
-   ],
-   "directions": [
-    "RPLUS-185→RPLUS-080"
-   ]
-  },
-  {
-   "a": "RPLUS-080",
-   "b": "RPLUS-193",
-   "type": "complementary",
-   "reason": "рабочий день-компаунд — дом рабочей позы",
-   "evidence": [
-    "SRC-19",
-    "SRC-20"
-   ],
-   "directions": [
-    "RPLUS-080→RPLUS-193",
-    "RPLUS-193→RPLUS-080"
-   ]
-  },
-  {
-   "a": "RPLUS-081",
-   "b": "RPLUS-101",
-   "type": "complementary",
-   "reason": "близкая рамка + прямой взгляд — максимум контакта",
-   "evidence": [
-    "SRC-19",
-    "SRC-10",
-    "SRC-15",
-    "SRC-16",
-    "SRC-20"
-   ],
-   "directions": [
-    "RPLUS-081→RPLUS-101",
-    "RPLUS-101→RPLUS-081"
-   ]
-  },
-  {
-   "a": "RPLUS-081",
-   "b": "RPLUS-157",
-   "type": "complementary",
-   "reason": "крупная рамка на руках — родной формат почти-касания",
-   "evidence": [
-    "SRC-13",
-    "SRC-10"
-   ],
-   "directions": [
-    "RPLUS-157→RPLUS-081"
-   ]
-  },
-  {
-   "a": "RPLUS-081",
-   "b": "RPLUS-182",
-   "type": "complementary",
-   "reason": "крупная рамка — вторая основа",
-   "evidence": [
-    "SRC-19",
-    "SRC-20"
-   ],
-   "directions": [
-    "RPLUS-182→RPLUS-081"
-   ]
-  },
-  {
-   "a": "RPLUS-082",
-   "b": "RPLUS-083",
-   "type": "context-dependent",
-   "reason": "нижний угол на ковбой-высоте — выбор приоритета",
-   "evidence": [
-    "SRC-10",
-    "SRC-11",
-    "SRC-16"
-   ],
-   "directions": [
-    "RPLUS-082→RPLUS-083"
-   ]
-  },
-  {
-   "a": "RPLUS-083",
-   "b": "RPLUS-111",
-   "type": "complementary",
-   "reason": "нижний ракурс поддерживает возвышение",
-   "evidence": [
-    "SRC-19",
-    "SRC-14"
-   ],
-   "directions": [
-    "RPLUS-111→RPLUS-083"
-   ]
-  },
-  {
-   "a": "RPLUS-083",
-   "b": "RPLUS-197",
-   "type": "complementary",
-   "reason": "нижний ракурс — родитель механики",
-   "evidence": [
-    "SRC-19",
-    "SRC-13"
-   ],
-   "directions": [
-    "RPLUS-197→RPLUS-083"
-   ]
-  },
-  {
-   "a": "RPLUS-084",
-   "b": "RPLUS-091",
-   "type": "conflicting",
-   "reason": "верхний ракурс убивает плоскостность",
-   "evidence": [
-    "SRC-10",
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-091→RPLUS-084"
-   ]
-  },
-  {
-   "a": "RPLUS-085",
-   "b": "RPLUS-093",
-   "type": "high-risk",
-   "reason": "крен + диагональ позы — двойная динамика, шанс хаоса",
-   "evidence": [
-    "SRC-10"
-   ],
-   "directions": [
-    "RPLUS-093→RPLUS-085"
-   ]
-  },
-  {
-   "a": "RPLUS-085",
-   "b": "RPLUS-094",
-   "type": "conflicting",
-   "reason": "симметрия и крен — противоположные композиции",
-   "evidence": [
-    "SRC-11",
-    "SRC-10"
-   ],
-   "directions": [
-    "RPLUS-085→RPLUS-094",
-    "RPLUS-094→RPLUS-085"
-   ]
-  },
-  {
-   "a": "RPLUS-085",
-   "b": "RPLUS-180",
-   "type": "complementary",
-   "reason": "крен + невозможные углы — эсеровский хоррор P02 T5-49",
-   "evidence": [
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-180→RPLUS-085"
-   ]
-  },
-  {
-   "a": "RPLUS-086",
-   "b": "RPLUS-087",
-   "type": "context-dependent",
-   "reason": "отражение и занавес — выбор оптической игры",
-   "evidence": [
-    "SRC-10",
-    "SRC-21"
-   ],
-   "directions": [
-    "RPLUS-086→RPLUS-087"
-   ]
-  },
-  {
-   "a": "RPLUS-086",
-   "b": "RPLUS-090",
-   "type": "context-dependent",
-   "reason": "занавес и проём — выбор слоя глубины",
-   "evidence": [
-    "SRC-10"
-   ],
-   "directions": [
-    "RPLUS-090→RPLUS-086"
-   ]
-  },
-  {
-   "a": "RPLUS-086",
-   "b": "RPLUS-096",
-   "type": "high-risk",
-   "reason": "занавес + плечо — двойная передняя рамка",
-   "evidence": [
-    "SRC-10"
-   ],
-   "directions": [
-    "RPLUS-096→RPLUS-086"
-   ]
-  },
-  {
-   "a": "RPLUS-086",
-   "b": "RPLUS-099",
-   "type": "high-risk",
-   "reason": "занавес и боке — два передних плана",
-   "evidence": [
-    "SRC-10"
-   ],
-   "directions": [
-    "RPLUS-099→RPLUS-086"
-   ]
-  },
-  {
-   "a": "RPLUS-087",
-   "b": "RPLUS-098",
-   "type": "context-dependent",
-   "reason": "двойной вид и зеркало — не смешивать оптики",
-   "evidence": [
-    "SRC-19",
-    "SRC-12",
-    "SRC-13"
-   ],
-   "directions": [
-    "RPLUS-087→RPLUS-098",
-    "RPLUS-098→RPLUS-087"
-   ]
-  },
-  {
-   "a": "RPLUS-087",
-   "b": "RPLUS-196",
-   "type": "complementary",
-   "reason": "зеркальный компаунд — обобщение отражения",
-   "evidence": [
-    "SRC-19",
-    "SRC-12"
-   ],
-   "directions": [
-    "RPLUS-087→RPLUS-196"
-   ]
-  },
-  {
-   "a": "RPLUS-088",
-   "b": "RPLUS-097",
-   "type": "complementary",
-   "reason": "профиль + контровой свет = световой контур",
-   "evidence": [
-    "SRC-10",
-    "SRC-11"
-   ],
-   "directions": [
-    "RPLUS-097→RPLUS-088"
-   ]
-  },
-  {
-   "a": "RPLUS-088",
-   "b": "RPLUS-100",
-   "type": "context-dependent",
-   "reason": "полный силуэт и контур-отделение — режимы одного света",
-   "evidence": [
-    "SRC-12"
-   ],
-   "directions": [
-    "RPLUS-100→RPLUS-088"
-   ]
-  },
-  {
-   "a": "RPLUS-088",
-   "b": "RPLUS-104",
-   "type": "high-risk",
-   "reason": "тонированное лицо против контрового света — потеря выражения",
-   "evidence": [
-    "SRC-12"
-   ],
-   "directions": [
-    "RPLUS-088→RPLUS-104"
-   ]
-  },
-  {
-   "a": "RPLUS-089",
-   "b": "RPLUS-094",
-   "type": "context-dependent",
-   "reason": "центровка и обрез — противоположные композиции",
-   "evidence": [
-    "SRC-10"
-   ],
-   "directions": [
-    "RPLUS-089→RPLUS-094"
-   ]
-  },
-  {
-   "a": "RPLUS-090",
-   "b": "RPLUS-198",
-   "type": "complementary",
-   "reason": "порог-компаунд — дом рамки проёма",
-   "evidence": [
-    "SRC-10",
-    "SRC-19",
-    "SRC-13"
-   ],
-   "directions": [
-    "RPLUS-090→RPLUS-198",
-    "RPLUS-198→RPLUS-090"
-   ]
-  },
-  {
-   "a": "RPLUS-092",
-   "b": "RPLUS-164",
-   "type": "high-risk",
-   "reason": "широкая пустота + тень-одежда = потеря силуэта",
-   "evidence": [
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-164→RPLUS-092"
-   ]
-  },
-  {
-   "a": "RPLUS-092",
-   "b": "RPLUS-180",
-   "type": "complementary",
-   "reason": "невозможная геометрия + пустота — космический масштаб",
-   "evidence": [
-    "SRC-10",
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-092→RPLUS-180",
-    "RPLUS-180→RPLUS-092"
-   ]
-  },
-  {
-   "a": "RPLUS-094",
-   "b": "RPLUS-168",
-   "type": "complementary",
-   "reason": "нимб-орб — родная симметрия над центром",
-   "evidence": [
-    "SRC-10",
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-094→RPLUS-168",
-    "RPLUS-168→RPLUS-094"
-   ]
-  },
-  {
-   "a": "RPLUS-095",
-   "b": "RPLUS-115",
-   "type": "complementary",
-   "reason": "взгляд в пустой сектор — направление тяги",
-   "evidence": [
-    "SRC-10",
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-095→RPLUS-115",
-    "RPLUS-115→RPLUS-095"
-   ]
-  },
-  {
-   "a": "RPLUS-096",
-   "b": "RPLUS-119",
-   "type": "complementary",
-   "reason": "POV через плечо слушателя — вид шёпота",
-   "evidence": [
-    "SRC-19",
-    "SRC-13"
-   ],
-   "directions": [
-    "RPLUS-119→RPLUS-096"
-   ]
-  },
-  {
-   "a": "RPLUS-096",
-   "b": "RPLUS-148",
-   "type": "complementary",
-   "reason": "второй персонаж в поле за плечом — диалог POV",
-   "evidence": [
-    "SRC-10"
-   ],
-   "directions": [
-    "RPLUS-096→RPLUS-148"
-   ]
-  },
-  {
-   "a": "RPLUS-097",
-   "b": "RPLUS-127",
-   "type": "complementary",
-   "reason": "профиль подчёркивает линию шеи с чокером",
-   "evidence": [
-    "SRC-02"
-   ],
-   "directions": [
-    "RPLUS-127→RPLUS-097"
-   ]
-  },
-  {
-   "a": "RPLUS-098",
-   "b": "RPLUS-147",
-   "type": "high-risk",
-   "reason": "зеркало + зеркальная пара — оптический перегруз",
-   "evidence": [
-    "SRC-14",
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-147→RPLUS-098"
-   ]
-  },
-  {
-   "a": "RPLUS-098",
-   "b": "RPLUS-179",
-   "type": "high-risk",
-   "reason": "зеркало + двойник — переизбыток дублей",
-   "evidence": [
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-179→RPLUS-098"
-   ]
-  },
-  {
-   "a": "RPLUS-098",
-   "b": "RPLUS-196",
-   "type": "redundant",
-   "reason": "зеркальный компаунд — обобщение; прямое совмещение избыточно",
-   "evidence": [
-    "SRC-19",
-    "SRC-13"
-   ],
-   "directions": [
-    "RPLUS-098→RPLUS-196",
-    "RPLUS-196→RPLUS-098"
-   ]
-  },
-  {
-   "a": "RPLUS-098",
-   "b": "RPLUS-199",
-   "type": "complementary",
-   "reason": "дубль-вид — зеркальная основа",
-   "evidence": [
-    "SRC-19",
-    "SRC-13"
-   ],
-   "directions": [
-    "RPLUS-199→RPLUS-098"
-   ]
-  },
-  {
-   "a": "RPLUS-100",
-   "b": "RPLUS-164",
-   "type": "complementary",
-   "reason": "rim-свет даёт тени-одежде контур",
-   "evidence": [
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-164→RPLUS-100"
-   ]
-  },
-  {
-   "a": "RPLUS-100",
-   "b": "RPLUS-176",
-   "type": "complementary",
-   "reason": "rim-свет кромки портала — свет порога",
-   "evidence": [
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-176→RPLUS-100"
-   ]
-  },
-  {
-   "a": "RPLUS-100",
-   "b": "RPLUS-184",
-   "type": "complementary",
-   "reason": "rim-свет — вторая основа",
-   "evidence": [
-    "SRC-12",
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-184→RPLUS-100"
-   ]
-  },
-  {
-   "a": "RPLUS-101",
-   "b": "RPLUS-148",
-   "type": "complementary",
-   "reason": "прямой взгляд одной — половина схемы",
-   "evidence": [
-    "SRC-19",
-    "SRC-13"
-   ],
-   "directions": [
-    "RPLUS-148→RPLUS-101"
-   ]
-  },
-  {
-   "a": "RPLUS-101",
-   "b": "RPLUS-183",
-   "type": "complementary",
-   "reason": "взгляд — половина эталона P26",
-   "evidence": [
-    "SRC-15",
-    "SRC-20",
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-183→RPLUS-101"
-   ]
-  },
-  {
-   "a": "RPLUS-102",
-   "b": "RPLUS-105",
-   "type": "context-dependent",
-   "reason": "румянец-смущение здесь и отдельная запись — один фокус дважды",
-   "evidence": [
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-102→RPLUS-105",
-    "RPLUS-105→RPLUS-102"
-   ]
-  },
-  {
-   "a": "RPLUS-102",
-   "b": "RPLUS-114",
-   "type": "compatible",
-   "reason": "отведённый взгляд + касание — стеснительная двойка",
-   "evidence": [
-    "SRC-13"
-   ],
-   "directions": [
-    "RPLUS-114→RPLUS-102"
-   ]
-  },
-  {
-   "a": "RPLUS-104",
-   "b": "RPLUS-112",
-   "type": "complementary",
-   "reason": "сонное пробуждение — та же семья веко-слова",
-   "evidence": [
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-104→RPLUS-112"
-   ]
-  },
-  {
-   "a": "RPLUS-104",
-   "b": "RPLUS-120",
-   "type": "context-dependent",
-   "reason": "сонный прищур и призыв — соседние режимы век",
-   "evidence": [
-    "SRC-14",
-    "SRC-20"
-   ],
-   "directions": [
-    "RPLUS-120→RPLUS-104"
-   ]
-  },
-  {
-   "a": "RPLUS-104",
-   "b": "RPLUS-188",
-   "type": "complementary",
-   "reason": "утро-после: рубашка + полувеки — сигнатура",
-   "evidence": [
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-104→RPLUS-188"
-   ]
-  },
-  {
-   "a": "RPLUS-104",
-   "b": "RPLUS-195",
-   "type": "complementary",
-   "reason": "полуприкрытые веки — мимика пара",
-   "evidence": [
-    "SRC-13",
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-195→RPLUS-104"
-   ]
-  },
-  {
-   "a": "RPLUS-106",
-   "b": "RPLUS-111",
-   "type": "redundant",
-   "reason": "уверенный смирк и подбородок — один доминантный пакет",
-   "evidence": [
-    "SRC-19",
-    "SRC-14"
-   ],
-   "directions": [
-    "RPLUS-111→RPLUS-106"
-   ]
-  },
-  {
-   "a": "RPLUS-106",
-   "b": "RPLUS-120",
-   "type": "context-dependent",
-   "reason": "смирк и прищур-призыв — соседние уверенные сигналы",
-   "evidence": [
-    "SRC-19",
-    "SRC-14"
-   ],
-   "directions": [
-    "RPLUS-106→RPLUS-120"
-   ]
-  },
-  {
-   "a": "RPLUS-107",
-   "b": "RPLUS-116",
-   "type": "compatible",
-   "reason": "искренний смех и дразнящая игра — соседние регистры",
-   "evidence": [
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-107→RPLUS-116"
-   ]
-  },
-  {
-   "a": "RPLUS-108",
-   "b": "RPLUS-198",
-   "type": "complementary",
-   "reason": "порог-приход + удивление — дом сюжета для старла",
-   "evidence": [
-    "SRC-19",
-    "SRC-13"
-   ],
-   "directions": [
-    "RPLUS-108→RPLUS-198",
-    "RPLUS-198→RPLUS-108"
-   ]
-  },
-  {
-   "a": "RPLUS-109",
-   "b": "RPLUS-116",
-   "type": "context-dependent",
-   "reason": "смех и прикус — противоположные рты",
-   "evidence": [
-    "SRC-19",
-    "SRC-13"
-   ],
-   "directions": [
-    "RPLUS-109→RPLUS-116",
-    "RPLUS-116→RPLUS-109"
-   ]
-  },
-  {
-   "a": "RPLUS-109",
-   "b": "RPLUS-199",
-   "type": "complementary",
-   "reason": "примерка + прикус губы — естественная пара",
-   "evidence": [
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-109→RPLUS-199"
-   ]
-  },
-  {
-   "a": "RPLUS-110",
-   "b": "RPLUS-195",
-   "type": "complementary",
-   "reason": "пар-сцена: закрытые глаза + блаженство — сигнатура",
-   "evidence": [
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-110→RPLUS-195"
-   ]
-  },
-  {
-   "a": "RPLUS-112",
-   "b": "RPLUS-188",
-   "type": "complementary",
-   "reason": "утро-после компаунд — дом этого выражения",
-   "evidence": [
-    "SRC-19",
-    "SRC-13"
-   ],
-   "directions": [
-    "RPLUS-112→RPLUS-188",
-    "RPLUS-188→RPLUS-112"
-   ]
-  },
-  {
-   "a": "RPLUS-113",
-   "b": "RPLUS-190",
-   "type": "complementary",
-   "reason": "после-битвы компаунд — дом этого лица",
-   "evidence": [
-    "SRC-19",
-    "SRC-13"
-   ],
-   "directions": [
-    "RPLUS-113→RPLUS-190",
-    "RPLUS-190→RPLUS-113"
-   ]
-  },
-  {
-   "a": "RPLUS-114",
-   "b": "RPLUS-199",
-   "type": "context-dependent",
-   "reason": "примерка и неловкость — общий микс",
-   "evidence": [
-    "SRC-13"
-   ],
-   "directions": [
-    "RPLUS-114→RPLUS-199"
-   ]
-  },
-  {
-   "a": "RPLUS-116",
-   "b": "RPLUS-155",
-   "type": "complementary",
-   "reason": "общее дело + смех — тёплая сцена",
-   "evidence": [
-    "SRC-19",
-    "SRC-13"
-   ],
-   "directions": [
-    "RPLUS-116→RPLUS-155"
-   ]
-  },
-  {
-   "a": "RPLUS-117",
-   "b": "RPLUS-120",
-   "type": "complementary",
-   "reason": "прищур + оправа — двойное сужение взгляда",
-   "evidence": [
-    "SRC-19",
-    "SRC-14",
-    "SRC-20"
-   ],
-   "directions": [
-    "RPLUS-117→RPLUS-120",
-    "RPLUS-120→RPLUS-117"
-   ]
-  },
-  {
-   "a": "RPLUS-117",
-   "b": "RPLUS-128",
-   "type": "context-dependent",
-   "reason": "оправа поверх носа и очки на волосах — разные жесты одной вещи",
-   "evidence": [
-    "SRC-02"
-   ],
-   "directions": [
-    "RPLUS-128→RPLUS-117"
-   ]
-  },
-  {
-   "a": "RPLUS-118",
-   "b": "RPLUS-148",
-   "type": "context-dependent",
-   "reason": "разделённый и контрастный взгляды — соседние схемы",
-   "evidence": [
-    "SRC-19",
-    "SRC-13"
-   ],
-   "directions": [
-    "RPLUS-148→RPLUS-118"
-   ]
-  },
-  {
-   "a": "RPLUS-118",
-   "b": "RPLUS-200",
-   "type": "complementary",
-   "reason": "порог-осознания — второй регистр того же знания",
-   "evidence": [
-    "SRC-15",
-    "SRC-16",
-    "SRC-19",
-    "SRC-13"
-   ],
-   "directions": [
-    "RPLUS-200→RPLUS-118"
-   ]
-  },
-  {
-   "a": "RPLUS-119",
-   "b": "RPLUS-152",
-   "type": "redundant",
-   "reason": "шёпот-стейджинг — та же механика на двоих",
-   "evidence": [
-    "SRC-19",
-    "SRC-13"
-   ],
-   "directions": [
-    "RPLUS-119→RPLUS-152",
-    "RPLUS-152→RPLUS-119"
-   ]
-  },
-  {
-   "a": "RPLUS-120",
-   "b": "RPLUS-131",
-   "type": "complementary",
-   "reason": "прищур + перчатки — вечерняя подача",
-   "evidence": [
-    "SRC-02"
-   ],
-   "directions": [
-    "RPLUS-131→RPLUS-120"
-   ]
-  },
-  {
-   "a": "RPLUS-120",
-   "b": "RPLUS-169",
-   "type": "complementary",
-   "reason": "хвосты + призыв-взгляд — кушетка P01 T5-49",
-   "evidence": [
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-169→RPLUS-120"
-   ]
-  },
-  {
-   "a": "RPLUS-121",
-   "b": "RPLUS-122",
-   "type": "complementary",
-   "reason": "чёрная кошка + шляпа — двойной маркер темы (вердикт T5-49: не банить, варьировать)",
-   "evidence": [
-    "SRC-20",
-    "SRC-02"
-   ],
-   "directions": [
-    "RPLUS-121→RPLUS-122",
-    "RPLUS-122→RPLUS-121"
-   ]
-  },
-  {
-   "a": "RPLUS-121",
-   "b": "RPLUS-140",
-   "type": "complementary",
-   "reason": "шляпа + варящийся котёл — полная ведьма-смена",
-   "evidence": [
-    "SRC-20",
-    "SRC-02"
-   ],
-   "directions": [
-    "RPLUS-121→RPLUS-140",
-    "RPLUS-140→RPLUS-121"
-   ]
-  },
-  {
-   "a": "RPLUS-121",
-   "b": "RPLUS-168",
-   "type": "conflicting",
-   "reason": "шляпа и нимб — два символа над одной головой",
-   "evidence": [
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-168→RPLUS-121"
-   ]
-  },
-  {
-   "a": "RPLUS-122",
-   "b": "RPLUS-138",
-   "type": "context-dependent",
-   "reason": "живая кошка и ушки-ободок — два способа одной роли",
-   "evidence": [
-    "SRC-02"
-   ],
-   "directions": [
-    "RPLUS-138→RPLUS-122"
-   ]
-  },
-  {
-   "a": "RPLUS-122",
-   "b": "RPLUS-178",
-   "type": "complementary",
-   "reason": "кошка-маркер и интеракция с фамильяром — режимы одной связи: фамильяр В интеракции — complementary (старая запись), фамильяр маркером фоном — режим context-dependent той же связи; в кадре один фамильяр — считать один вклад",
-   "evidence": [
-    "SRC-02",
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-122→RPLUS-178",
-    "RPLUS-178→RPLUS-122"
-   ],
-   "resolution_note": "CLOSE-OUT 2026-12-16: было complementary + context-dependent; оставлена complementary с режимами в reason"
-  },
-  {
-   "a": "RPLUS-123",
-   "b": "RPLUS-140",
-   "type": "compatible",
-   "reason": "инструментарий темы рядом",
-   "evidence": [
-    "SRC-20"
-   ],
-   "directions": [
-    "RPLUS-123→RPLUS-140"
-   ]
-  },
-  {
-   "a": "RPLUS-124",
-   "b": "RPLUS-125",
-   "type": "context-dependent",
-   "reason": "цепь груди и цепь талии — распределение акцентов",
-   "evidence": [
-    "SRC-02"
-   ],
-   "directions": [
-    "RPLUS-124→RPLUS-125",
-    "RPLUS-125→RPLUS-124"
-   ]
-  },
-  {
-   "a": "RPLUS-124",
-   "b": "RPLUS-136",
-   "type": "conflicting",
-   "reason": "саше-диагональ и цепь-горизонталь — конфликт направлений",
-   "evidence": [
-    "SRC-02"
-   ],
-   "directions": [
-    "RPLUS-136→RPLUS-124"
-   ]
-  },
-  {
-   "a": "RPLUS-124",
-   "b": "RPLUS-174",
-   "type": "complementary",
-   "reason": "цепь + кристалл — ювелирный пакет",
-   "evidence": [
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-174→RPLUS-124"
-   ]
-  },
-  {
-   "a": "RPLUS-126",
-   "b": "RPLUS-132",
-   "type": "complementary",
-   "reason": "линия чулка + подвязка на одном бедре",
-   "evidence": [
-    "SRC-02"
-   ],
-   "directions": [
-    "RPLUS-126→RPLUS-132",
-    "RPLUS-132→RPLUS-126"
-   ]
-  },
-  {
-   "a": "RPLUS-127",
-   "b": "RPLUS-129",
-   "type": "conflicting",
-   "reason": "чокер и наушники на одной шее — спор горизонтали",
-   "evidence": [
-    "SRC-02"
-   ],
-   "directions": [
-    "RPLUS-129→RPLUS-127"
-   ]
-  },
-  {
-   "a": "RPLUS-133",
-   "b": "RPLUS-137",
-   "type": "context-dependent",
-   "reason": "разгрузка и строп-обвес — один тактильный язык",
-   "evidence": [
-    "SRC-02",
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-133→RPLUS-137",
-    "RPLUS-137→RPLUS-133"
-   ]
-  },
-  {
-   "a": "RPLUS-134",
-   "b": "RPLUS-193",
-   "type": "complementary",
-   "reason": "рабочая смена — дом инверсии формы",
-   "evidence": [
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-134→RPLUS-193"
-   ]
-  },
-  {
-   "a": "RPLUS-135",
-   "b": "RPLUS-139",
-   "type": "complementary",
-   "reason": "сараши + кимоно — традиционный пакет",
-   "evidence": [
-    "SRC-06",
-    "SRC-02"
-   ],
-   "directions": [
-    "RPLUS-139→RPLUS-135"
-   ]
-  },
-  {
-   "a": "RPLUS-135",
-   "b": "RPLUS-194",
-   "type": "complementary",
-   "reason": "летний фестиваль-компаунд — дом юкаты",
-   "evidence": [
-    "SRC-06",
-    "SRC-07",
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-135→RPLUS-194",
-    "RPLUS-194→RPLUS-135"
-   ]
-  },
-  {
-   "a": "RPLUS-136",
-   "b": "RPLUS-168",
-   "type": "compatible",
-   "reason": "церемониальность — общая семья с нимбом",
-   "evidence": [
-    "SRC-02"
-   ],
-   "directions": [
-    "RPLUS-136→RPLUS-168"
-   ]
-  },
-  {
-   "a": "RPLUS-137",
-   "b": "RPLUS-175",
-   "type": "context-dependent",
-   "reason": "строп-обвес и кабель-обвес — близкие словари, не дубли",
-   "evidence": [
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-175→RPLUS-137"
-   ]
-  },
-  {
-   "a": "RPLUS-139",
-   "b": "RPLUS-194",
-   "type": "complementary",
-   "reason": "сараши под юкатой — традиционный слой",
-   "evidence": [
-    "SRC-06",
-    "SRC-07",
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-194→RPLUS-139"
-   ]
-  },
-  {
-   "a": "RPLUS-140",
-   "b": "RPLUS-155",
-   "type": "complementary",
-   "reason": "инструмент-предмет даёт общее дело",
-   "evidence": [
-    "SRC-13",
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-155→RPLUS-140"
-   ]
-  },
-  {
-   "a": "RPLUS-140",
-   "b": "RPLUS-185",
-   "type": "complementary",
-   "reason": "инструмент-предмет — вторая половина",
-   "evidence": [
-    "SRC-19",
-    "SRC-20"
-   ],
-   "directions": [
-    "RPLUS-185→RPLUS-140"
-   ]
-  },
-  {
-   "a": "RPLUS-141",
-   "b": "RPLUS-154",
-   "type": "context-dependent",
-   "reason": "боевая стойка спинами — тот же контакт с другим глаголом",
-   "evidence": [
-    "SRC-14",
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-141→RPLUS-154",
-    "RPLUS-154→RPLUS-141"
-   ]
-  },
-  {
-   "a": "RPLUS-142",
-   "b": "RPLUS-143",
-   "type": "complementary",
-   "reason": "лоб-ко-лобу — предельная точка этой близости",
-   "evidence": [
-    "SRC-13",
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-142→RPLUS-143",
-    "RPLUS-143→RPLUS-142"
-   ]
-  },
-  {
-   "a": "RPLUS-143",
-   "b": "RPLUS-149",
-   "type": "complementary",
-   "reason": "наклон лба к лбу — предельная точка сближения",
-   "evidence": [
-    "SRC-13",
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-149→RPLUS-143"
-   ]
-  },
-  {
-   "a": "RPLUS-144",
-   "b": "RPLUS-145",
-   "type": "context-dependent",
-   "reason": "поправление и рука-на-плече — смежные заботливые жесты",
-   "evidence": [
-    "SRC-19",
-    "SRC-13"
-   ],
-   "directions": [
-    "RPLUS-144→RPLUS-145",
-    "RPLUS-145→RPLUS-144"
-   ]
-  },
-  {
-   "a": "RPLUS-144",
-   "b": "RPLUS-199",
-   "type": "complementary",
-   "reason": "примерочная сцена — дом жеста поправления",
-   "evidence": [
-    "SRC-19",
-    "SRC-13"
-   ],
-   "directions": [
-    "RPLUS-144→RPLUS-199",
-    "RPLUS-199→RPLUS-144"
-   ]
-  },
-  {
-   "a": "RPLUS-145",
-   "b": "RPLUS-151",
-   "type": "complementary",
-   "reason": "рука-на-плече завершает откид держателем",
-   "evidence": [
-    "SRC-13",
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-151→RPLUS-145"
-   ]
-  },
-  {
-   "a": "RPLUS-146",
-   "b": "RPLUS-160",
-   "type": "context-dependent",
-   "reason": "сцепка и парный подиум — две скорости одного шага",
-   "evidence": [
-    "SRC-13",
-    "SRC-19",
-    "SRC-14"
-   ],
-   "directions": [
-    "RPLUS-146→RPLUS-160",
-    "RPLUS-160→RPLUS-146"
-   ]
-  },
-  {
-   "a": "RPLUS-147",
-   "b": "RPLUS-179",
-   "type": "context-dependent",
-   "reason": "астральный двойник и зеркальная пара — разные причины симметрии",
-   "evidence": [
-    "SRC-14",
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-147→RPLUS-179",
-    "RPLUS-179→RPLUS-147"
-   ]
-  },
-  {
-   "a": "RPLUS-150",
-   "b": "RPLUS-156",
-   "type": "context-dependent",
-   "reason": "голова на коленях и посадка на колени — две опоры одной пары",
-   "evidence": [
-    "SRC-13",
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-150→RPLUS-156",
-    "RPLUS-156→RPLUS-150"
-   ]
-  },
-  {
-   "a": "RPLUS-153",
-   "b": "RPLUS-160",
-   "type": "context-dependent",
-   "reason": "подиум-шаг и танец — разные глаголы парного движения",
-   "evidence": [
-    "SRC-19",
-    "SRC-14"
-   ],
-   "directions": [
-    "RPLUS-153→RPLUS-160",
-    "RPLUS-160→RPLUS-153"
-   ]
-  },
-  {
-   "a": "RPLUS-153",
-   "b": "RPLUS-189",
-   "type": "complementary",
-   "reason": "танц-компаунд — обобщение сцены",
-   "evidence": [
-    "SRC-19",
-    "SRC-14"
-   ],
-   "directions": [
-    "RPLUS-153→RPLUS-189",
-    "RPLUS-189→RPLUS-153"
-   ]
-  },
-  {
-   "a": "RPLUS-155",
-   "b": "RPLUS-193",
-   "type": "context-dependent",
-   "reason": "рабочая сцена и общее дело — разные парности",
-   "evidence": [
-    "SRC-13",
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-155→RPLUS-193"
-   ]
-  },
-  {
-   "a": "RPLUS-158",
-   "b": "RPLUS-169",
-   "type": "complementary",
-   "reason": "много-хвостый веер накрывает соседку — фэнтези-версия",
-   "evidence": [
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-158→RPLUS-169",
-    "RPLUS-169→RPLUS-158"
-   ]
-  },
-  {
-   "a": "RPLUS-159",
-   "b": "RPLUS-187",
-   "type": "complementary",
-   "reason": "дождь-компаунд + общий зонт — сигнатура сцены",
-   "evidence": [
-    "SRC-13",
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-159→RPLUS-187",
-    "RPLUS-187→RPLUS-159"
-   ]
-  },
-  {
-   "a": "RPLUS-161",
-   "b": "RPLUS-166",
-   "type": "context-dependent",
-   "reason": "руны и биоточки — два света, не смешивать",
-   "evidence": [
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-166→RPLUS-161"
-   ]
-  },
-  {
-   "a": "RPLUS-161",
-   "b": "RPLUS-180",
-   "type": "complementary",
-   "reason": "невозможная геометрия + руны — крипта P02 T5-49",
-   "evidence": [
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-161→RPLUS-180"
-   ]
-  },
-  {
-   "a": "RPLUS-162",
-   "b": "RPLUS-173",
-   "type": "complementary",
-   "reason": "левитация тела + парящая ткань — космический пакет",
-   "evidence": [
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-162→RPLUS-173",
-    "RPLUS-173→RPLUS-162"
-   ]
-  },
-  {
-   "a": "RPLUS-163",
-   "b": "RPLUS-170",
-   "type": "context-dependent",
-   "reason": "вода и гель — выбор текучего",
-   "evidence": [
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-170→RPLUS-163"
-   ]
-  },
-  {
-   "a": "RPLUS-163",
-   "b": "RPLUS-191",
-   "type": "complementary",
-   "reason": "линия воды + мокрые волосы — дока P03 T5-49",
-   "evidence": [
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-163→RPLUS-191",
-    "RPLUS-191→RPLUS-163"
-   ]
-  },
-  {
-   "a": "RPLUS-165",
-   "b": "RPLUS-172",
-   "type": "context-dependent",
-   "reason": "голограмма-проекция и барьер-поле — соседние оптики",
-   "evidence": [
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-165→RPLUS-172",
-    "RPLUS-172→RPLUS-165"
-   ]
-  },
-  {
-   "a": "RPLUS-167",
-   "b": "RPLUS-168",
-   "type": "complementary",
-   "reason": "нимб + крылья — сакральная рамка P02 T5-48",
-   "evidence": [
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-167→RPLUS-168"
-   ]
-  },
-  {
-   "a": "RPLUS-171",
-   "b": "RPLUS-175",
-   "type": "complementary",
-   "reason": "кабель-обвес поверх панелей — техно-пакет",
-   "evidence": [
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-171→RPLUS-175",
-    "RPLUS-175→RPLUS-171"
-   ]
-  },
-  {
-   "a": "RPLUS-177",
-   "b": "RPLUS-186",
-   "type": "context-dependent",
-   "reason": "мид-переход и полу-снятие — одна драматургия смены",
-   "evidence": [
-    "SRC-19",
-    "SRC-13"
-   ],
-   "directions": [
-    "RPLUS-177→RPLUS-186",
-    "RPLUS-186→RPLUS-177"
-   ]
-  },
-  {
-   "a": "RPLUS-178",
-   "b": "RPLUS-193",
-   "type": "complementary",
-   "reason": "рабочая сцена с фамильяром — ветклиника P05 T5-49",
-   "evidence": [
-    "SRC-19"
-   ],
-   "directions": [
-    "RPLUS-178→RPLUS-193"
-   ]
-  },
-  {
-   "a": "RPLUS-179",
-   "b": "RPLUS-196",
-   "type": "high-risk",
-   "reason": "двойник + зеркало — тройной дубль",
-   "evidence": [
-    "SRC-19",
-    "SRC-13"
-   ],
-   "directions": [
-    "RPLUS-196→RPLUS-179"
-   ]
-  }
- ],
- "close_out": {
-  "date": "2026-12-16",
-  "directive": "THREAD5 — R+ LAB CLOSE-OUT (PHASE 1): разобрать дубли и противоречия; связи обязаны помогать сборке, не выдавать противоречивых советов",
-  "rule": "одна пара (a,b) — одна связь; тип по ролевой модели и рендер-вердиктам автора; содержание упразднённых записей — в reason живой (оговорки/условия)",
-  "resolved_clusters": [
-   "RPLUS-009xRPLUS-044 (complementary+conflicting → context-dependent: посадка узла)",
-   "RPLUS-012xRPLUS-023 (complementary+redundant → complementary: роль конструкции × материал)",
-   "RPLUS-038xRPLUS-132 (complementary+redundant → context-dependent: положение линии)",
-   "RPLUS-044xRPLUS-053 (compatible+redundant → compatible: один вклад на зону)",
-   "RPLUS-061xRPLUS-063 (complementary+high-risk+redundant → complementary: вердикт T5-49 P29)",
-   "RPLUS-079xRPLUS-200 (complementary+context-dependent → complementary: позирование — ядро селфи)",
-   "RPLUS-122xRPLUS-178 (complementary+context-dependent → complementary: режимы одной связи)"
+  "schema": "rplus-relationships/1",
+  "types": [
+    "complementary",
+    "compatible",
+    "context-dependent",
+    "redundant",
+    "conflicting",
+    "high-risk"
   ],
-  "pair_count_before": 263,
-  "pair_count_after": 255
- }
+  "pair_count": 292,
+  "pairs": [
+    {
+      "a": "RPLUS-001",
+      "b": "RPLUS-012",
+      "type": "redundant",
+      "reason": "прозрачный внутренний слой дублирует открытие фронта",
+      "evidence": [
+        "SRC-02",
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-001→RPLUS-012"
+      ]
+    },
+    {
+      "a": "RPLUS-001",
+      "b": "RPLUS-019",
+      "type": "context-dependent",
+      "reason": "распахнутый халат и распахнутая куртка — один принцип, разная атмосфера",
+      "evidence": [
+        "SRC-19",
+        "SRC-13"
+      ],
+      "directions": [
+        "RPLUS-019→RPLUS-001"
+      ]
+    },
+    {
+      "a": "RPLUS-001",
+      "b": "RPLUS-025",
+      "type": "complementary",
+      "reason": "плотная посадка нижнего слоя подчёркивает рамку",
+      "evidence": [
+        "SRC-02",
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-001→RPLUS-025"
+      ]
+    },
+    {
+      "a": "RPLUS-001",
+      "b": "RPLUS-181",
+      "type": "complementary",
+      "reason": "рамка куртки — половина компаунда",
+      "evidence": [
+        "SRC-19",
+        "SRC-20"
+      ],
+      "directions": [
+        "RPLUS-181→RPLUS-001"
+      ]
+    },
+    {
+      "a": "RPLUS-002",
+      "b": "RPLUS-015",
+      "type": "high-risk",
+      "reason": "накладки в глубине выреза создают визуальный конфликт прикрытия и открытия",
+      "evidence": [
+        "SRC-02",
+        "SRC-19",
+        "SRC-20"
+      ],
+      "directions": [
+        "RPLUS-002→RPLUS-015",
+        "RPLUS-015→RPLUS-002"
+      ]
+    },
+    {
+      "a": "RPLUS-002",
+      "b": "RPLUS-050",
+      "type": "complementary",
+      "reason": "формованный лиф-конструкция держит край выреза",
+      "evidence": [
+        "SRC-02",
+        "SRC-08"
+      ],
+      "directions": [
+        "RPLUS-002→RPLUS-050",
+        "RPLUS-050→RPLUS-002"
+      ]
+    },
+    {
+      "a": "RPLUS-003",
+      "b": "RPLUS-052",
+      "type": "context-dependent",
+      "reason": "двухплечевое спускание и асимметрия — выбор одной диагонали",
+      "evidence": [
+        "SRC-02"
+      ],
+      "directions": [
+        "RPLUS-052→RPLUS-003"
+      ]
+    },
+    {
+      "a": "RPLUS-003",
+      "b": "RPLUS-069",
+      "type": "complementary",
+      "reason": "руки вверх меняют посадку спущенной ткани — драматизация",
+      "evidence": [
+        "SRC-02",
+        "SRC-19",
+        "SRC-13"
+      ],
+      "directions": [
+        "RPLUS-003→RPLUS-069",
+        "RPLUS-069→RPLUS-003"
+      ]
+    },
+    {
+      "a": "RPLUS-003",
+      "b": "RPLUS-131",
+      "type": "complementary",
+      "reason": "открытые плечи + оперные перчатки — классика",
+      "evidence": [
+        "SRC-02"
+      ],
+      "directions": [
+        "RPLUS-131→RPLUS-003"
+      ]
+    },
+    {
+      "a": "RPLUS-004",
+      "b": "RPLUS-076",
+      "type": "complementary",
+      "reason": "открытая спина + поворот через плечо — сигнатура",
+      "evidence": [
+        "SRC-19",
+        "SRC-14"
+      ],
+      "directions": [
+        "RPLUS-076→RPLUS-004"
+      ]
+    },
+    {
+      "a": "RPLUS-004",
+      "b": "RPLUS-096",
+      "type": "complementary",
+      "reason": "ракурс через плечо показывает и спину, и лицо",
+      "evidence": [
+        "SRC-02"
+      ],
+      "directions": [
+        "RPLUS-004→RPLUS-096"
+      ]
+    },
+    {
+      "a": "RPLUS-004",
+      "b": "RPLUS-103",
+      "type": "complementary",
+      "reason": "открытая спина + взгляд через плечо",
+      "evidence": [
+        "SRC-19",
+        "SRC-14"
+      ],
+      "directions": [
+        "RPLUS-103→RPLUS-004"
+      ]
+    },
+    {
+      "a": "RPLUS-004",
+      "b": "RPLUS-167",
+      "type": "high-risk",
+      "reason": "открытая спина и крылья спорят за тыл",
+      "evidence": [
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-167→RPLUS-004"
+      ]
+    },
+    {
+      "a": "RPLUS-005",
+      "b": "RPLUS-012",
+      "type": "redundant",
+      "reason": "окна-вырезы открывают те же зоны без слоя",
+      "evidence": [
+        "SRC-04",
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-012→RPLUS-005"
+      ]
+    },
+    {
+      "a": "RPLUS-005",
+      "b": "RPLUS-023",
+      "type": "redundant",
+      "reason": "прозрачная ткань уже открывает те же зоны",
+      "evidence": [
+        "SRC-01",
+        "SRC-02",
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-005→RPLUS-023"
+      ]
+    },
+    {
+      "a": "RPLUS-006",
+      "b": "RPLUS-015",
+      "type": "redundant",
+      "reason": "микро-верх и накладки решают одну задачу одним способом",
+      "evidence": [
+        "SRC-19",
+        "SRC-20"
+      ],
+      "directions": [
+        "RPLUS-015→RPLUS-006"
+      ]
+    },
+    {
+      "a": "RPLUS-006",
+      "b": "RPLUS-041",
+      "type": "complementary",
+      "reason": "посадка по форме держит читаемость микро-вещи",
+      "evidence": [
+        "SRC-02",
+        "SRC-20"
+      ],
+      "directions": [
+        "RPLUS-006→RPLUS-041"
+      ]
+    },
+    {
+      "a": "RPLUS-006",
+      "b": "RPLUS-043",
+      "type": "redundant",
+      "reason": "высокая линия ноги уже включает высокую посадку/ножку",
+      "evidence": [
+        "SRC-02"
+      ],
+      "directions": [
+        "RPLUS-043→RPLUS-006"
+      ]
+    },
+    {
+      "a": "RPLUS-006",
+      "b": "RPLUS-057",
+      "type": "redundant",
+      "reason": "микро-пропорция уже включает мини-подол",
+      "evidence": [
+        "SRC-02"
+      ],
+      "directions": [
+        "RPLUS-057→RPLUS-006"
+      ]
+    },
+    {
+      "a": "RPLUS-006",
+      "b": "RPLUS-188",
+      "type": "compatible",
+      "reason": "заимствованная рубашка поверх микро-базы — контраст масштабов",
+      "evidence": [
+        "SRC-02",
+        "SRC-20"
+      ],
+      "directions": [
+        "RPLUS-006→RPLUS-188"
+      ]
+    },
+    {
+      "a": "RPLUS-007",
+      "b": "RPLUS-023",
+      "type": "high-risk",
+      "reason": "прозрачный верх делает нижний слой полупроявленным — двусмысленно",
+      "evidence": [
+        "SRC-02"
+      ],
+      "directions": [
+        "RPLUS-007→RPLUS-023"
+      ]
+    },
+    {
+      "a": "RPLUS-007",
+      "b": "RPLUS-045",
+      "type": "redundant",
+      "reason": "подслой-стилинг и двойная линия — один фокус",
+      "evidence": [
+        "SRC-02"
+      ],
+      "directions": [
+        "RPLUS-045→RPLUS-007"
+      ]
+    },
+    {
+      "a": "RPLUS-007",
+      "b": "RPLUS-060",
+      "type": "complementary",
+      "reason": "линия посадки пояса стыкуется с линией резинки",
+      "evidence": [
+        "SRC-02"
+      ],
+      "directions": [
+        "RPLUS-007→RPLUS-060",
+        "RPLUS-060→RPLUS-007"
+      ]
+    },
+    {
+      "a": "RPLUS-008",
+      "b": "RPLUS-047",
+      "type": "compatible",
+      "reason": "полуснятая вещь та же логика частичной посадки",
+      "evidence": [
+        "SRC-13",
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-047→RPLUS-008"
+      ]
+    },
+    {
+      "a": "RPLUS-008",
+      "b": "RPLUS-059",
+      "type": "compatible",
+      "reason": "полуснятая логика частичности посадки",
+      "evidence": [
+        "SRC-02"
+      ],
+      "directions": [
+        "RPLUS-059→RPLUS-008"
+      ]
+    },
+    {
+      "a": "RPLUS-008",
+      "b": "RPLUS-108",
+      "type": "context-dependent",
+      "reason": "полуснятая одежда + удивление — «застали» момент",
+      "evidence": [
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-108→RPLUS-008"
+      ]
+    },
+    {
+      "a": "RPLUS-008",
+      "b": "RPLUS-130",
+      "type": "complementary",
+      "reason": "полуснятая одежда + распущенная лента — небрежный пакет",
+      "evidence": [
+        "SRC-02"
+      ],
+      "directions": [
+        "RPLUS-130→RPLUS-008"
+      ]
+    },
+    {
+      "a": "RPLUS-008",
+      "b": "RPLUS-186",
+      "type": "complementary",
+      "reason": "момент переодевания между слоями — обобщение состояния",
+      "evidence": [
+        "SRC-19",
+        "SRC-13"
+      ],
+      "directions": [
+        "RPLUS-008→RPLUS-186",
+        "RPLUS-186→RPLUS-008"
+      ]
+    },
+    {
+      "a": "RPLUS-009",
+      "b": "RPLUS-044",
+      "type": "context-dependent",
+      "reason": "узел может распахивать фронт (окно середины шире — комплемент) или собирать полы (сжатие — конфликт)",
+      "evidence": [
+        "SRC-02"
+      ],
+      "directions": [
+        "RPLUS-009→RPLUS-044"
+      ]
+    },
+    {
+      "a": "RPLUS-010",
+      "b": "RPLUS-080",
+      "type": "complementary",
+      "reason": "рабочее движение раскрывает разрез парео",
+      "evidence": [
+        "SRC-02",
+        "SRC-19",
+        "SRC-20"
+      ],
+      "directions": [
+        "RPLUS-010→RPLUS-080",
+        "RPLUS-080→RPLUS-010"
+      ]
+    },
+    {
+      "a": "RPLUS-011",
+      "b": "RPLUS-071",
+      "type": "complementary",
+      "reason": "наклон выстреливает разрез юбки",
+      "evidence": [
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-071→RPLUS-011"
+      ]
+    },
+    {
+      "a": "RPLUS-011",
+      "b": "RPLUS-072",
+      "type": "high-risk",
+      "reason": "разрез юбки при кресте — нечитаемая геометрия",
+      "evidence": [
+        "SRC-14"
+      ],
+      "directions": [
+        "RPLUS-072→RPLUS-011"
+      ]
+    },
+    {
+      "a": "RPLUS-011",
+      "b": "RPLUS-074",
+      "type": "complementary",
+      "reason": "шаг с подъёмом ноги выстреливает разрез",
+      "evidence": [
+        "SRC-02",
+        "SRC-14"
+      ],
+      "directions": [
+        "RPLUS-011→RPLUS-074",
+        "RPLUS-074→RPLUS-011"
+      ]
+    },
+    {
+      "a": "RPLUS-011",
+      "b": "RPLUS-197",
+      "type": "complementary",
+      "reason": "разрез юбки над ступенью — выстрел подола",
+      "evidence": [
+        "SRC-19",
+        "SRC-13"
+      ],
+      "directions": [
+        "RPLUS-197→RPLUS-011"
+      ]
+    },
+    {
+      "a": "RPLUS-012",
+      "b": "RPLUS-023",
+      "type": "complementary",
+      "reason": "сама прозрачность — материал-механизм B-семьи",
+      "evidence": [
+        "SRC-04",
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-012→RPLUS-023"
+      ]
+    },
+    {
+      "a": "RPLUS-012",
+      "b": "RPLUS-056",
+      "type": "complementary",
+      "reason": "прозрачный длинный + плотный короткий",
+      "evidence": [
+        "SRC-02"
+      ],
+      "directions": [
+        "RPLUS-056→RPLUS-012"
+      ]
+    },
+    {
+      "a": "RPLUS-013",
+      "b": "RPLUS-042",
+      "type": "redundant",
+      "reason": "корсет и так подчёркивает талию — двойное усиление одной зоны",
+      "evidence": [
+        "SRC-02"
+      ],
+      "directions": [
+        "RPLUS-013→RPLUS-042",
+        "RPLUS-042→RPLUS-013"
+      ]
+    },
+    {
+      "a": "RPLUS-014",
+      "b": "RPLUS-028",
+      "type": "complementary",
+      "reason": "сетка — материал-носитель тех же зон",
+      "evidence": [
+        "SRC-02"
+      ],
+      "directions": [
+        "RPLUS-014→RPLUS-028"
+      ]
+    },
+    {
+      "a": "RPLUS-015",
+      "b": "RPLUS-033",
+      "type": "context-dependent",
+      "reason": "накладки и краска в одной зоне — выбор одного",
+      "evidence": [
+        "SRC-02"
+      ],
+      "directions": [
+        "RPLUS-033→RPLUS-015"
+      ]
+    },
+    {
+      "a": "RPLUS-015",
+      "b": "RPLUS-050",
+      "type": "redundant",
+      "reason": "накладки под формованным лифом — дублирование акцента формы",
+      "evidence": [
+        "SRC-02",
+        "SRC-08"
+      ],
+      "directions": [
+        "RPLUS-050→RPLUS-015"
+      ]
+    },
+    {
+      "a": "RPLUS-015",
+      "b": "RPLUS-124",
+      "type": "high-risk",
+      "reason": "цепь поверх накладок — конфликт ювелира и прикрытия",
+      "evidence": [
+        "SRC-02"
+      ],
+      "directions": [
+        "RPLUS-124→RPLUS-015"
+      ]
+    },
+    {
+      "a": "RPLUS-015",
+      "b": "RPLUS-171",
+      "type": "complementary",
+      "reason": "футуристичный материал накладок поддержан экзо-темой",
+      "evidence": [
+        "SRC-19",
+        "SRC-20"
+      ],
+      "directions": [
+        "RPLUS-015→RPLUS-171"
+      ]
+    },
+    {
+      "a": "RPLUS-016",
+      "b": "RPLUS-125",
+      "type": "complementary",
+      "reason": "цепочка на талии продолжает линию бандо ниже",
+      "evidence": [
+        "SRC-02"
+      ],
+      "directions": [
+        "RPLUS-016→RPLUS-125"
+      ]
+    },
+    {
+      "a": "RPLUS-016",
+      "b": "RPLUS-139",
+      "type": "conflicting",
+      "reason": "бандо и сараши — одна зона, разные механики",
+      "evidence": [
+        "SRC-06",
+        "SRC-02"
+      ],
+      "directions": [
+        "RPLUS-139→RPLUS-016"
+      ]
+    },
+    {
+      "a": "RPLUS-017",
+      "b": "RPLUS-097",
+      "type": "complementary",
+      "reason": "профиль показывает и фартук, и открытую спину одновременно",
+      "evidence": [
+        "SRC-01",
+        "SRC-21",
+        "SRC-02",
+        "SRC-19",
+        "SRC-10",
+        "SRC-11"
+      ],
+      "directions": [
+        "RPLUS-017→RPLUS-097",
+        "RPLUS-097→RPLUS-017"
+      ]
+    },
+    {
+      "a": "RPLUS-017",
+      "b": "RPLUS-193",
+      "type": "complementary",
+      "reason": "рабочий контекст фартука — обобщение",
+      "evidence": [
+        "SRC-01",
+        "SRC-21",
+        "SRC-02",
+        "SRC-19",
+        "SRC-20"
+      ],
+      "directions": [
+        "RPLUS-017→RPLUS-193",
+        "RPLUS-193→RPLUS-017"
+      ]
+    },
+    {
+      "a": "RPLUS-018",
+      "b": "RPLUS-067",
+      "type": "complementary",
+      "reason": "contrapposto-разворот разворачивает боковые полосы к камере",
+      "evidence": [
+        "SRC-02",
+        "SRC-05"
+      ],
+      "directions": [
+        "RPLUS-018→RPLUS-067",
+        "RPLUS-067→RPLUS-018"
+      ]
+    },
+    {
+      "a": "RPLUS-019",
+      "b": "RPLUS-058",
+      "type": "complementary",
+      "reason": "распахнутый халат над макси-юбкой — аналог",
+      "evidence": [
+        "SRC-02"
+      ],
+      "directions": [
+        "RPLUS-058→RPLUS-019"
+      ]
+    },
+    {
+      "a": "RPLUS-019",
+      "b": "RPLUS-112",
+      "type": "complementary",
+      "reason": "халат + сонное лицо — уютная сигнатура",
+      "evidence": [
+        "SRC-19",
+        "SRC-13"
+      ],
+      "directions": [
+        "RPLUS-112→RPLUS-019"
+      ]
+    },
+    {
+      "a": "RPLUS-019",
+      "b": "RPLUS-134",
+      "type": "compatible",
+      "reason": "халат-логика: распахнутая вещь с поясом",
+      "evidence": [
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-134→RPLUS-019"
+      ]
+    },
+    {
+      "a": "RPLUS-019",
+      "b": "RPLUS-135",
+      "type": "context-dependent",
+      "reason": "пояс кимоно и пояс халата — один приём, разные традиции",
+      "evidence": [
+        "SRC-06",
+        "SRC-07"
+      ],
+      "directions": [
+        "RPLUS-135→RPLUS-019"
+      ]
+    },
+    {
+      "a": "RPLUS-019",
+      "b": "RPLUS-192",
+      "type": "complementary",
+      "reason": "будуарный компаунд — обобщение халатной подачи",
+      "evidence": [
+        "SRC-19",
+        "SRC-13"
+      ],
+      "directions": [
+        "RPLUS-019→RPLUS-192",
+        "RPLUS-192→RPLUS-019"
+      ]
+    },
+    {
+      "a": "RPLUS-020",
+      "b": "RPLUS-046",
+      "type": "complementary",
+      "reason": "свободный силуэт с избирательным прилипанием туники",
+      "evidence": [
+        "SRC-20",
+        "SRC-08",
+        "SRC-17",
+        "SRC-18"
+      ],
+      "directions": [
+        "RPLUS-020→RPLUS-046",
+        "RPLUS-046→RPLUS-020"
+      ]
+    },
+    {
+      "a": "RPLUS-020",
+      "b": "RPLUS-101",
+      "type": "complementary",
+      "reason": "эталон P26 T5-49: выразительный взгляд + туника-прикрытие — альтернатива опоре на пейсти",
+      "evidence": [
+        "SRC-20",
+        "SRC-08",
+        "SRC-15",
+        "SRC-16",
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-020→RPLUS-101",
+        "RPLUS-101→RPLUS-020"
+      ]
+    },
+    {
+      "a": "RPLUS-020",
+      "b": "RPLUS-183",
+      "type": "complementary",
+      "reason": "туника — вторая половина эталона",
+      "evidence": [
+        "SRC-15",
+        "SRC-20",
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-183→RPLUS-020"
+      ]
+    },
+    {
+      "a": "RPLUS-021",
+      "b": "RPLUS-025",
+      "type": "complementary",
+      "reason": "латекс — предельный случай натяжения",
+      "evidence": [
+        "SRC-04",
+        "SRC-08"
+      ],
+      "directions": [
+        "RPLUS-025→RPLUS-021"
+      ]
+    },
+    {
+      "a": "RPLUS-021",
+      "b": "RPLUS-026",
+      "type": "conflicting",
+      "reason": "сатин и латекс — два конкурирующих блеска в одном кадре",
+      "evidence": [
+        "SRC-03",
+        "SRC-04",
+        "SRC-20",
+        "SRC-09"
+      ],
+      "directions": [
+        "RPLUS-021→RPLUS-026",
+        "RPLUS-026→RPLUS-021"
+      ]
+    },
+    {
+      "a": "RPLUS-021",
+      "b": "RPLUS-032",
+      "type": "conflicting",
+      "reason": "латекс и глянец кожи читаются как один материал",
+      "evidence": [
+        "SRC-04",
+        "SRC-09",
+        "SRC-13"
+      ],
+      "directions": [
+        "RPLUS-032→RPLUS-021"
+      ]
+    },
+    {
+      "a": "RPLUS-021",
+      "b": "RPLUS-034",
+      "type": "conflicting",
+      "reason": "жёсткое зеркало против мягкого латекса",
+      "evidence": [
+        "SRC-04"
+      ],
+      "directions": [
+        "RPLUS-034→RPLUS-021"
+      ]
+    },
+    {
+      "a": "RPLUS-021",
+      "b": "RPLUS-041",
+      "type": "complementary",
+      "reason": "посадка по форме — тот же контур, материал усиливает",
+      "evidence": [
+        "SRC-03",
+        "SRC-04",
+        "SRC-20"
+      ],
+      "directions": [
+        "RPLUS-021→RPLUS-041"
+      ]
+    },
+    {
+      "a": "RPLUS-021",
+      "b": "RPLUS-043",
+      "type": "complementary",
+      "reason": "латекс по высокой линии — классика",
+      "evidence": [
+        "SRC-02"
+      ],
+      "directions": [
+        "RPLUS-043→RPLUS-021"
+      ]
+    },
+    {
+      "a": "RPLUS-021",
+      "b": "RPLUS-055",
+      "type": "complementary",
+      "reason": "латексный комбинезон — сигнатура чистой линии",
+      "evidence": [
+        "SRC-02"
+      ],
+      "directions": [
+        "RPLUS-055→RPLUS-021"
+      ]
+    },
+    {
+      "a": "RPLUS-021",
+      "b": "RPLUS-061",
+      "type": "complementary",
+      "reason": "латекс на прогибе — натяжение по всей кривой",
+      "evidence": [
+        "SRC-19",
+        "SRC-14"
+      ],
+      "directions": [
+        "RPLUS-061→RPLUS-021"
+      ]
+    },
+    {
+      "a": "RPLUS-021",
+      "b": "RPLUS-171",
+      "type": "complementary",
+      "reason": "латекс-подача и экзо-контур — родственные посадки",
+      "evidence": [
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-171→RPLUS-021"
+      ]
+    },
+    {
+      "a": "RPLUS-021",
+      "b": "RPLUS-182",
+      "type": "complementary",
+      "reason": "глянец + близкая рамка — подписанный компаунд",
+      "evidence": [
+        "SRC-03",
+        "SRC-04",
+        "SRC-20",
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-021→RPLUS-182",
+        "RPLUS-182→RPLUS-021"
+      ]
+    },
+    {
+      "a": "RPLUS-022",
+      "b": "RPLUS-039",
+      "type": "redundant",
+      "reason": "влажная ткань уже даёт прилипание — двойная реализация одного эффекта",
+      "evidence": [
+        "SRC-04",
+        "SRC-13"
+      ],
+      "directions": [
+        "RPLUS-022→RPLUS-039",
+        "RPLUS-039→RPLUS-022"
+      ]
+    },
+    {
+      "a": "RPLUS-022",
+      "b": "RPLUS-187",
+      "type": "complementary",
+      "reason": "дождевая сцена — полный компаунд мокрого состояния",
+      "evidence": [
+        "SRC-04"
+      ],
+      "directions": [
+        "RPLUS-022→RPLUS-187"
+      ]
+    },
+    {
+      "a": "RPLUS-022",
+      "b": "RPLUS-191",
+      "type": "complementary",
+      "reason": "влажный блеск над водой",
+      "evidence": [
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-191→RPLUS-022"
+      ]
+    },
+    {
+      "a": "RPLUS-022",
+      "b": "RPLUS-195",
+      "type": "complementary",
+      "reason": "влажность — физика парной",
+      "evidence": [
+        "SRC-13",
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-195→RPLUS-022"
+      ]
+    },
+    {
+      "a": "RPLUS-022",
+      "b": "RPLUS-207",
+      "type": "complementary",
+      "reason": "мокрый блеск и вес ткани — парная материальная механика",
+      "evidence": [
+        "SRC-22",
+        "SRC-23"
+      ],
+      "directions": [
+        "RPLUS-207→RPLUS-022"
+      ]
+    },
+    {
+      "a": "RPLUS-023",
+      "b": "RPLUS-024",
+      "type": "context-dependent",
+      "reason": "градиент и сплошная прозрачность не смешиваются в одном слое",
+      "evidence": [
+        "SRC-04"
+      ],
+      "directions": [
+        "RPLUS-024→RPLUS-023"
+      ]
+    },
+    {
+      "a": "RPLUS-023",
+      "b": "RPLUS-040",
+      "type": "complementary",
+      "reason": "контровой свет усиливает прозрачность в разы",
+      "evidence": [
+        "SRC-04",
+        "SRC-19",
+        "SRC-12"
+      ],
+      "directions": [
+        "RPLUS-023→RPLUS-040",
+        "RPLUS-040→RPLUS-023"
+      ]
+    },
+    {
+      "a": "RPLUS-023",
+      "b": "RPLUS-170",
+      "type": "context-dependent",
+      "reason": "прозрачность геля и ткани — разные материалы одной оптики",
+      "evidence": [
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-170→RPLUS-023"
+      ]
+    },
+    {
+      "a": "RPLUS-023",
+      "b": "RPLUS-208",
+      "type": "context-dependent",
+      "reason": "полупрозрачная ткань по замыслу против истёртой — разные источники просвета",
+      "evidence": [
+        "SRC-22",
+        "SRC-23"
+      ],
+      "directions": [
+        "RPLUS-208→RPLUS-023"
+      ]
+    },
+    {
+      "a": "RPLUS-025",
+      "b": "RPLUS-049",
+      "type": "complementary",
+      "reason": "крой по косой добавляет направление натяжения",
+      "evidence": [
+        "SRC-04",
+        "SRC-08"
+      ],
+      "directions": [
+        "RPLUS-025→RPLUS-049",
+        "RPLUS-049→RPLUS-025"
+      ]
+    },
+    {
+      "a": "RPLUS-025",
+      "b": "RPLUS-205",
+      "type": "complementary",
+      "reason": "натяжение трикотажа — частный случай стрейч-контуринга формы",
+      "evidence": [
+        "SRC-22",
+        "SRC-23"
+      ],
+      "directions": [
+        "RPLUS-205→RPLUS-025"
+      ]
+    },
+    {
+      "a": "RPLUS-026",
+      "b": "RPLUS-048",
+      "type": "complementary",
+      "reason": "сатиновая струя — классика мягкой половины",
+      "evidence": [
+        "SRC-17"
+      ],
+      "directions": [
+        "RPLUS-048→RPLUS-026"
+      ]
+    },
+    {
+      "a": "RPLUS-026",
+      "b": "RPLUS-192",
+      "type": "complementary",
+      "reason": "будуарная сцена — дом сатина",
+      "evidence": [
+        "SRC-04",
+        "SRC-09",
+        "SRC-13",
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-026→RPLUS-192",
+        "RPLUS-192→RPLUS-026"
+      ]
+    },
+    {
+      "a": "RPLUS-027",
+      "b": "RPLUS-032",
+      "type": "complementary",
+      "reason": "глянцевая кожа на фоне бархата — контраст материалов",
+      "evidence": [
+        "SRC-04"
+      ],
+      "directions": [
+        "RPLUS-027→RPLUS-032"
+      ]
+    },
+    {
+      "a": "RPLUS-027",
+      "b": "RPLUS-036",
+      "type": "high-risk",
+      "reason": "бархат и мех вместе глушат свет",
+      "evidence": [
+        "SRC-02"
+      ],
+      "directions": [
+        "RPLUS-036→RPLUS-027"
+      ]
+    },
+    {
+      "a": "RPLUS-027",
+      "b": "RPLUS-161",
+      "type": "compatible",
+      "reason": "тёмные руны читаются на бархате",
+      "evidence": [
+        "SRC-04"
+      ],
+      "directions": [
+        "RPLUS-027→RPLUS-161"
+      ]
+    },
+    {
+      "a": "RPLUS-028",
+      "b": "RPLUS-029",
+      "type": "context-dependent",
+      "reason": "рыбная сеть и сетка-панель — разная плотность, не дубли",
+      "evidence": [
+        "SRC-02",
+        "SRC-04"
+      ],
+      "directions": [
+        "RPLUS-028→RPLUS-029",
+        "RPLUS-029→RPLUS-028"
+      ]
+    },
+    {
+      "a": "RPLUS-028",
+      "b": "RPLUS-030",
+      "type": "high-risk",
+      "reason": "кружево + сетка = две решётки в одной зоне — визуальный шум",
+      "evidence": [
+        "SRC-02"
+      ],
+      "directions": [
+        "RPLUS-030→RPLUS-028"
+      ]
+    },
+    {
+      "a": "RPLUS-028",
+      "b": "RPLUS-031",
+      "type": "redundant",
+      "reason": "швы-блёстки поверх сетки засоряют структуру",
+      "evidence": [
+        "SRC-02",
+        "SRC-04"
+      ],
+      "directions": [
+        "RPLUS-028→RPLUS-031",
+        "RPLUS-031→RPLUS-028"
+      ]
+    },
+    {
+      "a": "RPLUS-032",
+      "b": "RPLUS-113",
+      "type": "complementary",
+      "reason": "кожа-блеск от усилия — материальное продолжение",
+      "evidence": [
+        "SRC-19",
+        "SRC-13"
+      ],
+      "directions": [
+        "RPLUS-113→RPLUS-032"
+      ]
+    },
+    {
+      "a": "RPLUS-032",
+      "b": "RPLUS-161",
+      "type": "high-risk",
+      "reason": "руны на глянце пересвечиваются",
+      "evidence": [
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-161→RPLUS-032"
+      ]
+    },
+    {
+      "a": "RPLUS-032",
+      "b": "RPLUS-190",
+      "type": "complementary",
+      "reason": "после-битвы компаунд: труд+пот+усталость",
+      "evidence": [
+        "SRC-04",
+        "SRC-09",
+        "SRC-13",
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-032→RPLUS-190",
+        "RPLUS-190→RPLUS-032"
+      ]
+    },
+    {
+      "a": "RPLUS-033",
+      "b": "RPLUS-041",
+      "type": "redundant",
+      "reason": "корсет и приталенный крой — двойное перетягивание",
+      "evidence": [
+        "SRC-02",
+        "SRC-17",
+        "SRC-18"
+      ],
+      "directions": [
+        "RPLUS-041→RPLUS-033"
+      ]
+    },
+    {
+      "a": "RPLUS-033",
+      "b": "RPLUS-171",
+      "type": "compatible",
+      "reason": "экзо-темы терпят краску лучше бытовых",
+      "evidence": [
+        "SRC-02"
+      ],
+      "directions": [
+        "RPLUS-033→RPLUS-171"
+      ]
+    },
+    {
+      "a": "RPLUS-035",
+      "b": "RPLUS-036",
+      "type": "high-risk",
+      "reason": "кольчуга + мех — тяжёлые текстуры, шанс перегруза",
+      "evidence": [
+        "SRC-02"
+      ],
+      "directions": [
+        "RPLUS-035→RPLUS-036",
+        "RPLUS-036→RPLUS-035"
+      ]
+    },
+    {
+      "a": "RPLUS-035",
+      "b": "RPLUS-140",
+      "type": "complementary",
+      "reason": "фэнтези-инструментарий поддерживает материал",
+      "evidence": [
+        "SRC-02"
+      ],
+      "directions": [
+        "RPLUS-035→RPLUS-140"
+      ]
+    },
+    {
+      "a": "RPLUS-037",
+      "b": "RPLUS-041",
+      "type": "complementary",
+      "reason": "жёсткая посадка + форма = скульптурный силуэт",
+      "evidence": [
+        "SRC-04",
+        "SRC-02",
+        "SRC-17",
+        "SRC-18"
+      ],
+      "directions": [
+        "RPLUS-037→RPLUS-041",
+        "RPLUS-041→RPLUS-037"
+      ]
+    },
+    {
+      "a": "RPLUS-037",
+      "b": "RPLUS-137",
+      "type": "complementary",
+      "reason": "строп-обвес продолжает кожаную архитектуру",
+      "evidence": [
+        "SRC-04",
+        "SRC-02",
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-037→RPLUS-137",
+        "RPLUS-137→RPLUS-037"
+      ]
+    },
+    {
+      "a": "RPLUS-038",
+      "b": "RPLUS-054",
+      "type": "complementary",
+      "reason": "контраст ден — родная база решения",
+      "evidence": [
+        "SRC-02"
+      ],
+      "directions": [
+        "RPLUS-054→RPLUS-038"
+      ]
+    },
+    {
+      "a": "RPLUS-038",
+      "b": "RPLUS-126",
+      "type": "complementary",
+      "reason": "чулок + подвязка — классическая связка",
+      "evidence": [
+        "SRC-02"
+      ],
+      "directions": [
+        "RPLUS-126→RPLUS-038"
+      ]
+    },
+    {
+      "a": "RPLUS-038",
+      "b": "RPLUS-132",
+      "type": "context-dependent",
+      "reason": "линия чулка НА голом бедре над поясом денима — комплементарный фокус выше; под денимом спорит с полосой",
+      "evidence": [
+        "SRC-02"
+      ],
+      "directions": [
+        "RPLUS-038→RPLUS-132"
+      ]
+    },
+    {
+      "a": "RPLUS-039",
+      "b": "RPLUS-046",
+      "type": "complementary",
+      "reason": "влажное прилипание — частный случай",
+      "evidence": [
+        "SRC-08",
+        "SRC-17",
+        "SRC-18",
+        "SRC-20"
+      ],
+      "directions": [
+        "RPLUS-046→RPLUS-039"
+      ]
+    },
+    {
+      "a": "RPLUS-039",
+      "b": "RPLUS-163",
+      "type": "complementary",
+      "reason": "влажность-прилипание физически родственно воде",
+      "evidence": [
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-163→RPLUS-039"
+      ]
+    },
+    {
+      "a": "RPLUS-039",
+      "b": "RPLUS-187",
+      "type": "complementary",
+      "reason": "дождь-компаунд — дома влажность",
+      "evidence": [
+        "SRC-04",
+        "SRC-13",
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-039→RPLUS-187",
+        "RPLUS-187→RPLUS-039"
+      ]
+    },
+    {
+      "a": "RPLUS-040",
+      "b": "RPLUS-088",
+      "type": "complementary",
+      "reason": "прозрачные панели на контровом — свечение форм",
+      "evidence": [
+        "SRC-12"
+      ],
+      "directions": [
+        "RPLUS-088→RPLUS-040"
+      ]
+    },
+    {
+      "a": "RPLUS-040",
+      "b": "RPLUS-100",
+      "type": "complementary",
+      "reason": "rim-свет — родная пара контрового прозрача",
+      "evidence": [
+        "SRC-12"
+      ],
+      "directions": [
+        "RPLUS-040→RPLUS-100",
+        "RPLUS-100→RPLUS-040"
+      ]
+    },
+    {
+      "a": "RPLUS-041",
+      "b": "RPLUS-067",
+      "type": "complementary",
+      "reason": "приталенный крой на контрапосте — S-линия живьём",
+      "evidence": [
+        "SRC-05"
+      ],
+      "directions": [
+        "RPLUS-067→RPLUS-041"
+      ]
+    },
+    {
+      "a": "RPLUS-041",
+      "b": "RPLUS-184",
+      "type": "complementary",
+      "reason": "посадка — основа контура",
+      "evidence": [
+        "SRC-12",
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-184→RPLUS-041"
+      ]
+    },
+    {
+      "a": "RPLUS-042",
+      "b": "RPLUS-049",
+      "type": "redundant",
+      "reason": "пояс и косой крой спорят за линию талии",
+      "evidence": [
+        "SRC-08"
+      ],
+      "directions": [
+        "RPLUS-049→RPLUS-042"
+      ]
+    },
+    {
+      "a": "RPLUS-042",
+      "b": "RPLUS-051",
+      "type": "context-dependent",
+      "reason": "пояс и пеплум на одной талии — спор",
+      "evidence": [
+        "SRC-02"
+      ],
+      "directions": [
+        "RPLUS-051→RPLUS-042"
+      ]
+    },
+    {
+      "a": "RPLUS-042",
+      "b": "RPLUS-053",
+      "type": "high-risk",
+      "reason": "окно на талии рвёт линию стягивания",
+      "evidence": [
+        "SRC-02"
+      ],
+      "directions": [
+        "RPLUS-042→RPLUS-053",
+        "RPLUS-053→RPLUS-042"
+      ]
+    },
+    {
+      "a": "RPLUS-042",
+      "b": "RPLUS-055",
+      "type": "conflicting",
+      "reason": "пояс перерезает непрерывность",
+      "evidence": [
+        "SRC-02"
+      ],
+      "directions": [
+        "RPLUS-055→RPLUS-042"
+      ]
+    },
+    {
+      "a": "RPLUS-043",
+      "b": "RPLUS-057",
+      "type": "complementary",
+      "reason": "высокая линия ноги + мини — классика купальника",
+      "evidence": [
+        "SRC-02"
+      ],
+      "directions": [
+        "RPLUS-057→RPLUS-043"
+      ]
+    },
+    {
+      "a": "RPLUS-043",
+      "b": "RPLUS-083",
+      "type": "complementary",
+      "reason": "высокая линия ноги в нижнем ракурсе — доминанта",
+      "evidence": [
+        "SRC-11",
+        "SRC-10"
+      ],
+      "directions": [
+        "RPLUS-083→RPLUS-043"
+      ]
+    },
+    {
+      "a": "RPLUS-043",
+      "b": "RPLUS-203",
+      "type": "complementary",
+      "reason": "высокая линия ноги открывает зону боковых завязок",
+      "evidence": [
+        "SRC-22",
+        "SRC-23"
+      ],
+      "directions": [
+        "RPLUS-203→RPLUS-043"
+      ]
+    },
+    {
+      "a": "RPLUS-043",
+      "b": "RPLUS-212",
+      "type": "context-dependent",
+      "reason": "высокая линия кроя помогает читаемости, но сама по себе её не даёт",
+      "evidence": [
+        "SRC-22",
+        "SRC-23"
+      ],
+      "directions": [
+        "RPLUS-212→RPLUS-043"
+      ]
+    },
+    {
+      "a": "RPLUS-044",
+      "b": "RPLUS-053",
+      "type": "compatible",
+      "reason": "окно-овал на талии — локальная версия полосы",
+      "evidence": [
+        "SRC-02"
+      ],
+      "directions": [
+        "RPLUS-044→RPLUS-053"
+      ]
+    },
+    {
+      "a": "RPLUS-044",
+      "b": "RPLUS-060",
+      "type": "redundant",
+      "reason": "полоса живота уже есть — пояс лишь дублирует",
+      "evidence": [
+        "SRC-02"
+      ],
+      "directions": [
+        "RPLUS-060→RPLUS-044"
+      ]
+    },
+    {
+      "a": "RPLUS-045",
+      "b": "RPLUS-046",
+      "type": "compatible",
+      "reason": "свободный силуэт + двойная линия — контраст",
+      "evidence": [
+        "SRC-02"
+      ],
+      "directions": [
+        "RPLUS-045→RPLUS-046"
+      ]
+    },
+    {
+      "a": "RPLUS-046",
+      "b": "RPLUS-058",
+      "type": "context-dependent",
+      "reason": "макси с прилипанием — другое решение",
+      "evidence": [
+        "SRC-02"
+      ],
+      "directions": [
+        "RPLUS-058→RPLUS-046"
+      ]
+    },
+    {
+      "a": "RPLUS-046",
+      "b": "RPLUS-211",
+      "type": "complementary",
+      "reason": "селективное прилипание на свободном силуэте — родственная механика чтения формы",
+      "evidence": [
+        "SRC-22",
+        "SRC-23"
+      ],
+      "directions": [
+        "RPLUS-211→RPLUS-046"
+      ]
+    },
+    {
+      "a": "RPLUS-047",
+      "b": "RPLUS-188",
+      "type": "complementary",
+      "reason": "утро-после компаунд: рубашка+сонное лицо — сигнатура",
+      "evidence": [
+        "SRC-13",
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-047→RPLUS-188",
+        "RPLUS-188→RPLUS-047"
+      ]
+    },
+    {
+      "a": "RPLUS-049",
+      "b": "RPLUS-071",
+      "type": "complementary",
+      "reason": "косой крой на наклоне — диагонали усиливаются",
+      "evidence": [
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-071→RPLUS-049"
+      ]
+    },
+    {
+      "a": "RPLUS-050",
+      "b": "RPLUS-070",
+      "type": "complementary",
+      "reason": "формованный лиф на подаче — объём вперёд",
+      "evidence": [
+        "SRC-14",
+        "SRC-20"
+      ],
+      "directions": [
+        "RPLUS-070→RPLUS-050"
+      ]
+    },
+    {
+      "a": "RPLUS-054",
+      "b": "RPLUS-210",
+      "type": "context-dependent",
+      "reason": "решение «чулки против голых ног» меняет саму зону",
+      "evidence": [
+        "SRC-22",
+        "SRC-23"
+      ],
+      "directions": [
+        "RPLUS-210→RPLUS-054"
+      ]
+    },
+    {
+      "a": "RPLUS-060",
+      "b": "RPLUS-068",
+      "type": "complementary",
+      "reason": "пояс на бёдрах подчёркивает излом",
+      "evidence": [
+        "SRC-14",
+        "SRC-20"
+      ],
+      "directions": [
+        "RPLUS-068→RPLUS-060"
+      ]
+    },
+    {
+      "a": "RPLUS-060",
+      "b": "RPLUS-125",
+      "type": "high-risk",
+      "reason": "пояс и цепь на одной горизонтали — спор",
+      "evidence": [
+        "SRC-02"
+      ],
+      "directions": [
+        "RPLUS-125→RPLUS-060"
+      ]
+    },
+    {
+      "a": "RPLUS-060",
+      "b": "RPLUS-133",
+      "type": "high-risk",
+      "reason": "посадка пояса и линия таза — конфликт горизонталей",
+      "evidence": [
+        "SRC-02"
+      ],
+      "directions": [
+        "RPLUS-133→RPLUS-060"
+      ]
+    },
+    {
+      "a": "RPLUS-060",
+      "b": "RPLUS-202",
+      "type": "complementary",
+      "reason": "линия посадки пояса подчёркивает акцент стыка",
+      "evidence": [
+        "SRC-22",
+        "SRC-23"
+      ],
+      "directions": [
+        "RPLUS-202→RPLUS-060"
+      ]
+    },
+    {
+      "a": "RPLUS-061",
+      "b": "RPLUS-062",
+      "type": "complementary",
+      "reason": "prone + arch = задняя подача P29 (подтверждено)",
+      "evidence": [
+        "SRC-19",
+        "SRC-14"
+      ],
+      "directions": [
+        "RPLUS-062→RPLUS-061"
+      ]
+    },
+    {
+      "a": "RPLUS-061",
+      "b": "RPLUS-063",
+      "type": "complementary",
+      "reason": "прогиб в all-fours — усиление той же кривой (P29 T5-49)",
+      "evidence": [
+        "SRC-19",
+        "SRC-14"
+      ],
+      "directions": [
+        "RPLUS-061→RPLUS-063"
+      ]
+    },
+    {
+      "a": "RPLUS-061",
+      "b": "RPLUS-074",
+      "type": "compatible",
+      "reason": "родственная семья раскрытия бедра",
+      "evidence": [
+        "SRC-14"
+      ],
+      "directions": [
+        "RPLUS-074→RPLUS-061"
+      ]
+    },
+    {
+      "a": "RPLUS-061",
+      "b": "RPLUS-075",
+      "type": "complementary",
+      "reason": "опора + прогиб — барная классика",
+      "evidence": [
+        "SRC-19",
+        "SRC-14"
+      ],
+      "directions": [
+        "RPLUS-075→RPLUS-061"
+      ]
+    },
+    {
+      "a": "RPLUS-062",
+      "b": "RPLUS-091",
+      "type": "complementary",
+      "reason": "камера на высоте поверхности даёт интимность",
+      "evidence": [
+        "SRC-19",
+        "SRC-14",
+        "SRC-10"
+      ],
+      "directions": [
+        "RPLUS-062→RPLUS-091",
+        "RPLUS-091→RPLUS-062"
+      ]
+    },
+    {
+      "a": "RPLUS-062",
+      "b": "RPLUS-216",
+      "type": "complementary",
+      "reason": "лежачая подача — родительская позовая механика",
+      "evidence": [
+        "SRC-22",
+        "SRC-23"
+      ],
+      "directions": [
+        "RPLUS-216→RPLUS-062"
+      ]
+    },
+    {
+      "a": "RPLUS-064",
+      "b": "RPLUS-084",
+      "type": "high-risk",
+      "reason": "верхний ракурс + колени = сокрытие зон",
+      "evidence": [
+        "SRC-14",
+        "SRC-19",
+        "SRC-11",
+        "SRC-10"
+      ],
+      "directions": [
+        "RPLUS-064→RPLUS-084",
+        "RPLUS-084→RPLUS-064"
+      ]
+    },
+    {
+      "a": "RPLUS-064",
+      "b": "RPLUS-143",
+      "type": "compatible",
+      "reason": "уровень колен удобен для взаимодействия",
+      "evidence": [
+        "SRC-14",
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-064→RPLUS-143"
+      ]
+    },
+    {
+      "a": "RPLUS-065",
+      "b": "RPLUS-081",
+      "type": "complementary",
+      "reason": "наклон + близкая рамка — двойное приближение",
+      "evidence": [
+        "SRC-14",
+        "SRC-19",
+        "SRC-10"
+      ],
+      "directions": [
+        "RPLUS-065→RPLUS-081",
+        "RPLUS-081→RPLUS-065"
+      ]
+    },
+    {
+      "a": "RPLUS-065",
+      "b": "RPLUS-101",
+      "type": "complementary",
+      "reason": "наклон к камере + прямой взгляд — эталон P26 T5-49",
+      "evidence": [
+        "SRC-14",
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-065→RPLUS-101"
+      ]
+    },
+    {
+      "a": "RPLUS-066",
+      "b": "RPLUS-083",
+      "type": "context-dependent",
+      "reason": "нижний ракурс против бокового лежания",
+      "evidence": [
+        "SRC-14",
+        "SRC-13",
+        "SRC-11",
+        "SRC-10"
+      ],
+      "directions": [
+        "RPLUS-066→RPLUS-083",
+        "RPLUS-083→RPLUS-066"
+      ]
+    },
+    {
+      "a": "RPLUS-066",
+      "b": "RPLUS-093",
+      "type": "complementary",
+      "reason": "боковое лежание ложится в диагональ кадра",
+      "evidence": [
+        "SRC-10"
+      ],
+      "directions": [
+        "RPLUS-093→RPLUS-066"
+      ]
+    },
+    {
+      "a": "RPLUS-066",
+      "b": "RPLUS-110",
+      "type": "compatible",
+      "reason": "лежание на боку + закрытые глаза — отдых",
+      "evidence": [
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-110→RPLUS-066"
+      ]
+    },
+    {
+      "a": "RPLUS-066",
+      "b": "RPLUS-192",
+      "type": "complementary",
+      "reason": "будуарная сцена — дом бокового лежания",
+      "evidence": [
+        "SRC-14",
+        "SRC-13",
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-066→RPLUS-192",
+        "RPLUS-192→RPLUS-066"
+      ]
+    },
+    {
+      "a": "RPLUS-067",
+      "b": "RPLUS-068",
+      "type": "compatible",
+      "reason": "контрапост включает излом таза — родственная семья",
+      "evidence": [
+        "SRC-14",
+        "SRC-20"
+      ],
+      "directions": [
+        "RPLUS-068→RPLUS-067"
+      ]
+    },
+    {
+      "a": "RPLUS-067",
+      "b": "RPLUS-127",
+      "type": "complementary",
+      "reason": "контрапост растягивает шею — чокер в кадре",
+      "evidence": [
+        "SRC-02"
+      ],
+      "directions": [
+        "RPLUS-127→RPLUS-067"
+      ]
+    },
+    {
+      "a": "RPLUS-069",
+      "b": "RPLUS-078",
+      "type": "complementary",
+      "reason": "руки за головой на спине — полная открытость",
+      "evidence": [
+        "SRC-14",
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-078→RPLUS-069"
+      ]
+    },
+    {
+      "a": "RPLUS-069",
+      "b": "RPLUS-181",
+      "type": "complementary",
+      "reason": "вытяжение рук — вторая половина",
+      "evidence": [
+        "SRC-19",
+        "SRC-20"
+      ],
+      "directions": [
+        "RPLUS-181→RPLUS-069"
+      ]
+    },
+    {
+      "a": "RPLUS-069",
+      "b": "RPLUS-189",
+      "type": "complementary",
+      "reason": "танец-компаунд — руки вверх как жест движения",
+      "evidence": [
+        "SRC-19",
+        "SRC-13",
+        "SRC-14"
+      ],
+      "directions": [
+        "RPLUS-069→RPLUS-189",
+        "RPLUS-189→RPLUS-069"
+      ]
+    },
+    {
+      "a": "RPLUS-070",
+      "b": "RPLUS-106",
+      "type": "complementary",
+      "reason": "уверенная стойка + уверенное лицо — парный сигнал",
+      "evidence": [
+        "SRC-14",
+        "SRC-20",
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-070→RPLUS-106",
+        "RPLUS-106→RPLUS-070"
+      ]
+    },
+    {
+      "a": "RPLUS-072",
+      "b": "RPLUS-082",
+      "type": "complementary",
+      "reason": "ковбой-кадр + крест ног — устойчивая пара",
+      "evidence": [
+        "SRC-14",
+        "SRC-10",
+        "SRC-11",
+        "SRC-16"
+      ],
+      "directions": [
+        "RPLUS-072→RPLUS-082",
+        "RPLUS-082→RPLUS-072"
+      ]
+    },
+    {
+      "a": "RPLUS-072",
+      "b": "RPLUS-214",
+      "type": "context-dependent",
+      "reason": "крест-накрест посадка — противоположная геометрия того же предмета",
+      "evidence": [
+        "SRC-22",
+        "SRC-23"
+      ],
+      "directions": [
+        "RPLUS-214→RPLUS-072"
+      ]
+    },
+    {
+      "a": "RPLUS-073",
+      "b": "RPLUS-084",
+      "type": "context-dependent",
+      "reason": "верхний ракурс на приседе — выборочная видимость зон",
+      "evidence": [
+        "SRC-20"
+      ],
+      "directions": [
+        "RPLUS-073→RPLUS-084"
+      ]
+    },
+    {
+      "a": "RPLUS-075",
+      "b": "RPLUS-081",
+      "type": "complementary",
+      "reason": "наклон на опору + близкая рамка",
+      "evidence": [
+        "SRC-19",
+        "SRC-14"
+      ],
+      "directions": [
+        "RPLUS-075→RPLUS-081"
+      ]
+    },
+    {
+      "a": "RPLUS-075",
+      "b": "RPLUS-217",
+      "type": "complementary",
+      "reason": "опора на край — родительская механика контакта со средой",
+      "evidence": [
+        "SRC-22",
+        "SRC-23"
+      ],
+      "directions": [
+        "RPLUS-217→RPLUS-075"
+      ]
+    },
+    {
+      "a": "RPLUS-076",
+      "b": "RPLUS-103",
+      "type": "redundant",
+      "reason": "взгляд через плечо и скручивающаяся поза — один фокус поворота",
+      "evidence": [
+        "SRC-19",
+        "SRC-14"
+      ],
+      "directions": [
+        "RPLUS-076→RPLUS-103",
+        "RPLUS-103→RPLUS-076"
+      ]
+    },
+    {
+      "a": "RPLUS-077",
+      "b": "RPLUS-102",
+      "type": "complementary",
+      "reason": "стеснительная поза + робкий взгляд — парный сигнал",
+      "evidence": [
+        "SRC-14",
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-077→RPLUS-102",
+        "RPLUS-102→RPLUS-077"
+      ]
+    },
+    {
+      "a": "RPLUS-077",
+      "b": "RPLUS-188",
+      "type": "compatible",
+      "reason": "утренняя сцена дружит с компактной посадкой",
+      "evidence": [
+        "SRC-14"
+      ],
+      "directions": [
+        "RPLUS-077→RPLUS-188"
+      ]
+    },
+    {
+      "a": "RPLUS-077",
+      "b": "RPLUS-229",
+      "type": "complementary",
+      "reason": "сидя с коленями к груди — родительская механика объятия",
+      "evidence": [
+        "SRC-22",
+        "SRC-23"
+      ],
+      "directions": [
+        "RPLUS-229→RPLUS-077"
+      ]
+    },
+    {
+      "a": "RPLUS-078",
+      "b": "RPLUS-084",
+      "type": "complementary",
+      "reason": "верхний ракурс на лежащей — фронт целиком",
+      "evidence": [
+        "SRC-14",
+        "SRC-19",
+        "SRC-11",
+        "SRC-10"
+      ],
+      "directions": [
+        "RPLUS-078→RPLUS-084",
+        "RPLUS-084→RPLUS-078"
+      ]
+    },
+    {
+      "a": "RPLUS-079",
+      "b": "RPLUS-101",
+      "type": "complementary",
+      "reason": "прямой взгляд завершает осознанную подачу",
+      "evidence": [
+        "SRC-14",
+        "SRC-20"
+      ],
+      "directions": [
+        "RPLUS-079→RPLUS-101"
+      ]
+    },
+    {
+      "a": "RPLUS-079",
+      "b": "RPLUS-118",
+      "type": "context-dependent",
+      "reason": "полный позинг и порог-осознание — режимы одной оси",
+      "evidence": [
+        "SRC-14",
+        "SRC-13"
+      ],
+      "directions": [
+        "RPLUS-118→RPLUS-079"
+      ]
+    },
+    {
+      "a": "RPLUS-079",
+      "b": "RPLUS-200",
+      "type": "complementary",
+      "reason": "осознанное позирование — ядро селфи",
+      "evidence": [
+        "SRC-15",
+        "SRC-16",
+        "SRC-19",
+        "SRC-13"
+      ],
+      "directions": [
+        "RPLUS-200→RPLUS-079"
+      ]
+    },
+    {
+      "a": "RPLUS-080",
+      "b": "RPLUS-123",
+      "type": "complementary",
+      "reason": "инструмент в руках подтверждает задачу",
+      "evidence": [
+        "SRC-19",
+        "SRC-20"
+      ],
+      "directions": [
+        "RPLUS-080→RPLUS-123",
+        "RPLUS-123→RPLUS-080"
+      ]
+    },
+    {
+      "a": "RPLUS-080",
+      "b": "RPLUS-140",
+      "type": "complementary",
+      "reason": "рабочая поза держит предмет-инструмент",
+      "evidence": [
+        "SRC-20",
+        "SRC-02"
+      ],
+      "directions": [
+        "RPLUS-140→RPLUS-080"
+      ]
+    },
+    {
+      "a": "RPLUS-080",
+      "b": "RPLUS-185",
+      "type": "complementary",
+      "reason": "рабочая поза — половина пары",
+      "evidence": [
+        "SRC-19",
+        "SRC-20"
+      ],
+      "directions": [
+        "RPLUS-185→RPLUS-080"
+      ]
+    },
+    {
+      "a": "RPLUS-080",
+      "b": "RPLUS-193",
+      "type": "complementary",
+      "reason": "рабочий день-компаунд — дом рабочей позы",
+      "evidence": [
+        "SRC-19",
+        "SRC-20"
+      ],
+      "directions": [
+        "RPLUS-080→RPLUS-193",
+        "RPLUS-193→RPLUS-080"
+      ]
+    },
+    {
+      "a": "RPLUS-080",
+      "b": "RPLUS-213",
+      "type": "complementary",
+      "reason": "рабочая поза открытой стойки — средовой каркас процесса",
+      "evidence": [
+        "SRC-22",
+        "SRC-23"
+      ],
+      "directions": [
+        "RPLUS-213→RPLUS-080"
+      ]
+    },
+    {
+      "a": "RPLUS-081",
+      "b": "RPLUS-101",
+      "type": "complementary",
+      "reason": "близкая рамка + прямой взгляд — максимум контакта",
+      "evidence": [
+        "SRC-19",
+        "SRC-10",
+        "SRC-15",
+        "SRC-16",
+        "SRC-20"
+      ],
+      "directions": [
+        "RPLUS-081→RPLUS-101",
+        "RPLUS-101→RPLUS-081"
+      ]
+    },
+    {
+      "a": "RPLUS-081",
+      "b": "RPLUS-157",
+      "type": "complementary",
+      "reason": "крупная рамка на руках — родной формат почти-касания",
+      "evidence": [
+        "SRC-13",
+        "SRC-10"
+      ],
+      "directions": [
+        "RPLUS-157→RPLUS-081"
+      ]
+    },
+    {
+      "a": "RPLUS-081",
+      "b": "RPLUS-182",
+      "type": "complementary",
+      "reason": "крупная рамка — вторая основа",
+      "evidence": [
+        "SRC-19",
+        "SRC-20"
+      ],
+      "directions": [
+        "RPLUS-182→RPLUS-081"
+      ]
+    },
+    {
+      "a": "RPLUS-081",
+      "b": "RPLUS-221",
+      "type": "complementary",
+      "reason": "интимная близость кадра — родительская механика крупности",
+      "evidence": [
+        "SRC-22",
+        "SRC-23"
+      ],
+      "directions": [
+        "RPLUS-221→RPLUS-081"
+      ]
+    },
+    {
+      "a": "RPLUS-082",
+      "b": "RPLUS-083",
+      "type": "context-dependent",
+      "reason": "нижний угол на ковбой-высоте — выбор приоритета",
+      "evidence": [
+        "SRC-10",
+        "SRC-11",
+        "SRC-16"
+      ],
+      "directions": [
+        "RPLUS-082→RPLUS-083"
+      ]
+    },
+    {
+      "a": "RPLUS-083",
+      "b": "RPLUS-111",
+      "type": "complementary",
+      "reason": "нижний ракурс поддерживает возвышение",
+      "evidence": [
+        "SRC-19",
+        "SRC-14"
+      ],
+      "directions": [
+        "RPLUS-111→RPLUS-083"
+      ]
+    },
+    {
+      "a": "RPLUS-083",
+      "b": "RPLUS-197",
+      "type": "complementary",
+      "reason": "нижний ракурс — родитель механики",
+      "evidence": [
+        "SRC-19",
+        "SRC-13"
+      ],
+      "directions": [
+        "RPLUS-197→RPLUS-083"
+      ]
+    },
+    {
+      "a": "RPLUS-083",
+      "b": "RPLUS-219",
+      "type": "complementary",
+      "reason": "нижний ракурс — родительская механика оси",
+      "evidence": [
+        "SRC-22",
+        "SRC-23"
+      ],
+      "directions": [
+        "RPLUS-219→RPLUS-083"
+      ]
+    },
+    {
+      "a": "RPLUS-084",
+      "b": "RPLUS-091",
+      "type": "conflicting",
+      "reason": "верхний ракурс убивает плоскостность",
+      "evidence": [
+        "SRC-10",
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-091→RPLUS-084"
+      ]
+    },
+    {
+      "a": "RPLUS-085",
+      "b": "RPLUS-093",
+      "type": "high-risk",
+      "reason": "крен + диагональ позы — двойная динамика, шанс хаоса",
+      "evidence": [
+        "SRC-10"
+      ],
+      "directions": [
+        "RPLUS-093→RPLUS-085"
+      ]
+    },
+    {
+      "a": "RPLUS-085",
+      "b": "RPLUS-094",
+      "type": "conflicting",
+      "reason": "симметрия и крен — противоположные композиции",
+      "evidence": [
+        "SRC-11",
+        "SRC-10"
+      ],
+      "directions": [
+        "RPLUS-085→RPLUS-094",
+        "RPLUS-094→RPLUS-085"
+      ]
+    },
+    {
+      "a": "RPLUS-085",
+      "b": "RPLUS-180",
+      "type": "complementary",
+      "reason": "крен + невозможные углы — эсеровский хоррор P02 T5-49",
+      "evidence": [
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-180→RPLUS-085"
+      ]
+    },
+    {
+      "a": "RPLUS-086",
+      "b": "RPLUS-087",
+      "type": "context-dependent",
+      "reason": "отражение и занавес — выбор оптической игры",
+      "evidence": [
+        "SRC-10",
+        "SRC-21"
+      ],
+      "directions": [
+        "RPLUS-086→RPLUS-087"
+      ]
+    },
+    {
+      "a": "RPLUS-086",
+      "b": "RPLUS-090",
+      "type": "context-dependent",
+      "reason": "занавес и проём — выбор слоя глубины",
+      "evidence": [
+        "SRC-10"
+      ],
+      "directions": [
+        "RPLUS-090→RPLUS-086"
+      ]
+    },
+    {
+      "a": "RPLUS-086",
+      "b": "RPLUS-096",
+      "type": "high-risk",
+      "reason": "занавес + плечо — двойная передняя рамка",
+      "evidence": [
+        "SRC-10"
+      ],
+      "directions": [
+        "RPLUS-096→RPLUS-086"
+      ]
+    },
+    {
+      "a": "RPLUS-086",
+      "b": "RPLUS-099",
+      "type": "high-risk",
+      "reason": "занавес и боке — два передних плана",
+      "evidence": [
+        "SRC-10"
+      ],
+      "directions": [
+        "RPLUS-099→RPLUS-086"
+      ]
+    },
+    {
+      "a": "RPLUS-086",
+      "b": "RPLUS-218",
+      "type": "context-dependent",
+      "reason": "окклюзия переднего плана — cousin-механика прикрытия объектом",
+      "evidence": [
+        "SRC-22",
+        "SRC-23",
+        "SRC-24"
+      ],
+      "directions": [
+        "RPLUS-218→RPLUS-086"
+      ]
+    },
+    {
+      "a": "RPLUS-087",
+      "b": "RPLUS-098",
+      "type": "context-dependent",
+      "reason": "двойной вид и зеркало — не смешивать оптики",
+      "evidence": [
+        "SRC-19",
+        "SRC-12",
+        "SRC-13"
+      ],
+      "directions": [
+        "RPLUS-087→RPLUS-098",
+        "RPLUS-098→RPLUS-087"
+      ]
+    },
+    {
+      "a": "RPLUS-087",
+      "b": "RPLUS-196",
+      "type": "complementary",
+      "reason": "зеркальный компаунд — обобщение отражения",
+      "evidence": [
+        "SRC-19",
+        "SRC-12"
+      ],
+      "directions": [
+        "RPLUS-087→RPLUS-196"
+      ]
+    },
+    {
+      "a": "RPLUS-088",
+      "b": "RPLUS-097",
+      "type": "complementary",
+      "reason": "профиль + контровой свет = световой контур",
+      "evidence": [
+        "SRC-10",
+        "SRC-11"
+      ],
+      "directions": [
+        "RPLUS-097→RPLUS-088"
+      ]
+    },
+    {
+      "a": "RPLUS-088",
+      "b": "RPLUS-100",
+      "type": "context-dependent",
+      "reason": "полный силуэт и контур-отделение — режимы одного света",
+      "evidence": [
+        "SRC-12"
+      ],
+      "directions": [
+        "RPLUS-100→RPLUS-088"
+      ]
+    },
+    {
+      "a": "RPLUS-088",
+      "b": "RPLUS-104",
+      "type": "high-risk",
+      "reason": "тонированное лицо против контрового света — потеря выражения",
+      "evidence": [
+        "SRC-12"
+      ],
+      "directions": [
+        "RPLUS-088→RPLUS-104"
+      ]
+    },
+    {
+      "a": "RPLUS-089",
+      "b": "RPLUS-094",
+      "type": "context-dependent",
+      "reason": "центровка и обрез — противоположные композиции",
+      "evidence": [
+        "SRC-10"
+      ],
+      "directions": [
+        "RPLUS-089→RPLUS-094"
+      ]
+    },
+    {
+      "a": "RPLUS-090",
+      "b": "RPLUS-198",
+      "type": "complementary",
+      "reason": "порог-компаунд — дом рамки проёма",
+      "evidence": [
+        "SRC-10",
+        "SRC-19",
+        "SRC-13"
+      ],
+      "directions": [
+        "RPLUS-090→RPLUS-198",
+        "RPLUS-198→RPLUS-090"
+      ]
+    },
+    {
+      "a": "RPLUS-090",
+      "b": "RPLUS-222",
+      "type": "complementary",
+      "reason": "обрамление проёмом — родительская механика рамки",
+      "evidence": [
+        "SRC-22",
+        "SRC-23"
+      ],
+      "directions": [
+        "RPLUS-222→RPLUS-090"
+      ]
+    },
+    {
+      "a": "RPLUS-091",
+      "b": "RPLUS-212",
+      "type": "complementary",
+      "reason": "плоскость камеры на уровне зоны — условие читаемости",
+      "evidence": [
+        "SRC-22",
+        "SRC-23"
+      ],
+      "directions": [
+        "RPLUS-212→RPLUS-091"
+      ]
+    },
+    {
+      "a": "RPLUS-092",
+      "b": "RPLUS-164",
+      "type": "high-risk",
+      "reason": "широкая пустота + тень-одежда = потеря силуэта",
+      "evidence": [
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-164→RPLUS-092"
+      ]
+    },
+    {
+      "a": "RPLUS-092",
+      "b": "RPLUS-180",
+      "type": "complementary",
+      "reason": "невозможная геометрия + пустота — космический масштаб",
+      "evidence": [
+        "SRC-10",
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-092→RPLUS-180",
+        "RPLUS-180→RPLUS-092"
+      ]
+    },
+    {
+      "a": "RPLUS-094",
+      "b": "RPLUS-168",
+      "type": "complementary",
+      "reason": "нимб-орб — родная симметрия над центром",
+      "evidence": [
+        "SRC-10",
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-094→RPLUS-168",
+        "RPLUS-168→RPLUS-094"
+      ]
+    },
+    {
+      "a": "RPLUS-095",
+      "b": "RPLUS-115",
+      "type": "complementary",
+      "reason": "взгляд в пустой сектор — направление тяги",
+      "evidence": [
+        "SRC-10",
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-095→RPLUS-115",
+        "RPLUS-115→RPLUS-095"
+      ]
+    },
+    {
+      "a": "RPLUS-096",
+      "b": "RPLUS-119",
+      "type": "complementary",
+      "reason": "POV через плечо слушателя — вид шёпота",
+      "evidence": [
+        "SRC-19",
+        "SRC-13"
+      ],
+      "directions": [
+        "RPLUS-119→RPLUS-096"
+      ]
+    },
+    {
+      "a": "RPLUS-096",
+      "b": "RPLUS-148",
+      "type": "complementary",
+      "reason": "второй персонаж в поле за плечом — диалог POV",
+      "evidence": [
+        "SRC-10"
+      ],
+      "directions": [
+        "RPLUS-096→RPLUS-148"
+      ]
+    },
+    {
+      "a": "RPLUS-097",
+      "b": "RPLUS-127",
+      "type": "complementary",
+      "reason": "профиль подчёркивает линию шеи с чокером",
+      "evidence": [
+        "SRC-02"
+      ],
+      "directions": [
+        "RPLUS-127→RPLUS-097"
+      ]
+    },
+    {
+      "a": "RPLUS-098",
+      "b": "RPLUS-147",
+      "type": "high-risk",
+      "reason": "зеркало + зеркальная пара — оптический перегруз",
+      "evidence": [
+        "SRC-14",
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-147→RPLUS-098"
+      ]
+    },
+    {
+      "a": "RPLUS-098",
+      "b": "RPLUS-179",
+      "type": "high-risk",
+      "reason": "зеркало + двойник — переизбыток дублей",
+      "evidence": [
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-179→RPLUS-098"
+      ]
+    },
+    {
+      "a": "RPLUS-098",
+      "b": "RPLUS-196",
+      "type": "redundant",
+      "reason": "зеркальный компаунд — обобщение; прямое совмещение избыточно",
+      "evidence": [
+        "SRC-19",
+        "SRC-13"
+      ],
+      "directions": [
+        "RPLUS-098→RPLUS-196",
+        "RPLUS-196→RPLUS-098"
+      ]
+    },
+    {
+      "a": "RPLUS-098",
+      "b": "RPLUS-199",
+      "type": "complementary",
+      "reason": "дубль-вид — зеркальная основа",
+      "evidence": [
+        "SRC-19",
+        "SRC-13"
+      ],
+      "directions": [
+        "RPLUS-199→RPLUS-098"
+      ]
+    },
+    {
+      "a": "RPLUS-100",
+      "b": "RPLUS-164",
+      "type": "complementary",
+      "reason": "rim-свет даёт тени-одежде контур",
+      "evidence": [
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-164→RPLUS-100"
+      ]
+    },
+    {
+      "a": "RPLUS-100",
+      "b": "RPLUS-176",
+      "type": "complementary",
+      "reason": "rim-свет кромки портала — свет порога",
+      "evidence": [
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-176→RPLUS-100"
+      ]
+    },
+    {
+      "a": "RPLUS-100",
+      "b": "RPLUS-184",
+      "type": "complementary",
+      "reason": "rim-свет — вторая основа",
+      "evidence": [
+        "SRC-12",
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-184→RPLUS-100"
+      ]
+    },
+    {
+      "a": "RPLUS-100",
+      "b": "RPLUS-220",
+      "type": "complementary",
+      "reason": "контровой контур — соседний инструмент выделения зоны",
+      "evidence": [
+        "SRC-22",
+        "SRC-23"
+      ],
+      "directions": [
+        "RPLUS-220→RPLUS-100"
+      ]
+    },
+    {
+      "a": "RPLUS-101",
+      "b": "RPLUS-148",
+      "type": "complementary",
+      "reason": "прямой взгляд одной — половина схемы",
+      "evidence": [
+        "SRC-19",
+        "SRC-13"
+      ],
+      "directions": [
+        "RPLUS-148→RPLUS-101"
+      ]
+    },
+    {
+      "a": "RPLUS-101",
+      "b": "RPLUS-183",
+      "type": "complementary",
+      "reason": "взгляд — половина эталона P26",
+      "evidence": [
+        "SRC-15",
+        "SRC-20",
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-183→RPLUS-101"
+      ]
+    },
+    {
+      "a": "RPLUS-101",
+      "b": "RPLUS-218",
+      "type": "complementary",
+      "reason": "прямой взгляд в камеру — поддержка намерения при ручном прикрытии",
+      "evidence": [
+        "SRC-22",
+        "SRC-23",
+        "SRC-24"
+      ],
+      "directions": [
+        "RPLUS-218→RPLUS-101"
+      ]
+    },
+    {
+      "a": "RPLUS-102",
+      "b": "RPLUS-105",
+      "type": "context-dependent",
+      "reason": "румянец-смущение здесь и отдельная запись — один фокус дважды",
+      "evidence": [
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-102→RPLUS-105",
+        "RPLUS-105→RPLUS-102"
+      ]
+    },
+    {
+      "a": "RPLUS-102",
+      "b": "RPLUS-114",
+      "type": "compatible",
+      "reason": "отведённый взгляд + касание — стеснительная двойка",
+      "evidence": [
+        "SRC-13"
+      ],
+      "directions": [
+        "RPLUS-114→RPLUS-102"
+      ]
+    },
+    {
+      "a": "RPLUS-104",
+      "b": "RPLUS-112",
+      "type": "complementary",
+      "reason": "сонное пробуждение — та же семья веко-слова",
+      "evidence": [
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-104→RPLUS-112"
+      ]
+    },
+    {
+      "a": "RPLUS-104",
+      "b": "RPLUS-120",
+      "type": "context-dependent",
+      "reason": "сонный прищур и призыв — соседние режимы век",
+      "evidence": [
+        "SRC-14",
+        "SRC-20"
+      ],
+      "directions": [
+        "RPLUS-120→RPLUS-104"
+      ]
+    },
+    {
+      "a": "RPLUS-104",
+      "b": "RPLUS-188",
+      "type": "complementary",
+      "reason": "утро-после: рубашка + полувеки — сигнатура",
+      "evidence": [
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-104→RPLUS-188"
+      ]
+    },
+    {
+      "a": "RPLUS-104",
+      "b": "RPLUS-195",
+      "type": "complementary",
+      "reason": "полуприкрытые веки — мимика пара",
+      "evidence": [
+        "SRC-13",
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-195→RPLUS-104"
+      ]
+    },
+    {
+      "a": "RPLUS-104",
+      "b": "RPLUS-223",
+      "type": "complementary",
+      "reason": "полуприкрытый сонный взгляд — материальная база heated-подачи",
+      "evidence": [
+        "SRC-22",
+        "SRC-23"
+      ],
+      "directions": [
+        "RPLUS-223→RPLUS-104"
+      ]
+    },
+    {
+      "a": "RPLUS-104",
+      "b": "RPLUS-224",
+      "type": "complementary",
+      "reason": "полуприкрытые глаза + приоткрытые губы — классическая пара намерения",
+      "evidence": [
+        "SRC-22",
+        "SRC-23"
+      ],
+      "directions": [
+        "RPLUS-224→RPLUS-104"
+      ]
+    },
+    {
+      "a": "RPLUS-106",
+      "b": "RPLUS-111",
+      "type": "redundant",
+      "reason": "уверенный смирк и подбородок — один доминантный пакет",
+      "evidence": [
+        "SRC-19",
+        "SRC-14"
+      ],
+      "directions": [
+        "RPLUS-111→RPLUS-106"
+      ]
+    },
+    {
+      "a": "RPLUS-106",
+      "b": "RPLUS-120",
+      "type": "context-dependent",
+      "reason": "смирк и прищур-призыв — соседние уверенные сигналы",
+      "evidence": [
+        "SRC-19",
+        "SRC-14"
+      ],
+      "directions": [
+        "RPLUS-106→RPLUS-120"
+      ]
+    },
+    {
+      "a": "RPLUS-107",
+      "b": "RPLUS-116",
+      "type": "compatible",
+      "reason": "искренний смех и дразнящая игра — соседние регистры",
+      "evidence": [
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-107→RPLUS-116"
+      ]
+    },
+    {
+      "a": "RPLUS-108",
+      "b": "RPLUS-198",
+      "type": "complementary",
+      "reason": "порог-приход + удивление — дом сюжета для старла",
+      "evidence": [
+        "SRC-19",
+        "SRC-13"
+      ],
+      "directions": [
+        "RPLUS-108→RPLUS-198",
+        "RPLUS-198→RPLUS-108"
+      ]
+    },
+    {
+      "a": "RPLUS-109",
+      "b": "RPLUS-116",
+      "type": "context-dependent",
+      "reason": "смех и прикус — противоположные рты",
+      "evidence": [
+        "SRC-19",
+        "SRC-13"
+      ],
+      "directions": [
+        "RPLUS-109→RPLUS-116",
+        "RPLUS-116→RPLUS-109"
+      ]
+    },
+    {
+      "a": "RPLUS-109",
+      "b": "RPLUS-199",
+      "type": "complementary",
+      "reason": "примерка + прикус губы — естественная пара",
+      "evidence": [
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-109→RPLUS-199"
+      ]
+    },
+    {
+      "a": "RPLUS-110",
+      "b": "RPLUS-195",
+      "type": "complementary",
+      "reason": "пар-сцена: закрытые глаза + блаженство — сигнатура",
+      "evidence": [
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-110→RPLUS-195"
+      ]
+    },
+    {
+      "a": "RPLUS-112",
+      "b": "RPLUS-188",
+      "type": "complementary",
+      "reason": "утро-после компаунд — дом этого выражения",
+      "evidence": [
+        "SRC-19",
+        "SRC-13"
+      ],
+      "directions": [
+        "RPLUS-112→RPLUS-188",
+        "RPLUS-188→RPLUS-112"
+      ]
+    },
+    {
+      "a": "RPLUS-113",
+      "b": "RPLUS-190",
+      "type": "complementary",
+      "reason": "после-битвы компаунд — дом этого лица",
+      "evidence": [
+        "SRC-19",
+        "SRC-13"
+      ],
+      "directions": [
+        "RPLUS-113→RPLUS-190",
+        "RPLUS-190→RPLUS-113"
+      ]
+    },
+    {
+      "a": "RPLUS-113",
+      "b": "RPLUS-226",
+      "type": "complementary",
+      "reason": "после-усилие свечение — родственная физиология на лице",
+      "evidence": [
+        "SRC-22",
+        "SRC-23"
+      ],
+      "directions": [
+        "RPLUS-226→RPLUS-113"
+      ]
+    },
+    {
+      "a": "RPLUS-114",
+      "b": "RPLUS-199",
+      "type": "context-dependent",
+      "reason": "примерка и неловкость — общий микс",
+      "evidence": [
+        "SRC-13"
+      ],
+      "directions": [
+        "RPLUS-114→RPLUS-199"
+      ]
+    },
+    {
+      "a": "RPLUS-116",
+      "b": "RPLUS-155",
+      "type": "complementary",
+      "reason": "общее дело + смех — тёплая сцена",
+      "evidence": [
+        "SRC-19",
+        "SRC-13"
+      ],
+      "directions": [
+        "RPLUS-116→RPLUS-155"
+      ]
+    },
+    {
+      "a": "RPLUS-116",
+      "b": "RPLUS-225",
+      "type": "compatible",
+      "reason": "естественный смех — родственный регистр подлинности",
+      "evidence": [
+        "SRC-22",
+        "SRC-23"
+      ],
+      "directions": [
+        "RPLUS-225→RPLUS-116"
+      ]
+    },
+    {
+      "a": "RPLUS-117",
+      "b": "RPLUS-120",
+      "type": "complementary",
+      "reason": "прищур + оправа — двойное сужение взгляда",
+      "evidence": [
+        "SRC-19",
+        "SRC-14",
+        "SRC-20"
+      ],
+      "directions": [
+        "RPLUS-117→RPLUS-120",
+        "RPLUS-120→RPLUS-117"
+      ]
+    },
+    {
+      "a": "RPLUS-117",
+      "b": "RPLUS-128",
+      "type": "context-dependent",
+      "reason": "оправа поверх носа и очки на волосах — разные жесты одной вещи",
+      "evidence": [
+        "SRC-02"
+      ],
+      "directions": [
+        "RPLUS-128→RPLUS-117"
+      ]
+    },
+    {
+      "a": "RPLUS-118",
+      "b": "RPLUS-148",
+      "type": "context-dependent",
+      "reason": "разделённый и контрастный взгляды — соседние схемы",
+      "evidence": [
+        "SRC-19",
+        "SRC-13"
+      ],
+      "directions": [
+        "RPLUS-148→RPLUS-118"
+      ]
+    },
+    {
+      "a": "RPLUS-118",
+      "b": "RPLUS-200",
+      "type": "complementary",
+      "reason": "порог-осознания — второй регистр того же знания",
+      "evidence": [
+        "SRC-15",
+        "SRC-16",
+        "SRC-19",
+        "SRC-13"
+      ],
+      "directions": [
+        "RPLUS-200→RPLUS-118"
+      ]
+    },
+    {
+      "a": "RPLUS-118",
+      "b": "RPLUS-225",
+      "type": "complementary",
+      "reason": "контраст осознанного и неосознанного — пара для режиссуры взгляда",
+      "evidence": [
+        "SRC-22",
+        "SRC-23"
+      ],
+      "directions": [
+        "RPLUS-225→RPLUS-118"
+      ]
+    },
+    {
+      "a": "RPLUS-119",
+      "b": "RPLUS-152",
+      "type": "redundant",
+      "reason": "шёпот-стейджинг — та же механика на двоих",
+      "evidence": [
+        "SRC-19",
+        "SRC-13"
+      ],
+      "directions": [
+        "RPLUS-119→RPLUS-152",
+        "RPLUS-152→RPLUS-119"
+      ]
+    },
+    {
+      "a": "RPLUS-120",
+      "b": "RPLUS-131",
+      "type": "complementary",
+      "reason": "прищур + перчатки — вечерняя подача",
+      "evidence": [
+        "SRC-02"
+      ],
+      "directions": [
+        "RPLUS-131→RPLUS-120"
+      ]
+    },
+    {
+      "a": "RPLUS-120",
+      "b": "RPLUS-169",
+      "type": "complementary",
+      "reason": "хвосты + призыв-взгляд — кушетка P01 T5-49",
+      "evidence": [
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-169→RPLUS-120"
+      ]
+    },
+    {
+      "a": "RPLUS-120",
+      "b": "RPLUS-223",
+      "type": "redundant",
+      "reason": "призывный суженный взгляд — та же функция; выбрать одну подачу",
+      "evidence": [
+        "SRC-22",
+        "SRC-23"
+      ],
+      "directions": [
+        "RPLUS-223→RPLUS-120"
+      ]
+    },
+    {
+      "a": "RPLUS-121",
+      "b": "RPLUS-122",
+      "type": "complementary",
+      "reason": "чёрная кошка + шляпа — двойной маркер темы (вердикт T5-49: не банить, варьировать)",
+      "evidence": [
+        "SRC-20",
+        "SRC-02"
+      ],
+      "directions": [
+        "RPLUS-121→RPLUS-122",
+        "RPLUS-122→RPLUS-121"
+      ]
+    },
+    {
+      "a": "RPLUS-121",
+      "b": "RPLUS-140",
+      "type": "complementary",
+      "reason": "шляпа + варящийся котёл — полная ведьма-смена",
+      "evidence": [
+        "SRC-20",
+        "SRC-02"
+      ],
+      "directions": [
+        "RPLUS-121→RPLUS-140",
+        "RPLUS-140→RPLUS-121"
+      ]
+    },
+    {
+      "a": "RPLUS-121",
+      "b": "RPLUS-168",
+      "type": "conflicting",
+      "reason": "шляпа и нимб — два символа над одной головой",
+      "evidence": [
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-168→RPLUS-121"
+      ]
+    },
+    {
+      "a": "RPLUS-122",
+      "b": "RPLUS-138",
+      "type": "context-dependent",
+      "reason": "живая кошка и ушки-ободок — два способа одной роли",
+      "evidence": [
+        "SRC-02"
+      ],
+      "directions": [
+        "RPLUS-138→RPLUS-122"
+      ]
+    },
+    {
+      "a": "RPLUS-122",
+      "b": "RPLUS-178",
+      "type": "complementary",
+      "reason": "семейная связь с фамильяром — интеракция-версия",
+      "evidence": [
+        "SRC-20"
+      ],
+      "directions": [
+        "RPLUS-122→RPLUS-178"
+      ]
+    },
+    {
+      "a": "RPLUS-123",
+      "b": "RPLUS-140",
+      "type": "compatible",
+      "reason": "инструментарий темы рядом",
+      "evidence": [
+        "SRC-20"
+      ],
+      "directions": [
+        "RPLUS-123→RPLUS-140"
+      ]
+    },
+    {
+      "a": "RPLUS-124",
+      "b": "RPLUS-125",
+      "type": "context-dependent",
+      "reason": "цепь груди и цепь талии — распределение акцентов",
+      "evidence": [
+        "SRC-02"
+      ],
+      "directions": [
+        "RPLUS-124→RPLUS-125",
+        "RPLUS-125→RPLUS-124"
+      ]
+    },
+    {
+      "a": "RPLUS-124",
+      "b": "RPLUS-136",
+      "type": "conflicting",
+      "reason": "саше-диагональ и цепь-горизонталь — конфликт направлений",
+      "evidence": [
+        "SRC-02"
+      ],
+      "directions": [
+        "RPLUS-136→RPLUS-124"
+      ]
+    },
+    {
+      "a": "RPLUS-124",
+      "b": "RPLUS-174",
+      "type": "complementary",
+      "reason": "цепь + кристалл — ювелирный пакет",
+      "evidence": [
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-174→RPLUS-124"
+      ]
+    },
+    {
+      "a": "RPLUS-126",
+      "b": "RPLUS-132",
+      "type": "complementary",
+      "reason": "линия чулка + подвязка на одном бедре",
+      "evidence": [
+        "SRC-02"
+      ],
+      "directions": [
+        "RPLUS-126→RPLUS-132",
+        "RPLUS-132→RPLUS-126"
+      ]
+    },
+    {
+      "a": "RPLUS-126",
+      "b": "RPLUS-201",
+      "type": "complementary",
+      "reason": "пояс для чулок и подтяжки усиливают бельевой сигнал как ансамбль",
+      "evidence": [
+        "SRC-22",
+        "SRC-23"
+      ],
+      "directions": [
+        "RPLUS-201→RPLUS-126"
+      ]
+    },
+    {
+      "a": "RPLUS-127",
+      "b": "RPLUS-129",
+      "type": "conflicting",
+      "reason": "чокер и наушники на одной шее — спор горизонтали",
+      "evidence": [
+        "SRC-02"
+      ],
+      "directions": [
+        "RPLUS-129→RPLUS-127"
+      ]
+    },
+    {
+      "a": "RPLUS-132",
+      "b": "RPLUS-210",
+      "type": "complementary",
+      "reason": "верхняя линия чулка — нижняя граница зоны",
+      "evidence": [
+        "SRC-22",
+        "SRC-23"
+      ],
+      "directions": [
+        "RPLUS-210→RPLUS-132"
+      ]
+    },
+    {
+      "a": "RPLUS-133",
+      "b": "RPLUS-137",
+      "type": "context-dependent",
+      "reason": "разгрузка и строп-обвес — один тактильный язык",
+      "evidence": [
+        "SRC-02",
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-133→RPLUS-137",
+        "RPLUS-137→RPLUS-133"
+      ]
+    },
+    {
+      "a": "RPLUS-134",
+      "b": "RPLUS-193",
+      "type": "complementary",
+      "reason": "рабочая смена — дом инверсии формы",
+      "evidence": [
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-134→RPLUS-193"
+      ]
+    },
+    {
+      "a": "RPLUS-134",
+      "b": "RPLUS-228",
+      "type": "complementary",
+      "reason": "профессиональная перевёрнутая одежда — родственная механика роли",
+      "evidence": [
+        "SRC-22",
+        "SRC-23"
+      ],
+      "directions": [
+        "RPLUS-228→RPLUS-134"
+      ]
+    },
+    {
+      "a": "RPLUS-135",
+      "b": "RPLUS-139",
+      "type": "complementary",
+      "reason": "сараши + кимоно — традиционный пакет",
+      "evidence": [
+        "SRC-06",
+        "SRC-02"
+      ],
+      "directions": [
+        "RPLUS-139→RPLUS-135"
+      ]
+    },
+    {
+      "a": "RPLUS-135",
+      "b": "RPLUS-194",
+      "type": "complementary",
+      "reason": "летний фестиваль-компаунд — дом юкаты",
+      "evidence": [
+        "SRC-06",
+        "SRC-07",
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-135→RPLUS-194",
+        "RPLUS-194→RPLUS-135"
+      ]
+    },
+    {
+      "a": "RPLUS-136",
+      "b": "RPLUS-168",
+      "type": "compatible",
+      "reason": "церемониальность — общая семья с нимбом",
+      "evidence": [
+        "SRC-02"
+      ],
+      "directions": [
+        "RPLUS-136→RPLUS-168"
+      ]
+    },
+    {
+      "a": "RPLUS-137",
+      "b": "RPLUS-175",
+      "type": "context-dependent",
+      "reason": "строп-обвес и кабель-обвес — близкие словари, не дубли",
+      "evidence": [
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-175→RPLUS-137"
+      ]
+    },
+    {
+      "a": "RPLUS-137",
+      "b": "RPLUS-206",
+      "type": "complementary",
+      "reason": "harness-лямки — ближайшая инженерная родня верёвочного носителя",
+      "evidence": [
+        "SRC-22",
+        "SRC-23",
+        "SRC-24"
+      ],
+      "directions": [
+        "RPLUS-206→RPLUS-137"
+      ]
+    },
+    {
+      "a": "RPLUS-139",
+      "b": "RPLUS-194",
+      "type": "complementary",
+      "reason": "сараши под юкатой — традиционный слой",
+      "evidence": [
+        "SRC-06",
+        "SRC-07",
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-194→RPLUS-139"
+      ]
+    },
+    {
+      "a": "RPLUS-139",
+      "b": "RPLUS-201",
+      "type": "context-dependent",
+      "reason": "сараши — соседняя механика «минимальной обмотки»: считается отдельно",
+      "evidence": [
+        "SRC-22",
+        "SRC-23"
+      ],
+      "directions": [
+        "RPLUS-201→RPLUS-139"
+      ]
+    },
+    {
+      "a": "RPLUS-140",
+      "b": "RPLUS-155",
+      "type": "complementary",
+      "reason": "инструмент-предмет даёт общее дело",
+      "evidence": [
+        "SRC-13",
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-155→RPLUS-140"
+      ]
+    },
+    {
+      "a": "RPLUS-140",
+      "b": "RPLUS-185",
+      "type": "complementary",
+      "reason": "инструмент-предмет — вторая половина",
+      "evidence": [
+        "SRC-19",
+        "SRC-20"
+      ],
+      "directions": [
+        "RPLUS-185→RPLUS-140"
+      ]
+    },
+    {
+      "a": "RPLUS-141",
+      "b": "RPLUS-154",
+      "type": "context-dependent",
+      "reason": "боевая стойка спинами — тот же контакт с другим глаголом",
+      "evidence": [
+        "SRC-14",
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-141→RPLUS-154",
+        "RPLUS-154→RPLUS-141"
+      ]
+    },
+    {
+      "a": "RPLUS-142",
+      "b": "RPLUS-143",
+      "type": "complementary",
+      "reason": "лоб-ко-лобу — предельная точка этой близости",
+      "evidence": [
+        "SRC-13",
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-142→RPLUS-143",
+        "RPLUS-143→RPLUS-142"
+      ]
+    },
+    {
+      "a": "RPLUS-143",
+      "b": "RPLUS-149",
+      "type": "complementary",
+      "reason": "наклон лба к лбу — предельная точка сближения",
+      "evidence": [
+        "SRC-13",
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-149→RPLUS-143"
+      ]
+    },
+    {
+      "a": "RPLUS-144",
+      "b": "RPLUS-145",
+      "type": "context-dependent",
+      "reason": "поправление и рука-на-плече — смежные заботливые жесты",
+      "evidence": [
+        "SRC-19",
+        "SRC-13"
+      ],
+      "directions": [
+        "RPLUS-144→RPLUS-145",
+        "RPLUS-145→RPLUS-144"
+      ]
+    },
+    {
+      "a": "RPLUS-144",
+      "b": "RPLUS-199",
+      "type": "complementary",
+      "reason": "примерочная сцена — дом жеста поправления",
+      "evidence": [
+        "SRC-19",
+        "SRC-13"
+      ],
+      "directions": [
+        "RPLUS-144→RPLUS-199",
+        "RPLUS-199→RPLUS-144"
+      ]
+    },
+    {
+      "a": "RPLUS-144",
+      "b": "RPLUS-204",
+      "type": "complementary",
+      "reason": "жест поправления одежды — зеркальная механика того же контакта с гарнитуром",
+      "evidence": [
+        "SRC-22",
+        "SRC-23"
+      ],
+      "directions": [
+        "RPLUS-204→RPLUS-144"
+      ]
+    },
+    {
+      "a": "RPLUS-144",
+      "b": "RPLUS-215",
+      "type": "complementary",
+      "reason": "жест взаимодействия с гарнитуром — общий класс с поясом в натяжении",
+      "evidence": [
+        "SRC-22",
+        "SRC-23"
+      ],
+      "directions": [
+        "RPLUS-215→RPLUS-144"
+      ]
+    },
+    {
+      "a": "RPLUS-145",
+      "b": "RPLUS-151",
+      "type": "complementary",
+      "reason": "рука-на-плече завершает откид держателем",
+      "evidence": [
+        "SRC-13",
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-151→RPLUS-145"
+      ]
+    },
+    {
+      "a": "RPLUS-146",
+      "b": "RPLUS-160",
+      "type": "context-dependent",
+      "reason": "сцепка и парный подиум — две скорости одного шага",
+      "evidence": [
+        "SRC-13",
+        "SRC-19",
+        "SRC-14"
+      ],
+      "directions": [
+        "RPLUS-146→RPLUS-160",
+        "RPLUS-160→RPLUS-146"
+      ]
+    },
+    {
+      "a": "RPLUS-147",
+      "b": "RPLUS-179",
+      "type": "context-dependent",
+      "reason": "астральный двойник и зеркальная пара — разные причины симметрии",
+      "evidence": [
+        "SRC-14",
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-147→RPLUS-179",
+        "RPLUS-179→RPLUS-147"
+      ]
+    },
+    {
+      "a": "RPLUS-150",
+      "b": "RPLUS-156",
+      "type": "context-dependent",
+      "reason": "голова на коленях и посадка на колени — две опоры одной пары",
+      "evidence": [
+        "SRC-13",
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-150→RPLUS-156",
+        "RPLUS-156→RPLUS-150"
+      ]
+    },
+    {
+      "a": "RPLUS-153",
+      "b": "RPLUS-160",
+      "type": "context-dependent",
+      "reason": "подиум-шаг и танец — разные глаголы парного движения",
+      "evidence": [
+        "SRC-19",
+        "SRC-14"
+      ],
+      "directions": [
+        "RPLUS-153→RPLUS-160",
+        "RPLUS-160→RPLUS-153"
+      ]
+    },
+    {
+      "a": "RPLUS-153",
+      "b": "RPLUS-189",
+      "type": "complementary",
+      "reason": "танц-компаунд — обобщение сцены",
+      "evidence": [
+        "SRC-19",
+        "SRC-14"
+      ],
+      "directions": [
+        "RPLUS-153→RPLUS-189",
+        "RPLUS-189→RPLUS-153"
+      ]
+    },
+    {
+      "a": "RPLUS-155",
+      "b": "RPLUS-193",
+      "type": "context-dependent",
+      "reason": "рабочая сцена и общее дело — разные парности",
+      "evidence": [
+        "SRC-13",
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-155→RPLUS-193"
+      ]
+    },
+    {
+      "a": "RPLUS-158",
+      "b": "RPLUS-169",
+      "type": "complementary",
+      "reason": "много-хвостый веер накрывает соседку — фэнтези-версия",
+      "evidence": [
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-158→RPLUS-169",
+        "RPLUS-169→RPLUS-158"
+      ]
+    },
+    {
+      "a": "RPLUS-159",
+      "b": "RPLUS-187",
+      "type": "complementary",
+      "reason": "дождь-компаунд + общий зонт — сигнатура сцены",
+      "evidence": [
+        "SRC-13",
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-159→RPLUS-187",
+        "RPLUS-187→RPLUS-159"
+      ]
+    },
+    {
+      "a": "RPLUS-161",
+      "b": "RPLUS-166",
+      "type": "context-dependent",
+      "reason": "руны и биоточки — два света, не смешивать",
+      "evidence": [
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-166→RPLUS-161"
+      ]
+    },
+    {
+      "a": "RPLUS-161",
+      "b": "RPLUS-180",
+      "type": "complementary",
+      "reason": "невозможная геометрия + руны — крипта P02 T5-49",
+      "evidence": [
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-161→RPLUS-180"
+      ]
+    },
+    {
+      "a": "RPLUS-162",
+      "b": "RPLUS-173",
+      "type": "complementary",
+      "reason": "левитация тела + парящая ткань — космический пакет",
+      "evidence": [
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-162→RPLUS-173",
+        "RPLUS-173→RPLUS-162"
+      ]
+    },
+    {
+      "a": "RPLUS-163",
+      "b": "RPLUS-170",
+      "type": "context-dependent",
+      "reason": "вода и гель — выбор текучего",
+      "evidence": [
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-170→RPLUS-163"
+      ]
+    },
+    {
+      "a": "RPLUS-163",
+      "b": "RPLUS-191",
+      "type": "complementary",
+      "reason": "линия воды + мокрые волосы — дока P03 T5-49",
+      "evidence": [
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-163→RPLUS-191",
+        "RPLUS-191→RPLUS-163"
+      ]
+    },
+    {
+      "a": "RPLUS-165",
+      "b": "RPLUS-172",
+      "type": "context-dependent",
+      "reason": "голограмма-проекция и барьер-поле — соседние оптики",
+      "evidence": [
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-165→RPLUS-172",
+        "RPLUS-172→RPLUS-165"
+      ]
+    },
+    {
+      "a": "RPLUS-167",
+      "b": "RPLUS-168",
+      "type": "complementary",
+      "reason": "нимб + крылья — сакральная рамка P02 T5-48",
+      "evidence": [
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-167→RPLUS-168"
+      ]
+    },
+    {
+      "a": "RPLUS-171",
+      "b": "RPLUS-175",
+      "type": "complementary",
+      "reason": "кабель-обвес поверх панелей — техно-пакет",
+      "evidence": [
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-171→RPLUS-175",
+        "RPLUS-175→RPLUS-171"
+      ]
+    },
+    {
+      "a": "RPLUS-177",
+      "b": "RPLUS-186",
+      "type": "context-dependent",
+      "reason": "мид-переход и полу-снятие — одна драматургия смены",
+      "evidence": [
+        "SRC-19",
+        "SRC-13"
+      ],
+      "directions": [
+        "RPLUS-177→RPLUS-186",
+        "RPLUS-186→RPLUS-177"
+      ]
+    },
+    {
+      "a": "RPLUS-178",
+      "b": "RPLUS-193",
+      "type": "complementary",
+      "reason": "рабочая сцена с фамильяром — ветклиника P05 T5-49",
+      "evidence": [
+        "SRC-19"
+      ],
+      "directions": [
+        "RPLUS-178→RPLUS-193"
+      ]
+    },
+    {
+      "a": "RPLUS-179",
+      "b": "RPLUS-196",
+      "type": "high-risk",
+      "reason": "двойник + зеркало — тройной дубль",
+      "evidence": [
+        "SRC-19",
+        "SRC-13"
+      ],
+      "directions": [
+        "RPLUS-196→RPLUS-179"
+      ]
+    },
+    {
+      "a": "RPLUS-186",
+      "b": "RPLUS-204",
+      "type": "complementary",
+      "reason": "мид-чейндж момент — родительская механика процесса переодевания",
+      "evidence": [
+        "SRC-22",
+        "SRC-23"
+      ],
+      "directions": [
+        "RPLUS-204→RPLUS-186"
+      ]
+    },
+    {
+      "a": "RPLUS-187",
+      "b": "RPLUS-207",
+      "type": "complementary",
+      "reason": "дождевая сцена — средовой каркас этой механики",
+      "evidence": [
+        "SRC-22",
+        "SRC-23"
+      ],
+      "directions": [
+        "RPLUS-207→RPLUS-187"
+      ]
+    },
+    {
+      "a": "RPLUS-195",
+      "b": "RPLUS-209",
+      "type": "complementary",
+      "reason": "банный компаунд — средовой каркас паро-пенного прикрытия",
+      "evidence": [
+        "SRC-22",
+        "SRC-23"
+      ],
+      "directions": [
+        "RPLUS-209→RPLUS-195"
+      ]
+    },
+    {
+      "a": "RPLUS-195",
+      "b": "RPLUS-227",
+      "type": "redundant",
+      "reason": "паро-полотенечный компаунд уже описывает сцену — выбрать одну карточку",
+      "evidence": [
+        "SRC-22",
+        "SRC-23"
+      ],
+      "directions": [
+        "RPLUS-227→RPLUS-195"
+      ]
+    }
+  ]
 }

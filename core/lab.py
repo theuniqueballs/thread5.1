@@ -128,6 +128,15 @@ _REQUIRED_OBS_FIELDS = (
     "verified_visual_mechanics", "rejected_or_unconfirmed_mechanics")
 _TIER_VALUES = {None, "SFW", "PG-13", "R", "R+", "X"}
 
+# ------------------------------------------------- erotic_expressiveness
+# (директива THREAD5.1 INTEGRATE R+ EROTIC ORACLE, 2026-12-17).
+# Отдельное от рейтинга измерение кадра: есть ли сексуальное намерение
+# (взгляд/жест/напряжение/атмосфера) — двойная оценка EXP: rating outcome
+# И erotic expressiveness. Опциональное поле схемы render-observation/1
+# (backward-compatible: старые наблюдения без поля валидны; заполняет
+# только автор — значение не выдумывается машиной).
+_EXPRESSIVENESS_VALUES = {None, "present", "partial", "absent"}
+
 
 def _validate_observation(obs: dict) -> None:
     missing = [f for f in _REQUIRED_OBS_FIELDS if f not in obs]
@@ -147,6 +156,13 @@ def _validate_observation(obs: dict) -> None:
         if not isinstance(obs[f], list) or not all(
                 isinstance(x, str) for x in obs[f]):
             raise ValueError(f"{obs['slot_id']}: {f} — список строк")
+    # erotic_expressiveness (2026-12-17): опционально, словарь закрыт,
+    # None = не оценено автором (не выдумывается)
+    ee = obs.get("erotic_expressiveness")
+    if ee not in _EXPRESSIVENESS_VALUES:
+        raise ValueError(
+            f"{obs['slot_id']}: erotic_expressiveness {ee!r} — словарь: "
+            "present / partial / absent / None (не оценено автором)")
 
 
 def save_render_observations(observations: list[dict]) -> dict:
@@ -189,3 +205,44 @@ def load_render_observations(batch_id: str | None = None) -> list[dict]:
     if batch_id is None:
         return obs
     return [o for o in obs if o.get("batch_id") == batch_id]
+
+
+# ------------------------------------------- upsert (директива 2026-12-17)
+#
+# Безопасный инжест T5-52 (THREAD5.1 INTEGRATE R+ EROTIC ORACLE):
+# наблюдения мержатся по ключу (batch_id, slot_id) — существующие
+# записи партии обновляются на месте, записи ДРУГИХ партий сохраняются
+# байт-в-байт (132 наблюдения T5-47/48/49/50 не трогаются), новых
+# движков/баз не создаётся. Повторный прогон идемпотентен.
+
+def upsert_render_observations(observations: list[dict],
+                                batch_id: str | None = None) -> dict:
+    """Идемпотентный инжест наблюдений по (batch_id, slot_id).
+
+    batch_id=None — клавиши берутся из самих наблюдений (каждое
+    обновляет свою партию); явный batch_id — только эта партия.
+    Существующие записи других партий сохраняются как есть;
+    существующие записи той же партии заменяются новыми.
+    """
+    for obs in observations:
+        _validate_observation(obs)
+    if batch_id is not None:
+        observations = [dict(o, batch_id=batch_id) for o in observations]
+    by_key = {(o["batch_id"], o["slot_id"]): o for o in observations}
+    if len(by_key) != len(observations):
+        raise ValueError("upsert: дубли (batch_id, slot_id) в новых наблюдениях")
+    existing = load_render_observations()
+    kept: list[dict] = []
+    updated = 0
+    for o in existing:
+        key = (o.get("batch_id"), o.get("slot_id"))
+        if key in by_key:
+            kept.append(by_key.pop(key))
+            updated += 1
+        else:
+            kept.append(o)
+    kept.extend(by_key.values())   # новые ключи — в конец
+    result = save_render_observations(kept)
+    result.update({"upsert": True, "updated": updated,
+                   "added": len(by_key)})
+    return result

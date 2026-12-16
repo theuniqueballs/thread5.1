@@ -86,17 +86,31 @@ class RplusLabDataset(unittest.TestCase):
         cls.rels = _load("relationships.json")
 
     def test_exactly_200_unique_stable_ids(self):
-        self.assertEqual(len(self.techniques), 200)
+        # расширение 2026-12-17: 200 v2-core (001..200) + 29 v1-restored
+        # (201..229) — ID непрерывны и уникальны
+        self.assertEqual(len(self.techniques), 229)
         ids = [t["id"] for t in self.techniques]
-        self.assertEqual(len(set(ids)), 200)
-        self.assertEqual(set(ids), {f"RPLUS-{n:03d}" for n in range(1, 201)})
+        self.assertEqual(len(set(ids)), 229)
+        self.assertEqual(set(ids), {f"RPLUS-{n:03d}" for n in range(1, 230)})
+        origins = {}
+        for t in self.techniques:
+            origins[t["origin"]] = origins.get(t["origin"], 0) + 1
+        self.assertEqual(origins, {"v2-core": 200, "v1-restored": 29})
+        roles = {t["role"] for t in self.techniques}
+        self.assertTrue(roles <= {"carrier", "wardrobe", "material", "fit", "pose",
+                                  "camera", "intent", "prop", "interaction", "scene", "compound"})
+        self.assertGreaterEqual(sum(1 for t in self.techniques if t["role"] == "carrier"), 12)
 
     def test_categories_balanced_20x10(self):
+        # расширение 2026-12-17: базовые 20 на категорию + восстановленные
+        # V1-записи (A+6 · B+3 · C+3 · D+6 · E+4 · F+4 · G+3 = 29)
         cats = {}
         for t in self.techniques:
             cats[t["category"]] = cats.get(t["category"], 0) + 1
+        expected = {"A": 26, "B": 23, "C": 23, "D": 26, "E": 24,
+                    "F": 24, "G": 23, "H": 20, "I": 20, "J": 20}
         for c in "ABCDEFGHIJ":
-            self.assertEqual(cats.get(c, 0), 20, f"категория {c}")
+            self.assertEqual(cats.get(c, 0), expected[c], f"категория {c}")
         names = [t["category_name_ru"] for t in self.techniques]
         self.assertEqual(len(set(names)), 10)
 
@@ -122,10 +136,10 @@ class RplusLabDataset(unittest.TestCase):
 
     def test_no_synonym_duplicates(self):
         names = [t["name"].lower() for t in self.techniques]
-        self.assertEqual(len(set(names)), 200, "дубли имён — накрутка счётчика")
+        self.assertEqual(len(set(names)), 229, "дубли имён — накрутка счётчика")
         # не только имена: пары (категория+механизм) уникальны по вхождению слов
         mechs = [t["visual_mechanism"].strip().lower() for t in self.techniques]
-        self.assertEqual(len(set(mechs)), 200)
+        self.assertEqual(len(set(mechs)), 229)
 
     def test_author_fields_empty_until_author(self):
         # §4: advisory и авторское — раздельно. Инвариант переведён инжестом
@@ -171,8 +185,16 @@ class RplusLabDataset(unittest.TestCase):
         self.assertEqual(uncovered, [], "источники без записей — дыры покрытия")
         for s in self.sources:
             self.assertIn(s["strength"], ("highest", "high", "medium"))
-            self.assertTrue(s["url"].startswith(("http", "data/", "batches/")))
-            self.assertTrue(s["note"])
+            # thread5/ — читаемый источник (SRC-22 V1-спеки, READ ONLY),
+            # не путь записи билдера
+            self.assertTrue(s["url"].startswith(("http", "data/", "batches/", "thread5/")))
+        # расширение 2026-12-17: SRC-22/23/24 в индексе, SRC-24 высшей силы
+        by_id = {s["id"]: s for s in self.sources}
+        self.assertIn("SRC-22", by_id)
+        self.assertIn("SRC-23", by_id)
+        self.assertIn("SRC-24", by_id)
+        self.assertEqual(by_id["SRC-24"]["strength"], "highest")
+        self.assertTrue(all(s["note"] for s in self.sources))
 
     def test_relationships_valid(self):
         ids = {t["id"] for t in self.techniques}
@@ -199,11 +221,12 @@ class RplusLabDataset(unittest.TestCase):
         self.assertEqual(set(pots), {"PG-13", "R", "R+"}, "какой-то тир отсутствует")
         self.assertGreaterEqual(pots["R+"], 10, "R+-потенциал исчез")
         self.assertLessEqual(pots["R+"], 100, "каталог свалился в один тир")
-        # семейства носителей (категории) не доминируют — все по 20:
+        # семейства носителей (категории) не доминируют — расширенные
+        # счётчики 2026-12-17 (A/D=26 · E/F=24 · B/C/G=23 · H/I/J=20)
         cats = {}
         for t in self.techniques:
             cats[t["category"]] = cats.get(t["category"], 0) + 1
-        self.assertEqual(set(cats.values()), {20})
+        self.assertEqual(set(cats.values()), {26, 23, 24, 20})
 
     def test_principle_no_global_bans(self):
         # §1: глобальный бан тематического элемента — не появляется в датасете
@@ -311,7 +334,9 @@ class RplusLabOverlay(unittest.TestCase):
         for forbidden in ("thread5/", "bot-forge/", "batches/T5-49/contract"):
             self.assertNotIn(forbidden, builder.replace(
                 "url=\"batches/T5-49/verdicts.md\"", "").replace(
-                "url=\"batches/T5-48/verdicts.md\"", ""))
+                "url=\"batches/T5-48/verdicts.md\"", "").replace(
+                "url=\"batches/T5-52/verdicts.md\"", "").replace(
+                "url=\"thread5/specs/rating-techniques.json\"", ""))
 
 
 class RplusLabLiveServer(unittest.TestCase):

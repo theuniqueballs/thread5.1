@@ -302,7 +302,7 @@ ENTRIES = [
         compat=["A", "B", "D", "G"],
         frag="spark-drake sleeping along her arm",
         ev=["SRC-19"],
-        rel=[("RPLUS-122", "context-dependent", "кошка-маркер и фамильяр-интеракция — режимы одной связи"),
+        rel=[
              ("RPLUS-J93", "complementary", "рабочая сцена с фамильяром — ветклиника P05 T5-49")],
     ),
     dict(

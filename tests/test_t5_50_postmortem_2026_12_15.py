@@ -343,9 +343,10 @@ class TestT5_50VerdictIngest(unittest.TestCase):
                         or self.obs["P23"]["actual_render_rating"] is None)
 
     def test_existing_batches_preserved(self):
+        # 2026-12-17: +33 T5-52 (директива INTEGRATE R+ EROTIC ORACLE) → 165
         total = lab.load_render_observations()
-        self.assertEqual(len(total), 132)
-        for b in ("T5-47", "T5-48", "T5-49"):
+        self.assertEqual(len(total), 165)
+        for b in ("T5-47", "T5-48", "T5-49", "T5-50", "T5-52"):
             self.assertEqual(
                 len([o for o in total if o["batch_id"] == b]), 33, b)
 

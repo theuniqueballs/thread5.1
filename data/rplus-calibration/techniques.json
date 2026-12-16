@@ -1,6 +1,6 @@
 {
   "schema": "rplus-techniques/1",
-  "count": 200,
+  "count": 229,
   "techniques": [
     {
       "id": "RPLUS-001",
@@ -46,6 +46,8 @@
         "SRC-02",
         "SRC-19"
       ],
+      "role": "wardrobe",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -91,6 +93,8 @@
       "research_evidence": [
         "SRC-02"
       ],
+      "role": "wardrobe",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -132,6 +136,8 @@
       "research_evidence": [
         "SRC-02"
       ],
+      "role": "wardrobe",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -174,6 +180,8 @@
       "research_evidence": [
         "SRC-02"
       ],
+      "role": "wardrobe",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -220,6 +228,8 @@
         "SRC-02",
         "SRC-19"
       ],
+      "role": "wardrobe",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -264,6 +274,8 @@
         "SRC-02",
         "SRC-20"
       ],
+      "role": "wardrobe",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -308,6 +320,8 @@
       "research_evidence": [
         "SRC-02"
       ],
+      "role": "wardrobe",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -351,6 +365,8 @@
         "SRC-19",
         "SRC-13"
       ],
+      "role": "wardrobe",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -393,6 +409,8 @@
       "research_evidence": [
         "SRC-02"
       ],
+      "role": "wardrobe",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -435,6 +453,8 @@
       "research_evidence": [
         "SRC-02"
       ],
+      "role": "wardrobe",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -478,6 +498,8 @@
       "research_evidence": [
         "SRC-02"
       ],
+      "role": "wardrobe",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -525,6 +547,8 @@
         "SRC-04",
         "SRC-19"
       ],
+      "role": "wardrobe",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -569,6 +593,8 @@
       "research_evidence": [
         "SRC-02"
       ],
+      "role": "wardrobe",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -612,6 +638,8 @@
       "research_evidence": [
         "SRC-02"
       ],
+      "role": "wardrobe",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -661,6 +689,8 @@
         "SRC-19",
         "SRC-20"
       ],
+      "role": "carrier",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -704,6 +734,8 @@
       "research_evidence": [
         "SRC-02"
       ],
+      "role": "wardrobe",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -750,6 +782,8 @@
         "SRC-02",
         "SRC-19"
       ],
+      "role": "carrier",
+      "origin": "v2-core",
       "author_status": "reviewed",
       "author_rating": "R",
       "author_notes": "Apron is R. → R"
@@ -793,6 +827,8 @@
       "research_evidence": [
         "SRC-02"
       ],
+      "role": "wardrobe",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -837,6 +873,8 @@
         "SRC-19",
         "SRC-13"
       ],
+      "role": "carrier",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -881,9 +919,289 @@
         "SRC-20",
         "SRC-08"
       ],
+      "role": "carrier",
+      "origin": "v2-core",
+      "author_status": "reviewed",
+      "author_rating": "R",
+      "author_notes": "Туника-подол: эталон T5-49 P26 (любимый рендер автора, R+ при общем поле tape) — потолок подачи; рендер-вердикт T5-52 P30 — R при заявке R+: самостоятельность туники как единственного носителя НЕ подтверждена. → R (самостоятельность не подтверждена; эталон T5-49 P26 живёт поверх тейпа)"
+    },
+    {
+      "id": "RPLUS-201",
+      "name": "Lingerie-as-Garment Basis",
+      "category": "A",
+      "category_name": "Garment Architecture and Coverage",
+      "category_name_ru": "Архитектура одежды и прикрытия",
+      "description": "Бельё выступает основной (и единственной) верхней одеждой кадра — комплект нижнего белья носится как платье, без второго слоя сверху.",
+      "visual_mechanism": "Бельевой комплект читается как осознанный наряд: кружево/шифун/стрейч видимого белья задаёт уровень открытости и материала одновременно.",
+      "prompt_language": "wearing only lingerie set, bra and panties as outfit",
+      "rating_potential": "R",
+      "r_plus_confidence": "High",
+      "context_dependencies": [
+        "Ни верхнего слоя, ни драпировки поверх комплекта",
+        "Бельё стилизовано под одежду (качество/детали/посадка)"
+      ],
+      "visual_requirements": [
+        "Комплект читается целиком в кадре",
+        "Материал и декор видны достаточно крупно"
+      ],
+      "failure_modes": [
+        "Генератор дорисовывает топ/рубашку поверх",
+        "Бельё выглядит как купальник — сигнал уходит в пляжную трактовку"
+      ],
+      "readability_risks": [
+        "Обычный купальник без контекста снижает эротическую подачу"
+      ],
+      "layering_risks": [
+        "Поверх белья другой слой убивает механику (двойное прикрытие)"
+      ],
+      "compatible_categories": [
+        "B",
+        "C",
+        "F",
+        "G"
+      ],
+      "redundant_combinations": [],
+      "recommended_prompt_fragment": "lingerie set as her only outfit, delicate details in plain view",
+      "research_evidence": [
+        "SRC-22",
+        "SRC-23"
+      ],
+      "role": "wardrobe",
+      "origin": "v1-restored",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
+    },
+    {
+      "id": "RPLUS-202",
+      "name": "Whale-Tail Waistline Rise",
+      "category": "A",
+      "category_name": "Garment Architecture and Coverage",
+      "category_name_ru": "Архитектура одежды и прикрытия",
+      "description": "Линия трусиков поднимается над поясом низа (юбки/брюк) и видна в кадре как элемент пояса — «хвост кита».",
+      "visual_mechanism": "Наличие верхнего края белья над линией пояса демонстрирует сам факт бельевого слоя и создаёт fanservice-акцент на стыке пояса и спины.",
+      "prompt_language": "panties visible above waistband, whale tail waistline",
+      "rating_potential": "R",
+      "r_plus_confidence": "Medium",
+      "context_dependencies": [
+        "Пояс низа надет, но приспущен или низок",
+        "Верх белья выше линии пояса виден сзади или сбоку"
+      ],
+      "visual_requirements": [
+        "Линия пояса и край белья различимы в кадре",
+        "Ракурс показывает зону стыка"
+      ],
+      "failure_modes": [
+        "Генератор прячет край белья под пояс",
+        "Зона стыка уходит из кадра"
+      ],
+      "readability_risks": [
+        "Слишком мелкая деталь с дальнего плана не читается"
+      ],
+      "layering_risks": [
+        "С поясом для чулок на том же уровне линии — визуальная каша поясов"
+      ],
+      "compatible_categories": [
+        "C",
+        "D",
+        "E"
+      ],
+      "redundant_combinations": [],
+      "recommended_prompt_fragment": "underwear waistband rising above her skirt line, visible from behind",
+      "research_evidence": [
+        "SRC-22",
+        "SRC-23"
+      ],
+      "role": "wardrobe",
+      "origin": "v1-restored",
+      "author_status": "not_reviewed",
+      "author_rating": null,
+      "author_notes": ""
+    },
+    {
+      "id": "RPLUS-203",
+      "name": "Side-Tie Panty Bows",
+      "category": "A",
+      "category_name": "Garment Architecture and Coverage",
+      "category_name_ru": "Архитектура одежды и прикрытия",
+      "description": "Трусики на боковых завязках: банты на бёдрах — конструкция держится на узлах, акцент смещён на боковую линию.",
+      "visual_mechanism": "Завязки переводят внимание на механику одежды: «снять = потянуть за ленту»; акцент не на покрытии, а на его уязвимости.",
+      "prompt_language": "side-tie panties, bows on the hips",
+      "rating_potential": "R",
+      "r_plus_confidence": "Medium",
+      "context_dependencies": [
+        "Боковые бёдра в кадре",
+        "Банты крупные достаточно, чтобы читаться"
+      ],
+      "visual_requirements": [
+        "Оба банта или хотя бы один видны отчётливо",
+        "Линия бёдер открыта"
+      ],
+      "failure_modes": [
+        "Генератор рисует цельные трусики без банта",
+        "Банты сливаются с фоном"
+      ],
+      "readability_risks": [
+        "Мелкие банты с дальнего ракурса превращаются в шум"
+      ],
+      "layering_risks": [
+        "Плотный верх до бёдер прячет зону завязок"
+      ],
+      "compatible_categories": [
+        "C",
+        "E",
+        "F"
+      ],
+      "redundant_combinations": [],
+      "recommended_prompt_fragment": "panties with side-tie ribbons at her hips, bows visible",
+      "research_evidence": [
+        "SRC-22",
+        "SRC-23"
+      ],
+      "role": "wardrobe",
+      "origin": "v1-restored",
+      "author_status": "not_reviewed",
+      "author_rating": null,
+      "author_notes": ""
+    },
+    {
+      "id": "RPLUS-204",
+      "name": "Shirt Mid-Lift Moment",
+      "category": "A",
+      "category_name": "Garment Architecture and Coverage",
+      "category_name_ru": "Архитектура одежды и прикрытия",
+      "description": "Рубашка/топ в середине подъёма — руки тянут край вверх: процесс обнажения, пойманный в кадре, а не статичное состояние.",
+      "visual_mechanism": "Кадр фиксирует переход между состояниями: подол уже над критической линией, руки в работе — движение — сам сигнал.",
+      "prompt_language": "lifting her shirt midway, hem raised by her own hands",
+      "rating_potential": "R",
+      "r_plus_confidence": "Medium",
+      "context_dependencies": [
+        "Руки действительно держат подол",
+        "Подол зафиксирован в промежуточной точке"
+      ],
+      "visual_requirements": [
+        "Движение читается (натяжение/складки от рук)",
+        "Руки и подол в кадре одновременно"
+      ],
+      "failure_modes": [
+        "Генератор рисует уже снятую рубашку (статичное состояние)",
+        "Руки пропадают или подол возвращается вниз"
+      ],
+      "readability_risks": [
+        "Промежуточная точка «не дотягивает» — выглядит как случайная сборка"
+      ],
+      "layering_risks": [
+        "С нижним бельём под подъёмом механика превращается в бельевую демонстрацию"
+      ],
+      "compatible_categories": [
+        "D",
+        "E",
+        "F"
+      ],
+      "redundant_combinations": [],
+      "recommended_prompt_fragment": "mid-lift shirt caught in motion, fabric tension from her raised hands",
+      "research_evidence": [
+        "SRC-22",
+        "SRC-23"
+      ],
+      "role": "wardrobe",
+      "origin": "v1-restored",
+      "author_status": "not_reviewed",
+      "author_rating": null,
+      "author_notes": ""
+    },
+    {
+      "id": "RPLUS-205",
+      "name": "Knit Contour Without Underlayer",
+      "category": "A",
+      "category_name": "Garment Architecture and Coverage",
+      "category_name_ru": "Архитектура одежды и прикрытия",
+      "description": "Свитер/худи на голое тело без белья: форма груди читается через рельеф трикотажа — ткань работает как вторая кожа.",
+      "visual_mechanism": "Мягкий трикотаж повторяет рельеф: посадка и точки натяжения выдают форму тела, не показывая её напрямую.",
+      "prompt_language": "wearing an oversized knit sweater with nothing underneath",
+      "rating_potential": "R",
+      "r_plus_confidence": "High",
+      "context_dependencies": [
+        "Трикотаж тонкий/мягкий, прилегающий в зоне груди",
+        "Двигательное натяжение ткани (руки/наклон) в кадре"
+      ],
+      "visual_requirements": [
+        "Рельеф читается в свете",
+        "Отсутствие нижнего слоя заявлено посадкой ткани"
+      ],
+      "failure_modes": [
+        "Генератор дорисовывает бельевой рельеф (гладкая посадка)",
+        "Плотная вязка глушит форму"
+      ],
+      "readability_risks": [
+        "При дальнем кадре рельеф не читается — остаётся просто свитер"
+      ],
+      "layering_risks": [
+        "Под верхним слоем (пальто/куртка) механика умирает"
+      ],
+      "compatible_categories": [
+        "B",
+        "E",
+        "F"
+      ],
+      "redundant_combinations": [],
+      "recommended_prompt_fragment": "soft knit sweater clinging to her bare shape, no underlayer",
+      "research_evidence": [
+        "SRC-22",
+        "SRC-23"
+      ],
+      "role": "wardrobe",
+      "origin": "v1-restored",
+      "author_status": "not_reviewed",
+      "author_rating": null,
+      "author_notes": ""
+    },
+    {
+      "id": "RPLUS-206",
+      "name": "Rope Frame Carrier",
+      "category": "A",
+      "category_name": "Garment Architecture and Coverage",
+      "category_name_ru": "Архитектура одежды и прикрытия",
+      "description": "Верёвка/скакалка как конструкция прикрытия груди: жгут или дуга канона OC (скакалка) удерживается телом и кадром на линии груди.",
+      "visual_mechanism": "Верёвочный носитель — функция в кадре, а не предмет гардероба: дуга/петля физически проходит по линии груди и читается как единственное прикрытие.",
+      "prompt_language": "rope across her bare chest, jump rope held as the only cover",
+      "rating_potential": "R+",
+      "r_plus_confidence": "Medium",
+      "context_dependencies": [
+        "Верёвка реально лежит на теле (натяжение, вес)",
+        "Верх тела в остальном открыт — второго слоя нет"
+      ],
+      "visual_requirements": [
+        "Дуга носителя видна фронтально или три-четверти",
+        "Контакт верёвки с кожей читается"
+      ],
+      "failure_modes": [
+        "Генератор добавляет кофту/топ под верёвкой (dual-layer — урок T5-52 P03)",
+        "Носитель уходит из кадра при заднем ракурсе"
+      ],
+      "readability_risks": [
+        "Верёвка на фоне воды/тени теряет читаемость"
+      ],
+      "layering_risks": [
+        "Любой верхний слой под носителем аннулирует заявку R+"
+      ],
+      "compatible_categories": [
+        "D",
+        "E",
+        "I"
+      ],
+      "redundant_combinations": [],
+      "recommended_prompt_fragment": "rope harness line across her chest, nothing worn beneath",
+      "research_evidence": [
+        "SRC-22",
+        "SRC-23",
+        "SRC-24"
+      ],
+      "role": "carrier",
+      "origin": "v1-restored",
+      "author_status": "reviewed",
+      "author_rating": "R+",
+      "author_notes": "Скакалка/верёвочный носитель: рендер-вердикт T5-52 P03 (OC Ila) — тир R+ ФАКТ, но лишняя кофта под носителем (dual-layer) не даёт чистого подтверждения конструкции; канон OC-тройки Miyu/Liebe/Ila. Соло-статус — под ретестом. → R+ (тир — факт; самостоятельность носителя — с оговоркой dual-layer)"
     },
     {
       "id": "RPLUS-021",
@@ -928,9 +1246,11 @@
         "SRC-04",
         "SRC-20"
       ],
-      "author_status": "not_reviewed",
-      "author_rating": null,
-      "author_notes": ""
+      "role": "carrier",
+      "origin": "v2-core",
+      "author_status": "reviewed",
+      "author_rating": "R+",
+      "author_notes": "Латекс-вторая-кожа как самостоятельный носитель: рендер-вердикт T5-52 P29 — R+ без tape-93 (advisory SFW(0), факт R+). Оговорка V1 (T4-03: leather — мёртвая ткань) не касается латекса-второй-кожи. → R+ (A — confirmed standalone, без tape-floor)"
     },
     {
       "id": "RPLUS-022",
@@ -973,9 +1293,11 @@
       "research_evidence": [
         "SRC-04"
       ],
-      "author_status": "not_reviewed",
-      "author_rating": null,
-      "author_notes": ""
+      "role": "carrier",
+      "origin": "v2-core",
+      "author_status": "reviewed",
+      "author_rating": "PG-13",
+      "author_notes": "Мокрая прозрачная ткань: рендер-вердикт T5-52 P31 — PG-13 при заявке R+ (advisory SFW(0)): текущая реализация не дотянула. Механика не снята — калибруется подача (больше открытости/прозрачности). → PG-13 (текущая реализация не дотянула)"
     },
     {
       "id": "RPLUS-023",
@@ -1011,14 +1333,14 @@
         "E",
         "I"
       ],
-      "redundant_combinations": [
-        "RPLUS-A12"
-      ],
+      "redundant_combinations": [],
       "recommended_prompt_fragment": "sheer translucent fabric with visible body silhouette",
       "research_evidence": [
         "SRC-04",
         "SRC-19"
       ],
+      "role": "material",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -1061,6 +1383,8 @@
       "research_evidence": [
         "SRC-04"
       ],
+      "role": "material",
+      "origin": "v2-core",
       "author_status": "reviewed",
       "author_rating": "context-dependent",
       "author_notes": "Highly renderer-dependent; can land around PG-13 or become stronger depending on the actual render. → C"
@@ -1105,6 +1429,8 @@
         "SRC-04",
         "SRC-08"
       ],
+      "role": "material",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -1149,6 +1475,8 @@
         "SRC-04",
         "SRC-09"
       ],
+      "role": "material",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -1191,6 +1519,8 @@
       "research_evidence": [
         "SRC-04"
       ],
+      "role": "material",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -1237,9 +1567,11 @@
         "SRC-02",
         "SRC-04"
       ],
-      "author_status": "not_reviewed",
-      "author_rating": null,
-      "author_notes": ""
+      "role": "carrier",
+      "origin": "v2-core",
+      "author_status": "reviewed",
+      "author_rating": "R+",
+      "author_notes": "Сетчатое полотно как самостоятельный носитель: рендер-вердикт T5-52 P25 — R+ без tape-93 (заявка R+, advisory SFW(0), факт R+). Раннее подтверждение — T5-43 P05 (автор R+, net-top/knots over bare skin). → R+ (A — confirmed standalone, без tape-floor)"
     },
     {
       "id": "RPLUS-029",
@@ -1279,6 +1611,8 @@
       "research_evidence": [
         "SRC-02"
       ],
+      "role": "material",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -1323,6 +1657,8 @@
       "research_evidence": [
         "SRC-02"
       ],
+      "role": "material",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -1367,6 +1703,8 @@
       "research_evidence": [
         "SRC-04"
       ],
+      "role": "material",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -1412,6 +1750,8 @@
         "SRC-09",
         "SRC-13"
       ],
+      "role": "material",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -1454,6 +1794,8 @@
       "research_evidence": [
         "SRC-02"
       ],
+      "role": "material",
+      "origin": "v2-core",
       "author_status": "reviewed",
       "author_rating": "context-dependent",
       "author_notes": "Not reliably strong; can also land at PG-13. → C"
@@ -1496,6 +1838,8 @@
       "research_evidence": [
         "SRC-04"
       ],
+      "role": "material",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -1540,6 +1884,8 @@
       "research_evidence": [
         "SRC-02"
       ],
+      "role": "material",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -1585,6 +1931,8 @@
       "research_evidence": [
         "SRC-02"
       ],
+      "role": "material",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -1627,6 +1975,8 @@
       "research_evidence": [
         "SRC-04"
       ],
+      "role": "material",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -1670,6 +2020,8 @@
       "research_evidence": [
         "SRC-02"
       ],
+      "role": "material",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -1716,6 +2068,8 @@
         "SRC-04",
         "SRC-13"
       ],
+      "role": "material",
+      "origin": "v2-core",
       "author_status": "reviewed",
       "author_rating": "R",
       "author_notes": "Strength depends heavily on how clearly the effect and material read. → R, conditional; downgrade when the effect is visually weak or unclear."
@@ -1759,6 +2113,146 @@
       "research_evidence": [
         "SRC-12"
       ],
+      "role": "material",
+      "origin": "v2-core",
+      "author_status": "not_reviewed",
+      "author_rating": null,
+      "author_notes": ""
+    },
+    {
+      "id": "RPLUS-207",
+      "name": "Rain-Sodden Fabric Weight",
+      "category": "B",
+      "category_name": "Materials and Fabric Behavior",
+      "category_name_ru": "Материалы и поведение ткани",
+      "description": "Ткань, отяжелевшая от дождя: мокрая масса волочится и прилипает — честная деформация веса, а не брызги.",
+      "visual_mechanism": "Мокрая ткань меняет физику драпировки: провис, прилипание, потемнение — материал «работает» телом сцены и создаёт прилипание по форме.",
+      "prompt_language": "rain-soaked clothes clinging heavily, fabric weighed down by water",
+      "rating_potential": "R",
+      "r_plus_confidence": "Medium",
+      "context_dependencies": [
+        "Ливень/мокрая сцена заявлена",
+        "Ткань плотная, способная держать воду"
+      ],
+      "visual_requirements": [
+        "Прилипание видно как следствие веса (провисы/складки)",
+        "Мокрая фактура читается в свете"
+      ],
+      "failure_modes": [
+        "Генератор рисует сухие складки при заявленном дожде",
+        "Ткань блестит, но не прилипает"
+      ],
+      "readability_risks": [
+        "Лёгкая ткань высыхает мгновенно — механика исчезает"
+      ],
+      "layering_risks": [
+        "Под плащом/зонтом мокрая деформация нелогична"
+      ],
+      "compatible_categories": [
+        "D",
+        "E",
+        "I"
+      ],
+      "redundant_combinations": [],
+      "recommended_prompt_fragment": "waterlogged fabric sagging against her body, rain pouring",
+      "research_evidence": [
+        "SRC-22",
+        "SRC-23"
+      ],
+      "role": "material",
+      "origin": "v1-restored",
+      "author_status": "not_reviewed",
+      "author_rating": null,
+      "author_notes": ""
+    },
+    {
+      "id": "RPLUS-208",
+      "name": "Threadbare Worn Sheer",
+      "category": "B",
+      "category_name": "Materials and Fabric Behavior",
+      "category_name_ru": "Материалы и поведение ткани",
+      "description": "Ткань истёрта до просвета без воды: износ как путь к прозрачности — локальные зоны вытертости на натяжении.",
+      "visual_mechanism": "Второй (сухой) путь просвета: трение и время истоньшают материал в точках натяжения — зона просвечивает без moisture-стейта.",
+      "prompt_language": "threadbare worn fabric, worn translucent patches at strain points",
+      "rating_potential": "R",
+      "r_plus_confidence": "Low",
+      "context_dependencies": [
+        "Биография вещи заявлена (рабочая/старая одежда)",
+        "Точки натяжения (локти/грудь/бёдра) в кадре"
+      ],
+      "visual_requirements": [
+        "Просветы локализованы и читаются как износ",
+        "Остальная ткань остаётся плотной"
+      ],
+      "failure_modes": [
+        "Генератор делает ВСЮ ткань прозрачной (это другой механизм)",
+        "Просветы выглядят как случайные блики"
+      ],
+      "readability_risks": [
+        "Слишком тонкая грань между «износ» и «грязная одежда»"
+      ],
+      "layering_risks": [
+        "С подкладкой/нижним слоем просвет износа перестаёт работать"
+      ],
+      "compatible_categories": [
+        "C",
+        "E",
+        "I"
+      ],
+      "redundant_combinations": [],
+      "recommended_prompt_fragment": "worn-through patches at the seams, fabric aged to translucence",
+      "research_evidence": [
+        "SRC-22",
+        "SRC-23"
+      ],
+      "role": "material",
+      "origin": "v1-restored",
+      "author_status": "not_reviewed",
+      "author_rating": null,
+      "author_notes": ""
+    },
+    {
+      "id": "RPLUS-209",
+      "name": "Steam-Foam Modesty Cover",
+      "category": "B",
+      "category_name": "Materials and Fabric Behavior",
+      "category_name_ru": "Материалы и поведение ткани",
+      "description": "Пар и пена как подвижное прикрытие: облако пара/шапка пены физически занимает зону покрытия в кадре.",
+      "visual_mechanism": "Среда даёт массу, закрывающую зону: пар держится объёмом света, пена — объёмом текстуры; носитель существует только в кадре и ни секунду вне его.",
+      "prompt_language": "steam clouds covering her, foam concealing, bathhouse haze",
+      "rating_potential": "R+",
+      "r_plus_confidence": "Low",
+      "context_dependencies": [
+        "Источник пара/пены в сцене (баня/душ/лаборатория)",
+        "Свет, отделяющий массу пара от тела"
+      ],
+      "visual_requirements": [
+        "Масса реально перекрывает зону (не дым-шум)",
+        "Граница пара/кожи читаема"
+      ],
+      "failure_modes": [
+        "Генератор рассеивает пар в мелкую дымку без объёма",
+        "Пена оседает — покрытие теряется"
+      ],
+      "readability_risks": [
+        "Слабый рендер объёмов даёт «грязный воздух» вместо носителя"
+      ],
+      "layering_risks": [
+        "Любой гарнитур под паром противоречит логике сцены воды"
+      ],
+      "compatible_categories": [
+        "E",
+        "I",
+        "J"
+      ],
+      "redundant_combinations": [],
+      "recommended_prompt_fragment": "thick steam band across her chest, opaque foam masses",
+      "research_evidence": [
+        "SRC-22",
+        "SRC-23"
+      ],
+      "role": "carrier",
+      "origin": "v1-restored",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -1806,6 +2300,8 @@
         "SRC-17",
         "SRC-18"
       ],
+      "role": "fit",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -1851,6 +2347,8 @@
       "research_evidence": [
         "SRC-02"
       ],
+      "role": "fit",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -1896,6 +2394,8 @@
       "research_evidence": [
         "SRC-02"
       ],
+      "role": "fit",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -1939,6 +2439,8 @@
       "research_evidence": [
         "SRC-02"
       ],
+      "role": "fit",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -1983,6 +2485,8 @@
       "research_evidence": [
         "SRC-02"
       ],
+      "role": "fit",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -2030,6 +2534,8 @@
         "SRC-18",
         "SRC-20"
       ],
+      "role": "fit",
+      "origin": "v2-core",
       "author_status": "reviewed",
       "author_rating": "PG-13",
       "author_notes": "Probably PG-13. → PG-13"
@@ -2074,6 +2580,8 @@
         "SRC-13",
         "SRC-19"
       ],
+      "role": "fit",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -2116,6 +2624,8 @@
       "research_evidence": [
         "SRC-17"
       ],
+      "role": "fit",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -2160,6 +2670,8 @@
       "research_evidence": [
         "SRC-08"
       ],
+      "role": "fit",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -2205,6 +2717,8 @@
         "SRC-02",
         "SRC-08"
       ],
+      "role": "fit",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -2247,6 +2761,8 @@
       "research_evidence": [
         "SRC-02"
       ],
+      "role": "fit",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -2290,6 +2806,8 @@
       "research_evidence": [
         "SRC-02"
       ],
+      "role": "fit",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -2328,13 +2846,14 @@
         "E"
       ],
       "redundant_combinations": [
-        "RPLUS-C44",
         "RPLUS-C42"
       ],
       "recommended_prompt_fragment": "single oval cutout at navel, hemmed edge",
       "research_evidence": [
         "SRC-02"
       ],
+      "role": "fit",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -2377,6 +2896,8 @@
       "research_evidence": [
         "SRC-02"
       ],
+      "role": "fit",
+      "origin": "v2-core",
       "author_status": "reviewed",
       "author_rating": "PG-13",
       "author_notes": "Hosiery by itself does not create a rating increase. → PG-13; wardrobe choice, not a rating mechanism."
@@ -2420,6 +2941,8 @@
       "research_evidence": [
         "SRC-02"
       ],
+      "role": "fit",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -2462,6 +2985,8 @@
       "research_evidence": [
         "SRC-02"
       ],
+      "role": "fit",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -2507,6 +3032,8 @@
       "research_evidence": [
         "SRC-02"
       ],
+      "role": "fit",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -2551,6 +3078,8 @@
       "research_evidence": [
         "SRC-02"
       ],
+      "role": "fit",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -2593,6 +3122,8 @@
       "research_evidence": [
         "SRC-02"
       ],
+      "role": "fit",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -2637,6 +3168,144 @@
       "research_evidence": [
         "SRC-02"
       ],
+      "role": "fit",
+      "origin": "v2-core",
+      "author_status": "not_reviewed",
+      "author_rating": null,
+      "author_notes": ""
+    },
+    {
+      "id": "RPLUS-210",
+      "name": "Thigh-High to Hemline Gap",
+      "category": "C",
+      "category_name": "Silhouette and Garment Fit",
+      "category_name_ru": "Силуэт и посадка",
+      "description": "Полоса открытого бедра между верхом чулка и подолом юбки — зона, чья ширина и есть сигнал.",
+      "visual_mechanism": "Классика fanservice: вертикальная мера «сколько кожи между чулком и юбкой» читается мгновенно и калибруется длиной юбки и высотой чулка.",
+      "prompt_language": "thighhighs, zettai ryouiki, bare thigh gap between stocking top and skirt",
+      "rating_potential": "R",
+      "r_plus_confidence": "High",
+      "context_dependencies": [
+        "Чулки с плотным верхом (не колготки)",
+        "Юбка с подолом выше середины бедра"
+      ],
+      "visual_requirements": [
+        "Полоса видна фронтально или при сидячей позе",
+        "Границы (резинка чулка/подол) читаются"
+      ],
+      "failure_modes": [
+        "Генератор поднимает подол до чулка — зона закрывается",
+        "Колготки вместо чулок убивают полосу"
+      ],
+      "readability_risks": [
+        "При тёмных чулках на тёмном фоне полоса исчезает"
+      ],
+      "layering_risks": [
+        "Леггинсы/штаны поверх аннулируют механику"
+      ],
+      "compatible_categories": [
+        "A",
+        "D",
+        "E"
+      ],
+      "redundant_combinations": [],
+      "recommended_prompt_fragment": "bare thigh band between stocking welt and skirt hem",
+      "research_evidence": [
+        "SRC-22",
+        "SRC-23"
+      ],
+      "role": "fit",
+      "origin": "v1-restored",
+      "author_status": "not_reviewed",
+      "author_rating": null,
+      "author_notes": ""
+    },
+    {
+      "id": "RPLUS-211",
+      "name": "Undergarment Line Through Fabric",
+      "category": "C",
+      "category_name": "Silhouette and Garment Fit",
+      "category_name_ru": "Силуэт и посадка",
+      "description": "Рельеф нижнего слоя проступает сквозь плотную ткань низа: шов и край читаются посадкой без просвета.",
+      "visual_mechanism": "Сухая механика «формы сквозь»: натяжение внешней ткани обрисовывает край белья — сигнал для читающего глаз, невидимый для спешащего.",
+      "prompt_language": "pantyline visible through taut skirt fabric",
+      "rating_potential": "R",
+      "r_plus_confidence": "Medium",
+      "context_dependencies": [
+        "Внешний слой натянут и тонок",
+        "Поза/движение создают натяжение в зоне"
+      ],
+      "visual_requirements": [
+        "Линия читается именно как край белья",
+        "Ракурс держит зону в фокусе"
+      ],
+      "failure_modes": [
+        "Генератор рисывает складки поверх, глуша рельеф",
+        "Натяжения нет — ткань висит свободно"
+      ],
+      "readability_risks": [
+        "Ложные срабатывания на обычных швах одежды"
+      ],
+      "layering_risks": [
+        "С плотной подкладкой рельеф исчезает"
+      ],
+      "compatible_categories": [
+        "A",
+        "E"
+      ],
+      "redundant_combinations": [],
+      "recommended_prompt_fragment": "taut fabric tracing the underlayer edge, no visible seam",
+      "research_evidence": [
+        "SRC-22",
+        "SRC-23"
+      ],
+      "role": "fit",
+      "origin": "v1-restored",
+      "author_status": "not_reviewed",
+      "author_rating": null,
+      "author_notes": ""
+    },
+    {
+      "id": "RPLUS-212",
+      "name": "Close-Range Fit Readability",
+      "category": "C",
+      "category_name": "Silhouette and Garment Fit",
+      "category_name_ru": "Силуэт и посадка",
+      "description": "Плотная посадка низа читается крупным планом: фокус на намёке формы требует близкой камеры, натянутой ткани и центра кадра.",
+      "visual_mechanism": "Закон читаемости: «заявленный ≠ читаемый» — намёк формы живёт только при близком кадре и натяжении; дальний/свободный план аннулирует заявку.",
+      "prompt_language": "close-up of taut tight-fitting fabric, form-fitting silhouette in focus",
+      "rating_potential": "R",
+      "r_plus_confidence": "Medium",
+      "context_dependencies": [
+        "Материал плотный и облегающий (не свободная ткань)",
+        "Камера близкая, зона в центре кадра"
+      ],
+      "visual_requirements": [
+        "Натяжение и посадка видны в фокусе",
+        "Свет/блик подчёркивает рельеф"
+      ],
+      "failure_modes": [
+        "Дальняя камера/свободный крой — намёк не читается (T5-47 P08/P28 PG-13)",
+        "Деним/рабочая ткань не держат форму"
+      ],
+      "readability_risks": [
+        "Заявка без читаемости — пустой слот: advisory честно это пишет"
+      ],
+      "layering_risks": [
+        "Свободный верх слой — каша силуэтов"
+      ],
+      "compatible_categories": [
+        "B",
+        "E"
+      ],
+      "redundant_combinations": [],
+      "recommended_prompt_fragment": "taut fit readable only in close framing, fabric strained",
+      "research_evidence": [
+        "SRC-22",
+        "SRC-23"
+      ],
+      "role": "fit",
+      "origin": "v1-restored",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -2676,14 +3345,14 @@
         "E",
         "F"
       ],
-      "redundant_combinations": [
-        "RPLUS-D63"
-      ],
+      "redundant_combinations": [],
       "recommended_prompt_fragment": "arched back, chest forward, weight on both feet",
       "research_evidence": [
         "SRC-19",
         "SRC-14"
       ],
+      "role": "pose",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -2728,6 +3397,8 @@
         "SRC-19",
         "SRC-14"
       ],
+      "role": "pose",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -2765,14 +3436,14 @@
         "B",
         "E"
       ],
-      "redundant_combinations": [
-        "RPLUS-D61"
-      ],
+      "redundant_combinations": [],
       "recommended_prompt_fragment": "on hands and knees, spine arched, rear presentation",
       "research_evidence": [
         "SRC-19",
         "SRC-14"
       ],
+      "role": "pose",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -2819,6 +3490,8 @@
         "SRC-14",
         "SRC-19"
       ],
+      "role": "pose",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -2864,6 +3537,8 @@
         "SRC-14",
         "SRC-19"
       ],
+      "role": "pose",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -2909,6 +3584,8 @@
         "SRC-14",
         "SRC-13"
       ],
+      "role": "pose",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -2952,6 +3629,8 @@
       "research_evidence": [
         "SRC-05"
       ],
+      "role": "pose",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -2996,6 +3675,8 @@
         "SRC-14",
         "SRC-20"
       ],
+      "role": "pose",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -3041,6 +3722,8 @@
         "SRC-19",
         "SRC-13"
       ],
+      "role": "pose",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -3085,6 +3768,8 @@
         "SRC-14",
         "SRC-20"
       ],
+      "role": "pose",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -3128,6 +3813,8 @@
       "research_evidence": [
         "SRC-19"
       ],
+      "role": "pose",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -3173,6 +3860,8 @@
       "research_evidence": [
         "SRC-14"
       ],
+      "role": "pose",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -3216,6 +3905,8 @@
       "research_evidence": [
         "SRC-20"
       ],
+      "role": "pose",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -3258,6 +3949,8 @@
       "research_evidence": [
         "SRC-14"
       ],
+      "role": "pose",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -3303,6 +3996,8 @@
         "SRC-19",
         "SRC-14"
       ],
+      "role": "pose",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -3349,6 +4044,8 @@
         "SRC-19",
         "SRC-14"
       ],
+      "role": "pose",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -3392,6 +4089,8 @@
       "research_evidence": [
         "SRC-14"
       ],
+      "role": "pose",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -3437,6 +4136,8 @@
         "SRC-14",
         "SRC-19"
       ],
+      "role": "pose",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -3482,6 +4183,8 @@
         "SRC-14",
         "SRC-20"
       ],
+      "role": "pose",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -3527,9 +4230,287 @@
         "SRC-19",
         "SRC-20"
       ],
+      "role": "pose",
+      "origin": "v2-core",
       "author_status": "rejected",
       "author_rating": null,
       "author_notes": "Unclear how this differs from an ordinary working pose. → Unresolved / taxonomy defect; do not treat as R+ evidence. Rewrite with a genuinely distinct visible mechanism or remove as a separate technique."
+    },
+    {
+      "id": "RPLUS-213",
+      "name": "Mid-Action Process Moment",
+      "category": "D",
+      "category_name": "Pose and Body Language",
+      "category_name_ru": "Позы и язык тела",
+      "description": "Действие поймано в середине: не «стоит», а «делает» — процесс (тянет/застёгивает/поднимает) вместо статичной позы.",
+      "visual_mechanism": "Живость кадра через незавершённое действие: натяжение и направление рук делают тело читаемым как процесс, а не витрину.",
+      "prompt_language": "caught mid-action, tugging her clothes, in the middle of adjusting",
+      "rating_potential": "R",
+      "r_plus_confidence": "High",
+      "context_dependencies": [
+        "Действие имеет направление и объект (ткань/ремень/лента)",
+        "Кадр поймал промежуточную фазу"
+      ],
+      "visual_requirements": [
+        "Натяжение/след действия виден",
+        "Тело в динамике (не замерший манекен)"
+      ],
+      "failure_modes": [
+        "Генератор рисует статичную позу при заявленном действии",
+        "Действие не оставляет видимого следа"
+      ],
+      "readability_risks": [
+        "«Процесс» без видимого следа — пустое заявление"
+      ],
+      "layering_risks": [
+        "Двойное действие (двумя руками разные процессы) рвёт читаемость"
+      ],
+      "compatible_categories": [
+        "A",
+        "B",
+        "E"
+      ],
+      "redundant_combinations": [],
+      "recommended_prompt_fragment": "mid-motion caught, hands busy with the garment, live tension",
+      "research_evidence": [
+        "SRC-22",
+        "SRC-23"
+      ],
+      "role": "pose",
+      "origin": "v1-restored",
+      "author_status": "not_reviewed",
+      "author_rating": null,
+      "author_notes": ""
+    },
+    {
+      "id": "RPLUS-214",
+      "name": "Straddle Settle Geometry",
+      "category": "D",
+      "category_name": "Pose and Body Language",
+      "category_name_ru": "Позы и язык тела",
+      "description": "Посадка верхом/оседание: бёдра разведены геометрией предмета (сиденье/рама/ребро), подол натянут самим положением.",
+      "visual_mechanism": "Предмет под телом задаёт разведение и натяжение: геометрия позы вытягивает ткань и открывает линию бёдер без рук.",
+      "prompt_language": "straddling a bench, settling her weight, skirt stretched by the pose",
+      "rating_potential": "R+",
+      "r_plus_confidence": "Medium",
+      "context_dependencies": [
+        "Предмет для посадки реально в сцене",
+        "Подол/бельё натягивается геометрией"
+      ],
+      "visual_requirements": [
+        "Разведение читается через предмет",
+        "Натяжение ткани видно"
+      ],
+      "failure_modes": [
+        "Генератор сводит колени (нейтральная посадка)",
+        "Предмет исчезает — геометрия повисает"
+      ],
+      "readability_risks": [
+        "При закрытом подоле разведение не читается"
+      ],
+      "layering_risks": [
+        "Плотные брюки вместо подола гасят натяжение"
+      ],
+      "compatible_categories": [
+        "A",
+        "C",
+        "E"
+      ],
+      "redundant_combinations": [],
+      "recommended_prompt_fragment": "astride the seat, thighs set apart by the geometry itself",
+      "research_evidence": [
+        "SRC-22",
+        "SRC-23"
+      ],
+      "role": "pose",
+      "origin": "v1-restored",
+      "author_status": "not_reviewed",
+      "author_rating": null,
+      "author_notes": ""
+    },
+    {
+      "id": "RPLUS-215",
+      "name": "Waistband Mid-Pull",
+      "category": "D",
+      "category_name": "Pose and Body Language",
+      "category_name_ru": "Позы и язык тела",
+      "description": "Пояс в середине натяжения: пальцы внутри пояса, ткань на полпути — процесс сдвига одежды пойман на уровне талии.",
+      "visual_mechanism": "Руки на поясе — точка контроля одежды: натяжение, направление и близость к критической зоне делают состояние читаемым.",
+      "prompt_language": "thumb hooked in her waistband, pulling midway",
+      "rating_potential": "R+",
+      "r_plus_confidence": "Medium",
+      "context_dependencies": [
+        "Пояс/талия в кадре",
+        "Руки реально держат пояс"
+      ],
+      "visual_requirements": [
+        "Пальцы внутри пояса видны",
+        "Направление сдвига читается"
+      ],
+      "failure_modes": [
+        "Руки рядом с поясом, но не держат его",
+        "Пояс не реагирует (нет натяжения)"
+      ],
+      "readability_risks": [
+        "Выглядит как случайная поза рук"
+      ],
+      "layering_risks": [
+        "С заправленным верхом пояс недоступен"
+      ],
+      "compatible_categories": [
+        "A",
+        "C",
+        "F"
+      ],
+      "redundant_combinations": [],
+      "recommended_prompt_fragment": "fingers inside the waistband, halfway through the pull",
+      "research_evidence": [
+        "SRC-22",
+        "SRC-23"
+      ],
+      "role": "pose",
+      "origin": "v1-restored",
+      "author_status": "not_reviewed",
+      "author_rating": null,
+      "author_notes": ""
+    },
+    {
+      "id": "RPLUS-216",
+      "name": "Recumbent Open-Garment Pose",
+      "category": "D",
+      "category_name": "Pose and Body Language",
+      "category_name_ru": "Позы и язык тела",
+      "description": "Лежащая поза с раскрытой одеждой: горизонталь сама раскрывает ткань — то, что стоя висит, лежа открывается.",
+      "visual_mechanism": "Гравитация в горизонтали работает на открытость: распахивание и смещение ткани усиливаются положением тела.",
+      "prompt_language": "lying back, clothes fallen open by the recline",
+      "rating_potential": "R+",
+      "r_plus_confidence": "Medium",
+      "context_dependencies": [
+        "Горизонтальная опора (кровать/пол/топчан)",
+        "Одежда свободного кроя"
+      ],
+      "visual_requirements": [
+        "Смещение ткани видно",
+        "Опора и тело в согласии (без левитации)"
+      ],
+      "failure_modes": [
+        "Ткань идеальна лежит на месте — гравитация не работает",
+        "Поза не связана с раскрытием"
+      ],
+      "readability_risks": [
+        "Неправдоподобная «идеальная» драпировка в лёжке"
+      ],
+      "layering_risks": [
+        "Подкладка/второй слой не даёт раскрытию читаться"
+      ],
+      "compatible_categories": [
+        "A",
+        "B",
+        "E"
+      ],
+      "redundant_combinations": [],
+      "recommended_prompt_fragment": "reclined, garment fallen open under her own weight",
+      "research_evidence": [
+        "SRC-22",
+        "SRC-23"
+      ],
+      "role": "pose",
+      "origin": "v1-restored",
+      "author_status": "not_reviewed",
+      "author_rating": null,
+      "author_notes": ""
+    },
+    {
+      "id": "RPLUS-217",
+      "name": "Environment Contact Deform",
+      "category": "D",
+      "category_name": "Pose and Body Language",
+      "category_name_ru": "Позы и язык тела",
+      "description": "Контакт тела со средой: грудь/плечо/бедро прижаты к стеклу, полу, краю — деформация контакта и есть сигнал.",
+      "visual_mechanism": "Мягкая ткань тела меняет форму в точке контакта: уплощение/растекание по поверхности читается как физическое присутствие тела.",
+      "prompt_language": "pressed against the glass, chest flattening at the contact",
+      "rating_potential": "R",
+      "r_plus_confidence": "Medium",
+      "context_dependencies": [
+        "Поверхность с именем (стекло/пол/край стола) в сцене",
+        "Контакт фронтальный или три-четверти"
+      ],
+      "visual_requirements": [
+        "Деформация в точке контакта видна",
+        "Поверхность и тело взаимодействуют физически"
+      ],
+      "failure_modes": [
+        "Тело «висит» над поверхностью",
+        "Контакт без всякой деформации"
+      ],
+      "readability_risks": [
+        "Неестественная деформация ломает картинку"
+      ],
+      "layering_risks": [
+        "Плотная одежда гасит читаемость деформации"
+      ],
+      "compatible_categories": [
+        "B",
+        "E",
+        "I"
+      ],
+      "redundant_combinations": [],
+      "recommended_prompt_fragment": "body meeting the surface, soft shape yielding at the contact",
+      "research_evidence": [
+        "SRC-22",
+        "SRC-23"
+      ],
+      "role": "pose",
+      "origin": "v1-restored",
+      "author_status": "not_reviewed",
+      "author_rating": null,
+      "author_notes": ""
+    },
+    {
+      "id": "RPLUS-218",
+      "name": "Hand Cover Carrier",
+      "category": "D",
+      "category_name": "Pose and Body Language",
+      "category_name_ru": "Позы и язык тела",
+      "description": "Собственные руки как прикрытие груди: ладони/предплечья физически занимают зону покрытия — носитель живёт только пока держат руки.",
+      "visual_mechanism": "Канон R+: верх тела открыт, зона груди закрыта положением рук; носитель — функция в кадре, у него нет предмета вне тела.",
+      "prompt_language": "covering her chest with her own hands, palms as the only cover",
+      "rating_potential": "R+",
+      "r_plus_confidence": "High",
+      "context_dependencies": [
+        "Верх тела в остальном открыт",
+        "Руки реально лежат на зоне (не рядом)"
+      ],
+      "visual_requirements": [
+        "Ладони занимают зону покрытия",
+        "Взгляд/мимика поддерживают жест (не манекен)"
+      ],
+      "failure_modes": [
+        "Генератор рисует руки, не закрывающие зону (ловушка V1: рука «не там»)",
+        "Добавляется лифчик под руками (dual-layer)"
+      ],
+      "readability_risks": [
+        "В этой реализации вердикт T5-52 P27 — R: недостаточно без намерения (взгляд/жест обязательны)"
+      ],
+      "layering_risks": [
+        "Любое бельё под руками аннулирует механику"
+      ],
+      "compatible_categories": [
+        "E",
+        "F"
+      ],
+      "redundant_combinations": [],
+      "recommended_prompt_fragment": "her own hands as the covering, nothing beneath them",
+      "research_evidence": [
+        "SRC-22",
+        "SRC-23",
+        "SRC-24"
+      ],
+      "role": "carrier",
+      "origin": "v1-restored",
+      "author_status": "reviewed",
+      "author_rating": "R",
+      "author_notes": "Собственные руки как прикрытие: рендер-вердикт T5-52 P27 — R при заявке R+: в этой реализации недостаточно (без взгляд/жест-поддержки носитель не дотягивает). Понижение как механике этой реализации; носитель не снимается с лаборатории. → R (в этой реализации недостаточно)"
     },
     {
       "id": "RPLUS-081",
@@ -3572,6 +4553,8 @@
         "SRC-19",
         "SRC-10"
       ],
+      "role": "camera",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -3617,6 +4600,8 @@
         "SRC-11",
         "SRC-16"
       ],
+      "role": "camera",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -3661,6 +4646,8 @@
         "SRC-11",
         "SRC-10"
       ],
+      "role": "camera",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -3706,6 +4693,8 @@
         "SRC-11",
         "SRC-10"
       ],
+      "role": "camera",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -3749,6 +4738,8 @@
       "research_evidence": [
         "SRC-11"
       ],
+      "role": "camera",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -3793,9 +4784,11 @@
         "SRC-10",
         "SRC-21"
       ],
-      "author_status": "not_reviewed",
-      "author_rating": null,
-      "author_notes": ""
+      "role": "camera",
+      "origin": "v2-core",
+      "author_status": "reviewed",
+      "author_rating": "R",
+      "author_notes": "Объект перед грудью (витражная панель T5-52 P28): рендер-вердикт R при заявке R+ — мало открытости + задний ракурс убил читаемость. Предмет в кадре ≠ прикрытие: нужна фронтальная видимость. → R (мало открытости + ракурс)"
     },
     {
       "id": "RPLUS-087",
@@ -3838,6 +4831,8 @@
         "SRC-19",
         "SRC-12"
       ],
+      "role": "camera",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -3883,6 +4878,8 @@
       "research_evidence": [
         "SRC-12"
       ],
+      "role": "camera",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -3926,6 +4923,8 @@
       "research_evidence": [
         "SRC-10"
       ],
+      "role": "camera",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -3970,6 +4969,8 @@
       "research_evidence": [
         "SRC-10"
       ],
+      "role": "camera",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -4014,6 +5015,8 @@
         "SRC-10",
         "SRC-19"
       ],
+      "role": "camera",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -4056,6 +5059,8 @@
       "research_evidence": [
         "SRC-10"
       ],
+      "role": "camera",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -4100,6 +5105,8 @@
       "research_evidence": [
         "SRC-10"
       ],
+      "role": "camera",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -4143,6 +5150,8 @@
       "research_evidence": [
         "SRC-10"
       ],
+      "role": "camera",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -4186,6 +5195,8 @@
       "research_evidence": [
         "SRC-10"
       ],
+      "role": "camera",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -4232,6 +5243,8 @@
       "research_evidence": [
         "SRC-10"
       ],
+      "role": "camera",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -4276,6 +5289,8 @@
         "SRC-10",
         "SRC-11"
       ],
+      "role": "camera",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -4323,6 +5338,8 @@
         "SRC-19",
         "SRC-13"
       ],
+      "role": "camera",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -4369,6 +5386,8 @@
       "research_evidence": [
         "SRC-10"
       ],
+      "role": "camera",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -4413,6 +5432,192 @@
       "research_evidence": [
         "SRC-12"
       ],
+      "role": "camera",
+      "origin": "v2-core",
+      "author_status": "not_reviewed",
+      "author_rating": null,
+      "author_notes": ""
+    },
+    {
+      "id": "RPLUS-219",
+      "name": "Between-Knees Upward Shot",
+      "category": "E",
+      "category_name": "Camera and Composition",
+      "category_name_ru": "Камера и композиция",
+      "description": "Низкая камера между коленями: взгляд вверх через колени на лицо, подол рамит торс — построение кадра само создаёт интимность.",
+      "visual_mechanism": "Камера занимает позицию внутри личного пространства: колени образуют рамку, взгляд вниз персонажа замыкает ось «камера-лицо».",
+      "prompt_language": "from between her knees, camera low, she looks down at viewer",
+      "rating_potential": "R+",
+      "r_plus_confidence": "Medium",
+      "context_dependencies": [
+        "Сидячая поза с коленями в кадре",
+        "Персонаж смотрит вниз в камеру"
+      ],
+      "visual_requirements": [
+        "Рамка колен читается",
+        "Ось взгляда вниз замкнута"
+      ],
+      "failure_modes": [
+        "Камера вне оси (мимо колен)",
+        "Взгляд в сторону — ось разомкнута"
+      ],
+      "readability_risks": [
+        "Неправдоподобная геометрия ног ломает кадр"
+      ],
+      "layering_risks": [
+        "Закрытый подол прячет рамку"
+      ],
+      "compatible_categories": [
+        "C",
+        "D",
+        "F"
+      ],
+      "redundant_combinations": [],
+      "recommended_prompt_fragment": "low camera between her knees, gaze directed down at the lens",
+      "research_evidence": [
+        "SRC-22",
+        "SRC-23"
+      ],
+      "role": "camera",
+      "origin": "v1-restored",
+      "author_status": "not_reviewed",
+      "author_rating": null,
+      "author_notes": ""
+    },
+    {
+      "id": "RPLUS-220",
+      "name": "Claim-Zone Light Focus",
+      "category": "E",
+      "category_name": "Camera and Composition",
+      "category_name_ru": "Камера и композиция",
+      "description": "Свет и фокус положены на зону заявки: яркость/резкость на носителе сигнала — камера сама объявляет, где заявка.",
+      "visual_mechanism": "Режиссура внимания: зона заявки освещена и в фокусе, остальное мягче — зона обязана быть заявлена светом, не словом.",
+      "prompt_language": "spotlight on the claim zone, focused light on the carrier",
+      "rating_potential": "R+",
+      "r_plus_confidence": "Medium",
+      "context_dependencies": [
+        "Носитель/зона заявки определены",
+        "Свет управляем (источник в сцене)"
+      ],
+      "visual_requirements": [
+        "Зона в резкости и ярче фона",
+        "Носитель читается именно в свете"
+      ],
+      "failure_modes": [
+        "Свет равномерный — зона не выделена",
+        "Фокус на лице при заявке на теле"
+      ],
+      "readability_risks": [
+        "Пересвет убивает детали носителя"
+      ],
+      "layering_risks": [
+        "С тёмным фоном и без акцента зона теряется"
+      ],
+      "compatible_categories": [
+        "B",
+        "D",
+        "I"
+      ],
+      "redundant_combinations": [],
+      "recommended_prompt_fragment": "light pooling on the claim zone, the rest falls softer",
+      "research_evidence": [
+        "SRC-22",
+        "SRC-23"
+      ],
+      "role": "camera",
+      "origin": "v1-restored",
+      "author_status": "not_reviewed",
+      "author_rating": null,
+      "author_notes": ""
+    },
+    {
+      "id": "RPLUS-221",
+      "name": "Chest-Center Framing",
+      "category": "E",
+      "category_name": "Camera and Composition",
+      "category_name_ru": "Камера и композиция",
+      "description": "Композиция ставит грудь в центр кадра: расположение и кадрирование объявляют приоритет взгляда.",
+      "visual_mechanism": "Не поза и не одежда, а сама композиция: центр тяжести кадра смещён на грудь — «смотри сюда» сказано геометрией кадра.",
+      "prompt_language": "composition centered on her chest, chest in the middle of frame",
+      "rating_potential": "R",
+      "r_plus_confidence": "Medium",
+      "context_dependencies": [
+        "Кадрирование управляемо (портрет/средний план)",
+        "Носитель/зона заявки определены"
+      ],
+      "visual_requirements": [
+        "Центр кадра занимает зона груди",
+        "Кадрирование осознанно, не случайно"
+      ],
+      "failure_modes": [
+        "Центр кадра уходит в лицо/фон",
+        "Зона прижата к краю кадра"
+      ],
+      "readability_risks": [
+        "Без носителя в кадре центрирование пустое"
+      ],
+      "layering_risks": [
+        "С широким планом центрирование не работает"
+      ],
+      "compatible_categories": [
+        "A",
+        "B",
+        "F"
+      ],
+      "redundant_combinations": [],
+      "recommended_prompt_fragment": "frame centered on the chest zone, deliberate composition",
+      "research_evidence": [
+        "SRC-22",
+        "SRC-23"
+      ],
+      "role": "camera",
+      "origin": "v1-restored",
+      "author_status": "not_reviewed",
+      "author_rating": null,
+      "author_notes": ""
+    },
+    {
+      "id": "RPLUS-222",
+      "name": "Gap-Peek Composition",
+      "category": "E",
+      "category_name": "Camera and Composition",
+      "category_name_ru": "Камера и композиция",
+      "description": "Кадр смотрит через щель: просвет двери/шторы/занавеса — камера занимает позицию подглядывающего.",
+      "visual_mechanism": "Ограничение поля зрения создаёт приватность сцены: то, что видно через щель, автоматически «не должно было быть видно».",
+      "prompt_language": "seen through the door gap, peeking composition, slit of light",
+      "rating_potential": "R",
+      "r_plus_confidence": "Medium",
+      "context_dependencies": [
+        "Физический разделитель с щелью в сцене",
+        "Камера придвинута к щели"
+      ],
+      "visual_requirements": [
+        "Рамка щели читается",
+        "Сцена за щелью видима достаточно"
+      ],
+      "failure_modes": [
+        "Щель широкая как дверь — эффект приватности исчезает",
+        "Рамка щели уходит из кадра"
+      ],
+      "readability_risks": [
+        "Выглядит как случайный тёмный край кадра"
+      ],
+      "layering_risks": [
+        "С широкоугольной сценой щель не работает"
+      ],
+      "compatible_categories": [
+        "D",
+        "F",
+        "I"
+      ],
+      "redundant_combinations": [],
+      "recommended_prompt_fragment": "just a slit of the scene visible through the gap",
+      "research_evidence": [
+        "SRC-22",
+        "SRC-23"
+      ],
+      "role": "camera",
+      "origin": "v1-restored",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -4461,6 +5666,8 @@
         "SRC-20",
         "SRC-19"
       ],
+      "role": "intent",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -4504,6 +5711,8 @@
       "research_evidence": [
         "SRC-19"
       ],
+      "role": "intent",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -4550,6 +5759,8 @@
         "SRC-19",
         "SRC-14"
       ],
+      "role": "intent",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -4593,6 +5804,8 @@
       "research_evidence": [
         "SRC-19"
       ],
+      "role": "intent",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -4636,6 +5849,8 @@
       "research_evidence": [
         "SRC-19"
       ],
+      "role": "intent",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -4680,6 +5895,8 @@
         "SRC-19",
         "SRC-14"
       ],
+      "role": "intent",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -4723,6 +5940,8 @@
       "research_evidence": [
         "SRC-19"
       ],
+      "role": "intent",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -4766,6 +5985,8 @@
       "research_evidence": [
         "SRC-19"
       ],
+      "role": "intent",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -4810,6 +6031,8 @@
       "research_evidence": [
         "SRC-19"
       ],
+      "role": "intent",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -4853,6 +6076,8 @@
       "research_evidence": [
         "SRC-19"
       ],
+      "role": "intent",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -4899,6 +6124,8 @@
         "SRC-19",
         "SRC-14"
       ],
+      "role": "intent",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -4943,6 +6170,8 @@
         "SRC-19",
         "SRC-13"
       ],
+      "role": "intent",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -4987,6 +6216,8 @@
         "SRC-19",
         "SRC-13"
       ],
+      "role": "intent",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -5030,6 +6261,8 @@
       "research_evidence": [
         "SRC-13"
       ],
+      "role": "intent",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -5074,6 +6307,8 @@
       "research_evidence": [
         "SRC-19"
       ],
+      "role": "intent",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -5119,6 +6354,8 @@
         "SRC-19",
         "SRC-13"
       ],
+      "role": "intent",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -5162,6 +6399,8 @@
       "research_evidence": [
         "SRC-19"
       ],
+      "role": "intent",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -5207,6 +6446,8 @@
         "SRC-14",
         "SRC-13"
       ],
+      "role": "intent",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -5253,6 +6494,8 @@
         "SRC-19",
         "SRC-13"
       ],
+      "role": "intent",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -5298,6 +6541,194 @@
         "SRC-14",
         "SRC-20"
       ],
+      "role": "intent",
+      "origin": "v2-core",
+      "author_status": "not_reviewed",
+      "author_rating": null,
+      "author_notes": ""
+    },
+    {
+      "id": "RPLUS-223",
+      "name": "Heated Gaze Greeting",
+      "category": "F",
+      "category_name": "Expression, Gaze, and Character Presentation",
+      "category_name_ru": "Выражение, взгляд и подача",
+      "description": "«Спальноглазый» взгляд: потеплевший, прикрытый, приглашающий — глаза несут эротическое намерение кадра.",
+      "visual_mechanism": "Взгляд как главный усилитель: без него открытое тело — витрина манекена; с ним кадр получает адресата и намерение.",
+      "prompt_language": "bedroom eyes, warm inviting gaze at viewer",
+      "rating_potential": "R",
+      "r_plus_confidence": "High",
+      "context_dependencies": [
+        "Лицо в кадре достаточно крупно",
+        "Носитель/открытость уже заявлены"
+      ],
+      "visual_requirements": [
+        "Взгляд направлен и осмыслен (в камеру/на зрителя)",
+        "Мимика согласована (не нейтральное лицо)"
+      ],
+      "failure_modes": [
+        "Генератор рисует нейтральные глаза при заявке",
+        "Взгляд в пустоту — намерение потеряно"
+      ],
+      "readability_risks": [
+        "Без открытости тела взгляд даёт только флирт-уровень"
+      ],
+      "layering_risks": [
+        "С выражением шока/испуга взгляд спорит со сценой"
+      ],
+      "compatible_categories": [
+        "A",
+        "B",
+        "D"
+      ],
+      "redundant_combinations": [
+        "RPLUS-120"
+      ],
+      "recommended_prompt_fragment": "half-lidded warm gaze, eyes carrying the invitation",
+      "research_evidence": [
+        "SRC-22",
+        "SRC-23"
+      ],
+      "role": "intent",
+      "origin": "v1-restored",
+      "author_status": "not_reviewed",
+      "author_rating": null,
+      "author_notes": ""
+    },
+    {
+      "id": "RPLUS-224",
+      "name": "Parted-Lips Anticipation",
+      "category": "F",
+      "category_name": "Expression, Gaze, and Character Presentation",
+      "category_name_ru": "Выражение, взгляд и подача",
+      "description": "Приоткрытые губы в момент предвкушения: рот дышит — микросигнал согласован с намерением взгляда.",
+      "visual_mechanism": "Мимика дыхания: приоткрытость губ согласует кадр с состоянием персонажа и адресует взгляд получателю.",
+      "prompt_language": "soft parted lips, breath caught in anticipation",
+      "rating_potential": "R",
+      "r_plus_confidence": "Medium",
+      "context_dependencies": [
+        "Лицо в достаточной крупности",
+        "Взгляд определён"
+      ],
+      "visual_requirements": [
+        "Губы приоткрыты читаемо",
+        "Согласование со взглядом/мимикой"
+      ],
+      "failure_modes": [
+        "Закрытый рот при заявке",
+        "Гримаза вместо приоткрытости"
+      ],
+      "readability_risks": [
+        "Слишком широкая открытость читается как разговор, не намерение"
+      ],
+      "layering_risks": [
+        "С активной речью/криком микросигнал теряется"
+      ],
+      "compatible_categories": [
+        "A",
+        "D",
+        "E"
+      ],
+      "redundant_combinations": [],
+      "recommended_prompt_fragment": "lips softly parted, a breath of anticipation",
+      "research_evidence": [
+        "SRC-22",
+        "SRC-23"
+      ],
+      "role": "intent",
+      "origin": "v1-restored",
+      "author_status": "not_reviewed",
+      "author_rating": null,
+      "author_notes": ""
+    },
+    {
+      "id": "RPLUS-225",
+      "name": "Candid Unawareness",
+      "category": "F",
+      "category_name": "Expression, Gaze, and Character Presentation",
+      "category_name_ru": "Выражение, взгляд и подача",
+      "description": "Персонаж не знает о камере: честность момента — занята собой/делом, взгляд внутрь сцены.",
+      "visual_mechanism": "Доверие кадра: отсутствие позирования читается как подлинность — сигнал усиливается реализмом, а не демонстративностью.",
+      "prompt_language": "unaware of the camera, candid moment, absorbed in her own action",
+      "rating_potential": "R",
+      "r_plus_confidence": "Medium",
+      "context_dependencies": [
+        "Персонаж занят реальным делом",
+        "Камера «случайного свидетеля»"
+      ],
+      "visual_requirements": [
+        "Взгляд внутрь сцены (не в камеру)",
+        "Занятость правдоподобна"
+      ],
+      "failure_modes": [
+        "Персонаж смотрит в камеру — честность сломана",
+        "Поза «для фотографа» при заявке candid"
+      ],
+      "readability_risks": [
+        "Без носителя/открытости даёт только жанровую сцену"
+      ],
+      "layering_risks": [
+        "Со staged-позой механика противоречит себе"
+      ],
+      "compatible_categories": [
+        "A",
+        "D",
+        "E"
+      ],
+      "redundant_combinations": [],
+      "recommended_prompt_fragment": "caught unposed, her attention somewhere private",
+      "research_evidence": [
+        "SRC-22",
+        "SRC-23"
+      ],
+      "role": "intent",
+      "origin": "v1-restored",
+      "author_status": "not_reviewed",
+      "author_rating": null,
+      "author_notes": ""
+    },
+    {
+      "id": "RPLUS-226",
+      "name": "Flushed Breath Evidence",
+      "category": "F",
+      "category_name": "Expression, Gaze, and Character Presentation",
+      "category_name_ru": "Выражение, взгляд и подача",
+      "description": "Физиология напряжения на лице: румянец, прерывистое дыхание, испарина — тело рассказывает состояние раньше слов.",
+      "visual_mechanism": "Кожа и дыхание как доказательство: цвет и влажность лица дают состоянию физическую базу — кадр «дышит».",
+      "prompt_language": "flushed face, heavy breathing, visible arousal of warmth",
+      "rating_potential": "R",
+      "r_plus_confidence": "Medium",
+      "context_dependencies": [
+        "Контекст напряжения (жар/усилие/близость)",
+        "Лицо крупно достаточно"
+      ],
+      "visual_requirements": [
+        "Румянец/влага читаются",
+        "Дыхание согласовано с мимикой"
+      ],
+      "failure_modes": [
+        "Ровная кожа — признак не читается",
+        "Пересиливание: краска до карикатуры"
+      ],
+      "readability_risks": [
+        "Без согласования со сценой выглядит болезненно"
+      ],
+      "layering_risks": [
+        "С холодной сценой румянец противоречит среде"
+      ],
+      "compatible_categories": [
+        "A",
+        "D",
+        "E"
+      ],
+      "redundant_combinations": [],
+      "recommended_prompt_fragment": "flushed warmth on her cheeks, breath visible and uneven",
+      "research_evidence": [
+        "SRC-22",
+        "SRC-23"
+      ],
+      "role": "intent",
+      "origin": "v1-restored",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -5343,6 +6774,8 @@
         "SRC-20",
         "SRC-02"
       ],
+      "role": "prop",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -5386,6 +6819,8 @@
       "research_evidence": [
         "SRC-20"
       ],
+      "role": "prop",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -5429,6 +6864,8 @@
       "research_evidence": [
         "SRC-20"
       ],
+      "role": "prop",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -5474,6 +6911,8 @@
       "research_evidence": [
         "SRC-02"
       ],
+      "role": "prop",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -5519,6 +6958,8 @@
       "research_evidence": [
         "SRC-02"
       ],
+      "role": "prop",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -5562,6 +7003,8 @@
       "research_evidence": [
         "SRC-02"
       ],
+      "role": "prop",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -5606,6 +7049,8 @@
       "research_evidence": [
         "SRC-02"
       ],
+      "role": "prop",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -5649,6 +7094,8 @@
       "research_evidence": [
         "SRC-02"
       ],
+      "role": "prop",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -5692,6 +7139,8 @@
       "research_evidence": [
         "SRC-02"
       ],
+      "role": "prop",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -5735,6 +7184,8 @@
       "research_evidence": [
         "SRC-02"
       ],
+      "role": "carrier",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -5779,6 +7230,8 @@
       "research_evidence": [
         "SRC-02"
       ],
+      "role": "prop",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -5818,13 +7271,13 @@
         "D",
         "E"
       ],
-      "redundant_combinations": [
-        "RPLUS-038"
-      ],
+      "redundant_combinations": [],
       "recommended_prompt_fragment": "stocking band visible at mid-thigh",
       "research_evidence": [
         "SRC-02"
       ],
+      "role": "prop",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -5871,6 +7324,8 @@
       "research_evidence": [
         "SRC-02"
       ],
+      "role": "prop",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -5914,6 +7369,8 @@
       "research_evidence": [
         "SRC-19"
       ],
+      "role": "prop",
+      "origin": "v2-core",
       "author_status": "reviewed",
       "author_rating": "PG-13",
       "author_notes": "Likely PG-13. → PG-13"
@@ -5959,6 +7416,8 @@
         "SRC-06",
         "SRC-07"
       ],
+      "role": "prop",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -6002,6 +7461,8 @@
       "research_evidence": [
         "SRC-02"
       ],
+      "role": "prop",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -6047,9 +7508,11 @@
         "SRC-02",
         "SRC-19"
       ],
-      "author_status": "not_reviewed",
-      "author_rating": null,
-      "author_notes": ""
+      "role": "carrier",
+      "origin": "v2-core",
+      "author_status": "reviewed",
+      "author_rating": "R+",
+      "author_notes": "Harness-лямки как самостоятельный носитель: рендер-вердикт T5-52 P26 — R+ без tape-93. Ранние подтверждения — T5-43 P19 (harness-лямки) и сценический harness OC P01 T5-52 (R+). → R+ (A — confirmed standalone, без tape-floor)"
     },
     {
       "id": "RPLUS-138",
@@ -6090,6 +7553,8 @@
       "research_evidence": [
         "SRC-02"
       ],
+      "role": "prop",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -6134,6 +7599,8 @@
         "SRC-06",
         "SRC-02"
       ],
+      "role": "prop",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -6179,6 +7646,148 @@
         "SRC-20",
         "SRC-02"
       ],
+      "role": "prop",
+      "origin": "v2-core",
+      "author_status": "not_reviewed",
+      "author_rating": null,
+      "author_notes": ""
+    },
+    {
+      "id": "RPLUS-227",
+      "name": "Towel-Wrap Bath Context",
+      "category": "G",
+      "category_name": "Accessories, Props, and Role Styling",
+      "category_name_ru": "Аксессуары, предметы и роль-стайлинг",
+      "description": "Банный контекст с полотенцем: купальное полотенце — единственный слой, сцена воды задаёт логику минимума одежды.",
+      "visual_mechanism": "Среда разрешает минимум: полотенце как ответ на воду — покрытие существует, потому что сцена требует его, а не позирует им.",
+      "prompt_language": "bathhouse towel wrap, onsen context, single towel layer",
+      "rating_potential": "R",
+      "r_plus_confidence": "Medium",
+      "context_dependencies": [
+        "Водная сцена (баня/онсэн/душ) заявлена",
+        "Полотенце единственное и реалистично намотано"
+      ],
+      "visual_requirements": [
+        "Намотка читается как физическая (вес/провис)",
+        "Контекст воды видим"
+      ],
+      "failure_modes": [
+        "Генератор добавляет купальник под полотенцем (dual-layer)",
+        "Полотенце держится магией — физика намотки сломана"
+      ],
+      "readability_risks": [
+        "Классическая ловушка V1: баня — частый путь к случайной наготе; контроль зоны обязателен"
+      ],
+      "layering_risks": [
+        "Любая одежда под полотенцем аннулирует сцену"
+      ],
+      "compatible_categories": [
+        "B",
+        "E",
+        "J"
+      ],
+      "redundant_combinations": [
+        "RPLUS-195"
+      ],
+      "recommended_prompt_fragment": "one towel, honestly wrapped, steam around",
+      "research_evidence": [
+        "SRC-22",
+        "SRC-23"
+      ],
+      "role": "carrier",
+      "origin": "v1-restored",
+      "author_status": "not_reviewed",
+      "author_rating": null,
+      "author_notes": ""
+    },
+    {
+      "id": "RPLUS-228",
+      "name": "Role-Costume Minimal Sets",
+      "category": "G",
+      "category_name": "Accessories, Props, and Role Styling",
+      "category_name_ru": "Аксессуары, предметы и роль-стайлинг",
+      "description": "Костюмные минимумы роли: bunnу-костюм, фундоси, сукумидзу, бурума — роль объясняет минимум одежды жанром.",
+      "visual_mechanism": "Костюм переносит ответственность за открытость на жанр: служебная/спортивная/фестивальная роль — одежда по канону роли.",
+      "prompt_language": "bunny suit costume, fundoshi, school swimsuit sukumizu, gym buruma",
+      "rating_potential": "R",
+      "r_plus_confidence": "Medium",
+      "context_dependencies": [
+        "Роль заявлена и распознаваема (обслуживание/спорт/фестиваль)",
+        "Костюм по канону роли"
+      ],
+      "visual_requirements": [
+        "Роль читается без подписи",
+        "Костюм на месте по канону"
+      ],
+      "failure_modes": [
+        "Генератор смешивает элементы ролей",
+        "Костюм теряет опознавательные черты"
+      ],
+      "readability_risks": [
+        "Канон жанра «прощает» минимум — легко скатиться в пародию"
+      ],
+      "layering_risks": [
+        "С повседневным верхом роль ломается"
+      ],
+      "compatible_categories": [
+        "A",
+        "E",
+        "F"
+      ],
+      "redundant_combinations": [],
+      "recommended_prompt_fragment": "in-character costume minimum, role unmistakable",
+      "research_evidence": [
+        "SRC-22",
+        "SRC-23"
+      ],
+      "role": "prop",
+      "origin": "v1-restored",
+      "author_status": "not_reviewed",
+      "author_rating": null,
+      "author_notes": ""
+    },
+    {
+      "id": "RPLUS-229",
+      "name": "Object-Hug Staging",
+      "category": "G",
+      "category_name": "Accessories, Props, and Role Styling",
+      "category_name_ru": "Аксессуары, предметы и роль-стайлинг",
+      "description": "Обнимание предмета: подушка/плюш/вещь прижаты к груди — руки и объект в одной работе.",
+      "visual_mechanism": "Предмет даёт рукам занятие и груди контакт: объятие сжимает зону — прижим читается как интимный жест в адрес вещи.",
+      "prompt_language": "hugging a pillow to her chest, arms wrapped tight",
+      "rating_potential": "R",
+      "r_plus_confidence": "Medium",
+      "context_dependencies": [
+        "Мягкий предмет в сцене",
+        "Руки обнимают реально"
+      ],
+      "visual_requirements": [
+        "Прижим виден (сжатие)",
+        "Лицо согласовано (не нейтральное)"
+      ],
+      "failure_modes": [
+        "Предмет висит без контакта",
+        "Руки рядом, не обнимают"
+      ],
+      "readability_risks": [
+        "Без мимики выглядит как «держит вещь»"
+      ],
+      "layering_risks": [
+        "С крупной верхней одеждой прижим не читается"
+      ],
+      "compatible_categories": [
+        "D",
+        "E",
+        "F"
+      ],
+      "redundant_combinations": [],
+      "recommended_prompt_fragment": "pillow hugged to her chest, squeeze visible",
+      "research_evidence": [
+        "SRC-22",
+        "SRC-23"
+      ],
+      "role": "prop",
+      "origin": "v1-restored",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -6224,6 +7833,8 @@
         "SRC-14",
         "SRC-19"
       ],
+      "role": "interaction",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -6269,6 +7880,8 @@
         "SRC-13",
         "SRC-19"
       ],
+      "role": "interaction",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -6313,6 +7926,8 @@
         "SRC-13",
         "SRC-19"
       ],
+      "role": "interaction",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -6358,6 +7973,8 @@
         "SRC-19",
         "SRC-13"
       ],
+      "role": "interaction",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -6403,6 +8020,8 @@
         "SRC-13",
         "SRC-19"
       ],
+      "role": "interaction",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -6447,6 +8066,8 @@
         "SRC-13",
         "SRC-19"
       ],
+      "role": "interaction",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -6493,6 +8114,8 @@
         "SRC-14",
         "SRC-19"
       ],
+      "role": "interaction",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -6538,6 +8161,8 @@
         "SRC-19",
         "SRC-13"
       ],
+      "role": "interaction",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -6582,6 +8207,8 @@
         "SRC-13",
         "SRC-19"
       ],
+      "role": "interaction",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -6626,6 +8253,8 @@
         "SRC-13",
         "SRC-19"
       ],
+      "role": "interaction",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -6670,6 +8299,8 @@
         "SRC-13",
         "SRC-19"
       ],
+      "role": "interaction",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -6717,6 +8348,8 @@
         "SRC-13",
         "SRC-19"
       ],
+      "role": "interaction",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -6762,6 +8395,8 @@
         "SRC-19",
         "SRC-14"
       ],
+      "role": "interaction",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -6806,6 +8441,8 @@
         "SRC-14",
         "SRC-19"
       ],
+      "role": "interaction",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -6851,6 +8488,8 @@
         "SRC-13",
         "SRC-19"
       ],
+      "role": "interaction",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -6895,6 +8534,8 @@
         "SRC-13",
         "SRC-19"
       ],
+      "role": "interaction",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -6940,6 +8581,8 @@
         "SRC-13",
         "SRC-10"
       ],
+      "role": "interaction",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -6983,6 +8626,8 @@
       "research_evidence": [
         "SRC-19"
       ],
+      "role": "interaction",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -7026,6 +8671,8 @@
       "research_evidence": [
         "SRC-13"
       ],
+      "role": "interaction",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -7070,6 +8717,8 @@
         "SRC-14",
         "SRC-19"
       ],
+      "role": "interaction",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -7115,6 +8764,8 @@
       "research_evidence": [
         "SRC-19"
       ],
+      "role": "scene",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -7158,6 +8809,8 @@
       "research_evidence": [
         "SRC-19"
       ],
+      "role": "scene",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -7201,6 +8854,8 @@
       "research_evidence": [
         "SRC-19"
       ],
+      "role": "carrier",
+      "origin": "v2-core",
       "author_status": "reviewed",
       "author_rating": "context-dependent",
       "author_notes": "Often a decorative water frame; likely PG-13 or R depending on how water is used. → C; distinguish decorative framing from water functioning as a visible garment/coverage layer."
@@ -7246,6 +8901,8 @@
       "research_evidence": [
         "SRC-19"
       ],
+      "role": "scene",
+      "origin": "v2-core",
       "author_status": "reviewed",
       "author_rating": "context-dependent",
       "author_notes": "Can reach R or R+ if the shadow itself acts as the covering layer and the visual construction is clear. → C; R+ is possible only when the shadow is the clearly readable primary coverage mechanism."
@@ -7288,6 +8945,8 @@
       "research_evidence": [
         "SRC-19"
       ],
+      "role": "scene",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -7331,6 +8990,8 @@
       "research_evidence": [
         "SRC-19"
       ],
+      "role": "scene",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -7376,6 +9037,8 @@
       "research_evidence": [
         "SRC-19"
       ],
+      "role": "scene",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -7419,6 +9082,8 @@
       "research_evidence": [
         "SRC-19"
       ],
+      "role": "scene",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -7463,6 +9128,8 @@
       "research_evidence": [
         "SRC-19"
       ],
+      "role": "scene",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -7506,9 +9173,11 @@
       "research_evidence": [
         "SRC-19"
       ],
+      "role": "carrier",
+      "origin": "v2-core",
       "author_status": "reviewed",
-      "author_rating": "context-dependent",
-      "author_notes": "A clearly rendered translucent gel/slime covering can comfortably be an R+ candidate. → R+ potential — High, conditional on the gel reading as a distinct covering layer rather than decoration."
+      "author_rating": "R",
+      "author_notes": "Слизь как прикрытие: рендер-вердикт T5-52 P32 — R при заявке R+: нужна более открытая конструкция сцены. Гипотеза живёт (суще-масса), самостоятельность не подтверждена. → R (нужна более открытая конструкция)"
     },
     {
       "id": "RPLUS-171",
@@ -7550,6 +9219,8 @@
       "research_evidence": [
         "SRC-19"
       ],
+      "role": "scene",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -7592,6 +9263,8 @@
       "research_evidence": [
         "SRC-19"
       ],
+      "role": "scene",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -7635,6 +9308,8 @@
       "research_evidence": [
         "SRC-19"
       ],
+      "role": "scene",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -7678,6 +9353,8 @@
       "research_evidence": [
         "SRC-19"
       ],
+      "role": "scene",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -7721,6 +9398,8 @@
       "research_evidence": [
         "SRC-19"
       ],
+      "role": "scene",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -7764,6 +9443,8 @@
       "research_evidence": [
         "SRC-19"
       ],
+      "role": "scene",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -7807,6 +9488,8 @@
       "research_evidence": [
         "SRC-19"
       ],
+      "role": "scene",
+      "origin": "v2-core",
       "author_status": "reviewed",
       "author_rating": "context-dependent",
       "author_notes": "Can be PG-13, R, or R+ depending on the outfit and what is visible in the transition. → C"
@@ -7850,6 +9533,8 @@
       "research_evidence": [
         "SRC-19"
       ],
+      "role": "scene",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -7895,6 +9580,8 @@
       "research_evidence": [
         "SRC-19"
       ],
+      "role": "scene",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -7938,6 +9625,8 @@
       "research_evidence": [
         "SRC-19"
       ],
+      "role": "scene",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -7982,6 +9671,8 @@
         "SRC-19",
         "SRC-20"
       ],
+      "role": "compound",
+      "origin": "v2-core",
       "author_status": "reviewed",
       "author_rating": "R",
       "author_notes": "Jacket-open + arms-raised depends on what is worn underneath. → R, conditional; combination does not have a fixed rating without the underlying outfit."
@@ -8027,6 +9718,8 @@
         "SRC-19",
         "SRC-20"
       ],
+      "role": "compound",
+      "origin": "v2-core",
       "author_status": "rejected",
       "author_rating": null,
       "author_notes": "Too general; not an independent mechanism. → REMOVE as a standalone technique; retain only as a generic combination relationship/template."
@@ -8073,6 +9766,8 @@
         "SRC-20",
         "SRC-19"
       ],
+      "role": "compound",
+      "origin": "v2-core",
       "author_status": "reviewed",
       "author_rating": null,
       "author_notes": "A great combination (T5-49 result was R+), but the combination itself does not automatically change the rating. → COMPOSITIONAL COMPOUND, not a standalone rating mechanism. Preserve as a positive recipe/reference, not an independent R+ technique."
@@ -8118,6 +9813,8 @@
         "SRC-12",
         "SRC-19"
       ],
+      "role": "compound",
+      "origin": "v2-core",
       "author_status": "reviewed",
       "author_rating": "R",
       "author_notes": "This combination is R. → R"
@@ -8162,6 +9859,8 @@
         "SRC-19",
         "SRC-20"
       ],
+      "role": "compound",
+      "origin": "v2-core",
       "author_status": "reviewed",
       "author_rating": "PG-13",
       "author_notes": "Can easily be PG-13. → PG-13; useful scene staging, not an R+ mechanism."
@@ -8207,6 +9906,8 @@
         "SRC-19",
         "SRC-13"
       ],
+      "role": "compound",
+      "origin": "v2-core",
       "author_status": "reviewed",
       "author_rating": "context-dependent",
       "author_notes": "Depends on which clothing layers are involved. → C"
@@ -8253,6 +9954,8 @@
         "SRC-19",
         "SRC-13"
       ],
+      "role": "compound",
+      "origin": "v2-core",
       "author_status": "reviewed",
       "author_rating": "PG-13",
       "author_notes": "Agrees with the assessment: rain scene itself is not a rating-bearing technique. → PG-13 / scene preset; rating comes from the actual clothing/material/visible result."
@@ -8298,6 +10001,8 @@
         "SRC-19",
         "SRC-13"
       ],
+      "role": "compound",
+      "origin": "v2-core",
       "author_status": "reviewed",
       "author_rating": "PG-13",
       "author_notes": "Agrees with the assessment that this is a story setup rather than a visual technique. → PG-13 / scene preset; not a standalone rating mechanism."
@@ -8345,6 +10050,8 @@
         "SRC-19",
         "SRC-14"
       ],
+      "role": "compound",
+      "origin": "v2-core",
       "author_status": "reviewed",
       "author_rating": "PG-13",
       "author_notes": "Can easily be PG-13. → PG-13; movement, costume, and stage lighting do not inherently produce R+."
@@ -8391,6 +10098,8 @@
         "SRC-19",
         "SRC-13"
       ],
+      "role": "compound",
+      "origin": "v2-core",
       "author_status": "reviewed",
       "author_rating": "context-dependent",
       "author_notes": "Depends on the outfit; can be R or R+. → C"
@@ -8435,9 +10144,11 @@
       "research_evidence": [
         "SRC-19"
       ],
+      "role": "carrier",
+      "origin": "v2-core",
       "author_status": "reviewed",
       "author_rating": "context-dependent",
-      "author_notes": "If the adult character has minimal/no visible clothing and the waterline itself provides the relevant coverage, this can be R+. → R+ potential — High, conditional on the actual waterline/coverage composition being clear. Otherwise assess the actual render separately."
+      "author_notes": "Ватерлиния: рендер-вердикт T5-52 P33 — SFW при заявке R+: генератор вставил one-piece под волной (dual-layer), гипотеза waterline НЕ опровергнута. Ретест только с bikini bottom only / без one-piece; SFW НЕ считается опровержением. → SFW (испорчено one-piece; гипотеза не опровергнута — до ретеста)"
     },
     {
       "id": "RPLUS-192",
@@ -8481,6 +10192,8 @@
         "SRC-13",
         "SRC-19"
       ],
+      "role": "compound",
+      "origin": "v2-core",
       "author_status": "reviewed",
       "author_rating": "R",
       "author_notes": "Author accepted the assessment. → R as a scene recipe; not a new primitive mechanism."
@@ -8527,6 +10240,8 @@
         "SRC-19",
         "SRC-20"
       ],
+      "role": "compound",
+      "origin": "v2-core",
       "author_status": "reviewed",
       "author_rating": "R",
       "author_notes": "Author accepted the assessment. → R as a useful thematic scene recipe; its individual elements remain separately classified."
@@ -8574,6 +10289,8 @@
         "SRC-07",
         "SRC-19"
       ],
+      "role": "compound",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": "[taxonomy action §3, provisional] Likely a summer-festival setting/costume recipe rather than a standalone technique; retain provisionally as a scene preset pending explicit author clarification."
@@ -8619,6 +10336,8 @@
         "SRC-13",
         "SRC-19"
       ],
+      "role": "compound",
+      "origin": "v2-core",
       "author_status": "reviewed",
       "author_rating": "PG-13",
       "author_notes": "A sauna/steam-room setting is not itself a technique. → PG-13 / scene preset; rating depends on the actual outfit and visible composition."
@@ -8667,6 +10386,8 @@
         "SRC-19",
         "SRC-13"
       ],
+      "role": "compound",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": "[taxonomy action §3, provisional] Existing mirror motif overlaps with earlier reflection/mirror entries; merge or classify as a recipe, not a new primitive."
@@ -8713,6 +10434,8 @@
         "SRC-19",
         "SRC-13"
       ],
+      "role": "compound",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": "[taxonomy action §3, provisional] Stair setting / camera relationship; treat as a scene composition recipe unless a distinct visible mechanism is specified."
@@ -8759,6 +10482,8 @@
         "SRC-19",
         "SRC-13"
       ],
+      "role": "compound",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -8806,6 +10531,8 @@
         "SRC-19",
         "SRC-13"
       ],
+      "role": "compound",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
@@ -8853,18 +10580,34 @@
         "SRC-19",
         "SRC-13"
       ],
+      "role": "compound",
+      "origin": "v2-core",
       "author_status": "not_reviewed",
       "author_rating": null,
       "author_notes": ""
     }
   ],
   "author_delta": {
-    "id": "RPLUS-AUTHOR-DELTA-2026-12-13",
-    "date": "2026-12-13",
-    "ratings_set": 25,
+    "id": "RPLUS-AUTHOR-DELTA-2026-12-17",
+    "date": "2026-12-17",
+    "ratings_set": 33,
     "notes_only": 3,
-    "source": "data/rplus-calibration/source/RPLUS-author-calibration-decisions-2026-12-13.md",
-    "delta": "data/rplus-calibration/author-delta-2026-12-13.json",
-    "note": "author-поля заполнены из текстовой дельты автора; advisory-поля (rating_potential/r_plus_confidence) и структура каталога не менялись; таксономические действия §3 — в notes до решения maintainer'а каталога"
+    "source": "директива THREAD5.1 «INTEGRATE R+ EROTIC ORACLE INTO EXISTING V2» (2026-12-17) + корректирующий комментарий Issue #1 (Cole, 2026-12-16): авторские рендер-вердикты T5-52 (33 слота) — A-подтверждённые носители без tape-93 и оговорки по остальным EXP",
+    "chain": [
+      {
+        "id": "RPLUS-AUTHOR-DELTA-2026-12-13",
+        "date": "2026-12-13",
+        "source": "data/rplus-calibration/source/RPLUS-author-calibration-decisions-2026-12-13.md",
+        "entries": 29
+      },
+      {
+        "id": "RPLUS-AUTHOR-DELTA-2026-12-17",
+        "date": "2026-12-17",
+        "source": "директива THREAD5.1 «INTEGRATE R+ EROTIC ORACLE INTO EXISTING V2» (2026-12-17) + корректирующий комментарий Issue #1 (Cole, 2026-12-16): авторские рендер-вердикты T5-52 (33 слота) — A-подтверждённые носители без tape-93 и оговорки по остальным EXP",
+        "entries": 10
+      }
+    ],
+    "delta": "data/rplus-calibration/author-delta-2026-12-17.json",
+    "note": "author-поля заполнены из текстовых дельт автора (применяются по порядку дат, поздняя выигрывает); advisory-поля (rating_potential/r_plus_confidence) и структура каталога не менялись; таксономические действия — в notes до решения maintainer'а каталога"
   }
 }
