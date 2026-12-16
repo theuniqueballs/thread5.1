@@ -195,6 +195,14 @@ def build(batch_id: str) -> dict:
         for s in contract["slots"]:
             gates["warn"] += ab.check_geometry_contradiction(s)
 
+        # DUAL-LAYER (Oracle crosswalk 07, 2026-12-17): второй верхний
+        # слой под/над механическим носителем — WARN для композитора
+        # будущих партий; Т5-52 P03/P33 (рендер-инъекция слоя) текстовым
+        # гейтом не ловятся — задокументировано в §13.4 RATING-CALIBRATION
+        for s in contract["slots"]:
+            gates["warn"] += [f"{s['id']} dual: {w}"
+                              for w in pp.check_dual_layer_carrier(s)]
+
         # POST-MORTEM T5-50 (директива 2026-12-15, PART 3/4/6/10): классы
         # дефектов, найденных рендер-проходом автора — WARN для композитора
         # БУДУЩИХ партий (перевод в FAIL — решение автора; замороженные

@@ -541,6 +541,71 @@ def check_neck_shoulder_props(slot: dict) -> list[str]:
     return []
 
 
+# ------------------------------------ DUAL-LAYER — убийца носителя №1
+# (Oracle crosswalk 07, 2026-12-17): явная конструкция «топ-предмет ПОД/
+# НАД механическим носителем» в АВТОРИНГЕ — sweater under the rope
+# harness, one-piece under the wave. Внимание, честность детекции:
+# T5-52 P03/P33 убиты на СТОРОНЕ РЕНДЕРА (текст был «over bare skin» /
+# «a swimsuit bottom» — генератор добавил слой сам): текстовый гейт те
+# случаи НЕ ловит — ловит только авторинг-случаи, где второй слой
+# вписан в POS руками. Data-слой анти-паттерна — карточки Lab
+# (RPLUS-206 rope carrier: layering_risks) и §13.4 RATING-CALIBRATION.
+DUAL_LAYER_TOP_RE = re.compile(
+    r"\b(sweater|hoodie|shirt|blouse|bodysuit|one-piece|one piece|"
+    r"swimsuit|bikini top|sports bra|turtleneck|knit)\b", re.I)
+DUAL_LAYER_CARRIER_RE = re.compile(
+    r"\b(rope|harness|wrap|straps|tape|mesh|net|netting|wave|waterline|"
+    r"nets?)\b", re.I)
+DUAL_LAYER_OPEN_RE = re.compile(
+    r"\b(open|opened|only top|bare|unzipped|undone|panel open|"
+    r"deep-plunge|plunge|plunging|deep v|low-cut|cutaway|cut-out|"
+    r"cutout|zip\b[^.]*?(cold|at the sternum))\b", re.I)
+
+
+def check_dual_layer_carrier(slot: dict) -> list[str]:
+    """Dual-layer — второй верхний слой под/над механическим носителем
+    (Oracle 2026-12-17, убийца №1: «кофта под верёвками», «one-piece под
+    волной»; WARN-уровень для композитора будущих партий).
+
+    Ловит ЯВНУЮ авторинг-конструкцию «top ... under/over ... carrier»
+    (или «carrier ... under/over ... top») в юнитах wardrobe/weave/action.
+    НЕ ловит (и не должен): рендер-инъекцию второго слоя (T5-52 P03/P33 —
+    текст был чистым, слой вставил генератор; детект невозможен, задоку-
+    ментировано в §13.4 RATING-CALIBRATION), открытые верхние слои рядом с
+    носителем (open windbreaker над тейпом P06 — легально: открыт),
+    «her only top under the open coat» (top — сам носитель, coat открыт),
+    sports-bra/bodysuit КАК носитель («covered nipples by the bra's firm
+    shelf» — bra и есть claim, не второй слой под ним). Топ-предмет
+    легален как носитель сам по себе — WARN только про ПАРУ «слой+носитель»
+    в одном юните с закрытой конструкцией.
+    """
+    pos = slot.get("pos") or {}
+    problems: list[str] = []
+    for field in ("wardrobe", "weave", "action"):
+        for u in pos.get(field) or []:
+            if not u:
+                continue
+            low = u.lower()
+            if not (DUAL_LAYER_TOP_RE.search(low)
+                    and DUAL_LAYER_CARRIER_RE.search(low)):
+                continue
+            # явная предикация слоя к носителю: under/over/above между ними
+            has_pred = re.search(
+                r"\b(under|underneath|beneath|over|above)\b", low)
+            if not has_pred:
+                continue
+            # открытая/единственная конструкция — легальная (P06/P02/P20)
+            if DUAL_LAYER_OPEN_RE.search(low):
+                continue
+            problems.append(
+                f"юнит «{u[:80]}»: второй верхний слой (top) под/над "
+                "механическим носителем (carrier) — dual-layer, убийца "
+                "носителя №1 (Oracle 2026-12-17, T5-52 P03/P33 — оговорка "
+                "P03; урок P33): носитель обязан работать по голой коже; "
+                "либо убрать второй слой, либо это не R+-механика")
+    return problems
+
+
 # урок P03 (гибрид позы): опора SD позы выброшена, действие заменено —
 # «lean без опоры». Данные каталога poses.json не переписываются; сверка
 # по словарю опоры, WARN композитору
