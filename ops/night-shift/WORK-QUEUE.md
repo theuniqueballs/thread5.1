@@ -2152,3 +2152,98 @@ generation-входы всех партий — 0; новых партий/ге�
 UI/runtime — не тронуты; зависимостей — 0; force push — нет; PAT не
 печатался. Изменения ночи: отчёт
 ops/night-shift/audits/2026-12-16-rating-render-audit.md + эта запись.
+
+### DONE 73 — 2026-12-16 — СТАДИЯ 2/3 ENGINEERING & TARGETED FIXES (job 571863, 04:05 МСК): по карте стадии 1 (§4 отчёта) инженерных правок не требуется — стадия выполнена как контрольные проверки §1 + сверка закрытости приоритетов 1–9 payload в коде; 0 правок кода/данных (правило №17); SHA отчётного коммита (фиксируется следующим коммитом — прецедент 21f3a64 → 6bb8189)
+
+Payload стадии 2 — канонический текст ADDENDUM №5 (приоритеты 1–9:
+ложные R+ / HOLD-81 / GARMENT_PULL-81 / bare-line В43 / FIT_ANATOMY /
+CAMELTOE / INTIMATE_FRAMING / mesh-transparent-hand_contact-pose /
+композиционные конфликты PART 4). Сверка «не повторяй закрытые вопросы»:
+все 9 приоритетов закрыты в коде профилями LAW-2.1/2.2
+(data/signals.json law_profiles, HEAD 9714fc4) и верифицированы стадией 2
+на живых данных (программная сверка floors, не повтор аудита):
+
+- **Единственный автоматический R+ floor — tape-93** (ключ `floor` только
+  у tape: 93); 12 семей в LAW-2.1/2.2 — advisory (записи floors сохранены
+  без ключа `floor`: hold/cameltoe/fit_anatomy/garment_pull/
+  intimate_framing/mesh_inserts/transparent_no_under/hand_contact/
+  hold_amplifier/allfours_arch/kneeling_spread/lingerie_geometry —
+  механики НЕ удалены, полы сняты — приоритеты 1, 3, 5, 6, 7, 8 закрыты);
+- **HOLD-81 (приоритет 2):** пол сохранён ТОЛЬКО для подкласса F3
+  «объект/руки реально закрывают открытый участок тела»; law-текст
+  записи держит различение подклассов (веер-маска-шар-мех →
+  hold_amplifier, her only cover/bodice → non_evidence);
+- **GARMENT_PULL-81 (приоритет 3):** law F7 «физически понятная перемена
+  посадки/выраженное натяжение/заметный результат», «strap visibly taut»
+  в non_evidence (P03 не используется — composition FAIL, тир не
+  установлен — жив в сторе);
+- **bare-line В43 (приоритет 4):** `bare_line_standalone: false` в обоих
+  профилях (P12/P31 PG-13, P24 R — отрицательные примеры живы);
+- **FIT_ANATOMY (приоритет 5):** law F2 материал-классы; «pronounced
+  anatomical shaping/contours», «folds/tension folds emphasizing
+  (the) anatomy», «contours/body contours» — в non_evidence (обычные
+  складки ≠ tension folds; T5-47 P10 R / P19 PG-13 / P23 PG-13 / P26 R /
+  P30 PG-13 живы в сторе);
+- **CAMELTOE (приоритет 6):** law F2/F8 «declared ≠ readable»;
+  «clearly visible/unmistakable/legible/pronounced/emphasized» — в
+  non_evidence (pronounced-текст без камеры/материала/рендера не несёт
+  пол; P08/P28 PG-13 живы);
+- **INTIMATE_FRAMING (приоритет 7):** law F5 «carrier in frame»
+  (P20 PG-13 жив);
+- **композиционные конфликты PART 4 (приоритет 9):** закрыты постмортемом
+  T5-50 (2ff9373: 5 WARN-проверок core/prompt.py + проводка batch.py для
+  незамороженных) и регтестами tests/test_t5_50_postmortem_2026_12_15.py
+  (36) — зелёны в общем прогоне.
+
+Контрольные проверки §1 отчёта стадии 1 — повторены и зелёные:
+
+- **Синк зоны:** ff-only — HEAD origin/v2-beta 9714fc4, новых коммитов
+  после стадии 1 нет, working tree чист.
+- **Регрессии:** unittest — **632 OK + 1 skip** (skip — живой
+  test_live_rplus_and_counter: прилавок в этой сессии не поднимался,
+  установка зависимостей запрещена — не дефект, канон DONE 67; байт-в-байт
+  с базой стадии 1).
+- **Гейты:** validate OK; policy exit 0; fund exit 0 (cards_total 617 —
+  байт-в-байт с базой DONE 70).
+- **Замороженные verify-only:** T5-42-beta PASS · FAIL 0 · WARN 0 ·
+  sha 6fbd3cf95c9fbb82; T5-43 PASS · FAIL 0 · WARN 0 ·
+  sha 3f01a2ae8912379f; FROZEN-гард: файлы не перезаписаны, пересчёт
+  совпал с диском (байт-в-байт с базой стадии 1).
+- **Стор калибровки:** 132 render-observations = 33×4 + 300 сценариев;
+  P03 T5-47 — actual_render_rating None, composition_status FAIL,
+  авторская заметка «Не выдумывать рейтинг» целы (никем не дописаны).
+- **Распределение T5-47** (живая сверка цифр payload): 3 verified
+  (P01/P02/P14) + P03 FAIL + фактические тиры R+×3 / R×7 / PG-13×22 /
+  None×1 = 33 — цифра «22 PG-13 из 33» payload подтверждена стором.
+- **T5-51:** batches/T5-51/verdicts.md — по-прежнему пустой шаблон
+  (поле «Рендер (Y/N)» и тиры не заполнены): рендер-проход автора НЕ
+  начат за час между стадиями, инжестить нечего.
+- **Дрейф-контроль:** core/ — 0 изменений с f0b5f8a (стадия 2 ночи
+  12-15); data/signals.json + data/calibration.json — 0 изменений с
+  2ff9373 (постмортем T5-50); второй движок отсутствует (core/ — 0 ссылок
+  на rplus-calibration); law_profiles {legacy, LAW-1, LAW-2, LAW-2.1,
+  LAW-2.2} — исторический LAW-2 байт-в-байт (floors 13 семей с полами,
+  смысл не мутирован), LAW-2.1/2.2 аддитивны (supersedes-записи ссылают
+  только будущие партии).
+- **Скан секретов** (github_pat_/ghp_/gho_) по диффу стадии — 0.
+
+Новых доказанных дефектов: 0. Отчёт стадии 2 — настоящая запись
+DONE 73 (прецедент read-only стадии 2 ночи 2026-12-14, DONE 63/21f3a64:
+отчёт в WORK-QUEUE, отдельный файл не создаётся).
+
+Передача стадии 3 (QA & HANDOFF, job 571864): стандартный QA — сверять
+ПО БАТЧАМ (стор 132 = 33×4, pending живы: P03 T5-47 composition FAIL,
+P02 T5-48 None, T5-50 ×8 качественные/предварительные), тестов ≥632,
+гейтов четыре (validate/policy/fund + замороженные verify-only),
+TestGenerationBaseline T5-47/48/49/50 зелёные, скан секретов; при
+передаче автором вердиктов T5-51 — инжест по канону T5-47/48/49/50 без
+пересборки партии.
+
+Границы: thread5/ — 0; T5-42-beta/T5-43 — verify-only, файлы целы;
+T5-46/WTF3 — 0; generation-входы всех партий (POS/NEG/contract.json
+generation-поля) — 0; batch build — не запускался; новых партий/
+генераций изображений — 0; миграций персонажей — 0; автоматических R+
+и присвоения рейтингов — 0; historical requested rating — не менялся;
+UI/runtime — не тронуты; зависимостей — 0; force push — нет; PAT не
+печатался. Изменения стадии: эта запись DONE 73 (+ SHA-фикс следующим
+коммитом).
