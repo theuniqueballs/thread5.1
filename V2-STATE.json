@@ -19,7 +19,7 @@
   },
   "forge_registry_v2": "bot-forge/specs/forge-bridge.json",
   "rplus_lab": {
-    "status": "READY FOR AUTHOR CALIBRATION (ADDENDUM 2026-12-13: R+ CALIBRATION LAB — 200-ENTRY RESEARCH AUDIT + INTERACTIVE UI)",
+    "status": "READY FOR AUTHOR CALIBRATION + ORACLE INTEGRATED (ADDENDUM 2026-12-13: R+ CALIBRATION LAB — 200-ENTRY RESEARCH AUDIT + INTERACTIVE UI; директива THREAD5.1 «INTEGRATE R+ EROTIC ORACLE INTO EXISTING V2» 2026-12-17: 229 записей — 200 базовых + 29 V1-арсенала (origin=v1-restored), поля role/origin/erotic_expressiveness, фильтры роли/доказанности/историчности, мульти-дельта, A/C-доказательность носителей T5-52)",
     "data": "data/rplus-calibration/",
     "overlay": "ui-rplus-lab/",
     "builder": "tools/build_rplus_lab.py",
