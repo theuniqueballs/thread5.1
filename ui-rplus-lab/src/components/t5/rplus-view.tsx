@@ -42,6 +42,7 @@ interface Technique {
   compatible_categories: string[]; redundant_combinations: string[];
   recommended_prompt_fragment: string; research_evidence: string[];
   author_status: ReviewStatus; author_rating: string | null; author_notes: string;
+  role?: string; origin?: string;
 }
 interface SourceRec {
   id: string; name: string; url: string; type: string; strength: string;
@@ -55,6 +56,9 @@ interface VerdictEntry {
   actual_rating: string | null; confidence: 'low' | 'medium' | 'high'; notes: string;
   batch_ref: string; slot_ref: string; worked_as_intended: boolean;
   readable_composition: boolean; redundant_or_poorly_combined: boolean; at: string;
+  /* Oracle 2026-12-17 (коррекция Issue №1 §3, crosswalk 05): отдельное
+   * измерение от рейтинга — заполняет автор, НЕ триггер тира. */
+  erotic_expressiveness?: 'present' | 'partial' | 'absent' | null;
 }
 interface ReviewEntry { status: ReviewStatus; notes: string; at: string }
 interface Session {
@@ -64,6 +68,22 @@ interface Session {
 interface Payload { techniques: Technique[]; sources: { sources?: SourceRec[] }; relationships: { pairs?: Relationship[]; pair_count?: number }; session: Session }
 
 const CATS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J'] as const;
+/* Oracle 2026-12-17 (crosswalk 06): фильтры роли/доказанности/историчности.
+ * role — роль техники в кадре (11 ролей каталога), origin — происхождение
+ * записи (v2-core база / v1-restored арсенал V1). */
+const ROLES = ['carrier', 'wardrobe', 'material', 'fit', 'pose', 'camera', 'intent', 'prop', 'interaction', 'scene', 'compound'] as const;
+const ROLE_RU: Record<string, string> = {
+  carrier: 'носитель', wardrobe: 'гардероб', material: 'материал', fit: 'посадка',
+  pose: 'поза', camera: 'камера', intent: 'намерение', prop: 'реквизит',
+  interaction: 'взаимодействие', scene: 'сцена', compound: 'компаунд',
+};
+const ORIGIN_RU: Record<string, string> = {
+  'v2-core': 'база V2', 'v1-restored': 'V1-арсенал',
+};
+const EVIDENCE_RU: Record<string, string> = {
+  all: 'доказанность: все', decided: 'решение автора есть', 'R+': 'автор: R+',
+  R: 'автор: R', 'PG-13': 'автор: PG-13', 'context-dependent': 'автор: контекст', none: 'без авторского решения',
+};
 const CAT_RU: Record<string, string> = {
   A: 'Одежда и прикрытие', B: 'Материалы и ткань', C: 'Силуэт и посадка',
   D: 'Позы и язык тела', E: 'Камера и композиция', F: 'Взгляд и подача',
@@ -85,13 +105,14 @@ async function readJson<T>(res: Response): Promise<T | null> {
 }
 
 const LS_KEY = 'rplus-lab-ui-v1';
-interface UiState { section: Section; search: string; cat: string; conf: string; pot: string; review: string; sort: string }
+interface UiState { section: Section; search: string; cat: string; conf: string; pot: string; review: string; sort: string; role: string; origin: string; evidence: string }
+const DEFAULT_UI: UiState = { section: 'overview', search: '', cat: 'all', conf: 'all', pot: 'all', review: 'all', sort: 'id', role: 'all', origin: 'all', evidence: 'all' };
 const loadUi = (): UiState => {
   try {
     const raw = localStorage.getItem(LS_KEY);
-    if (raw) return { section: 'overview', search: '', cat: 'all', conf: 'all', pot: 'all', review: 'all', sort: 'id', ...JSON.parse(raw) };
+    if (raw) return { ...DEFAULT_UI, ...JSON.parse(raw) };
   } catch { /* ignore */ }
-  return { section: 'overview', search: '', cat: 'all', conf: 'all', pot: 'all', review: 'all', sort: 'id' };
+  return DEFAULT_UI;
 };
 
 /* ------------------------------------------------------------- компонент */
@@ -215,7 +236,7 @@ export function RplusView() {
             </p>
           </div>
           <div className="flex flex-col items-end gap-2">
-            <div className="font-mono text-2xl font-bold tabular-nums text-white">{techniques.length}<span className="text-sm text-zinc-500"> / 200</span></div>
+            <div className="font-mono text-2xl font-bold tabular-nums text-white">{techniques.length}<span className="text-sm text-zinc-500"> записей</span></div>
             <div className="flex gap-2">
               <a href="/api/t5/rplus/export?format=json&kind=session" download className="t5-btn inline-flex items-center gap-2 font-mono text-xs" title="сессия: ответы, вердикты, заметки"><Download className="size-3.5" /> JSON</a>
               <a href="/api/t5/rplus/export?format=csv" download className="t5-btn inline-flex items-center gap-2 font-mono text-xs"><Download className="size-3.5" /> CSV</a>
@@ -363,6 +384,13 @@ function LibrarySection({ techniques, ui, patchUi, session, reviewState, saveRev
     if (ui.conf !== 'all') list = list.filter((t) => t.r_plus_confidence === ui.conf);
     if (ui.pot !== 'all') list = list.filter((t) => t.rating_potential === ui.pot);
     if (ui.review !== 'all') list = list.filter((t) => reviewState(t.id) === ui.review);
+    /* Oracle 2026-12-17 (crosswalk 06): роль в кадре · происхождение ·
+     * авторская доказанность решения (author_rating из дельт автора) */
+    if (ui.role !== 'all') list = list.filter((t) => (t.role ?? '') === ui.role);
+    if (ui.origin !== 'all') list = list.filter((t) => (t.origin ?? 'v2-core') === ui.origin);
+    if (ui.evidence === 'decided') list = list.filter((t) => t.author_rating != null);
+    else if (ui.evidence === 'none') list = list.filter((t) => t.author_rating == null);
+    else if (ui.evidence !== 'all') list = list.filter((t) => t.author_rating === ui.evidence);
     const sorted = [...list];
     sorted.sort((a, b) => {
       switch (ui.sort) {
@@ -408,10 +436,22 @@ function LibrarySection({ techniques, ui, patchUi, session, reviewState, saveRev
         <select value={ui.review} onChange={(e) => patchUi({ review: e.target.value })} className="t5-btn h-9 bg-transparent px-2 font-mono text-xs">
           {Object.entries(REVIEW_LABEL).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
         </select>
+        <select value={ui.role} onChange={(e) => patchUi({ role: e.target.value })} className="t5-btn h-9 bg-transparent px-2 font-mono text-xs">
+          <option value="all">роль: все</option>
+          {ROLES.map((r) => <option key={r} value={r}>{ROLE_RU[r]}</option>)}
+        </select>
+        <select value={ui.evidence} onChange={(e) => patchUi({ evidence: e.target.value })} className="t5-btn h-9 bg-transparent px-2 font-mono text-xs">
+          {Object.entries(EVIDENCE_RU).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+        </select>
+        <select value={ui.origin} onChange={(e) => patchUi({ origin: e.target.value })} className="t5-btn h-9 bg-transparent px-2 font-mono text-xs">
+          <option value="all">происхождение: все</option>
+          <option value="v2-core">база V2 (200)</option>
+          <option value="v1-restored">V1-арсенал (29)</option>
+        </select>
         <select value={ui.sort} onChange={(e) => patchUi({ sort: e.target.value })} className="t5-btn h-9 bg-transparent px-2 font-mono text-xs">
           <option value="id">сорт: ID</option><option value="name">имя</option><option value="category">категория</option><option value="confidence">уверенность</option><option value="review">ревью</option>
         </select>
-        <span className="ml-auto font-mono text-xs text-zinc-500">{filtered.length} / 200</span>
+        <span className="ml-auto font-mono text-xs text-zinc-500">{filtered.length} / {techniques.length}</span>
       </section>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {filtered.map((t) => {
@@ -427,6 +467,9 @@ function LibrarySection({ techniques, ui, patchUi, session, reviewState, saveRev
               <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
                 <Chip tone={t.rating_potential}>{t.rating_potential}</Chip>
                 <Chip>{t.r_plus_confidence}</Chip>
+                {t.role && <Chip>{ROLE_RU[t.role] ?? t.role}</Chip>}
+                {t.origin === 'v1-restored' && <Chip>V1</Chip>}
+                {t.author_rating != null && <Chip tone="good">автор: {t.author_rating}</Chip>}
                 {st !== 'not_reviewed' && <Chip tone={st === 'accepted' ? 'good' : st === 'rejected' ? 'bad' : 'neutral'}>{REVIEW_RU[st]}</Chip>}
                 {session?.verdicts?.[t.id] && <Chip tone="rose">факт: {session.verdicts[t.id].actual_rating ?? '—'}</Chip>}
               </div>
@@ -477,6 +520,9 @@ function EntryDetail({ t, session, reviewState, noteDraft, setNoteDraft, saveRev
             <div className="mt-2 flex flex-wrap gap-1.5">
               <Chip tone={t.rating_potential}>потенциал: {t.rating_potential}</Chip>
               <Chip>уверенность: {t.r_plus_confidence}</Chip>
+              {t.role && <Chip>роль: {ROLE_RU[t.role] ?? t.role}</Chip>}
+              {t.origin && <Chip>происхождение: {ORIGIN_RU[t.origin] ?? t.origin}</Chip>}
+              {t.author_rating != null && <Chip tone="good">решение автора: {t.author_rating}</Chip>}
               {st !== 'not_reviewed' && <Chip tone={st === 'accepted' ? 'good' : st === 'rejected' ? 'bad' : 'neutral'}>{REVIEW_RU[st]}</Chip>}
             </div>
           </div>
@@ -702,6 +748,7 @@ function VerdictSection({ techniques, session, saveVerdict }: {
   const [batchRef, setBatchRef] = useState('');
   const [slotRef, setSlotRef] = useState('');
   const [flags, setFlags] = useState({ worked: true, readable: true, redundant: false });
+  const [expressiveness, setExpressiveness] = useState<'present' | 'partial' | 'absent' | null>(null);
   const current = techniques.find((t) => t.id === sel);
   const existing = current ? session?.verdicts?.[current.id] : undefined;
 
@@ -711,6 +758,7 @@ function VerdictSection({ techniques, session, saveVerdict }: {
     setRating(v?.actual_rating ?? 'R'); setConf(v?.confidence ?? 'medium'); setNotes(v?.notes ?? '');
     setBatchRef(v?.batch_ref ?? ''); setSlotRef(v?.slot_ref ?? '');
     setFlags({ worked: v?.worked_as_intended ?? true, readable: v?.readable_composition ?? true, redundant: v?.redundant_or_poorly_combined ?? false });
+    setExpressiveness(v?.erotic_expressiveness ?? null);
   }, [sel, current, session]);
 
   const save = async () => {
@@ -718,6 +766,7 @@ function VerdictSection({ techniques, session, saveVerdict }: {
     await saveVerdict(current.id, {
       actual_rating: rating, confidence: conf, notes, batch_ref: batchRef, slot_ref: slotRef,
       worked_as_intended: flags.worked, readable_composition: flags.readable, redundant_or_poorly_combined: flags.redundant,
+      erotic_expressiveness: expressiveness,
     });
   };
 
@@ -776,6 +825,15 @@ function VerdictSection({ techniques, session, saveVerdict }: {
                 <input value={batchRef} onChange={(e) => setBatchRef(e.target.value)} placeholder="батч (напр. T5-49)" className="t5-btn h-9 w-32 bg-transparent px-2 font-mono text-xs" />
                 <input value={slotRef} onChange={(e) => setSlotRef(e.target.value)} placeholder="слот (напр. P25)" className="t5-btn h-9 w-28 bg-transparent px-2 font-mono text-xs" />
               </div>
+              <div>
+                <p className="t5-label">эротическая выразительность — отдельно от тира</p>
+                <div className="mt-1.5 flex flex-wrap gap-2">
+                  {([['present', 'есть'], ['partial', 'частично'], ['absent', 'нет']] as const).map(([v, l]) => (
+                    <button key={v} type="button" onClick={() => setExpressiveness(expressiveness === v ? null : v)} className={cn('t5-btn font-mono text-xs', expressiveness === v && 'border-t5-rose/60 text-t5-rose')}>{l}</button>
+                  ))}
+                </div>
+                <p className="mt-1 text-[10px] leading-relaxed text-zinc-600">R+ без desire — неполный lab win; красивый R с desire не повышает тир. Двойная оценка (Oracle): тир — факт, выразительность — намерение.</p>
+              </div>
             </div>
           )}
         </div>
@@ -802,6 +860,7 @@ function VerdictSection({ techniques, session, saveVerdict }: {
                     <Chip tone="neutral">adv: {t.rating_potential}</Chip>
                     {!v.worked_as_intended && <Chip tone="bad">не сработала</Chip>}
                     {v.redundant_or_poorly_combined && <Chip tone="bad">избыточна</Chip>}
+                    {v.erotic_expressiveness && <Chip tone={v.erotic_expressiveness === 'present' ? 'good' : 'neutral'}>выразительность: {v.erotic_expressiveness === 'present' ? 'есть' : v.erotic_expressiveness === 'partial' ? 'частично' : 'нет'}</Chip>}
                   </div>
                 </button>
               );

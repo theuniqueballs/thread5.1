@@ -45,6 +45,9 @@ interface VerdictEntry {
   readable_composition: boolean;
   redundant_or_poorly_combined: boolean;
   at: string;
+  /* Oracle 2026-12-17 (crosswalk 05/06): отдельное измерение от рейтинга —
+   * заполняет автор, НЕ триггер тира (двойная оценка EXP). */
+  erotic_expressiveness?: 'present' | 'partial' | 'absent' | null;
 }
 interface ReviewEntry {
   status: 'not_reviewed' | 'reviewed' | 'accepted' | 'rejected';

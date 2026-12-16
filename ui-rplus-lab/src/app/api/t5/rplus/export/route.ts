@@ -60,6 +60,7 @@ export async function GET(req: Request) {
       'verdict_actual_rating', 'verdict_confidence', 'verdict_notes',
       'verdict_batch_ref', 'verdict_slot_ref', 'worked_as_intended',
       'readable_composition', 'redundant_or_poorly_combined',
+      'erotic_expressiveness',
       'review_status', 'review_notes', 'personal_notes',
     ];
     const rows = [...ids].sort().map((id) => {
@@ -73,6 +74,7 @@ export async function GET(req: Request) {
         v.actual_rating ?? '', v.confidence ?? '', v.notes ?? '',
         v.batch_ref ?? '', v.slot_ref ?? '',
         v.worked_as_intended ?? '', v.readable_composition ?? '', v.redundant_or_poorly_combined ?? '',
+        v.erotic_expressiveness ?? '',
         r.status ?? '', r.notes ?? '', notes[id] ?? '',
       ].map(esc).join(',');
     });
