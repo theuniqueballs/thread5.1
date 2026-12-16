@@ -2,8 +2,8 @@
 
 **Задание:** job 571862, payload — канонический текст `ops/maintenance-prompt.md` СТАДИЯ 1
 (ADDENDUM №5 от 2026-12-12, байт-в-байт). **HEAD на начало:** fbd896bb6929caabfbde35e308d4fc816cd4bfba
-(ветка v2-beta, working tree чист). **SHA отчётного коммита:** 5b23fad
-(полный — в WORK-QUEUE DONE 72 и `git log -1 --format=%H 5b23fad`).
+(ветка v2-beta, working tree чист). **SHA отчётного коммита:** 6484e33
+(полный — в WORK-QUEUE DONE 72 и `git log -1 --format=%H 6484e33`).
 
 **Вердикт стадии: полезной работы payload не содержит — immediate-задача (ингест вердиктов
 T5-47 + калибровка LAW-2) исполнена предыдущими ночами; новых доказанных дефектов не
