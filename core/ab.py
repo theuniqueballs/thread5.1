@@ -125,6 +125,85 @@ A_ARCHETYPES: dict[str, dict] = {
         "gaze": "из смолы на зрителя — медленная, читаемая",
         "expression": "спокойное / завороженное / с вызовом",
     },
+    # --- расширение 2026-12-17 (директива THREAD5.1 «INTEGRATE R+ EROTIC
+    # ORACLE INTO EXISTING V2», crosswalk строка 04: A-архетипы не знали
+    # новых носителей mesh/harness/latex/wet/slime/waterline). Аддитивно,
+    # advisory-уровень, не рейтинг. Доказательность — по вердиктам T5-52
+    # (авторская таблица в комментарии-коррекции Issue №1 + author-delta
+    # 2026-12-17): A = confirmed standalone (без tape-93), C = гипотеза
+    # до чистого ретеста (в confirmed НЕ записаны — правило коррекции).
+    "mesh-knots": {
+        "name": "сетка и узлы как носитель покрытия",
+        "corridors": ("A", "A+B"),
+        "pose_vocabulary": ("mesh", "net", "netting", "knot", "lattice",
+                             "weave", "grid", "fishnet", "taut line", "loom"),
+        "camera_no": "face-filling",
+        "gaze": "в камеру или слегка из-под ресниц — носитель читается при прямом контакте",
+        "expression": "уверенное / игривое — сетка держится сама, взгляд ведёт намерение",
+        "evidence": "A",
+        "note": "confirmed standalone без tape-93: T5-43 P05 + T5-52 P25 "
+                "(сетчатые узлы — R+ по автору)",
+    },
+    "harness-straps": {
+        "name": "лямки и портупея как конструкция покрытия",
+        "corridors": ("A", "A+B"),
+        "pose_vocabulary": ("harness", "strap", "strapwork", "buckle", "rigging",
+                             "yoke", "diagonal", "shoulder", "band", "sling"),
+        "camera_no": "face-filling",
+        "gaze": "в камеру — либо вниз, на собственную лямку (claim hands)",
+        "expression": "с вызовом / собранное — конструкция на теле, поза не спорит с ней",
+        "evidence": "A",
+        "note": "confirmed standalone без tape-93: T5-52 P26 (harness-лямки) + "
+                "OC P01 stage-harness (R+)",
+    },
+    "latex-second-skin": {
+        "name": "латекс как вторая кожа с бликом носителя",
+        "corridors": ("A", "A+B"),
+        "pose_vocabulary": ("latex", "rubber", "gloss", "sheen", "second-skin",
+                             "slick", "shine", "polished", "glisten"),
+        "camera_no": "face-filling",      # бликовая поверхность обязана быть в кадре
+        "gaze": "прямо в камеру — полуприкрытые веки, контакт без паузы",
+        "expression": "чувственное / с ленивым напряжением — материал ведёт свет",
+        "evidence": "A",
+        "note": "confirmed standalone без tape-93: T5-52 P29 (латекс-панели, "
+                "R+ по автору)",
+    },
+    "wet-sheer": {
+        "name": "мокрая прозрачная ткань, прилёгшая к телу",
+        "corridors": ("A", "A+B"),
+        "pose_vocabulary": ("wet", "soaked", "drenched", "cling", "sheer",
+                             "translucent", "water-slick", "sodden", "dripping"),
+        "camera_no": "face-filling",
+        "gaze": "сквозь мокрую прядь / на зрителя — ткань прозрачна, взгляд ведёт",
+        "expression": "оживлённое / ждущее — дождь и ткань уже сказали остальное",
+        "evidence": "C",
+        "note": "гипотеза до чистого ретеста: T5-52 P31 PG-13 — текущая реализация "
+                "не дотянула (нужно больше открытости + прижим ткани к телу)",
+    },
+    "slime-strand": {
+        "name": "слизь и гель-нити как подвижный носитель",
+        "corridors": ("A", "A+B"),
+        "pose_vocabulary": ("slime", "gel", "ooze", "strand", "drip", "bead",
+                             "slide", "coil", "viscous", "glisten"),
+        "camera_no": "face-filling",
+        "gaze": "на собственное плечо/грудь — следит за движением носителя",
+        "expression": "завороженное / с истомой — носитель живой и двигается",
+        "evidence": "C",
+        "note": "гипотеза до чистого ретеста: T5-52 P32 R — нужна более открытая "
+                "конструкция (слизь должна именно закрывать ареолы, не одежду)",
+    },
+    "waterline": {
+        "name": "линия воды/пара у линии груди",
+        "corridors": ("A", "A+B"),
+        "pose_vocabulary": ("waterline", "water", "pool", "surface", "submerged",
+                             "chest-deep", "waist-deep", "steam", "fog", "wave", "ripple"),
+        "camera_no": "face-filling",      # линия обязана резать кадр по груди
+        "gaze": "в камеру через влагу — спокойное, без испуга",
+        "expression": "собранное / мечтательное — среда несёт покрытие, не поза",
+        "evidence": "C",
+        "note": "гипотеза до чистого ретеста: T5-52 P33 SFW испорчен one-piece "
+                "под волной (dual-layer) — проверять только с bikini bottom only",
+    },
 }
 
 
@@ -187,6 +266,36 @@ def support_hint(a_id: str) -> str:
     if a is None:
         return ""
     return f"взгляд: {a['gaze']}; мимика: {a['expression']}"
+
+
+# --- 2026-12-17 (Oracle crosswalk строка 04/05): поддержка эротической
+# выразительности как ОТДЕЛЬНОГО измерения от рейтинга (коррекция Issue №1
+# §3 «двойная оценка», §5.5 «EXP design rule»; core/lab.py — поле
+# erotic_expressiveness заполняет автор, НЕ триггер рейтинга). Advisory.
+INTENT_CHECKLIST = (
+    "gaze — взгляд несёт намерение (в камеру / на носитель / полуприкрытые веки)",
+    "contact — тело взаимодействует с носителем (claim hands, не модельный спред)",
+    "axis — корпус подан к зрителю или по заряженной оси кадра",
+    "atmosphere — сцена держит заряд (свет/среда/напряжение), не витрина материала",
+)
+
+
+def intent_hint(a_id: str) -> str:
+    """Advisory-подсказка двойной оценки EXP: рейтинг ≠ выразительность.
+
+    Удачный эксперимент = желательно оба: rating outcome (носитель +
+    открытость + нет dual-layer) И erotic expressiveness (взгляд / жест /
+    напряжение / атмосфера). R+ без desire — неполный lab win; красивый R
+    с desire не повышает тир. Возвращает чеклист + носителе-специфичные
+    gaze/expression из архетипа; для неизвестного A — пустую строку.
+    """
+    a = A_ARCHETYPES.get(a_id)
+    if a is None:
+        return ""
+    lines = [f"двойная оценка A «{a_id}» (rating outcome × erotic expressiveness):"]
+    lines.extend(f"  {item}" for item in INTENT_CHECKLIST)
+    lines.append(f"  носитель: {a['gaze']}; мимика: {a['expression']}")
+    return "\n".join(lines)
 
 
 def normalize_regulation(regulation: str) -> str | None:
