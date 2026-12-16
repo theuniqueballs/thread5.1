@@ -354,9 +354,17 @@ class RplusLabLiveServer(unittest.TestCase):
         data = self._get("/api/t5/rplus")
         if data is None:
             self.skipTest("прилавок не поднят — живые проверки в отчёте QA")
-        self.assertEqual(len(data["techniques"]), 200)
-        self.assertEqual(len(data["sources"]["sources"]), 21)
-        self.assertEqual(data["relationships"]["pair_count"], 255)  # CLOSE-OUT 2026-12-16: 7 дублирующих кластеров сведены к одной связи (было 263)
+        # closeout 2026-12-17 (UI consistency): единственный источник
+        # количества — сами данные каталога; хардкоды 200/21/255 из
+        # ADDENDUM-эпохи устарели при росте каталога до 229 (292 пары,
+        # 24 источника) и ловились только при живом прилавке — потому и
+        # не всплыли в интеграционных прогонах (skip, прилавок лежал).
+        tech = _load("techniques.json")
+        self.assertEqual(len(data["techniques"]), len(tech["techniques"]))
+        src = _load("sources.json")
+        self.assertEqual(len(data["sources"]["sources"]), len(src["sources"]))
+        rel = _load("relationships.json")
+        self.assertEqual(data["relationships"]["pair_count"], rel["pair_count"])
         batches = self._get("/api/t5/batches")
         items = batches.get("batches") or batches.get("items") or []
         self.assertGreaterEqual(len(items), 49)

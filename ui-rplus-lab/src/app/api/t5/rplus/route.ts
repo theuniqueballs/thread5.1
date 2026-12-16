@@ -13,8 +13,9 @@ export const maxDuration = 30;
  * R+ CALIBRATION LAB — данные + сессия автора (ADDENDUM 2026-12-13).
  *
  * «Файлы = память», как у квиза и инбокса:
- *   T5_ROOT/rplus-calibration/techniques.json   — 200 записей (read-only
- *     справочник, симлинк на data/rplus-calibration V2);
+ *   T5_ROOT/rplus-calibration/techniques.json   — каталог техник (read-only
+ *     справочник, симлинк на data/rplus-calibration V2; 229 записей =
+ *     исходная база V2 200 + V1-арсенал 29 — размер следует за данными);
  *   T5_ROOT/rplus-calibration/sources.json      — индекс источников;
  *   T5_ROOT/rplus-calibration/relationships.json — матрица связей;
  *   T5_ROOT/rplus-calibration-session.json     — СЕССИЯ АВТОРА (записываемая):

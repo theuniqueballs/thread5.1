@@ -4,14 +4,19 @@
  * R+ CALIBRATION LAB — исследовательская лаборатория калибровки R+
  * (ADDENDUM автора 2026-12-13: 200-entry research audit + interactive UI).
  *
- * Разделы: Обзор · Библиотека (200 записей, поиск/фильтры/сортировка) ·
+ * Разделы: Обзор · Библиотека (динамический каталог техник, поиск/фильтры/сортировка) ·
  * Квиз-калибровка · Вердикт автора · Исследователь сочетаний · Источники.
  *
  * Тот же визуальный язык, что у квиза и батчей: t5-card/t5-panel, чипы,
  * монотипные метки, спокойный тёмный фон. Данные — /api/t5/rplus
- * (файлы = память: справочник 200 записей + записываемая сессия автора).
+ * (файлы = память: справочник каталога + записываемая сессия автора).
  * Advisory системы и вердикты автора живут раздельно и не подменяют
  * друг друга: квиз калибрует глаз, вердикт фиксирует факт изображения.
+ *
+ * CLOSEOUT 2026-12-17 (UI consistency): устаревшие знаменатели «200» сняты —
+ * размеры и проценты всегда считаются от фактического techniques.length
+ * (исходная база V2 — 200 карточек, каталог вырос до 229 после V1-арсенала;
+ * историческое «200» остаётся только как факт исходной базы, не размер).
  */
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -197,7 +202,7 @@ export function RplusView() {
   if (loading) {
     return (
       <div className="t5-panel flex items-center justify-center gap-3 p-12 text-sm text-zinc-500">
-        <Loader2 className="size-4 animate-spin text-t5-accent" /> читаю 200 записей…
+        <Loader2 className="size-4 animate-spin text-t5-accent" /> читаю каталог техник…
       </div>
     );
   }
@@ -230,7 +235,8 @@ export function RplusView() {
             </p>
             <h1 className="mt-2 font-display text-2xl font-bold tracking-wide text-white sm:text-3xl">R+ Calibration Lab</h1>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-zinc-400">
-              200 исследованных визуальных техник в 10 категориях: словарь для будущих партий.
+              {techniques.length} исследованных визуальных техник в {CATS.length} категориях (исходная
+              база V2 — 200 карточек — плюс восстановленный V1-арсенал): словарь для будущих партий.
               Заявленный потенциал ≠ доказанный тир — калибрует глаз автора, вердикт фиксирует факт
               изображения. Партии не меняются; продакшн-интеграция — только по решению автора.
             </p>
@@ -304,7 +310,7 @@ function OverviewSection({ techniques, sources, pairs, stats, session, onGo }: {
       </div>
       <div className="grid gap-5 lg:grid-cols-2">
         <section className="t5-card p-5">
-          <p className="t5-label">категории · 10 × 20</p>
+          <p className="t5-label">категории · {CATS.length} групп · {techniques.length} записей</p>
           <div className="mt-3 space-y-2">
             {CATS.map((c, i) => (
               <button key={c} type="button" onClick={() => onGo('library')} className="flex w-full items-center gap-3 text-left">
@@ -318,11 +324,11 @@ function OverviewSection({ techniques, sources, pairs, stats, session, onGo }: {
         </section>
         <section className="t5-card space-y-4 p-5">
           <div>
-            <p className="t5-label">заявленный потенциал (advisory, не факт)</p>
+            <p className="t5-label">заявленный потенциал (advisory, не факт · доли от {techniques.length})</p>
             <div className="mt-2 flex h-6 overflow-hidden rounded font-mono text-[10px] leading-6">
-              <span className="flex items-center justify-center bg-t5-mint/25 text-t5-mint" style={{ width: `${(stats.byPot['PG-13'] / 200) * 100}%` }}>PG-13 {stats.byPot['PG-13']}</span>
-              <span className="flex items-center justify-center bg-t5-accent/20 text-t5-accent" style={{ width: `${(stats.byPot.R / 200) * 100}%` }}>R {stats.byPot.R}</span>
-              <span className="flex items-center justify-center bg-t5-rose/25 text-t5-rose" style={{ width: `${(stats.byPot['R+'] / 200) * 100}%` }}>R+ {stats.byPot['R+']}</span>
+              <span className="flex items-center justify-center bg-t5-mint/25 text-t5-mint" style={{ width: `${(stats.byPot['PG-13'] / Math.max(techniques.length, 1)) * 100}%` }}>PG-13 {stats.byPot['PG-13']}</span>
+              <span className="flex items-center justify-center bg-t5-accent/20 text-t5-accent" style={{ width: `${(stats.byPot.R / Math.max(techniques.length, 1)) * 100}%` }}>R {stats.byPot.R}</span>
+              <span className="flex items-center justify-center bg-t5-rose/25 text-t5-rose" style={{ width: `${(stats.byPot['R+'] / Math.max(techniques.length, 1)) * 100}%` }}>R+ {stats.byPot['R+']}</span>
             </div>
             <p className="mt-2 text-xs text-zinc-500">уверенность в R+-вкладе: High {stats.byConf.High} · Medium {stats.byConf.Medium} · Low {stats.byConf.Low}</p>
           </div>
@@ -348,11 +354,11 @@ function OverviewSection({ techniques, sources, pairs, stats, session, onGo }: {
         <div className="mt-3 grid gap-3 sm:grid-cols-3">
           <button type="button" onClick={() => onGo('quiz')} className="t5-card p-4 text-left transition hover:border-t5-accent/40">
             <p className="font-display text-sm font-bold text-white">Квиз-калибровка</p>
-            <p className="mt-1 text-xs text-zinc-500">{stats.answered}/200 отвечено · {stats.disputed} спорных</p>
+            <p className="mt-1 text-xs text-zinc-500">{stats.answered}/{techniques.length} отвечено · {stats.disputed} спорных</p>
           </button>
           <button type="button" onClick={() => onGo('verdict')} className="t5-card p-4 text-left transition hover:border-t5-accent/40">
             <p className="font-display text-sm font-bold text-white">Вердикты по рендерам</p>
-            <p className="mt-1 text-xs text-zinc-500">{stats.verdicts}/200 с фактом изображения</p>
+            <p className="mt-1 text-xs text-zinc-500">{stats.verdicts}/{techniques.length} с фактом изображения</p>
           </button>
           <button type="button" onClick={() => onGo('explorer')} className="t5-card p-4 text-left transition hover:border-t5-accent/40">
             <p className="font-display text-sm font-bold text-white">Исследователь сочетаний</p>
@@ -375,6 +381,15 @@ function LibrarySection({ techniques, ui, patchUi, session, reviewState, saveRev
 }) {
   const [selected, setSelected] = useState<string | null>(null);
   const [noteDraft, setNoteDraft] = useState<Record<string, string>>({});
+
+  /* closeout 2026-12-17: счётчики происхождения считаются от каталога, а не
+   * хардкодом «база V2 (200)» — растут вместе с данными, единственный
+   * источник количества — сам techniques */
+  const originCounts = useMemo(() => {
+    const c: Record<string, number> = {};
+    for (const t of techniques) { const o = t.origin ?? 'v2-core'; c[o] = (c[o] ?? 0) + 1; }
+    return c;
+  }, [techniques]);
 
   const filtered = useMemo(() => {
     let list = techniques;
@@ -445,8 +460,8 @@ function LibrarySection({ techniques, ui, patchUi, session, reviewState, saveRev
         </select>
         <select value={ui.origin} onChange={(e) => patchUi({ origin: e.target.value })} className="t5-btn h-9 bg-transparent px-2 font-mono text-xs">
           <option value="all">происхождение: все</option>
-          <option value="v2-core">база V2 (200)</option>
-          <option value="v1-restored">V1-арсенал (29)</option>
+          <option value="v2-core">база V2 ({originCounts['v2-core'] ?? 0})</option>
+          <option value="v1-restored">V1-арсенал ({originCounts['v1-restored'] ?? 0})</option>
         </select>
         <select value={ui.sort} onChange={(e) => patchUi({ sort: e.target.value })} className="t5-btn h-9 bg-transparent px-2 font-mono text-xs">
           <option value="id">сорт: ID</option><option value="name">имя</option><option value="category">категория</option><option value="confidence">уверенность</option><option value="review">ревью</option>
