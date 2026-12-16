@@ -241,7 +241,13 @@ class TestOcRotation(unittest.TestCase):
         used = [c.get("last_used_batch") for c in p["proposal"]]
         self.assertEqual(used, sorted(used),
                          "ранжирование от давно не появлявшихся сбилось")
-        self.assertTrue(all(u is not None and u < 49 for u in used))
+        # граница «давно не появлявшихся» — динамическая (2026-12-16,
+        # сборка T5-52): кандидаты обязаны быть старше предыдущей партии
+        # на диске (хардкод <49 ломался с каждой новой партией)
+        h = pol.oc_participation_history()
+        prev_num = pol._batch_sort_key(pol._previous_batch(h, "__new__") or "T5-00")[0]
+        self.assertTrue(all(u is not None and u < prev_num for u in used),
+                        f"кандидаты новее границы: {used} >= {prev_num}")
 
     def test_explicit_choice_has_priority_and_allows_repeat(self):
         p = pol.propose_oc_trio(["dungeon"], explicit_choices=["miyu"])

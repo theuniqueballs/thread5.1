@@ -331,7 +331,7 @@ class RplusLabLiveServer(unittest.TestCase):
             self.skipTest("прилавок не поднят — живые проверки в отчёте QA")
         self.assertEqual(len(data["techniques"]), 200)
         self.assertEqual(len(data["sources"]["sources"]), 21)
-        self.assertEqual(data["relationships"]["pair_count"], 263)
+        self.assertEqual(data["relationships"]["pair_count"], 255)  # CLOSE-OUT 2026-12-16: 7 дублирующих кластеров сведены к одной связи (было 263)
         batches = self._get("/api/t5/batches")
         items = batches.get("batches") or batches.get("items") or []
         self.assertGreaterEqual(len(items), 49)
