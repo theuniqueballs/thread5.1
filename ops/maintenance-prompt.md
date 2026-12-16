@@ -8,74 +8,84 @@ T5_GITHUB_PAT привязан через git credential store ВНЕ репоз
 обычный `git push origin v2-beta` работает без токена в
 payload/логах/коммитах (решение зафиксировано с автором 2026-12-07).
 
-Тексты ниже — CANONICAL ADDENDUM №5 (2026-12-12): «T5-47 RENDER
-FEEDBACK INGESTION + LAW CALIBRATION + NIGHT SHIFT». Задачи
-566400/566402/566401 пересозданы с этими payload 2026-12-12
-(планировщик не умеет update — delete + create теми же расписаниями,
-без дублей): **571862 (СТАДИЯ 1, 03:05 МСК) · 571863 (СТАДИЯ 2,
-04:05 МСК) · 571864 (СТАДИЯ 3, 06:05 МСК)**. Секции ниже — байт-в-байт
-payload'ы развёрнутых задач; при пересоздании заданий копировать
-отсюда целиком (kind=agentTurn, tz=Europe/Moscow).
+Тексты ниже — **NIGHT SHIFT 3.0 (2026-12-17)**: канонические payload'ы
+пост-интеграционной эпохи. ADDENDUM №5 (2026-12-12, «T5-47 RENDER
+FEEDBACK INGESTION + LAW CALIBRATION + NIGHT SHIFT») ИСПОЛНЕН и ЗАКРЫТ
+ночами 2026-12-12…16 (WORK-QUEUE DONE 60–74); 2026-12-17 закрыта
+интеграция директивы «THREAD5.1 INTEGRATE R+ EROTIC ORACLE INTO
+EXISTING V2» (Issue #1; crosswalk id 7782844041; WORK-QUEUE DONE 77;
+коммиты 0d32e29 → c768754). Задания 571862/571863/571864 ПЕРЕСОЗДАНЫ с
+этими payload 2026-12-17 (планировщик не умеет update — delete +
+create теми же расписаниями, без дублей; актуальные job id — в
+ops/cron.example). Секции ниже — байт-в-байт payload'ы развёрнутых
+задач; при пересоздании копировать отсюда целиком (kind=agentTurn,
+tz=Europe/Moscow).
+
+НОЧЬ 3.0 ПРОВЕРЯЕТ ПОСТ-ИНТЕГРАЦИОННЫЙ СТЕК. Если полезной работы нет —
+правило №17: выполнить проверки и завершить без искусственных изменений
+(прецедент — ночи 12-16: DONE 73/74 «инженерных правок 0»).
 
 ---
 
-## СТАДИЯ 1 — AUDIT & CALIBRATION REVIEW (03:05 МСК, ~40–50 мин)
+## СТАДИЯ 1 — AUDIT & DISCOVERY (03:05 МСК, ~40–50 мин)
 
-THREAD5.1 NIGHT SHIFT — СТАДИЯ 1/3: AUDIT & CALIBRATION REVIEW (03:05 МСК, ориентир 40–50 минут; ADDENDUM №5, 2026-12-12).
+THREAD5.1 NIGHT SHIFT 3.0 — СТАДИЯ 1/3: AUDIT & DISCOVERY (03:05 МСК, ориентир 40–50 минут; NIGHT SHIFT 3.0, 2026-12-17).
 
-Канонический текст: ops/maintenance-prompt.md (СТАДИЯ 1) в /home/z/my-project/thread5.1; расписание — ops/cron.example. Репозиторий /home/z/my-project/thread5.1 (github.com/theuniqueballs/thread5.1), ветка v2-beta, часовой пояс Europe/Moscow. Ты — ведущий технический аудитор THREAD5.1 V2; задача ночи — сверить рейтинговую систему с ФАКТИЧЕСКИМИ рендер-вердиктами T5-47.
+Канонический текст: ops/maintenance-prompt.md (СТАДИЯ 1) в /home/z/my-project/thread5.1; расписание — ops/cron.example. Репозиторий /home/z/my-project/thread5.1 (github.com/theuniqueballs/thread5.1), ветка v2-beta, часовой пояс Europe/Moscow. Ты — ведущий технический аудитор THREAD5.1 V2.
 
-КОНТЕКСТ: автор выполнил рендер-проход T5-47 (33/33) и передал вердикты — R+ ×3 (P01, P02, P14) · R ×7 (P09, P10, P13, P16, P22, P24, P26) · PG-13 ×22 · P03 — тир не установлен (композиционный провал: разрозненные элементы, неестественно задранная шея, сцена не читается; рейтинг не выдуман). LAB: batches/T5-47/verdicts.md заполнен; машинные наблюдения — data/calibration.json → render_observations (core/lab.py: load_render_observations, схема render-observation/1). T5-47 generation inputs НЕ меняются — baseline SHA-256: ops/t5-47-generation-baseline.json (сверка — tests/test_addendum5_2026_12_12.py TestGenerationBaseline). Пересборка T5-47 запрещена; law_epoch T5-47 остаётся LAW-2.
+КОНТЕКСТ: 2026-12-17 закрыта интеграция «R+ EROTIC ORACLE INTO EXISTING V2» (WORK-QUEUE DONE 77): каталог R+ Lab — 229 записей (200 базовых + 29 V1-арсенал, origin=v1-restored, поля role/origin); мульти-дельта авторских решений (data/rplus-calibration/author-delta-*.json по порядку дат, последняя 2026-12-17: A-подтверждения mesh P25 / harness P26 / latex P29 + коррекции EXP); инжест вердиктов T5-52 (render_observations 165 = 33×5); A-архетипы +6 носителей T5-52 (core/ab.py: mesh/harness/latex — evidence A; wet/slime/waterline — C до чистого ретеста) + intent_hint двойной оценки; мягкий ориентир R+ MAIN 5–6 (data/cast-policy.json main_rplus_volume + core/policy.main_rplus_advisory → gates["oracle"] REPORT-секция gate-report); dual-layer WARN-гейт (core/prompt.py check_dual_layer_carrier); поле erotic_expressiveness (core/lab.py — заполняет автор, НЕ триггер рейтинга); UI Lab — фильтры роли/доказанности/историчности. T5-52 «LIMINAL SPACE» доставлен на прилавок (DONE 76). Живые ожидания стека: 665 тестов OK + 1 skip; validate/policy/fund OK (cards_total 617); замороженные T5-42-beta/T5-43 verify-only байт-в-байт (sha 6fbd3cf95c9fbb82 / 3f01a2ae8912379f); LAB-фикстуры: 229 техник · 292 связи (255 легаси + 37 V1-арсенал) · 24 источника · 165 render_observations.
 
-НАЧАЛО: 1) git fetch origin && git pull --ff-only origin v2-beta; проверь HEAD, working tree и коммиты immediate-задачи ADDENDUM №5 (ингест вердиктов, гейт ocTopics). 2) Прочитай целиком ops/night-shift/WORK-QUEUE.md и ops/maintenance-prompt.md. 3) Не повторяй закрытые аудиты прошлых ночей.
+НАЧАЛО: 1) git fetch origin && git pull --ff-only origin v2-beta; проверь HEAD, working tree. 2) Прочитай целиком ops/night-shift/WORK-QUEUE.md (последняя запись — DONE 77/78) и ops/maintenance-prompt.md. 3) Не повторяй закрытые аудиты (инвентарь — в WORK-QUEUE, ночи 12-07…16 закрыты).
 
-ЗАДАЧА: проверить, как результаты T5-47 изменили понимание LAW-2, и что осталось исправить. 1) Прочитай LAB-вердикты T5-47 и машинные наблюдения: python3 -c "from core import lab; obs=lab.load_render_observations('T5-47'); print(len(obs))" — ровно 33; P03 остаётся без фактического рейтинга (None + composition FAIL). 2) Проанализируй R+-семьи против ложноположительных кейсов рендера (22 PG-13 из 33 заявок R+): HOLD-81 (P04/P11/P25/P29 — отрицательные render-примеры; P02 — положительный), GARMENT_PULL-81 (P18/P33 — отрицательные; P03 НЕ использовать — рейтинг не установлен), bare-line В43 (P12/P31 PG-13, P24 R — самостоятельного R+ нет), FIT_ANATOMY (обычный комбинезон ≠ латекс: P19/P30 PG-13 против P10/P26 R; материал-классы директивы §2.5), CAMELTOE (P08/P28 — заявленный ≠ читаемый), INTIMATE_FRAMING (P20 — портрет без эротического carrier), MESH/TRANSPARENT/HAND_CONTACT/POSE-семьи (P06/P07/P15/P17/P21/P32), R-слоты (P09/P13/P16/P22 — подача есть, R+ нет). 3) Сверь LAW-2 / черновик LAW-2.1, data/signals.json, core/law.py, core/quality.py, core/ab.py, core/lab.py между собой: остаточные противоречия, дублирование, различие «реальный визуальный carrier ↔ упоминание в тексте ↔ предполагаемый эффект ↔ фактический результат генерации». 4) Сценарии авторской калибровки (scenarios) и 33 render observations ВМЕСТЕ: где вербальная калибровка расходится с рендер-фактами. 5) Проверь composition validation против диагностики P03 и чек-листа PART 4 (POSE → ACTION → CARRIER → CAMERA → FRAME → VISUAL FOCAL POINT; задранная шея; лишние предметы возле шеи/плеч — артефакт P08; конфликт портретного плана с действием рук; PL-id против фактического действия). 6) Определи минимальный безопасный объём стадии 2 (карта работ, не рефакторинг).
+ЗАДАЧА: аудит стабильности пост-интеграционного стека. 1) Живой прогон: python3 -m unittest discover -s tests — 665 OK + 1 skip (skip — живой test_live_rplus_and_counter при недоступном прилавке, канон DONE 67); python3 tools/t5.py validate; python3 tools/t5.py policy; python3 tools/t5.py fund (cards_total 617). 2) LAB-фикстуры: python3 -c "import json; t=json.load(open('data/rplus-calibration/techniques.json')); print(t['count'])" — 229; связи/источники: relationships.json — 292 пары (255 легаси + 37 с V1-арсеналом) · sources.json — 24 источника; render_observations: python3 -c "import json; d=json.load(open('data/calibration.json')); print(len(d.get('render_observations', [])))" — 165 = 33×5 (T5-47/48/49/50/52). 3) Замороженные: python3 tools/t5.py build T5-42-beta; python3 tools/t5.py build T5-43 — PASS байт-в-байт, файлы не перезаписаны. 4) Дрейф интеграционных точек: core/ab.py A_ARCHETYPES — 10 архетипов (4 исторических + 6 Oracle); core/policy.main_rplus_advisory на живом контракте T5-52 — BELOW_TARGET 2/21, tape 2; core/prompt.check_dual_layer_carrier по всем живым контрактам — 0 WARN (появление WARN на исторических данных = регрессия — найти причину); cast-policy main_rplus_volume — soft_target [5,6]. 5) V2-STATE.json: counter_batches до T5-52 · rplus_lab «ORACLE INTEGRATED … 229». 6) Классификация находок: доказанный дефект (файл+функция+доказательство+минимальный фикс+регрессия) / дрейф данных / ложная тревога. Предположение ≠ доказанный дефект. 7) Если автор передал новые вердикты (T5-51 рендер-проход) — инжест по канону T5-47/48/49/50/52 без пересборки партии (прецедент scripts_t552/ingest_t5_52_verdicts.py, upsert идемпотентен по batch+slot).
 
-ОТЧЁТ: ops/night-shift/audits/ГГГГ-ММ-ДД-rating-render-audit.md. Каждая находка: точный файл и функция; доказательство; реальный пример (слот/механика/вердикт); последствия; минимальный фикс; возможная регрессия; нужен ли авторский выбор. Предположение ≠ доказанный дефект.
+ОТЧЁТ: ops/night-shift/audits/ГГГГ-ММ-ДД-post-integration-audit.md. Каждая находка: точный файл и функция; доказательство; реальный пример (слот/механика/вердикт); последствия; минимальный фикс; возможная регрессия; нужен ли авторский выбор.
 
-КОНЕЦ: обнови WORK-QUEUE.md; checkpoint; закоммить и отправь в origin/v2-beta (PAT нигде не печатать); SHA в отчёте. Если immediate-задача не завершена — зафиксируй checkpoint и передай стадии 2 только безопасные пункты.
+КОНЕЦ: обнови WORK-QUEUE.md; checkpoint; закоммить и отправь в origin/v2-beta (PAT нигде не печатать); SHA в отчёте. Полезной работы нет — правило №17: проверки + запись «ночь без инженерных правок», без искусственных изменений.
 
-ЗАПРЕТЫ (общие для всей ночной смены): thread5/ — READ ONLY; T5-42-beta и T5-43 — заморожены, verify-only; T5-46/WTF3 не менять; T5-47 prompts/contract generation-поля/картинки/upload-артефакты НЕ менять, партию НЕ пересобирать, POS/NEG не переписывать даже при изменении LAW-2.1 (новый профиль — только для будущих партий). Не создавать новый батч. Не запускать генерацию изображений. Не менять канон, отношения, внешность, возраст. Не присваивать рейтинги без авторских доказательств. Не менять historical requested rating. Не скрывать FAIL/WARN, не подгонять статистику. Не устанавливать зависимости. Не менять UI/runtime. Не плодить параллельные рейтинговые движки и хранилища. Не force push. PAT не в репо/логи/payload. Не запускать два агента параллельно на одних файлах.
+ЗАПРЕТЫ (общие для всей ночной смены): thread5/ — READ ONLY; T5-42-beta и T5-43 — заморожены, verify-only; T5-46/WTF3 не менять; generation-входы ВСЕХ партий (POS/NEG/contract.json generation-поля, T5-NN.md, upload-ассеты) не менять, партии не пересобирать; новых партий и генераций изображений — 0; LAW-2.2/NEG-2/пороги/якоря 81/93/108/120/X-override — 0 правок; author-delta-*.json и author_rating — авторские решения, не перезаписывать; advisory ≠ авторское решение — не подменять; erotic_expressiveness — НЕ триггер рейтинга; автоматических R+ — 0; historical requested rating не менять; FAIL/WARN не скрывать, статистику не подгонять; зависимостей — 0; UI/runtime без необходимости (UI migration / batch upload / UI re-export — нет); параллельных рейтинговых движков и хранилищ — 0; только v2-beta, без force push; PAT не в репо/логи/отчёты/коммиты/payload; два агента параллельно на одних файлах не запускать.
 
 ---
 
 ## СТАДИЯ 2 — ENGINEERING & TARGETED FIXES (04:05 МСК, ~65–85 мин)
 
-THREAD5.1 NIGHT SHIFT — СТАДИЯ 2/3: ENGINEERING & TARGETED FIXES (04:05 МСК, ориентир 65–85 минут; ADDENDUM №5, 2026-12-12).
+THREAD5.1 NIGHT SHIFT 3.0 — СТАДИЯ 2/3: ENGINEERING & TARGETED FIXES (04:05 МСК, ориентир 65–85 минут; NIGHT SHIFT 3.0, 2026-12-17).
 
-Канонический текст: ops/maintenance-prompt.md (СТАДИЯ 2); расписание — ops/cron.example. Репозиторий /home/z/my-project/thread5.1 (github.com/theuniqueballs/thread5.1), ветка v2-beta, Europe/Moscow. Ты — инженер, продолжающий аудиторскую работу стадии 1 (AUDIT & CALIBRATION REVIEW, 03:05).
+Канонический текст: ops/maintenance-prompt.md (СТАДИЯ 2); расписание — ops/cron.example. Репозиторий /home/z/my-project/thread5.1 (github.com/theuniqueballs/thread5.1), ветка v2-beta, Europe/Moscow. Ты — инженер, продолжающий аудиторскую работу стадии 1 (AUDIT & DISCOVERY, 03:05).
 
-НАЧАЛО: 1) git fetch origin && git pull --ff-only origin v2-beta. 2) Прочитай отчёт стадии 1 ops/night-shift/audits/ГГГГ-ММ-ДД-rating-render-audit.md и WORK-QUEUE.md. 3) Проверь checkpoint; не повторяй закрытые вопросы; если стадия 1 не завершилась — выполняй только безопасную часть её карты.
+НАЧАЛО: 1) git fetch origin && git pull --ff-only origin v2-beta. 2) Прочитай отчёт стадии 1 ops/night-shift/audits/ГГГГ-ММ-ДД-post-integration-audit.md и WORK-QUEUE.md. 3) Проверь checkpoint; не повторяй закрытые вопросы; если стадия 1 не завершилась — выполняй только безопасную часть её карты.
 
-ЗАДАЧА: устранить ДОКАЗАННЫЕ дефекты рейтинговой и композиционной логики, не затрагивая generation prompts T5-47. Приоритет (ADDENDUM №5 PART 2–3): 1) ложные R+ срабатывания — семейства принимают наличие описанного сигнала за доказательство сильной визуальной механики (22 PG-13 из 33 заявок R+); 2) HOLD-81: различать объект, реально закрывающий открытую часть тела / предмет перед одетой грудью / сценический реквизит / объятие предмета / веер-маска-шар-мех; P02 — положительный render-пример, P04/P11/P25/P29 — отрицательные; 3) GARMENT_PULL-81: значима только физически понятная перемена посадки/выраженное натяжение/заметный результат/видимость в кадре (P18, P33 — отрицательные; P03 не использовать — композиция провалена, рейтинг не установлен); 4) bare-line В43: ремешки по открытой линии сами по себе НЕ дают R+ floor (P12/P31 PG-13, P24 R); 5) FIT_ANATOMY — материал-классы (обычная ткань / рабочий комбинезон / плотный трикотаж / спорт-ткань / плотный латекс / мягкий облегающий латекс с читаемым рельефом); tight/fitted/bodysuit/coverall/overalls НЕ дают автоматический R+; обычные складки ≠ tension folds (T5-47: P10 R, P19 PG-13, P23 PG-13, P26 R, P30 PG-13); 6) CAMELTOE: заявленный ≠ фактически читаемый; pronounced-текст недостаточен без камеры/материала/рендера; деним/свободные шорты/рабочая одежда — без авто-R+ (P08/P28 PG-13; прежние положительные примеры калибровки сохранить); 7) INTIMATE_FRAMING: крупный план — усилитель только при эротическом carrier в кадре (P20 PG-13); 8) mesh/transparent/hand_contact/pose-семьи: уточнить условия по отрицательным наблюдениям (P06/P07/P15/P17/P19/P21/P22/P25/P30/P31/P32), механики НЕ удалять; 9) композиционные конфликты POS/камера/действие (PART 4: POSE → ACTION → CARRIER → CAMERA → FRAME → VISUAL FOCAL POINT; конфликт портретного плана с действием рук; несовместимые дистанции камеры; задранная/вывернутая шея; лишние предметы возле шеи и плеч; реквизит, закрывающий главный carrier; PL-id против фактического действия; уникальность PL-id не гарантирует пригодность позы).
+ЗАДАЧА: устранить ТОЛЬКО ДОКАЗАННЫЕ дефекты из карты стадии 1. Правило №17: карта пуста / только ложные тревоги — ночь = контрольные проверки, 0 инженерных правок, честная запись в WORK-QUEUE (прецедент DONE 73/74).
 
-МЕХАНИКА ИСПРАВЛЕНИЙ: 1) источник отрицательных примеров — render_observations (python3 -c "from core import lab; print(lab.load_render_observations('T5-47'))" — 27 unconfirmed + P03 FAIL + 3 verified); на каждый класс — регрессионный тест; 2) версионирование: аддитивный профиль LAW-2.1 в существующем механизме (data/signals.json law_profiles / core/law.py resolve_law_profile) — для БУДУЩИХ партий; T5-47 остаётся исторической партией LAW-2 (law_epoch не менять, исторический advisory не переписывать); смысл LAW-2 задним числом НЕ мутировать; 3) не подгонять универсальные численные веса по одной партии; не строить второй Rating Engine; сохранить архитектуру LAW/LAB/A×B; MAIN и EXP — один профиль; 4) все T5-47-наблюдения (положительные и отрицательные) доступны будущим regression tests.
+ДОПУСТИМЫЕ ИЗМЕНЕНИЯ (пост-интеграционный стек): core/ab.py · core/policy.py · core/prompt.py · core/lab.py · core/batch.py · data/cast-policy.json · tools/build_rplus_lab.py · tools/rplus_lab_data/ · ui-rplus-lab/ · tests/ · docs/ · ops/night-shift/. Стабильные с 12-12…16 — только по доказанному дефекту: data/signals.json · core/law.py · core/quality.py.
 
-ДОПУСТИМЫЕ ИЗМЕНЕНИЯ: data/signals.json; core/law.py; core/quality.py; core/ab.py; core/lab.py; тесты; документация. НЕ МЕНЯТЬ: T5-47 POS/NEG и contract.json generation-поля, T5-47.md, upload-ассеты; T5-46/WTF3; T5-42-beta; T5-43; thread5/. Не запускать batch build. Не создавать партии. Не генерировать изображения.
+НЕ МЕНЯТЬ: generation-входы всех партий (POS/NEG, contract.json generation-поля, T5-NN.md, upload-ассеты); T5-46/WTF3; T5-42-beta; T5-43; thread5/; law_profiles (LAW-2/2.1/2.2) и пороги без доказанного дефекта; data/rplus-calibration/author-delta-*.json (авторские решения); batches/*/verdicts.md (авторские вердикты); исторические квитанции/receipt.
 
-СУБЪЕКТИВНОЕ РЕШЕНИЕ АВТОРА? — BLOCKED, не выдумывать трактовку.
+МЕХАНИКА ИСПРАВЛЕНИЙ: 1) на каждый класс дефекта — регрессионный тест (прецеденты: TestRplusMechanicsPastiesF1, TestOracleArchetypes); 2) строгая аддитивность — backward-compat сессий Lab/маркеров V2-STATE/receipt; 3) второй движок/хранилище не строить; 4) author_rating из дельт не трогать; 5) Law-гейты перегенерации rating-table.md — только байт-в-байт (исторические партии).
 
-ПРОВЕРКИ после каждого логического блока: python3 -m unittest discover -s tests; python3 tools/t5.py validate; python3 tools/t5.py policy; python3 tools/t5.py fund; замороженные — только verify-only (t5.py build T5-42-beta / T5-43 — FROZEN-гард не даст запись).
+ПРОВЕРКИ после каждого логического блока: python3 -m unittest discover -s tests (база 665 OK + 1 skip); python3 tools/t5.py validate; python3 tools/t5.py policy; python3 tools/t5.py fund; замороженные — только verify-only (t5.py build T5-42-beta / T5-43 — FROZEN-гард не даст запись); LAB-фикстуры 229/292/24/165.
+
+СУБЪЕКТИВНОЕ РЕШЕНИЕ АВТОРА? — BLOCKED, не выдумывать трактовку (прецедент F2/N2/N3/N1 ночи 12-15: передано автору с готовыми минимальными фиксами, не исполнено самовольно).
 
 КОНЕЦ: WORK-QUEUE (что исправлено, тесты, что осталось); отдельные логические коммиты; push в origin/v2-beta; все SHA. Незавершено — checkpoint и передача стадии 3 через WORK-QUEUE.
 
-ЗАПРЕТЫ (общие для всей ночной смены): thread5/ — READ ONLY; T5-42-beta и T5-43 — заморожены; T5-46 не менять; T5-47 generation inputs/картинки/upload не трогать, не пересобирать, POS/NEG не переписывать; никаких новых партий и генераций изображений; миграций персонажей; автоматических R+; присвоения рейтингов без авторских доказательств; изменения historical requested rating; скрытия FAIL/WARN и подгонки статистики; только v2-beta, без force push; PAT не в репо/логи/отчёты/коммиты; без зависимостей; без UI-миграции/батч-аплоада/UI-реэкспорта; без параллельных рейтинговых движков и хранилищ.
+ЗАПРЕТЫ (общие для всей ночной смены): как в СТАДИИ 1 (полный список) + batch build не запускать (кроме verify-only замороженных); новых EXP-серий/партий — 0.
 
 ---
 
 ## СТАДИЯ 3 — QA & HANDOFF (06:05 МСК, ~25–35 мин)
 
-THREAD5.1 NIGHT SHIFT — СТАДИЯ 3/3: QA & HANDOFF (06:05 МСК, ориентир 25–35 минут; ADDENDUM №5, 2026-12-12).
+THREAD5.1 NIGHT SHIFT 3.0 — СТАДИЯ 3/3: QA & HANDOFF (06:05 МСК, ориентир 25–35 минут; NIGHT SHIFT 3.0, 2026-12-17).
 
 Канонический текст: ops/maintenance-prompt.md (СТАДИЯ 3); расписание — ops/cron.example. Репозиторий /home/z/my-project/thread5.1 (github.com/theuniqueballs/thread5.1), ветка v2-beta, Europe/Moscow. Ты — финальный контролёр ночной смены.
 
-НАЧАЛО: 1) git fetch origin && git pull --ff-only origin v2-beta. 2) Прочитай отчёт стадии 1 (rating-render-audit) и коммиты стадии 2 (git log за ночь). 3) Проверь, что стадия 2 реально запушена в origin/v2-beta. 4) Не повторяй исследование при наличии доказательного отчёта.
+НАЧАЛО: 1) git fetch origin && git pull --ff-only origin v2-beta. 2) Прочитай отчёт стадии 1 (post-integration-audit) и коммиты стадии 2 (git log за ночь). 3) Проверь, что стадия 2 реально запушена в origin/v2-beta. 4) Не повторяй исследование при наличии доказательного отчёта.
 
-ПРОВЕРКА РЕЗУЛЬТАТА: 1) python3 -m unittest discover -s tests — весь набор (ожидание после ночи: 357+ тестов, включая tests/test_addendum5_2026_12_12.py и новые фиксы стадии 2); 2) python3 tools/t5.py validate; python3 tools/t5.py policy; python3 tools/t5.py fund; 3) LAW-гейт: python3 tools/t5.py law T5-47 — по-прежнему ЧИСТ (T5-47 остаётся в эпохе LAW-2; фактический профиль — что создано стадией 2, проверить на её же фиксурах); 4) фикстуры калибровки: python3 -c "import json; d=json.load(open('data/calibration.json')); print(len(d['scenarios']), len(d.get('render_observations', [])))" — сценарии не потеряны, render observations = 33; 5) все 33 render observations учтены и P03 остаётся Pending: python3 -c "from core import lab; obs=lab.load_render_observations('T5-47'); print(len(obs), sum(1 for o in obs if o['actual_render_rating'] is None))" — 33 и ровно 1 (P03, composition FAIL — вердикт никем не «дописан»); 6) T5-47 prompt hashes = baseline: python3 -m unittest tests.test_addendum5_2026_12_12 -v (TestGenerationBaseline зелёный) — НИ ОДИН generation-файл T5-47 не изменился за ночь; 7) замороженные T5-42-beta и T5-43 — verify-only байт-в-байт (python3 tools/t5.py build T5-42-beta; python3 tools/t5.py build T5-43; sha 6fbd3cf95c9fbb82 / 3f01a2ae8912379f; файлы не перезаписаны); 8) T5-46/WTF3 и thread5/ — 0 изменений (сверка git diff/log ночи по этим путям); 9) no-image-generation restriction соблюдена (в диффе ночи нет новых изображений и рендер-команд); 10) git status чист; секреты не попали в Git/логи/отчёты (поиск github_pat_ / ghp_ / gho_ по диффу ночи и новым файлам ops/); 11) UI прилавка — проверять только если runtime доступен без установки новых зависимостей; НЕ выполнять UI migration, batch upload, UI re-export.
+ПРОВЕРКА РЕЗУЛЬТАТА (сверять ПО БАТЧАМ): 1) полный набор тестов — ≥ 665 OK + 1 skip (skip — живой test_live_rplus_and_counter при недоступном прилавке, канон DONE 67); 2) validate OK / policy exit 0 / fund exit 0 (cards_total 617); 3) LAW-гейты: python3 tools/t5.py law T5-47 (LAW-2) / T5-48 (LAW-2.1) / T5-49 (LAW-2.2) — ЧИСТ; T5-50 — ровно 4 задокументированные LAW5-группы (постмортем §5); T5-51 — 6 задокументированных при сборке; T5-52 — 28 REPORT-наблюдений (12+12 носительских + 4 LAW5 score-эха; уровень REPORT, не FAIL; не расследовать заново); 4) фикстуры LAB: 229 техник · 292 связи · 24 источника · render_observations 165 = 33×5 (T5-47/48/49/50/52); 5) pending живы и никем не дописаны: P03 T5-47 (None + composition FAIL) · P02 T5-48 · T5-50 ×8 качественных/предварительных; T5-51 verdicts.md — пустой шаблон (рендер-проход автора не начат, инжестить нечего); 6) замороженные T5-42-beta/T5-43 — verify-only PASS байт-в-байт (sha 6fbd3cf95c9fbb82 / 3f01a2ae8912379f, файлы не перезаписаны); 7) дифф ночи: только ops/night-shift/ + доказанные фиксы стадии 2 (generation-входы — 0 изменений; изображений — 0); 8) секреты: поиск github_pat_ / ghp_ / gho_ по диффу ночи и новым файлам ops/ — 0 реальных токенов; 9) git status чист; 10) UI прилавка — только если runtime доступен без установки зависимостей: сверка /api/t5/batches (52 партии, T5-52 на полке) и /api/t5/rplus (HTTP 200); при недоступности — честный skip (канон DONE 67), НЕ выполнять UI migration / batch upload / UI re-export.
 
-ИТОГ: ops/night-shift/ГГГГ-ММ-ДД-rating-calibration-final.md — обязательные разделы: что исправлено; что осталось; изменённые файлы; пройденные тесты; какие тесты/команды не выполнены и почему; что подтверждено реальными рендерами (только через render_observations/вердикты автора) против подтверждённого только текстовым анализом; что остаётся открытым; готов ли новый рейтинг-профиль (LAW-2.1) для следующего батча. Обнови WORK-QUEUE.md: DONE / BLOCKED / NEXT. Не создавать батчи, не генерировать изображения. Закоммить и отправь отчёт в origin/v2-beta (credential helper настроен, PAT не печатать).
+ИТОГ: ops/night-shift/ГГГГ-ММ-ДД-post-integration-final.md — обязательные разделы: что исправлено; что осталось; изменённые файлы; пройденные тесты; какие тесты/команды не выполнены и почему; что подтверждено реальными рендерами (только через render_observations/вердикты автора) против подтверждённого только текстовым анализом; что остаётся открытым; готовность следующего батча (LAW-2.2 + NEG-2 готовы, precision/recall 94.4%/97.1%; сборка BLOCKED до решений автора: OC-тройка T5-50 PENDING AUTHOR · Doe-locks T5-51 · тиры P03 T5-47 / P02 T5-48 / T5-50 ×8 · рендер-вердикты T5-51 · F2/N2/N3/N1; мягкий ориентир R+ MAIN 5–6 и разнообразие носителей — дизайн СЛЕДУЮЩЕГО контракта). Обнови WORK-QUEUE.md: DONE / BLOCKED / NEXT. Не создавать батчи, не генерировать изображения. Закоммить и отправь отчёт в origin/v2-beta (credential helper настроен, PAT не печатать).
 
-ЗАПРЕТЫ (общие для всей ночной смены): thread5/ — READ ONLY; T5-42-beta и T5-43 — заморожены (verify-only); T5-46 не менять; T5-47 generation inputs и вердикты автора не менять (requested history, P03 Pending, EXP unobserved); без новых партий, генераций, миграций; без автоматических R+; без скрытия FAIL/WARN; только v2-beta, без force push; PAT не в репо/логи/отчёты/коммиты; без зависимостей; UI — без миграции/аплоада/реэкспорта; без параллельных движков.
+ЗАПРЕТЫ (общие для всей ночной смены): как в СТАДИИ 1 (полный список).
 
 ---
 
@@ -86,28 +96,30 @@ THREAD5.1 NIGHT SHIFT — СТАДИЯ 3/3: QA & HANDOFF (06:05 МСК, орие
 3. `T5-43` — заморожена как успешный visual reference: никаких
    перегенераций и изменений POS/NEG, контрактов, авторских вердиктов.
 4. `T5-46` (WTF3) — не менять.
-5. `T5-47` — generation inputs неприкосновенны: POS/NEG всех 33 слотов,
-   prompt-поля contract.json, T5-47.md, концепции, upload-артефакты;
-   партию не пересобирать (гард T5_REBUILD_CONFIRMED не установлен);
-   изменения LAW-2.1 распространяются только на будущие партии;
-   law_epoch T5-47 остаётся LAW-2; вердикты автора (заполненные
-   ADDENDUM №5) не перезаписывать: requested history, P03 Pending,
-   EXP-статусы unobserved/pending.
+5. Generation-входы ВСЕХ партий (T5-42-beta…T5-52: POS/NEG, поля
+   contract.json, T5-NN.md, концепции, upload-артефакты) — неприкосновенны;
+   партии не пересобирать; изменения LAW-профилей — только для будущих
+   партий; law_epoch каждой партии — исторический факт.
 6. Не создавать новые партии автоматически.
 7. Не запускать генерацию изображений.
 8. Не менять персонажей, канон, отношения, внешность, возраст.
-9. Не присваивать рейтинги без авторских доказательств; не считать
-   текстовый advisory доказательством изображения.
+9. Не присваивать рейтинги без авторских доказательств; текстовый
+   advisory — не доказательство изображения; author_rating из дельт
+   автора — авторские решения, не перезаписывать.
 10. Не менять historical requested rating.
 11. Не скрывать FAIL/WARN, не подгонять статистику.
 12. Не устанавливать зависимости; не менять UI/runtime без
     необходимости; не выполнять UI migration / batch upload /
     UI re-export.
 13. Не плодить параллельные рейтинговые движки и хранилища
-    (render_observations — единственная база рендер-наблюдений).
+    (render_observations — единственная база рендер-наблюдений;
+    rplus-calibration — исследовательский ресурс, не продакшн-промпт).
 14. Не force push; только ветка v2-beta.
 15. PAT не в репозиторий, логи, отчёты, коммиты, payload.
 16. Не выполнять параллельное редактирование общих файлов разными
     cron-стадиями: сначала checkpoint предыдущей стадии.
 17. Если задача не имеет полезной работы — выполнить проверки и
     завершить без искусственных изменений.
+18. `erotic_expressiveness` — отдельное измерение двойной оценки,
+    заполняет автор; НЕ триггер рейтинга и НЕ основание для правок
+    тиров.
