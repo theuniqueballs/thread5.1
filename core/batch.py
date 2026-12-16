@@ -138,6 +138,14 @@ def build(batch_id: str) -> dict:
     if post_law:
         gates["law"] = law.law_report(contract)
 
+    # --- ORACLE ADVISORY (директива THREAD5.1 «INTEGRATE R+ EROTIC
+    # ORACLE INTO EXISTING V2», 2026-12-17, crosswalk 09): мягкий ориентир
+    # объёма R+ MAIN 5–6 для дизайна будущих контрактов — REPORT, не
+    # гейт, не квота (перевод в FAIL/WARN — решение автора). Замороженные
+    # партии ключа не получают — артефакты байт-в-байт.
+    if batch_id not in FROZEN:
+        gates["oracle"] = pol.main_rplus_advisory(contract)
+
     # --- ПОЛИТИКА (post-flight T5-42, вечерний приказ 2026-12-06):
     # незамороженная партия не может обойти гейты политики — проверка
     # идёт в общем конвейере ДО записи артефактов, отключить нельзя.
@@ -466,6 +474,18 @@ def render_gate_report(con: dict, gates: dict) -> str:
         lines += [f"- {tag}: {msg}" for tag, msg in law_rep["problems"]] \
             or ["- чисто — все пять проверок пройдены"]
         lines += [f"- note: {n}" for n in law_rep["notes"]]
+    oracle_rep = gates.get("oracle")
+    if oracle_rep:
+        # ORACLE (2026-12-17, crosswalk 09): мягкий ориентир объёма R+ MAIN
+        # — REPORT для композитора следующих партий; не гейт, не квота;
+        # requested rating ≠ фактический тир (rating_honesty)
+        lines += [
+            "", "## ORACLE (R+ EROTIC — advisory, не гейт)",
+            f"- ориентир R+ MAIN: {oracle_rep['rplus_main']} из "
+            f"{oracle_rep['main_total']} (мягкая цель 5–6; вердикт "
+            f"{oracle_rep['verdict']}; перевод в FAIL/WARN — решение автора)",
+        ]
+        lines += [f"- note: {n}" for n in oracle_rep["notes"]]
     dr = gates["report"]
     lines += [
         "", "## REPORT (метрики, не гейтят)",

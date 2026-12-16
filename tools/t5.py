@@ -130,6 +130,13 @@ def cmd_policy() -> int:
     print("БАН:", pol["main"]["ban_reason"])
     print("OC CANON:", pol["oc_canon"]["if_author_silent_rule"])
     print("EXP:", pol["exp"]["whole_canon_dump_ban"])
+    mrv = pol.get("main_rplus_volume")
+    if mrv:
+        # Oracle (2026-12-17, crosswalk 09): мягкий ориентир объёма R+ MAIN
+        # — REPORT, не гейт; печать рядом со стандартом состава
+        lo, hi = mrv["soft_target"]
+        print(f"ORACLE: R+ MAIN мягкий ориентир {lo}–{hi} — {mrv['level']}")
+        print("ORACLE carrier:", mrv["carrier_diversity"])
     prop = cp.propose_oc_trio()
     print("ПРЕДЛОЖЕНИЕ ТРОЙКИ (решает автор):",
           json.dumps(prop["proposal"], ensure_ascii=False))

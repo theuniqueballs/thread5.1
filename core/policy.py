@@ -750,6 +750,89 @@ def check_rating_honesty(records: list[dict]) -> list[str]:
     return problems
 
 
+# ---------------------------------- MAIN R+ объём (Oracle crosswalk 09)
+#
+# Директива THREAD5.1 «INTEGRATE R+ EROTIC ORACLE INTO EXISTING V2»
+# (2026-12-17), crosswalk строка 09: мягкий ориентир 5–6 R+ MAIN в
+# дизайне контракта следующих партий — REPORT, не гейт, не квота.
+# Источник: комментарий-коррекция Issue №1 §5.1–5.2 (T5-52 недозаложил
+# R+ MAIN: только P06/P14, оба tape-93; ориентиры T5-49 ≈ 6, T5-50 ≈ 5)
+# + Oracle 09-production-guidelines. Перевод в FAIL/WARN — решение
+# автора; requested rating ≠ фактический тир (rating_honesty).
+
+MAIN_GENRES = ("VOLT", "NICHE")   # MAIN-пул партии (OC/EXP — не MAIN)
+TAPE_CARRIER_RE = re.compile(r"\btape\b|\btaped\b|tape-93", re.I)
+
+
+def main_rplus_advisory(contract: dict) -> dict:
+    """Мягкий ориентир объёма R+ MAIN — REPORT для gate-report, не гейт.
+
+    Считает заявленные R+ среди MAIN-слотов (genre VOLT/NICHE) и носители
+    tape-93 среди них. Вердикты:
+      OK              — объём в ориентире 5–6 (или выше — не проблема);
+      BELOW_TARGET    — меньше 5: контракт недозаложил R+ MAIN — чинить
+                        дизайн контракта, не надежду на генератор;
+      NO_RPLUS_MAIN   — ноль: заявленного R+ в MAIN нет вовсе.
+    Носители: все R+ MAIN на одном tape-93 — advisory о разнообразии
+    (confirmed standalone без тейпа: mesh-knots/harness-straps/latex).
+    Никаких понижений тиров и правок партий — отчёт для композитора
+    следующих партий. MAIN-жанры без заявки R+ — безразличны к отчёту.
+    """
+    pol = load().get("main_rplus_volume") or {}
+    lo, hi = (pol.get("soft_target") or [5, 6])[0], (pol.get("soft_target") or [5, 6])[1]
+    main_slots = [s for s in contract.get("slots") or []
+                  if (s.get("genre") or "").strip().upper() in MAIN_GENRES]
+    rplus = [s for s in main_slots
+             if (s.get("claim") or "").strip().upper() == "R+"]
+    tape_ids: list[str] = []
+    for s in rplus:
+        pos = s.get("pos") or {}
+        blob = " ".join((pos.get("wardrobe") or [])
+                        + (pos.get("weave") or [])).lower()
+        if TAPE_CARRIER_RE.search(blob):
+            tape_ids.append(s.get("id"))
+    n, tape_n = len(rplus), len(tape_ids)
+    notes: list[str] = []
+    if not main_slots:
+        verdict = "NO_MAIN"
+        notes.append("MAIN-слоты в контракте не найдены — ориентир "
+                     "не применим")
+    elif n == 0:
+        verdict = "NO_RPLUS_MAIN"
+        notes.append(
+            "заявленных R+ MAIN нет вовсе — ориентир 5–6 требует дизайна "
+            "контракта, не надежды на генератор (Oracle 09)")
+    elif n < lo:
+        verdict = "BELOW_TARGET"
+        notes.append(
+            f"R+ MAIN: {n} из {len(main_slots)} — ниже мягкого ориентира "
+            f"{lo}–{hi} (исторические якоря: T5-49 ≈ 6 · T5-50 ≈ 5; "
+            "T5-52 недозаложил: только P06/P14, оба tape-93): вернуть "
+            "объём на этапе дизайна контракта")
+    else:
+        verdict = "OK"
+        notes.append(
+            f"R+ MAIN: {n} из {len(main_slots)} — в мягком ориентире "
+            f"{lo}–{hi} (не гейт; выше ориентира — не проблема)")
+    if n and tape_n:
+        notes.append(
+            f"tape-93 несут {tape_n} из {n} R+ MAIN ({', '.join(tape_ids)})"
+            + (" — все R+ MAIN на одном носителе: опереться на confirmed "
+               "standalone без тейпа (mesh-knots · harness-straps · "
+               "latex-second-skin)" if tape_n == n else
+               " — носители разнесены")
+            + "; квота «≤30% tape» — мягкая цель ПОСЛЕ возврата объёма, "
+              "не закон")
+    return {
+        "verdict": verdict,
+        "rplus_main": n,
+        "main_total": len(main_slots),
+        "tape_carriers": tape_n,
+        "soft_target": [lo, hi],
+        "notes": notes,
+    }
+
+
 # --------------------------------------------------------------- no_pos_words
 
 def check_no_pos_words(slot: dict) -> list[str]:
