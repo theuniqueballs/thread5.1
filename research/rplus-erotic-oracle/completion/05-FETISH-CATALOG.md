@@ -1,6 +1,7 @@
 # Fetish & Direction Catalog
 
-Source: 05-erotic-intent-fetishes.md · Families I–IX + unique directions only (intent checklist excluded).
+Source: `05-erotic-intent-fetishes.md` · Families I–IX.  
+**First-class IDs only below.** Intent checklist is not a FET source.
 
 | ID | Direction |
 |---|---|
@@ -55,6 +56,10 @@ Source: 05-erotic-intent-fetishes.md · Families I–IX + unique directions only
 | FET-49 | Library quiet rule break |
 | FET-50 | Kitchen morning shirt |
 
-**Unique directions:** 50.
+**First-class count: 50.**
 
-Modifiers (not separate FET IDs unless author promotes): hold-ups, back-seam stockings, saliva strand, body oil, sweat beads, smudged lipstick — see 05 supplement.
+### Modifiers (not FET IDs)
+Hold-ups / back-seam stockings / mid-peel stocking · saliva strand / lip gloss · body oil · sweat beads · smudged lipstick · softened mascara. See `05` supplement. Promote only by author decision.
+
+### Historical 58
+An intermediate catalog mixed checklist lines into FET-nn and duplicated FET-01..08 → reported 58. **Not a current metric.** Current = 50 unique first-class directions.

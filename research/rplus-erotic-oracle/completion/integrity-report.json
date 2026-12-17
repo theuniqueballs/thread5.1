@@ -1,26 +1,26 @@
 {
-  "version": "2026-12-17-delivery-fix",
+  "version": "2026-12-17-consistency-pass",
+  "scope": "Claims vs committed paths under research/rplus-erotic-oracle/",
   "pass": true,
   "checks": [
-    {"name": "file_05_fetish_catalog", "ok": true, "detail": "completion/05-FETISH-CATALOG.md"},
-    {"name": "file_06_full_specs", "ok": true, "detail": "completion/06-combinations-FULL-SPECS.md + PART2"},
-    {"name": "file_fragments_json", "ok": true, "detail": "completion/fragments.json"},
-    {"name": "fet_unique_meaningful", "ok": true, "detail": "count=50 unique=50"},
-    {"name": "combo_count_50", "ok": true, "detail": 50},
-    {"name": "combo_ids_unique", "ok": true, "detail": 50},
-    {"name": "combo_required_fields", "ok": true, "detail": "tier/intent/readability/failure/fix x50"},
-    {"name": "frag_count_ge_100", "ok": true, "detail": 177},
-    {"name": "frag_unique", "ok": true, "detail": 177},
-    {"name": "seeds_60", "ok": true, "detail": 60},
-    {"name": "unified_plan_path_documented", "ok": true, "detail": "docs/THREAD5-UNIFIED-INTEGRATION-PLAN.md"}
+    {"name": "path_05_fetish", "ok": true, "detail": "completion/05-FETISH-CATALOG.md · FET-01..50"},
+    {"name": "path_06_part1", "ok": true, "detail": "completion/06-combinations-FULL-SPECS.md · C01–C25"},
+    {"name": "path_06_part2", "ok": true, "detail": "completion/06-combinations-FULL-SPECS-PART2.md · C26–C50"},
+    {"name": "path_fragments_json", "ok": true, "detail": "completion/fragments.json · 177 usable"},
+    {"name": "path_08_seeds", "ok": true, "detail": "08-prompt-example-library.md · S01–S60 full committed"},
+    {"name": "fet_first_class_50", "ok": true, "detail": "50 unique; modifiers excluded; 58 historical only"},
+    {"name": "combo_two_part_50", "ok": true, "detail": "25+25"},
+    {"name": "frag_usable_177", "ok": true, "detail": "177 current; 240 pre-cleanup historical"},
+    {"name": "seeds_git_60", "ok": true, "detail": "60 IDs in committed 08"},
+    {"name": "unified_bound", "ok": true, "detail": "docs/THREAD5-UNIFIED-INTEGRATION-PLAN.md"}
   ],
   "author_policy_confirmed": {
     "main_rplus_soft_target": "approx 5-6 of 21 MAIN slots, soft guidance only",
     "tape_share_among_main_rplus": "soft guidance up to approx 30% of MAIN R+ designs, not hard rule",
-    "exp_dual_score": "experiment validity and erotic expressiveness independent; not one score; not auto production gates"
+    "exp_dual_score": "validity and erotic expressiveness independent; not one score; not auto production gates"
   },
-  "unified_plan": {
-    "path": "docs/THREAD5-UNIFIED-INTEGRATION-PLAN.md",
-    "mapping": "completion/INTEGRATION-READINESS.md"
+  "notes": {
+    "fragments": "Current committed count is 177. 240 was pre-cleanup.",
+    "seeds": "Full S01–S60 from Cole 2026-12-16 local artifact committed to 08 this pass."
   }
 }

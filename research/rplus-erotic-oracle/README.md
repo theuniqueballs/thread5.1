@@ -1,15 +1,22 @@
 # R+ EROTIC ORACLE — FULL PACKAGE
 ## THREAD5.1 · Advisory research for surgical integration
 
-**Updated:** 2026-12-17 (completion pass)  
+**Updated:** 2026-12-17 (consistency pass)  
 **Status:** does **not** change LAW-2.2, NEG-2, thresholds, production assembly, or author verdicts  
-**Issue:** [#1](https://github.com/theuniqueballs/thread5.1/issues/1)
+**UNIFIED plan:** [`docs/THREAD5-UNIFIED-INTEGRATION-PLAN.md`](../../docs/THREAD5-UNIFIED-INTEGRATION-PLAN.md)
 
 ### Chapters
-01 rating · 02 archaeology · 03 carriers · 04 poses/camera · 05 intent/fetishes · 06 combinations (full specs) · 07 prompt eng · 08 seeds S01–S60 · 09 production · 10 roadmap
+01–07 · **08 seeds S01–S60 (full)** · 09–10
 
-### Completion bundle
-**[completion/](completion/)** — coverage audit, fragments JSON, cross-ref, integration readiness, author decisions, integrity report.
+### Completion metrics (Git)
+| Asset | Count |
+|---|---:|
+| FET first-class | 50 |
+| Combos | 50 (C01–C25 + C26–C50) |
+| Fragments usable | **177** |
+| Seeds | **60** |
+
+See **[completion/](completion/)**.
 
 ### Evidence
 **A** author-confirmed · **B** historical · **C** hypothesis · **D** weak/rejected
