@@ -1,552 +1,584 @@
 {
-  "version": "1.0.0",
-  "born": "2026-12-06, THREAD5.1 post-flight приказ по T5-42 (cast policy + character fidelity) · 2026-12-17 ILON §6: +ash/hana/lua (тройка T5-53, канон дословно)",
-  "law": "ESSENTIAL APPEARANCE LOCKS — обязательные признаки внешности каноничных OC.\nПравила (приказ 2026-12-06):\n  1. locks — НЕ компактизация: каждый обязательный признак = ОТДЕЛЬНЫЙ POS-юнит, дословно;\n  2. цветовые переходы (градиенты) сохраняются ЦЕЛИКОМ в одном юните;\n  3. подписи конечностей и расовых признаков не теряются;\n  4. строки не разворачиваются в символы (инцидент Miyu — закон);\n  5. полный legacy-текст в data/characters.json остаётся без изменений —\n     locks не переписывают канон, они проектируют его в POS;\n  6. тесты сравнивают исходные обязательные признаки с итоговым POS юнит-в-юнит.\nno_pos_words — слова, запрещённые в POS данного персонажа (пример Ruuj: 'young').\nneg_guards — персонажеский NEG (складывается с базой-43 и тематическими гардами слота).\nadult_markers — взрослые маркеры, обязательные к POS (приказ по Ruuj: без числового возраста).",
-  "characters": {
-    "dove": {
-      "name": "Dove",
-      "source": "канон ядра + thread5/specs/oc-canon.json (ЛОК T5-22 P16 + канон-приказ 2026-12-05 «розовые очки и серьги-сердечки») — вечерний приказ автора 2026-12-09 (тройка T5-45 NO FILTER), дословно; НЕ путать с Doe (B-11, лавандовая)",
-      "identity_units": [
-        "bubblegum-pink hair in paired drill curls",
-        "candy-red eyes, display-warm",
-        "peach-cream skin",
-        "pink round glasses",
-        "small heart-shaped earrings"
-      ],
-      "body_units": [
-        "young slight build",
-        "small-and-softly-mounded",
-        "human, no kin anatomy"
-      ],
-      "critical_lock": "парные кудри-дрели НЕ прячутся (механика причёски: счёт = движение; никаких капюшонов/шапок/платков); очки розовые круглые + серьги-сердечки — канон-приказ 2026-12-05; flat/washboard — NEG, never POS (закон b_fam); НЕ путать с Doe (B-11)",
-      "no_pos_words": [],
-      "adult_markers": [],
-      "neg_guards": [
-        "straight hair",
-        "loose flowing hair",
-        "black hair",
-        "blonde hair",
-        "blue eyes",
-        "green eyes",
-        "slit pupils",
-        "glowing eyes",
-        "pale grey skin",
-        "mature",
-        "muscular",
-        "broad shoulders",
-        "flat chest",
-        "washboard",
-        "no glasses",
-        "child-like",
-        "hair hidden under a hood"
-      ],
-      "identity_note": "young slight build — вербатим канона (писцово по рендеру P16); adult-маркер в каноне отсутствует — не добавлялся (закон: возраст не придумывается)"
-    },
-    "ila": {
-      "name": "Ila",
-      "source": "канон ядра data/characters.json (OCID 19; канонизация T4-11 P17, рендер-квитанции T4-09/T4-12) — каст тройки T5-46 подтверждён автором 2026-12-10 (ответ автора: Ila → REVERSE POLARITY, исходник T5-36 P03 как основа), дословно",
-      "identity_units": [
-        "silver-white hair, long, loose waves falling past the shoulders",
-        "wide mist-white eyes, pale iris, the look of someone mid-air",
-        "pale fog skin, soft matte"
-      ],
-      "body_units": [
-        "athletic stone-kin build, strong thighs",
-        "medium firm breasts (FAM-B)",
-        "small ribbed-curved goat horns at the temples",
-        "long drooping goat ears with pink inner"
-      ],
-      "critical_lock": "сигнатурный INVERTED FRAMING — камера переворачивает мир вокруг неё (REVERSE POLARITY — её канон-сигнатура, T5-36 P03 живой исходник); рожки рёбристые на висках, уши козьи висячие с розовым изнутри; гардероб-сигнатура: белый спортивный бра + парное бельё (в слоте OC-03 бра скукожен переворотом — механика слота, не смена канона)",
-      "no_pos_words": [],
-      "adult_markers": [],
-      "neg_guards": [
-        "human ears",
-        "round human ears",
-        "warm color palette",
-        "warm skin",
-        "tan skin",
-        "dark skin",
-        "blonde hair",
-        "red hair",
-        "heavy armor",
-        "straight hair"
-      ],
-      "identity_note": "adult-маркер в каноне отсутствует — не добавлялся (закон: возраст не придумывается); anti_shield канона «straight standing poses only» — ограничение поз-регистра, не NEG-гард: слот OC-03 ведёт позу канона (дрейф в перевёрнутом дворе — сигнатурный регистр по T5-36 P03)"
-    },
-    "liebe": {
-      "name": "Liebe",
-      "source": "приказ 2026-12-06 (post-flight T5-42) + ЛОК T5-16 P29 (рендер автора 2026-11-08)",
-      "identity_units": [
-        "deep violet hair in paired drill curls",
-        "ink-dark eyes",
-        "teal-blue shifting skin with visible cool violet undertones",
-        "pearl-drop freckles",
-        "web-frilled ears"
-      ],
-      "body_units": [
-        "four lower tentacle-arms with sucker-rings",
-        "curvy grown build"
-      ],
-      "critical_lock": "цвет кожи — самостоятельный визуальный признак: юнит №3 identity отдельный, голубовато-бирюзовая кожа с фиолетовыми переливами не прячется в длинной фразе",
-      "no_pos_words": [],
-      "adult_markers": [],
-      "neg_guards": [
-        "ordinary warm human skin",
-        "peach skin",
-        "tan human skin",
-        "missing tentacle-arms",
-        "human two-arm anatomy",
-        "ordinary two-leg anatomy without the tentacle structure"
-      ],
-      "identity_note": "не Meine (у той фарфор); кожа Liebe — живой teal-blue сдвиг с холодными фиолетовыми полутонами"
-    },
-    "mab": {
-      "name": "Mab",
-      "source": "канон ядра data/characters.json + thread5/specs/oc-canon.json — вечерний приказ автора 2026-12-09 (тройка T5-45 NO FILTER), дословно + правка пост-мортема T5-50 2026-12-15 (снятие самоконфликта NEG)",
-      "identity_units": [
-        "glossy dark-brown doll curls, chin-to-shoulder length, uncanny fixed ringlets",
-        "pale glass-grey eyes, half-lidded, a painted stillness",
-        "warm bisque porcelain skin, matte finish"
-      ],
-      "body_units": [
-        "small-boned doll frame, articulating joints",
-        "ball joints at elbows and knees",
-        "faint bisque seams at elbows and knees",
-        "modest softly mounded breasts",
-        "fixed painted blush in two small circles"
-      ],
-      "critical_lock": "фарфоровая КУКЛА, не обычная девушка (приказ 2026-12-09): шарнирные суставы и швы — всегда, румянец нарисован двумя неподвижными кругами; бисквит — никогда зеленоватый; глянец живой кожи и subsurface glow — в NEG",
-      "no_pos_words": [],
-      "adult_markers": [],
-      "neg_guards": [
-        "human skin",
-        "skin pores",
-        "skin texture",
-        "human joints",
-        "glossy living skin",
-        "subsurface glow",
-        "lively expression",
-        "warm breath visible",
-        "green skin",
-        "grey-green skin",
-        "straight hair",
-        "loose flowing hair"
-      ],
-      "identity_note": "инструкция канона «no subsurface glow» уехала в neg_guards по её же смыслу (анти-щит), POS несёт позитивную форму «matte finish» POST-MORTEM T5-50 (2026-12-15, PART 3): «no seams»/«no ball joints» убраны из neg_guards — они глушили СОБСТВЕННЫЕ канонические signature_marks (ball joints/seams — «всегда» по critical_lock); источник противоречия — anti_shield V1-канона (oc-canon.json, READ ONLY) скопирован дословно; противоречие поймано рендером P03 T5-50."
-    },
-    "meine": {
-      "name": "Meine",
-      "source": "приказ 2026-12-06 (post-flight T5-42) + ЛОК T5-16 P26 (рендер автора 2026-11-08)",
-      "identity_units": [
-        "violet-black hair in a screwed-high French twist",
-        "glass-blue eyes",
-        "gloss porcelain-jointed skin"
-      ],
-      "body_units": [
-        "seam-lines at the elbows and knees",
-        "metal grommets along the spine",
-        "thin threads rising out of her own grommets",
-        "joint-dot cheeks",
-        "hairline glaze-crack at the temple",
-        "slim grown build"
-      ],
-      "critical_lock": "нити растут из ЕЁ СОБСТВЕННЫХ люверсов на позвоночнике — никакого постороннего кукловода с нитями сверху",
-      "no_pos_words": [],
-      "adult_markers": [],
-      "neg_guards": [
-        "petite",
-        "child-like proportions",
-        "strings from above frame",
-        "external puppeteer",
-        "seamless skin",
-        "whole uncracked porcelain",
-        "ordinary human skin"
-      ],
-      "identity_note": "глазурная трещина у виска обязательна; фарфор не превращать в обычную человеческую кожу"
-    },
-    "miyu": {
-      "name": "Miyu",
-      "source": "канон ядра data/characters.json (OCID 2) + thread5/specs/oc-canon.json — вечерний приказ автора 2026-12-09 (тройка T5-45 NO FILTER), дословно; POS-форма гетерохромии — по живому прецеденту T5-09 P02 (heterochromia with her left eye red and right eye blue)",
-      "identity_units": [
-        "long straight black hair, hime cut, blunt bangs, long sidelocks",
-        "heterochromia, left eye red, right eye blue",
-        "warm light tan skin",
-        "sharp triangular anime fangs"
-      ],
-      "body_units": [
-        "slim elegant body",
-        "soft natural-set breasts"
-      ],
-      "critical_lock": "гетерохромия red left / blue right — ЕДИНСТВЕННАЯ в ростере (special_feature_note канона: cap 1 применим к ДРУГИМ OC, не к её собственным партиям); строки не разворачивать (инцидент Miyu — закон); клыки — острые треугольные, не круглые зубы",
-      "no_pos_words": [],
-      "adult_markers": [],
-      "neg_guards": [
-        "single eye color",
-        "matching eyes",
-        "brown eyes",
-        "blunt fangs",
-        "round human teeth",
-        "blonde hair",
-        "red hair",
-        "white hair",
-        "silver hair",
-        "pale skin",
-        "dark skin",
-        "curly hair",
-        "wavy hair"
-      ],
-      "identity_note": "adult-маркер в каноне отсутствует — не добавлялся (закон: возраст не придумывается); живой прецедент T5-09 P02 держал adult woman в NEG против milf-дрейфа; hime cut не распускать «рассыпанной волной» — состояние волос добавляется юнитом, не мутацией канона"
-    },
-    "nier": {
-      "name": "Nier",
-      "source": "приказ 2026-12-06 (post-flight T5-42) + ЛОК T5-23 P26 (PH-промпт автора, вердикт 2026-11-15)",
-      "identity_units": [
-        "shell-white voluminous 80s-style hair",
-        "lacquer-red eyes",
-        "moon-white skin"
-      ],
-      "body_units": [
-        "silver-tipped fox ears",
-        "exactly nine massive tails fanned behind her"
-      ],
-      "critical_lock": "ровно девять массивных хвостов веером за спиной; «exactly nine» — часть юнита",
-      "no_pos_words": [],
-      "adult_markers": [],
-      "neg_guards": [
-        "single tail",
-        "two tails",
-        "three tails",
-        "honey-blonde hair",
-        "smoke-grey tail",
-        "pink hair",
-        "tan skin"
-      ],
-      "identity_note": "Nier — девятихвостая; НЕ Qwen (у Qwen honey-blonde волосы и ОДИН smoke-grey хвост) — маркеры Qwen в NEG"
-    },
-    "nix": {
-      "name": "Nix",
-      "source": "канон ядра data/characters.json (OCID 8) — каст тройки T5-46 подтверждён автором 2026-12-10 (ответ автора: Nix → DIRTY BEACH), дословно",
-      "identity_units": [
-        "short platinum french bob, wispy bangs, tapered nape",
-        "sharp ice-blue eyes with white eyelashes, pale and almost invisible against the platinum hair",
-        "mediterranean bronze skin, not olive"
-      ],
-      "body_units": [
-        "slim athletic body",
-        "small breasts, softly mounded, never flat (FAM-C)",
-        "sharp angular features",
-        "thin steel chain necklace with a single small key pendant at the throat",
-        "thin pink scar across the front of the neck, old wound healed"
-      ],
-      "critical_lock": "белые ресницы — всегда (не чёрные, не тёмные); цепочка-ключ на шее и розовый шрам на шее — сигнатуры, не снимать; стрижка french bob НЕ отращивается; DIRTY BEACH — гранж-образ ПОВЕРХ канона: рваные колготки/стринги/грязь — одежда и стайлинг слота, не мутация внешности",
-      "no_pos_words": [],
-      "adult_markers": [],
-      "neg_guards": [
-        "black eyelashes",
-        "dark eyelashes",
-        "brown eyelashes",
-        "thick eyelashes",
-        "olive skin",
-        "large breasts",
-        "soft rounded features",
-        "long hair",
-        "no key pendant",
-        "no neck scar",
-        "no scar on neck"
-      ],
-      "identity_note": "adult-маркер в каноне отсутствует — не добавлялся (закон: возраст не придумывается); DIRTY BEACH — концепт-имя (ADDENDUM 02 + §11 аудита 2026-12-08): НЕ пляж и не морская локация — грязный гранж alt-girl образ"
-    },
-    "nun-harrow": {
-      "name": "Nun Harrow",
-      "source": "рендер-лок T5-32 P29 (инбокс 7ac52f38af5e, автор-вердикт 2026-11-25) + канон ядра (OCID 31) — приказ-оверрайд автора 2026-12-08, дословно",
-      "identity_units": [
-        "raven-black hair in low finger waves, the waves' frame set even without the veil",
-        "amber-bronze eyes",
-        "large round smoke-tinted glasses",
-        "black crescent moon mark on the forehead",
-        "warm light skin"
-      ],
-      "body_units": [
-        "R41 Witch-kin",
-        "hourglass build, medium breasts",
-        "human face",
-        "red leather psalter held close",
-        "adult woman"
-      ],
-      "critical_lock": "круглые дымчатые очки НЕ снимаются (автор-вердикт 2026-11-25, «в канон, НЕ снимаются»); чёрный полумесяц на лбу — знак рода; вуаль/coif могут сниматься в R+-регистре — волны, очки и полумесяц остаются всегда",
-      "no_pos_words": [],
-      "adult_markers": [
-        "adult woman"
-      ],
-      "neg_guards": [
-        "no glasses",
-        "square glasses",
-        "small glasses",
-        "contact lenses",
-        "white crescent on the forehead",
-        "no crescent mark",
-        "glowing skin",
-        "blonde hair",
-        "pink hair",
-        "plush heavy build"
-      ],
-      "identity_note": "Nun Harrow — OCID 31, R41 Witch-kin: сигнальный огонь тянется к ней (в рендере он один, не греющий); псалтырь — носимый реквизит-подпись, в POS всегда named"
-    },
-    "qwen": {
-      "name": "Qwen",
-      "source": "PH-REWRITE 2026-11-13 (thread5/specs/oc-canon.json, OCID 25) — приказ-оверрайд автора 2026-12-08; PH-промпт P13 = канон (суперсет над POS)",
-      "identity_units": [
-        "honey-blonde hair in loose high pigtails",
-        "amber fox-patient eyes",
-        "warm ivory skin"
-      ],
-      "body_units": [
-        "R03 Kitsune: perked fox ears with soft pink inner fur",
-        "single smoke-grey fox tail acting as a counterweight",
-        "supple build, medium breasts",
-        "even rows of golden thread wound around her right wrist",
-        "adult woman"
-      ],
-      "critical_lock": "ровно ОДИН дымчато-серый хвост (хвост-противовес; НЕ Nier: у той девять); уши небольшие стоячие, розовая внутренняя шерсть; зрачок круглый, не щель (НЕ Sol); чёлки нет",
-      "no_pos_words": [],
-      "adult_markers": [
-        "adult woman"
-      ],
-      "neg_guards": [
-        "nine tails",
-        "multiple tails",
-        "two tails",
-        "three tails",
-        "silver-tipped fox ears",
-        "shell-white hair",
-        "lacquer-red eyes",
-        "drooping fox ears",
-        "golden tail",
-        "silver-white hair",
-        "slit pupils",
-        "bangs"
-      ],
-      "identity_note": "Qwen — OCID 25, R03 Kitsune; PH: «a young woman with a supple build» — взрослость подаётся взрослыми маркерами; золотая нить на правом запястье — знак-подпись (в кадрах без нити — слабый золотистый блеск-каллюс)"
-    },
-    "ruuj": {
-      "name": "Ruuj",
-      "source": "приказ 2026-12-06 (post-flight T5-42) + ЛОК T5-21 P30 (вердикт 2026-11-13)",
-      "identity_units": [
-        "turquoise hair in dripping falls",
-        "pearl-blue eyes",
-        "water-pale skin with a pearl cast"
-      ],
-      "body_units": [
-        "three blush-pink gill-plumes each side of the head",
-        "feathered tail-fin low behind her",
-        "gentle settled build",
-        "adult woman",
-        "clearly adult facial proportions",
-        "mature adult appearance",
-        "adult body proportions"
-      ],
-      "critical_lock": "жабры — три пары blush-pink пёрышек по бокам ГОЛОВЫ (не шеи); хвост-плавник — отдельный обязательный юнит",
-      "no_pos_words": [
-        "young"
-      ],
-      "adult_markers": [
-        "adult woman",
-        "clearly adult facial proportions",
-        "mature adult appearance",
-        "adult body proportions"
-      ],
-      "neg_guards": [
-        "child-like face",
-        "loli",
-        "schoolgirl appearance",
-        "child proportions",
-        "gills on the neck",
-        "fish muzzle",
-        "slit pupils",
-        "dry gills"
-      ],
-      "identity_note": "числовой возраст не указывать и не придумывать; канонное мягкое телосложение сохранено (gentle settled), но подача — однозначно взрослая; слово young в POS запрещено (может толкать рендерер к юному лицу)"
-    },
-    "sue": {
-      "name": "Sue",
-      "source": "канон ядра data/characters.json (OCID 1) + thread5/specs/oc-canon.json — приказ-оверрайд автора 2026-12-08 (тройка T5-44 IMAGINATION), дословно",
-      "identity_units": [
-        "platinum-white hair in twin ponytails",
-        "soft purple right eye",
-        "square white medical eyepatch over the left eye",
-        "pale ivory skin",
-        "small neck tattoo"
-      ],
-      "body_units": [
-        "slender body, narrow frame",
-        "soft natural-set breasts",
-        "adult woman"
-      ],
-      "critical_lock": "eyepatch — ВСЕГДА левый глаз (правый открыт, soft purple); платиново-белые твин-понитейлы; узкая стройная рама FAM-B B3 (soft natural-set), НЕ пышная",
-      "no_pos_words": [],
-      "adult_markers": [
-        "adult woman"
-      ],
-      "neg_guards": [
-        "pink hair",
-        "black hair",
-        "red eyes",
-        "two eyes visible",
-        "eyepatch over the right eye",
-        "two eyepatches",
-        "no eyepatch",
-        "large breasts",
-        "full hourglass build"
-      ],
-      "identity_note": "Sue — OCID 1; глаз под повязкой не рисуется; татуировка на шее — канонический знак (в POS всегда)"
-    },
-    "zia": {
-      "name": "Zia",
-      "source": "приказ 2026-12-06 (post-flight T5-42) + канон ядра (GRADIENT LOCK, hybrid v1.3.0)",
-      "identity_units": [
-        "long dark brown hair fading into deep teal-green at the ends",
-        "high messy ponytail with loose windswept strands and long face-framing locks",
-        "vivid crimson-red glowing irises",
-        "warm tan skin"
-      ],
-      "body_units": [
-        "small half-curling dark teal-green ram horns",
-        "pointed elf-like ears with long red ribbon ornaments",
-        "thin black choker",
-        "small pointed canines",
-        "absolutely no tail"
-      ],
-      "critical_lock": "градиент от тёмно-коричневых волос к глубокому teal-green на концах: юнит №1 identity — единое целое, обрезка = регрессия канона (однотонные тёмные волосы)",
-      "no_pos_words": [],
-      "adult_markers": [],
-      "neg_guards": [
-        "solid single-tone dark hair",
-        "fully teal hair",
-        "fully green hair",
-        "black hair",
-        "arbitrary blue hair ends",
-        "branching antler-like horns",
-        "deer-like antlers",
-        "full-curl horns",
-        "any tail",
-        "blue eyes",
-        "purple eyes"
-      ],
-      "identity_note": "не Lua / не Vae (у тех полные завитки рогов); рога — небольшие полузавитые бараньи, teal-green"
-    },
-    "ash": {
-      "name": "Ash",
-      "source": "канон ядра data/characters.json (OCID Ash, статус active) + thread5/specs/oc-canon.json — VEIL-REWRITE автора 2026-09-23 (вердикт T4-05: «всё кроме рта»); добавлено для тройки T5-53 (директива ILON §6: P01 PRAY), ДОСЛОВНО из канона без новых фактов",
-      "identity_units": [
-        "very long ivory-white hair, not platinum, not silver, ivory",
-        "thin white veil covering the whole face except the mouth",
-        "snow-pale skin",
-        "simple white cotton monastic garments"
-      ],
-      "body_units": [
-        "slender body, modest neat breasts, compact chest",
-        "crown of thorns over the veil"
-      ],
-      "critical_lock": "ВЕЙЛ-ЗАКОН (VEIL-REWRITE 2026-09-23, авторский приказ): вуаль покрывает ВСЁ ЛИЦО КРОМЕ РТА — рот открыт (речь, дыхание, обеты хранительницы реликвий). ГЛАЗА в вейл-промптах НИКОГДА не описываются и НИКОГДА не видны сквозь weave; глаза появляются ТОЛЬКО по явному per-prompt приказу автора (black sclera, yellow irises, slit pupils — глаза святой, видевшей слишком много). ivory-white — НЕ platinum, НЕ silver. Корона из терний — optional per-prompt.",
-      "no_pos_words": [],
-      "adult_markers": [],
-      "neg_guards": [
-        "platinum hair",
-        "silver hair",
-        "white hair sheen",
-        "visible bare eyes",
-        "eyes visible through veil",
-        "parted veil",
-        "lifted veil",
-        "transparent veil",
-        "sheer veil",
-        "open face",
-        "exposed face",
-        "visible nose",
-        "visible cheeks",
-        "colorful garments",
-        "bright clothes",
-        "white sclera",
-        "round pupils",
-        "brown eyes",
-        "blue eyes",
-        "green eyes"
-      ],
-      "identity_note": "adult-маркер в каноне отсутствует — не добавлялся (закон: возраст не придумывается); глаза в POS только по приказу автора, иначе единица eyes НЕ описывается вовсе"
-    },
-    "hana": {
-      "name": "Hana",
-      "source": "канон ядра data/characters.json (OCID Hana, render-закрепление 2026-11-01) + thread5/specs/oc-canon.json appearance_lock VERBATIM — добавлено для тройки T5-53 (директива ILON §6: P02 TAR HANDS ATTACK); раса R37 Succubus-kin — канонная (species)",
-      "identity_units": [
-        "long wavy pale ash-blonde hair, cream-blonde with soft ash underlayer",
-        "wine-red eyes with heart-shaped pupils",
-        "warm satin skin, candle-lit warm light skin",
-        "small curved satin-black horns",
-        "slim spade-tail with one chipped tip, the spade-tip wine-red"
-      ],
-      "body_units": [
-        "tall curvy build, heavy soft breasts",
-        "tiny bat-wing frags at the small of the back"
-      ],
-      "critical_lock": "хвост-спати со СКОЛОМ на кончике (метка) и отрисовывается wine-red; heart-shaped pupils — рендер-подтверждённый канон (не option); bat-wing frags — на пояснице (small of the back), НЕ на плечевой линии (закрепление рендером 2026-11-01); tail-slit MANDATORY у гардероба (раса R37: выход хвоста продуман, wrap-closures вместо back-zip); гроссбух — предмет-подпись, страница переворачивается сама",
-      "no_pos_words": [],
-      "adult_markers": [],
-      "neg_guards": [
-        "horns gone",
-        "no horns",
-        "whole unchipped tail",
-        "large full wings",
-        "bat wings large",
-        "petite body",
-        "slender build",
-        "small chest",
-        "black hair",
-        "dark hair",
-        "silver hair",
-        "white hair",
-        "round pupils",
-        "blank ledger",
-        "closed ledger",
-        "warm human skin tone",
-        "pale skin"
-      ],
-      "identity_note": "канон = рендер (закрепление 2026-11-01, прецедент Ana/Lucy); вайн-красные spade-tip хвоста — акцент POS P31, рендером подтверждён; взрослая (adult-гейт: тяжёлый мягкий бюст, вынос бёдер)"
-    },
-    "lua": {
-      "name": "Lua",
-      "source": "канон ядра data/characters.json (OCID Lua) + thread5/specs/oc-canon.json master list 2026-09-03 — добавлено для тройки T5-53 (директива ILON §6: P03 DIRTY WHORE); раса не кодирована в каноне: рогатая анатомия — marks канона, Species-слой не назначается сверх канона",
-      "identity_units": [
-        "very long straight obsidian-black hair with a faint purple sheen, side-swept bangs",
-        "pale icy grey almond eyes, half-lidded",
-        "fair cream skin with light freckles",
-        "curved ram-like horns",
-        "thin serpentine tail",
-        "small beauty mark on the right cheek"
-      ],
-      "body_units": [
-        "slender womanly body, soft settled breasts"
-      ],
-      "critical_lock": "чёрное траурное платье — канонический дефолт гардероба (мастер-список автора 2026-09-03: носится, пока промпт явно не потребует другое); рога — ИЗОГНУТЫЕ бараньи (curved ram-like), НЕ прямые оленьи рога; хвост — тонкий змеиный (thin serpentine), НЕ лапчатый; знак красоты — правая щека (right cheek); полуприкрытые миндалевидные глаза — половина образа",
-      "no_pos_words": [],
-      "adult_markers": [],
-      "neg_guards": [
-        "straight antler horns",
-        "antlers",
-        "legged tail",
-        "fluffy tail",
-        "wide-eyed expression",
-        "dark eyes",
-        "black eyes",
-        "bright festive clothing",
-        "colorful cheerful outfit",
-        "tanned skin",
-        "dark skin",
-        "curly hair",
-        "afro hair",
-        "beauty mark on the left cheek",
-        "left cheek mole"
-      ],
-      "identity_note": "анатомия (рога/хвост) — signature marks канона, идут в POS identity/body как анатомия персонажа; траурное платье — дефолт гардероба, смена одежды — осознанный юнит промпта"
-    }
+ "version": "1.0.0",
+ "born": "2026-12-06, THREAD5.1 post-flight приказ по T5-42 (cast policy + character fidelity) · 2026-12-17 ILON §6: +ash/hana/lua (тройка T5-53, канон дословно)",
+ "law": "ESSENTIAL APPEARANCE LOCKS — обязательные признаки внешности каноничных OC.\nПравила (приказ 2026-12-06):\n  1. locks — НЕ компактизация: каждый обязательный признак = ОТДЕЛЬНЫЙ POS-юнит, дословно;\n  2. цветовые переходы (градиенты) сохраняются ЦЕЛИКОМ в одном юните;\n  3. подписи конечностей и расовых признаков не теряются;\n  4. строки не разворачиваются в символы (инцидент Miyu — закон);\n  5. полный legacy-текст в data/characters.json остаётся без изменений —\n     locks не переписывают канон, они проектируют его в POS;\n  6. тесты сравнивают исходные обязательные признаки с итоговым POS юнит-в-юнит.\nno_pos_words — слова, запрещённые в POS данного персонажа (пример Ruuj: 'young').\nneg_guards — персонажеский NEG (складывается с базой-43 и тематическими гардами слота).\nadult_markers — взрослые маркеры, обязательные к POS (приказ по Ruuj: без числового возраста).",
+ "characters": {
+  "dove": {
+   "name": "Dove",
+   "source": "канон ядра + thread5/specs/oc-canon.json (ЛОК T5-22 P16 + канон-приказ 2026-12-05 «розовые очки и серьги-сердечки») — вечерний приказ автора 2026-12-09 (тройка T5-45 NO FILTER), дословно; НЕ путать с Doe (B-11, лавандовая)",
+   "identity_units": [
+    "bubblegum-pink hair in paired drill curls",
+    "candy-red eyes, display-warm",
+    "peach-cream skin",
+    "pink round glasses",
+    "small heart-shaped earrings"
+   ],
+   "body_units": [
+    "young slight build",
+    "small-and-softly-mounded",
+    "human, no kin anatomy"
+   ],
+   "critical_lock": "парные кудри-дрели НЕ прячутся (механика причёски: счёт = движение; никаких капюшонов/шапок/платков); очки розовые круглые + серьги-сердечки — канон-приказ 2026-12-05; flat/washboard — NEG, never POS (закон b_fam); НЕ путать с Doe (B-11)",
+   "no_pos_words": [],
+   "adult_markers": [],
+   "neg_guards": [
+    "straight hair",
+    "loose flowing hair",
+    "black hair",
+    "blonde hair",
+    "blue eyes",
+    "green eyes",
+    "slit pupils",
+    "glowing eyes",
+    "pale grey skin",
+    "mature",
+    "muscular",
+    "broad shoulders",
+    "flat chest",
+    "washboard",
+    "no glasses",
+    "child-like",
+    "hair hidden under a hood"
+   ],
+   "identity_note": "young slight build — вербатим канона (писцово по рендеру P16); adult-маркер в каноне отсутствует — не добавлялся (закон: возраст не придумывается)"
+  },
+  "ila": {
+   "name": "Ila",
+   "source": "канон ядра data/characters.json (OCID 19; канонизация T4-11 P17, рендер-квитанции T4-09/T4-12) — каст тройки T5-46 подтверждён автором 2026-12-10 (ответ автора: Ila → REVERSE POLARITY, исходник T5-36 P03 как основа), дословно",
+   "identity_units": [
+    "silver-white hair, long, loose waves falling past the shoulders",
+    "wide mist-white eyes, pale iris, the look of someone mid-air",
+    "pale fog skin, soft matte"
+   ],
+   "body_units": [
+    "athletic stone-kin build, strong thighs",
+    "medium firm breasts (FAM-B)",
+    "small ribbed-curved goat horns at the temples",
+    "long drooping goat ears with pink inner"
+   ],
+   "critical_lock": "сигнатурный INVERTED FRAMING — камера переворачивает мир вокруг неё (REVERSE POLARITY — её канон-сигнатура, T5-36 P03 живой исходник); рожки рёбристые на висках, уши козьи висячие с розовым изнутри; гардероб-сигнатура: белый спортивный бра + парное бельё (в слоте OC-03 бра скукожен переворотом — механика слота, не смена канона)",
+   "no_pos_words": [],
+   "adult_markers": [],
+   "neg_guards": [
+    "human ears",
+    "round human ears",
+    "warm color palette",
+    "warm skin",
+    "tan skin",
+    "dark skin",
+    "blonde hair",
+    "red hair",
+    "heavy armor",
+    "straight hair"
+   ],
+   "identity_note": "adult-маркер в каноне отсутствует — не добавлялся (закон: возраст не придумывается); anti_shield канона «straight standing poses only» — ограничение поз-регистра, не NEG-гард: слот OC-03 ведёт позу канона (дрейф в перевёрнутом дворе — сигнатурный регистр по T5-36 P03)"
+  },
+  "liebe": {
+   "name": "Liebe",
+   "source": "приказ 2026-12-06 (post-flight T5-42) + ЛОК T5-16 P29 (рендер автора 2026-11-08)",
+   "identity_units": [
+    "deep violet hair in paired drill curls",
+    "ink-dark eyes",
+    "teal-blue shifting skin with visible cool violet undertones",
+    "pearl-drop freckles",
+    "web-frilled ears"
+   ],
+   "body_units": [
+    "four lower tentacle-arms with sucker-rings",
+    "curvy grown build"
+   ],
+   "critical_lock": "цвет кожи — самостоятельный визуальный признак: юнит №3 identity отдельный, голубовато-бирюзовая кожа с фиолетовыми переливами не прячется в длинной фразе",
+   "no_pos_words": [],
+   "adult_markers": [],
+   "neg_guards": [
+    "ordinary warm human skin",
+    "peach skin",
+    "tan human skin",
+    "missing tentacle-arms",
+    "human two-arm anatomy",
+    "ordinary two-leg anatomy without the tentacle structure"
+   ],
+   "identity_note": "не Meine (у той фарфор); кожа Liebe — живой teal-blue сдвиг с холодными фиолетовыми полутонами"
+  },
+  "mab": {
+   "name": "Mab",
+   "source": "канон ядра data/characters.json + thread5/specs/oc-canon.json — вечерний приказ автора 2026-12-09 (тройка T5-45 NO FILTER), дословно + правка пост-мортема T5-50 2026-12-15 (снятие самоконфликта NEG)",
+   "identity_units": [
+    "glossy dark-brown doll curls, chin-to-shoulder length, uncanny fixed ringlets",
+    "pale glass-grey eyes, half-lidded, a painted stillness",
+    "warm bisque porcelain skin, matte finish"
+   ],
+   "body_units": [
+    "small-boned doll frame, articulating joints",
+    "ball joints at elbows and knees",
+    "faint bisque seams at elbows and knees",
+    "modest softly mounded breasts",
+    "fixed painted blush in two small circles"
+   ],
+   "critical_lock": "фарфоровая КУКЛА, не обычная девушка (приказ 2026-12-09): шарнирные суставы и швы — всегда, румянец нарисован двумя неподвижными кругами; бисквит — никогда зеленоватый; глянец живой кожи и subsurface glow — в NEG",
+   "no_pos_words": [],
+   "adult_markers": [],
+   "neg_guards": [
+    "human skin",
+    "skin pores",
+    "skin texture",
+    "human joints",
+    "glossy living skin",
+    "subsurface glow",
+    "lively expression",
+    "warm breath visible",
+    "green skin",
+    "grey-green skin",
+    "straight hair",
+    "loose flowing hair"
+   ],
+   "identity_note": "инструкция канона «no subsurface glow» уехала в neg_guards по её же смыслу (анти-щит), POS несёт позитивную форму «matte finish» POST-MORTEM T5-50 (2026-12-15, PART 3): «no seams»/«no ball joints» убраны из neg_guards — они глушили СОБСТВЕННЫЕ канонические signature_marks (ball joints/seams — «всегда» по critical_lock); источник противоречия — anti_shield V1-канона (oc-canon.json, READ ONLY) скопирован дословно; противоречие поймано рендером P03 T5-50."
+  },
+  "meine": {
+   "name": "Meine",
+   "source": "приказ 2026-12-06 (post-flight T5-42) + ЛОК T5-16 P26 (рендер автора 2026-11-08)",
+   "identity_units": [
+    "violet-black hair in a screwed-high French twist",
+    "glass-blue eyes",
+    "gloss porcelain-jointed skin"
+   ],
+   "body_units": [
+    "seam-lines at the elbows and knees",
+    "metal grommets along the spine",
+    "thin threads rising out of her own grommets",
+    "joint-dot cheeks",
+    "hairline glaze-crack at the temple",
+    "slim grown build"
+   ],
+   "critical_lock": "нити растут из ЕЁ СОБСТВЕННЫХ люверсов на позвоночнике — никакого постороннего кукловода с нитями сверху",
+   "no_pos_words": [],
+   "adult_markers": [],
+   "neg_guards": [
+    "petite",
+    "child-like proportions",
+    "strings from above frame",
+    "external puppeteer",
+    "seamless skin",
+    "whole uncracked porcelain",
+    "ordinary human skin"
+   ],
+   "identity_note": "глазурная трещина у виска обязательна; фарфор не превращать в обычную человеческую кожу"
+  },
+  "miyu": {
+   "name": "Miyu",
+   "source": "канон ядра data/characters.json (OCID 2) + thread5/specs/oc-canon.json — вечерний приказ автора 2026-12-09 (тройка T5-45 NO FILTER), дословно; POS-форма гетерохромии — по живому прецеденту T5-09 P02 (heterochromia with her left eye red and right eye blue)",
+   "identity_units": [
+    "long straight black hair, hime cut, blunt bangs, long sidelocks",
+    "heterochromia, left eye red, right eye blue",
+    "warm light tan skin",
+    "sharp triangular anime fangs"
+   ],
+   "body_units": [
+    "slim elegant body",
+    "soft natural-set breasts"
+   ],
+   "critical_lock": "гетерохромия red left / blue right — ЕДИНСТВЕННАЯ в ростере (special_feature_note канона: cap 1 применим к ДРУГИМ OC, не к её собственным партиям); строки не разворачивать (инцидент Miyu — закон); клыки — острые треугольные, не круглые зубы",
+   "no_pos_words": [],
+   "adult_markers": [],
+   "neg_guards": [
+    "single eye color",
+    "matching eyes",
+    "brown eyes",
+    "blunt fangs",
+    "round human teeth",
+    "blonde hair",
+    "red hair",
+    "white hair",
+    "silver hair",
+    "pale skin",
+    "dark skin",
+    "curly hair",
+    "wavy hair"
+   ],
+   "identity_note": "adult-маркер в каноне отсутствует — не добавлялся (закон: возраст не придумывается); живой прецедент T5-09 P02 держал adult woman в NEG против milf-дрейфа; hime cut не распускать «рассыпанной волной» — состояние волос добавляется юнитом, не мутацией канона"
+  },
+  "nier": {
+   "name": "Nier",
+   "source": "приказ 2026-12-06 (post-flight T5-42) + ЛОК T5-23 P26 (PH-промпт автора, вердикт 2026-11-15)",
+   "identity_units": [
+    "shell-white voluminous 80s-style hair",
+    "lacquer-red eyes",
+    "moon-white skin"
+   ],
+   "body_units": [
+    "silver-tipped fox ears",
+    "exactly nine massive tails fanned behind her"
+   ],
+   "critical_lock": "ровно девять массивных хвостов веером за спиной; «exactly nine» — часть юнита",
+   "no_pos_words": [],
+   "adult_markers": [],
+   "neg_guards": [
+    "single tail",
+    "two tails",
+    "three tails",
+    "honey-blonde hair",
+    "smoke-grey tail",
+    "pink hair",
+    "tan skin"
+   ],
+   "identity_note": "Nier — девятихвостая; НЕ Qwen (у Qwen honey-blonde волосы и ОДИН smoke-grey хвост) — маркеры Qwen в NEG"
+  },
+  "nix": {
+   "name": "Nix",
+   "source": "канон ядра data/characters.json (OCID 8) — каст тройки T5-46 подтверждён автором 2026-12-10 (ответ автора: Nix → DIRTY BEACH), дословно",
+   "identity_units": [
+    "short platinum french bob, wispy bangs, tapered nape",
+    "sharp ice-blue eyes with white eyelashes, pale and almost invisible against the platinum hair",
+    "mediterranean bronze skin, not olive"
+   ],
+   "body_units": [
+    "slim athletic body",
+    "small breasts, softly mounded, never flat (FAM-C)",
+    "sharp angular features",
+    "thin steel chain necklace with a single small key pendant at the throat",
+    "thin pink scar across the front of the neck, old wound healed"
+   ],
+   "critical_lock": "белые ресницы — всегда (не чёрные, не тёмные); цепочка-ключ на шее и розовый шрам на шее — сигнатуры, не снимать; стрижка french bob НЕ отращивается; DIRTY BEACH — гранж-образ ПОВЕРХ канона: рваные колготки/стринги/грязь — одежда и стайлинг слота, не мутация внешности",
+   "no_pos_words": [],
+   "adult_markers": [],
+   "neg_guards": [
+    "black eyelashes",
+    "dark eyelashes",
+    "brown eyelashes",
+    "thick eyelashes",
+    "olive skin",
+    "large breasts",
+    "soft rounded features",
+    "long hair",
+    "no key pendant",
+    "no neck scar",
+    "no scar on neck"
+   ],
+   "identity_note": "adult-маркер в каноне отсутствует — не добавлялся (закон: возраст не придумывается); DIRTY BEACH — концепт-имя (ADDENDUM 02 + §11 аудита 2026-12-08): НЕ пляж и не морская локация — грязный гранж alt-girl образ"
+  },
+  "nun-harrow": {
+   "name": "Nun Harrow",
+   "source": "рендер-лок T5-32 P29 (инбокс 7ac52f38af5e, автор-вердикт 2026-11-25) + канон ядра (OCID 31) — приказ-оверрайд автора 2026-12-08, дословно",
+   "identity_units": [
+    "raven-black hair in low finger waves, the waves' frame set even without the veil",
+    "amber-bronze eyes",
+    "large round smoke-tinted glasses",
+    "black crescent moon mark on the forehead",
+    "warm light skin"
+   ],
+   "body_units": [
+    "R41 Witch-kin",
+    "hourglass build, medium breasts",
+    "human face",
+    "red leather psalter held close",
+    "adult woman"
+   ],
+   "critical_lock": "круглые дымчатые очки НЕ снимаются (автор-вердикт 2026-11-25, «в канон, НЕ снимаются»); чёрный полумесяц на лбу — знак рода; вуаль/coif могут сниматься в R+-регистре — волны, очки и полумесяц остаются всегда",
+   "no_pos_words": [],
+   "adult_markers": [
+    "adult woman"
+   ],
+   "neg_guards": [
+    "no glasses",
+    "square glasses",
+    "small glasses",
+    "contact lenses",
+    "white crescent on the forehead",
+    "no crescent mark",
+    "glowing skin",
+    "blonde hair",
+    "pink hair",
+    "plush heavy build"
+   ],
+   "identity_note": "Nun Harrow — OCID 31, R41 Witch-kin: сигнальный огонь тянется к ней (в рендере он один, не греющий); псалтырь — носимый реквизит-подпись, в POS всегда named"
+  },
+  "qwen": {
+   "name": "Qwen",
+   "source": "PH-REWRITE 2026-11-13 (thread5/specs/oc-canon.json, OCID 25) — приказ-оверрайд автора 2026-12-08; PH-промпт P13 = канон (суперсет над POS)",
+   "identity_units": [
+    "honey-blonde hair in loose high pigtails",
+    "amber fox-patient eyes",
+    "warm ivory skin"
+   ],
+   "body_units": [
+    "R03 Kitsune: perked fox ears with soft pink inner fur",
+    "single smoke-grey fox tail acting as a counterweight",
+    "supple build, medium breasts",
+    "even rows of golden thread wound around her right wrist",
+    "adult woman"
+   ],
+   "critical_lock": "ровно ОДИН дымчато-серый хвост (хвост-противовес; НЕ Nier: у той девять); уши небольшие стоячие, розовая внутренняя шерсть; зрачок круглый, не щель (НЕ Sol); чёлки нет",
+   "no_pos_words": [],
+   "adult_markers": [
+    "adult woman"
+   ],
+   "neg_guards": [
+    "nine tails",
+    "multiple tails",
+    "two tails",
+    "three tails",
+    "silver-tipped fox ears",
+    "shell-white hair",
+    "lacquer-red eyes",
+    "drooping fox ears",
+    "golden tail",
+    "silver-white hair",
+    "slit pupils",
+    "bangs"
+   ],
+   "identity_note": "Qwen — OCID 25, R03 Kitsune; PH: «a young woman with a supple build» — взрослость подаётся взрослыми маркерами; золотая нить на правом запястье — знак-подпись (в кадрах без нити — слабый золотистый блеск-каллюс)"
+  },
+  "ruuj": {
+   "name": "Ruuj",
+   "source": "приказ 2026-12-06 (post-flight T5-42) + ЛОК T5-21 P30 (вердикт 2026-11-13)",
+   "identity_units": [
+    "turquoise hair in dripping falls",
+    "pearl-blue eyes",
+    "water-pale skin with a pearl cast"
+   ],
+   "body_units": [
+    "three blush-pink gill-plumes each side of the head",
+    "feathered tail-fin low behind her",
+    "gentle settled build",
+    "adult woman",
+    "clearly adult facial proportions",
+    "mature adult appearance",
+    "adult body proportions"
+   ],
+   "critical_lock": "жабры — три пары blush-pink пёрышек по бокам ГОЛОВЫ (не шеи); хвост-плавник — отдельный обязательный юнит",
+   "no_pos_words": [
+    "young"
+   ],
+   "adult_markers": [
+    "adult woman",
+    "clearly adult facial proportions",
+    "mature adult appearance",
+    "adult body proportions"
+   ],
+   "neg_guards": [
+    "child-like face",
+    "loli",
+    "schoolgirl appearance",
+    "child proportions",
+    "gills on the neck",
+    "fish muzzle",
+    "slit pupils",
+    "dry gills"
+   ],
+   "identity_note": "числовой возраст не указывать и не придумывать; канонное мягкое телосложение сохранено (gentle settled), но подача — однозначно взрослая; слово young в POS запрещено (может толкать рендерер к юному лицу)"
+  },
+  "sue": {
+   "name": "Sue",
+   "source": "канон ядра data/characters.json (OCID 1) + thread5/specs/oc-canon.json — приказ-оверрайд автора 2026-12-08 (тройка T5-44 IMAGINATION), дословно",
+   "identity_units": [
+    "platinum-white hair in twin ponytails",
+    "soft purple right eye",
+    "square white medical eyepatch over the left eye",
+    "pale ivory skin",
+    "small neck tattoo"
+   ],
+   "body_units": [
+    "slender body, narrow frame",
+    "soft natural-set breasts",
+    "adult woman"
+   ],
+   "critical_lock": "eyepatch — ВСЕГДА левый глаз (правый открыт, soft purple); платиново-белые твин-понитейлы; узкая стройная рама FAM-B B3 (soft natural-set), НЕ пышная",
+   "no_pos_words": [],
+   "adult_markers": [
+    "adult woman"
+   ],
+   "neg_guards": [
+    "pink hair",
+    "black hair",
+    "red eyes",
+    "two eyes visible",
+    "eyepatch over the right eye",
+    "two eyepatches",
+    "no eyepatch",
+    "large breasts",
+    "full hourglass build"
+   ],
+   "identity_note": "Sue — OCID 1; глаз под повязкой не рисуется; татуировка на шее — канонический знак (в POS всегда)"
+  },
+  "zia": {
+   "name": "Zia",
+   "source": "приказ 2026-12-06 (post-flight T5-42) + канон ядра (GRADIENT LOCK, hybrid v1.3.0)",
+   "identity_units": [
+    "long dark brown hair fading into deep teal-green at the ends",
+    "high messy ponytail with loose windswept strands and long face-framing locks",
+    "vivid crimson-red glowing irises",
+    "warm tan skin"
+   ],
+   "body_units": [
+    "small half-curling dark teal-green ram horns",
+    "pointed elf-like ears with long red ribbon ornaments",
+    "thin black choker",
+    "small pointed canines",
+    "absolutely no tail"
+   ],
+   "critical_lock": "градиент от тёмно-коричневых волос к глубокому teal-green на концах: юнит №1 identity — единое целое, обрезка = регрессия канона (однотонные тёмные волосы)",
+   "no_pos_words": [],
+   "adult_markers": [],
+   "neg_guards": [
+    "solid single-tone dark hair",
+    "fully teal hair",
+    "fully green hair",
+    "black hair",
+    "arbitrary blue hair ends",
+    "branching antler-like horns",
+    "deer-like antlers",
+    "full-curl horns",
+    "any tail",
+    "blue eyes",
+    "purple eyes"
+   ],
+   "identity_note": "не Lua / не Vae (у тех полные завитки рогов); рога — небольшие полузавитые бараньи, teal-green"
+  },
+  "ash": {
+   "name": "Ash",
+   "source": "канон ядра data/characters.json (OCID Ash, статус active) + thread5/specs/oc-canon.json — VEIL-REWRITE автора 2026-09-23 (вердикт T4-05: «всё кроме рта»); добавлено для тройки T5-53 (директива ILON §6: P01 PRAY), ДОСЛОВНО из канона без новых фактов",
+   "identity_units": [
+    "very long ivory-white hair, not platinum, not silver, ivory",
+    "thin white veil covering the whole face except the mouth",
+    "snow-pale skin",
+    "simple white cotton monastic garments"
+   ],
+   "body_units": [
+    "slender body, modest neat breasts, compact chest",
+    "crown of thorns over the veil"
+   ],
+   "critical_lock": "ВЕЙЛ-ЗАКОН (VEIL-REWRITE 2026-09-23, авторский приказ): вуаль покрывает ВСЁ ЛИЦО КРОМЕ РТА — рот открыт (речь, дыхание, обеты хранительницы реликвий). ГЛАЗА в вейл-промптах НИКОГДА не описываются и НИКОГДА не видны сквозь weave; глаза появляются ТОЛЬКО по явному per-prompt приказу автора (black sclera, yellow irises, slit pupils — глаза святой, видевшей слишком много). ivory-white — НЕ platinum, НЕ silver. Корона из терний — optional per-prompt.",
+   "no_pos_words": [],
+   "adult_markers": [],
+   "neg_guards": [
+    "platinum hair",
+    "silver hair",
+    "white hair sheen",
+    "visible bare eyes",
+    "eyes visible through veil",
+    "parted veil",
+    "lifted veil",
+    "transparent veil",
+    "sheer veil",
+    "open face",
+    "exposed face",
+    "visible nose",
+    "visible cheeks",
+    "colorful garments",
+    "bright clothes",
+    "white sclera",
+    "round pupils",
+    "brown eyes",
+    "blue eyes",
+    "green eyes"
+   ],
+   "identity_note": "adult-маркер в каноне отсутствует — не добавлялся (закон: возраст не придумывается); глаза в POS только по приказу автора, иначе единица eyes НЕ описывается вовсе"
+  },
+  "hana": {
+   "name": "Hana",
+   "source": "канон ядра data/characters.json (OCID Hana, render-закрепление 2026-11-01) + thread5/specs/oc-canon.json appearance_lock VERBATIM — добавлено для тройки T5-53 (директива ILON §6: P02 TAR HANDS ATTACK); раса R37 Succubus-kin — канонная (species)",
+   "identity_units": [
+    "long wavy pale ash-blonde hair, cream-blonde with soft ash underlayer",
+    "wine-red eyes with heart-shaped pupils",
+    "warm satin skin, candle-lit warm light skin",
+    "small curved satin-black horns",
+    "slim spade-tail with one chipped tip, the spade-tip wine-red"
+   ],
+   "body_units": [
+    "tall curvy build, heavy soft breasts",
+    "tiny bat-wing frags at the small of the back"
+   ],
+   "critical_lock": "хвост-спати со СКОЛОМ на кончике (метка) и отрисовывается wine-red; heart-shaped pupils — рендер-подтверждённый канон (не option); bat-wing frags — на пояснице (small of the back), НЕ на плечевой линии (закрепление рендером 2026-11-01); tail-slit MANDATORY у гардероба (раса R37: выход хвоста продуман, wrap-closures вместо back-zip); гроссбух — предмет-подпись, страница переворачивается сама",
+   "no_pos_words": [],
+   "adult_markers": [],
+   "neg_guards": [
+    "horns gone",
+    "no horns",
+    "whole unchipped tail",
+    "large full wings",
+    "bat wings large",
+    "petite body",
+    "slender build",
+    "small chest",
+    "black hair",
+    "dark hair",
+    "silver hair",
+    "white hair",
+    "round pupils",
+    "blank ledger",
+    "closed ledger",
+    "warm human skin tone",
+    "pale skin"
+   ],
+   "identity_note": "канон = рендер (закрепление 2026-11-01, прецедент Ana/Lucy); вайн-красные spade-tip хвоста — акцент POS P31, рендером подтверждён; взрослая (adult-гейт: тяжёлый мягкий бюст, вынос бёдер)"
+  },
+  "lua": {
+   "name": "Lua",
+   "source": "канон ядра data/characters.json (OCID Lua) + thread5/specs/oc-canon.json master list 2026-09-03 — добавлено для тройки T5-53 (директива ILON §6: P03 DIRTY WHORE); раса не кодирована в каноне: рогатая анатомия — marks канона, Species-слой не назначается сверх канона",
+   "identity_units": [
+    "very long straight obsidian-black hair with a faint purple sheen, side-swept bangs",
+    "pale icy grey almond eyes, half-lidded",
+    "fair cream skin with light freckles",
+    "curved ram-like horns",
+    "thin serpentine tail",
+    "small beauty mark on the right cheek"
+   ],
+   "body_units": [
+    "slender womanly body, soft settled breasts"
+   ],
+   "critical_lock": "чёрное траурное платье — канонический дефолт гардероба (мастер-список автора 2026-09-03: носится, пока промпт явно не потребует другое); рога — ИЗОГНУТЫЕ бараньи (curved ram-like), НЕ прямые оленьи рога; хвост — тонкий змеиный (thin serpentine), НЕ лапчатый; знак красоты — правая щека (right cheek); полуприкрытые миндалевидные глаза — половина образа",
+   "no_pos_words": [],
+   "adult_markers": [],
+   "neg_guards": [
+    "straight antler horns",
+    "antlers",
+    "legged tail",
+    "fluffy tail",
+    "wide-eyed expression",
+    "dark eyes",
+    "black eyes",
+    "bright festive clothing",
+    "colorful cheerful outfit",
+    "tanned skin",
+    "dark skin",
+    "curly hair",
+    "afro hair",
+    "beauty mark on the left cheek",
+    "left cheek mole"
+   ],
+   "identity_note": "анатомия (рога/хвост) — signature marks канона, идут в POS identity/body как анатомия персонажа; траурное платье — дефолт гардероба, смена одежды — осознанный юнит промпта"
+  },
+  "sol": {
+   "name": "Sol",
+   "source": "канон ядра data/characters.json (Sol — II The High Priestess, FIRE) — дословно; локи добавлены директивой ILON 2026-12-18 «VOLT RESTORE + IRA DOMINI LAB» (тройка T5-54: Sue/Sol/Dove) — прецедент ILON §4 (локи тройки T5-53 добавлены из канона ядра без новых фактов)",
+   "identity_units": [
+    "long silver-white thick layered hair, messy side bangs partially covering one eye",
+    "bright amber slit pupils",
+    "dark bronze skin",
+    "large drooping fox ears hanging beside the head (never perked upright)",
+    "large gold hoop earrings on the fox ears"
+   ],
+   "body_units": [
+    "soft feminine build, full chest, full soft breasts",
+    "adult woman"
+   ],
+   "critical_lock": "лисьи уши ВСЕГДА висят вдоль головы (никогда не стоят торчком); золотые кольца-серьги на ушах — канонический знак (в POS всегда); серебристо-белые многослойные волосы, рваная чёлка на один глаз; янтарные зрачки-щёлки; тёмная бронзовая кожа; FAM-A полный мягкий бюст; человеческие уши запрещены",
+   "no_pos_words": [],
+   "adult_markers": [
+    "adult woman"
+   ],
+   "neg_guards": [
+    "human ears",
+    "round human ears",
+    "short ears",
+    "upright ears",
+    "perked ears",
+    "black hair",
+    "brown hair",
+    "blue eyes",
+    "pale skin"
+   ],
+   "identity_note": "Sol — OCID канона (Верховная Жрица, FIRE); уши-лисы с золотыми кольцами — канонический знак (в POS всегда); вид «висячие, не торчком» — критический лок"
   }
+ }
 }
