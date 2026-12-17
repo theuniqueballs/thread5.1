@@ -32,7 +32,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { CopyButton } from '@/components/t5/bits';
 
 /* ---------------------------------------------------------------- типы */
-type Section = 'overview' | 'library' | 'quiz' | 'verdict' | 'explorer' | 'sources';
+type Section = 'overview' | 'library' | 'quiz' | 'verdict' | 'explorer' | 'sources' | 'canon';
 type Confidence = 'Low' | 'Medium' | 'High';
 type Potential = 'PG-13' | 'R' | 'R+';
 type ReviewStatus = 'not_reviewed' | 'reviewed' | 'accepted' | 'rejected';
@@ -70,7 +70,25 @@ interface Session {
   labId: string; answers: Record<string, AnswerEntry>; verdicts: Record<string, VerdictEntry>;
   review: Record<string, ReviewEntry>; notes: Record<string, string>; updatedAt: string | null;
 }
-interface Payload { techniques: Technique[]; sources: { sources?: SourceRec[] }; relationships: { pairs?: Relationship[]; pair_count?: number }; session: Session }
+/* КАНОН R+ Коула (A1–A34, 2026-12-18): механика + bare-state + anti
+ * dual-layer; реестр data/rplus-calibration/canon.json — единая правда
+ * с core/rplus_hardening.py (canon-чек §9, LAW6 тем же гейтом). */
+interface CanonTech {
+  code: string; name: string; note: string;
+  formula_class: 'carrier' | 'object' | 'bare-state' | 'exposure'; bare_state: boolean;
+  detect: string[]; wardrobe: string[]; camera?: string[]; anti_fill?: string[];
+}
+interface CanonEntry { name: string; cap?: string; condition?: string; detect: string[] }
+interface CanonData {
+  version: string; title: string; source: string; rule: string;
+  techniques: CanonTech[]; conditional: CanonEntry[]; no_list: CanonEntry[];
+  planner_rule?: string;
+}
+interface Payload {
+  techniques: Technique[]; sources: { sources?: SourceRec[] };
+  relationships: { pairs?: Relationship[]; pair_count?: number };
+  session: Session; canon?: CanonData | null;
+}
 
 const CATS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J'] as const;
 /* Oracle 2026-12-17 (crosswalk 06): фильтры роли/доказанности/историчности.
@@ -101,7 +119,7 @@ const REL_TYPE_RU: Record<string, string> = {
 };
 const SECTION_LABELS: Record<Section, string> = {
   overview: 'Обзор', library: 'Библиотека', quiz: 'Квиз', verdict: 'Вердикт',
-  explorer: 'Сочетания', sources: 'Источники',
+  explorer: 'Сочетания', sources: 'Источники', canon: 'Канон Коула',
 };
 
 /* мягкий JSON: шлюз на ошибке отдаёт HTML — не роняет лабораторию */
@@ -222,6 +240,7 @@ export function RplusView() {
     { id: 'verdict', label: SECTION_LABELS.verdict, icon: <Check className="size-3.5" /> },
     { id: 'explorer', label: SECTION_LABELS.explorer, icon: <Link2 className="size-3.5" /> },
     { id: 'sources', label: SECTION_LABELS.sources, icon: <BookOpen className="size-3.5" /> },
+    { id: 'canon', label: SECTION_LABELS.canon, icon: <Table className="size-3.5" /> },
   ];
 
   return (
@@ -267,6 +286,7 @@ export function RplusView() {
       {ui.section === 'verdict' && <VerdictSection techniques={techniques} session={session} saveVerdict={saveVerdict} />}
       {ui.section === 'explorer' && <ExplorerSection techniques={techniques} pairs={pairs} />}
       {ui.section === 'sources' && <SourcesSection sources={sources} />}
+      {ui.section === 'canon' && <CanonSection canon={data?.canon ?? null} />}
 
       {/* принцип сохранения словаря — виден из любого раздела */}
       <section className="t5-panel p-4 text-xs leading-relaxed text-zinc-400">
@@ -992,6 +1012,95 @@ function ExplorerSection({ techniques, pairs }: { techniques: Technique[]; pairs
             </div>
           </section>
         </>
+      )}
+    </div>
+  );
+}
+
+/* ==================================================== КАНОН КУЛА (A1–A34)
+ * §9-аддендум постмортема T5-53 (2026-12-18, Author + Cole external):
+ * оба прохода Коула сведены в рабочий канон — без мусора. Правило:
+ * claim R+ ⇒ обязан один из A1–A34 в wardrobe + bare-state + anti
+ * dual-layer; всё остальное — R или мусор, сколько ни пиши claim. */
+const CANON_CLASS_RU: Record<string, string> = {
+  carrier: 'носитель (§1 самосогласован)',
+  object: 'объект (гварды §3)',
+  'bare-state': 'состояние верха',
+  exposure: 'экспозиция',
+};
+
+function CanonSection({ canon }: { canon: CanonData | null }) {
+  if (!canon) {
+    return (
+      <div className="t5-panel p-10 text-center text-sm text-zinc-500">
+        канон не подгрузился — файла canon.json нет в rplus-calibration
+      </div>
+    );
+  }
+  const cls = (t: CanonTech) => (
+    <Chip tone={t.formula_class === 'carrier' ? 'R+' : t.formula_class === 'object' ? 'R' : 'neutral'}>
+      {CANON_CLASS_RU[t.formula_class] ?? t.formula_class}
+    </Chip>
+  );
+  return (
+    <div className="space-y-5">
+      <section className="t5-card border-t5-rose/30 p-5">
+        <p className="t5-label flex items-center gap-2 text-t5-rose"><Table className="size-3.5" /> {canon.title} · v{canon.version}</p>
+        <p className="mt-2 font-display text-lg font-bold leading-snug text-white sm:text-xl">
+          claim R+ ⇒ обязан один из A1–A34 в wardrobe + bare-state + anti dual-layer
+        </p>
+        <p className="mt-2 text-sm leading-relaxed text-zinc-400">{canon.rule}</p>
+        <p className="mt-3 font-mono text-[10px] text-zinc-600">{canon.source} · проводка: core/rplus_hardening.py §9 (LAW6, гейт rplus_hardening/T5_RPLUS_HARD) · шаблоны билдеру: apply_canon_template</p>
+      </section>
+      <section className="t5-card p-5">
+        <p className="t5-label">механики · {canon.techniques.length} (A1–A34)</p>
+        <div className="mt-3 grid gap-2 lg:grid-cols-2">
+          {canon.techniques.map((t) => (
+            <div key={t.code} className="rounded-lg border border-white/5 bg-white/[0.02] p-3">
+              <div className="flex flex-wrap items-baseline gap-2">
+                <span className="font-mono text-xs font-bold text-t5-rose">{t.code}</span>
+                <span className="font-display text-sm font-semibold text-white">{t.name}</span>
+                {t.note && <span className="text-xs italic text-zinc-500">{t.note}</span>}
+                <span className="ml-auto">{cls(t)}</span>
+              </div>
+              <p className="mt-1.5 font-mono text-[10px] leading-relaxed text-zinc-500">
+                {t.wardrobe.join(' · ')}
+              </p>
+              {t.camera && t.camera.length > 0 && (
+                <p className="mt-1 font-mono text-[10px] text-zinc-600">камера: {t.camera.join(', ')}</p>
+              )}
+            </div>
+          ))}
+        </div>
+      </section>
+      <div className="grid gap-5 lg:grid-cols-2">
+        <section className="t5-card p-5">
+          <p className="t5-label">условно · {canon.conditional.length} (да, но с порогом)</p>
+          <div className="mt-3 space-y-2">
+            {canon.conditional.map((c) => (
+              <div key={c.name} className="flex flex-wrap items-baseline gap-2 text-xs">
+                <span className="font-semibold text-white">{c.name}</span>
+                <Chip tone="neutral">{c.cap ?? 'R+ (условный)'}</Chip>
+                <span className="text-zinc-400">{c.condition}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+        <section className="t5-card p-5">
+          <p className="t5-label">нет · {canon.no_list.length} (не R+)</p>
+          <div className="mt-3 flex flex-wrap gap-1.5">
+            {canon.no_list.map((n) => (
+              <span key={n.name} className="rounded bg-red-500/10 px-2 py-1 font-mono text-[10px] text-red-400/90">{n.name}</span>
+            ))}
+          </div>
+          <p className="mt-2 text-xs text-zinc-500">механика из этого списка на claim R+ — canon_no_list (cap R), даже если claim написан</p>
+        </section>
+      </div>
+      {canon.planner_rule && (
+        <section className="t5-panel p-4 text-xs leading-relaxed text-zinc-400">
+          <p className="flex items-center gap-2 font-mono text-t5-accent"><AlertTriangle className="size-3.5" /> правило планировщика T5-54+</p>
+          <p className="mt-1.5">{canon.planner_rule}</p>
+        </section>
       )}
     </div>
   );

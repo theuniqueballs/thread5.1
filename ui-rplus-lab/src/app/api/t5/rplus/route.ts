@@ -21,7 +21,7 @@ export const maxDuration = 30;
  *   T5_ROOT/rplus-calibration-session.json     — СЕССИЯ АВТОРА (записываемая):
  *     ответы квиза, вердикты, статусы ревью, заметки.
  *
- * GET  → { techniques, sources, relationships, session }
+ * GET  → { techniques, sources, relationships, canon, session }
  * POST → merge сессии: { answers?, verdicts?, review?, notes? } по id
  *        (атомарно tmp → rename; пустой payload по id = очистка поля).
  * Advisory системы и вердикты автора хранятся раздельно и не
@@ -103,11 +103,16 @@ async function readStaticData() {
     path.join(DATA_DIR, 'sources.json'), null);
   const relationships = await readJsonSafe<Record<string, unknown> | null>(
     path.join(DATA_DIR, 'relationships.json'), null);
+  /* канон Коула A1–A34 (§9 постмортема T5-53, 2026-12-18) — read-only
+   * реестр того же каталога; в старых снимках может отсутствовать */
+  const canon = await readJsonSafe<Record<string, unknown> | null>(
+    path.join(DATA_DIR, 'canon.json'), null);
   return {
     techniques: techniques?.techniques ?? [],
     techniquesCount: techniques?.count ?? 0,
     sources,
     relationships,
+    canon,
   };
 }
 
