@@ -41,7 +41,7 @@ OUT_DIR = ROOT / "data" / "rplus-calibration"
 COMBO_KEYS = [
     "Tier target", "Idea / context", "Techniques / carriers",
     "Erotic intent", "Readability", "Conflicts", "Typical failure",
-    "Fix", "Variants", "Provenance",
+    "Fix", "Variants", "Provenance", "Postmortem 2026-12-18",
 ]
 
 
@@ -144,7 +144,7 @@ def main() -> int:
     assert [s["id"] for s in seeds] == [f"S{i:02d}" for i in range(1, 61)], \
         "нумерация S01–S60 нарушена"
 
-    stamp = "2026-12-17, директива ILON §2 (Oracle — полноценная интеграция)"
+    stamp = "2026-12-18, директива ILON §2 + постмортем T5-53 §7.3 (гварды object-carrier)"
     src = "research/rplus-erotic-oracle/ (главы, не README)"
     provenance = (
         "источник — полный пакет Oracle: completion/06-combinations-FULL-SPECS"
@@ -154,7 +154,7 @@ def main() -> int:
     )
 
     (OUT_DIR / "combos.json").write_text(json.dumps({
-        "version": "2026-12-17",
+        "version": "2026-12-18",
         "born": stamp,
         "source": src,
         "provenance": provenance,
@@ -163,7 +163,7 @@ def main() -> int:
     }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
 
     (OUT_DIR / "fet-directions.json").write_text(json.dumps({
-        "version": "2026-12-17",
+        "version": "2026-12-18",
         "born": stamp,
         "source": src,
         "provenance": "completion/05-FETISH-CATALOG.md — first-class IDs only; "
@@ -174,7 +174,7 @@ def main() -> int:
     }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
 
     (OUT_DIR / "oracle-seeds.json").write_text(json.dumps({
-        "version": "2026-12-17",
+        "version": "2026-12-18",
         "born": stamp,
         "source": src,
         "provenance": "08-prompt-example-library.md — S01–S60 полный список "

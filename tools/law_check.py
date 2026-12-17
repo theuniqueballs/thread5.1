@@ -31,6 +31,7 @@ F5 (аудит 2026-12-10) исправлено против первой вер
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -83,7 +84,13 @@ def run(batch: str) -> int:
 
 
 def main() -> int:
-    batch = sys.argv[1] if len(sys.argv) > 1 else "T5-46"
+    # --hard (постмортем T5-53): диагностический прогон LAW6 (R+ ASSEMBLY
+    # HARDENING) на любой партии — тот же гейт, что у contract-маркера
+    # rplus_hardening, но через env; замороженные партии — только чтение.
+    if "--hard" in sys.argv:
+        os.environ["T5_RPLUS_HARD"] = "1"
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    batch = args[0] if args else "T5-46"
     return run(batch)
 
 

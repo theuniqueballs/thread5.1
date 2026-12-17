@@ -142,24 +142,26 @@ Fifty recipes total. Index titles preserved; break/fix expanded.
 - **Idea / context:** pressed to chest
 - **Techniques / carriers:** A6 book press
 - **Erotic intent:** quiet rule-break gaze
-- **Readability:** book at chest height covering
+- **Readability:** compact book at chest height, the boards covering her nipples, bare skin visible around the boards
 - **Conflicts:** book at belly
 - **Typical failure:** holding book beside body
-- **Fix:** pressed to bare chest covering nipples
-- **Variants:** hardcover large
+- **Fix:** compact hardcover pressed to bare chest, boards covering her nipples, bare skin visible around
+- **Variants:** compact hardcover
 - **Provenance:** Cole completion
+- **Postmortem 2026-12-18:** T5-53 P05 — «heavy return volume» съел кадр без bare-edge; рецепт обязан быть compact + bare skin visible around + camera waist-up (§3)
 
 ### C13 — Fan Doorway
 - **Tier target:** R+
 - **Idea / context:** summer fan cover
 - **Techniques / carriers:** A6 fan
 - **Erotic intent:** tease doorway
-- **Readability:** fan on nipples
+- **Readability:** compact fan spread at chest height, the leaf covering her nipples, bare skin visible around the open fan
 - **Conflicts:** fan aside body
 - **Typical failure:** open pose no cover
-- **Fix:** fan pressed to bare breasts
-- **Variants:** yukata open
+- **Fix:** compact fan pressed to bare breasts, the leaf covering her nipples, bare skin visible around
+- **Variants:** compact folding fan
 - **Provenance:** Cole completion
+- **Postmortem 2026-12-18:** T5-53 P07 — strict profile = carrier_out_of_frame; камера обязана держать грудь (§3/§6)
 
 ### C14 — Wave Shore
 - **Tier target:** R+
@@ -286,12 +288,13 @@ Fifty recipes total. Index titles preserved; break/fix expanded.
 - **Idea / context:** chest height flowers
 - **Techniques / carriers:** A6 bouquet
 - **Erotic intent:** romance threshold
-- **Readability:** bouquet at chest covering
+- **Readability:** compact bouquet held at chest height, the blooms covering her nipples, bare skin visible around the blooms
 - **Conflicts:** flowers low
 - **Typical failure:** beside hip
-- **Fix:** at chest height on bare
-- **Variants:** doorway
+- **Fix:** compact bouquet at chest height on bare skin, blooms covering her nipples
+- **Variants:** compact posy
 - **Provenance:** Cole completion
+- **Postmortem 2026-12-18:** T5-53 P08 — гварды §3: compact + bare skin visible around + camera waist-up
 
 ### C25 — Prone Lookback Strap
 - **Tier target:** R+

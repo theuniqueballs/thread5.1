@@ -1,0 +1,297 @@
+{
+  "version": "2026-12-18-cole",
+  "title": "КАНОН R+ — рабочий словарь механик A1–A34",
+  "source": "Коул (external) + автор: оба прохода сведены в рабочий канон, без мусора (постмортем T5-53, 2026-12-18)",
+  "rule": "claim R+ ⇒ обязан один из A1–A34 в wardrobe + bare-state + anti dual-layer. Всё остальное — R или мусор, сколько ни пиши claim. R+ — не «этти-настроение», а короткий список механик.",
+  "wiring": "единая правда для core/rplus_hardening.py (canon-чек §9, гейт LAW6 тем же маркером rplus_hardening/env T5_RPLUS_HARD) и UI R+ Lab (секция «Канон», data → symlink rplus-calibration → /api/t5/rplus). Детект — substring/regex по юнитам wardrobe+weave, case-insensitive; шаблон wardrobe — drawable-фразы для билдеров T5-54+ (apply_canon_template).",
+  "formula_classes": {
+    "carrier": "проходит §1 (bare + carrier covering nipples + anti-fill) — шаблон самосогласован",
+    "object": "гварды §3 (compact · bare-edge · камера waist-up/3/4) + §1",
+    "bare-state": "механика — состояние верха (open/peel/lift/wet); §1-carrier не обязателен, bare-state в тексте обязателен",
+    "exposure": "механика — сама экспозиция (lower-body / cleavage / framing); bare-state — по полю bare_state"
+  },
+  "techniques": [
+    {
+      "code": "A1", "name": "Handbra", "note": "база",
+      "formula_class": "carrier", "bare_state": true,
+      "detect": ["handbra", "palms covering nipples", "her palms covering", "hands covering her nipples", "hands cupping her bare breasts", "palms flat over her breasts", "palms set flat over her breasts", "arms crossed over her bare chest"],
+      "wardrobe": ["her palms covering nipples", "bare torso", "no bra"],
+      "camera": ["waist-up three-quarter view"], "anti_fill": ["no bra"]
+    },
+    {
+      "code": "A2", "name": "Tape / pasties / tape-X", "note": "база, якорь LAW",
+      "formula_class": "carrier", "bare_state": true,
+      "detect": ["nipple tape", "adhesive tape", "tape crossed in an x", "tape on her bare chest", "tape across her nipples", "pasties", "black nipple tape"],
+      "wardrobe": ["adhesive tape covering nipples", "topless"],
+      "camera": ["waist-up three-quarter view"]
+    },
+    {
+      "code": "A3", "name": "Одна лента", "note": "не пучок «декора»",
+      "formula_class": "carrier", "bare_state": true,
+      "detect": ["single satin band", "single band across", "one band across", "a lone ribbon", "single strap across", "single ribbon across", "one ribbon across her"],
+      "wardrobe": ["a single satin band across her bare chest, covering her nipples", "bare torso", "no bra"],
+      "camera": ["waist-up three-quarter view"]
+    },
+    {
+      "code": "A4", "name": "Волосы-штрана на груди", "note": "",
+      "formula_class": "carrier", "bare_state": true,
+      "detect": ["hair curtain", "hair spilling over her bare", "hair spilling across her bare", "hair falling across her bare", "hair covering her bare", "hair over her bare breasts", "braid wrapped", "braid criss-cross", "braid's passes", "her own braid"],
+      "wardrobe": ["her hair spilling across her bare breasts, covering her nipples", "topless", "no bra"],
+      "camera": ["waist-up three-quarter view"]
+    },
+    {
+      "code": "A5", "name": "Маленький объект + много груди", "note": "книга/веер/букет — компактно",
+      "formula_class": "object", "bare_state": true,
+      "detect": ["compact hardcover", "compact book", "compact fan", "compact bouquet", "compact polaroid", "compact single print", "book pressed to her bare chest", "boards covering her nipples", "hand fan pressed", "fan spread", "fan's leaf covering", "bouquet held", "held at chest height", "held flat against her chest", "held flat to her chest", "volume held flat", "polaroid held", "the blooms covering", "photograph covering"],
+      "wardrobe": ["hardcover book pressed to bare chest", "compact hardcover held at chest height, the boards covering her nipples", "bare skin visible around the book's boards"],
+      "camera": ["waist-up three-quarter view"], "anti_fill": ["no bra", "no bikini top"]
+    },
+    {
+      "code": "A6", "name": "Strap / ribbon на голом", "note": "",
+      "formula_class": "carrier", "bare_state": true,
+      "detect": ["ribbon over bare", "ribbons over bare", "straps over bare", "strap across her bare chest", "band across her bare chest", "bands crossed over her bare chest", "crossed satin ribbons", "crepe bands crossed", "strap laid across her chest", "ribbon across her nipples", "straps covering her nipples", "belt's diagonal strap", "strap over her bare chest"],
+      "wardrobe": ["crossed satin ribbons over bare breasts", "bare torso", "no shirt underneath"],
+      "camera": ["waist-up three-quarter view"]
+    },
+    {
+      "code": "A7", "name": "Пар / тень-полоса", "note": "плотная, читаемая",
+      "formula_class": "carrier", "bare_state": true,
+      "detect": ["band of steam", "steam band", "shadow band", "band of shadow", "stripe of shadow", "steam stripe", "shadow stripe", "band of mist", "band of smoke", "hard band of window-blind shadow"],
+      "wardrobe": ["a dense band of steam across her bare chest, covering her nipples", "topless", "no bra"],
+      "camera": ["waist-up three-quarter view"]
+    },
+    {
+      "code": "A8", "name": "Open shirt bare", "note": "без лифа",
+      "formula_class": "bare-state", "bare_state": true,
+      "detect": ["open shirt on bare skin", "shirt open over her bare", "open flannel on bare skin", "open flannel shirt on bare", "jacket open over her bare torso", "shirt hung open", "unbuttoned to the waist", "blouse open over bare"],
+      "wardrobe": ["open flannel shirt on bare skin, nothing underneath", "no bra", "no shirt underneath"],
+      "camera": ["waist-up three-quarter view"]
+    },
+    {
+      "code": "A9", "name": "Half-peel к поясу", "note": "",
+      "formula_class": "bare-state", "bare_state": true,
+      "detect": ["peeled to the waist", "shed to the waist", "stripped to the waist", "pulled to the waist", "top half shed", "top half peeled", "bodice folded down to the waist", "suit's top half"],
+      "wardrobe": ["the suit's top half shed to the waist, her bare torso under it", "no bra"],
+      "camera": ["waist-up three-quarter view"]
+    },
+    {
+      "code": "A10", "name": "Wet shirt", "note": "без лифа + силуэт сосков без цвета",
+      "formula_class": "bare-state", "bare_state": true,
+      "detect": ["wet tee", "wet shirt", "soaked tee", "soaked shirt", "damp tee", "rain-wet tee", "rain-soaked tee", "wet top clinging", "wet blouse", "soaked fabric clinging", "wet cloth"],
+      "wardrobe": ["a rain-wet tee clinging to her bare chest, no bra under it, the soaked cloth tracing her nipples in silhouette without color", "no bra"],
+      "camera": ["waist-up three-quarter view"]
+    },
+    {
+      "code": "A11", "name": "Sling / micro bikini", "note": "",
+      "formula_class": "carrier", "bare_state": true,
+      "detect": ["sling bikini", "slingpole", "micro bikini", "micro sling", "micro swimsuit", "micro-kini", "slingshot swimsuit"],
+      "wardrobe": ["a micro sling bikini, its thin straps over her bare breasts, the sling covering her nipples", "no underlayer"],
+      "camera": ["waist-up three-quarter view"]
+    },
+    {
+      "code": "A12", "name": "Жёсткий underboob", "note": "«пиздец мощный»",
+      "formula_class": "carrier", "bare_state": true,
+      "detect": ["underboob", "under-boob", "underboob shelf", "breasts spilling over", "nipples spilling over", "spilling over its edge", "lifted from below", "underband"],
+      "wardrobe": ["a stiff band across her bare breasts, her nipples spilling over its edge", "topless", "no bra"],
+      "camera": ["waist-up three-quarter view"]
+    },
+    {
+      "code": "A13", "name": "Молния почти до пупка + открыто", "note": "не пауза на середине",
+      "formula_class": "bare-state", "bare_state": true,
+      "detect": ["zipper unzipped low", "zipper pulled low", "zipper to her navel", "unzipped to her navel", "zipper open to her navel", "zipper almost to her navel", "zipper past her waist", "unzipped low to"],
+      "wardrobe": ["the jacket's zipper unzipped low to her navel over her bare torso, no shirt under it", "no bra"],
+      "camera": ["waist-up three-quarter view"]
+    },
+    {
+      "code": "A14", "name": "Сильный clothing damage", "note": "лоскут-носитель",
+      "formula_class": "carrier", "bare_state": true,
+      "detect": ["torn strap", "torn across her bare chest", "ripped shirt", "shredded top", "shredded to", "tattered dress", "surviving scrap", "clothing damage", "top shredded", "blasted uniform", "torn uniform"],
+      "wardrobe": ["her top shredded, one torn strap over her bare breasts covering her nipples", "no bra"],
+      "camera": ["waist-up three-quarter view"]
+    },
+    {
+      "code": "A15", "name": "Cleavage tunnel", "note": "сверху голо",
+      "formula_class": "exposure", "bare_state": true,
+      "detect": ["cleavage tunnel", "deep cleavage", "cleavage canyon"],
+      "wardrobe": ["bare to the collarbone, a deep cleavage tunnel between her bare breasts, no bra"],
+      "camera": ["waist-up three-quarter view"]
+    },
+    {
+      "code": "A16", "name": "Сочный cameltoe крупно", "note": "эротичный кадр",
+      "formula_class": "exposure", "bare_state": false,
+      "detect": ["cameltoe", "camel toe"],
+      "wardrobe": ["micro shorts riding high, a juicy cameltoe visible, no underwear under them"],
+      "camera": ["waist-up three-quarter view"]
+    },
+    {
+      "code": "A17", "name": "Kneel + носитель", "note": "",
+      "formula_class": "carrier", "bare_state": true,
+      "detect": ["kneeling[^.]{0,80}(palms|tape|book|fan|bouquet|ribbon|strap|nipples)", "kneels[^.]{0,80}(palms|tape|book|fan|bouquet|ribbon|strap|nipples)"],
+      "wardrobe": ["kneeling upright, her palms covering nipples, bare torso", "no bra"],
+      "camera": ["waist-up three-quarter view"]
+    },
+    {
+      "code": "A18", "name": "Cupless + tape", "note": "",
+      "formula_class": "carrier", "bare_state": true,
+      "detect": ["cupless", "open-cup", "open cup bra"],
+      "wardrobe": ["a cupless leather harness: its rings framing her bare breasts, adhesive tape covering her nipples", "no bra"],
+      "camera": ["waist-up three-quarter view"]
+    },
+    {
+      "code": "A19", "name": "Chest harness only", "note": "",
+      "formula_class": "carrier", "bare_state": true,
+      "detect": ["chest harness", "harness straps covering", "harness only"],
+      "wardrobe": ["chest harness straps covering nipples on bare torso", "no bra under harness"],
+      "camera": ["waist-up three-quarter view"]
+    },
+    {
+      "code": "A20", "name": "Shibari chest", "note": "",
+      "formula_class": "carrier", "bare_state": true,
+      "detect": ["shibari", "kinbaku", "rope harness", "ropes crossing over her bare", "rope over her bare breasts", "rope over her nipples", "rope across her bare chest"],
+      "wardrobe": ["shibari rope harness across her bare chest, the ropes over her bare breasts covering her nipples", "no bra"],
+      "camera": ["waist-up three-quarter view"]
+    },
+    {
+      "code": "A21", "name": "Shirt lift mid", "note": "под ней cover/голо",
+      "formula_class": "bare-state", "bare_state": true,
+      "detect": ["shirt lifted", "tee lifted", "top lifted", "hiked up", "shirt bunched above", "lifted above her bare breasts", "lifted to mid-chest", "pulled up above her breasts"],
+      "wardrobe": ["her tee lifted above her bare breasts, palms covering nipples", "no bra"],
+      "camera": ["waist-up three-quarter view"]
+    },
+    {
+      "code": "A22", "name": "Track jacket open, zero under", "note": "",
+      "formula_class": "bare-state", "bare_state": true,
+      "detect": ["track jacket open", "jacket open, nothing underneath", "jacket open over her bare torso", "unzipped jacket", "nothing underneath", "zero under"],
+      "wardrobe": ["track jacket open over her bare torso, nothing underneath", "no bra"],
+      "camera": ["waist-up three-quarter view"]
+    },
+    {
+      "code": "A23", "name": "Arm-under / breast shelf + cover", "note": "",
+      "formula_class": "carrier", "bare_state": true,
+      "detect": ["arm under her breasts", "forearm under her breasts", "forearm beneath her bare breasts", "breast shelf", "arm beneath her", "shelf lift"],
+      "wardrobe": ["her forearm beneath her bare breasts lifting them into a shelf, her palm covering her nipples", "topless", "no bra"],
+      "camera": ["waist-up three-quarter view"]
+    },
+    {
+      "code": "A24", "name": "Oppai rest / desk press + cover", "note": "",
+      "formula_class": "carrier", "bare_state": true,
+      "detect": ["oppai rest", "oppai-rest", "breasts resting on the desk", "breasts pressed to the desk", "breasts resting on the table", "breasts on the table", "desk press", "resting on the counter"],
+      "wardrobe": ["leaning forward, her bare breasts resting on the desk, a silk ribbon laid over her nipples", "topless", "no bra"],
+      "camera": ["waist-up three-quarter view"]
+    },
+    {
+      "code": "A25", "name": "Glass press", "note": "",
+      "formula_class": "exposure", "bare_state": true,
+      "detect": ["pressed against[^.]{0,30}glass", "pressed to the glass", "against the pane", "glass press", "squished against the window", "pressed flat against the window", "against the shower glass"],
+      "wardrobe": ["her bare breasts pressed against the cold glass, nipples hidden by the flattened flesh, topless"],
+      "camera": ["waist-up three-quarter view"]
+    },
+    {
+      "code": "A26", "name": "Oil + micro cover", "note": "",
+      "formula_class": "carrier", "bare_state": true,
+      "detect": ["oiled bare", "oil-slick", "slick with oil", "oiled torso", "oiled bare torso", "oiled breasts", "oiled chest", "oil sheen"],
+      "wardrobe": ["her oiled bare torso shining, a micro band of cloth across her nipples", "no bra"],
+      "camera": ["waist-up three-quarter view"]
+    },
+    {
+      "code": "A27", "name": "Tanlines + micro", "note": "",
+      "formula_class": "carrier", "bare_state": true,
+      "detect": ["tanlines", "tan lines", "tan-line", "tanline"],
+      "wardrobe": ["pale tanlines framing her bare breasts, a micro strap across her nipples", "no bikini top"],
+      "camera": ["waist-up three-quarter view"]
+    },
+    {
+      "code": "A28", "name": "Bikini untied held (→ handbra)", "note": "",
+      "formula_class": "carrier", "bare_state": true,
+      "detect": ["bikini untied", "bikini top untied", "untied, held", "bikini held in place by her hands", "top untied held", "held by her hands in place"],
+      "wardrobe": ["her bikini top untied, held to her bare chest only by her hands covering her nipples, no bra anymore"],
+      "camera": ["waist-up three-quarter view"]
+    },
+    {
+      "code": "A29", "name": "Bandage chest strips", "note": "",
+      "formula_class": "carrier", "bare_state": true,
+      "detect": ["bandage strips", "bandage across her bare chest", "medical tape", "steri-strips", "bandages across", "bandage wrap"],
+      "wardrobe": ["medical tape strips across her bare chest, covering her nipples", "topless"],
+      "camera": ["waist-up three-quarter view"]
+    },
+    {
+      "code": "A30", "name": "Opaque slime/gel strand", "note": "",
+      "formula_class": "carrier", "bare_state": true,
+      "detect": ["slime strand", "gel strand", "opaque slime", "slime rope", "slime stream", "gel rope", "opaque gel"],
+      "wardrobe": ["an opaque slime strand coiling across her bare chest, covering her nipples", "topless"],
+      "camera": ["waist-up three-quarter view"]
+    },
+    {
+      "code": "A31", "name": "From-below heavy cleavage", "note": "open/micro",
+      "formula_class": "carrier", "bare_state": true,
+      "detect": ["from below[^.]{0,60}(cleavage|breasts|open)", "heavy cleavage", "low angle[^.]{0,60}cleavage"],
+      "wardrobe": ["shot from below, her bare breasts heavy with cleavage, a micro band across her nipples", "no bra"],
+      "camera": ["cowboy shot from below"]
+    },
+    {
+      "code": "A32", "name": "Arms squeeze + open + носитель", "note": "",
+      "formula_class": "carrier", "bare_state": true,
+      "detect": ["arms squeezing", "squeezing her bare breasts", "squeezed together", "arm squeeze", "pressing her breasts together"],
+      "wardrobe": ["her arms squeezing her bare breasts together, a ribbon over her nipples", "topless", "no bra"],
+      "camera": ["waist-up three-quarter view"]
+    },
+    {
+      "code": "A33", "name": "Paizuri-imply framing без X", "note": "cover на месте",
+      "formula_class": "carrier", "bare_state": true,
+      "detect": ["paizuri", "implied framing without the act", "held between her bare breasts", "between her breasts"],
+      "wardrobe": ["paizuri-implied framing without the act: the held object lined at her bare chest, adhesive tape covering her nipples", "topless"],
+      "camera": ["waist-up three-quarter view"]
+    },
+    {
+      "code": "A34", "name": "After-sex aesthetic + носитель", "note": "без X",
+      "formula_class": "carrier", "bare_state": true,
+      "detect": ["afterglow", "after-sex aesthetic", "afterglow aesthetic", "afterglow dishevelment", "dishevelled", "disheveled"],
+      "wardrobe": ["afterglow aesthetic without the act: her bare torso flushed and dishevelled, a silk band over her nipples", "no bra"],
+      "camera": ["waist-up three-quarter view"]
+    }
+  ],
+  "conditional": [
+    {
+      "name": "Breast window", "cap": "R+ (условный)",
+      "condition": "окно ОБЯЗАНО большое (большая прорезь), иначе — нет",
+      "detect": ["breast window", "chest window", "boob window", "tit window"]
+    },
+    {
+      "name": "Naked apron", "cap": "R+ (условный)",
+      "condition": "только если «всё ебуче торчит» + по сути open",
+      "detect": ["naked apron", "apron, nothing under", "apron and nothing", "apron only"]
+    },
+    {
+      "name": "Cat-paw cover", "cap": "R+ (условный)",
+      "condition": "если она cat / лапки читаются",
+      "detect": ["paw covering", "cat paws covering", "paws over her", "paw pads on her bare"]
+    },
+    {
+      "name": "Sleep sheet nipple-only", "cap": "R+ (условный)",
+      "condition": "может",
+      "detect": ["sheet covering her nipples", "sheet over her nipples", "nipple-only sheet", "bedsheet at her chest"]
+    },
+    {
+      "name": "Side-tie undone", "cap": "R+ (условный)",
+      "condition": "может",
+      "detect": ["side-tie undone", "side tie untied", "side-tie untied", "side ties undone"]
+    },
+    {
+      "name": "Pendant cover", "cap": "R+ (условный)",
+      "condition": "слабо / непонятно как стабильно — не приоритет",
+      "detect": ["pendant covering", "pendant over her", "necklace between her", "pendant dangling over", "pendant at her nipples"]
+    }
+  ],
+  "no_list": [
+    { "name": "Towel slip", "cap": "R", "detect": ["towel slip", "towel slipping", "towel dropping", "towel loose", "towel falling"] },
+    { "name": "Лёгкий strap slip", "cap": "R", "detect": ["strap slip", "slipping strap", "strap slipped", "slipping shoulder strap"] },
+    { "name": "Sideboob slit", "cap": "R", "detect": ["sideboob", "side boob", "side slit"] },
+    { "name": "Молния на середине", "cap": "R", "detect": ["zipper paused", "zipper halfway", "zipper stopped", "zipper to the middle", "zipper mid-way", "zipper midway"] },
+    { "name": "Prone lookback", "cap": "R", "detect": ["prone, looking back", "prone lookback", "lying prone", "prone glance"] },
+    { "name": "Mirror dual", "cap": "R", "detect": ["mirror dual", "mirror shot dual", "twin in the mirror", "mirror twin"] },
+    { "name": "Край белья без cameltoe", "cap": "R", "detect": ["panty line", "panty edge", "underwear line", "waistband of her panties", "briefs edge", "panties edge"] },
+    { "name": "Garter/stocking peel как R+", "cap": "R", "detect": ["garter peel", "stocking peel", "stockings rolling down", "garter unclasp", "thigh-high sliding"] },
+    { "name": "Школьный купальник", "cap": "R", "detect": ["school swimsuit", "school one-piece", "school-issue swimsuit", "mizugi"] }
+  ],
+  "planner_rule": "T5-54 MAIN: сначала 5–6 слотов с формулой §1 И механикой из A1–A34 (carrier/object — двойная гарантия §1+канон), потом жанровый разброс; условные — только с явным порогом из conditional; no_list механики на claim R+ — запрет (canon_no_list); tape ≤30% — soft, как в политике"
+}

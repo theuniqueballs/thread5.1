@@ -1,6 +1,6 @@
 {
-  "version": "2026-12-17",
-  "born": "2026-12-17, директива ILON §2 (Oracle — полноценная интеграция)",
+  "version": "2026-12-18",
+  "born": "2026-12-18, директива ILON §2 + постмортем T5-53 §7.3 (гварды object-carrier)",
   "source": "research/rplus-erotic-oracle/ (главы, не README)",
   "provenance": "источник — полный пакет Oracle: completion/06-combinations-FULL-SPECS.md (+PART2), поле Provenance каждого рецепта сохранено дословно; реестр ОТДЕЛЁН от техник R+ Lab (решение автора 2026-12-17: «combos.json — отдельный реестр рецептов, не смешивать с техниками»)",
   "count": 50,
@@ -166,12 +166,13 @@
       "idea_context": "pressed to chest",
       "techniques_carriers": "A6 book press",
       "erotic_intent": "quiet rule-break gaze",
-      "readability": "book at chest height covering",
+      "readability": "compact book at chest height, the boards covering her nipples, bare skin visible around the boards",
       "conflicts": "book at belly",
       "typical_failure": "holding book beside body",
-      "fix": "pressed to bare chest covering nipples",
-      "variants": "hardcover large",
-      "provenance": "Cole completion"
+      "fix": "compact hardcover pressed to bare chest, boards covering her nipples, bare skin visible around",
+      "variants": "compact hardcover",
+      "provenance": "Cole completion",
+      "postmortem_2026_12_18": "T5-53 P05 — «heavy return volume» съел кадр без bare-edge; рецепт обязан быть compact + bare skin visible around + camera waist-up (§3)"
     },
     {
       "id": "C13",
@@ -180,12 +181,13 @@
       "idea_context": "summer fan cover",
       "techniques_carriers": "A6 fan",
       "erotic_intent": "tease doorway",
-      "readability": "fan on nipples",
+      "readability": "compact fan spread at chest height, the leaf covering her nipples, bare skin visible around the open fan",
       "conflicts": "fan aside body",
       "typical_failure": "open pose no cover",
-      "fix": "fan pressed to bare breasts",
-      "variants": "yukata open",
-      "provenance": "Cole completion"
+      "fix": "compact fan pressed to bare breasts, the leaf covering her nipples, bare skin visible around",
+      "variants": "compact folding fan",
+      "provenance": "Cole completion",
+      "postmortem_2026_12_18": "T5-53 P07 — strict profile = carrier_out_of_frame; камера обязана держать грудь (§3/§6)"
     },
     {
       "id": "C14",
@@ -334,12 +336,13 @@
       "idea_context": "chest height flowers",
       "techniques_carriers": "A6 bouquet",
       "erotic_intent": "romance threshold",
-      "readability": "bouquet at chest covering",
+      "readability": "compact bouquet held at chest height, the blooms covering her nipples, bare skin visible around the blooms",
       "conflicts": "flowers low",
       "typical_failure": "beside hip",
-      "fix": "at chest height on bare",
-      "variants": "doorway",
-      "provenance": "Cole completion"
+      "fix": "compact bouquet at chest height on bare skin, blooms covering her nipples",
+      "variants": "compact posy",
+      "provenance": "Cole completion",
+      "postmortem_2026_12_18": "T5-53 P08 — гварды §3: compact + bare skin visible around + camera waist-up"
     },
     {
       "id": "C25",
@@ -558,12 +561,13 @@
       "idea_context": "large print at chest",
       "techniques_carriers": "polaroid/photo as cover",
       "erotic_intent": "bedroom play",
-      "readability": "large enough print",
+      "readability": "compact polaroid print held at chest height, the print covering her nipples, bare skin visible around the print",
       "conflicts": "tiny card",
       "typical_failure": "card too small",
-      "fix": "large print covering nipples",
-      "variants": "stack of prints",
-      "provenance": "Cole completion"
+      "fix": "compact print covering her nipples, bare skin visible around",
+      "variants": "compact single print",
+      "provenance": "Cole completion",
+      "postmortem_2026_12_18": "T5-53 P10 — «large polaroid» = object_oversized; компактный принт + bare-edge (§3)"
     },
     {
       "id": "C41",

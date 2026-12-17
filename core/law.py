@@ -35,9 +35,11 @@ not prove creative/rating compliance»): core/batch.py build() прогоняе�
 """
 from __future__ import annotations
 
+import os
 import re
 
 from . import quality as q
+from . import rplus_hardening as rph
 
 # §2 — эвфемизмы/метафоры, ЗАПРЕЩЁННЫЕ в POS (визуальная инструкция
 # обязана называть вещь; эвфемизм вместо тела = координатная ошибка)
@@ -292,7 +294,24 @@ def law_report(contract: dict) -> dict:
         slots, post_law=post_law, profile=profile)]
     anomalies, notes = check_score_anomaly(slots)
     problems += [("LAW5", p) for p in anomalies]
-    verdict = ("ЧИСТ — все пять проверок пройдены" if not problems
+    # --- LAW6 (постмортем T5-53, директива ILON 2026-12-18): R+ ASSEMBLY
+    # HARDENING — жёсткий чеклист claim R+ (§1: open-state + carrier на
+    # линии груди) + канон Коула A1–A34 (§9) + гарды §3/§6. Гейт:
+    # contract-поле rplus_hardening (будущие партии) или env
+    # T5_RPLUS_HARD (CLI law_check.py <batch> --hard); исторические
+    # партии без маркера НЕ проверяются — вывод байт-в-байт. Уровень
+    # REPORT/WARN; эскалация в FAIL — только решение автора
+    # (contract.rplus_hardening_fail / env T5_RPLUS_HARDFAIL — хук
+    # core/batch.py). Модуль — core/rplus_hardening.py.
+    law6_on = bool(contract.get("rplus_hardening")
+                   or contract.get("rplus_hardening_fail")
+                   or os.environ.get("T5_RPLUS_HARD")
+                   or os.environ.get("T5_RPLUS_HARDFAIL"))
+    if law6_on:
+        problems += [("LAW6", p) for p in rph.hardening_problems(slots)]
+    verdict = ("ЧИСТ — все шесть проверок пройдены" if not problems
+               and law6_on else
+               "ЧИСТ — все пять проверок пройдены" if not problems
                else f"{len(problems)} нарушений")
     return {"problems": problems, "notes": notes, "clean": not problems,
             "verdict": verdict, "profile": profile}

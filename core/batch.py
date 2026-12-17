@@ -28,6 +28,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 from datetime import date
 from pathlib import Path
 
@@ -142,6 +143,18 @@ def build(batch_id: str) -> dict:
     # артефакты байт-в-байт; до-LAW flood под гейтом — решение автора (а).
     if post_law:
         gates["law"] = law.law_report(contract)
+
+    # --- LAW6-эскалация (постмортем T5-53, директива ILON 2026-12-18):
+    # hardening-находки едут в gate-report как REPORT/WARN по умолчанию;
+    # перевод в FAIL — только явное решение автора (contract-поле
+    # rplus_hardening_fail или env T5_RPLUS_HARDFAIL). Без решения
+    # # автора конвейерные ярусы не меняются.
+    if (contract.get("rplus_hardening_fail")
+            or os.environ.get("T5_RPLUS_HARDFAIL")):
+        hard = [p for tag, p in
+                (gates.get("law") or {}).get("problems", [])
+                if tag == "LAW6"]
+        gates["fail"] += [f"rplus_hardening: {p}" for p in hard]
 
     # --- ORACLE ADVISORY (директива THREAD5.1 «INTEGRATE R+ EROTIC
     # ORACLE INTO EXISTING V2», 2026-12-17, crosswalk 09): мягкий ориентир

@@ -1,6 +1,6 @@
 {
-  "version": "2026-12-17",
-  "born": "2026-12-17, директива ILON §2 (Oracle — полноценная интеграция)",
+  "version": "2026-12-18",
+  "born": "2026-12-18, директива ILON §2 + постмортем T5-53 §7.3 (гварды object-carrier)",
   "source": "research/rplus-erotic-oracle/ (главы, не README)",
   "provenance": "08-prompt-example-library.md — S01–S60 полный список закоммичен (consistency pass 2026-12-17)",
   "count": 60,

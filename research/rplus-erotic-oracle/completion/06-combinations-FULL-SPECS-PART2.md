@@ -175,12 +175,13 @@ Continuation of `06-combinations-FULL-SPECS.md`.
 - **Idea / context:** large print at chest
 - **Techniques / carriers:** polaroid/photo as cover
 - **Erotic intent:** bedroom play
-- **Readability:** large enough print
+- **Readability:** compact polaroid print held at chest height, the print covering her nipples, bare skin visible around the print
 - **Conflicts:** tiny card
 - **Typical failure:** card too small
-- **Fix:** large print covering nipples
-- **Variants:** stack of prints
+- **Fix:** compact print covering her nipples, bare skin visible around
+- **Variants:** compact single print
 - **Provenance:** Cole completion
+- **Postmortem 2026-12-18:** T5-53 P10 — «large polaroid» = object_oversized; компактный принт + bare-edge (§3)
 
 ### C41 — Corset Outer Open
 - **Tier target:** R
