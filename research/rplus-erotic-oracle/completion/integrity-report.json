@@ -1,0 +1,10 @@
+{
+  "checks": [
+    {"name": "seeds_60", "ok": true, "detail": 60},
+    {"name": "combos_ge_45", "ok": true, "detail": 50},
+    {"name": "frags_ge_100", "ok": true, "detail": 240},
+    {"name": "fetish_ge_40", "ok": true, "detail": 58},
+    {"name": "combo_ids_unique", "ok": true, "detail": 50}
+  ],
+  "pass": true
+}
