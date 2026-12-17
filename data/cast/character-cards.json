@@ -18,7 +18,7 @@
       "BOT": 11
     },
     "with_species": 60,
-    "with_full_locks": 16,
+    "with_full_locks": 17,
     "with_relations": 0
   },
   "characters": [
@@ -213,12 +213,12 @@
         "emotional_register": null
       },
       "locks": {
-        "full": false,
-        "identity_units": 0,
-        "body_units": 0,
-        "neg_guards": 0,
-        "critical_lock": null,
-        "source": null
+        "full": true,
+        "identity_units": 5,
+        "body_units": 2,
+        "neg_guards": 9,
+        "critical_lock": "лисьи уши ВСЕГДА висят вдоль головы (никогда не стоят торчком); золотые кольца-серьги на ушах — канонический знак (в POS всегда); серебристо-белые многослойные волосы, рваная чёлка на один глаз; янтарные зрачки-щёлки; тёмная бронзовая кожа; FAM-A полный мягкий бюст; человеческие уши запрещены",
+        "source": "data/appearance-locks.json"
       },
       "relations": [],
       "memory": {
