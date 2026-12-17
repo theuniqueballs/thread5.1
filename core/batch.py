@@ -150,6 +150,13 @@ def build(batch_id: str) -> dict:
     # партии ключа не получают — артефакты байт-в-байт.
     if batch_id not in FROZEN:
         gates["oracle"] = pol.main_rplus_advisory(contract)
+        # Oracle usage (директива ILON §2, 2026-12-17): реестры Oracle в
+        # реальном планировании — отчёт появляется ТОЛЬКО когда концепты
+        # партии несут oracle-ссылки (fet/combos/fragments/seeds);
+        # исторические партии ключа не получают — артефакты не меняются
+        usage = pol.oracle_usage_report(contract)
+        if usage["total_refs"]:
+            gates["oracle"]["usage"] = usage
 
     # --- ПОЛИТИКА (post-flight T5-42, вечерний приказ 2026-12-06):
     # незамороженная партия не может обойти гейты политики — проверка
@@ -499,6 +506,21 @@ def render_gate_report(con: dict, gates: dict) -> str:
             f"{oracle_rep['verdict']}; перевод в FAIL/WARN — решение автора)",
         ]
         lines += [f"- note: {n}" for n in oracle_rep["notes"]]
+        usage = oracle_rep.get("usage")
+        if usage:
+            # Oracle usage (директива ILON §2): реестры Oracle в реальном
+            # планировании партии — какие FET-направления/рецепты/фрагменты/
+            # сидов задействованы слотами. REPORT: ссылки — авторские,
+            # тиров реестром не выдаётся (никаких автоматических решений)
+            lines += [
+                f"- реестры Oracle в планировании: слотов со ссылками "
+                f"{usage['slots_with_oracle']} · всего ссылок "
+                f"{usage['total_refs']} — FET {len(usage['used']['fet'])} · "
+                f"рецептов {len(usage['used']['combos'])} · фрагментов "
+                f"{len(usage['used']['fragments'])} · сидов "
+                f"{len(usage['used']['seeds'])}",
+                f"- задействовано: {', '.join(usage['used']['fet'] + usage['used']['combos']) or '—'}",
+            ]
     dr = gates["report"]
     lines += [
         "", "## REPORT (метрики, не гейтят)",

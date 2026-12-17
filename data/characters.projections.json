@@ -382,7 +382,7 @@
         "no_pos_words": [],
         "adult_markers": [],
         "critical_lock": "фарфоровая КУКЛА, не обычная девушка (приказ 2026-12-09): шарнирные суставы и швы — всегда, румянец нарисован двумя неподвижными кругами; бисквит — никогда зеленоватый; глянец живой кожи и subsurface glow — в NEG",
-        "identity_note": "инструкция канона «no subsurface glow» уехала в neg_guards по её же смыслу (анти-щит), POS несёт позитивную форму «matte finish»"
+        "identity_note": "инструкция канона «no subsurface glow» уехала в neg_guards по её же смыслу (анти-щит), POS несёт позитивную форму «matte finish» POST-MORTEM T5-50 (2026-12-15, PART 3): «no seams»/«no ball joints» убраны из neg_guards — они глушили СОБСТВЕННЫЕ канонические signature_marks (ball joints/seams — «всегда» по critical_lock); источник противоречия — anti_shield V1-канона (oc-canon.json, READ ONLY) скопирован дословно; противоречие поймано рендером P03 T5-50."
       }
     },
     "lyn": {

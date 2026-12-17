@@ -777,6 +777,13 @@ def main_rplus_advisory(contract: dict) -> dict:
     (confirmed standalone без тейпа: mesh-knots/harness-straps/latex).
     Никаких понижений тиров и правок партий — отчёт для композитора
     следующих партий. MAIN-жанры без заявки R+ — безразличны к отчёту.
+
+    ILON §2 (2026-12-17): расширен решением автора «доля tape до 30%
+    среди R+ MAIN — мягкая рекомендация, не запрет» — tape_share теперь
+    вычисляется явно (доля + вердикт TAPE_WITHIN/TAPE_OVER_SOFT) и
+    семьями носителей R+ MAIN (carrier_family концептов). Всё — REPORT:
+    перевод в FAIL/WARN — решение автора, автоматических рейтинговых
+    решений нет.
     """
     pol = load().get("main_rplus_volume") or {}
     lo, hi = (pol.get("soft_target") or [5, 6])[0], (pol.get("soft_target") or [5, 6])[1]
@@ -814,22 +821,98 @@ def main_rplus_advisory(contract: dict) -> dict:
         notes.append(
             f"R+ MAIN: {n} из {len(main_slots)} — в мягком ориентире "
             f"{lo}–{hi} (не гейт; выше ориентира — не проблема)")
+
+    # --- tape share (решение автора: ≤30% мягкая рекомендация) ---
+    tape_share_pct = round(100.0 * tape_n / n, 1) if n else 0.0
+    tape_share_verdict = "NO_TAPE" if tape_n == 0 else (
+        "TAPE_WITHIN_SOFT" if tape_share_pct <= 30.0 else "TAPE_OVER_SOFT")
     if n and tape_n:
-        notes.append(
-            f"tape-93 несут {tape_n} из {n} R+ MAIN ({', '.join(tape_ids)})"
-            + (" — все R+ MAIN на одном носителе: опереться на confirmed "
-               "standalone без тейпа (mesh-knots · harness-straps · "
-               "latex-second-skin)" if tape_n == n else
-               " — носители разнесены")
-            + "; квота «≤30% tape» — мягкая цель ПОСЛЕ возврата объёма, "
-              "не закон")
+        share_note = (f"tape-93 несут {tape_n} из {n} R+ MAIN — доля "
+                      f"{tape_share_pct}% от мягкой рекомендации ≤30%")
+        if tape_n == n:
+            share_note += (" — все R+ MAIN на одном носителе: опереться на "
+                           "confirmed standalone без тейпа (mesh-knots · "
+                           "harness-straps · latex-second-skin)")
+        else:
+            share_note += " — носители разнесены"
+        notes.append(share_note)
+    elif n:
+        notes.append("tape-93 среди R+ MAIN не заявлено — квота «≤30%» "
+                     "выполнена с запасом")
+
+    # --- семьи носителей R+ MAIN (разнообразие, REPORT) ---
+    fam_counts: dict[str, int] = {}
+    concept_by_slot = {c["id"]: c for c in contract.get("concepts") or []}
+    for s in rplus:
+        c = concept_by_slot.get(s.get("id")) or {}
+        fam = (c.get("carrier_family") or "—").strip() or "—"
+        fam_counts[fam] = fam_counts.get(fam, 0) + 1
+    carrier_families_note = (
+        "семьи носителей R+ MAIN: " + ", ".join(
+            f"{fam}×{cnt}" for fam, cnt in sorted(
+                fam_counts.items(), key=lambda x: -x[1])) if fam_counts else
+        "семьи носителей R+ MAIN: концептов без полей — разнообразие не "
+        "оценивается")
+    notes.append(carrier_families_note + "; квота «≤30% tape» — мягкая цель "
+                 "ПОСЛЕ возврата объёма, не закон")
     return {
         "verdict": verdict,
         "rplus_main": n,
         "main_total": len(main_slots),
         "tape_carriers": tape_n,
+        "tape_share_pct": tape_share_pct,
+        "tape_share_verdict": tape_share_verdict,
         "soft_target": [lo, hi],
+        "carrier_family_counts": fam_counts,
         "notes": notes,
+    }
+
+
+# ------------------------------------------------- Oracle usage (ILON §2)
+
+def oracle_usage_report(contract: dict) -> dict:
+    """Использование реестров Oracle партией — REPORT, не гейт.
+
+    Директива ILON §2: «Сделай Oracle доступным в реальном планировании
+    партии, а не только в документации». Контракт несёт необязательные
+    ссылки слотов на реестры (concepts[].oracle: {fet, combo, fragments,
+    seeds}). Отчёт агрегирует: какие FET-направления/рецепты C01–C50/
+    фрагменты/сидов задействованы, какие из них заявлены в R+ MAIN/EXP.
+    Присутствие ссылок — авторское решение планировщика; их отсутствие
+    — не дефект (реестры advisory). Оценки тиров реестром НЕ выдаются
+    (никаких автоматических рейтинговых решений)."""
+    used = {"fet": [], "combos": [], "fragments": [], "seeds": []}
+    per_slot: dict[str, dict] = {}
+    for c in contract.get("concepts") or []:
+        o = c.get("oracle") or {}
+        if not o:
+            continue
+        per_slot[c["id"]] = {
+            "fet": o.get("fet") or [],
+            "combo": o.get("combo") or [],
+            "fragments": o.get("fragments") or [],
+            "seeds": o.get("seeds") or [],
+        }
+        for f in o.get("fet") or []:
+            if f not in used["fet"]:
+                used["fet"].append(f)
+        for k in o.get("combo") or []:
+            if k not in used["combos"]:
+                used["combos"].append(k)
+        for fr in o.get("fragments") or []:
+            if fr not in used["fragments"]:
+                used["fragments"].append(fr)
+        for sd in o.get("seeds") or []:
+            if sd not in used["seeds"]:
+                used["seeds"].append(sd)
+    total = sum(len(v) for v in used.values())
+    return {
+        "slots_with_oracle": len(per_slot),
+        "used": used,
+        "per_slot": per_slot,
+        "total_refs": total,
+        "note": "Oracle-реестры в планировании: ссылки — авторские; "
+                "advisory-данные; оценка тиров реестром не выдаётся",
     }
 
 
