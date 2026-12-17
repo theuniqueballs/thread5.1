@@ -224,7 +224,42 @@
         "status": "active",
         "one_line": "curved ram-like horns"
       },
-      "essential_locks": null
+      "essential_locks": {
+        "pos_units": {
+          "identity": [
+            "very long straight obsidian-black hair with a faint purple sheen, side-swept bangs",
+            "pale icy grey almond eyes, half-lidded",
+            "fair cream skin with light freckles",
+            "curved ram-like horns",
+            "thin serpentine tail",
+            "small beauty mark on the right cheek"
+          ],
+          "body": [
+            "slender womanly body, soft settled breasts"
+          ]
+        },
+        "neg_guards": [
+          "straight antler horns",
+          "antlers",
+          "legged tail",
+          "fluffy tail",
+          "wide-eyed expression",
+          "dark eyes",
+          "black eyes",
+          "bright festive clothing",
+          "colorful cheerful outfit",
+          "tanned skin",
+          "dark skin",
+          "curly hair",
+          "afro hair",
+          "beauty mark on the left cheek",
+          "left cheek mole"
+        ],
+        "no_pos_words": [],
+        "adult_markers": [],
+        "critical_lock": "чёрное траурное платье — канонический дефолт гардероба (мастер-список автора 2026-09-03: носится, пока промпт явно не потребует другое); рога — ИЗОГНУТЫЕ бараньи (curved ram-like), НЕ прямые оленьи рога; хвост — тонкий змеиный (thin serpentine), НЕ лапчатый; знак красоты — правая щека (right cheek); полуприкрытые миндалевидные глаза — половина образа",
+        "identity_note": "анатомия (рога/хвост) — signature marks канона, идут в POS identity/body как анатомия персонажа; траурное платье — дефолт гардероба, смена одежды — осознанный юнит промпта"
+      }
     },
     "nix": {
       "render_tags": [
@@ -327,7 +362,46 @@
         "status": "active",
         "one_line": "thin white veil covering the whole face except the mouth (canonical; rewritten 2026-09-23 — 'всё кроме рта')"
       },
-      "essential_locks": null
+      "essential_locks": {
+        "pos_units": {
+          "identity": [
+            "very long ivory-white hair, not platinum, not silver, ivory",
+            "thin white veil covering the whole face except the mouth",
+            "snow-pale skin",
+            "simple white cotton monastic garments"
+          ],
+          "body": [
+            "slender body, modest neat breasts, compact chest",
+            "crown of thorns over the veil"
+          ]
+        },
+        "neg_guards": [
+          "platinum hair",
+          "silver hair",
+          "white hair sheen",
+          "visible bare eyes",
+          "eyes visible through veil",
+          "parted veil",
+          "lifted veil",
+          "transparent veil",
+          "sheer veil",
+          "open face",
+          "exposed face",
+          "visible nose",
+          "visible cheeks",
+          "colorful garments",
+          "bright clothes",
+          "white sclera",
+          "round pupils",
+          "brown eyes",
+          "blue eyes",
+          "green eyes"
+        ],
+        "no_pos_words": [],
+        "adult_markers": [],
+        "critical_lock": "ВЕЙЛ-ЗАКОН (VEIL-REWRITE 2026-09-23, авторский приказ): вуаль покрывает ВСЁ ЛИЦО КРОМЕ РТА — рот открыт (речь, дыхание, обеты хранительницы реликвий). ГЛАЗА в вейл-промптах НИКОГДА не описываются и НИКОГДА не видны сквозь weave; глаза появляются ТОЛЬКО по явному per-prompt приказу автора (black sclera, yellow irises, slit pupils — глаза святой, видевшей слишком много). ivory-white — НЕ platinum, НЕ silver. Корона из терний — optional per-prompt.",
+        "identity_note": "adult-маркер в каноне отсутствует — не добавлялся (закон: возраст не придумывается); глаза в POS только по приказу автора, иначе единица eyes НЕ описывается вовсе"
+      }
     },
     "mab": {
       "render_tags": [
@@ -681,7 +755,44 @@
         "status": "active",
         "one_line": "chipped tip on her spade-tail (скол на кончике хвоста-спати — метка; спати отрисовывается wine-red — акцент POS P31, рендер-подтверждено)"
       },
-      "essential_locks": null
+      "essential_locks": {
+        "pos_units": {
+          "identity": [
+            "long wavy pale ash-blonde hair, cream-blonde with soft ash underlayer",
+            "wine-red eyes with heart-shaped pupils",
+            "warm satin skin, candle-lit warm light skin",
+            "small curved satin-black horns",
+            "slim spade-tail with one chipped tip, the spade-tip wine-red"
+          ],
+          "body": [
+            "tall curvy build, heavy soft breasts",
+            "tiny bat-wing frags at the small of the back"
+          ]
+        },
+        "neg_guards": [
+          "horns gone",
+          "no horns",
+          "whole unchipped tail",
+          "large full wings",
+          "bat wings large",
+          "petite body",
+          "slender build",
+          "small chest",
+          "black hair",
+          "dark hair",
+          "silver hair",
+          "white hair",
+          "round pupils",
+          "blank ledger",
+          "closed ledger",
+          "warm human skin tone",
+          "pale skin"
+        ],
+        "no_pos_words": [],
+        "adult_markers": [],
+        "critical_lock": "хвост-спати со СКОЛОМ на кончике (метка) и отрисовывается wine-red; heart-shaped pupils — рендер-подтверждённый канон (не option); bat-wing frags — на пояснице (small of the back), НЕ на плечевой линии (закрепление рендером 2026-11-01); tail-slit MANDATORY у гардероба (раса R37: выход хвоста продуман, wrap-closures вместо back-zip); гроссбух — предмет-подпись, страница переворачивается сама",
+        "identity_note": "канон = рендер (закрепление 2026-11-01, прецедент Ana/Lucy); вайн-красные spade-tip хвоста — акцент POS P31, рендером подтверждён; взрослая (adult-гейт: тяжёлый мягкий бюст, вынос бёдер)"
+      }
     },
     "meine": {
       "render_tags": [

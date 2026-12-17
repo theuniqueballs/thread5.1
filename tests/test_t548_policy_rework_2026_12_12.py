@@ -238,7 +238,13 @@ class TestOcRotation(unittest.TestCase):
 
     def test_proposal_prefers_long_unused(self):
         p = pol.propose_oc_trio()
-        used = [c.get("last_used_batch") for c in p["proposal"]]
+        # 2026-12-17 (директива ILON §6, locks ash/hana/lua для T5-53):
+        # появился первый полностью-локовый OC БЕЗ V2-участия (ash) —
+        # «никогда не использовался» = старее любой партии (ключ сортировки
+        # 0); в отчёте такой кандидат несёт last_used_batch=None.
+        # Регрессионная семантика сохранена: ранжирование от давно не
+        # появлявшихся, граница — предыдущая партия на диске.
+        used = [c.get("last_used_batch") or 0 for c in p["proposal"]]
         self.assertEqual(used, sorted(used),
                          "ранжирование от давно не появлявшихся сбилось")
         # граница «давно не появлявшихся» — динамическая (2026-12-16,
@@ -246,7 +252,7 @@ class TestOcRotation(unittest.TestCase):
         # на диске (хардкод <49 ломался с каждой новой партией)
         h = pol.oc_participation_history()
         prev_num = pol._batch_sort_key(pol._previous_batch(h, "__new__") or "T5-00")[0]
-        self.assertTrue(all(u is not None and u < prev_num for u in used),
+        self.assertTrue(all(u < prev_num for u in used),
                         f"кандидаты новее границы: {used} >= {prev_num}")
 
     def test_explicit_choice_has_priority_and_allows_repeat(self):
