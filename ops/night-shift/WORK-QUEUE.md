@@ -2542,7 +2542,7 @@ research/) — разблокирует PARTIAL-пункты crosswalk; ренд
 
 Первый прогон ночи 3.0 (job 577425, 03:05 МСК). Аудит пост-интеграционной
 стабильности на HEAD 4b4aa26 (ff-only pull c768754..4b4aa26; working tree
-чист). Полный отчёт — ops/night-shift/audits/2026-12-17-post-integration-audit.md.
+чист). Полный отчёт — ops/night-shift/audits/2026-12-17-post-integration-audit.md (SHA отчётного коммита: be4c320).
 
 **Живой прогон:** unittest **679 OK + 1 skip** (skip — канон DONE 67,
 `test_live_rplus_and_counter` «прилавок не поднят»; база выросла 665→679
