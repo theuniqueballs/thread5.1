@@ -42,6 +42,10 @@ COMBO_KEYS = [
     "Tier target", "Idea / context", "Techniques / carriers",
     "Erotic intent", "Readability", "Conflicts", "Typical failure",
     "Fix", "Variants", "Provenance",
+    # Постмортем T5-53 (директива «R+ ASSEMBLY HARDENING» 2026-12-18, §3/
+    # §7.3): атрибуция object-carrier-гвардов C12/C13/C24/C40 — главы
+    # FULL-SPECS (+PART2) несут строки гвардов, реестр их наследует
+    "Postmortem 2026-12-18",
 ]
 
 
@@ -154,10 +158,15 @@ def main() -> int:
     )
 
     (OUT_DIR / "combos.json").write_text(json.dumps({
-        "version": "2026-12-17",
+        "version": "2026-12-18",
         "born": stamp,
         "source": src,
         "provenance": provenance,
+        "revised": (
+            "2026-12-18, директива ILON «T5-53 POSTMORTEM · R+ ASSEMBLY "
+            "HARDENING» §3/§7.3: object-carrier гварды C12/C13/C24/C40 "
+            "(compact · bare skin visible around · камера waist-up/3/4 · "
+            "запрет щита на весь торс); P05 — референс провала"),
         "count": 50,
         "combos": combos,
     }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")

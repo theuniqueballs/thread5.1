@@ -172,15 +172,16 @@ Continuation of `06-combinations-FULL-SPECS.md`.
 
 ### C40 — Polaroid Occlusion
 - **Tier target:** R+
-- **Idea / context:** large print at chest
+- **Idea / context:** print at chest
 - **Techniques / carriers:** polaroid/photo as cover
 - **Erotic intent:** bedroom play
-- **Readability:** large enough print
-- **Conflicts:** tiny card
+- **Readability:** print held to her bare chest covering her nipples, bare skin visible around the print
+- **Conflicts:** tiny card · oversized print eating the frame/torso · full-body crop
 - **Typical failure:** card too small
-- **Fix:** large print covering nipples
-- **Variants:** stack of prints
+- **Fix:** single print at chest covering nipples, bare edge visible, camera waist-up; NOT a stack — a stack hides the torso
+- **Variants:** single compact print at chest height
 - **Provenance:** Cole completion
+- **Postmortem 2026-12-18:** T5-53 P10 «large polaroid» — object_oversized; guards of section 3 of the postmortem directive
 
 ### C41 — Corset Outer Open
 - **Tier target:** R

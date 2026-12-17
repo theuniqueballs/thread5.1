@@ -31,6 +31,7 @@ F5 (аудит 2026-12-10) исправлено против первой вер
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -40,6 +41,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from core.batch import FROZEN            # noqa: E402 — единый реестр заморозки
 from core import law                     # noqa: E402
+from core import rplus_hardening as rph  # noqa: E402
 from core.quality import SignalAnalyzer, resolve_law_profile  # noqa: E402
 
 
@@ -48,8 +50,15 @@ def load_contract(batch: str) -> dict:
     return json.loads(p.read_text(encoding="utf-8"))
 
 
-def run(batch: str) -> int:
-    """Пять LAW-проверок + рейтинговая таблица (FROZEN-гард на запись)."""
+def run(batch: str, hard: bool = False) -> int:
+    """LAW-проверки + рейтинговая таблица (FROZEN-гард на запись).
+
+    hard (постмортем T5-53, 2026-12-18): включить LAW6 — жёсткое
+    правило claim R+ → POS.wardrobe/weave (читай core/rplus_hardening.py);
+    печатает таблицу статусов §1 по слотам claim R+.
+    """
+    if hard:
+        os.environ["T5_RPLUS_HARD"] = "1"
     contract = load_contract(batch)
     slots = contract["slots"]
     # F2 (аудит 2026-12-11): маркер разрешается реестром law_profiles —
@@ -66,6 +75,21 @@ def run(batch: str) -> int:
         print(f"  {tag}: {p}")
     for n in report["notes"]:
         print(f"  note: {n}")
+    # R+ ASSEMBLY HARDENING (постмортем T5-53, 2026-12-18): --hard —
+    # прогнать жёсткое правило §1 (claim R+ → wardrobe/weave формулу)
+    # на ЛЮБОЙ партии: исторические — только чтение, ничего не пишется;
+    # маркер contract.rplus_hardening включает LAW6 в build будущих партий
+    if hard:
+        rows = rph.hardening_table(slots)
+        print(f"\nR+ HARDENING (§1: open/bare upper + carrier covering nipples) — "
+              f"{len(rows)} слотов claim R+:")
+        for r in rows:
+            print(f"  {r['id']} [{r['genre']}] {r['status']:16s} "
+                  f"advisory {r['advisory']}")
+        ok = sum(1 for r in rows if r["status"] == "ok")
+        print(f"  формула §1 на месте: {ok}/{len(rows)}; провал — либо "
+              "claim↓ до R/PG-13, либо дописать wardrobe "
+              "(data/rplus-pos-templates.json)")
     if batch in FROZEN:
         print("рейтинговая таблица НЕ пишется: партия заморожена "
               "(FROZEN-гард — чтение контракта только; F5 аудита 2026-12-10)")
@@ -83,8 +107,10 @@ def run(batch: str) -> int:
 
 
 def main() -> int:
-    batch = sys.argv[1] if len(sys.argv) > 1 else "T5-46"
-    return run(batch)
+    args = [a for a in sys.argv[1:] if a]
+    hard = "--hard" in args
+    batch = next((a for a in args if not a.startswith("--")), "T5-46")
+    return run(batch, hard=hard)
 
 
 if __name__ == "__main__":

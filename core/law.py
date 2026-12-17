@@ -21,6 +21,15 @@
      совпадение score И features у ≥2 слотов разных классов → investigate
      (закон §4).
 
+6. rplusHardening (LAW6, постмортем T5-53 2026-12-18) — жёсткое правило
+   сборки claim R+ → POS.wardrobe/weave: open-state + carrier на линии
+   груди (core/rplus_hardening.py). Включается ТОЛЬКО маркером
+   contract.rplus_hardening (будущие партии) или env T5_RPLUS_HARD (CLI
+   --hard): исторические партии без маркера не проверяются — их вывод
+   байт-в-байт. Уровень WARN/REPORT, как у всех LAW-проверок; перевод в
+   FAIL — решение автора (contract.rplus_hardening_fail или env
+   T5_RPLUS_HARDFAIL, хук в core/batch.py).
+
 Подключение (F5, аудит 2026-12-10; LAW §5 «a green structural report does
 not prove creative/rating compliance»): core/batch.py build() прогоняет
     law_report() для партий post-LAW (маркер law_epoch в контракте,
@@ -35,9 +44,11 @@ not prove creative/rating compliance»): core/batch.py build() прогоняе�
 """
 from __future__ import annotations
 
+import os
 import re
 
 from . import quality as q
+from . import rplus_hardening as rph
 
 # §2 — эвфемизмы/метафоры, ЗАПРЕЩЁННЫЕ в POS (визуальная инструкция
 # обязана называть вещь; эвфемизм вместо тела = координатная ошибка)
@@ -292,7 +303,13 @@ def law_report(contract: dict) -> dict:
         slots, post_law=post_law, profile=profile)]
     anomalies, notes = check_score_anomaly(slots)
     problems += [("LAW5", p) for p in anomalies]
-    verdict = ("ЧИСТ — все пять проверок пройдены" if not problems
+    # LAW6 (постмортем T5-53, 2026-12-18): жёсткое правило claim R+ →
+    # POS.wardrobe/weave. Гейт маркером — исторические партии без
+    # contract.rplus_hardening не проверяются, вывод байт-в-байт;
+    # включение снаружи — env T5_RPLUS_HARD (CLI law_check --hard)
+    if contract.get("rplus_hardening") or os.environ.get("T5_RPLUS_HARD"):
+        problems += [("LAW6", p) for p in rph.hardening_problems(slots)]
+    verdict = ("ЧИСТ — все проверки пройдены" if not problems
                else f"{len(problems)} нарушений")
     return {"problems": problems, "notes": notes, "clean": not problems,
             "verdict": verdict, "profile": profile}

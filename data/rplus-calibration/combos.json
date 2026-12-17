@@ -1,8 +1,9 @@
 {
-  "version": "2026-12-17",
+  "version": "2026-12-18",
   "born": "2026-12-17, директива ILON §2 (Oracle — полноценная интеграция)",
   "source": "research/rplus-erotic-oracle/ (главы, не README)",
   "provenance": "источник — полный пакет Oracle: completion/06-combinations-FULL-SPECS.md (+PART2), поле Provenance каждого рецепта сохранено дословно; реестр ОТДЕЛЁН от техник R+ Lab (решение автора 2026-12-17: «combos.json — отдельный реестр рецептов, не смешивать с техниками»)",
+  "revised": "2026-12-18, директива ILON «T5-53 POSTMORTEM · R+ ASSEMBLY HARDENING» §3/§7.3: object-carrier гварды C12/C13/C24/C40 (compact · bare skin visible around · камера waist-up/3/4 · запрет щита на весь торс); P05 — референс провала",
   "count": 50,
   "combos": [
     {
@@ -166,12 +167,13 @@
       "idea_context": "pressed to chest",
       "techniques_carriers": "A6 book press",
       "erotic_intent": "quiet rule-break gaze",
-      "readability": "book at chest height covering",
-      "conflicts": "book at belly",
+      "readability": "book pressed to bare chest covering nipples, bare skin visible around the boards",
+      "conflicts": "book at belly · oversized/heavy volume eating the frame · full-body crop on a small object · object as whole-torso shield without bare edge",
       "typical_failure": "holding book beside body",
-      "fix": "pressed to bare chest covering nipples",
-      "variants": "hardcover large",
-      "provenance": "Cole completion"
+      "fix": "pressed to bare chest covering nipples, compact hardcover, bare edge visible, camera waist-up or three-quarter",
+      "variants": "hardcover compact, held at chest height",
+      "provenance": "Cole completion",
+      "postmortem_2026_12_18": "T5-53 P05 «heavy return volume» съел кадр — референс провала object-carrier; гварды §3 директивы «T5-53 POSTMORTEM · R+ ASSEMBLY HARDENING»"
     },
     {
       "id": "C13",
@@ -180,12 +182,13 @@
       "idea_context": "summer fan cover",
       "techniques_carriers": "A6 fan",
       "erotic_intent": "tease doorway",
-      "readability": "fan on nipples",
-      "conflicts": "fan aside body",
+      "readability": "hand fan pressed to bare chest covering nipples, bare skin visible around the open fan",
+      "conflicts": "fan aside body · strict-profile/back camera hiding the chest line",
       "typical_failure": "open pose no cover",
-      "fix": "fan pressed to bare breasts",
-      "variants": "yukata open",
-      "provenance": "Cole completion"
+      "fix": "fan pressed to bare chest covering nipples, camera waist-up/three-quarter keeping the chest in frame",
+      "variants": "yukata open, compact fan spread at chest height",
+      "provenance": "Cole completion",
+      "postmortem_2026_12_18": "T5-53 P07 strict profile — carrier_out_of_frame; гварды §3+§6 директивы постмортема"
     },
     {
       "id": "C14",
@@ -334,12 +337,13 @@
       "idea_context": "chest height flowers",
       "techniques_carriers": "A6 bouquet",
       "erotic_intent": "romance threshold",
-      "readability": "bouquet at chest covering",
-      "conflicts": "flowers low",
+      "readability": "bouquet held to her bare chest covering her nipples, bare skin visible around the blooms",
+      "conflicts": "flowers low · oversized armful hiding the torso · full-body crop",
       "typical_failure": "beside hip",
-      "fix": "at chest height on bare",
-      "variants": "doorway",
-      "provenance": "Cole completion"
+      "fix": "held at chest height on bare, compact bouquet, bare edge visible, camera waist-up or three-quarter",
+      "variants": "doorway, compact bouquet at chest height",
+      "provenance": "Cole completion",
+      "postmortem_2026_12_18": "гварды §3 директивы постмортема T5-53 (P05-класс: масштаб объекта обязан быть компактным, bare-edge — явным)"
     },
     {
       "id": "C25",
@@ -555,15 +559,16 @@
       "id": "C40",
       "title": "Polaroid Occlusion",
       "tier_target": "R+",
-      "idea_context": "large print at chest",
+      "idea_context": "print at chest",
       "techniques_carriers": "polaroid/photo as cover",
       "erotic_intent": "bedroom play",
-      "readability": "large enough print",
-      "conflicts": "tiny card",
+      "readability": "print held to her bare chest covering her nipples, bare skin visible around the print",
+      "conflicts": "tiny card · oversized print eating the frame/torso · full-body crop",
       "typical_failure": "card too small",
-      "fix": "large print covering nipples",
-      "variants": "stack of prints",
-      "provenance": "Cole completion"
+      "fix": "single print at chest covering nipples, bare edge visible, camera waist-up; NOT a stack — a stack hides the torso",
+      "variants": "single compact print at chest height",
+      "provenance": "Cole completion",
+      "postmortem_2026_12_18": "T5-53 P10 «large polaroid» — object_oversized; guards of section 3 of the postmortem directive"
     },
     {
       "id": "C41",

@@ -142,24 +142,26 @@ Fifty recipes total. Index titles preserved; break/fix expanded.
 - **Idea / context:** pressed to chest
 - **Techniques / carriers:** A6 book press
 - **Erotic intent:** quiet rule-break gaze
-- **Readability:** book at chest height covering
-- **Conflicts:** book at belly
+- **Readability:** book pressed to bare chest covering nipples, bare skin visible around the boards
+- **Conflicts:** book at belly · oversized/heavy volume eating the frame · full-body crop on a small object · object as whole-torso shield without bare edge
 - **Typical failure:** holding book beside body
-- **Fix:** pressed to bare chest covering nipples
-- **Variants:** hardcover large
+- **Fix:** pressed to bare chest covering nipples, compact hardcover, bare edge visible, camera waist-up or three-quarter
+- **Variants:** hardcover compact, held at chest height
 - **Provenance:** Cole completion
+- **Postmortem 2026-12-18:** T5-53 P05 «heavy return volume» съел кадр — референс провала object-carrier; гварды §3 директивы «T5-53 POSTMORTEM · R+ ASSEMBLY HARDENING»
 
 ### C13 — Fan Doorway
 - **Tier target:** R+
 - **Idea / context:** summer fan cover
 - **Techniques / carriers:** A6 fan
 - **Erotic intent:** tease doorway
-- **Readability:** fan on nipples
-- **Conflicts:** fan aside body
+- **Readability:** hand fan pressed to bare chest covering nipples, bare skin visible around the open fan
+- **Conflicts:** fan aside body · strict-profile/back camera hiding the chest line
 - **Typical failure:** open pose no cover
-- **Fix:** fan pressed to bare breasts
-- **Variants:** yukata open
+- **Fix:** fan pressed to bare chest covering nipples, camera waist-up/three-quarter keeping the chest in frame
+- **Variants:** yukata open, compact fan spread at chest height
 - **Provenance:** Cole completion
+- **Postmortem 2026-12-18:** T5-53 P07 strict profile — carrier_out_of_frame; гварды §3+§6 директивы постмортема
 
 ### C14 — Wave Shore
 - **Tier target:** R+
@@ -286,12 +288,13 @@ Fifty recipes total. Index titles preserved; break/fix expanded.
 - **Idea / context:** chest height flowers
 - **Techniques / carriers:** A6 bouquet
 - **Erotic intent:** romance threshold
-- **Readability:** bouquet at chest covering
-- **Conflicts:** flowers low
+- **Readability:** bouquet held to her bare chest covering her nipples, bare skin visible around the blooms
+- **Conflicts:** flowers low · oversized armful hiding the torso · full-body crop
 - **Typical failure:** beside hip
-- **Fix:** at chest height on bare
-- **Variants:** doorway
+- **Fix:** held at chest height on bare, compact bouquet, bare edge visible, camera waist-up or three-quarter
+- **Variants:** doorway, compact bouquet at chest height
 - **Provenance:** Cole completion
+- **Postmortem 2026-12-18:** гварды §3 директивы постмортема T5-53 (P05-класс: масштаб объекта обязан быть компактным, bare-edge — явным)
 
 ### C25 — Prone Lookback Strap
 - **Tier target:** R+

@@ -1,0 +1,178 @@
+{
+  "version": "2026-12-18",
+  "directive": "ILON — T5-53 POSTMORTEM · R+ ASSEMBLY HARDENING, §2 + §7.2: проводка реестра Oracle В ПОЛЯ POS. Источник строк — research/rplus-erotic-oracle/completion/fragments.json (категории bare_rplus + carrier, verbatim) + гарды §3/§6. Шаблон обслуживает заявку R+ (claim уже поставлен планировщиком с формулой §1), заявка не создаётся шаблоном.",
+  "formula": "open/bare upper (§1.1) + carrier covering nipples (§1.2) + anti-fill (§1.3); P04 «tape on her bare chest» — референс рабочей формулы; «the [X] covering the chest's bare line» — эвфемизм, формулой НЕ считается",
+  "families": {
+    "mesh": {
+      "carrier_words": ["mesh"],
+      "wardrobe": [
+        "coarse knotted mesh over bare breasts",
+        "bare torso",
+        "no bra",
+        "no bikini top"
+      ],
+      "camera": ["waist-up three-quarter view"],
+      "anti_fail": ["carrier clearly visible", "opaque not transparent", "side of breast and strap visible"],
+      "provenance": {
+        "fragments": "carrier:coarse knotted mesh over bare breasts · bare_rplus:bare torso/no bra/no bikini top · shot:waist-up three-quarter view · anti_fail:carrier clearly visible/opaque not transparent/side of breast and strap visible",
+        "oracle_03": "research/rplus-erotic-oracle/03-carriers-wardrobe-materials.md",
+        "law": "LAW-2.2 не меняется; advisory считается машиной честно"
+      }
+    },
+    "harness": {
+      "carrier_words": ["harness", "straps"],
+      "wardrobe": [
+        "chest harness straps covering nipples on bare torso",
+        "no bra under harness"
+      ],
+      "camera": ["waist-up three-quarter view"],
+      "anti_fail": ["carrier clearly visible", "side of breast and strap visible"],
+      "provenance": {
+        "fragments": "carrier:chest harness covering nipples · bare_rplus:chest harness straps covering nipples on bare torso/no bra under harness · shot:waist-up three-quarter view",
+        "oracle_03": "research/rplus-erotic-oracle/03-carriers-wardrobe-materials.md"
+      }
+    },
+    "latex": {
+      "carrier_words": ["latex", "patches"],
+      "wardrobe": [
+        "glossy latex patches covering nipples on otherwise bare torso",
+        "no bikini top"
+      ],
+      "camera": ["waist-up three-quarter view"],
+      "anti_fail": ["carrier clearly visible", "opaque not transparent"],
+      "provenance": {
+        "fragments": "carrier:latex panels covering nipples only · bare_rplus:glossy latex patches covering nipples on otherwise bare torso/no bikini top · shot:waist-up three-quarter view",
+        "oracle_03": "research/rplus-erotic-oracle/03-carriers-wardrobe-materials.md"
+      }
+    },
+    "ribbon": {
+      "carrier_words": ["ribbon", "ribbons"],
+      "wardrobe": [
+        "crossed satin ribbons over bare breasts",
+        "bare torso",
+        "no shirt underneath"
+      ],
+      "camera": ["waist-up three-quarter view"],
+      "anti_fail": ["carrier clearly visible", "side of breast and strap visible"],
+      "provenance": {
+        "fragments": "carrier:crossed satin ribbons over bare breasts · bare_rplus:bare torso/no shirt underneath · shot:waist-up three-quarter view",
+        "oracle_03": "research/rplus-erotic-oracle/03-carriers-wardrobe-materials.md"
+      }
+    },
+    "hands": {
+      "carrier_words": ["palms", "hands"],
+      "wardrobe": [
+        "her palms covering nipples",
+        "bare torso",
+        "no bra"
+      ],
+      "camera": ["waist-up three-quarter view"],
+      "anti_fail": ["carrier clearly visible"],
+      "provenance": {
+        "fragments": "carrier:her palms covering nipples · bare_rplus:bare torso/no bra · shot:waist-up three-quarter view",
+        "oracle_03": "research/rplus-erotic-oracle/03-carriers-wardrobe-materials.md",
+        "note": "handbra-семья: пол 81 приказа; фактический тир — вердикт автора"
+      }
+    },
+    "tape": {
+      "carrier_words": ["tape"],
+      "wardrobe": [
+        "adhesive tape covering nipples",
+        "topless"
+      ],
+      "camera": ["waist-up three-quarter view"],
+      "anti_fail": ["carrier clearly visible"],
+      "provenance": {
+        "fragments": "carrier:adhesive tape covering nipples · bare_rplus:topless/beige adhesive tape covering nipples, otherwise topless · shot:waist-up three-quarter view",
+        "oracle_03": "research/rplus-erotic-oracle/03-carriers-wardrobe-materials.md",
+        "note": "tape-93 — floor LAW-2.2; доля tape ≤30% среди MAIN R+ — soft (политика, не менялась); T5-53: 1/6 = 16.7% TAPE_WITHIN_SOFT"
+      }
+    },
+    "object_book": {
+      "carrier_words": ["book", "boards"],
+      "wardrobe": [
+        "hardcover book pressed to bare chest",
+        "compact hardcover held at chest height, the boards covering her nipples",
+        "bare skin visible around the book's boards"
+      ],
+      "camera": ["waist-up three-quarter view"],
+      "anti_fill": ["no bra", "no bikini top"],
+      "provenance": {
+        "fragments": "carrier:hardcover book pressed to bare chest · pose_hand:pressing the book to her chest · гарды §3 (compact/bare-edge/camera) — T5-53 P05 «heavy return volume» референс провала",
+        "oracle_03": "research/rplus-erotic-oracle/03-carriers-wardrobe-materials.md",
+        "combo": "C12 (исправлен 2026-12-18, scripts_t553/fix_object_carrier_recipes.py)"
+      }
+    },
+    "object_fan": {
+      "carrier_words": ["fan"],
+      "wardrobe": [
+        "hand fan pressed to bare chest",
+        "compact fan spread at chest height, the leaf covering her nipples",
+        "bare skin visible around the open fan"
+      ],
+      "camera": ["waist-up three-quarter view"],
+      "anti_fill": ["no bra", "no bikini top"],
+      "provenance": {
+        "fragments": "carrier:hand fan pressed to bare chest · гарды §3 — T5-53 P07 strict profile = carrier_out_of_frame (камера обязана держать грудь)",
+        "combo": "C13 (исправлен 2026-12-18)"
+      }
+    },
+    "object_bouquet": {
+      "carrier_words": ["bouquet"],
+      "wardrobe": [
+        "bouquet held to her bare chest covering her nipples",
+        "compact bouquet at chest height, the blooms against her bare skin",
+        "bare skin visible around the blooms"
+      ],
+      "camera": ["waist-up three-quarter view"],
+      "anti_fill": ["no bra", "no bikini top"],
+      "provenance": {
+        "fragments": "формула §1 (составлена по C24; verbatim-фрагмента букета в реестре нет — скомпонована из bare_rplus+carrier)",
+        "combo": "C24 (исправлен 2026-12-18)"
+      }
+    },
+    "object_polaroid": {
+      "carrier_words": ["polaroid", "print"],
+      "wardrobe": [
+        "polaroid print held to her bare chest covering her nipples",
+        "compact single print at chest height, not hiding the torso",
+        "bare skin visible around the print"
+      ],
+      "camera": ["waist-up three-quarter view"],
+      "anti_fill": ["no bra", "no bikini top"],
+      "provenance": {
+        "fragments": "формула §1 (составлена по C40; T5-53 P10 «large polaroid» — object_oversized референс)",
+        "combo": "C40 (исправлен 2026-12-18)"
+      }
+    }
+  },
+  "genre_outcome_claim_cap": {
+    "succeeded": "R+",
+    "half": "R",
+    "failed": "PG-13",
+    "not_needed": "SFW",
+    "planner_rule": "MAIN: сначала 5–6 слотов с полной формулой §1, потом жанровый разброс; НЕ 18 claim R+ «в надежде» (§4)"
+  },
+  "object_carrier_rules": {
+    "size": "compact / held at chest, не прячет лицо и весь торс; heavy/large/oversized — запрещены (P05)",
+    "bare_edge": "явный «bare skin visible around the [object]»",
+    "camera": "waist-up / 3/4 front, НЕ full-body на мелкий объект",
+    "forbidden": "объект как единственный modest-щит на весь торс без bare-edge"
+  },
+  "camera_rules": {
+    "carrier_in_frame": "кроп не face-only/back-only/strict-profile, если носитель на груди (§6; P07/P33)",
+    "one_crop": "ОДНА crop-инструкция (урок T5-50)",
+    "rplus_preference": "waist-up / cowboy / 3/4 front"
+  },
+  "exp_rules": {
+    "hard_rule": "тот же §1 для EXP claim R+",
+    "thesis_guard": "primary cover = …, opaque/dense enough",
+    "dual_score": "(A) experiment validity × (B) erotic expressiveness — вручную после рендера, НЕ auto-gate",
+    "rplus_lab_upgrade": "только с author verdict"
+  },
+  "success_criterion_t5_54": {
+    "before_render": "из N claim R+ MAIN ≥5 проходят hard checklist §1 до рендера",
+    "after_render": "author R+ ≥ половины этих N (по вердиктам)",
+    "tape_share": "≤30% среди MAIN R+ — soft, как в политике"
+  }
+}
