@@ -1,0 +1,98 @@
+/* CONTROL_ROOM_OVERLAY v1 — стили ревизии прилавка (директива ILON §5).
+   Аддитивно к «золотой нити» globals.css: скок-ссылка, подчёркивание
+   активного таба, фокус-полировка, reduced-motion. Снимок thread5/
+   не редактируется — файл живёт в runtime-копии через оверлей. */
+
+/* ── скок-ссылка: невидима до фокуса с клавиатуры ─────────────────────── */
+.t5-skip {
+  position: fixed;
+  left: 1rem;
+  top: -100px;
+  z-index: 100;
+  display: inline-block;
+  border-radius: 0.5rem;
+  border: 1px solid color-mix(in srgb, var(--t5-accent) 45%, transparent);
+  background: color-mix(in srgb, var(--background) 92%, black);
+  color: var(--t5-accent-bright, #f2c86f);
+  padding: 0.5rem 0.9rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: top 0.15s ease-out;
+}
+.t5-skip:focus-visible {
+  top: 0.75rem;
+}
+
+/* ── таб: цветное подчёркивание активного раздела ──────────────────────── */
+.t5-tab-underline {
+  position: absolute;
+  left: 0.4rem;
+  right: 0.4rem;
+  bottom: -0.18rem;
+  height: 2px;
+  border-radius: 999px;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+/* сегмент-кнопки: позиционирование для подчёркивания + фокус */
+.t5-seg .t5-seg-item {
+  position: relative;
+}
+.t5-seg .t5-seg-item:focus-visible {
+  outline: none;
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--t5-accent) 45%, transparent),
+    0 0 0 2px color-mix(in srgb, var(--t5-accent) 25%, transparent);
+}
+
+/* карточка прилавка: чёткий фокус-ринг (клавиатурная навигация по полке) */
+.t5-frame:focus-visible {
+  outline: none;
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--t5-accent) 40%, transparent),
+    0 0 24px color-mix(in srgb, var(--t5-accent) 18%, transparent);
+}
+
+/* кнопка «наверх»: стеклянная, не спорит с золотой нитью */
+.t5-btn[aria-label='Наверх'] {
+  backdrop-filter: blur(10px);
+}
+
+/* ── reduced motion: пар, мерцание и смальт-анимации гасятся ──────────── */
+@media (prefers-reduced-motion: reduce) {
+  .t5-shimmer,
+  .t5-skel,
+  .garland-bulb,
+  .t5-glow,
+  .t5-vertical {
+    animation: none !important;
+  }
+  .t5-frame,
+  .t5-seg-item,
+  .t5-btn,
+  a,
+  button {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── печать: конвейер на бумагу без свечений ──────────────────────────── */
+@media print {
+  .t5-bg,
+  .t5-noise,
+  .t5-vignette,
+  .t5-glow,
+  .garland,
+  .t5-skip {
+    display: none !important;
+  }
+  .t5-frame,
+  .t5-panel {
+    box-shadow: none !important;
+    border-color: #bbb !important;
+  }
+}

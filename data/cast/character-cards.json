@@ -388,7 +388,8 @@
       "relations": [],
       "memory": {
         "batches": [
-          "T5-42"
+          "T5-42",
+          "T5-53"
         ],
         "so_orders": [],
         "render_receipts": [],
@@ -551,7 +552,9 @@
       },
       "relations": [],
       "memory": {
-        "batches": [],
+        "batches": [
+          "T5-53"
+        ],
         "so_orders": [],
         "render_receipts": [],
         "verdict_refs": [],
@@ -1168,7 +1171,8 @@
       "relations": [],
       "memory": {
         "batches": [
-          "T5-42"
+          "T5-42",
+          "T5-53"
         ],
         "so_orders": [],
         "render_receipts": [
