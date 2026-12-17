@@ -112,6 +112,11 @@ def build(batch_id: str) -> dict:
 
     # --- гейты (QUALITY)
     gates = q.lint_gates(contract, chars, projections)
+    # SPECIES (директива ILON §3, 2026-12-17): Species-метрика появляется
+    # только у незамороженных партий — замороженные артефакты байт-в-байт
+    # (species-секция снимается до рендера; прецедент — oracle-gate выше)
+    if batch_id in FROZEN:
+        (gates.get("report") or {}).pop("species", None)
     concept_problems = cn.validate_concepts(contract["concepts"],
                                             contract["standard"])
     gates["fail"] += [f"concepts: {p}" for p in concept_problems]
@@ -504,6 +509,21 @@ def render_gate_report(con: dict, gates: dict) -> str:
         f"- клетки D×A: {dr['cell_counts']}",
         f"- аффекты: {dr['affect_counts']}",
         f"- граничные попадания (анти-формульный маркер): {dr['boundary_hits']}",
+    ]
+    sp_dr = (dr.get("species") or {})
+    if sp_dr and con.get("species_epoch"):
+        # SPECIES (директива ILON §3, 2026-12-17): использование рас —
+        # в отчёте разнообразия; REPORT, не гейт (слоты без расы — штатно).
+        # Печатается только у партий с маркером species_epoch (новые
+        # партии): исторические gate-report'ы не перегенерируются другим
+        # текстом — прецедент дрейф-№2 (ночь 12-17) и P3 плана UNIFIED.
+        lines += [
+            f"- Species: слотов с расой {sp_dr.get('slots_with_species')} из "
+            f"{sp_dr.get('slots_with_species', 0) + sp_dr.get('human_or_plain_slots', 0)}"
+            f" · различных рас {sp_dr.get('distinct_species')} — {sp_dr.get('species_counts')}"
+            f" · без расы (человек) {sp_dr.get('human_or_plain_slots')}",
+        ]
+    lines += [
         "",
         "## Якоря приказа (фикстуры, НЕ вывод движка)",
         "- X=120 (видно соски без прикрытия) · комбо=108 (бельё+поза+ракурс) · "

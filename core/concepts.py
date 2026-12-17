@@ -98,6 +98,21 @@ def render_concepts_md(contract: dict) -> str:
         f"- аффектов: **{dr['affect_words']}** (≥5, ≠ маска-улыбка)",
         f"- клеток D×A: {', '.join(f'{k}={v}' for k, v in sorted(dr['cell_counts'].items(), key=lambda x: -x[1])[:10])}",
         f"- граничные попадания (анти-формульный маркер): {dr['boundary_hits']}",
+    ]
+    # SPECIES (директива ILON §3, 2026-12-17): расы — в сетке разнообразия
+    # листа концепций; печатается ТОЛЬКО когда партия несёт species_epoch
+    # (новые партии; исторические concepts.md байт-в-байт — история не
+    # перерисовывается). Слоты без расы — штатные, не дефект.
+    if con.get("species_epoch") and (dr.get("species") or {}).get("slot_species"):
+        sp_dr = dr["species"]
+        pairs = ", ".join(f"{sid} {rid}" for sid, rid
+                          in sorted(sp_dr["slot_species"].items()))
+        lines += [
+            f"- Species: слотов с расой **{sp_dr['slots_with_species']}** из 33 · "
+            f"различных рас **{sp_dr['distinct_species']}** — {sp_dr['species_counts']} · "
+            f"без расы (человек) {sp_dr['human_or_plain_slots']}: {pairs}",
+        ]
+    lines += [
         "",
         "Дедуп-подписи: (семья × бит × глагол) — уникальны; финальное суждение "
         "о различимости идей — автор (II-07 §1.3).",

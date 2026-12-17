@@ -13,6 +13,8 @@
   fund               — отчёт фонда (сетка/монокультуры/пустые направления)
   poses [фильтр]     — каталог поз: PL-id | коридор A/B/A+B/SUPPORT/NICHE/UNKNOWN |
                        use V/N/NV | риск HIGH/MID/LOW (пусто — сводка)
+  species [код|имя]  — реестр Species (директива ILON §3): фонд рас,
+                       планирование, персонажи с расой; R-код/имя — карточка
 """
 from __future__ import annotations
 
@@ -214,6 +216,31 @@ def cmd_prose(batch: str) -> int:
     return 0
 
 
+def cmd_species(query: str | None) -> int:
+    """Реестр Species (директива ILON §3, 2026-12-17): фонд рас V1
+    восстановлен в планирование V2. Карточка по R-коду или имени;
+    без аргумента — фонд и покрытие персонажей."""
+    from core import species as sp
+    if query:
+        rec = sp.get(query.upper()) if re.match(r"(?i)^R\d+$", query) else sp.by_name(query)
+        if not rec:
+            print(f"раса «{query}» не найдена в реестре (74 записи)")
+            return 1
+        print(json.dumps(rec, ensure_ascii=False, indent=1))
+        return 0
+    a = sp.audit()
+    print(f"SPECIES FUND: {a['fund_total']} записей · статусы {a['statuses']} "
+          f"· планированию доступно {a['plannable']} (active+gold)")
+    print("законы реестра: BAN-01..04 и карантин R30 Frog-kin не назначаются")
+    print(f"персонажи: {a['characters_with_species']} из {a['characters_total']} "
+          "несут расу канона (остальные — человек/без расы: штатный случай)")
+    for r in sp.plannable():
+        tag = "GOLD " if r["status"] == "gold" else ""
+        print(f"  {tag}{r['id']:4} {r['name'][:34]:36} "
+              f"{', '.join((r.get('pos_tags') or [])[:2])[:86]}")
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(prog="t5")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -233,18 +260,27 @@ def main() -> int:
     p_lk = sub.add_parser("locks"); p_lk.add_argument("cid", nargs="?")
     p_ps = sub.add_parser("poses"); p_ps.add_argument("filter", nargs="?")
     p_pr = sub.add_parser("prose"); p_pr.add_argument("batch")
+    p_spc = sub.add_parser("species"); p_spc.add_argument("query", nargs="?")
     args = ap.parse_args()
     if args.cmd == "migrate":
         return cmd_migrate(force=args.force)
-    return {
+    if args.cmd == "species":
+        return cmd_species(args.query)
+    dispatch = {
         "migrate": cmd_migrate, "validate": cmd_validate,
         "characters": cmd_characters, "signals": cmd_signals,
         "build": cmd_build, "law": cmd_law, "lab": cmd_lab, "fund": cmd_fund,
         "policy": cmd_policy, "locks": cmd_locks, "poses": cmd_poses,
-        "prose": cmd_prose,
-    }[args.cmd](*( [args.batch] if hasattr(args, "batch") else
-                    ([args.cid] if hasattr(args, "cid") else
-                     ([args.filter] if hasattr(args, "filter") else [])) ))
+        "prose": cmd_prose, "species": cmd_species,
+    }
+    fn = dispatch[args.cmd]
+    if hasattr(args, "batch"):
+        return fn(args.batch)
+    if hasattr(args, "cid"):
+        return fn(args.cid)
+    if hasattr(args, "filter"):
+        return fn(args.filter)
+    return fn()
 
 
 if __name__ == "__main__":

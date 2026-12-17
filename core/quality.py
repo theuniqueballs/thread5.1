@@ -642,6 +642,23 @@ def diversity_report(concepts: list[dict]) -> dict:
     dists = {c["recipe"]["shot"] for c in concepts}
     angs = {c["recipe"]["angle"] for c in concepts}
     frs = {c["recipe"].get("framing") or "" for c in concepts} - {""}
+    # SPECIES (директива ILON §3/§7, 2026-12-17): расы — часть визуального
+    # разнообразия партии. Источник истины species слота — поле концепта
+    # species_id (запланированная раса MAIN/EXP-фонда) либо канон персонажа
+    # OC (core.species.character_species решает kin_race в реестр).
+    # REPORT, не гейт: слоты без расы — штатный случай «человек/без расы».
+    from . import species as sp
+    slot_species: dict[str, str | None] = {}
+    for c in concepts:
+        sid = c.get("species_id")
+        if not sid and c.get("character_id"):
+            cs = sp.character_species(c["character_id"])
+            sid = cs["id"] if cs else None
+        if sid and sp.status(sid) not in ("active", "gold"):
+            sid = None      # banned/quarantine в POS и отчёт не попадают
+        slot_species[c["id"]] = sid
+    species_rep = sp.diversity(slot_species)
+    species_rep["slot_species"] = {k: v for k, v in slot_species.items() if v}
     return {
         "distinct_beats": len(beats),
         "beat_counts": dict(beats),
@@ -656,6 +673,7 @@ def diversity_report(concepts: list[dict]) -> dict:
         "framings": sorted(frs),
         "affect_words": len(affects),
         "affect_counts": dict(affects.most_common(10)),
+        "species": species_rep,
         "boundary_hits": {  # анти-формульный маркер (II-07 §1.5): сколько квот
             # исполнено ровно на границе — кандидат LAB H-quota
             "cell_at_max": sum(1 for n in cells.values() if n == CELL_MAX),
