@@ -1,6 +1,8 @@
-# 06 — Combinations (full working specs)
+# 06 — Combinations FULL SPECS · Part 1 (**C01–C25**)
 
-Fifty recipes. Index titles preserved; break/fix expanded.
+Part 2: [`06-combinations-FULL-SPECS-PART2.md`](06-combinations-FULL-SPECS-PART2.md) (**C26–C50**).
+
+Fifty recipes total. Index titles preserved; break/fix expanded.
 **Provenance:** titles from original Oracle 06; detailed break/fix is **Cole completion 2026-12-17**.
 
 ### C01 — Mesh Bind Backstage
@@ -302,5 +304,3 @@ Fifty recipes. Index titles preserved; break/fix expanded.
 - **Fix:** force side visibility
 - **Variants:** over-shoulder
 - **Provenance:** Cole completion
-
-<!-- C26–C50: see 06-combinations-FULL-SPECS-PART2.md -->
