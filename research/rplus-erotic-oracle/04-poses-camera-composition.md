@@ -25,3 +25,27 @@ Hard side → rope/strap edges · specular → latex/wet · soft warm → boudoi
 2. Face and claim both sharp if intent matters.  
 3. One dominant diagonal.  
 4. Don't crop the carrier off frame.
+
+---
+
+## Completion expansion (Cole 2026-12-17)
+
+### Carrier readability vs camera (conditions, not bans)
+| Situation | Prefer | Also works if | Avoid when |
+|---|---|---|---|
+| Small carrier (tape, ribbon) | waist-up / medium, front or 3/4 | slight low | extreme wide full-body |
+| Strap / harness paths | 3/4 showing path across chest | front | pure back |
+| Handbra | front, elbows not blocking face | 3/4 | arms as opaque wall |
+| Wave / slime mass | front/3/4 with opacity | — | silhouette-only |
+| Look-back erotic | over-shoulder **and** side of breast + carrier edge | mirror dual | spine-only crop |
+
+### Pose variants tied to intent
+- **Offer:** open torso to camera, soft elbows, chin level
+- **Caught:** mid-adjust hand, eyes up, mouth parted
+- **Idle heat:** weight on one leg, half-lid gaze, quiet hands
+- **Play:** smirk + one deliberate strap touch
+
+### Composition checklist
+1. Name the rating claim in one glance.
+2. Is the face part of the erotic sentence?
+3. Does crop remove the carrier?
