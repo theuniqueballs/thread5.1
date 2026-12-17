@@ -1,10 +1,31 @@
 {
+  "version": "2026-12-17-delivery-fix",
+  "pass": true,
   "checks": [
+    {"name": "file_05_fetish_catalog", "ok": true, "detail": "completion/05-FETISH-CATALOG.md"},
+    {"name": "file_06_full_specs", "ok": true, "detail": "completion/06-combinations-FULL-SPECS.md"},
+    {"name": "file_fragments_json", "ok": true, "detail": "completion/fragments.json"},
+    {"name": "fet_unique_meaningful", "ok": true, "detail": "count=50 unique=50 (checklist noise removed)"},
+    {"name": "combo_count_50", "ok": true, "detail": 50},
+    {"name": "combo_ids_unique", "ok": true, "detail": 50},
+    {"name": "combo_required_fields", "ok": true, "detail": {"Tier target": 50, "Erotic intent": 50, "Readability": 50, "Typical failure": 50, "Fix": 50}},
+    {"name": "frag_count_ge_100", "ok": true, "detail": 240},
+    {"name": "frag_unique", "ok": true, "detail": 240},
     {"name": "seeds_60", "ok": true, "detail": 60},
-    {"name": "combos_ge_45", "ok": true, "detail": 50},
-    {"name": "frags_ge_100", "ok": true, "detail": 240},
-    {"name": "fetish_ge_40", "ok": true, "detail": 58},
-    {"name": "combo_ids_unique", "ok": true, "detail": 50}
+    {"name": "seeds_ids_unique", "ok": true, "detail": 60},
+    {"name": "unified_plan_path_documented", "ok": true, "detail": "docs/THREAD5-UNIFIED-INTEGRATION-PLAN.md"}
   ],
-  "pass": true
+  "author_policy_confirmed": {
+    "main_rplus_soft_target": "approx 5-6 of 21 MAIN slots, soft guidance only",
+    "tape_share_among_main_rplus": "soft guidance up to approx 30% of MAIN R+ designs, not hard rule",
+    "exp_dual_score": "experiment validity and erotic expressiveness independent; not one score; not auto production gates"
+  },
+  "unified_plan": {
+    "path": "docs/THREAD5-UNIFIED-INTEGRATION-PLAN.md",
+    "mapping": "completion/INTEGRATION-READINESS.md"
+  },
+  "notes": {
+    "fet": "50 unique family directions; prior 58 included checklist lines and duplicate IDs",
+    "seeds_quality": "S01-S60 template-varied; usable; not all equally distinct"
+  }
 }

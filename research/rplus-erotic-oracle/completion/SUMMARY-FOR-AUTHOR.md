@@ -1,24 +1,17 @@
-# Brief report for author
+# Brief report for author (delivery fix)
 
 ## Found
-- Local package: 60 seeds, 50 combos, 58 fetish numbers, 240 fragments after merge (integrity pass).
-- Repo had condensed chapters; local was source of truth.
-- UNIFIED integration plan file **missing**.
+- UNIFIED plan at `docs/THREAD5-UNIFIED-INTEGRATION-PLAN.md` — bound in INTEGRATION-READINESS.
+- GitHub completion/ was missing 05-FETISH-CATALOG, 06-FULL-SPECS, fragments.json — published in delivery-fix commits.
 
-## Restored / kept
-- Full local 08 seeds; 01–03,05,07,09 substance; T5-52 arithmetic and A-carriers.
+## Metrics
+- FET-01..50 unique directions
+- C01–C50 with tier/intent/readability/failure/fix
+- 240 unique fragments
+- 60 seeds (template-varied; soft quality note)
 
-## Expanded (new Cole development)
-- 06 full break/fix for each combo
-- 04 camera readability conditions
-- Fragment library + JSON
-- Cross-ref, integration readiness, author decision list
-- Coverage audit + integrity JSON
+## Author policy recorded
+5–6 MAIN R+ soft · ~30% tape soft · EXP dual dimensions independent non-gating
 
-## Still thin / unavailable
-- UNIFIED plan binding
-- Some 08 seeds are pattern-generated (diversity risk noted)
-- Border-case rating vignettes could be richer later
-
-## Needs you
-See AUTHOR-DECISION-LIST.md — especially UNIFIED path and MAIN R+ policy.
+## Not done
+No LAW/NEG/assembly changes; no UNIFIED P1–P5 implementation.
