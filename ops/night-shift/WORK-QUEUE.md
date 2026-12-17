@@ -2537,3 +2537,47 @@ research/) — разблокирует PARTIAL-пункты crosswalk; ренд
 вердикты T5-51; решения наследия ночи 12-16 (OC-тройка T5-50, Doe-locks,
 тиры P03/P02/×8, F2/N2/N3/N1); дизайн следующего контракта (R+ MAIN 5–6,
 разнообразие носителей).
+
+### DONE 80 — 2026-12-17 — NIGHT SHIFT 3.0, ПЕРВЫЙ ПРОГОН: СТАДИЯ 1 AUDIT & DISCOVERY — стек стабилен, доказанных дефектов 0, инженерных правок 0 (правило №17)
+
+Первый прогон ночи 3.0 (job 577425, 03:05 МСК). Аудит пост-интеграционной
+стабильности на HEAD 4b4aa26 (ff-only pull c768754..4b4aa26; working tree
+чист). Полный отчёт — ops/night-shift/audits/2026-12-17-post-integration-audit.md.
+
+**Живой прогон:** unittest **679 OK + 1 skip** (skip — канон DONE 67,
+`test_live_rplus_and_counter` «прилавок не поднят»; база выросла 665→679
+за счёт +14 тестов DONE 79 — задокументированный дрейф №1, не регрессия);
+validate OK · policy exit 0 · fund exit 0 (cards_total 617).
+
+**LAB-фикстуры сходятся:** 229 (200 v2-core + 29 v1-restored; 11 ролей) ·
+292 связи (255 легаси + 37 V1-арсенал) · 24 источника · 165
+render_observations = 33×5 (T5-47/48/49/50/52), дубликатов (batch,slot)
+0.
+
+**Замороженные:** T5-42-beta PASS·0 FAIL·0 WARN sha 6fbd3cf95c9fbb82 ·
+T5-43 PASS·0 FAIL·0 WARN sha 3f01a2ae8912379f — FROZEN-гард «файлы не
+перезаписаны», git status чист после сборок.
+
+**Интеграционные точки без дрейфа:** A_ARCHETYPES 10 (4 истор. + mesh/
+harness/latex A · wet/slime/waterline C) · main_rplus_advisory T5-52
+BELOW_TARGET 2/21 tape 2, soft_target [5,6] · dual-layer **0 WARN** по
+всем контрактам T5-42-beta…T5-52 · cast-policy main_rplus_volume [5,6] ·
+author-delta-2026-12-17 rerated 10 (confirmed_standalone 3, P25/P26/P29
+на месте) · V2-STATE: counter_batches до T5-52, rplus_lab ORACLE
+INTEGRATED 229.
+
+**Находки:** 0 доказанных дефектов. Дрейф №1 — payload СТАДИИ 2 в
+maintenance-prompt.md держит «базу 665» против фактических 679 (решение
+автора: править+переразвёртывать 577426/577427 или сверять через
+WORK-QUEUE; самовольно payload'ы не правились — байт-в-байт файл↔планировщик
+верифицирован в DONE 79). Дрейф №2 — gate-report.md T5-52 на диске без
+oracle-секции: файл собран 29111ae (12-16) до добавления гейта 7330174;
+живой конвейер (core/batch.py:147, 485–496) секцию печатает, тесты
+зелёные; пересборка запрещена — фикс не требуется. Ложные тревоги
+аудитора сняты (ключ `rerated` в дельте; A_ARCHETYPES — dict).
+
+**П.7 payload:** новых вердиктов автора нет (T5-51 — пустой шаблон,
+upload/ без новых артефактов) — инжест NOT NEEDED.
+
+**NEXT:** СТАДИЯ 2 (04:05) — карта пуста, ожидается «ночь без инженерных
+правок» (прецедент DONE 73/74); требуются авторские решения из DONE 79.
