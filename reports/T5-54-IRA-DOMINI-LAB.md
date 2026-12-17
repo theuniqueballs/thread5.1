@@ -1,7 +1,7 @@
 # T5-54 · IRA DOMINI LAB — ОТЧЁТ ДИРЕКТИВЫ «VOLT RESTORE + IRA DOMINI LAB»
 
 **Директива:** ILON 2026-12-18 (Author + Cole external), THREAD5.1 / v2-beta.
-**HEAD на момент отчёта:** см. git log (коммиты `b2b0ffc` → `04a082f` → этот).
+**Коммиты директивы:** `b2b0ffc` (фундамент постмортема+канон) → `c6a6209` (видимость+локи Sol+X-безопасность) → `04a082f` (cast cards) → `c8e8b89` (сборка T5-54+инвентаризация) → `1b8a741` (UI канон).
 **Batch:** T5-54 «IRA DOMINI» — LAB, 33 слота, все VOLT-интенсивность.
 **Сборка:** PASS · FAIL 0 · WARN 61 · sha `1fee4de487bf3bed`.
 
