@@ -656,8 +656,15 @@ def apply_canon_template(slot: dict, code: str,
         for u in units:
             if u not in existing:
                 existing.append(u)
+    # anti-fill: если фраза уже лежит в wardrobe (положительной
+    # формулой), в neg её не дублируем — конфликт-гейт_negBase ловит
+    # «гард глушит собственный POS-юнит» (T5-54 P25)
+    _pos_units = {u.lower() for f in ("wardrobe", "weave")
+                  for u in (pos.get(f) or [])}
     neg = slot.setdefault("neg", {})
     for u in tech.get("anti_fill") or []:
+        if u.lower() in _pos_units:
+            continue
         extra = neg.setdefault("extra", [])
         if u not in extra:
             extra.append(u)

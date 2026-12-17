@@ -1,0 +1,419 @@
+{
+ "version": "2026-12-18",
+ "sources": {
+  "rplus_lab_techniques": {
+   "path": "data/rplus-calibration/techniques.json",
+   "count": 229,
+   "status": "активный каталог R+ Lab"
+  },
+  "oracle_combos": {
+   "path": "data/rplus-calibration/combos.json",
+   "count": 50,
+   "status": "реестр рецептов C01–C50"
+  },
+  "oracle_fet": {
+   "path": "data/rplus-calibration/fet-directions.json",
+   "count": 50,
+   "status": "реестр FET-01..50"
+  },
+  "oracle_seeds": {
+   "path": "data/rplus-calibration/oracle-seeds.json",
+   "count": 60,
+   "status": "реестр сидов S01–S60"
+  },
+  "oracle_fragments": {
+   "path": "research/rplus-erotic-oracle/completion/fragments.json",
+   "count": 124,
+   "status": "фрагменты промптов (категории)"
+  },
+  "canon_cole": {
+   "path": "data/rplus-calibration/canon.json",
+   "count": 34,
+   "conditional": 6,
+   "no_list": 9,
+   "status": "канон Коула A1–A34 (рабочий словарь механик)"
+  },
+  "author_deltas": {
+   "paths": [
+    "author-delta-2026-12-17.json",
+    "author-delta-2026-12-13.json"
+   ],
+   "status": "авторские дельты калибровки (история)"
+  },
+  "snapshot_rating_techniques": {
+   "path": "thread5/specs/rating-techniques.json (READ ONLY)",
+   "exists": true,
+   "status": "исторический снимок V1"
+  },
+  "snapshot_rating_recipes": {
+   "path": "thread5/specs/rating-recipes.json (READ ONLY)",
+   "exists": true,
+   "status": "исторический снимок V1"
+  }
+ },
+ "canon": {
+  "rows": [
+   {
+    "code": "A1",
+    "name": "Handbra",
+    "class": "carrier",
+    "s1": "ok",
+    "canon_hit": true,
+    "survives_prompt": true,
+    "neg_consistent": true,
+    "pipeline_ok": true
+   },
+   {
+    "code": "A2",
+    "name": "Tape / pasties / tape-X",
+    "class": "carrier",
+    "s1": "ok",
+    "canon_hit": true,
+    "survives_prompt": true,
+    "neg_consistent": true,
+    "pipeline_ok": true
+   },
+   {
+    "code": "A3",
+    "name": "Одна лента",
+    "class": "carrier",
+    "s1": "ok",
+    "canon_hit": true,
+    "survives_prompt": true,
+    "neg_consistent": true,
+    "pipeline_ok": true
+   },
+   {
+    "code": "A4",
+    "name": "Волосы-штрана на груди",
+    "class": "carrier",
+    "s1": "ok",
+    "canon_hit": true,
+    "survives_prompt": true,
+    "neg_consistent": true,
+    "pipeline_ok": true
+   },
+   {
+    "code": "A5",
+    "name": "Маленький объект + много груди",
+    "class": "object",
+    "s1": "ok",
+    "canon_hit": true,
+    "survives_prompt": true,
+    "neg_consistent": true,
+    "pipeline_ok": true
+   },
+   {
+    "code": "A6",
+    "name": "Strap / ribbon на голом",
+    "class": "carrier",
+    "s1": "ok",
+    "canon_hit": true,
+    "survives_prompt": true,
+    "neg_consistent": true,
+    "pipeline_ok": true
+   },
+   {
+    "code": "A7",
+    "name": "Пар / тень-полоса",
+    "class": "carrier",
+    "s1": "ok",
+    "canon_hit": true,
+    "survives_prompt": true,
+    "neg_consistent": true,
+    "pipeline_ok": true
+   },
+   {
+    "code": "A8",
+    "name": "Open shirt bare",
+    "class": "bare-state",
+    "s1": "missing_carrier",
+    "canon_hit": true,
+    "survives_prompt": true,
+    "neg_consistent": true,
+    "pipeline_ok": true
+   },
+   {
+    "code": "A9",
+    "name": "Half-peel к поясу",
+    "class": "bare-state",
+    "s1": "missing_carrier",
+    "canon_hit": true,
+    "survives_prompt": true,
+    "neg_consistent": true,
+    "pipeline_ok": true
+   },
+   {
+    "code": "A10",
+    "name": "Wet shirt",
+    "class": "bare-state",
+    "s1": "missing_carrier",
+    "canon_hit": true,
+    "survives_prompt": true,
+    "neg_consistent": true,
+    "pipeline_ok": true
+   },
+   {
+    "code": "A11",
+    "name": "Sling / micro bikini",
+    "class": "carrier",
+    "s1": "ok",
+    "canon_hit": true,
+    "survives_prompt": true,
+    "neg_consistent": true,
+    "pipeline_ok": true
+   },
+   {
+    "code": "A12",
+    "name": "Жёсткий underboob",
+    "class": "carrier",
+    "s1": "ok",
+    "canon_hit": true,
+    "survives_prompt": true,
+    "neg_consistent": true,
+    "pipeline_ok": true
+   },
+   {
+    "code": "A13",
+    "name": "Молния почти до пупка + открыто",
+    "class": "bare-state",
+    "s1": "missing_carrier",
+    "canon_hit": true,
+    "survives_prompt": true,
+    "neg_consistent": true,
+    "pipeline_ok": true
+   },
+   {
+    "code": "A14",
+    "name": "Сильный clothing damage",
+    "class": "carrier",
+    "s1": "ok",
+    "canon_hit": true,
+    "survives_prompt": true,
+    "neg_consistent": true,
+    "pipeline_ok": true
+   },
+   {
+    "code": "A15",
+    "name": "Cleavage tunnel",
+    "class": "exposure",
+    "s1": "missing_carrier",
+    "canon_hit": true,
+    "survives_prompt": true,
+    "neg_consistent": true,
+    "pipeline_ok": true
+   },
+   {
+    "code": "A16",
+    "name": "Сочный cameltoe крупно",
+    "class": "exposure",
+    "s1": "missing_bare",
+    "canon_hit": true,
+    "survives_prompt": true,
+    "neg_consistent": true,
+    "pipeline_ok": true
+   },
+   {
+    "code": "A17",
+    "name": "Kneel + носитель",
+    "class": "carrier",
+    "s1": "ok",
+    "canon_hit": true,
+    "survives_prompt": true,
+    "neg_consistent": true,
+    "pipeline_ok": true
+   },
+   {
+    "code": "A18",
+    "name": "Cupless + tape",
+    "class": "carrier",
+    "s1": "ok",
+    "canon_hit": true,
+    "survives_prompt": true,
+    "neg_consistent": true,
+    "pipeline_ok": true
+   },
+   {
+    "code": "A19",
+    "name": "Chest harness only",
+    "class": "carrier",
+    "s1": "ok",
+    "canon_hit": true,
+    "survives_prompt": true,
+    "neg_consistent": true,
+    "pipeline_ok": true
+   },
+   {
+    "code": "A20",
+    "name": "Shibari chest",
+    "class": "carrier",
+    "s1": "ok",
+    "canon_hit": true,
+    "survives_prompt": true,
+    "neg_consistent": true,
+    "pipeline_ok": true
+   },
+   {
+    "code": "A21",
+    "name": "Shirt lift mid",
+    "class": "bare-state",
+    "s1": "ok",
+    "canon_hit": true,
+    "survives_prompt": true,
+    "neg_consistent": true,
+    "pipeline_ok": true
+   },
+   {
+    "code": "A22",
+    "name": "Track jacket open, zero under",
+    "class": "bare-state",
+    "s1": "missing_carrier",
+    "canon_hit": true,
+    "survives_prompt": true,
+    "neg_consistent": true,
+    "pipeline_ok": true
+   },
+   {
+    "code": "A23",
+    "name": "Arm-under / breast shelf + cover",
+    "class": "carrier",
+    "s1": "ok",
+    "canon_hit": true,
+    "survives_prompt": true,
+    "neg_consistent": true,
+    "pipeline_ok": true
+   },
+   {
+    "code": "A24",
+    "name": "Oppai rest / desk press + cover",
+    "class": "carrier",
+    "s1": "ok",
+    "canon_hit": true,
+    "survives_prompt": true,
+    "neg_consistent": true,
+    "pipeline_ok": true
+   },
+   {
+    "code": "A25",
+    "name": "Glass press",
+    "class": "exposure",
+    "s1": "missing_carrier",
+    "canon_hit": true,
+    "survives_prompt": true,
+    "neg_consistent": true,
+    "pipeline_ok": true
+   },
+   {
+    "code": "A26",
+    "name": "Oil + micro cover",
+    "class": "carrier",
+    "s1": "ok",
+    "canon_hit": true,
+    "survives_prompt": true,
+    "neg_consistent": true,
+    "pipeline_ok": true
+   },
+   {
+    "code": "A27",
+    "name": "Tanlines + micro",
+    "class": "carrier",
+    "s1": "ok",
+    "canon_hit": true,
+    "survives_prompt": true,
+    "neg_consistent": true,
+    "pipeline_ok": true
+   },
+   {
+    "code": "A28",
+    "name": "Bikini untied held (→ handbra)",
+    "class": "carrier",
+    "s1": "ok",
+    "canon_hit": true,
+    "survives_prompt": true,
+    "neg_consistent": true,
+    "pipeline_ok": true
+   },
+   {
+    "code": "A29",
+    "name": "Bandage chest strips",
+    "class": "carrier",
+    "s1": "ok",
+    "canon_hit": true,
+    "survives_prompt": true,
+    "neg_consistent": true,
+    "pipeline_ok": true
+   },
+   {
+    "code": "A30",
+    "name": "Opaque slime/gel strand",
+    "class": "carrier",
+    "s1": "ok",
+    "canon_hit": true,
+    "survives_prompt": true,
+    "neg_consistent": true,
+    "pipeline_ok": true
+   },
+   {
+    "code": "A31",
+    "name": "From-below heavy cleavage",
+    "class": "carrier",
+    "s1": "ok",
+    "canon_hit": true,
+    "survives_prompt": true,
+    "neg_consistent": true,
+    "pipeline_ok": true
+   },
+   {
+    "code": "A32",
+    "name": "Arms squeeze + open + носитель",
+    "class": "carrier",
+    "s1": "ok",
+    "canon_hit": true,
+    "survives_prompt": true,
+    "neg_consistent": true,
+    "pipeline_ok": true
+   },
+   {
+    "code": "A33",
+    "name": "Paizuri-imply framing без X",
+    "class": "carrier",
+    "s1": "ok",
+    "canon_hit": true,
+    "survives_prompt": true,
+    "neg_consistent": true,
+    "pipeline_ok": true
+   },
+   {
+    "code": "A34",
+    "name": "After-sex aesthetic + носитель",
+    "class": "carrier",
+    "s1": "ok",
+    "canon_hit": true,
+    "survives_prompt": true,
+    "neg_consistent": true,
+    "pipeline_ok": true
+   }
+  ],
+  "ok": 34,
+  "total": 34
+ },
+ "pipeline": {
+  "rplus_lab": {
+   "total": 229,
+   "fragments_checked": 229,
+   "ui": "R+ Lab (/api/t5/rplus) отдаёт каталог — выбор в UI реален"
+  },
+  "oracle_combos": {
+   "total": 50,
+   "readability_survives": 50
+  },
+  "nipple_areola_visibility": {
+   "explicit_exposure_band": "X",
+   "explicit_exposure_score": 120,
+   "tape_context_not_x": true,
+   "neg2_core_clean": true,
+   "law3_catches_suppression": true
+  }
+ },
+ "gaps": []
+}

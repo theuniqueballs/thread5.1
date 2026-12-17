@@ -285,10 +285,20 @@ class TestApplyCanonTemplate(unittest.TestCase):
         with self.assertRaises(ValueError):
             rph.apply_canon_template(slot, "A99")
 
-    def test_anti_fill_wired_to_neg(self):
-        slot = {"claim": "R+", "pos": {"wardrobe": ["x"], "weave": []}}
-        rph.apply_canon_template(slot, "A1")
-        self.assertIn("no bra", slot["neg"]["extra"])
+    def test_anti_fill_wired(self):
+        """Anti-fill доезжает до слота: положительной фразой в wardrobe
+        (A1 — «no bra» уже в формуле) либо в neg.extra (A5 — объектный
+        класс без фразы в wardrobe). Дубль в neg не создаётся: гард,
+        глушащий собственный POS-юнит, ловит конфликт-гейт (T5-54 P25)."""
+        a1 = {"claim": "R+", "pos": {"wardrobe": ["x"], "weave": []}}
+        rph.apply_canon_template(a1, "A1")
+        self.assertIn("no bra", a1["pos"]["wardrobe"])
+        self.assertNotIn("no bra", (a1["pos"].get("neg") or a1.get("neg")
+                                    or {}).get("extra", []))
+        a5 = {"claim": "R+", "pos": {"wardrobe": ["x"], "weave": []}}
+        rph.apply_canon_template(a5, "A5")
+        self.assertIn("no bra", a5["neg"]["extra"])
+        self.assertIn("no bikini top", a5["neg"]["extra"])
 
 
 class TestLaw6Gate(unittest.TestCase):

@@ -151,7 +151,38 @@
         "status": "active",
         "one_line": "large drooping fox ears hanging beside the head (never perked upright)"
       },
-      "essential_locks": null
+      "essential_locks": {
+        "pos_units": {
+          "identity": [
+            "long silver-white thick layered hair, messy side bangs partially covering one eye",
+            "bright amber slit pupils",
+            "dark bronze skin",
+            "large drooping fox ears hanging beside the head (never perked upright)",
+            "large gold hoop earrings on the fox ears"
+          ],
+          "body": [
+            "soft feminine build, full chest, full soft breasts",
+            "adult woman"
+          ]
+        },
+        "neg_guards": [
+          "human ears",
+          "round human ears",
+          "short ears",
+          "upright ears",
+          "perked ears",
+          "black hair",
+          "brown hair",
+          "blue eyes",
+          "pale skin"
+        ],
+        "no_pos_words": [],
+        "adult_markers": [
+          "adult woman"
+        ],
+        "critical_lock": "лисьи уши ВСЕГДА висят вдоль головы (никогда не стоят торчком); золотые кольца-серьги на ушах — канонический знак (в POS всегда); серебристо-белые многослойные волосы, рваная чёлка на один глаз; янтарные зрачки-щёлки; тёмная бронзовая кожа; FAM-A полный мягкий бюст; человеческие уши запрещены",
+        "identity_note": "Sol — OCID канона (Верховная Жрица, FIRE); уши-лисы с золотыми кольцами — канонический знак (в POS всегда); вид «висячие, не торчком» — критический лок"
+      }
     },
     "noa": {
       "render_tags": [

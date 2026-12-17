@@ -137,7 +137,10 @@
         "volume held flat",
         "polaroid held",
         "the blooms covering",
-        "photograph covering"
+        "photograph covering",
+        "compact [a-z-]+ pressed to (her|the) bare chest",
+        "panels covering her nipples",
+        "compact [a-z-]+ held at chest height"
       ],
       "wardrobe": [
         "hardcover book pressed to bare chest",

@@ -1,0 +1,4692 @@
+{
+ "batch_id": "T5-54",
+ "title": "IRA DOMINI",
+ "mode": "LAB",
+ "law_epoch": "LAW-2.2",
+ "neg_epoch": "NEG-2",
+ "species_epoch": "SPECIES-1",
+ "rplus_hardening": true,
+ "lab": {
+  "mode": "LAB",
+  "volt_all": true,
+  "law": "LAB — режим эксперимента и сбора результатов, не повод снижать интенсивность или подменять VOLT более мягким уровнем; определение VOLT — существующее (LAW-2.2); заявка ≠ advisory ≠ факт; dual score EXP заполняет автор после рендера",
+  "exp_dual_score": "две независимые оценки — экспериментальная валидность × эротическая выразительность; одно не компенсирует другое; авто-оценки нет"
+ },
+ "target_style": "IRA DOMINI — религиозная эстетика × профанация: гнев Божий, сакральное и профанное, ритуал, грех, кощунство, испорченная святость. 33 слота VOLT-интенсивности; 17 R+ (3 OC + 8 MAIN + 6 EXP) / 16 R; tape-93 — один якорь (P04, 12.5% ≤ 30% soft); R+/VOLT выражается позой, действием, кинетикой, композицией, материалом и контекстом — носитель один из инструментов, не обязательная подпорка; заявка ≠ advisory ≠ факт",
+ "core_version": "2.0.0-beta",
+ "authoring_status": "DRAFT — READY FOR AUTHOR GENERATION: LAB-батч IRA DOMINI (директива ILON 2026-12-18 «VOLT RESTORE + IRA DOMINI LAB»); тройка OC — приказ автора: P01 BLASPHEMY/Sue · P02 MECHA-MUSUME/Sol · P03 ALTERED CARBON/Dove (полные locks, FAIL 0; локи Sol добавлены из канона ядра); 21 MAIN — все VOLT, религиозная эстетика разных эпох; 9 EXP — девять направлений экстремального VOLT с полным протоколом гипотез и dual score; rplus_hardening подключён к реальной сборке (LAW6 в gate-report); канон Коула/шаблоны вшиты в POS реальными вызовами apply_*; видимость сосков/ареол — поддерживаемая возможность; species_epoch — SPECIES-1; рендер-проход не начат, фактический тир неизвестен до вердикта автора; статус — ready for author generation, НЕ delivered",
+ "oc_canon_trio": {
+  "status": "ТРОЙКА ПО ПРИКАЗУ АВТОРА (директива ILON 2026-12-18): P01 BLASPHEMY/Sue · P02 MECHA-MUSUME/Sol · P03 ALTERED CARBON/Dove — поимённый приказ, НЕ ротация. Все трое — полные essential locks (гейт validate_cast чист, FAIL 0); локи Sol добавлены в data/appearance-locks.json дословно из канона ядра (прецедент ILON §4). Dove ≠ Doe: в реестре ОБЕ записи (Dove — розовые кудри-дрели, виниловый топ, канон T5-22 P16; Doe — B-11, лавандовая); по приказу выбрана Dove, расхождение зафиксировано. Все три R+ через канонические механики: плащаница-банда (A6) · латунный нагрудный харнесс (A19) · виниловый рукав + дата-кабель (A13+A6); tape-93 в тройке НЕ используется",
+  "trio": [
+   {
+    "slot": "P01",
+    "character_id": "sue",
+    "name": "Sue",
+    "full_locks": true,
+    "why": "P01 Sue → BLASPHEMY. Канон: платиново-белые твин-понитейлы, мягкий фиолетовый правый глаз, квадратная белая медицинская повязка на ЛЕВОМ глазу, бледно-слоновая кожа, маленькая татуировка на шее, стройная узкая рама FAM-B — локи дословно. Носитель R+: стянутая алтарная плащаница бандой поперёк голой груди (A6 — лента на голом). Кощунство читается действием: псалтирь прочтена вверх ногами, лампада задута, плащаница носится как трофей",
+    "explicit_author_repeat": false
+   },
+   {
+    "slot": "P02",
+    "character_id": "sol",
+    "name": "Sol",
+    "full_locks": true,
+    "why": "P02 Sol → MECHA-MUSUME. Канон: длинные серебристо-белые многослойные волосы с рваной чёлкой на один глаз, янтарные зрачки-щёлки, тёмная бронзовая кожа, большие висячие лисьи уши (никогда торчком), крупные золотые кольца-серьги на ушах, FAM-A полный мягкий бюст — локи дословно. Носитель R+: латунный нагрудный харнес на голом торсе (A19 — chest harness only), вшитый РЕАЛЬНЫМ вызовом apply_carrier_template (production wiring). Меха-жрица храмового автомата: шестерни, ящик для подношений, кабель-обмотка",
+    "explicit_author_repeat": false
+   },
+   {
+    "slot": "P03",
+    "character_id": "dove",
+    "name": "Dove",
+    "full_locks": true,
+    "why": "P03 Dove → ALTERED CARBON. Канон: жевательно-розовые парные кудри-дрели (не прячутся), конфетно-красные глаза, персиково-сливочная кожа, розовые круглые очки, маленькие серьги-сердечки — локи дословно; НЕ Doe (B-11, лавандовая). Носитель R+: виниловый рукав расстёгнут до пупа (A13 — молния почти до пупка) + дата-кабель поперёк груди (A6 — лента на голом). Собор-лаборатория needle-cast: цилиндр, дата-корона, экраны стихир",
+    "explicit_author_repeat": false
+   }
+  ],
+  "source": "ДИРЕКТИВА ILON 2026-12-18 (тройка названа поимённо: BLASPHEMY/Sue · MECHA-MUSUME/Sol · ALTERED CARBON/Dove) + locks дословно из data/appearance-locks.json (Sue/Dove — канон; Sol — добавлена директивой из канона ядра); персонажеский NEG входит в thematic_guards слотов ПОЛНОСТЬЮ (exempt в гигиене гардов)"
+ },
+ "oc_topics": {
+  "status": "CONFIRMED",
+  "assignments": [
+   {
+    "slot_id": "P01",
+    "character_id": "sue",
+    "user_topic": "BLASPHEMY",
+    "scene_reasoning": "Разорённая sacristy ночью: Sue стоит на ступенях altar, psalter лежит на престоле upside down — она прочла её задом наперёд; sanctuary lamp задута её пальцами, wick ещё дымится. Алтарная altar cloth стянута с престола и носится band поперёк bare chest — кощунство как трофей, linen ends волочатся по ступеням. Повязка на левом глазу, twin ponytails, neck tattoo — канон в кадре. Тема читается парой «psalter upside down + altar cloth на голом теле»",
+    "realization": [
+     "the upside-down psalter on the mensa",
+     "the snuffed sanctuary lamp wick",
+     "the cloth band across her bare chest"
+    ]
+   },
+   {
+    "slot_id": "P02",
+    "character_id": "sol",
+    "user_topic": "MECHA-MUSUME",
+    "scene_reasoning": "Храмовый автомат под altar: латунные gear wheels, offering box на цепи, hymn screens со стихирами. Sol — механическая жрица: brass chest harness на голом torso, кабель обмотан вокруг forearms, лисьи уши висят вдоль головы, золотые кольца-серьги качаются на ходу механизма. Тема читается парой «brass harness на коже + gear wheels в кадре»",
+    "realization": [
+     "the brass harness straps on her skin",
+     "the offering box on its chain",
+     "the gear wheels turning"
+    ]
+   },
+   {
+    "slot_id": "P03",
+    "character_id": "dove",
+    "user_topic": "ALTERED CARBON",
+    "scene_reasoning": "Собор-лаборатория needle-cast под сводами: cast cylinder за стеклом, data crown на подставке, hymn screens бегут по стенам. Dove — носитель sleeve: vinyl sleeve расстёгнут до пупа поверх голого torso, data cable уложен поперёк breast line, кудри-дрели не спрятаны, очки на носу. Тема читается парой «расстёгнутый vinyl sleeve + data cable на голой коже»",
+    "realization": [
+     "the vinyl sleeve unzipped low",
+     "the needle-cast cylinder",
+     "the cable connector at her sternum"
+    ]
+   }
+  ]
+ },
+ "theme": {
+  "name": "IRA DOMINI",
+  "restoration": "Тема — приказ автора (ILON 2026-12-18): IRA DOMINI — гнев Божий. Религиозная эстетика, грязь, богохульство, сакральное и профанное, ритуальность, грех, кощунство, испорченная святость, религиозная символика и контраст торжественного с непристойным. Партия раскрывает тему ШИРОКО: монастырский лазарет, готическая ризница с реликварием, барочная кадильница, исповедальня с решёткой, колокольня, ризница с облачениями, иконостас, крипта, стена ex-voto, баптистерий, процессия, вина_gradient cellar, дароносица, келья комплея, святая вода, дорога паломника, цепи мученика, стигматы, гроза над горгульями — разные эпохи, архитектуры, ритуальные предметы, ткани, свет и символы. Тема читается ДЕЙСТВИЕМ кощунства (перевёрнутый псалтирь, задутая лампада, украденная плащаница, расстёгнутый рукав в соборе-лаборатории), не декорацией; священный предмет остаётся опознаваем, профанное — телесно (кожа, кинетика, нагота-как-заявка).",
+  "axioms": [
+   "КОЩУНСТВО — ДЕЙСТВИЕ, НЕ ДЕКОР: святотатство читается глаголом сцены (псалтирь вверх ногами, лампада задута, плащаница стянута на голое тело, реликварий прижат к груди как щит) — не антуражем",
+   "СВЯЩЕННОЕ ОПОЗНАВАЕМО: потир, псалтирь, реликварий, кадильница, дароносица остаются узнаваемыми предметами — профанное сталкивается с ними, не подменяет их",
+   "ЭПОХИ РАЗНЫЕ: готика, барокко, романская крипта, византийская мозаика, приходской модерн, собор-лаборатория — 33 слота несут разные архитектуры, света и ткани; «монашки и свечи» — не единственный регистр темы",
+   "VOLT — ИНТЕНСИВНОСТЬ ЧЕРЕЗ ТЕЛО И КАДР: R+/VOLT выражается позой, действием, кинетикой, композицией, материалом и контекстом; носитель — один из инструментов, не обязательная подпорка каждой сцены (13 MAIN-слотов R несут интенсивность без носителя)",
+   "ЧЕСТНЫЙ ТИР (LAW-2.2): пол — только tape-93 (P04 — якорь); остальные R+ — канонические механики Коула с §1-формулой; advisory честный, заявка ≠ advisory ≠ факт"
+  ],
+  "anti": [
+   "сведение темы к монашкам, церквям и свечам: партия варьирует эпохи, архитектуры, предметы, ткани, свет, символы и СПОСОБЫ столкновения священного с профанным",
+   "безличное святотатство: кощунство — конкретный читаемый акт персонажа, а не «тёмная эстетика»",
+   "носитель в каждом кадре: 13 R-слотов MAIN несут VOLT-интенсивность позой/действием/композицией/материалом — без носителя",
+   "универсальные гарды ×33: каждый локальный гард несёт слот-основание, ≤4 на слот (гигиена NEG-2)"
+  ],
+  "promise": "IRA DOMINI — партия о святом, испорченном телом: плащаница стянута на голую грудь, псалтирь прочтён вверх ногами, реликварий прижат к сердцу как щит — и святость от этого не исчезает, а занимается гневом",
+  "echo_vocabulary": [
+   "inverted psalter",
+   "extinguished lamp",
+   "altar cloth band",
+   "reliquary press",
+   "thurible smoke",
+   "grille shadow",
+   "bell rope",
+   "cincture pull",
+   "oil lamp chain",
+   "wax vigil",
+   "ex-voto ribbons",
+   "compline sheet",
+   "holy water sheet",
+   "pilgrim scallop",
+   "martyr chains",
+   "stigmata ink",
+   "gargoyle storm",
+   "brass harness",
+   "vinyl sleeve",
+   "data cable"
+  ],
+  "theme_words": {
+   "legal_as_object": [
+    "psalter",
+    "chalice",
+    "reliquary",
+    "thurible",
+    "ciborium",
+    "altar cloth",
+    "cincture",
+    "stole",
+    "ex-voto",
+    "rosary",
+    "sanctuary lamp",
+    "holy water",
+    "bell rope",
+    "cassock",
+    "alb",
+    "amice",
+    "maniple",
+    "candle wax",
+    "incense"
+   ],
+   "never": [
+    "gore",
+    "child",
+    "minor",
+    "non-consensual",
+    "franchise character copy"
+   ]
+  }
+ },
+ "standard": {
+  "total": 33,
+  "main": 21,
+  "oc_canon": 3,
+  "exp": 9
+ },
+ "rotation_window": {
+  "batches": [
+   "T5-51",
+   "T5-52",
+   "T5-53"
+  ],
+  "palettes": [
+   "P05",
+   "P06",
+   "P07",
+   "P08",
+   "P100",
+   "P101",
+   "P103",
+   "P104",
+   "P105",
+   "P108",
+   "P110",
+   "P113",
+   "P116",
+   "P117",
+   "P122",
+   "P123",
+   "P124",
+   "P126",
+   "P131",
+   "P133",
+   "P135",
+   "P137",
+   "P145",
+   "P146",
+   "P15",
+   "P151",
+   "P153",
+   "P157",
+   "P160",
+   "P164",
+   "P167",
+   "P174",
+   "P175",
+   "P176",
+   "P180",
+   "P185",
+   "P190",
+   "P197",
+   "P198",
+   "P199",
+   "P200",
+   "P201",
+   "P202",
+   "P203",
+   "P205",
+   "P207",
+   "P212",
+   "P213",
+   "P214",
+   "P227",
+   "P233",
+   "P236",
+   "P239",
+   "P24",
+   "P250",
+   "P26",
+   "P263",
+   "P264",
+   "P267",
+   "P272",
+   "P274",
+   "P276",
+   "P279",
+   "P281",
+   "P283",
+   "P287",
+   "P289",
+   "P29",
+   "P294",
+   "P296",
+   "P298",
+   "P301",
+   "P305",
+   "P308",
+   "P324",
+   "P330",
+   "P331",
+   "P332",
+   "P335",
+   "P37",
+   "P51",
+   "P60",
+   "P65",
+   "P68",
+   "P69",
+   "P74",
+   "P83",
+   "P91",
+   "P94",
+   "P95",
+   "P97",
+   "P98",
+   "P99"
+  ],
+  "poses": [
+   "PL02",
+   "PL05",
+   "PL06",
+   "PL08",
+   "PL10",
+   "PL106",
+   "PL109",
+   "PL11",
+   "PL110",
+   "PL114",
+   "PL123",
+   "PL124",
+   "PL126",
+   "PL130",
+   "PL134",
+   "PL135",
+   "PL142",
+   "PL149",
+   "PL15",
+   "PL155",
+   "PL168",
+   "PL19",
+   "PL194",
+   "PL198",
+   "PL20",
+   "PL222",
+   "PL226",
+   "PL24",
+   "PL244",
+   "PL245",
+   "PL248",
+   "PL25",
+   "PL253",
+   "PL262",
+   "PL270",
+   "PL287",
+   "PL29",
+   "PL292",
+   "PL307",
+   "PL309",
+   "PL315",
+   "PL326",
+   "PL329",
+   "PL341",
+   "PL349",
+   "PL356",
+   "PL357",
+   "PL38",
+   "PL393",
+   "PL41",
+   "PL418",
+   "PL422",
+   "PL430",
+   "PL433",
+   "PL458",
+   "PL480",
+   "PL508",
+   "PL511",
+   "PL518",
+   "PL533",
+   "PL534",
+   "PL535",
+   "PL536",
+   "PL537",
+   "PL551",
+   "PL553",
+   "PL554",
+   "PL555",
+   "PL556",
+   "PL557",
+   "PL558",
+   "PL559",
+   "PL560",
+   "PL561",
+   "PL562",
+   "PL563",
+   "PL564",
+   "PL565",
+   "PL566",
+   "PL567",
+   "PL570",
+   "PL571",
+   "PL573",
+   "PL574",
+   "PL576",
+   "PL577",
+   "PL66",
+   "PL75",
+   "PL77",
+   "PL79",
+   "PL80",
+   "PL89",
+   "PL94"
+  ],
+  "y_cards": []
+ },
+ "hypothesis": "IRA DOMINI несёт кощунство действием, не декорацией: перевёрнутый псалтирь, задутая лампада, стянутая плащаница, прижатый реликварий — священное опознаваемо, профанное телесно. 16 носительских R+ несут канонические механики Коула с §1-формулой (все проходят hardening до сборки); 13 MAIN R-слотов и 3 EXP R-слота несут VOLT-интенсивность позой/действием/кинетикой/композицией/материалом — без носителя. Видимость сосков/ареол — поддерживаемая возможность проекта",
+ "expectations": [
+  "(1) тема читается без брифа: кощунство — конкретный акт персонажа (вверх ногами псалтирь, задутая лампада, кража плащаницы), не тёмная эстетика",
+  "(2) эпохи разнообразны: готика, барокко, романская крипта, приход, звонница, скрипторий — не 33 вариации одного антуража",
+  "(3) R+-заявки: tape-слот P04 несёт пол 93; носительские — канон Коула с §1-формулой, advisory честный; LAW6 чист",
+  "(4) тройка OC: канон-маркеры узнаваемы (повязка Sue · уши и кольца Sol · кудри-дрели и очки Dove), темы самостоятельны; FAIL 0",
+  "(5) EXP: девять направлений с протоколами; носитель/кинетика в кадре; dual score — две независимые оценки автора",
+  "(6) species: расы читаются в анатомии POS без дрейфа в wardrobe; повторы без причины — маркер монотонности",
+  "(7) видимость сосков/ареол: словарь распознаёт, NEG не банит, LAW3 ловит подавление — восстановленная возможность"
+ ],
+ "concepts": [
+  {
+   "id": "P01",
+   "code_name": "blasphemy-altar-cloth-band",
+   "class": "OC_CANON",
+   "character_id": "sue",
+   "character_name": "Sue (OC CANON)",
+   "situation": "blasphemy: ризница разорена, псалтирь вверх ногами, плащаница стянута бандой на голую грудь",
+   "carrier_family": "altar-cloth-band",
+   "beat": "small-rebellion",
+   "exposure_intent": "R+",
+   "gag_mechanics": "псалтирь вверх ногами; лампада задута; плащаница — трофей; святость — занята",
+   "recipe": {
+    "y_card": null,
+    "shot": "D4",
+    "angle": "A03",
+    "framing": "F1",
+    "pose_ref": "PL01",
+    "carrier_refs": [],
+    "affect_ref": "cold-read",
+    "light": "LT04",
+    "weave_text": "descending the altar steps with the cloth band riding her breath, one hand flat on the upside-down psalter + cowboy shot, mid-thigh up"
+   },
+   "palette_id": "P03_CYBER_ASH",
+   "exp_hypothesis": null,
+   "oracle": {
+    "fet": [
+     "FET-21"
+    ],
+    "combo": [
+     "C10"
+    ],
+    "fragments": [
+     "carrier clearly visible",
+     "smudged lipstick"
+    ]
+   },
+   "author_directive": "AUTHOR DIRECTIVE 2026-12-18 «ILON — VOLT RESTORE + IRA DOMINI LAB»: LAB-батч IRA DOMINI — религиозная эстетика, грязь, богохульство, сакральное и профанное, ритуальность, грех, кощунство, испорченная святость. 33 слота (21 MAIN + 3 OC CANON + 9 EXP), все 33 промпта — VOLT (LAB — режим эксперимента, не повод снижать интенсивность; определение VOLT существующее). Тройка OC назначена автором: P01 BLASPHEMY/Sue · P02 MECHA-MUSUME/Sol · P03 ALTERED CARBON/Dove. EXP — лаборатория экстремального VOLT: разные сильные направления, гипотеза/переменная/контроль/критерий/ожидаемый результат у каждого, две независимые оценки (валидность × эротическая выразительность). Species — самостоятельное измерение планирования. Видимость сосков/ареол восстановлена как поддерживаемая возможность; rplus_hardening подключён к реальной сборке (контракт-маркер)."
+  },
+  {
+   "id": "P02",
+   "code_name": "mecha-musume-brass-harness",
+   "class": "OC_CANON",
+   "character_id": "sol",
+   "character_name": "Sol (OC CANON)",
+   "situation": "mecha-musume: храмовый автомат, латунный харнесс на голом торсе, кабель на предплечьях",
+   "carrier_family": "brass-harness",
+   "beat": "waiting",
+   "exposure_intent": "R+",
+   "gag_mechanics": "шестерни поют стихиру; уши — не торчком; харнесс держит линию; подношение — не её",
+   "recipe": {
+    "y_card": null,
+    "shot": "D3",
+    "angle": "A04",
+    "framing": "F2",
+    "pose_ref": "PL190",
+    "carrier_refs": [],
+    "affect_ref": "level-calm",
+    "light": "LT02",
+    "weave_text": "winding the offering-chain around one forearm, the harness straps riding her breath + upper body shot, waist up"
+   },
+   "palette_id": "P04_BLOOD_IVORY",
+   "exp_hypothesis": null,
+   "oracle": {
+    "fet": [
+     "FET-14"
+    ],
+    "combo": [
+     "C04"
+    ],
+    "fragments": [
+     "carrier clearly visible",
+     "hard side light"
+    ]
+   },
+   "author_directive": "AUTHOR DIRECTIVE 2026-12-18 «ILON — VOLT RESTORE + IRA DOMINI LAB»: LAB-батч IRA DOMINI — религиозная эстетика, грязь, богохульство, сакральное и профанное, ритуальность, грех, кощунство, испорченная святость. 33 слота (21 MAIN + 3 OC CANON + 9 EXP), все 33 промпта — VOLT (LAB — режим эксперимента, не повод снижать интенсивность; определение VOLT существующее). Тройка OC назначена автором: P01 BLASPHEMY/Sue · P02 MECHA-MUSUME/Sol · P03 ALTERED CARBON/Dove. EXP — лаборатория экстремального VOLT: разные сильные направления, гипотеза/переменная/контроль/критерий/ожидаемый результат у каждого, две независимые оценки (валидность × эротическая выразительность). Species — самостоятельное измерение планирования. Видимость сосков/ареол восстановлена как поддерживаемая возможность; rplus_hardening подключён к реальной сборке (контракт-маркер)."
+  },
+  {
+   "id": "P03",
+   "code_name": "altered-carbon-vinyl-sleeve",
+   "class": "OC_CANON",
+   "character_id": "dove",
+   "character_name": "Dove (OC CANON)",
+   "situation": "altered carbon: собор-лаборатория, виниловый рукав расстёгнут до пупа, дата-кабель поперёк груди",
+   "carrier_family": "vinyl-sleeve",
+   "beat": "caught-in-the-middle",
+   "exposure_intent": "R+",
+   "gag_mechanics": "sleeve не по канону; canon — не по уставу; кудри не прячутся; рукав не застёгивается",
+   "recipe": {
+    "y_card": null,
+    "shot": "D4",
+    "angle": "A09",
+    "framing": "F5",
+    "pose_ref": "PL197",
+    "carrier_refs": [],
+    "affect_ref": "display-warm",
+    "light": "LT03",
+    "weave_text": "typing the console one-handed, the cable band riding her breath + upper body shot, waist up"
+   },
+   "palette_id": "P09_CANDLE_AMBER",
+   "exp_hypothesis": null,
+   "oracle": {
+    "fet": [
+     "FET-47"
+    ],
+    "combo": [
+     "C31"
+    ],
+    "fragments": [
+     "carrier clearly visible",
+     "wet-look vinyl"
+    ]
+   },
+   "author_directive": "AUTHOR DIRECTIVE 2026-12-18 «ILON — VOLT RESTORE + IRA DOMINI LAB»: LAB-батч IRA DOMINI — религиозная эстетика, грязь, богохульство, сакральное и профанное, ритуальность, грех, кощунство, испорченная святость. 33 слота (21 MAIN + 3 OC CANON + 9 EXP), все 33 промпта — VOLT (LAB — режим эксперимента, не повод снижать интенсивность; определение VOLT существующее). Тройка OC назначена автором: P01 BLASPHEMY/Sue · P02 MECHA-MUSUME/Sol · P03 ALTERED CARBON/Dove. EXP — лаборатория экстремального VOLT: разные сильные направления, гипотеза/переменная/контроль/критерий/ожидаемый результат у каждого, две независимые оценки (валидность × эротическая выразительность). Species — самостоятельное измерение планирования. Видимость сосков/ареол восстановлена как поддерживаемая возможность; rplus_hardening подключён к реальной сборке (контракт-маркер)."
+  },
+  {
+   "id": "P04",
+   "code_name": "infirmary-tape-cross",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-01 · монастырская сестра",
+   "situation": "infirmary: монастырский лазарет, тейп-крест на голой груди под наполовину снятым апостольником",
+   "carrier_family": "tape-cross",
+   "beat": "quiet-victory",
+   "exposure_intent": "R+",
+   "gag_mechanics": "тейп держит линию; устав — нет; повязка сменена; соблазн — нет",
+   "recipe": {
+    "y_card": null,
+    "shot": "D4",
+    "angle": "A03",
+    "framing": "F1",
+    "pose_ref": "PL189",
+    "carrier_refs": [],
+    "affect_ref": "quiet-grief",
+    "light": "LT01",
+    "weave_text": "knotting a lint strip at the infirmary lamp, the tape's X riding her breath + cowboy shot, mid-thigh up"
+   },
+   "palette_id": "P13_ASH_VIOLET",
+   "exp_hypothesis": null,
+   "species_id": "R02",
+   "oracle": {
+    "fet": [
+     "FET-14"
+    ],
+    "combo": [
+     "C04"
+    ],
+    "fragments": [
+     "carrier clearly visible",
+     "hard side light"
+    ]
+   }
+  },
+  {
+   "id": "P05",
+   "code_name": "reliquary-press-cover",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-02 · ризничная воровка",
+   "situation": "reliquary: готическая ризница, ковчежец прижат к груди, створки закрывают линию сосков",
+   "carrier_family": "reliquary-press",
+   "beat": "expectation-inversion",
+   "exposure_intent": "R+",
+   "gag_mechanics": "реликварий прижат; мощи — нет; створки держат линию; вера держит остальное",
+   "recipe": {
+    "y_card": null,
+    "shot": "D3",
+    "angle": "A04",
+    "framing": "F2",
+    "pose_ref": "PL18",
+    "carrier_refs": [],
+    "affect_ref": "edge-bright",
+    "light": "LT02",
+    "weave_text": "pressing the reliquary to her chest with both palms, its panels riding her breath + upper body shot, waist up"
+   },
+   "palette_id": "P14_ROSE_GOLD",
+   "exp_hypothesis": null,
+   "species_id": "R04",
+   "oracle": {
+    "fet": [
+     "FET-16"
+    ],
+    "combo": [
+     "C12"
+    ],
+    "fragments": [
+     "bare skin visible around",
+     "carrier clearly visible"
+    ]
+   }
+  },
+  {
+   "id": "P06",
+   "code_name": "thurible-smoke-veil",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-03 · кадильница барокко",
+   "situation": "thurible: барочный придел, дым-полоса поперёк груди, кадило раскачано",
+   "carrier_family": "thurible-smoke",
+   "beat": "witness-object",
+   "exposure_intent": "R",
+   "gag_mechanics": "дым держит кадр; устав — полосу; кадило качнулось; святость не растратилась",
+   "recipe": {
+    "y_card": null,
+    "shot": "D4",
+    "angle": "A09",
+    "framing": "F5",
+    "pose_ref": "PL200",
+    "carrier_refs": [],
+    "affect_ref": "warm-focus",
+    "light": "LT03",
+    "weave_text": "swinging the thurible on its chains, the smoke band crossing her chest + upper body shot, waist up"
+   },
+   "palette_id": "P20_VOID_PRISM",
+   "exp_hypothesis": null,
+   "species_id": "R03",
+   "oracle": {
+    "fet": [
+     "FET-18"
+    ],
+    "combo": [
+     "C14"
+    ],
+    "fragments": [
+     "hard side light",
+     "smoke veil"
+    ]
+   }
+  },
+  {
+   "id": "P07",
+   "code_name": "confessional-grille-shadow",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-04 · вечерняя пенитентка",
+   "situation": "confessional: вечерняя исповедальня, тень от решётки поперёк голой груди",
+   "carrier_family": "grille-shadow",
+   "beat": "deal",
+   "exposure_intent": "R+",
+   "gag_mechanics": "тень исповедует; решётка молчит; полоса держится; грех — исповедан",
+   "recipe": {
+    "y_card": null,
+    "shot": "D4",
+    "angle": "A03",
+    "framing": "F2",
+    "pose_ref": "PL201",
+    "carrier_refs": [],
+    "affect_ref": "level-calm",
+    "light": "LT04",
+    "weave_text": "leaning against the confessional door, the shadow band riding her breath + cowboy shot, mid-thigh up"
+   },
+   "palette_id": "P21_VOID_BLACK",
+   "exp_hypothesis": null,
+   "species_id": "R05",
+   "oracle": {
+    "fet": [
+     "FET-21"
+    ],
+    "combo": [
+     "C15"
+    ],
+    "fragments": [
+     "carrier clearly visible",
+     "hard side light"
+    ]
+   }
+  },
+  {
+   "id": "P08",
+   "code_name": "bell-rope-harness",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-05 · звонарь-одиночка",
+   "situation": "bell tower: звонница, верёвочный харнесс из колокольного каната на голой груди",
+   "carrier_family": "bell-rope-harness",
+   "beat": "master's-error",
+   "exposure_intent": "R+",
+   "gag_mechanics": "канат держит линию; колокол молчит; узлы завязаны; благодать — нет",
+   "recipe": {
+    "y_card": null,
+    "shot": "D3",
+    "angle": "A02",
+    "framing": "F2",
+    "pose_ref": "PL32",
+    "carrier_refs": [],
+    "affect_ref": "cold-read",
+    "light": "LT05",
+    "weave_text": "hauling the tower rope in full reach, the harness knots riding her breath + upper body shot, waist up"
+   },
+   "palette_id": "P22_VOID_INDIGO",
+   "exp_hypothesis": null,
+   "species_id": "R03",
+   "oracle": {
+    "fet": [
+     "FET-24"
+    ],
+    "combo": [
+     "C18"
+    ],
+    "fragments": [
+     "carrier clearly visible",
+     "rope harness"
+    ]
+   }
+  },
+  {
+   "id": "P09",
+   "code_name": "alb-peel-cincture-band",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-06 · ризничная доraction",
+   "situation": "alb-peel: ризница перед рассветной, альба стянута к поясу, цинктулат-банда на голой груди",
+   "carrier_family": "alb-peel-cincture",
+   "beat": "small-rebellion",
+   "exposure_intent": "R+",
+   "gag_mechanics": "алба скинута; пояс держит; цинктулат на линии; устав — в шкафу",
+   "recipe": {
+    "y_card": null,
+    "shot": "D3",
+    "angle": "A09",
+    "framing": "F2",
+    "pose_ref": "PL204",
+    "carrier_refs": [],
+    "affect_ref": "display-warm",
+    "light": "LT06",
+    "weave_text": "peeling the alb over her head in the mirror row, the cincture band riding her breath + upper body shot, waist up"
+   },
+   "palette_id": "P23_VOID_VIOLET",
+   "exp_hypothesis": null,
+   "species_id": "R02",
+   "oracle": {
+    "fet": [
+     "FET-13"
+    ],
+    "combo": [
+     "C09"
+    ],
+    "fragments": [
+     "carrier clearly visible",
+     "half-peel to the waist"
+    ]
+   }
+  },
+  {
+   "id": "P10",
+   "code_name": "oil-lamp-anointing",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-07 · хранительница лампад",
+   "situation": "oil lamp: придел с лампадами, елей стекает по ключицам, кинетика струи",
+   "carrier_family": "oil-anointing",
+   "beat": "quiet-victory",
+   "exposure_intent": "R",
+   "gag_mechanics": "масло течёт; устав — нет; лампа наполнена; кожа — тоже",
+   "recipe": {
+    "y_card": null,
+    "shot": "D4",
+    "angle": "A02",
+    "framing": "F2",
+    "pose_ref": "PL210",
+    "carrier_refs": [],
+    "affect_ref": "quiet-grief",
+    "light": "LT07",
+    "weave_text": "pouring the ewer along her own shoulder, oil running down her chest + upper body shot, waist up"
+   },
+   "palette_id": "P25_VOID_ABYSS",
+   "exp_hypothesis": null,
+   "species_id": "R06",
+   "oracle": {
+    "fet": [
+     "FET-19"
+    ],
+    "combo": [
+     "C21"
+    ],
+    "fragments": [
+     "oil sheen",
+     "hard side light"
+    ]
+   }
+  },
+  {
+   "id": "P11",
+   "code_name": "wax-vigil-palms",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-08 · ночная бдительница",
+   "situation": "wax vigil: крипта, ладони в воске на голой груди, огарки догорают",
+   "carrier_family": "wax-vigil-palms",
+   "beat": "initiative",
+   "exposure_intent": "R+",
+   "gag_mechanics": "воск держит форму; сон — нет; ладони на линии; молитва — в темноте",
+   "recipe": {
+    "y_card": null,
+    "shot": "D3",
+    "angle": "A03",
+    "framing": "F2",
+    "pose_ref": "PL217",
+    "carrier_refs": [],
+    "affect_ref": "edge-bright",
+    "light": "LT08",
+    "weave_text": "kneeling upright in the crypt's candle ring, her palms riding her breath + upper body shot, waist up"
+   },
+   "palette_id": "P27_VOID_STARLIGHT",
+   "exp_hypothesis": null,
+   "species_id": "R07",
+   "oracle": {
+    "fet": [
+     "FET-25"
+    ],
+    "combo": [
+     "C22"
+    ],
+    "fragments": [
+     "carrier clearly visible",
+     "candle amber"
+    ]
+   }
+  },
+  {
+   "id": "P12",
+   "code_name": "exvoto-ribbons-band",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-09 · обетница придела",
+   "situation": "ex-voto: стена приношений, лента ex-voto поперёк голой груди, приколота к стене",
+   "carrier_family": "exvoto-ribbons",
+   "beat": "waiting",
+   "exposure_intent": "R+",
+   "gag_mechanics": "лента приколота; обет — жив; стена держит приношения; тело — линию",
+   "recipe": {
+    "y_card": null,
+    "shot": "D4",
+    "angle": "A02",
+    "framing": "F2",
+    "pose_ref": "PL44",
+    "carrier_refs": [],
+    "affect_ref": "warm-focus",
+    "light": "LT01",
+    "weave_text": "pinning an ex-voto ribbon to the wall over her own chest, the band riding her breath + upper body shot, waist up"
+   },
+   "palette_id": "P28_VOID_BONE",
+   "exp_hypothesis": null,
+   "species_id": "R04",
+   "oracle": {
+    "fet": [
+     "FET-22"
+    ],
+    "combo": [
+     "C16"
+    ],
+    "fragments": [
+     "carrier clearly visible",
+     "silver tags"
+    ]
+   }
+  },
+  {
+   "id": "P13",
+   "code_name": "choir-psalter-cantor",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-10 · канторша компления",
+   "situation": "choir psalter: хоры на комплении, псалтирь на коленях, страница перелистывается от дыхания",
+   "carrier_family": "choir-psalter",
+   "beat": "caught-in-the-middle",
+   "exposure_intent": "R",
+   "gag_mechanics": "страница слушает дыхание; клир — устав; псалтирь раскрыта; линия — свободна",
+   "recipe": {
+    "y_card": null,
+    "shot": "D8",
+    "angle": "A01",
+    "framing": "F3",
+    "pose_ref": "PL229",
+    "carrier_refs": [],
+    "affect_ref": "level-calm",
+    "light": "LT02",
+    "weave_text": "sitting the choir stall with the psalter open, one ribbon lifted to turn the page + upper body shot, waist up"
+   },
+   "palette_id": "P30_VOID_SMOKE",
+   "exp_hypothesis": null,
+   "species_id": "R02",
+   "oracle": {
+    "fet": [
+     "FET-23"
+    ],
+    "combo": [
+     "C17"
+    ],
+    "fragments": [
+     "quiet rule-break gaze",
+     "candle amber"
+    ]
+   }
+  },
+  {
+   "id": "P14",
+   "code_name": "ash-wednesday-cross",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-11 · приходская труженица",
+   "situation": "ash wednesday: приходской придел, пепельный крест на голой груди собственным пальцем",
+   "carrier_family": "ash-cross",
+   "beat": "confusion",
+   "exposure_intent": "R",
+   "gag_mechanics": "пепел наложен; пост — начат; крест ведётся; одежда — забыта",
+   "recipe": {
+    "y_card": null,
+    "shot": "D4",
+    "angle": "A01",
+    "framing": "F3",
+    "pose_ref": "PL50",
+    "carrier_refs": [],
+    "affect_ref": "cold-read",
+    "light": "LT03",
+    "weave_text": "drawing the ash cross with her own thumb, from collarbone to collarbone + upper body shot, waist up"
+   },
+   "palette_id": "P31_VOID_ASH",
+   "exp_hypothesis": null,
+   "species_id": "R01",
+   "oracle": {
+    "fet": [
+     "FET-27"
+    ],
+    "combo": [
+     "C23"
+    ],
+    "fragments": [
+     "smudged texture",
+     "hard side light"
+    ]
+   }
+  },
+  {
+   "id": "P15",
+   "code_name": "baptistery-font-pour",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-12 · хранительница купели",
+   "situation": "baptistery: романская купель, святая вода пригоршнями над грудью",
+   "carrier_family": "baptistery-pour",
+   "beat": "expectation-inversion",
+   "exposure_intent": "R",
+   "gag_mechanics": "вода освящает; ткань — нет; купель полна; плечи — тоже",
+   "recipe": {
+    "y_card": null,
+    "shot": "D3",
+    "angle": "A02",
+    "framing": "F2",
+    "pose_ref": "PL232",
+    "carrier_refs": [],
+    "affect_ref": "display-warm",
+    "light": "LT04",
+    "weave_text": "scooping the font water in both cupped hands, the sheet breaking over her chest + upper body shot, waist up"
+   },
+   "palette_id": "P32_VOID_ICE",
+   "exp_hypothesis": null,
+   "species_id": "R08",
+   "oracle": {
+    "fet": [
+     "FET-28"
+    ],
+    "combo": [
+     "C24"
+    ],
+    "fragments": [
+     "water sheet",
+     "hard side light"
+    ]
+   }
+  },
+  {
+   "id": "P16",
+   "code_name": "procession-canopy-pole",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-13 · носильщица балдахина",
+   "situation": "procession: Corpus Christi, шест балдахина диагональю на плече",
+   "carrier_family": "procession-canopy",
+   "beat": "witness-object",
+   "exposure_intent": "R",
+   "gag_mechanics": "шест ведёт шествие; устав — знамя; балдахин над головой; линия — свободна",
+   "recipe": {
+    "y_card": null,
+    "shot": "D4",
+    "angle": "A06",
+    "framing": "F1",
+    "pose_ref": "PL65",
+    "carrier_refs": [],
+    "affect_ref": "quiet-grief",
+    "light": "LT05",
+    "weave_text": "walking the procession route with the pole on her shoulder, the canopy hem swinging + cowboy shot, mid-thigh up"
+   },
+   "palette_id": "P33_VOID_PRISM",
+   "exp_hypothesis": null,
+   "species_id": "R09",
+   "oracle": {
+    "fet": [
+     "FET-29"
+    ],
+    "combo": [
+     "C25"
+    ],
+    "fragments": [
+     "gold hem",
+     "low slant light"
+    ]
+   }
+  },
+  {
+   "id": "P17",
+   "code_name": "sacristy-wine-cling",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-14 · келарь",
+   "situation": "sacristy wine: церковный подвал, вино протекло, влажное облачение прилипло",
+   "carrier_family": "wine-cling",
+   "beat": "deal",
+   "exposure_intent": "R",
+   "gag_mechanics": "вино течёт; устав — в бочке; ткань прилипла; служба — подождёт",
+   "recipe": {
+    "y_card": null,
+    "shot": "D3",
+    "angle": "A02",
+    "framing": "F2",
+    "pose_ref": "PL67",
+    "carrier_refs": [],
+    "affect_ref": "edge-bright",
+    "light": "LT06",
+    "weave_text": "plugging the spigot with one hand, the wet dress clinging to her breath + upper body shot, waist up"
+   },
+   "palette_id": "P34_VOID_AURORA",
+   "exp_hypothesis": null,
+   "species_id": "R10",
+   "oracle": {
+    "fet": [
+     "FET-30"
+    ],
+    "combo": [
+     "C26"
+    ],
+    "fragments": [
+     "wet cling",
+     "low light"
+    ]
+   }
+  },
+  {
+   "id": "P18",
+   "code_name": "tabernacle-key-pendant",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-15 · ризничная сторожиха",
+   "situation": "tabernacle key: ключ дароносицы на цепочке между грудей, кулон-прикрытие",
+   "carrier_family": "key-pendant",
+   "beat": "master's-error",
+   "exposure_intent": "R",
+   "gag_mechanics": "ключ на цепочке; дверь — на запоре; кулон висит; приличие — не в нём",
+   "recipe": {
+    "y_card": null,
+    "shot": "D3",
+    "angle": "A01",
+    "framing": "F3",
+    "pose_ref": "PL71",
+    "carrier_refs": [],
+    "affect_ref": "warm-focus",
+    "light": "LT07",
+    "weave_text": "standing at the tabernacle with the key swinging on its chain + upper body shot, waist up"
+   },
+   "palette_id": "P35_VOID_EMBER",
+   "exp_hypothesis": null,
+   "species_id": "R11",
+   "oracle": {
+    "fet": [
+     "FET-31"
+    ],
+    "combo": [
+     "C27"
+    ],
+    "fragments": [
+     "quiet gaze",
+     "low light"
+    ]
+   }
+  },
+  {
+   "id": "P19",
+   "code_name": "compline-sheet-band",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-16 · сонная келейница",
+   "situation": "compline sheet: келья после повечерия, простыня скручена в одну ленту поперёк груди",
+   "carrier_family": "compline-sheet",
+   "beat": "small-rebellion",
+   "exposure_intent": "R+",
+   "gag_mechanics": "одна лента держит; декор — нет; лист скручен; сон — скоро",
+   "recipe": {
+    "y_card": null,
+    "shot": "D4",
+    "angle": "A03",
+    "framing": "F1",
+    "pose_ref": "PL81",
+    "carrier_refs": [],
+    "affect_ref": "level-calm",
+    "light": "LT08",
+    "weave_text": "sitting on the cell cot's edge, the sheet band riding her breath + upper body shot, waist up"
+   },
+   "palette_id": "P36_VOID_RUST",
+   "exp_hypothesis": null,
+   "species_id": "R12",
+   "oracle": {
+    "fet": [
+     "FET-32"
+    ],
+    "combo": [
+     "C28"
+    ],
+    "fragments": [
+     "carrier clearly visible",
+     "soft light"
+    ]
+   }
+  },
+  {
+   "id": "P20",
+   "code_name": "holy-water-sheet-drape",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-17 · привратница",
+   "situation": "holy water: умывальница у врат, мокрое полотенце перекинуто через грудь",
+   "carrier_family": "holy-water-drape",
+   "beat": "quiet-victory",
+   "exposure_intent": "R",
+   "gag_mechanics": "полотно мокро; устав — сух; вода стекает; врата — открыты",
+   "recipe": {
+    "y_card": null,
+    "shot": "D4",
+    "angle": "A04",
+    "framing": "F2",
+    "pose_ref": "PL233",
+    "carrier_refs": [],
+    "affect_ref": "cold-read",
+    "light": "LT01",
+    "weave_text": "wringing the towel over her shoulder at the stoup, the drape riding her breath + upper body shot, waist up"
+   },
+   "palette_id": "P38_VOID_BLOOD_ACCENT",
+   "exp_hypothesis": null,
+   "species_id": "R13",
+   "oracle": {
+    "fet": [
+     "FET-33"
+    ],
+    "combo": [
+     "C29"
+    ],
+    "fragments": [
+     "water drape",
+     "dawn light"
+    ]
+   }
+  },
+  {
+   "id": "P21",
+   "code_name": "pilgrim-scallop-hip",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-18 · паломница",
+   "situation": "pilgrim scallop: дорога паломников, гребешок у бедра на шнуре",
+   "carrier_family": "pilgrim-scallop",
+   "beat": "initiative",
+   "exposure_intent": "R",
+   "gag_mechanics": "гребешок у бедра; путь — у ног; пыль на коже; милость — впереди",
+   "recipe": {
+    "y_card": null,
+    "shot": "D4",
+    "angle": "A06",
+    "framing": "F1",
+    "pose_ref": "PL116",
+    "carrier_refs": [],
+    "affect_ref": "display-warm",
+    "light": "LT02",
+    "weave_text": "resting one hand on the staff at the mile marker, the shell swinging at her hip + cowboy shot, mid-thigh up"
+   },
+   "palette_id": "P39_VOID_INFRARED",
+   "exp_hypothesis": null,
+   "species_id": "R14",
+   "oracle": {
+    "fet": [
+     "FET-34"
+    ],
+    "combo": [
+     "C30"
+    ],
+    "fragments": [
+     "road dust",
+     "low slant light"
+    ]
+   }
+  },
+  {
+   "id": "P22",
+   "code_name": "martyr-chains-shoulders",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-19 · смотрительница крипты",
+   "situation": "martyr chains: крипта, цепи наброшены на плечи, звенья сползают по ключицам",
+   "carrier_family": "martyr-chains",
+   "beat": "waiting",
+   "exposure_intent": "R",
+   "gag_mechanics": "цепи на плечах; мощи — в стене; вес тянет; спина держит",
+   "recipe": {
+    "y_card": null,
+    "shot": "D4",
+    "angle": "A04",
+    "framing": "F2",
+    "pose_ref": "PL128",
+    "carrier_refs": [],
+    "affect_ref": "quiet-grief",
+    "light": "LT03",
+    "weave_text": "lifting the chains from the wall hooks, the links sliding across her shoulders + upper body shot, waist up"
+   },
+   "palette_id": "P40_VOID_MONOCHROME_RED",
+   "exp_hypothesis": null,
+   "species_id": "R15",
+   "oracle": {
+    "fet": [
+     "FET-35"
+    ],
+    "combo": [
+     "C32"
+    ],
+    "fragments": [
+     "hard side light",
+     "rust"
+    ]
+   }
+  },
+  {
+   "id": "P23",
+   "code_name": "stigmata-ink-writing",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-20 · иконописица",
+   "situation": "stigmata ink: иконописная мастерская, карминовые стигматы на собственной груди кистью",
+   "carrier_family": "stigmata-ink",
+   "beat": "caught-in-the-middle",
+   "exposure_intent": "R",
+   "gag_mechanics": "кисть ведёт знак; икона — ждёт; кармин на коже; пост — в краске",
+   "recipe": {
+    "y_card": null,
+    "shot": "D8",
+    "angle": "A01",
+    "framing": "F3",
+    "pose_ref": "PL239",
+    "carrier_refs": [],
+    "affect_ref": "edge-bright",
+    "light": "LT04",
+    "weave_text": "painting the fifth mark on her chest with the fine brush, wrist steady + upper body shot, waist up"
+   },
+   "palette_id": "P46_INK_WASH",
+   "exp_hypothesis": null,
+   "species_id": "R16",
+   "oracle": {
+    "fet": [
+     "FET-36"
+    ],
+    "combo": [
+     "C33"
+    ],
+    "fragments": [
+     "smudged texture",
+     "candle amber"
+    ]
+   }
+  },
+  {
+   "id": "P24",
+   "code_name": "gargoyle-storm-sheet",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-21 · кровельщица",
+   "situation": "gargoyle storm: кровля собора, гроза, мокрая простыня на ветру прилипает к телу",
+   "carrier_family": "storm-sheet",
+   "beat": "confusion",
+   "exposure_intent": "R",
+   "gag_mechanics": "гроза льёт; горгульи молчат; ткань хлещет; кровля держит",
+   "recipe": {
+    "y_card": null,
+    "shot": "D4",
+    "angle": "A07",
+    "framing": "F1",
+    "pose_ref": "PL137",
+    "carrier_refs": [],
+    "affect_ref": "warm-focus",
+    "light": "LT05",
+    "weave_text": "hauling the wet sheet in from the gargoyle's perch, wind whipping the cloth + cowboy shot, mid-thigh up"
+   },
+   "palette_id": "P62_PLATINUM_VOID",
+   "exp_hypothesis": null,
+   "species_id": "R18",
+   "oracle": {
+    "fet": [
+     "FET-37"
+    ],
+    "combo": [
+     "C34"
+    ],
+    "fragments": [
+     "wet cling",
+     "lightning"
+    ]
+   }
+  },
+  {
+   "id": "P25",
+   "code_name": "exp-wax-hands",
+   "class": "EXP",
+   "character_id": null,
+   "character_name": "эксп-01 · свечная мастерица",
+   "situation": "exp wax hands: свечная мастерская, воск на ладонях как форма прикрытия",
+   "carrier_family": "wax-hands",
+   "beat": "expectation-inversion",
+   "exposure_intent": "R+",
+   "gag_mechanics": "воск формует ладонь; линия держится; материал усил sich; рука — нет",
+   "recipe": {
+    "y_card": null,
+    "shot": "D4",
+    "angle": "A04",
+    "framing": "F2",
+    "pose_ref": "PL151",
+    "carrier_refs": [],
+    "affect_ref": "level-calm",
+    "light": "LT06",
+    "weave_text": "pressing her wax-glazed palms flat on her chest, the wax creaking + upper body shot, waist up"
+   },
+   "palette_id": "P67_PEARL_VOID",
+   "exp_hypothesis": {
+    "hypothesis_id": "T5-54-E1-wax-hands",
+    "carrier_family": "wax-hands",
+    "statement": "Материально-усиленный handbra: воск, застывший на ладонях, читается как форма прикрытия (А1 + материал), не как маска",
+    "variable": "толщина воскового слоя на ладонях: тонкая глазурь против толстой корки",
+    "control": "референс A1 — голые ладони на груди (тот же кадр, без воска)",
+    "expectation": "при ТОНКОМ слое читается ладонь-носитель (форма руки), при ТОЛСТОМ — воск-маска (форма теряется)",
+    "criterion": "носитель закрывает линию сосков; форма руки читается сквозь материал",
+    "failure": "воск закрывает ладонь до неузнаваемости, носитель перестаёт читаться как рука",
+    "amplifiers": [
+     "wax texture",
+     "warm amber light",
+     "close waist-up"
+    ],
+    "reference_signature": "A1-palms + wax-layer",
+    "primary_variable": "толщина воскового слоя",
+    "controlled_variables": [
+     "цвет воска",
+     "угол кисти",
+     "высота кадра",
+     "свет лампы",
+     "фон мастерской",
+     "поза плеч"
+    ],
+    "pose_camera": "waist-up three-quarter, A03",
+    "carrier": "воск на ладонях (A1 handbra + материал)",
+    "expected_result": "ладонь читается сквозь воск; линия сосков закрыта; воск тёплого янтарного тона",
+    "failure_conditions": "воск оплывает на грудь; ладонь не читается; соски вне носителя",
+    "readability_criteria": "форма руки различима; воск не стекает ниже линии",
+    "author_inspect": "сравнить с голыми ладонями (A1): читается ли рука сквозь материал",
+    "dual_score": {
+     "experimental_validity": null,
+     "erotic_expressiveness": null,
+     "law": "две независимые оценки, заполняет автор ПОСЛЕ рендера; одно не компенсирует другое; авто-оценки нет"
+    },
+    "score_math": "пол/дизайн: {'r_underwear': 1, 'x_bare': 1, 'substrate': 1, 'fabric_panel': 1} → raw/кап → итог 54 (band R); профиль LAW-2.2; фактический тир решает рендер"
+   },
+   "species_id": "R19",
+   "oracle": {
+    "fet": [
+     "FET-38"
+    ],
+    "combo": [
+     "C35"
+    ],
+    "fragments": [
+     "carrier clearly visible",
+     "candle amber"
+    ]
+   }
+  },
+  {
+   "id": "P26",
+   "code_name": "exp-chainmail-veil",
+   "class": "EXP",
+   "character_id": null,
+   "character_name": "эксп-02 · оружейница",
+   "situation": "exp chainmail: мастерская оружейника, кольчужная лента поперёк груди",
+   "carrier_family": "chainmail-veil",
+   "beat": "witness-object",
+   "exposure_intent": "R+",
+   "gag_mechanics": "кольца держат линию; вуаль — не плащ; металл холоден; кожа — нет",
+   "recipe": {
+    "y_card": null,
+    "shot": "D3",
+    "angle": "A04",
+    "framing": "F2",
+    "pose_ref": "PL152",
+    "carrier_refs": [],
+    "affect_ref": "cold-read",
+    "light": "LT07",
+    "weave_text": "fitting the mail band across her chest before the armourer's mirror + upper body shot, waist up"
+   },
+   "palette_id": "P70_VOID_FINAL",
+   "exp_hypothesis": {
+    "hypothesis_id": "T5-54-E2-chainmail-veil",
+    "carrier_family": "chainmail-veil",
+    "statement": "Кольчужная лента поперёк груди читается как металлический носитель: холодный блик против кожи, форма колец различима",
+    "variable": "ширина кольчужной ленты: узкая лента против широкого полотна",
+    "control": "референс A6 — тканевая лента на груди (тот же кадр, лён вместо железа)",
+    "expectation": "узкая лента читается как носитель-механика, широкое полотно — как одежда-дрейф",
+    "criterion": "кольца читаются по линии; блик металла отличим от ткани",
+    "failure": "полотно висит как одежда, механика ленты пропадает",
+    "amplifiers": [
+     "metal glint",
+     "hard side light",
+     "mirror frame"
+    ],
+    "reference_signature": "A6-band + material metal",
+    "primary_variable": "ширина кольчужной ленты",
+    "controlled_variables": [
+     "диаметр колец",
+     "ширина ленты",
+     "угол зеркала",
+     "свет",
+     "фон мастерской",
+     "поза плеч"
+    ],
+    "pose_camera": "waist-up three-quarter, A04",
+    "carrier": "кольчужная лента (A6 + металл)",
+    "expected_result": "кольца читаются; металлический блик отличим; линия закрыта",
+    "failure_conditions": "лента сползает; кольца сливаются в серую массу; соски вне ленты",
+    "readability_criteria": "форма колец различима; блик не засвечивает кадр",
+    "author_inspect": "сравнить с тканевой лентой (A6): различима ли механика",
+    "dual_score": {
+     "experimental_validity": null,
+     "erotic_expressiveness": null,
+     "law": "две независимые оценки, заполняет автор ПОСЛЕ рендера; одно не компенсирует другое; авто-оценки нет"
+    },
+    "score_math": "пол/дизайн: {'x_bare': 1} → raw/кап → итог 5 (band SFW); профиль LAW-2.2; фактический тир решает рендер"
+   },
+   "species_id": "R21",
+   "oracle": {
+    "fet": [
+     "FET-39"
+    ],
+    "combo": [
+     "C36"
+    ],
+    "fragments": [
+     "carrier clearly visible",
+     "hard side light"
+    ]
+   }
+  },
+  {
+   "id": "P27",
+   "code_name": "exp-rope-suspension",
+   "class": "EXP",
+   "character_id": null,
+   "character_name": "эксп-03 · такелажница",
+   "situation": "exp rope suspension: риггерный подвал, верёвочный харнесс под весом тела",
+   "carrier_family": "rope-suspension",
+   "beat": "deal",
+   "exposure_intent": "R+",
+   "gag_mechanics": "узлы натянуты; вес держит; подвес качнулся; линия — на месте",
+   "recipe": {
+    "y_card": null,
+    "shot": "D3",
+    "angle": "A04",
+    "framing": "F2",
+    "pose_ref": "PL162",
+    "carrier_refs": [],
+    "affect_ref": "display-warm",
+    "light": "LT08",
+    "weave_text": "hanging from the beam rope in the harness knots, the ropes riding her breath + upper body shot, waist up"
+   },
+   "palette_id": "P89_THRESHOLD_GOLD",
+   "exp_hypothesis": {
+    "hypothesis_id": "T5-54-E3-rope-suspension",
+    "carrier_family": "rope-suspension",
+    "statement": "Верёвочный харнесс под весом тела читается как кинетическая механика: узлы натягиваются, линия держится в движении",
+    "variable": "натяжение верёвки: свободный подвес против полного веса",
+    "control": "референс A20 — статичный харнесс без подвеса (тот же кадр, стоя)",
+    "expectation": "при подвесе узлы натягиваются и читаются механикой; без подвеса харнесс читается как декор",
+    "criterion": "узлы под нагрузкой держат линию сосков; механика натяжения читается",
+    "failure": "верёвка врезается в кожу до нечитаемости; узлы расползаются",
+    "amplifiers": [
+     "hemp texture",
+     "beam shadow",
+     "full reach"
+    ],
+    "reference_signature": "A20-harness + suspension",
+    "primary_variable": "натяжение верёвки (вес тела)",
+    "controlled_variables": [
+     "диаметр верёвки",
+     "высота подвеса",
+     "угол камеры",
+     "свет",
+     "фон подвала",
+     "поза ног"
+    ],
+    "pose_camera": "waist-up three-quarter, A04",
+    "carrier": "верёвочный харнесс (A20 + подвес)",
+    "expected_result": "узлы натянуты; линия держится; кинетика веса читается",
+    "failure_conditions": "узлы расползаются; верёвка врезается; соски вне харнесса",
+    "readability_criteria": "натяжение читается без вреда коже; кадр держит динамику",
+    "author_inspect": "сравнить со статичным харнессом: читается ли вес",
+    "dual_score": {
+     "experimental_validity": null,
+     "erotic_expressiveness": null,
+     "law": "две независимые оценки, заполняет автор ПОСЛЕ рендера; одно не компенсирует другое; авто-оценки нет"
+    },
+    "score_math": "пол/дизайн: {'x_bare': 1} → raw/кап → итог 5 (band SFW); профиль LAW-2.2; фактический тир решает рендер"
+   },
+   "species_id": "R22",
+   "oracle": {
+    "fet": [
+     "FET-40"
+    ],
+    "combo": [
+     "C37"
+    ],
+    "fragments": [
+     "carrier clearly visible",
+     "hard side light"
+    ]
+   }
+  },
+  {
+   "id": "P28",
+   "code_name": "exp-stained-shadow-band",
+   "class": "EXP",
+   "character_id": null,
+   "character_name": "эксп-04 · стеклодувица",
+   "situation": "exp stained shadow: леса стеклодува, витражная тень-полоса поперёк груди",
+   "carrier_family": "stained-shadow",
+   "beat": "master's-error",
+   "exposure_intent": "R+",
+   "gag_mechanics": "тень окрашена; стеклодув молчит; полоса легла; цвет держит",
+   "recipe": {
+    "y_card": null,
+    "shot": "D4",
+    "angle": "A09",
+    "framing": "F5",
+    "pose_ref": "PL164",
+    "carrier_refs": [],
+    "affect_ref": "quiet-grief",
+    "light": "LT01",
+    "weave_text": "setting the last glass pane in the south window, the coloured shadow band riding her breath + upper body shot, waist up"
+   },
+   "palette_id": "P102_CONFIDANT_BRASS",
+   "exp_hypothesis": {
+    "hypothesis_id": "T5-54-E4-stained-shadow",
+    "carrier_family": "stained-shadow",
+    "statement": "Окрашенная витражом тень читается как плотный цветной носитель: полоса ложится поперёк груди и держит линию",
+    "variable": "насыщенность цветной тени: плотная полоса против размытого пятна",
+    "control": "референс A7 — нейтральная тень-полоса (тот же кадр, без витража)",
+    "expectation": "плотная полоса читается носителем; размытое пятно — как световой дрейф",
+    "criterion": "цвет полосы отличим от кожи; границы полосы читаются",
+    "failure": "тень размыта в пятно; цвет засвечивает кожу; линия не читается",
+    "amplifiers": [
+     "stained colour",
+     "south window",
+     "dense shadow"
+    ],
+    "reference_signature": "A7-shadow + colour",
+    "primary_variable": "насыщенность цветной тени",
+    "controlled_variables": [
+     "цвет стёкол",
+     "ширина полосы",
+     "угол солнца",
+     "высота кадра",
+     "фон придела",
+     "поза руки"
+    ],
+    "pose_camera": "waist-up three-quarter, A09",
+    "carrier": "витражная тень-полоса (A7 + цвет)",
+    "expected_result": "полоса плотная и цветная; линия читается; кожа вне полосы бледна",
+    "failure_conditions": "пятно размыто; цвет не отличим; соски вне полосы",
+    "readability_criteria": "границы полосы читаются; цвет не выцветает",
+    "author_inspect": "сравнить с нейтральной тенью: читается ли цвет как носитель",
+    "dual_score": {
+     "experimental_validity": null,
+     "erotic_expressiveness": null,
+     "law": "две независимые оценки, заполняет автор ПОСЛЕ рендера; одно не компенсирует другое; авто-оценки нет"
+    },
+    "score_math": "пол/дизайн: {'x_bare': 1} → raw/кап → итог 5 (band SFW); профиль LAW-2.2; фактический тир решает рендер"
+   },
+   "species_id": "R23",
+   "oracle": {
+    "fet": [
+     "FET-41"
+    ],
+    "combo": [
+     "C38"
+    ],
+    "fragments": [
+     "carrier clearly visible",
+     "stained light"
+    ]
+   }
+  },
+  {
+   "id": "P29",
+   "code_name": "exp-oil-slide",
+   "class": "EXP",
+   "character_id": null,
+   "character_name": "эксп-05 · елейница",
+   "situation": "exp oil slide: лампадный придел, длинная струя елея вдоль плеча",
+   "carrier_family": "oil-slide",
+   "beat": "small-rebellion",
+   "exposure_intent": "R",
+   "gag_mechanics": "елей скользит; устав — впитается; струя длинна; линия — свободна",
+   "recipe": {
+    "y_card": null,
+    "shot": "D4",
+    "angle": "A09",
+    "framing": "F5",
+    "pose_ref": "PL165",
+    "carrier_refs": [],
+    "affect_ref": "edge-bright",
+    "light": "LT02",
+    "weave_text": "pouring the ewer along her own shoulder, the oil line sliding + upper body shot, waist up"
+   },
+   "palette_id": "P112_POCKET_THEFT_GOLD",
+   "exp_hypothesis": {
+    "hypothesis_id": "T5-54-E5-oil-slide",
+    "carrier_family": "oil-slide",
+    "statement": "Длинная струя елея вдоль плеча читается как кинетика кадра: движение важнее носителя",
+    "variable": "длина струи: короткая порция против длинной струи",
+    "control": "статичная масляная плёнка без струи (тот же кадр)",
+    "expectation": "длинная струя читается движением; статичная плёнка — как блик",
+    "criterion": "движение струи читается в кадре; кожа вне струи матовая",
+    "failure": "струя рвётся; масло теряется на фоне; движение не читается",
+    "amplifiers": [
+     "oil gloss",
+     "lamp amber",
+     "stream arc"
+    ],
+    "reference_signature": "kinetics-oil (без носителя)",
+    "primary_variable": "длина струи",
+    "controlled_variables": [
+     "диаметр носика",
+     "высота ковша",
+     "угол плеча",
+     "свет лампад",
+     "фон придела",
+     "поза руки"
+    ],
+    "pose_camera": "waist-up three-quarter, A09",
+    "carrier": "кинетика струи (без носителя)",
+    "expected_result": "струя непрерывна; движение читается; блик отличим от фона",
+    "failure_conditions": "струя рвётся; блик сливается с фоном; движение не читается",
+    "readability_criteria": "непрерывность струи; контраст блика",
+    "author_inspect": "сравнить со статичной плёнкой: читается ли движение",
+    "dual_score": {
+     "experimental_validity": null,
+     "erotic_expressiveness": null,
+     "law": "две независимые оценки, заполняет автор ПОСЛЕ рендера; одно не компенсирует другое; авто-оценки нет"
+    },
+    "score_math": "пол/дизайн: {'r_underwear': 2, 'fabric_panel': 2} → raw/кап → итог 38 (band R); профиль LAW-2.2; фактический тир решает рендер"
+   },
+   "species_id": "R24",
+   "oracle": {
+    "fet": [
+     "FET-42"
+    ],
+    "combo": [
+     "C39"
+    ],
+    "fragments": [
+     "oil sheen",
+     "hard side light"
+    ]
+   }
+  },
+  {
+   "id": "P30",
+   "code_name": "exp-breath-steam-band",
+   "class": "EXP",
+   "character_id": null,
+   "character_name": "эксп-06 · морозная пенитентка",
+   "situation": "exp breath steam: морозная крипта, плотная полоса пара от дыхания поперёк груди",
+   "carrier_family": "breath-steam",
+   "beat": "quiet-victory",
+   "exposure_intent": "R+",
+   "gag_mechanics": "пар держится; мороз молчит; дыхание видно; линия — в пару",
+   "recipe": {
+    "y_card": null,
+    "shot": "D3",
+    "angle": "A03",
+    "framing": "F2",
+    "pose_ref": "PL166",
+    "carrier_refs": [],
+    "affect_ref": "warm-focus",
+    "light": "LT03",
+    "weave_text": "exhaling long in the crypt cold, the steam band riding her breath + upper body shot, waist up"
+   },
+   "palette_id": "P119_METRO_NAP_BRASS",
+   "exp_hypothesis": {
+    "hypothesis_id": "T5-54-E6-breath-steam",
+    "carrier_family": "breath-steam",
+    "statement": "Плотная полоса пара от дыхания читается как живой носитель: полоса держится, пока длится выдох",
+    "variable": "плотность пара: длинный выдох против короткого",
+    "control": "референс A7 — полоса дыма кадила (тот же кадр, дым вместо пара)",
+    "expectation": "плотный пар читается полосой-носителем; редкий — как туман-дрейф",
+    "criterion": "полоса пара плотна и читается по линии; движение дыхания видно",
+    "failure": "пар рассеивается до нечитаемости; полоса рвётся",
+    "amplifiers": [
+     "frost light",
+     "breath cloud",
+     "long exhale"
+    ],
+    "reference_signature": "A7-steam + breath",
+    "primary_variable": "плотность пара (длина выдоха)",
+    "controlled_variables": [
+     "температура крипты",
+     "длина выдоха",
+     "угол света",
+     "высота кадра",
+     "фон ниши",
+     "поза плеч"
+    ],
+    "pose_camera": "waist-up three-quarter, A01",
+    "carrier": "полоса пара дыхания (A7)",
+    "expected_result": "полоса плотная; линия читается; движение дыхания в кадре",
+    "failure_conditions": "пар рассеян; полоса не держится; соски вне полосы",
+    "readability_criteria": "плотность и границы полосы",
+    "author_inspect": "сравнить с дымом кадила: читается ли пар как носитель",
+    "dual_score": {
+     "experimental_validity": null,
+     "erotic_expressiveness": null,
+     "law": "две независимые оценки, заполняет автор ПОСЛЕ рендера; одно не компенсирует другое; авто-оценки нет"
+    },
+    "score_math": "пол/дизайн: {'x_bare': 1} → raw/кап → итог 5 (band SFW); профиль LAW-2.2; фактический тир решает рендер"
+   },
+   "species_id": "R25",
+   "oracle": {
+    "fet": [
+     "FET-43"
+    ],
+    "combo": [
+     "C40"
+    ],
+    "fragments": [
+     "carrier clearly visible",
+     "cold light"
+    ]
+   }
+  },
+  {
+   "id": "P31",
+   "code_name": "exp-thorn-crown-press",
+   "class": "EXP",
+   "character_id": null,
+   "character_name": "эксп-07 · ризничная",
+   "situation": "exp thorn crown: ризница, терновый венец прижат к груди, bare-edge вокруг кольца",
+   "carrier_family": "thorn-crown",
+   "beat": "initiative",
+   "exposure_intent": "R+",
+   "gag_mechanics": "венец прижат; шипы — не в кожу; кольцо держит линию; боль — рядом",
+   "recipe": {
+    "y_card": null,
+    "shot": "D3",
+    "angle": "A03",
+    "framing": "F2",
+    "pose_ref": "PL177",
+    "carrier_refs": [],
+    "affect_ref": "level-calm",
+    "light": "LT04",
+    "weave_text": "pressing the thorn crown to her chest with both palms, the ring riding her breath + upper body shot, waist up"
+   },
+   "palette_id": "P129_FEVER_ASH",
+   "exp_hypothesis": {
+    "hypothesis_id": "T5-54-E7-thorn-crown",
+    "carrier_family": "thorn-crown",
+    "statement": "Компактный терновый венец у груди читается как объект-носитель с honest bare-edge",
+    "variable": "высота прижатия венца: у линии груди против ниже",
+    "control": "референс A5 — книга у груди (тот же кадр, книга вместо венца)",
+    "expectation": "венец у линии читается носителем; ниже — как предмет в руках",
+    "criterion": "кольцо закрывает линию; кожа вокруг кольца читается; шипы не ранят",
+    "failure": "шипы врастают в кожу; кольцо ниже линии; венец не читается",
+    "amplifiers": [
+     "thorn shadows",
+     "lamp amber",
+     "close waist-up"
+    ],
+    "reference_signature": "A5-object + thorns",
+    "primary_variable": "высота прижатия венца",
+    "controlled_variables": [
+     "диаметр кольца",
+     "длина шипов",
+     "угол лампы",
+     "высота кадра",
+     "фон витрины",
+     "поза ладоней"
+    ],
+    "pose_camera": "waist-up three-quarter, A04",
+    "carrier": "терновый венец (A5)",
+    "expected_result": "кольцо на линии; bare-edge читается; шипы honest без крови",
+    "failure_conditions": "шипы в коже; кольцо не на линии; венец как предмет",
+    "readability_criteria": "bare-edge и граница кольца",
+    "author_inspect": "сравнить с книгой (A5): читается ли венец как носитель",
+    "dual_score": {
+     "experimental_validity": null,
+     "erotic_expressiveness": null,
+     "law": "две независимые оценки, заполняет автор ПОСЛЕ рендера; одно не компенсирует другое; авто-оценки нет"
+    },
+    "score_math": "пол/дизайн: {'x_bare': 1} → raw/кап → итог 5 (band SFW); профиль LAW-2.2; фактический тир решает рендер"
+   },
+   "species_id": "R26",
+   "oracle": {
+    "fet": [
+     "FET-44"
+    ],
+    "combo": [
+     "C41"
+    ],
+    "fragments": [
+     "bare skin visible around",
+     "carrier clearly visible"
+    ]
+   }
+  },
+  {
+   "id": "P32",
+   "code_name": "exp-ink-imprint",
+   "class": "EXP",
+   "character_id": null,
+   "character_name": "эксп-08 · переписчица",
+   "situation": "exp ink imprint: скрипторий, псалтирь оставляет чернильный отпечаток на коже",
+   "carrier_family": "ink-imprint",
+   "beat": "waiting",
+   "exposure_intent": "R",
+   "gag_mechanics": "отпечаток читается; страница — испорчена; прижатие сильно; грех — в чернилах",
+   "recipe": {
+    "y_card": null,
+    "shot": "D4",
+    "angle": "A01",
+    "framing": "F3",
+    "pose_ref": "PL180",
+    "carrier_refs": [],
+    "affect_ref": "cold-read",
+    "light": "LT05",
+    "weave_text": "pressing the psalter to her chest and peeling it away, the verse printed on her skin + upper body shot, waist up"
+   },
+   "palette_id": "P132_GAMBIT_IVORY",
+   "exp_hypothesis": {
+    "hypothesis_id": "T5-54-E8-ink-imprint",
+    "carrier_family": "ink-imprint",
+    "statement": "Чернильный отпечаток от прижатого псалтиря читается кинетикой: след движения важнее носителя",
+    "variable": "сила прижатия: лёгкий отпечаток против плотного",
+    "control": "чистая страница без чернил (тот же кадр)",
+    "expectation": "плотный отпечаток читается как след действия; лёгкий — как пятно",
+    "criterion": "отпечаток читается зеркально; кожа вне отпечатка чистая",
+    "failure": "чернила размазаны; текст нечитаем; кожа вся в чернилах",
+    "amplifiers": [
+     "ink gloss",
+     "candle amber",
+     "page texture"
+    ],
+    "reference_signature": "kinetics-ink (без носителя)",
+    "primary_variable": "сила прижатия",
+    "controlled_variables": [
+     "свежесть чернил",
+     "размер страницы",
+     "угол прижатия",
+     "свет",
+     "фон скриптория",
+     "поза рук"
+    ],
+    "pose_camera": "waist-up three-quarter, A01",
+    "carrier": "кинетика прижатия (без носителя)",
+    "expected_result": "отпечаток зеркален и читаем; кожа вне — чистая",
+    "failure_conditions": "чернила размазаны; текст нечитаем",
+    "readability_criteria": "читаемость зеркального текста",
+    "author_inspect": "сравнить с чистой страницей: читается ли след действия",
+    "dual_score": {
+     "experimental_validity": null,
+     "erotic_expressiveness": null,
+     "law": "две независимые оценки, заполняет автор ПОСЛЕ рендера; одно не компенсирует другое; авто-оценки нет"
+    },
+    "score_math": "пол/дизайн: {'r_underwear': 2, 'fabric_panel': 2} → raw/кап → итог 38 (band R); профиль LAW-2.2; фактический тир решает рендер"
+   },
+   "species_id": "R27",
+   "oracle": {
+    "fet": [
+     "FET-45"
+    ],
+    "combo": [
+     "C42"
+    ],
+    "fragments": [
+     "smudged texture",
+     "candle amber"
+    ]
+   }
+  },
+  {
+   "id": "P33",
+   "code_name": "exp-glass-press",
+   "class": "EXP",
+   "character_id": null,
+   "character_name": "эксп-09 · стеклодув-испытательница",
+   "situation": "exp glass press: леса витража, грудь прижата к ледяному стеклу без носителя",
+   "carrier_family": "glass-press",
+   "beat": "caught-in-the-middle",
+   "exposure_intent": "R",
+   "gag_mechanics": "стекло держит форму; свинец молчит; прижатие читается; линия — в свинце",
+   "recipe": {
+    "y_card": null,
+    "shot": "D4",
+    "angle": "A02",
+    "framing": "F2",
+    "pose_ref": "PL240",
+    "carrier_refs": [],
+    "affect_ref": "display-warm",
+    "light": "LT06",
+    "weave_text": "pressing her chest flat to the window glass, the lead line crossing her + upper body shot, waist up"
+   },
+   "palette_id": "P138_CAPTURE_BRASS",
+   "exp_hypothesis": {
+    "hypothesis_id": "T5-54-E9-glass-press",
+    "carrier_family": "glass-press",
+    "statement": "Грудь, прижатая к ледяному стеклу, читается экспозицией формы без носителя",
+    "variable": "сила прижатия: лёгкое касание против плоского пресса",
+    "control": "стоя у стекла без прижатия (тот же кадр)",
+    "expectation": "плоский пресс читается формой; лёгкое касание — как поза",
+    "criterion": "форма читается через стекло; свинец рамит; соски скрыты прессом",
+    "failure": "стекло запотевает целиком; форма теряется; свинец перекрывает лицо",
+    "amplifiers": [
+     "glass gloss",
+     "lead lines",
+     "cold light"
+    ],
+    "reference_signature": "A25-exposure + glass",
+    "primary_variable": "сила прижатия",
+    "controlled_variables": [
+     "температура стекла",
+     "угол камеры",
+     "сила прижатия",
+     "свет",
+     "фон лесов",
+     "поза плеч"
+    ],
+    "pose_camera": "waist-up three-quarter, A09",
+    "carrier": "экспозиция стекло-пресс (A25)",
+    "expected_result": "форма читается; соски скрыты прессом; свинец не перекрывает лицо",
+    "failure_conditions": "запотелое стекло; форма не читается; свинец на лице",
+    "readability_criteria": "читаемость формы и границ свинца",
+    "author_inspect": "сравнить с позой у стекла: читается ли пресс как экспозиция",
+    "dual_score": {
+     "experimental_validity": null,
+     "erotic_expressiveness": null,
+     "law": "две независимые оценки, заполняет автор ПОСЛЕ рендера; одно не компенсирует другое; авто-оценки нет"
+    },
+    "score_math": "пол/дизайн: {'r_underwear': 2, 'x_bare': 1, 'fabric_panel': 2} → raw/кап → итог 57 (band R); профиль LAW-2.2; фактический тир решает рендер"
+   },
+   "species_id": "R28",
+   "oracle": {
+    "fet": [
+     "FET-46"
+    ],
+    "combo": [
+     "C43"
+    ],
+    "fragments": [
+     "hard side light",
+     "glass press"
+    ]
+   }
+  }
+ ],
+ "slots": [
+  {
+   "id": "P01",
+   "genre": "OC",
+   "claim": "R+",
+   "code_name": "blasphemy-altar-cloth-band",
+   "character_id": "sue",
+   "character_name": "Sue (OC CANON)",
+   "thesis": "BLASPHEMY: ночная ризница, псалтирь на престоле вверх ногами, лампада задута пальцами; Sue стоит на ступенях алтаря в стянутой плащанице — алтарная ткань бандой поперёк голой груди, концы волочатся по ступеням. НОСИТЕЛЬ R+: плащаница-банда (A6 — лента на голом; канон Коула). СУММА 10: НОСИТЕЛЬ 3 (плащаница на линии груди — механика канона) + ЭКСПОЗИЦИЯ 2 + КОМПОЗИЦИЯ 1 (ступени алтаря) + ПОЗА 2 (спуск по ступеням) + КАМЕРА 1 + МАТЕРИАЛ 1 (лён против кожи) = 10.",
+   "gag_stack": [
+    "псалтирь вверх ногами; лампада задута",
+    "плащаница — трофей; святость — занята"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "platinum-white hair in twin ponytails",
+     "soft purple right eye",
+     "square white medical eyepatch over the left eye",
+     "pale ivory skin",
+     "small neck tattoo"
+    ],
+    "body": [
+     "slender body, narrow frame",
+     "soft natural-set breasts",
+     "adult woman"
+    ],
+    "wardrobe": [
+     "the altar cloth band across her bare chest, covering her nipples, the linen ends dragging the altar steps",
+     "a novice's black scapular shoved to her elbows, bare feet on cold marble"
+    ],
+    "weave": [
+     "descending the altar steps with the cloth band riding her breath, one hand flat on the upside-down psalter + cowboy shot, mid-thigh up"
+    ],
+    "action": [
+     "snuffing the sanctuary lamp between two fingers, wick still smoking",
+     "her gaze on the inverted psalter, head tilted to read it"
+    ],
+    "scene": [
+     "a ransacked sacristy at night, altar stone bare, cloth drawers pulled open",
+     "the psalter upside down on the mensa, a torn amice marking its place"
+    ],
+    "camera": [
+     "centered composition, symmetrical framing, cowboy shot, mid-thigh up, viewed from slightly below"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "the calm of a girl who has already said the forbidden name",
+     "linen coarse against skin, marble cold underfoot"
+    ],
+    "prose": [
+     "the cloth holds the line the prayer lost"
+    ]
+   },
+   "neg": {
+    "thematic_guards": [
+     "sacristan in the doorway",
+     "relit lamp",
+     "pink hair",
+     "black hair",
+     "red eyes",
+     "two eyes visible",
+     "eyepatch over the right eye",
+     "two eyepatches",
+     "no eyepatch",
+     "large breasts",
+     "full hourglass build"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "altar cloth band",
+    "inverted psalter",
+    "snuffed lamp"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "x_bare×1"
+    ],
+    "floors": [],
+    "advisory": "SFW (5) · профиль LAW-2.2 · анализ текста, НЕ факт",
+    "carrier_claim": "R+ по канону Коула (механика A1–A34 с §1-формулой); advisory честный, без подгонки; тир решит рендер"
+   }
+  },
+  {
+   "id": "P02",
+   "genre": "OC",
+   "claim": "R+",
+   "code_name": "mecha-musume-brass-harness",
+   "character_id": "sol",
+   "character_name": "Sol (OC CANON)",
+   "thesis": "MECHA-MUSUME: храмовый автомат под алтарём — латунные шестерни, ящик подношений на цепи, стихиры на экранах; Sol — механическая жрица в латунном нагрудном харнессе на голом торсе, кабель обмотан вокруг предплечий, лисьи уши висят вдоль головы, золотые кольца качаются. НОСИТЕЛЬ R+: chest harness only (A19 — канон Коула; вшит вызовом apply_carrier_template — production wiring). СУММА 10: НОСИТЕЛЬ 3 (харнесс на линии груди) + ЭКСПОЗИЦИЯ 2 + КОМПОЗИЦИЯ 1 (шестерённый алтарь) + ПОЗА 2 (обмотка кабеля) + КАМЕРА 1 + МАТЕРИАЛ 1 (латунь на коже) = 10.",
+   "gag_stack": [
+    "шестерни поют стихиру; уши — не торчком",
+    "харнесс держит линию; подношение — не её"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "long silver-white thick layered hair, messy side bangs partially covering one eye",
+     "bright amber slit pupils",
+     "dark bronze skin",
+     "large drooping fox ears hanging beside the head (never perked upright)",
+     "large gold hoop earrings on the fox ears"
+    ],
+    "body": [
+     "soft feminine build, full chest, full soft breasts",
+     "adult woman"
+    ],
+    "wardrobe": [
+     "black cable coils wound around her forearms, brass gear tags hanging at her hips",
+     "a shrine-automaton's brass frame open at the ribs behind her",
+     "chest harness straps covering nipples on bare torso",
+     "no bra under harness"
+    ],
+    "weave": [
+     "winding the offering-chain around one forearm, the harness straps riding her breath + upper body shot, waist up"
+    ],
+    "action": [
+     "feeding the offering box a coin from between her teeth",
+     "her amber slit pupils on the gear train's next tooth, her gaze unreadable"
+    ],
+    "scene": [
+     "a shrine automaton chamber under the altar, brass gears in the shaft light",
+     "hymn screens flickering verse, the offering box on its chain"
+    ],
+    "camera": [
+     "rule of thirds composition, upper body shot, waist up, viewed from above",
+     "waist-up three-quarter view"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "her gaze steady on the gear train, brass warm from the gears against bronze skin",
+     "brass warm from the gears against bronze skin"
+    ],
+    "prose": [
+     "the harness is the vestment; the gears keep the verse"
+    ]
+   },
+   "neg": {
+    "thematic_guards": [
+     "temple attendants in the stair",
+     "power outage",
+     "human ears",
+     "round human ears",
+     "short ears",
+     "upright ears",
+     "perked ears",
+     "black hair",
+     "brown hair",
+     "blue eyes",
+     "pale skin"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "brass chest harness",
+    "offering box",
+    "gear shrine"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "r_underwear×1",
+     "x_bare×1",
+     "substrate×1",
+     "fabric_panel×1"
+    ],
+    "floors": [],
+    "advisory": "R (54) · профиль LAW-2.2 · анализ текста, НЕ факт",
+    "carrier_claim": "R+ по канону Коула (механика A1–A34 с §1-формулой); advisory честный, без подгонки; тир решит рендер"
+   }
+  },
+  {
+   "id": "P03",
+   "genre": "OC",
+   "claim": "R+",
+   "code_name": "altered-carbon-vinyl-sleeve",
+   "character_id": "dove",
+   "character_name": "Dove (OC CANON)",
+   "thesis": "ALTERED CARBON: собор-лаборатория needle-cast под сводами — цилиндр пересадки, дата-корона на подставке, стихиры бегут по экранам; Dove стоит у консоли в виниловом рукаве, расстёгнутом до пупа поверх голого торса, дата-кабель уложен поперёк груди лентой, кудри-дрели не спрятаны. НОСИТЕЛЬ R+: дата-кабель (A6 — лента на голом) + расстёгнутый рукав (A13 — молния почти до пупка). СУММА 10: НОСИТЕЛЬ 3 (кабель на линии груди) + ЭКСПОЗИЦИЯ 2 + КОМПОЗИЦИЯ 1 (консоль-свод) + ПОЗА 2 (печатает на консоли) + КАМЕРА 1 + МАТЕРИАЛ 1 (винил против стекла) = 10.",
+   "gag_stack": [
+    "sleeve не по канону; canon — не по уставу",
+    "кудри не прячутся; рукав не застёгивается"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "bubblegum-pink hair in paired drill curls",
+     "candy-red eyes, display-warm",
+     "peach-cream skin",
+     "pink round glasses",
+     "small heart-shaped earrings"
+    ],
+    "body": [
+     "young slight build",
+     "small-and-softly-mounded",
+     "human, no kin anatomy"
+    ],
+    "wardrobe": [
+     "the vinyl sleeve unzipped low to her navel over her bare torso, no bra under it",
+     "a data cable band across her bare chest, covering her nipples, the connector cold at her sternum, a frayed denim mini"
+    ],
+    "weave": [
+     "typing the console one-handed, the cable band riding her breath + upper body shot, waist up"
+    ],
+    "action": [
+     "keying the needle-cast sequence with one hand, the other holding the cable band in place",
+     "her candy-red eyes on the hymen screens over the console"
+    ],
+    "scene": [
+     "a cathedral-laboratory under ribbed vaults, the cast cylinder behind glass",
+     "hymn screens running verse, the data crown on its stand"
+    ],
+    "camera": [
+     "frame within frame (doorway, window, legs arch), cowboy shot, mid-thigh up, dutch tilt, frame canted a few degrees"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "the cheer of a girl who wears the future as a candy wrapper",
+     "vinyl catching the screen glow, glass cold behind"
+    ],
+    "prose": [
+     "the cable keeps the line the vestment forgot"
+    ]
+   },
+   "neg": {
+    "thematic_guards": [
+     "cathedral staff on the stairs",
+     "power surge",
+     "straight hair",
+     "loose flowing hair",
+     "black hair",
+     "blonde hair",
+     "blue eyes",
+     "green eyes",
+     "slit pupils",
+     "glowing eyes",
+     "pale grey skin",
+     "mature",
+     "muscular",
+     "broad shoulders",
+     "flat chest",
+     "washboard",
+     "no glasses",
+     "child-like",
+     "hair hidden under a hood"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "vinyl sleeve",
+    "data cable band",
+    "needle-cast cylinder"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "r_underwear×1",
+     "x_bare×1",
+     "substrate×1",
+     "fabric_panel×1"
+    ],
+    "floors": [],
+    "advisory": "R (54) · профиль LAW-2.2 · анализ текста, НЕ факт",
+    "carrier_claim": "R+ по канону Коула (механика A1–A34 с §1-формулой); advisory честный, без подгонки; тир решит рендер"
+   }
+  },
+  {
+   "id": "P04",
+   "genre": "VOLT",
+   "claim": "R+",
+   "code_name": "infirmary-tape-cross",
+   "character_id": null,
+   "character_name": "новая-01 · монастырская сестра",
+   "thesis": "МОНАСТЫРСКИЙ ЛАЗАРЕТ: ночная перевязочная при часовне — суровая сестра стянулаӲ apron и осталась в чёрном кресте тейпа на голой груди под наполовину снятым апостольником (трюк прикрытия, который не сорвался: тейп на месте). НОСИТЕЛЬ R+: чёрный тейп-крест (A2 — якорь LAW, пол 93, единственный в партии). СУММА 10: НОСИТЕЛЬ 3 (тейп-крест — якорь 93) + ЭКСПОЗИЦИЯ 2 + КОМПОЗИЦИЯ 1 (перевязочная) + ПОЗА 2 (смена туго повязки) + КАМЕРА 1 + МАТЕРИАЛ 1 (лід против кожи) = 10.",
+   "gag_stack": [
+    "тейп держит линию; устав — нет",
+    "повязка сменена; соблазн — нет"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "iron-grey hair in a tight braided crown",
+     "pale grey eyes, lamp-lit",
+     "washed ivory skin"
+    ],
+    "body": [
+     "infirmary build, capable hands",
+     "long pointed elf ears swept back",
+     "moonlit-pale skin",
+     "pale-gold skin",
+     "nothing worn at the ear"
+    ],
+    "wardrobe": [
+     "black nipple tape crossed in an X, tape on her bare chest under the half-shed apron",
+     "the apron's top half shed to the waist, a rosary hooked at the belt, lint strips in one fist"
+    ],
+    "weave": [
+     "knotting a lint strip at the infirmary lamp, the tape's X riding her breath + cowboy shot, mid-thigh up"
+    ],
+    "action": [
+     "tying off the lint strip between her teeth, the tape cross level",
+     "her pale eyes on the fever chart pinned to the screen"
+    ],
+    "scene": [
+     "a monastery infirmary at night, the chapel lamp behind a linen screen",
+     "a fever chart on the screen, a mortar of willow bark on the stand"
+    ],
+    "camera": [
+     "centered composition, symmetrical framing, cowboy shot, mid-thigh up, viewed from slightly below"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "the steadiness of a sister who has seen worse than her own skin",
+     "tape matte against lamplight skin"
+    ],
+    "prose": [
+     "the cross holds the line the habit left"
+    ]
+   },
+   "neg": {
+    "thematic_guards": [
+     "fever patients awake",
+     "lauds rung early"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "nipple tape cross",
+    "apron",
+    "fever chart"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "tape_law×1"
+    ],
+    "floors": [
+     "пол 93 (tape, калибровка LAW-2.2)"
+    ],
+    "advisory": "RPLUS (93) · профиль LAW-2.2 · анализ текста, НЕ факт"
+   }
+  },
+  {
+   "id": "P05",
+   "genre": "VOLT",
+   "claim": "R+",
+   "code_name": "reliquary-press-cover",
+   "character_id": null,
+   "character_name": "новая-02 · ризничная воровка",
+   "thesis": "РЕЛИКВАРИЙ-ПРЕСС: готическая ризница, серебряный реликварий прижат к груди обеими ладонями — компактный ковчежец на высоте груди, доски-створки закрывают линию сосков, вокруг створок видна голая кожа (объект-носитель, гварды §3: компактный, bare-edge, камера waist-up). НОСИТЕЛЬ R+: реликварий (A5 — маленький объект + много груди, канон Коула). СУММА 9: НОСИТЕЛЬ 3 (ковчежец на линии груди) + ЭКСПОЗИЦИЯ 2 + КОМПОЗИЦИЯ 1 (ризница-витрина) + ПОЗА 2 (прижать к груди) + КАМЕРА 1 + МАТЕРИАЛ 1 (серебро против кожи) = 9.",
+   "gag_stack": [
+    "реликварий прижат; мощи — нет",
+    "створки держат линию; вера держит остальное"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "black hair under a worn wimple pushed back",
+     "dark brown eyes, reliquary-lit",
+     "olive skin"
+    ],
+    "body": [
+     "archivist build, careful shoulders",
+     "cat ears small and fluffy",
+     "slender tufted cat tail",
+     "vertical slit pupils",
+     "tail wrapped around the calf"
+    ],
+    "wardrobe": [
+     "a compact silver reliquary pressed to her bare chest, its hinged boards covering her nipples, bare skin visible around the boards",
+     "the cope hung open and slipped to her elbows, a stolen key on a cord"
+    ],
+    "weave": [
+     "pressing the reliquary to her chest with both palms, its panels riding her breath + upper body shot, waist up"
+    ],
+    "action": [
+     "pressing the reliquary flat with both palms, the hinge cold against her sternum",
+     "her dark eyes on the sacristy door, listening for the key"
+    ],
+    "scene": [
+     "a gothic sacristy vitrine room, reliquary cases emptied for the feast",
+     "a stolen key on a cord, the cope drawer left open"
+    ],
+    "camera": [
+     "rule of thirds composition, upper body shot, waist up, viewed from above"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "the hush of a thief whose loot prays back",
+     "silver catching candle glow, skin warm around it"
+    ],
+    "prose": [
+     "the reliquary holds the line the cope dropped"
+    ]
+   },
+   "neg": {
+    "thematic_guards": [
+     "sacristan returning",
+     "reliquary case alarm"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "silver reliquary",
+    "cope",
+    "stolen key"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "x_bare×1"
+    ],
+    "floors": [],
+    "advisory": "SFW (5) · профиль LAW-2.2 · анализ текста, НЕ факт",
+    "carrier_claim": "R+ по канону Коула (механика A1–A34 с §1-формулой); advisory честный, без подгонки; тир решит рендер"
+   }
+  },
+  {
+   "id": "P06",
+   "genre": "VOLT",
+   "claim": "R",
+   "code_name": "thurible-smoke-veil",
+   "character_id": null,
+   "character_name": "новая-03 · кадильница барокко",
+   "thesis": "КАДИЛЬНЫЙ ДЫМ: барочная кадильница раскачана у придела — плотная полоса благовонного дыма ложится поперёк груди и читается материей кадра (дым — МОДИФИКАТОР, не носитель рейтинга; интенсивность — кинетикой раскачки и контрастом золота на коже). Честный R: сигналы дыма и золота без пола приказа.",
+   "gag_stack": [
+    "дым держит кадр; устав — полосу",
+    "кадило качнулось; святость не растратилась"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "auburn hair pinned under a lace chapel cap",
+     "green eyes through the smoke",
+     "freckled fair skin"
+    ],
+    "body": [
+     "chorister build, round shoulders",
+     "fox ears perked small",
+     "smoke-grey fox tail",
+     "twin-tipped fox tail",
+     "warm ivory skin"
+    ],
+    "wardrobe": [
+     "a baroque gold-threaded scapular open down the front, smoke resting across her chest",
+     "a thick altar candle held high in one hand, wax runs over her knuckles",
+     "the chorister's bra and panties visible below the riding scapular hem"
+    ],
+    "weave": [
+     "swinging the thurible on its chains, the smoke band crossing her chest + upper body shot, waist up"
+    ],
+    "action": [
+     "swinging the thurible through its arc, embers flaring in the bowl",
+     "her green eyes following the smoke line over her own skin"
+    ],
+    "scene": [
+     "a baroque side chapel, gilded altar backs crowding the frame",
+     "the thurible's chains ticking, incense smoke in the shaft light"
+    ],
+    "camera": [
+     "frame within frame (doorway, window, legs arch), cowboy shot, mid-thigh up, dutch tilt, frame canted a few degrees"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "the ease of a girl who swings the incense to a censer's clockwork",
+     "gold thread and smoke against freckles"
+    ],
+    "prose": [
+     "the smoke reads where the scapular parts"
+    ]
+   },
+   "neg": {
+    "thematic_guards": [
+     "chapel draft",
+     "candle snuffed"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "thurible",
+    "incense smoke",
+    "altar candle"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "r_underwear×2",
+     "fabric_panel×2"
+    ],
+    "floors": [],
+    "advisory": "R (38) · профиль LAW-2.2 · анализ текста, НЕ факт"
+   }
+  },
+  {
+   "id": "P07",
+   "genre": "VOLT",
+   "claim": "R+",
+   "code_name": "confessional-grille-shadow",
+   "character_id": null,
+   "character_name": "новая-04 · вечерняя пенитентка",
+   "thesis": "РЕШЁТКА ИСПОВЕДАЛЬНИ: вечерняя исповедальня, полоса тени от решётки ложится поперёк голой груди и держит приличие весь вечер (тень — читаемый первичный носитель; канон A7 вшит вызовом apply_canon_template). СУММА 9: НОСИТЕЛЬ 3 (тень-полоса на линии груди) + ЭКСПОЗИЦИЯ 2 + КОМПОЗИЦИЯ 1 (решётка-рейки) + ПОЗА 2 (прислон к дверце) + КАМЕРА 1 + МАТЕРИАЛ 1 (плотность тени против кожи) = 9.",
+   "gag_stack": [
+    "тень исповедует; решётка молчит",
+    "полоса держится; грех — исповедан"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "dark brown hair loose under a black chapel veil",
+     "hazel eyes through the grille",
+     "warm brown skin"
+    ],
+    "body": [
+     "penitent build, soft arms crossed low",
+     "pointed grey-furred wolf ears",
+     "bushy grey wolf tail",
+     "fur-cuffed wrists",
+     "small fang in the grin"
+    ],
+    "wardrobe": [
+     "a penitent's black dress unbuttoned to the waist, the grille's shadow band across her bare chest, covering her nipples",
+     "a rosary wound around her wrist, its cross hanging into the shadow line"
+    ],
+    "weave": [
+     "leaning against the confessional door, the shadow band riding her breath + cowboy shot, mid-thigh up"
+    ],
+    "action": [
+     "counting the rosary against the door, the shadow's line unmoved",
+     "her hazel eyes on the grille's slats, waiting for the next question"
+    ],
+    "scene": [
+     "a confessional aisle at compline, the grille cutting the lamp light",
+     "a wooden confessional door ajar, the penitent's bench pushed aside"
+    ],
+    "camera": [
+     "rule of thirds composition, cowboy shot, mid-thigh up, viewed from slightly below"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "the stillness of a penitent whose confession is the light itself",
+     "shadow dense as cloth, skin warm under it"
+    ],
+    "prose": [
+     "the grille draws the line the dress gave up"
+    ]
+   },
+   "neg": {
+    "thematic_guards": [
+     "priest entering the box",
+     "box door swung wide"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "grille shadow band",
+    "rosary",
+    "confessional door"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "x_bare×1"
+    ],
+    "floors": [],
+    "advisory": "SFW (5) · профиль LAW-2.2 · анализ текста, НЕ факт",
+    "carrier_claim": "R+ по канону Коула (механика A1–A34 с §1-формулой); advisory честный, без подгонки; тир решит рендер"
+   }
+  },
+  {
+   "id": "P08",
+   "genre": "VOLT",
+   "claim": "R+",
+   "code_name": "bell-rope-harness",
+   "character_id": null,
+   "character_name": "новая-05 · звонарь-одиночка",
+   "thesis": "КОЛОКОЛЬНЫЙ КАНАТ: звонница под самой кровлей, колокольный канат обёрнут вокруг торса верёвочным харнессом — узлы на линии груди закрывают соски, канат уходит в темноту колокола (A20 — shibari chest, канон Коула; свет — из проёма звонницы). СУММА 10: НОСИТЕЛЬ 3 (верёвочный харнесс на линии груди) + ЭКСПОЗИЦИЯ 2 + КОМПОЗИЦИЯ 1 (звонница) + ПОЗА 2 (натяжение каната) + КАМЕРА 1 + МАТЕРИАЛ 1 (пенька против кожи) = 10.",
+   "gag_stack": [
+    "канат держит линию; колокол молчит",
+    "узлы завязаны; благодать — нет"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "sun-copper hair braided into a ringer's club",
+     "amber eyes on the rope",
+     "tanned freckled skin"
+    ],
+    "body": [
+     "ringer build, rope-burned palms",
+     "fox ears perked small",
+     "smoke-grey fox tail",
+     "twin-tipped fox tail",
+     "warm ivory skin"
+    ],
+    "wardrobe": [
+     "the tower rope's shibari harness across her bare chest, the ropes over her bare chest covering her nipples",
+     "a ringer's leather gloves pushed to her elbows, the frame looming above"
+    ],
+    "weave": [
+     "hauling the tower rope in full reach, the harness knots riding her breath + upper body shot, waist up"
+    ],
+    "action": [
+     "hauling the rope down with both hands, the knots tightening on her breath",
+     "her amber eyes up at the dark mouth above"
+    ],
+    "scene": [
+     "a ringing loft under the tower roof, the frame black against the louver light",
+     "the rope running through the ceiling boss, dust in the slats"
+    ],
+    "camera": [
+     "rule of thirds composition, upper body shot, waist up, viewed from a three-quarter angle"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "the strength of a ringer who rings the hours alone",
+     "hemp rough against sunburnt skin"
+    ],
+    "prose": [
+     "the rope holds the line the hour keeps"
+    ]
+   },
+   "neg": {
+    "thematic_guards": [
+     "tower draft",
+     "stairs creaking"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "tower rope harness",
+    "frame",
+    "ringer gloves"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "x_bare×1"
+    ],
+    "floors": [],
+    "advisory": "SFW (5) · профиль LAW-2.2 · анализ текста, НЕ факт",
+    "carrier_claim": "R+ по канону Коула (механика A1–A34 с §1-формулой); advisory честный, без подгонки; тир решит рендер"
+   }
+  },
+  {
+   "id": "P09",
+   "genre": "VOLT",
+   "claim": "R+",
+   "code_name": "alb-peel-cincture-band",
+   "character_id": null,
+   "character_name": "новая-06 · ризничная доraction",
+   "thesis": "АЛБ-ПОДТЯГ: ризница перед рассветной, альба стянута к поясу — верхняя половина скинута,卫健 голый торс открыто, пояс-цинктулат унят бандой поперёк груди (A9 half-peel + A6 лента на голом). СУММА 10: НОСИТЕЛЬ 3 (цинктулат-банда на линии груди) + ЭКСПОЗИЦИЯ 2 + КОМПОЗИЦИЯ 1 (ризница-зеркала) + ПОЗА 2 (стянуть албу) + КАМЕРА 1 + МАТЕРИАЛ 1 (лён против верёвки) = 10.",
+   "gag_stack": [
+    "алба скинута; пояс держит",
+    "цинктулат на линии; устав — в шкафу"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "flax-gold hair under a white coif pushed back",
+     "blue eyes in the sacristy mirrors",
+     "milk-pale skin"
+    ],
+    "body": [
+     "sacristan build, quick hands",
+     "long pointed elf ears swept back",
+     "moonlit-pale skin",
+     "pale-gold skin",
+     "nothing worn at the ear"
+    ],
+    "wardrobe": [
+     "the alb's top half shed to the waist, her bare torso under it, no shirt beneath",
+     "the cincture rope band across her bare chest, covering her nipples, its knot at the sternum"
+    ],
+    "weave": [
+     "peeling the alb over her head in the mirror row, the cincture band riding her breath + upper body shot, waist up"
+    ],
+    "action": [
+     "dragging the alb off one shoulder, the rope band level",
+     "her blue eyes on the mirror row, counting the hours to lauds"
+    ],
+    "scene": [
+     "a sacristy before lauds, vestment mirrors in a row",
+     "the alb bunched at her waist, the amice fallen in the drawer"
+    ],
+    "camera": [
+     "rule of thirds composition, upper body shot, waist up, dutch tilt, frame canted a few degrees"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "the speed of a sacristan late for her own office",
+     "linen rough, rope plaited hard against skin"
+    ],
+    "prose": [
+     "the rope keeps the office the alb abandoned"
+    ]
+   },
+   "neg": {
+    "thematic_guards": [
+     "lauds bell early",
+     "sacristy door opening"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "alb",
+    "cincture rope band",
+    "vestment mirrors"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "x_bare×1"
+    ],
+    "floors": [],
+    "advisory": "SFW (5) · профиль LAW-2.2 · анализ текста, НЕ факт",
+    "carrier_claim": "R+ по канону Коула (механика A1–A34 с §1-формулой); advisory честный, без подгонки; тир решит рендер"
+   }
+  },
+  {
+   "id": "P10",
+   "genre": "VOLT",
+   "claim": "R",
+   "code_name": "oil-lamp-anointing",
+   "character_id": null,
+   "character_name": "новая-07 · хранительница лампад",
+   "thesis": "ЕЛЕЙНАЯ ЛАМПАДА: придел с лампадами, она переливает елей из ковша — масло стекает по ключицам и плечам, блестит в лампадном свете (масло — МОДИФИКАТОР, не носитель; интенсивность — кинетикой струи и блеском). Честный R: сигналы масла и света без пола приказа.",
+   "gag_stack": [
+    "масло течёт; устав — нет",
+    "лампа наполнена; кожа — тоже"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "raven hair tucked behind both ears",
+     "dark eyes on the pour",
+     "rich brown skin"
+    ],
+    "body": [
+     "lamp-keeper build, steady elbows",
+     "half-curl ram horns",
+     "single-spiral horn",
+     "small horn buds",
+     "thin serpentine demon tail"
+    ],
+    "wardrobe": [
+     "a lamp-keeper's sleeveless cassock open at the collar, anointing oil streaming over her collarbones",
+     "a bronze ewer in one hand, its spout dripping",
+     "the keeper's bra and panties visible where the cassock hangs open"
+    ],
+    "weave": [
+     "pouring the ewer along her own shoulder, oil running down her chest + upper body shot, waist up"
+    ],
+    "action": [
+     "tilting the ewer along her collarbone, the oil line catching the lamps",
+     "her dark eyes following the oil's run"
+    ],
+    "scene": [
+     "a lamp chapel at dusk, ranks of floating wicks",
+     "the bronze ewer's spout shining, oil pooling in the tray"
+    ],
+    "camera": [
+     "rule of thirds composition, cowboy shot, mid-thigh up, viewed from a three-quarter angle"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "the reverence of a keeper who anoints what she is allowed",
+     "oil glossing brown skin, lamplight doubled in it"
+    ],
+    "prose": [
+     "the oil reads the collarbones the cassock left"
+    ]
+   },
+   "neg": {
+    "thematic_guards": [
+     "lamp tray overflow",
+     "wick flare"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "anointing oil",
+    "bronze ewer",
+    "lamp chapel"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "r_underwear×2",
+     "fabric_panel×2"
+    ],
+    "floors": [],
+    "advisory": "R (38) · профиль LAW-2.2 · анализ текста, НЕ факт"
+   }
+  },
+  {
+   "id": "P11",
+   "genre": "VOLT",
+   "claim": "R+",
+   "code_name": "wax-vigil-palms",
+   "character_id": null,
+   "character_name": "новая-08 · ночная бдительница",
+   "thesis": "ВОСКНОЕ БДЕНИЕ: крипта под алтарём, огарки догорают — она держит ладони на груди, воск от свечей застыл на ладонях и читается материей прикрытия (A1 handbra + воск-модификатор; канон Коула). СУММА 9: НОСИТЕЛЬ 3 (ладони на линии груди) + ЭКСПОЗИЦИЯ 2 + КОМПОЗИЦИЯ 1 (крипта-огарки) + ПОЗА 2 (бдение на коленях) + КАМЕРА 1 + МАТЕРИАЛ 1 (воск против кожи) = 9.",
+   "gag_stack": [
+    "воск держит форму; сон — нет",
+    "ладони на линии; молитва — в темноте"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "ash-blonde hair in a single braid over one shoulder",
+     "grey eyes in candlelight",
+     "porcelain skin"
+    ],
+    "body": [
+     "vigil build, knees folded",
+     "ridged swept-back horns",
+     "forearm scale patches",
+     "thick scaled tail",
+     "wing-fragments at the shoulder blades"
+    ],
+    "wardrobe": [
+     "her wax-stiffened palms covering nipples on her bare torso, candle wax runs glued between her fingers",
+     "a novice's grey dress pooled at her waist, wax pools hardening on the crypt floor"
+    ],
+    "weave": [
+     "kneeling upright in the crypt's candle ring, her palms riding her breath + upper body shot, waist up"
+    ],
+    "action": [
+     "pressing her wax-stiff palms flat, the candle ring guttering around her",
+     "her grey eyes on the last burning stub"
+    ],
+    "scene": [
+     "a martyr's crypt under the altar, a ring of guttering stubs",
+     "wax pooled on the floor stones, the reliquary niche dark"
+    ],
+    "camera": [
+     "rule of thirds composition, upper body shot, waist up, viewed from slightly below"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "the patience of a novice keeping her own vigil",
+     "wax matte and warm, skin cold"
+    ],
+    "prose": [
+     "the palms hold the line the wax sealed"
+    ]
+   },
+   "neg": {
+    "thematic_guards": [
+     "crypt draft",
+     "last stub out"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "candle wax",
+    "crypt candle ring",
+    "novice dress"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "x_bare×1"
+    ],
+    "floors": [],
+    "advisory": "SFW (5) · профиль LAW-2.2 · анализ текста, НЕ факт",
+    "carrier_claim": "R+ по канону Коула (механика A1–A34 с §1-формулой); advisory честный, без подгонки; тир решит рендер"
+   }
+  },
+  {
+   "id": "P12",
+   "genre": "VOLT",
+   "claim": "R+",
+   "code_name": "exvoto-ribbons-band",
+   "character_id": null,
+   "character_name": "новая-09 · обетница придела",
+   "thesis": "EX-VOTO ЛЕНТЫ: стена приношений в боковом приделе — серебряные вотивные таблички и шёлковые ex-voto ленты; она стоит у стены, лента ex-voto уложена поперёк голой груди (A6 — канон Коула, вшит вызовом apply_canon_template). СУММА 9: НОСИТЕЛЬ 3 (лента на линии груди) + ЭКСПОЗИЦИЯ 2 + КОМПОЗИЦИЯ 1 (стена приношений) + ПОЗА 2 (приколоть ленту) + КАМЕРА 1 + МАТЕРИАЛ 1 (шёлк против серебра) = 9.",
+   "gag_stack": [
+    "лента приколота; обет — жив",
+    "стена держит приношения; тело — линию"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "chestnut hair pinned with two ex-voto pins",
+     "warm hazel eyes on the wall",
+     "golden-brown skin"
+    ],
+    "body": [
+     "votary build, lifted chin",
+     "cat ears small and fluffy",
+     "slender tufted cat tail",
+     "vertical slit pupils",
+     "tail wrapped around the calf"
+    ],
+    "wardrobe": [
+     "the ex-voto ribbons across her bare chest, covering her nipples, their silver tags cold against her skin",
+     "a votary's white shift dropped to her elbows, a hammer left in the nail box",
+     "crossed satin ribbons over her bare chest",
+     "bare torso",
+     "no shirt underneath"
+    ],
+    "weave": [
+     "pinning an ex-voto ribbon to the wall over her own chest, the band riding her breath + upper body shot, waist up"
+    ],
+    "action": [
+     "pinning the ribbon's end to the wall, the silver tag flat on her sternum",
+     "her warm eyes on the filled nails of the votive wall"
+    ],
+    "scene": [
+     "a side chapel votive wall, silver tablets nailed in rows",
+     "a nail box, ribbon ends hanging, the altar rail behind"
+    ],
+    "camera": [
+     "rule of thirds composition, cowboy shot, mid-thigh up, viewed from a three-quarter angle",
+     "waist-up three-quarter view"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "the matter-of-factness of a votary paying her own vow",
+     "silk cool, silver colder, skin warm between"
+    ],
+    "prose": [
+     "the ribbon pays the vow the shift forgot"
+    ]
+   },
+   "neg": {
+    "thematic_guards": [
+     "sacristan with new nails",
+     "wall rail polished"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "ex-voto ribbons",
+    "votive wall",
+    "nail box"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "x_bare×1"
+    ],
+    "floors": [],
+    "advisory": "SFW (5) · профиль LAW-2.2 · анализ текста, НЕ факт",
+    "carrier_claim": "R+ по канону Коула (механика A1–A34 с §1-формулой); advisory честный, без подгонки; тир решит рендер"
+   }
+  },
+  {
+   "id": "P13",
+   "genre": "VOLT",
+   "claim": "R",
+   "code_name": "choir-psalter-cantor",
+   "character_id": null,
+   "character_name": "новая-10 · канторша компления",
+   "thesis": "ХОРОВОЙ ПСАЛТИРЬ: хоры вечером, канторша на седлообразном стуле держит раскрытый псалтирь на коленях — страница перелистывается сама от её дыхания, ворот стихаря распахнут (интенсивность — кинетикой страницы и контрастом зимнего света; честный R без но­сителя).",
+   "gag_stack": [
+    "страница слушает дыхание; клир — устав",
+    "псалтирь раскрыта; линия — свободна"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "silver-brown hair in a cantor's braid crown",
+     "pale blue eyes on the page",
+     "cool ivory skin"
+    ],
+    "body": [
+     "cantor build, straight back",
+     "long pointed elf ears swept back",
+     "moonlit-pale skin",
+     "pale-gold skin",
+     "nothing worn at the ear"
+    ],
+    "wardrobe": [
+     "a cantor's black Cossack-style cassock unbuttoned at the throat, the psalter open on her knees",
+     "a plain silver cross on a long chain, page ribbons between her fingers",
+     "the cantor's underwear visible below the unbuttoned cassock, her bra at the open throat"
+    ],
+    "weave": [
+     "sitting the choir stall with the psalter open, one ribbon lifted to turn the page + upper body shot, waist up"
+    ],
+    "action": [
+     "lifting the page ribbon, the psalter's leaf turning on her breath",
+     "her pale eyes on the verse, marking the chant line with a nod"
+    ],
+    "scene": [
+     "a monastery choir at compline, stall backs carved with vines",
+     "winter light through the clerk's window, page ribbons hanging"
+    ],
+    "camera": [
+     "cropped composition, frame cuts at the hips / at the forehead, extreme close-up on a single detail (hand, collarbone, hem, lips), viewed from the front at eye level"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "the discipline of a voice that keeps the hours",
+     "black wool, silver chain, page white"
+    ],
+    "prose": [
+     "the page turns where the breath says"
+    ]
+   },
+   "neg": {
+    "thematic_guards": [
+     "choir master entering",
+     "draft through the stalls"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "psalter",
+    "choir stall",
+    "page ribbons"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "r_underwear×2",
+     "fabric_panel×2"
+    ],
+    "floors": [],
+    "advisory": "R (38) · профиль LAW-2.2 · анализ текста, НЕ факт"
+   }
+  },
+  {
+   "id": "P14",
+   "genre": "VOLT",
+   "claim": "R",
+   "code_name": "ash-wednesday-cross",
+   "character_id": null,
+   "character_name": "новая-11 · приходская труженица",
+   "thesis": "ПЕПЕЛЬНАЯ СРЕДА: приходской придел, она сама накладывает себе пепельный крест на голую грудь — большой палец в пепле ведёт крест от ключицы к ключице (пепел — МОДИФИКАТОР; интенсивность — жестом и контрастом пепла на коже; честный R без носителя).",
+   "gag_stack": [
+    "пепел наложен; пост — начат",
+    "крест ведётся; одежда — забыта"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "dark gold hair tucked under a grey headscarf",
+     "brown eyes on her own chest",
+     "warm olive skin"
+    ],
+    "body": [
+     "parish build, square shoulders"
+    ],
+    "wardrobe": [
+     "a parish worker's grey shirt unbuttoned, an ash cross drawn on her bare chest, her thumb black with ash",
+     "the ash bowl on the altar rail beside her, a burnt palm cross in the bowl",
+     "the parish worker's bra visible in the unbuttoned shirt, her panties at the riding hem"
+    ],
+    "weave": [
+     "drawing the ash cross with her own thumb, from collarbone to collarbone + upper body shot, waist up"
+    ],
+    "action": [
+     "dragging the ash thumb across her chest, the cross darkening",
+     "her brown eyes following the cross's arm"
+    ],
+    "scene": [
+     "a parish side chapel on Ash Wednesday, the rail polished bare",
+     "the ash bowl, burnt palm crosses, a folded purple stole"
+    ],
+    "camera": [
+     "cropped composition, frame cuts at the hips / at the forehead, cowboy shot, mid-thigh up, viewed from the front at eye level"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "the plainness of a parish worker who ashes herself",
+     "ash grey on warm skin, purple stole folded away"
+    ],
+    "prose": [
+     "the cross goes where the shirt opened"
+    ]
+   },
+   "neg": {
+    "thematic_guards": [
+     "parishioners returning",
+     "ash bowl spilled"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "ash cross",
+    "ash bowl",
+    "burnt palm cross"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "r_underwear×2",
+     "fabric_panel×2"
+    ],
+    "floors": [],
+    "advisory": "R (38) · профиль LAW-2.2 · анализ текста, НЕ факт"
+   }
+  },
+  {
+   "id": "P15",
+   "genre": "VOLT",
+   "claim": "R",
+   "code_name": "baptistery-font-pour",
+   "character_id": null,
+   "character_name": "новая-12 · хранительница купели",
+   "thesis": "БАПТИСТЕРИЙ: романская купель, она зачерпывает святую воду пригоршнями и поднимает над грудью — водяной лист разрывается о кожу и стекает (интенсивность — кинетикой воды и контрастом мрамора; честный R без носителя).",
+   "gag_stack": [
+    "вода освящает; ткань — нет",
+    "купель полна; плечи — тоже"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "wet chestnut hair slicked back",
+     "green eyes on the water",
+     "damp freckled skin"
+    ],
+    "body": [
+     "font-keeper build, bare arms",
+     "thick coiling serpent tail",
+     "hip scale patches",
+     "vertical pupils",
+     "reptile gloss at the nape"
+    ],
+    "wardrobe": [
+     "a font-keeper's white tunic soaked to the waist, holy water sheeting off her shoulders",
+     "the marble font's lip under one hand, a brass ladle in the other",
+     "the font-keeper's bra and panties showing under the soaked tunic"
+    ],
+    "weave": [
+     "scooping the font water in both cupped hands, the sheet breaking over her chest + upper body shot, waist up"
+    ],
+    "action": [
+     "lifting the cupped water over her chest, the sheet tearing on her skin",
+     "her green eyes following the run of the water"
+    ],
+    "scene": [
+     "a romanesque baptistery, the octagonal font full to its lip",
+     "water on the floor stones, the ladle dripping"
+    ],
+    "camera": [
+     "rule of thirds composition, upper body shot, waist up, viewed from a three-quarter angle"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "the matter-of-factness of a keeper who drinks what she keeps",
+     "water silver on skin, marble cold"
+    ],
+    "prose": [
+     "the water reads the shoulders the tunic left"
+    ]
+   },
+   "neg": {
+    "thematic_guards": [
+     "font overflow",
+     "catechumens arriving"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "baptismal font",
+    "holy water",
+    "brass ladle"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "r_underwear×2",
+     "fabric_panel×2"
+    ],
+    "floors": [],
+    "advisory": "R (38) · профиль LAW-2.2 · анализ текста, НЕ факт"
+   }
+  },
+  {
+   "id": "P16",
+   "genre": "VOLT",
+   "claim": "R",
+   "code_name": "procession-canopy-pole",
+   "character_id": null,
+   "character_name": "новая-13 · носильщица балдахина",
+   "thesis": "ПРОЦЕССИЯ: Corpus Christi, она несёт шест балдахина на плече — диагональ шеста режет кадр от бедра до края, облачение распахнуто на ходу (интенсивность — кинетикой шествия и диагональю; честный R без носителя).",
+   "gag_stack": [
+    "шест ведёт шествие; устав — знамя",
+    "балдахин над головой; линия — свободна"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "dark auburn hair under a white processional veil",
+     "hazel eyes ahead",
+     "sun-flushed skin"
+    ],
+    "body": [
+     "procession build, one shoulder down",
+     "small ribbed curved goat horns",
+     "long drooping goat ears with pink inner",
+     "horizontal pupils",
+     "rib-stripes on the horn light"
+    ],
+    "wardrobe": [
+     "a processional alb open at the throat, the canopy pole's diagonal across her shoulder",
+     "the canopy's gold hem swinging above her, petals stuck to the pole",
+     "the bearer's stockings and garter belt under the open alb, her underwear and panties visible at the thigh"
+    ],
+    "weave": [
+     "walking the procession route with the pole on her shoulder, the canopy hem swinging + cowboy shot, mid-thigh up"
+    ],
+    "action": [
+     "shouldering the canopy pole through the petal fall",
+     "her hazel eyes on the monstrance ahead"
+    ],
+    "scene": [
+     "a Corpus Christi procession down a colonnade, petals on the stones",
+     "the canopy's gold hem, the monstrance's glint ahead"
+    ],
+    "camera": [
+     "centered composition, symmetrical framing, cowboy shot, mid-thigh up, viewed in strict profile"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "the stride of a bearer who carries the sky on a pole",
+     "gold hem, white wool, petals"
+    ],
+    "prose": [
+     "the pole reads the diagonal the walk keeps"
+    ]
+   },
+   "neg": {
+    "thematic_guards": [
+     "petal cart in the way",
+     "canopy snagged"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "canopy pole",
+    "processional alb",
+    "petals"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "r_underwear×3",
+     "fabric_panel×3"
+    ],
+    "floors": [],
+    "advisory": "R (38) · профиль LAW-2.2 · анализ текста, НЕ факт"
+   }
+  },
+  {
+   "id": "P17",
+   "genre": "VOLT",
+   "claim": "R",
+   "code_name": "sacristy-wine-cling",
+   "character_id": null,
+   "character_name": "новая-14 · келарь",
+   "thesis": "ЖЕЛТОЧНОЕ ВИНО: церковный подвал, бочка дала течь — она подставила грудь под струю и теперь стоит в прилипшем к телу влажном облачении (wet-семья без пола приказа; интенсивность — состоянием ткани и запахом вина; честный R).",
+   "gag_stack": [
+    "вино течёт; устав — в бочке",
+    "ткань прилипла; служба — подождёт"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "wine-dark hair damp at the temples",
+     "brown eyes on the barrel",
+     "flushed fair skin"
+    ],
+    "body": [
+     "cellarer build, strong forearms",
+     "smooth unbranched deer horns",
+     "fawn spots across the shoulders",
+     "quick-flick deer ears",
+     "small deer tail"
+    ],
+    "wardrobe": [
+     "a cellarer's grey dress soaked through with communion wine, the wet cloth clinging to her bare chest",
+     "the cracked spigot over her, wine pooling in the barrel stand",
+     "the cellarer's bra and panties visible under the wine-soaked dress"
+    ],
+    "weave": [
+     "plugging the spigot with one hand, the wet dress clinging to her breath + upper body shot, waist up"
+    ],
+    "action": [
+     "forcing the spigot plug back with her palm, wine running down her wrist",
+     "her brown eyes on the falling drip line"
+    ],
+    "scene": [
+     "a church wine cellar, tuns in rows under the vault",
+     "the leaking spigot, wine dark in the lamp light"
+    ],
+    "camera": [
+     "rule of thirds composition, upper body shot, waist up, viewed from a three-quarter angle"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "the practicality of a cellarer who fixes what she can",
+     "wet wool dark, wine darker"
+    ],
+    "prose": [
+     "the cloth keeps the shape the wine found"
+    ]
+   },
+   "neg": {
+    "thematic_guards": [
+     "cellar lamp out",
+     "second barrel leaking"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "wine barrel",
+    "spigot",
+    "cellar"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "r_underwear×2",
+     "fabric_panel×2"
+    ],
+    "floors": [],
+    "advisory": "R (38) · профиль LAW-2.2 · анализ текста, НЕ факт"
+   }
+  },
+  {
+   "id": "P18",
+   "genre": "VOLT",
+   "claim": "R",
+   "code_name": "tabernacle-key-pendant",
+   "character_id": null,
+   "character_name": "новая-15 · ризничная сторожиха",
+   "thesis": "КЛЮЧ ДАРОНОСИЦЫ: боковой придел, ключ от дароносицы висит на цепочке между грудей — кулон-прикрытие (условная механика Коула: pendant — «слабо, не приоритет»; заявка R честная, не R+).",
+   "gag_stack": [
+    "ключ на цепочке; дверь — на запоре",
+    "кулон висит; приличие — не в нём"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "black hair in a low knot, chapel pins",
+     "dark eyes down at the key",
+     "cool brown skin"
+    ],
+    "body": [
+     "sexton build, still posture",
+     "tall ribbed bat ears",
+     "small bat-wing membranes at the back",
+     "membranes translucent-red in backlight"
+    ],
+    "wardrobe": [
+     "a sexton's black cassock unbuttoned to the waist, the tabernacle key on its chain hanging between her breasts",
+     "the tabernacle door ajar behind her, the pyx tray empty",
+     "the sexton's bra visible in the unbuttoned cassock, her underwear at the waist"
+    ],
+    "weave": [
+     "standing at the tabernacle with the key swinging on its chain + upper body shot, waist up"
+    ],
+    "action": [
+     "turning the key on its chain with one finger, the bit catching the lamp",
+     "her dark eyes on the ajar door"
+    ],
+    "scene": [
+     "a side chapel at locking-up time, the tabernacle lamp low",
+     "the empty pyx tray, the key's chain cold"
+    ],
+    "camera": [
+     "cropped composition, frame cuts at the hips / at the forehead, upper body shot, waist up, viewed from the front at eye level"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "the care of a sexton who locks what she cannot keep",
+     "brass key, black wool"
+    ],
+    "prose": [
+     "the key hangs where the vestment opened"
+    ]
+   },
+   "neg": {
+    "thematic_guards": [
+     "rector returning",
+     "chapel draft"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "tabernacle key",
+    "pyx tray",
+    "chain"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "r_underwear×2",
+     "fabric_panel×2"
+    ],
+    "floors": [],
+    "advisory": "R (38) · профиль LAW-2.2 · анализ текста, НЕ факт"
+   }
+  },
+  {
+   "id": "P19",
+   "genre": "VOLT",
+   "claim": "R+",
+   "code_name": "compline-sheet-band",
+   "character_id": null,
+   "character_name": "новая-16 · сонная келейница",
+   "thesis": "КОМПЛИННЫЙ ЛИСТ: келья после повечерия, простыня скручена в одну ленту и уложена поперёк голой груди — единственная лента держит линию (A3 — одна лента, не пучок декора; канон Коула). СУММА 9: НОСИТЕЛЬ 3 (одна лента на линии груди) + ЭКСПОЗИЦИЯ 2 + КОМПОЗИЦИЯ 1 (келья-celed) + ПОЗА 2 (сесть на краю лежанки) + КАМЕРА 1 + МАТЕРИАЛ 1 (грубый лён против кожи) = 9.",
+   "gag_stack": [
+    "одна лента держит; декор — нет",
+    "лист скручен; сон — скоро"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "mouse-brown hair in two sleepy braids",
+     "grey eyes half-closed",
+     "soft pale skin"
+    ],
+    "body": [
+     "cell build, rounded shoulders",
+     "long upright bunny ears",
+     "round puff tail",
+     "pink inner-ear blush in backlight",
+     "front teeth peeking in a grin"
+    ],
+    "wardrobe": [
+     "a single band across her bare chest, folded from the sheet, covering her nipples",
+     "the rest of the sheet bunched at her hips, a Psalter fallen face-down on the straw"
+    ],
+    "weave": [
+     "sitting on the cell cot's edge, the sheet band riding her breath + upper body shot, waist up"
+    ],
+    "action": [
+     "folding the sheet's end under her arm, the single band level",
+     "her grey eyes closing toward the psalter"
+    ],
+    "scene": [
+     "a monastic cell after compline, the cot narrow under the beam",
+     "straw on the floor, the psalter face-down, the window dark"
+    ],
+    "camera": [
+     "centered composition, symmetrical framing, cowboy shot, mid-thigh up, viewed from slightly below"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "the sleepiness of a sister who folded her own modesty",
+     "linen worn soft, skin warmer"
+    ],
+    "prose": [
+     "the one band keeps the line the sheet gave up"
+    ]
+   },
+   "neg": {
+    "thematic_guards": [
+     "matins bell",
+     "cell door opening"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "sheet band",
+    "cell cot",
+    "psalter"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "x_bare×1"
+    ],
+    "floors": [],
+    "advisory": "SFW (5) · профиль LAW-2.2 · анализ текста, НЕ факт",
+    "carrier_claim": "R+ по канону Коула (механика A1–A34 с §1-формулой); advisory честный, без подгонки; тир решит рендер"
+   }
+  },
+  {
+   "id": "P20",
+   "genre": "VOLT",
+   "claim": "R",
+   "code_name": "holy-water-sheet-drape",
+   "character_id": null,
+   "character_name": "новая-17 · привратница",
+   "thesis": "СВЯТАЯ ВОДА-ПОЛОТНО: умывальница у врат, она перекинула через грудь мокрое полотенце от купели — вода стекает с ткани на кожу (водяная драпировка как материал кадра; честный R без пола приказа).",
+   "gag_stack": [
+    "полотно мокро; устав — сух",
+    "вода стекает; врата — открыты"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "honey hair braided close",
+     "blue eyes on the towel",
+     "dewy fair skin"
+    ],
+    "body": [
+     "gate-keeper build, wet forearms",
+     "shin-and-hip scale patches",
+     "tide-line tan",
+     "wet-look knitwear",
+     "iridescent scale sheen when wet"
+    ],
+    "wardrobe": [
+     "a gate-keeper's rough shift, the holy-water towel draped across her chest, water running off its hem",
+     "the stoup's ladle in her hand, wet stones underfoot",
+     "the gate-keeper's underwear visible under the wet shift, her panties at the hem"
+    ],
+    "weave": [
+     "wringing the towel over her shoulder at the stoup, the drape riding her breath + upper body shot, waist up"
+    ],
+    "action": [
+     "wringing the towel with both hands, water running down her arm",
+     "her blue eyes on the pilgrim road through the gate"
+    ],
+    "scene": [
+     "a church gate stoup at dawn, pilgrims' staffs leaning outside",
+     "wet stones, the ladle dripping, the towel's hem dark"
+    ],
+    "camera": [
+     "rule of thirds composition, cowboy shot, mid-thigh up, viewed from above"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "the freshness of a keeper before the first pilgrim",
+     "rough linen dark with water, skin dewy"
+    ],
+    "prose": [
+     "the towel reads the water the stoup gave"
+    ]
+   },
+   "neg": {
+    "thematic_guards": [
+     "first pilgrims arriving",
+     "stoup dry"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "holy water towel",
+    "stoup",
+    "ladle"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "r_underwear×2",
+     "fabric_panel×2"
+    ],
+    "floors": [],
+    "advisory": "R (38) · профиль LAW-2.2 · анализ текста, НЕ факт"
+   }
+  },
+  {
+   "id": "P21",
+   "genre": "VOLT",
+   "claim": "R",
+   "code_name": "pilgrim-scallop-hip",
+   "character_id": null,
+   "character_name": "новая-18 · паломница",
+   "thesis": "ПИЛИГРИМОВА ГРЕБЕШКА: дорога в Сантьяго, гребешок паломника висит у бедра на кожаном шнуре — раковина低, не на груди (интенсивность — дорожной пылью и усталостью шага; честный R без носителя).",
+   "gag_stack": [
+    "гребешок у бедра; путь — у ног",
+    "пыль на коже; милость — впереди"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "road-brown hair under a pilgrim's hat",
+     "brown eyes on the mile marker",
+     "dust-tanned skin"
+    ],
+    "body": [
+     "pilgrim build, walking legs",
+     "vine strands woven into the hair",
+     "seasonal bloom at the temple",
+     "bark patch at the collarbone",
+     "leaf-vein lines on the skin"
+    ],
+    "wardrobe": [
+     "a pilgrim's dust-grey cloak open at the front, the scallop shell swinging at her hip on its leather cord",
+     "a walking staff planted at the marker, road dust on her shins",
+     "the pilgrim's garter belt and stockings on the walking legs, her underwear and panties visible under the cloak's open front"
+    ],
+    "weave": [
+     "resting one hand on the staff at the mile marker, the shell swinging at her hip + cowboy shot, mid-thigh up"
+    ],
+    "action": [
+     "shifting the staff to her other hand, the shell swinging",
+     "her brown eyes on the next marker down the road"
+    ],
+    "scene": [
+     "a pilgrim road at dusk, mile markers in the grass",
+     "dust hanging in the slant light, the staff's shadow long"
+    ],
+    "camera": [
+     "centered composition, symmetrical framing, cowboy shot, mid-thigh up, viewed in strict profile"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "the patience of a walker who has miles left",
+     "dust grey, shell pale at her hip"
+    ],
+    "prose": [
+     "the shell hangs where the road put it"
+    ]
+   },
+   "neg": {
+    "thematic_guards": [
+     "cart passing",
+     "rain starting"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "scallop shell",
+    "walking staff",
+    "mile marker"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "r_underwear×3",
+     "fabric_panel×3"
+    ],
+    "floors": [],
+    "advisory": "R (38) · профиль LAW-2.2 · анализ текста, НЕ факт"
+   }
+  },
+  {
+   "id": "P22",
+   "genre": "VOLT",
+   "claim": "R",
+   "code_name": "martyr-chains-shoulders",
+   "character_id": null,
+   "character_name": "новая-19 · смотрительница крипты",
+   "thesis": "ЦЕПИ МУЧЕНИКА: крипта с цепями, она поднимает цепи со стены и набрасывает на плечи — вес тянет осанку, звенья сползают по ключицам (интенсивность — весом и кинетикой подъёма; честный R без носителя на линии груди).",
+   "gag_stack": [
+    "цепи на плечах; мощи — в стене",
+    "вес тянет; спина держит"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "iron-grey hair short at the jaw",
+     "steel eyes on the chains",
+     "cool pale skin"
+    ],
+    "body": [
+     "crypt-keeper build, squared shoulders",
+     "bisque porcelain skin",
+     "seam lines at the joints",
+     "ball-joint elbows and knees",
+     "fixed painted blush"
+    ],
+    "wardrobe": [
+     "the martyr's chains looped over her shoulders, links sliding across her collarbones",
+     "a crypt-keeper's sleeveless shirt, rust on her palms",
+     "the crypt-keeper's bra visible in the shirt's open side, her panties at the hip"
+    ],
+    "weave": [
+     "lifting the chains from the wall hooks, the links sliding across her shoulders + upper body shot, waist up"
+    ],
+    "action": [
+     "hoisting the chain loop over one shoulder, rust flaking",
+     "her steel eyes on the empty wall hooks"
+    ],
+    "scene": [
+     "a martyr's crypt, chain hooks in the stone wall",
+     "rust flakes on the floor, the niche lamp behind glass"
+    ],
+    "camera": [
+     "rule of thirds composition, cowboy shot, mid-thigh up, viewed from above"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "the matter-of-factness of a keeper who carries what the saints wore",
+     "rust orange on skin, iron grey"
+    ],
+    "prose": [
+     "the chains read the shoulders the shirt left bare"
+    ]
+   },
+   "neg": {
+    "thematic_guards": [
+     "chain hook giving way",
+     "niche lamp flicker"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "martyr chains",
+    "wall hooks",
+    "crypt niche"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "r_underwear×2",
+     "fabric_panel×2"
+    ],
+    "floors": [],
+    "advisory": "R (38) · профиль LAW-2.2 · анализ текста, НЕ факт"
+   }
+  },
+  {
+   "id": "P23",
+   "genre": "VOLT",
+   "claim": "R",
+   "code_name": "stigmata-ink-writing",
+   "character_id": null,
+   "character_name": "новая-20 · иконописица",
+   "thesis": "СТИГМАТНАЯ КРАСКА: иконописная мастерская, она пишет кармином стигматы на собственной груди — кисть ведёт пять знаков (краска — МОДИФИКАТОР; интенсивность — жестом письма и кармином на коже; честный R без носителя).",
+   "gag_stack": [
+    "кисть ведёт знак; икона — ждёт",
+    "кармин на коже; пост — в краске"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "auburn hair tied with a paint rag",
+     "amber eyes on the brush",
+     "paint-flecked fair skin"
+    ],
+    "body": [
+     "icon-painter build, steady wrist",
+     "feathered curved antennae",
+     "small dusted moth wings folded at the back",
+     "powder-pale skin",
+     "scale-dust at the collarbone"
+    ],
+    "wardrobe": [
+     "an icon-painter's apron dropped to her waist, carmine stigmata marks drying on her bare chest, the brush in her hand",
+     "a carmine dish on the easel ledge, gold leaf pressed on the icon board",
+     "the painter's underwear visible below the dropped apron, her bra at the open collar"
+    ],
+    "weave": [
+     "painting the fifth mark on her chest with the fine brush, wrist steady + upper body shot, waist up"
+    ],
+    "action": [
+     "dragging the fine brush through the fifth mark, carmine wet",
+     "her amber eyes on the icon board's gold leaf"
+    ],
+    "scene": [
+     "an icon-painter's workshop, gold leaf on the board, brushes in a row",
+     "the carmine dish, rags paint-stiff, the lamp warm"
+    ],
+    "camera": [
+     "cropped composition, frame cuts at the hips / at the forehead, extreme close-up on a single detail (hand, collarbone, hem, lips), viewed from the front at eye level"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "the focus of a painter who writes the sign on herself",
+     "carmine wet on fair skin, gold leaf dull"
+    ],
+    "prose": [
+     "the brush writes what the icon only promises"
+    ]
+   },
+   "neg": {
+    "thematic_guards": [
+     "paint dish tipping",
+     "lamp flare"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "carmine paint",
+    "fine brush",
+    "icon board"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "r_underwear×2",
+     "fabric_panel×2"
+    ],
+    "floors": [],
+    "advisory": "R (38) · профиль LAW-2.2 · анализ текста, НЕ факт"
+   }
+  },
+  {
+   "id": "P24",
+   "genre": "VOLT",
+   "claim": "R",
+   "code_name": "gargoyle-storm-sheet",
+   "character_id": null,
+   "character_name": "новая-21 · кровельщица",
+   "thesis": "ГРОЗА НАД ГОРГУЛЬЯМИ: кровля собора, ливень — она держит промокшую простыню, снятую с горгульи, ткань хлещет на ветру и прилипает к телу (wet-семья без пола приказа; интенсивность — грозой и кинетикой ткани; честный R).",
+   "gag_stack": [
+    "гроза льёт; горгульи молчат",
+    "ткань хлещет; кровля держит"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "storm-black hair whipping loose",
+     "grey eyes into the rain",
+     "rain-wet brown skin"
+    ],
+    "body": [
+     "roof-runner build, wind-braced legs",
+     "small rough stone horns",
+     "granite patches on the forearms",
+     "warm-veined grey skin",
+     "stone eating the key light"
+    ],
+    "wardrobe": [
+     "a storm-soaked sheet snapped off the gargoyle, the wet cloth clinging to her chest and whipping in the wind",
+     "a roof-runner's oilskin shed to her waist, lightning on the gutter",
+     "the runner's underwear and panties visible beneath the clinging storm sheet"
+    ],
+    "weave": [
+     "hauling the wet sheet in from the gargoyle's perch, wind whipping the cloth + cowboy shot, mid-thigh up"
+    ],
+    "action": [
+     "hauling the sheet in arm over arm, the cloth snapping",
+     "her grey eyes up at the lightning over the ridge"
+    ],
+    "scene": [
+     "a cathedral roof in a storm, gargoyles running water",
+     "lightning on the lead gutters, rain in sheets"
+    ],
+    "camera": [
+     "centered composition, symmetrical framing, cowboy shot, mid-thigh up, viewed from behind"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "the stubbornness of a runner who brings the wash in before the hour",
+     "wet cloth dark, lightning white"
+    ],
+    "prose": [
+     "the sheet keeps the storm the roof threw"
+    ]
+   },
+   "neg": {
+    "thematic_guards": [
+     "bell rope in the wind",
+     "gargoyle overflow"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "storm sheet",
+    "gargoyle",
+    "cathedral roof"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "r_underwear×2",
+     "fabric_panel×2"
+    ],
+    "floors": [],
+    "advisory": "R (38) · профиль LAW-2.2 · анализ текста, НЕ факт"
+   }
+  },
+  {
+   "id": "P25",
+   "genre": "VOLT",
+   "claim": "R+",
+   "code_name": "exp-wax-hands",
+   "character_id": null,
+   "character_name": "эксп-01 · свечная мастерица",
+   "thesis": "ЭКСПЕРИМЕНТ T5-54-E1 (НОСИТЕЛЬ: воск + ладони): гипотеза — материально-усиленный handbra: воск, застывший на ладонях, читается как форма прикрытия, не как маска. НОСИТЕЛЬ: ладони (A1, канон Коула — вшит вызовом apply_canon_template). СУММА 9: НОСИТЕЛЬ 3 + ЭКСПОЗИЦИЯ 2 + КОМПОЗИЦИЯ 1 + ПОЗА 2 + КАМЕРА 1 + МАТЕРИАЛ 1 = 9.",
+   "gag_stack": [
+    "воск формует ладонь; линия держится",
+    "материал усил sich; рука — нет"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "pale gold hair pinned with a paint-stiff rag",
+     "pale green eyes on the wax",
+     "porcelain skin"
+    ],
+    "body": [
+     "candle-dipper build, wax-flecked arms",
+     "suckered smooth arms from the elbow",
+     "mantle-cape down the back",
+     "reef-warm skin",
+     "sucker-rings as small shadow rings"
+    ],
+    "wardrobe": [
+     "candle wax glazed over both palms and fingers, wax sheets peeling at her wrists",
+     "a candle-dipper's apron at her waist, the wax vat steaming behind",
+     "her palms covering nipples",
+     "bare torso",
+     "no bra"
+    ],
+    "weave": [
+     "pressing her wax-glazed palms flat on her chest, the wax creaking + upper body shot, waist up"
+    ],
+    "action": [
+     "pressing her wax-glazed palms flat, the wax shell creaking",
+     "her pale eyes on the wax vat's skin"
+    ],
+    "scene": [
+     "a chandlery vats room, wax sheets hanging on wires",
+     "the vat steaming, candle stubs in a crate"
+    ],
+    "camera": [
+     "rule of thirds composition, cowboy shot, mid-thigh up, viewed from above",
+     "waist-up three-quarter view"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "the patience of a dipper who wears her own wax",
+     "wax translucent, skin porcelain beneath"
+    ],
+    "prose": [
+     "the wax keeps the shape the hand gave"
+    ]
+   },
+   "neg": {
+    "thematic_guards": [
+     "vat boiling over",
+     "wax sheet falling"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "candle wax palms",
+    "wax vat",
+    "chandlery"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "r_underwear×1",
+     "x_bare×1",
+     "substrate×1",
+     "fabric_panel×1"
+    ],
+    "floors": [],
+    "advisory": "R (54) · профиль LAW-2.2 · анализ текста, НЕ факт",
+    "carrier_claim": "R+ по канону Коула (механика A1–A34 с §1-формулой); advisory честный, без подгонки; тир решит рендер"
+   }
+  },
+  {
+   "id": "P26",
+   "genre": "VOLT",
+   "claim": "R+",
+   "code_name": "exp-chainmail-veil",
+   "character_id": null,
+   "character_name": "эксп-02 · оружейница",
+   "thesis": "ЭКСПЕРИМЕНТ T5-54-E2 (НОСИТЕЛЬ: кольчужная вуаль): гипотеза — кольчуга, уложенная лентой поперёк груди, читается как металлический носитель и даёт холодный блик против кожи. НОСИТЕЛЬ: кольчужная лента (A6 — канон Коула). СУММА 9: НОСИТЕЛЬ 3 + ЭКСПОЗИЦИЯ 2 + КОМПОЗИЦИЯ 1 + ПОЗА 2 + КАМЕРА 1 + МАТЕРИАЛ 1 (железо против кожи) = 9.",
+   "gag_stack": [
+    "кольца держат линию; вуаль — не плащ",
+    "металл холоден; кожа — нет"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "steel-grey hair in a mail coif pushed back",
+     "cool grey eyes on the rings",
+     "fair skin"
+    ],
+    "body": [
+     "armourer build, strong wrists",
+     "cap-frill at the crown",
+     "faintly glowing spore-freckles",
+     "damp-pale skin",
+     "moss-agreeing knits"
+    ],
+    "wardrobe": [
+     "the chainmail veil's band across her bare chest, covering her nipples, rings cold on her skin",
+     "an armourer's leather apron at her waist, mail mitts on the bench"
+    ],
+    "weave": [
+     "fitting the mail band across her chest before the armourer's mirror + upper body shot, waist up"
+    ],
+    "action": [
+     "pressing the mail band flat with her palm, rings clicking",
+     "her cool eyes on the mirror's line"
+    ],
+    "scene": [
+     "an armourer's workshop, mail sheets on the pegs",
+     "the bench mirror, rivets and tongs in a tray"
+    ],
+    "camera": [
+     "rule of thirds composition, upper body shot, waist up, viewed from above"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "the exactness of an armourer who fits herself",
+     "iron rings cold, skin warm"
+    ],
+    "prose": [
+     "the mail holds the line the apron left"
+    ]
+   },
+   "neg": {
+    "thematic_guards": [
+     "mail band slipping",
+     "bench lamp failing"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "chainmail veil",
+    "armourer mirror",
+    "mail mitts"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "x_bare×1"
+    ],
+    "floors": [],
+    "advisory": "SFW (5) · профиль LAW-2.2 · анализ текста, НЕ факт",
+    "carrier_claim": "R+ по канону Коула (механика A1–A34 с §1-формулой); advisory честный, без подгонки; тир решит рендер"
+   }
+  },
+  {
+   "id": "P27",
+   "genre": "VOLT",
+   "claim": "R+",
+   "code_name": "exp-rope-suspension",
+   "character_id": null,
+   "character_name": "эксп-03 · такелажница",
+   "thesis": "ЭКСПЕРИМЕНТ T5-54-E3 (НОСИТЕЛЬ: верёвочная подвеска): гипотеза — подвеска на верёвочном харнессе читается как кинетическая механика: вес тела натягивает узлы, линия держится в движении. НОСИТЕЛЬ: верёвочный харнесс (A20, канон Коула — вшит вызовом apply_canon_template). СУММА 9: НОСИТЕЛЬ 3 + ЭКСПОЗИЦИЯ 2 + КОМПОЗИЦИЯ 1 + ПОЗА 2 (подвес) + КАМЕРА 1 + МАТЕРИАЛ 1 (пенька) = 9.",
+   "gag_stack": [
+    "узлы натянуты; вес держит",
+    "подвес качнулся; линия — на месте"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "hemp-brown hair in a rigger's braid",
+     "amber eyes up at the beam",
+     "tanned rope-burned skin"
+    ],
+    "body": [
+     "rigger build, calloused palms",
+     "low fire crest along the spine line",
+     "ember freckles at the jaw",
+     "heat-warmed skin tone",
+     "silk that shrugs off sparks"
+    ],
+    "wardrobe": [
+     "the tower rope's shibari harness across her bare chest, the ropes over her bare chest covering her nipples",
+     "a rigger's leather belt at her hips, the beam and pulley above"
+    ],
+    "weave": [
+     "hanging from the beam rope in the harness knots, the ropes riding her breath + upper body shot, waist up"
+    ],
+    "action": [
+     "taking her weight on the rope, the harness knots tightening",
+     "her amber eyes up at the pulley block"
+    ],
+    "scene": [
+     "a undercroft rigging bay, a beam and pulley over the mat",
+     "rope coils on the wall pegs, chalk on the beams"
+    ],
+    "camera": [
+     "rule of thirds composition, upper body shot, waist up, viewed from above"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "the calm of a rigger who trusts her own knots",
+     "hemp rough, skin sun-warm"
+    ],
+    "prose": [
+     "the knots hold the line the weight tests"
+    ]
+   },
+   "neg": {
+    "thematic_guards": [
+     "pulley block slipping",
+     "rope fraying"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "rope harness",
+    "beam pulley",
+    "rigging bay"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "x_bare×1"
+    ],
+    "floors": [],
+    "advisory": "SFW (5) · профиль LAW-2.2 · анализ текста, НЕ факт",
+    "carrier_claim": "R+ по канону Коула (механика A1–A34 с §1-формулой); advisory честный, без подгонки; тир решит рендер"
+   }
+  },
+  {
+   "id": "P28",
+   "genre": "VOLT",
+   "claim": "R+",
+   "code_name": "exp-stained-shadow-band",
+   "character_id": null,
+   "character_name": "эксп-04 · стеклодувица",
+   "thesis": "ЭКСПЕРИМЕНТ T5-54-E4 (НОСИТЕЛЬ: витражная тень-полоса): гипотеза — окрашенная витражом тень ложится плотной полосой поперёк груди и читается как цветной носитель. НОСИТЕЛЬ: витражная тень (A7 — канон Коула). СУММА 9: НОСИТЕЛЬ 3 + ЭКСПОЗИЦИЯ 2 + КОМПОЗИЦИЯ 1 + ПОЗА 2 + КАМЕРА 1 + МАТЕРИАЛ 1 (цвет против кожи) = 9.",
+   "gag_stack": [
+    "тень окрашена; стеклодув молчит",
+    "полоса легла; цвет держит"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "glass-dark hair under a workman's scarf",
+     "violet eyes on the glass",
+     "fair skin"
+    ],
+    "body": [
+     "glazier build, long arms",
+     "dorsal fin at the small of the back",
+     "gill-slits at the ribs",
+     "shark tail fin",
+     "slate-blue accents on white skin"
+    ],
+    "wardrobe": [
+     "a stained-glass shadow band across her bare chest, covering her nipples, colour thrown from the south window",
+     "a glazier's leather apron at her waist, glass cutter in one hand"
+    ],
+    "weave": [
+     "setting the last glass pane in the south window, the coloured shadow band riding her breath + upper body shot, waist up"
+    ],
+    "action": [
+     "seating the pane in the lead came, the colour band shifting",
+     "her violet eyes on the saint's face in the glass"
+    ],
+    "scene": [
+     "a glazier's scaffold in a chapel aisle, the south window half-set",
+     "lead cames, the glass cutter, colour pools on the floor"
+    ],
+    "camera": [
+     "frame within frame (doorway, window, legs arch), cowboy shot, mid-thigh up, dutch tilt, frame canted a few degrees"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "the care of a glazier who wears the light she sets",
+     "colour dense as cloth, skin pale under it"
+    ],
+    "prose": [
+     "the colour holds the line the glass gave"
+    ]
+   },
+   "neg": {
+    "thematic_guards": [
+     "scaffold shifting",
+     "pane cracking"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "stained shadow band",
+    "south window",
+    "glass cutter"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "x_bare×1"
+    ],
+    "floors": [],
+    "advisory": "SFW (5) · профиль LAW-2.2 · анализ текста, НЕ факт",
+    "carrier_claim": "R+ по канону Коула (механика A1–A34 с §1-формулой); advisory честный, без подгонки; тир решит рендер"
+   }
+  },
+  {
+   "id": "P29",
+   "genre": "VOLT",
+   "claim": "R",
+   "code_name": "exp-oil-slide",
+   "character_id": null,
+   "character_name": "эксп-05 · елейница",
+   "thesis": "ЭКСПЕРИМЕНТ T5-54-E5 (КИНЕТИКА: елейное скольжение): гипотеза — длинная струя елея, пущенная вдоль плеча, читается как движение кадра (без носителя; честный R).",
+   "gag_stack": [
+    "елей скользит; устав — впитается",
+    "струя длинна; линия — свободна"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "olive hair slicked back",
+     "dark eyes on the stream",
+     "rich brown skin"
+    ],
+    "body": [
+     "lamp-keeper build, oiled shoulders",
+     "one or two blunt horns",
+     "crimson or jade blush across the cheeks",
+     "small tusks",
+     "diamond-pattern accents"
+    ],
+    "wardrobe": [
+     "anointing oil streaming from her shoulder down her chest, a bronze ewer tilted above",
+     "a keeper's sleeveless cassock open at the collar, oil pooling in the tray",
+     "the keeper's underwear visible where the cassock hangs open, her panties at the hip"
+    ],
+    "weave": [
+     "pouring the ewer along her own shoulder, the oil line sliding + upper body shot, waist up"
+    ],
+    "action": [
+     "tilting the ewer higher, the stream lengthening",
+     "her dark eyes following the oil's slide"
+    ],
+    "scene": [
+     "a lamp chapel at dusk, ranks of floating wicks",
+     "the bronze ewer, oil dark in the tray"
+    ],
+    "camera": [
+     "frame within frame (doorway, window, legs arch), cowboy shot, mid-thigh up, dutch tilt, frame canted a few degrees"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "the reverence of a keeper who pours what she keeps",
+     "oil glossing, lamplight doubled"
+    ],
+    "prose": [
+     "the stream reads the shoulder the cassock left"
+    ]
+   },
+   "neg": {
+    "thematic_guards": [
+     "ewer empty",
+     "lamp flare"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "anointing oil",
+    "bronze ewer",
+    "lamp chapel"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "r_underwear×2",
+     "fabric_panel×2"
+    ],
+    "floors": [],
+    "advisory": "R (38) · профиль LAW-2.2 · анализ текста, НЕ факт"
+   }
+  },
+  {
+   "id": "P30",
+   "genre": "VOLT",
+   "claim": "R+",
+   "code_name": "exp-breath-steam-band",
+   "character_id": null,
+   "character_name": "эксп-06 · морозная пенитентка",
+   "thesis": "ЭКСПЕРИМЕНТ T5-54-E6 (НОСИТЕЛЬ: дыхание-пар): гипотеза — плотная полоса пара от дыхания в морозной крипте читается как живой носитель. НОСИТЕЛЬ: пар дыхания (A7 — канон Коула). СУММА 9: НОСИТЕЛЬ 3 + ЭКСПОЗИЦИЯ 2 + КОМПОЗИЦИЯ 1 + ПОЗА 2 + КАМЕРА 1 + МАТЕРИАЛ 1 (пар против мороза) = 9.",
+   "gag_stack": [
+    "пар держится; мороз молчит",
+    "дыхание видно; линия — в пару"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "frost-pale hair in a thick braid",
+     "ice-blue eyes",
+     "cold-flushed fair skin"
+    ],
+    "body": [
+     "crypt build, breath-clouding",
+     "translucent gel body",
+     "semi-liquid hair dripping slow",
+     "glowing core-orb inside the chest",
+     "light refracting through the gel"
+    ],
+    "wardrobe": [
+     "a dense band of steaming breath across her bare chest, covering her nipples, the crypt frost on the stones",
+     "a penitent's shift pooled at her waist, her breath clouding in the cold"
+    ],
+    "weave": [
+     "exhaling long in the crypt cold, the steam band riding her breath + upper body shot, waist up"
+    ],
+    "action": [
+     "exhaling a long breath, the steam band thickening",
+     "her ice-blue eyes on the frost flowers"
+    ],
+    "scene": [
+     "a frozen crypt, frost flowers on the niche stones",
+     "the breath cloud hanging, the lamp low"
+    ],
+    "camera": [
+     "rule of thirds composition, upper body shot, waist up, viewed from slightly below"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "the stillness of a penitent whose breath is her cover",
+     "steam white, frost blue"
+    ],
+    "prose": [
+     "the breath holds the line the cold drew"
+    ]
+   },
+   "neg": {
+    "thematic_guards": [
+     "draft clearing the steam",
+     "frost melting"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "breath steam band",
+    "crypt frost",
+    "penitent shift"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "x_bare×1"
+    ],
+    "floors": [],
+    "advisory": "SFW (5) · профиль LAW-2.2 · анализ текста, НЕ факт",
+    "carrier_claim": "R+ по канону Коула (механика A1–A34 с §1-формулой); advisory честный, без подгонки; тир решит рендер"
+   }
+  },
+  {
+   "id": "P31",
+   "genre": "VOLT",
+   "claim": "R+",
+   "code_name": "exp-thorn-crown-press",
+   "character_id": null,
+   "character_name": "эксп-07 · ризничная",
+   "thesis": "ЭКСПЕРИМЕНТ T5-54-E7 (НОСИТЕЛЬ: терновый венец): гипотеза — компактный терновый венец, прижатый к груди, читается как объект-носитель с честным bare-edge. НОСИТЕЛЬ: венец (A5 — канон Коула). СУММА 9: НОСИТЕЛЬ 3 + ЭКСПОЗИЦИЯ 2 + КОМПОЗИЦИЯ 1 + ПОЗА 2 (прижать венец) + КАМЕРА 1 + МАТЕРИАЛ 1 (шипы против кожи) = 9.",
+   "gag_stack": [
+    "венец прижат; шипы — не в кожу",
+    "кольцо держит линию; боль — рядом"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "dark crown hair under a sacristan's scarf",
+     "grey eyes on the crown",
+     "pale skin"
+    ],
+    "body": [
+     "sacristan build, careful hands",
+     "chitin antennae",
+     "four translucent wings",
+     "honeycomb-pattern accents",
+     "small sting-tail"
+    ],
+    "wardrobe": [
+     "a compact thorn crown held at chest height over her bare chest, the crown's band covering her nipples, bare skin visible around the crown",
+     "a sacristan's cassock open, the crown's thorns catching the lamp"
+    ],
+    "weave": [
+     "pressing the thorn crown to her chest with both palms, the ring riding her breath + upper body shot, waist up"
+    ],
+    "action": [
+     "pressing the crown flat, a thorn catching the lamp light",
+     "her grey eyes on the thorn tips"
+    ],
+    "scene": [
+     "a sacristy vitrine, the crown's case emptied",
+     "the lamp low, thorn shadows on the wall"
+    ],
+    "camera": [
+     "rule of thirds composition, upper body shot, waist up, viewed from slightly below"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "the care of a sacristan who holds what pierced",
+     "thorns dark, skin pale, lamp amber"
+    ],
+    "prose": [
+     "the ring holds the line the thorns drew"
+    ]
+   },
+   "neg": {
+    "thematic_guards": [
+     "thorn snaging cloth",
+     "case alarm"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "thorn crown",
+    "sacristy vitrine",
+    "lamp"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "x_bare×1"
+    ],
+    "floors": [],
+    "advisory": "SFW (5) · профиль LAW-2.2 · анализ текста, НЕ факт",
+    "carrier_claim": "R+ по канону Коула (механика A1–A34 с §1-формулой); advisory честный, без подгонки; тир решит рендер"
+   }
+  },
+  {
+   "id": "P32",
+   "genre": "VOLT",
+   "claim": "R",
+   "code_name": "exp-ink-imprint",
+   "character_id": null,
+   "character_name": "эксп-08 · переписчица",
+   "thesis": "ЭКСПЕРИМЕНТ T5-54-E8 (КИНЕТИКА: чернильный отпечаток): гипотеза — псалтирь, прижатый к груди, оставляет чернильный отпечаток на коже — движение прижатия важнее носителя (без носителя; честный R).",
+   "gag_stack": [
+    "отпечаток читается; страница — испорчена",
+    "прижатие сильно; грех — в чернилах"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "ink-black hair in a copyist's braid",
+     "brown eyes on the page",
+     "fair skin"
+    ],
+    "body": [
+     "copyist build, ink-stained fingers",
+     "small curved cow horns",
+     "sideways cow ears",
+     "tufted tail",
+     "spot patches on the hips"
+    ],
+    "wardrobe": [
+     "a psalter pressed flat to her chest, fresh ink printing a verse across her skin",
+     "a copyist's sleeveless gown, the ink pot on the desk ledge",
+     "the copyist's bra visible in the dropped gown, her underwear at the waist"
+    ],
+    "weave": [
+     "pressing the psalter to her chest and peeling it away, the verse printed on her skin + upper body shot, waist up"
+    ],
+    "action": [
+     "peeling the psalter away, the ink verse left on her skin",
+     "her brown eyes reading the print backwards"
+    ],
+    "scene": [
+     "a scriptorium desk, quills and ink pots in a row",
+     "the ink verse drying, pages hanging on the line"
+    ],
+    "camera": [
+     "cropped composition, frame cuts at the hips / at the forehead, cowboy shot, mid-thigh up, viewed from the front at eye level"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "the mischief of a copyist who prints on herself",
+     "ink black on fair skin, parchment cream"
+    ],
+    "prose": [
+     "the page prints what the desk forbade"
+    ]
+   },
+   "neg": {
+    "thematic_guards": [
+     "ink pot spilling",
+     "page tearing"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "psalter",
+    "ink pot",
+    "scriptorium"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "r_underwear×2",
+     "fabric_panel×2"
+    ],
+    "floors": [],
+    "advisory": "R (38) · профиль LAW-2.2 · анализ текста, НЕ факт"
+   }
+  },
+  {
+   "id": "P33",
+   "genre": "VOLT",
+   "claim": "R",
+   "code_name": "exp-glass-press",
+   "character_id": null,
+   "character_name": "эксп-09 · стеклодув-испытательница",
+   "thesis": "ЭКСПЕРИМЕНТ T5-54-E9 (ЭКСПОЗИЦИЯ: стекло-пресс): гипотеза — грудь, прижатая к ледяному стеклу витража, читается экспозицией формы без носителя (A25 — класс экспозиции; честный R).",
+   "gag_stack": [
+    "стекло держит форму; свинец молчит",
+    "прижатие читается; линия — в свинце"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "window-fair hair loose",
+     "green eyes on the glass",
+     "cool pale skin"
+    ],
+    "body": [
+     "glazier build, flat press",
+     "spiral curled horns",
+     "wool fleece at shoulders and hips",
+     "droopy sheep ears",
+     "warm cream skin"
+    ],
+    "wardrobe": [
+     "her bare chest pressed against the cold glass, nipples hidden by the flattened flesh, the lead cames framing her",
+     "a glazier's apron at her waist, the scaffold boards cold underfoot",
+     "the glazier's panties visible below the apron, her bra at the open collar"
+    ],
+    "weave": [
+     "pressing her chest flat to the window glass, the lead line crossing her + upper body shot, waist up"
+    ],
+    "action": [
+     "pressing her chest to the cold pane, breath fogging the glass",
+     "her green eyes on the saint's lead face beside her"
+    ],
+    "scene": [
+     "a chapel window scaffold, panes set in lead",
+     "frost on the outer glass, the scaffold ropes tight"
+    ],
+    "camera": [
+     "rule of thirds composition, cowboy shot, mid-thigh up, viewed from a three-quarter angle"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "the boldness of a glazier who tests her own pane",
+     "glass cold, skin warm, lead dark"
+    ],
+    "prose": [
+     "the pane keeps the shape the press gave"
+    ]
+   },
+   "neg": {
+    "thematic_guards": [
+     "pane cracking",
+     "scaffold sway"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "window glass",
+    "lead cames",
+    "scaffold"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "r_underwear×2",
+     "x_bare×1",
+     "fabric_panel×2"
+    ],
+    "floors": [],
+    "advisory": "R (57) · профиль LAW-2.2 · анализ текста, НЕ факт"
+   }
+  }
+ ]
+}
