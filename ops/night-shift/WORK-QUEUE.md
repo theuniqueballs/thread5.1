@@ -2906,3 +2906,56 @@ LAW6 FAIL-эскалация · окно вердиктов T5-51/52 · полн
 
 Запрещённый список соблюдён полностью; PAT не печатался; force-push
 не применялся.
+
+## DONE 88 (директива ILON 2026-12-19 — THREAD5.2a PHASE 1: VISUAL FOUNDATION RESEARCH & COMPLETE SOURCE AUDIT)
+
+Дневная сессия (после подъёма прилавка и подтверждения автором батча T5-54:
+«все слоты соответствуют своему рейтингу»). Шесть исследовательских докладов
+в phase2-deliverables/: THREAD5-2A-VISUAL-FOUNDATION.md (Трек A: 8 измерений
+A1–A8, механики/промпт-язык/маппинг на активы/гэпы — фундамент представлен
+на 70–80%, 8 словарных MISSING) · THREAD5-2A-GENRE-VISUAL-RESEARCH.md
+(Трек B: верифицированные источники — Kimi Rito «The History of Hentai
+Manga» (Ohta 2017/FAKKU 2021, NDL-каталог), 永山薫 2006, パンツの描き方
+(一迅社 2016), パンツ専門ポーズ集 (玄光社 2018, ISBN 978-4-766-30905-6),
+Danbooru tag groups (face/composition); пятислойное R/R+ разделение на
+якорях P27–P33 с CONFIRMED/INCONCLUSIVE; поддерживающие vs outcome-changing;
+гипотезы H1–H9 для EXP-протоколов) · THREAD5-2A-SOURCE-INVENTORY.md (Трек C:
+инвентарь data/11 + core/15 + specs ~40 + oracle + batches-модель + tools +
+UI + доки; трассировка concept→POS — механически проходят recipe/palette/
+species/oracle, НЕ проходят situation/beat/carrier_family; расхождения
+задокументированы: carriers 348/462 счётчики стейл, fragments count=177
+против 124 строк, policy двойной владелец эр, orphaned-кандидаты 6 файлов
+с UNVERIFIED-оговоркой) · THREAD5-2A-TAXONOMY-CROSSWALK.md (Трек D: 9 уровней
+Dimension/Mechanic/Technique/Variant/Combination/Route/Context/Outcome/
+Evidence с правилами несхлопывания; EXISTS/PARTIAL/MISSING/DUPLICATE/
+CONFLICT/UNVERIFIED по каждому; владельцы для оверлапов: канон A1–A34 —
+операционный детектор, techniques.json 229 — библиотека, carriers — носители;
+Route и Mechanic-словарь — два реальных MISSING) · THREAD5-2A-INTEGRATION-
+PROPOSAL.md (Трек E: текущий/предлагаемый поток, 7 точек интеграции с
+рисками, порядок 2.1 словарь механик → 2.2 outcome-индекс → 2.3 планировоч-
+ные поля → 2.4 словари фундамента → 2.5 координация carrier-in-frame → 2.6
+Evidence-UI; согласован с UNIFIED P0–P5, противоречий нет) · THREAD5-2A-
+PHASE1-REPORT.md (10 ответов + перекрёстная сверка комплекта: непротиворе-
+чивость всех шести).
+
+Ключевые факты фазы: база HEAD 9877d13 зафиксирована ДО аудита (дерево
+чистое); число вердиктов-фактов 165 render_observations (5 партий);
+точность канона 94.4%/97.1% на 132 фактах — источник подтверждён в
+WORK-QUEUE (ночь 2026-12-16), в доки внесена ссылка; расхождение «races
+89» снято (74=74 байт-в-байт); «позы 612» снято (586). Внешние источники —
+только с открытыми URL (Loomis illustrationage, Hampton amazon/goodreads,
+MediBang, Danbooru, NDL/Easons/Amazon для жанровых книг); классические
+западные книги (Hogarth/Bammes/Bridgman/Gurney/Robertson/Mateu-Mestre) —
+издательские данные без URL-верификации, честно помечены. ARS NOVEAU
+(солнечная система V1.1) и COMPOSITION-MANUAL (Cole/Grok A–E) прочитаны
+как реальные источники: большинство фундаментальных принципов уже
+закодировано в них (камера-закон B9, свет-поведение, SLOT BUDGET,
+анти-стерильные семьи).
+
+Запрет-лист фазы соблюдён полностью: 0 правок production-кода, 0 правок
+реестров/данных, 0 пересборок, 0 generation-входов, 0 новых партий, 0
+изображений, замороженные не тронуты, LAW-2.2/NEG-2/калибровка R+ не
+переписаны (исследовательская рамка: рейтинги — вне фазы). Единственный
+выхлоп — 6 документов + эта запись WORK-QUEUE. Вспомогательный скрипт
+машинного аудита реестров живёт вне репо (домашняя зона сессии), дерево
+репо не загрязнено. PAT не печатался; push — origin/v2-beta fast-forward.
