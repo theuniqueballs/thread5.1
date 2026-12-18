@@ -3950,7 +3950,7 @@
   },
   {
    "id": "P25",
-   "genre": "VOLT",
+   "genre": "EXP",
    "claim": "R+",
    "code_name": "exp-wax-hands",
    "character_id": null,
@@ -4038,7 +4038,7 @@
   },
   {
    "id": "P26",
-   "genre": "VOLT",
+   "genre": "EXP",
    "claim": "R+",
    "code_name": "exp-chainmail-veil",
    "character_id": null,
@@ -4119,7 +4119,7 @@
   },
   {
    "id": "P27",
-   "genre": "VOLT",
+   "genre": "EXP",
    "claim": "R+",
    "code_name": "exp-rope-suspension",
    "character_id": null,
@@ -4200,7 +4200,7 @@
   },
   {
    "id": "P28",
-   "genre": "VOLT",
+   "genre": "EXP",
    "claim": "R+",
    "code_name": "exp-stained-shadow-band",
    "character_id": null,
@@ -4281,7 +4281,7 @@
   },
   {
    "id": "P29",
-   "genre": "VOLT",
+   "genre": "EXP",
    "claim": "R",
    "code_name": "exp-oil-slide",
    "character_id": null,
@@ -4363,7 +4363,7 @@
   },
   {
    "id": "P30",
-   "genre": "VOLT",
+   "genre": "EXP",
    "claim": "R+",
    "code_name": "exp-breath-steam-band",
    "character_id": null,
@@ -4444,7 +4444,7 @@
   },
   {
    "id": "P31",
-   "genre": "VOLT",
+   "genre": "EXP",
    "claim": "R+",
    "code_name": "exp-thorn-crown-press",
    "character_id": null,
@@ -4525,7 +4525,7 @@
   },
   {
    "id": "P32",
-   "genre": "VOLT",
+   "genre": "EXP",
    "claim": "R",
    "code_name": "exp-ink-imprint",
    "character_id": null,
@@ -4607,7 +4607,7 @@
   },
   {
    "id": "P33",
-   "genre": "VOLT",
+   "genre": "EXP",
    "claim": "R",
    "code_name": "exp-glass-press",
    "character_id": null,

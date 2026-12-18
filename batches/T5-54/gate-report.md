@@ -112,10 +112,10 @@ FAIL: **0** · WARN: **61** (бюджет 60; полный список — зд
 - LAW5: score 38 (не якорь) с одинаковыми фичами у ['P16', 'P21'] — настоящая аномалия, investigate
 
 ## ORACLE (R+ EROTIC — advisory, не гейт)
-- ориентир R+ MAIN: 14 из 30 (мягкая цель 5–6; вердикт OK; перевод в FAIL/WARN — решение автора)
-- note: R+ MAIN: 14 из 30 — в мягком ориентире 5–6 (не гейт; выше ориентира — не проблема)
-- note: tape-93 несут 1 из 14 R+ MAIN — доля 7.1% от мягкой рекомендации ≤30% — носители разнесены
-- note: семьи носителей R+ MAIN: tape-cross×1, reliquary-press×1, grille-shadow×1, bell-rope-harness×1, alb-peel-cincture×1, wax-vigil-palms×1, exvoto-ribbons×1, compline-sheet×1, wax-hands×1, chainmail-veil×1, rope-suspension×1, stained-shadow×1, breath-steam×1, thorn-crown×1; квота «≤30% tape» — мягкая цель ПОСЛЕ возврата объёма, не закон
+- ориентир R+ MAIN: 8 из 21 (мягкая цель 5–6; вердикт OK; перевод в FAIL/WARN — решение автора)
+- note: R+ MAIN: 8 из 21 — в мягком ориентире 5–6 (не гейт; выше ориентира — не проблема)
+- note: tape-93 несут 1 из 8 R+ MAIN — доля 12.5% от мягкой рекомендации ≤30% — носители разнесены
+- note: семьи носителей R+ MAIN: tape-cross×1, reliquary-press×1, grille-shadow×1, bell-rope-harness×1, alb-peel-cincture×1, wax-vigil-palms×1, exvoto-ribbons×1, compline-sheet×1; квота «≤30% tape» — мягкая цель ПОСЛЕ возврата объёма, не закон
 - реестры Oracle в планировании: слотов со ссылками 33 · всего ссылок 91 — FET 31 · рецептов 32 · фрагментов 28 · сидов 0
 - задействовано: FET-21, FET-14, FET-47, FET-16, FET-18, FET-24, FET-13, FET-19, FET-25, FET-22, FET-23, FET-27, FET-28, FET-29, FET-30, FET-31, FET-32, FET-33, FET-34, FET-35, FET-36, FET-37, FET-38, FET-39, FET-40, FET-41, FET-42, FET-43, FET-44, FET-45, FET-46, C10, C04, C31, C12, C14, C15, C18, C09, C21, C22, C16, C17, C23, C24, C25, C26, C27, C28, C29, C30, C32, C33, C34, C35, C36, C37, C38, C39, C40, C41, C42, C43
 

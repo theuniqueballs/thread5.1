@@ -2223,6 +2223,15 @@ def main() -> None:
             ds["erotic_expressiveness"] is None, (
             f"{c['id']}: dual score заполняет автор, не билдер")
 
+    # --- жанры секций прилавка: EXP-слоты обязаны нести жанр EXP
+    #     (таксономия V1: VOLT/NICHE → MAIN, EXP → EXP-овлей); VOLT-
+    #     интенсивность EXP зафиксирована в lab.volt_all
+    for c, sl in zip(concepts, slots):
+        if c["class"] == "EXP":
+            sl["genre"] = "EXP"
+            c["recipe"]["weave_text"] = (sl["pos"].get("weave")
+                                         or [None])[0]
+
     # --- разнообразие (soft-рекомендации quality): биты из пула
     #     BEAT_POOL (10 различных), аффекты 6 различных
     _BEATS = ["initiative", "waiting", "caught-in-the-middle", "confusion",
