@@ -143,6 +143,19 @@ def build(batch_id: str) -> dict:
     # артефакты байт-в-байт; до-LAW flood под гейтом — решение автора (а).
     if post_law:
         gates["law"] = law.law_report(contract)
+        # R+ ASSEMBLY HARDENING (постмортем T5-53, директива 2026-12-18,
+        # §1): LAW6 по умолчанию WARN/REPORT; перевод в FAIL — решение
+        # автора: contract-поле rplus_hardening_fail или env T5_RPLUS_HARDFAIL
+        # (FAIL — только нарушения формулы §1 claim R+; guard-варнинги §3/§6
+        # и жанровая матрица §4 — WARN при любом режиме, soft по директиве)
+        hard_fail = (contract.get("rplus_hardening")
+                     and (contract.get("rplus_hardening_fail")
+                          or os.environ.get("T5_RPLUS_HARDFAIL")))
+        if hard_fail:
+            law6_claim = [p for tag, p in (gates["law"] or {}).get(
+                "problems", []) if tag == "LAW6"
+                and "rplusHardening[claim]" in p]
+            gates["fail"] += [f"rplusHardening: {p}" for p in law6_claim]
 
     # --- LAW6-эскалация (постмортем T5-53, директива ILON 2026-12-18):
     # hardening-находки едут в gate-report как REPORT/WARN по умолчанию;

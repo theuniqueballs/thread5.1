@@ -2719,3 +2719,45 @@ bun-транспайл OK; снимок thread5/ READ ONLY не тронут; 12
 Оставшееся за автором: запуск прилавка (оценка ревизии), рендер-проход T5-53
 и вердикты (тиры + судьба девяти гипотез), окно вердиктов T5-51/52, полный
 Oracle-пакет (закроет SOURCE-MISSING), решения §8 плана SURGICAL.
+
+## DONE (директива ILON 2026-12-18 — T5-53 POSTMORTEM · R+ ASSEMBLY HARDENING)
+
+Факт T5-53: 18 заявок R+, устойчивый рендер — только P04 (tape-93), P05 близко
+(книга съела кадр); машина честна (только P04 → RPLUS 93, остальные SFW(0) +
+LAW2 «механизм не опознан» + WARN ×17). Корень — не «модель не умеет R+» и не
+«мало Oracle-ссылок»: сломано звено claim R+ → POS.wardrobe/weave — у 13 из 18
+слотов нет drawable-формулы «open/bare upper + carrier covering nipples»,
+вместо неё эвфемизм «the [X] covering the chest's bare line».
+
+Сделано (коммит «T5-53 POSTMORTEM: R+ ASSEMBLY HARDENING»):
+- core/rplus_hardening.py — жёсткое правило §1 (ok|missing_bare|missing_carrier|
+  dual_layer_risk), object-гарды §3 (P05/P10 референсы), матрица жанра §4
+  (удался→R+ · наполовину→R · сорвался→PG-13 · не понадобился→SFW; детекция —
+  только явные исходы трюка), carrier-in-frame §6, EXP-правила §5 (dual score
+  вручную, не auto-gate);
+- LAW6 в law.py::law_report (WARN/REPORT; FAIL — решение автора: contract-поле
+  rplus_hardening_fail или env T5_RPLUS_HARDFAIL; включение — маркер
+  rplus_hardening в контракте будущих партий или law_check.py <batch> --hard;
+  исторические без маркера — байт-в-байт) + хук эскалации в core/batch.py;
+- data/rplus-pos-templates.json — §2 проводка реестра в POS: 10 семей (mesh ·
+  harness · latex · ribbon · hands · tape · book · fan · bouquet · polaroid),
+  строки verbatim из completion/fragments.json (bare_rplus + carrier),
+  apply_carrier_template() для билдера T5-54+; каждая семья проходит
+  собственный §1-чек (самосогласованность);
+- рецепты C12/C13/C24/C40 исправлены В ИСТОЧНИКЕ — глава Oracle 06 (+PART2):
+  compact · bare skin visible around · камера waist-up/3/4 · запрет щита на
+  весь торс; реестр combos.json перегенерирован build_oracle_registry.py
+  (v2026-12-18, единая правда — глава; JSON-патч умер);
+- reports/T5-53-RPLUS-ASSEMBLY-POSTMORTEM.md — claim vs advisory vs §1-check vs
+  автор-рендер (18 строк, 5 ok / 12 missing_bare / 1 missing_carrier; P03/
+  P27/P28/P31 ok* — формула есть, словарь сигналов семьи не знает);
+- тесты: tests/test_t5_53_rplus_hardening.py — 27 (P04 pass, P01/P05/P07 fail,
+  распределение, шаблоны, LAW6-гейт, рецепты); сетка 728→755 OK + 1 skip.
+
+НЕ тронуто: LAW-2.2 пороги/полы, NEG-2 core, замороженные, исторические
+вердикты; T5-53 не пересобран; T5-54 не собирался. UI прилавка жив (данные
+реестра обновились через симлинк R+ Lab — рестарт не нужен).
+
+Оставшееся за автором: рендер-проход T5-53 и вердикты (тиры + судьба девяти
+гипотез), решение по эскалации LAW6 в FAIL для T5-54 (rplus_hardening_fail),
+окно вердиктов T5-51/52, полный Oracle-пакет, решения §8 плана SURGICAL.
