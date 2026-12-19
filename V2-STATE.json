@@ -59,5 +59,13 @@
     "overlay": "ui-control-room/",
     "applies": "tools/run_ui.sh шаг 2.7 (после SFW 2.6, до моста V2)",
     "mechanism": "замена page.tsx в runtime-копии маркер-защищена (CONTROL_ROOM_OVERLAY); ревизия несёт интеграцию R+ LAB (RPLUS_LAB_OVERLAY) — патч лаборатории после ревизии no-op; снимок thread5/ READ ONLY не тронут"
+  },
+  "visual_foundation": {
+    "status": "READY (директива ILON THREAD5.2a PHASE 1.1+2, 2026-12-19: 8 измерений A1–A8 · 58 механик VM-001…058 · словари WP-4 (складки 7/материал×свет 11/кожа 5/кроп 8/мимика до-ahegao 10/контакт 8/процесс-позы 4/локальный цвет 4/парные 3) · маршруты RT-01…08 (advisory) · гипотезы H0–H9 (registered, статус — только вердиктом); мост концепт→POS core/visual_recipe.py (WP-3, опциональные поля концепта, авторский POS не перезаписывается); индекс исходов tools/outcome_index.py (WP-2, read-only поверх 165); Evidence-раздел R+ LAB (WP-7))",
+    "data": "data/visual-foundation/",
+    "builder": "tools/build_visual_foundation.py",
+    "evidence_index": "data/rplus-calibration/evidence-index.json (производный вид, собирает tools/outcome_index.py lab-export)",
+    "deliverables": "phase2-deliverables/THREAD5-2A-*.md (RECONCILIATION/UNIFIED-KNOWLEDGE-MODEL/ARS-INTEGRATION/SOURCE-COVERAGE/PHASE2-IMPLEMENTATION/PHASE2-QA/IMPLEMENTATION-HANDOFF)",
+    "scope": "advisory-слой знаний: не рейтинговые правила; LAW-2.2/NEG-2/пороги не менялись; вторых копий реестров нет (reference-структура); замороженные verify-only байт-в-байт (A/B-нейтральность: 11/11 живых партий IDENTICAL)"
   }
 }
