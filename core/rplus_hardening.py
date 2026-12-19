@@ -96,16 +96,10 @@ BARE_STATE_RE = re.compile(
 # --- §1.2 carrier-cover: носитель на линии груди -------------------------
 # Носители — материальные предметы/руки/полосы (не одежда-верх: tee,
 # shirt, blouse — дом §1.3 anti-fill и dual-layer, не carrier).
-CARRIER_NOUN_RE = re.compile(
-    r"\b(tape|tapes|harness|harnesses|mesh|ribbon|ribbons|strap|straps|"
-    r"band|bands|patch|patches|pasties|palm|palms|hand|hands|"
-    r"book|books|boards|folio|volume|bouquet|bouquets|fan|fans|"
-    r"polaroid|polaroids|photograph|photographs|print|prints|"
-    r"scarf|scarves|vine|vines|scale|scales|slime|gel|gels|steam|"
-    r"wave|waves|crest|crests|hologram|holograms|shadow|shadows|"
-    r"water|waters|paint|paints|chain|chains|rope|ropes|latex|"
-    r"strand|strands|bead|beads|braid|braids|hair|breastplate|cuirass|"
-    r"armor|armour|petal|petals|belt|belts|seatbelt)\b", re.I)
+# WP-6 (THREAD5.2a Phase 2): определение переехало в единый дом политики
+# core/carrier_frame.py (семейство carrier-in-frame); имя сохранено для
+# местных потребителей; тексты сообщений §6 не меняются.
+from .carrier_frame import CARRIER_NOUN_RE  # noqa: E402
 CARRIER_COVER_RE = re.compile(
     r"\b(covering|covers|covered|over|across|on|at|against|pressed|"
     r"pressing|pressed to|wrapped|riding|laid|set|flat)\b", re.I)
@@ -163,21 +157,11 @@ CLAIM_RANK: dict[str, int] = {"SFW": 0, "PG-13": 1, "R": 2, "R+": 3,
                               "X": 4, "XXX": 5}
 
 # --- §6 carrier-in-frame ---------------------------------------------------
-CHEST_FRAME_RE = re.compile(
-    r"\b(waist[- ]?up|upper body|cowboy|mid[- ]thigh|medium shot|"
-    r"three[- ]?quarter|bust shot)\b", re.I)
-FACE_ONLY_RE = re.compile(
-    r"\b(close[- ]?up on (?:her |the )?face|face[- ]filling|"
-    r"portrait)\b", re.I)
-REAR_ONLY_RE = re.compile(
-    r"\b(strict profile|from behind|rear view|back to (?:the )?camera|"
-    r"viewed from behind|from the back)\b", re.I)
-FRONTAL_RE = re.compile(
-    r"\b(frontal|from the front|facing the camera|front view|"
-    r"three[- ]?quarter)\b", re.I)
-FULL_FRAME_RE = re.compile(
-    r"\b(full[- ]?body|full figure|full[- ]length|wide shot|"
-    r"small figure|head[- ]to[- ]toe)\b", re.I)
+# WP-6: предикаты §6 — из единого дома core/carrier_frame.py (канон
+# семейства carrier-in-frame: одна политика, одни предикаты, свои ярусы
+# у каждого модуля); имена сохранены для §6-кода ниже.
+from .carrier_frame import (CHEST_FRAME_RE, FACE_ONLY_RE, REAR_ONLY_RE,  # noqa: E402
+                            FRONTAL_RE, FULL_FRAME_RE)
 
 
 def _masked(text: str) -> str:

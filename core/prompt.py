@@ -235,23 +235,15 @@ def check_conflicts(slot: dict, theme: dict | None = None) -> list[str]:
 
 # --------------------------------------- послерендерные уроки T5-42 (post-flight)
 
-# зоны тела для конфликта «камера × действие» (урок P03): слова ноги/стопы
-LEG_ZONE = re.compile(
-    r"\b(leg|legs|foot|feet|toe|toes|heel|ankle|calf|calves|thigh|thighs|"
-    r"knee|knees|stocking|stockings|sock|socks)\b", re.I)
-# грудная зона носителя/действия (урок P03/P20 T5-47, F6а аудита
-# 2026-12-12: CLOSE_FACE-фрейминг не держит chest-зону — carrier в кадре
-# или шире кадр; одна семантика «carrier в кадре», что и семья
-# intimate_framing LAW-2.1, но в композиционной проекции)
-TORSO_ZONE = re.compile(
-    r"\b(bra|chest|breast|breasts|bust|cleavage|strap|straps|bodice|cup|"
-    r"cups|corset|bodysuit|midriff|torso|stomach)\b", re.I)
-# камеры, НЕ покрывающие ноги (лицо/голова-плечи/верхний план)
-CLOSE_FACE = re.compile(
-    r"(head and shoulders|face filling the frame|extreme close-up on the face|"
-    r"portrait|face only|bust shot)", re.I)
-# действие в зоне лица — легально даже в макро (хвост у губ, кончик у рта)
-FACE_ZONE = re.compile(r"\b(lips|mouth|cheek|tongue|eye|eyes|face|gaze)\b", re.I)
+# зоны тела для конфликта «камера × действие» (урок P03): слова ноги/стопы;
+# грудная зона носителя/действия (урок P03/P20 T5-47); камеры, НЕ
+# покрывающие ноги; лицо-группа.
+# WP-6 (THREAD5.2a Phase 2): определения зон/камер семейства
+# «carrier-in-frame» переехали в ЕДИНЫЙ дом политики
+# core/carrier_frame.py (канонические предикаты + теги семейства);
+# здесь — совместимые имена для старых потребителей (pp.CLOSE_FACE и
+# т.д.), тексты сообщений не меняются.
+from .carrier_frame import (LEG_ZONE, TORSO_ZONE, CLOSE_FACE, FACE_ZONE)  # noqa: E402
 
 
 def check_camera_action_conflict(slot: dict) -> list[str]:
