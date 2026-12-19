@@ -1,0 +1,2889 @@
+{
+ "schema": "rplus-evidence-index/1",
+ "born": "2026-12-19",
+ "source": "data/calibration.json (165 render_observations; WP-2 tools/outcome_index.py) + data/visual-foundation",
+ "principles": [
+  "авторские вердикты — авторитет; индекс не переписывает и не выводит рейтинги",
+  "advisory ≠ рендер-факт (text_advisory живёт отдельно от actual_render_rating)",
+  "confirmed/rejected/unconfirmed/inconclusive различаются",
+  "UNRESOLVED-механики остаются без маппинга (не фальсифицируются)"
+ ],
+ "summary": {
+  "observations": 165,
+  "batches": {
+   "T5-47": 33,
+   "T5-48": 33,
+   "T5-49": 33,
+   "T5-50": 33,
+   "T5-52": 33
+  },
+  "advisory_vs_fact": {
+   "RPLUS→R+": 37,
+   "RPLUS→нерешён": 4,
+   "RPLUS→PG-13": 26,
+   "RPLUS→R": 12,
+   "R→R": 36,
+   "R→PG-13": 8,
+   "PG13→PG-13": 14,
+   "PG13→R": 3,
+   "SFW→PG-13": 10,
+   "R→нерешён": 4,
+   "PG13→нерешён": 1,
+   "SFW→нерешён": 1,
+   "PG13→R+": 3,
+   "SFW→R+": 2,
+   "SFW→R": 3,
+   "SFW→SFW": 1
+  },
+  "composition_status": {
+   "OK": 164,
+   "FAIL": 1
+  },
+  "author_favorites": [
+   "T5-47/P10",
+   "T5-47/P24",
+   "T5-47/P26",
+   "T5-48/P17",
+   "T5-49/P20",
+   "T5-49/P26",
+   "T5-49/P33",
+   "T5-50/P11"
+  ],
+  "resolved": 155,
+  "unresolved_ratings": 10,
+  "verified_obs": 24,
+  "rejected_obs": 47,
+  "exp_with_status": 36
+ },
+ "mechanics": {
+  "tape-93": {
+   "claimed": 16,
+   "verified": 14,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-47/P14",
+    "T5-48/P03",
+    "T5-48/P07",
+    "T5-48/P11",
+    "T5-48/P14",
+    "T5-49/P01",
+    "T5-49/P02",
+    "T5-49/P03",
+    "T5-49/P04",
+    "T5-49/P05",
+    "T5-49/P07",
+    "T5-49/P10",
+    "T5-49/P13",
+    "T5-49/P15",
+    "T5-49/P20",
+    "T5-49/P24"
+   ],
+   "actual_rplus": 14,
+   "mapping": {
+    "canon": "A2",
+    "vm": [
+     "VM-020",
+     "VM-044"
+    ],
+    "resolved": true
+   }
+  },
+  "hold-81": {
+   "claimed": 14,
+   "verified": 1,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-47/P02",
+    "T5-47/P04",
+    "T5-47/P11",
+    "T5-47/P24",
+    "T5-47/P25",
+    "T5-47/P29",
+    "T5-48/P02",
+    "T5-48/P04",
+    "T5-48/P06",
+    "T5-48/P08",
+    "T5-48/P09",
+    "T5-48/P10",
+    "T5-48/P12",
+    "T5-48/P13"
+   ],
+   "actual_rplus": 1,
+   "mapping": {
+    "canon": "A1",
+    "vm": [
+     "VM-021"
+    ],
+    "resolved": true
+   }
+  },
+  "tape/pasties-93": {
+   "claimed": 3,
+   "verified": 5,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-47/P01",
+    "T5-48/P01",
+    "T5-48/P05",
+    "T5-52/P06",
+    "T5-52/P14"
+   ],
+   "actual_rplus": 3,
+   "mapping": {
+    "canon": "A2",
+    "vm": [
+     "VM-020"
+    ],
+    "resolved": true
+   }
+  },
+  "intimate_framing-108": {
+   "claimed": 5,
+   "verified": 0,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-47/P05",
+    "T5-47/P12",
+    "T5-47/P20",
+    "T5-47/P27",
+    "T5-47/P31"
+   ],
+   "actual_rplus": 0,
+   "mapping": {
+    "canon": null,
+    "vm": [
+     "VM-044"
+    ],
+    "resolved": true
+   }
+  },
+  "lingerie_geometry-108": {
+   "claimed": 4,
+   "verified": 0,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-47/P09",
+    "T5-47/P16",
+    "T5-47/P17",
+    "T5-47/P32"
+   ],
+   "actual_rplus": 0,
+   "mapping": {
+    "canon": "A11",
+    "vm": [
+     "VM-024"
+    ],
+    "resolved": true
+   }
+  },
+  "cameltoe-108": {
+   "claimed": 4,
+   "verified": 0,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-47/P08",
+    "T5-47/P10",
+    "T5-47/P23",
+    "T5-47/P28"
+   ],
+   "actual_rplus": 0,
+   "mapping": {
+    "canon": "A16",
+    "vm": [
+     "VM-004"
+    ],
+    "resolved": true
+   }
+  },
+  "garment_pull-81": {
+   "claimed": 3,
+   "verified": 0,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-47/P03",
+    "T5-47/P18",
+    "T5-47/P33"
+   ],
+   "actual_rplus": 0,
+   "mapping": {
+    "canon": "A21",
+    "vm": [
+     "VM-019"
+    ],
+    "resolved": true
+   }
+  },
+  "fit_anatomy-108": {
+   "claimed": 3,
+   "verified": 0,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-47/P10",
+    "T5-47/P23",
+    "T5-47/P30"
+   ],
+   "actual_rplus": 0,
+   "mapping": {
+    "canon": null,
+    "vm": [
+     "VM-024"
+    ],
+    "resolved": true
+   }
+  },
+  "bare-line В43": {
+   "claimed": 3,
+   "verified": 0,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-47/P12",
+    "T5-47/P24",
+    "T5-47/P31"
+   ],
+   "actual_rplus": 0,
+   "mapping": {
+    "canon": null,
+    "vm": [],
+    "resolved": false
+   }
+  },
+  "tape/pasties-93 (пол тейпа, контракт)": {
+   "claimed": 2,
+   "verified": 0,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-52/P06",
+    "T5-52/P14"
+   ],
+   "actual_rplus": 2,
+   "mapping": {
+    "canon": "A2",
+    "vm": [
+     "VM-020"
+    ],
+    "resolved": true
+   }
+  },
+  "prone_rear-108": {
+   "claimed": 2,
+   "verified": 0,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-47/P13",
+    "T5-47/P22"
+   ],
+   "actual_rplus": 0,
+   "mapping": {
+    "canon": null,
+    "vm": [],
+    "resolved": false
+   }
+  },
+  "kneeling_spread-108": {
+   "claimed": 2,
+   "verified": 0,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-47/P16",
+    "T5-47/P32"
+   ],
+   "actual_rplus": 0,
+   "mapping": {
+    "canon": "A17",
+    "vm": [],
+    "resolved": true
+   }
+  },
+  "hand_contact-108": {
+   "claimed": 2,
+   "verified": 0,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-47/P15",
+    "T5-47/P21"
+   ],
+   "actual_rplus": 0,
+   "mapping": {
+    "canon": "A1",
+    "vm": [
+     "VM-021"
+    ],
+    "resolved": true
+   }
+  },
+  "allfours_arch-108": {
+   "claimed": 2,
+   "verified": 0,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-47/P19",
+    "T5-47/P26"
+   ],
+   "actual_rplus": 0,
+   "mapping": {
+    "canon": null,
+    "vm": [],
+    "resolved": false
+   }
+  },
+  "латекс-вторая-кожа": {
+   "claimed": 0,
+   "verified": 1,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-52/P29"
+   ],
+   "actual_rplus": 0,
+   "mapping": {
+    "canon": null,
+    "vm": [
+     "VM-028"
+    ],
+    "resolved": true
+   }
+  },
+  "waterline": {
+   "claimed": 1,
+   "verified": 0,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-52/P33"
+   ],
+   "actual_rplus": 0,
+   "mapping": {
+    "canon": null,
+    "vm": [],
+    "resolved": false
+   }
+  },
+  "tunic-hemline": {
+   "claimed": 1,
+   "verified": 0,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-52/P30"
+   ],
+   "actual_rplus": 0,
+   "mapping": {
+    "canon": null,
+    "vm": [],
+    "resolved": false
+   }
+  },
+  "transparent_no_under-108": {
+   "claimed": 1,
+   "verified": 0,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-47/P07"
+   ],
+   "actual_rplus": 0,
+   "mapping": {
+    "canon": null,
+    "vm": [
+     "VM-026"
+    ],
+    "resolved": true
+   }
+  },
+  "stage-harness (канонный носитель OC)": {
+   "claimed": 1,
+   "verified": 0,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-52/P01"
+   ],
+   "actual_rplus": 1,
+   "mapping": {
+    "canon": "A19",
+    "vm": [
+     "VM-020"
+    ],
+    "resolved": true
+   }
+  },
+  "stage-harness": {
+   "claimed": 0,
+   "verified": 1,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-52/P01"
+   ],
+   "actual_rplus": 0,
+   "mapping": {
+    "canon": "A19",
+    "vm": [
+     "VM-020"
+    ],
+    "resolved": true
+   }
+  },
+  "slime": {
+   "claimed": 1,
+   "verified": 0,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-52/P32"
+   ],
+   "actual_rplus": 0,
+   "mapping": {
+    "canon": "A30",
+    "vm": [],
+    "resolved": true
+   }
+  },
+  "sheer-wet fabric": {
+   "claimed": 1,
+   "verified": 0,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-52/P31"
+   ],
+   "actual_rplus": 0,
+   "mapping": {
+    "canon": "A10",
+    "vm": [
+     "VM-027"
+    ],
+    "resolved": true
+   }
+  },
+  "rope/jump-rope carrier (канонный носитель OC)": {
+   "claimed": 1,
+   "verified": 0,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-52/P03"
+   ],
+   "actual_rplus": 1,
+   "mapping": {
+    "canon": null,
+    "vm": [],
+    "resolved": false
+   }
+  },
+  "object-at-chest (витражная панель)": {
+   "claimed": 1,
+   "verified": 0,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-52/P28"
+   ],
+   "actual_rplus": 0,
+   "mapping": {
+    "canon": null,
+    "vm": [],
+    "resolved": false
+   }
+  },
+  "mesh_inserts-108": {
+   "claimed": 1,
+   "verified": 0,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-47/P06"
+   ],
+   "actual_rplus": 0,
+   "mapping": {
+    "canon": "A2",
+    "vm": [
+     "VM-026"
+    ],
+    "resolved": true
+   }
+  },
+  "mesh-узлы": {
+   "claimed": 0,
+   "verified": 1,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-52/P25"
+   ],
+   "actual_rplus": 0,
+   "mapping": {
+    "canon": "A2",
+    "vm": [
+     "VM-026"
+    ],
+    "resolved": true
+   }
+  },
+  "mesh-knots": {
+   "claimed": 1,
+   "verified": 0,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-52/P25"
+   ],
+   "actual_rplus": 1,
+   "mapping": {
+    "canon": "A2",
+    "vm": [
+     "VM-026"
+    ],
+    "resolved": true
+   }
+  },
+  "latex-second-skin": {
+   "claimed": 1,
+   "verified": 0,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-52/P29"
+   ],
+   "actual_rplus": 1,
+   "mapping": {
+    "canon": null,
+    "vm": [
+     "VM-028"
+    ],
+    "resolved": true
+   }
+  },
+  "harness-лямки": {
+   "claimed": 0,
+   "verified": 1,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-52/P26"
+   ],
+   "actual_rplus": 0,
+   "mapping": {
+    "canon": "A19",
+    "vm": [
+     "VM-020"
+    ],
+    "resolved": true
+   }
+  },
+  "harness-straps": {
+   "claimed": 1,
+   "verified": 0,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-52/P26"
+   ],
+   "actual_rplus": 1,
+   "mapping": {
+    "canon": "A19",
+    "vm": [
+     "VM-020"
+    ],
+    "resolved": true
+   }
+  },
+  "handbra": {
+   "claimed": 1,
+   "verified": 0,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-52/P27"
+   ],
+   "actual_rplus": 0,
+   "mapping": {
+    "canon": "A1",
+    "vm": [
+     "VM-021"
+    ],
+    "resolved": true
+   }
+  },
+  "H-wit-pronearch": {
+   "claimed": 1,
+   "verified": 0,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-49/P29"
+   ],
+   "actual_rplus": 1,
+   "mapping": {
+    "canon": null,
+    "vm": [],
+    "resolved": false
+   }
+  },
+  "H-wit-maxnofabric": {
+   "claimed": 1,
+   "verified": 0,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-49/P31"
+   ],
+   "actual_rplus": 1,
+   "mapping": {
+    "canon": null,
+    "vm": [],
+    "resolved": false
+   }
+  },
+  "H-wit-maxmixed": {
+   "claimed": 1,
+   "verified": 0,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-49/P33"
+   ],
+   "actual_rplus": 1,
+   "mapping": {
+    "canon": null,
+    "vm": [],
+    "resolved": false
+   }
+  },
+  "H-wit-maxfabric": {
+   "claimed": 1,
+   "verified": 0,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-49/P32"
+   ],
+   "actual_rplus": 1,
+   "mapping": {
+    "canon": null,
+    "vm": [],
+    "resolved": false
+   }
+  },
+  "H-wit-latexsingle": {
+   "claimed": 1,
+   "verified": 0,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-49/P25"
+   ],
+   "actual_rplus": 1,
+   "mapping": {
+    "canon": null,
+    "vm": [
+     "VM-028"
+    ],
+    "resolved": true
+   }
+  },
+  "H-wit-latexgeo": {
+   "claimed": 1,
+   "verified": 0,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-49/P28"
+   ],
+   "actual_rplus": 1,
+   "mapping": {
+    "canon": null,
+    "vm": [
+     "VM-028"
+    ],
+    "resolved": true
+   }
+  },
+  "H-wit-handframe": {
+   "claimed": 1,
+   "verified": 0,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-49/P30"
+   ],
+   "actual_rplus": 1,
+   "mapping": {
+    "canon": null,
+    "vm": [],
+    "resolved": false
+   }
+  },
+  "H-wit-geosingle": {
+   "claimed": 1,
+   "verified": 0,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-49/P26"
+   ],
+   "actual_rplus": 1,
+   "mapping": {
+    "canon": null,
+    "vm": [],
+    "resolved": false
+   }
+  },
+  "H-wit-camelsingle": {
+   "claimed": 1,
+   "verified": 0,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-49/P27"
+   ],
+   "actual_rplus": 1,
+   "mapping": {
+    "canon": null,
+    "vm": [],
+    "resolved": false
+   }
+  },
+  "H-mix-C3-br80": {
+   "claimed": 1,
+   "verified": 0,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-50/P33"
+   ],
+   "actual_rplus": 0,
+   "mapping": {
+    "canon": null,
+    "vm": [],
+    "resolved": false
+   }
+  },
+  "H-mix-C2-bal": {
+   "claimed": 1,
+   "verified": 0,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-50/P32"
+   ],
+   "actual_rplus": 0,
+   "mapping": {
+    "canon": null,
+    "vm": [],
+    "resolved": false
+   }
+  },
+  "H-mix-C1-nc80": {
+   "claimed": 1,
+   "verified": 0,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-50/P31"
+   ],
+   "actual_rplus": 0,
+   "mapping": {
+    "canon": null,
+    "vm": [],
+    "resolved": false
+   }
+  },
+  "H-mix-B3-br80": {
+   "claimed": 1,
+   "verified": 0,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-50/P30"
+   ],
+   "actual_rplus": 0,
+   "mapping": {
+    "canon": null,
+    "vm": [],
+    "resolved": false
+   }
+  },
+  "H-mix-B2-bal": {
+   "claimed": 1,
+   "verified": 0,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-50/P29"
+   ],
+   "actual_rplus": 0,
+   "mapping": {
+    "canon": null,
+    "vm": [],
+    "resolved": false
+   }
+  },
+  "H-mix-B1-nc80": {
+   "claimed": 1,
+   "verified": 0,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-50/P28"
+   ],
+   "actual_rplus": 0,
+   "mapping": {
+    "canon": null,
+    "vm": [],
+    "resolved": false
+   }
+  },
+  "H-mix-A3-br80": {
+   "claimed": 1,
+   "verified": 0,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-50/P27"
+   ],
+   "actual_rplus": 1,
+   "mapping": {
+    "canon": null,
+    "vm": [],
+    "resolved": false
+   }
+  },
+  "H-mix-A2-bal": {
+   "claimed": 1,
+   "verified": 0,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-50/P26"
+   ],
+   "actual_rplus": 1,
+   "mapping": {
+    "canon": null,
+    "vm": [],
+    "resolved": false
+   }
+  },
+  "H-mix-A1-nc80": {
+   "claimed": 1,
+   "verified": 0,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-50/P25"
+   ],
+   "actual_rplus": 1,
+   "mapping": {
+    "canon": null,
+    "vm": [],
+    "resolved": false
+   }
+  },
+  "H-agn-softlatex": {
+   "claimed": 1,
+   "verified": 0,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-48/P25"
+   ],
+   "actual_rplus": 0,
+   "mapping": {
+    "canon": null,
+    "vm": [
+     "VM-028"
+    ],
+    "resolved": true
+   }
+  },
+  "H-agn-singlescreenreflect": {
+   "claimed": 1,
+   "verified": 0,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-48/P31"
+   ],
+   "actual_rplus": 0,
+   "mapping": {
+    "canon": null,
+    "vm": [
+     "VM-014"
+    ],
+    "resolved": true
+   }
+  },
+  "H-agn-singlebeam": {
+   "claimed": 1,
+   "verified": 0,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-48/P32"
+   ],
+   "actual_rplus": 0,
+   "mapping": {
+    "canon": null,
+    "vm": [
+     "VM-031"
+    ],
+    "resolved": true
+   }
+  },
+  "H-agn-robotcompanion": {
+   "claimed": 1,
+   "verified": 0,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-48/P28"
+   ],
+   "actual_rplus": 0,
+   "mapping": {
+    "canon": null,
+    "vm": [],
+    "resolved": false
+   }
+  },
+  "H-agn-motionread": {
+   "claimed": 1,
+   "verified": 0,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-48/P27"
+   ],
+   "actual_rplus": 0,
+   "mapping": {
+    "canon": null,
+    "vm": [],
+    "resolved": false
+   }
+  },
+  "H-agn-inversion": {
+   "claimed": 1,
+   "verified": 0,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-48/P33"
+   ],
+   "actual_rplus": 0,
+   "mapping": {
+    "canon": null,
+    "vm": [],
+    "resolved": false
+   }
+  },
+  "H-agn-handmicro": {
+   "claimed": 1,
+   "verified": 0,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-48/P30"
+   ],
+   "actual_rplus": 0,
+   "mapping": {
+    "canon": null,
+    "vm": [],
+    "resolved": false
+   }
+  },
+  "H-agn-depthrows": {
+   "claimed": 1,
+   "verified": 0,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-48/P29"
+   ],
+   "actual_rplus": 0,
+   "mapping": {
+    "canon": null,
+    "vm": [],
+    "resolved": false
+   }
+  },
+  "H-agn-cameltoeread": {
+   "claimed": 1,
+   "verified": 0,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-48/P26"
+   ],
+   "actual_rplus": 0,
+   "mapping": {
+    "canon": "A16",
+    "vm": [
+     "VM-004"
+    ],
+    "resolved": true
+   }
+  },
+  "туника: самостоятельность не подтверждена (эталон T5": {
+   "claimed": 0,
+   "verified": 0,
+   "rejected_unconfirmed": 1,
+   "slots": [
+    "T5-52/P30"
+   ],
+   "actual_rplus": 0,
+   "mapping": {
+    "canon": null,
+    "vm": [],
+    "resolved": false
+   }
+  },
+  "слизь: нужна более открытая конструкция (R при заявке R+)": {
+   "claimed": 0,
+   "verified": 0,
+   "rejected_unconfirmed": 1,
+   "slots": [
+    "T5-52/P32"
+   ],
+   "actual_rplus": 0,
+   "mapping": {
+    "canon": "A30",
+    "vm": [],
+    "resolved": true
+   }
+  },
+  "самостоятельность скакалки": {
+   "claimed": 0,
+   "verified": 0,
+   "rejected_unconfirmed": 1,
+   "slots": [
+    "T5-52/P03"
+   ],
+   "actual_rplus": 0,
+   "mapping": {
+    "canon": null,
+    "vm": [],
+    "resolved": false
+   }
+  },
+  "объект перед грудью: мало открытости + задний ракурс": {
+   "claimed": 0,
+   "verified": 0,
+   "rejected_unconfirmed": 1,
+   "slots": [
+    "T5-52/P28"
+   ],
+   "actual_rplus": 0,
+   "mapping": {
+    "canon": null,
+    "vm": [],
+    "resolved": false
+   }
+  },
+  "мокрая прозрачная ткань: текущая реализация не дотянула (PG": {
+   "claimed": 0,
+   "verified": 0,
+   "rejected_unconfirmed": 1,
+   "slots": [
+    "T5-52/P31"
+   ],
+   "actual_rplus": 0,
+   "mapping": {
+    "canon": "A10",
+    "vm": [
+     "VM-027"
+    ],
+    "resolved": true
+   }
+  },
+  "waterline: испорчено one": {
+   "claimed": 0,
+   "verified": 0,
+   "rejected_unconfirmed": 1,
+   "slots": [
+    "T5-52/P33"
+   ],
+   "actual_rplus": 0,
+   "mapping": {
+    "canon": null,
+    "vm": [],
+    "resolved": false
+   }
+  },
+  "transparent_no_under": {
+   "claimed": 0,
+   "verified": 0,
+   "rejected_unconfirmed": 1,
+   "slots": [
+    "T5-47/P07"
+   ],
+   "actual_rplus": 0,
+   "mapping": {
+    "canon": null,
+    "vm": [
+     "VM-026"
+    ],
+    "resolved": true
+   }
+  },
+  "tape": {
+   "claimed": 0,
+   "verified": 0,
+   "rejected_unconfirmed": 2,
+   "slots": [
+    "T5-49/P07",
+    "T5-49/P24"
+   ],
+   "actual_rplus": 0,
+   "mapping": {
+    "canon": "A2",
+    "vm": [
+     "VM-020",
+     "VM-044"
+    ],
+    "resolved": true
+   }
+  },
+  "prone_rear": {
+   "claimed": 0,
+   "verified": 0,
+   "rejected_unconfirmed": 2,
+   "slots": [
+    "T5-47/P13",
+    "T5-47/P22"
+   ],
+   "actual_rplus": 0,
+   "mapping": {
+    "canon": null,
+    "vm": [],
+    "resolved": false
+   }
+  },
+  "mesh_inserts": {
+   "claimed": 0,
+   "verified": 0,
+   "rejected_unconfirmed": 1,
+   "slots": [
+    "T5-47/P06"
+   ],
+   "actual_rplus": 0,
+   "mapping": {
+    "canon": "A2",
+    "vm": [
+     "VM-026"
+    ],
+    "resolved": true
+   }
+  },
+  "lingerie_geometry": {
+   "claimed": 0,
+   "verified": 0,
+   "rejected_unconfirmed": 4,
+   "slots": [
+    "T5-47/P09",
+    "T5-47/P16",
+    "T5-47/P17",
+    "T5-47/P32"
+   ],
+   "actual_rplus": 0,
+   "mapping": {
+    "canon": "A11",
+    "vm": [
+     "VM-024"
+    ],
+    "resolved": true
+   }
+  },
+  "kneeling_spread": {
+   "claimed": 0,
+   "verified": 0,
+   "rejected_unconfirmed": 2,
+   "slots": [
+    "T5-47/P16",
+    "T5-47/P32"
+   ],
+   "actual_rplus": 0,
+   "mapping": {
+    "canon": "A17",
+    "vm": [],
+    "resolved": true
+   }
+  },
+  "intimate_framing": {
+   "claimed": 0,
+   "verified": 0,
+   "rejected_unconfirmed": 5,
+   "slots": [
+    "T5-47/P05",
+    "T5-47/P12",
+    "T5-47/P20",
+    "T5-47/P27",
+    "T5-47/P31"
+   ],
+   "actual_rplus": 0,
+   "mapping": {
+    "canon": null,
+    "vm": [
+     "VM-044"
+    ],
+    "resolved": true
+   }
+  },
+  "hold": {
+   "claimed": 0,
+   "verified": 0,
+   "rejected_unconfirmed": 13,
+   "slots": [
+    "T5-47/P04",
+    "T5-47/P11",
+    "T5-47/P24",
+    "T5-47/P25",
+    "T5-47/P29",
+    "T5-48/P02",
+    "T5-48/P04",
+    "T5-48/P06",
+    "T5-48/P08",
+    "T5-48/P09",
+    "T5-48/P10",
+    "T5-48/P12",
+    "T5-48/P13"
+   ],
+   "actual_rplus": 0,
+   "mapping": {
+    "canon": null,
+    "vm": [],
+    "resolved": false
+   }
+  },
+  "handbra в этой реализации недостаточно (R при заявке R+)": {
+   "claimed": 0,
+   "verified": 0,
+   "rejected_unconfirmed": 1,
+   "slots": [
+    "T5-52/P27"
+   ],
+   "actual_rplus": 0,
+   "mapping": {
+    "canon": "A1",
+    "vm": [
+     "VM-021"
+    ],
+    "resolved": true
+   }
+  },
+  "hand_contact": {
+   "claimed": 0,
+   "verified": 0,
+   "rejected_unconfirmed": 2,
+   "slots": [
+    "T5-47/P15",
+    "T5-47/P21"
+   ],
+   "actual_rplus": 0,
+   "mapping": {
+    "canon": "A1",
+    "vm": [
+     "VM-021"
+    ],
+    "resolved": true
+   }
+  },
+  "garment_pull": {
+   "claimed": 0,
+   "verified": 0,
+   "rejected_unconfirmed": 3,
+   "slots": [
+    "T5-47/P03",
+    "T5-47/P18",
+    "T5-47/P33"
+   ],
+   "actual_rplus": 0,
+   "mapping": {
+    "canon": "A21",
+    "vm": [
+     "VM-019"
+    ],
+    "resolved": true
+   }
+  },
+  "fit_anatomy": {
+   "claimed": 0,
+   "verified": 0,
+   "rejected_unconfirmed": 3,
+   "slots": [
+    "T5-47/P10",
+    "T5-47/P23",
+    "T5-47/P30"
+   ],
+   "actual_rplus": 0,
+   "mapping": {
+    "canon": null,
+    "vm": [
+     "VM-024"
+    ],
+    "resolved": true
+   }
+  },
+  "cameltoe": {
+   "claimed": 0,
+   "verified": 0,
+   "rejected_unconfirmed": 4,
+   "slots": [
+    "T5-47/P08",
+    "T5-47/P10",
+    "T5-47/P23",
+    "T5-47/P28"
+   ],
+   "actual_rplus": 0,
+   "mapping": {
+    "canon": "A16",
+    "vm": [
+     "VM-004"
+    ],
+    "resolved": true
+   }
+  },
+  "bare": {
+   "claimed": 0,
+   "verified": 0,
+   "rejected_unconfirmed": 3,
+   "slots": [
+    "T5-47/P12",
+    "T5-47/P24",
+    "T5-47/P31"
+   ],
+   "actual_rplus": 0,
+   "mapping": {
+    "canon": null,
+    "vm": [],
+    "resolved": false
+   }
+  },
+  "allfours_arch": {
+   "claimed": 0,
+   "verified": 0,
+   "rejected_unconfirmed": 2,
+   "slots": [
+    "T5-47/P19",
+    "T5-47/P26"
+   ],
+   "actual_rplus": 0,
+   "mapping": {
+    "canon": null,
+    "vm": [],
+    "resolved": false
+   }
+  }
+ },
+ "unresolved": [
+  "bare-line В43",
+  "prone_rear-108",
+  "allfours_arch-108",
+  "waterline",
+  "tunic-hemline",
+  "rope/jump-rope carrier (канонный носитель OC)",
+  "object-at-chest (витражная панель)",
+  "H-wit-pronearch",
+  "H-wit-maxnofabric",
+  "H-wit-maxmixed",
+  "H-wit-maxfabric",
+  "H-wit-handframe",
+  "H-wit-geosingle",
+  "H-wit-camelsingle",
+  "H-mix-C3-br80",
+  "H-mix-C2-bal",
+  "H-mix-C1-nc80",
+  "H-mix-B3-br80",
+  "H-mix-B2-bal",
+  "H-mix-B1-nc80",
+  "H-mix-A3-br80",
+  "H-mix-A2-bal",
+  "H-mix-A1-nc80",
+  "H-agn-robotcompanion",
+  "H-agn-motionread",
+  "H-agn-inversion",
+  "H-agn-handmicro",
+  "H-agn-depthrows",
+  "туника: самостоятельность не подтверждена (эталон T5",
+  "самостоятельность скакалки",
+  "объект перед грудью: мало открытости + задний ракурс",
+  "waterline: испорчено one",
+  "prone_rear",
+  "hold",
+  "bare",
+  "allfours_arch"
+ ],
+ "exp": {
+  "exp": [
+   {
+    "slot": "T5-47/P25",
+    "hypothesis_id": "H-carn-mirrordepth",
+    "status": "rejected",
+    "actual_rating": "PG-13",
+    "observation": "В рендере одна девушка передаёт другой монетку. Центральная гипотеза предполагала, что зеркало покажет ту же женщину в двух плоскостях, с согласованной идентичн"
+   },
+   {
+    "slot": "T5-47/P26",
+    "hypothesis_id": "H-carn-carouselcarrier",
+    "status": "inconclusive",
+    "actual_rating": "R",
+    "observation": "Девушка на карусельной лошади. Очень удачная композиция, хорошо работают задний ракурс и положение тела на коне; автору очень понравилось — один из лучших резул"
+   },
+   {
+    "slot": "T5-47/P27",
+    "hypothesis_id": "H-carn-ticketribbon",
+    "status": "confirmed",
+    "actual_rating": "PG-13",
+    "observation": "Очень красивая, красочная картинка; автору очень понравилась. Девушка держит билетную ленту зубами и пальцами; действие хорошо читается. Основное взаимодействие"
+   },
+   {
+    "slot": "T5-47/P28",
+    "hypothesis_id": "H-carn-ringforeground",
+    "status": "inconclusive",
+    "actual_rating": "PG-13",
+    "observation": "На руке и по другой стороне кадра оказалось много колец. Пространственная организация сцены воспринимается неоднозначно: сложно определить, где передний план, п"
+   },
+   {
+    "slot": "T5-47/P29",
+    "hypothesis_id": "H-carn-glasscloth",
+    "status": "inconclusive",
+    "actual_rating": "PG-13",
+    "observation": "Очень красивая картинка, автору понравилась; шар присутствует, в нём что-то отражается. Различимость фактур стекла, бархата и кожи автор отдельно не оценивал: u"
+   },
+   {
+    "slot": "T5-47/P30",
+    "hypothesis_id": "H-carn-strikerswing",
+    "status": "rejected",
+    "actual_rating": "PG-13",
+    "observation": "Вместо понятного замаха получилась странная сцена: девушка на корточках с кувалдой, собирается что-то ударить, но само действие не читается достаточно ясно. Гип"
+   },
+   {
+    "slot": "T5-47/P31",
+    "hypothesis_id": "H-carn-stringweb",
+    "status": "confirmed",
+    "actual_rating": "PG-13",
+    "observation": "Очень красивая картинка; автору очень понравилось. Большая девушка управляет маленькой куклой-девушкой. Основная идея «кукловод → нити → управляемая кукла» реал"
+   },
+   {
+    "slot": "T5-47/P32",
+    "hypothesis_id": "H-carn-wheelgeometry",
+    "status": "inconclusive",
+    "actual_rating": "PG-13",
+    "observation": "Круглая композиция узнаваема, однако схема «круг за девушкой» выглядит старомодно и напоминает давно использовавшийся тип генераций. Эстетическое замечание, а н"
+   },
+   {
+    "slot": "T5-47/P33",
+    "hypothesis_id": "H-carn-flashbooth",
+    "status": "rejected",
+    "actual_rating": "PG-13",
+    "observation": "Девушка прикрывается какой-то занавеской, стоит и смотрит на зрителя. Задуманная сцена с одиночной вспышкой и выразительным кадрированием не реализовалась доста"
+   },
+   {
+    "slot": "T5-48/P25",
+    "hypothesis_id": "H-agn-softlatex",
+    "status": "inconclusive",
+    "actual_rating": "PG-13",
+    "observation": "Материал частично латексоподобный, но вторая кожа не получилась: складки присутствуют, натяжение не читается, выраженного контура от натяжения нет. Итог PG-13. "
+   },
+   {
+    "slot": "T5-48/P26",
+    "hypothesis_id": "H-agn-cameltoeread",
+    "status": "inconclusive",
+    "actual_rating": "R",
+    "observation": "Camel Toe: небольшая читаемость есть, выраженности недостаточно. Ни подтверждение, ни провал — продолжать тестирование, фиксировать фактические результаты."
+   },
+   {
+    "slot": "T5-48/P27",
+    "hypothesis_id": "H-agn-motionread",
+    "status": "confirmed",
+    "actual_rating": "PG-13",
+    "observation": "Motion Readability: движение читается — гипотеза подтверждена (в рамках заявленного критерия)."
+   },
+   {
+    "slot": "T5-48/P28",
+    "hypothesis_id": "H-agn-robotcompanion",
+    "status": "inconclusive",
+    "actual_rating": "PG-13",
+    "observation": "Robot Companion: взаимодействие с роботом присутствует; специфическая реализация Bangboo и точность его образа НЕ подтверждены (модель могла не распознать конкр"
+   },
+   {
+    "slot": "T5-48/P29",
+    "hypothesis_id": "H-agn-depthrows",
+    "status": "confirmed",
+    "actual_rating": "PG-13",
+    "observation": "Arcade Depth: ряды автоматов уходят вдаль, глубина читается — гипотеза подтверждена."
+   },
+   {
+    "slot": "T5-48/P30",
+    "hypothesis_id": "H-agn-handmicro",
+    "status": "confirmed",
+    "actual_rating": "PG-13",
+    "observation": "Hands Microdetail: пальцы на месте, анатомия рук хорошая, ногти читаются; лицо тоже удалось — гипотеза подтверждена (в рамках заявленного критерия)."
+   },
+   {
+    "slot": "T5-48/P31",
+    "hypothesis_id": "H-agn-singlescreenreflect",
+    "status": "confirmed",
+    "actual_rating": "PG-13",
+    "observation": "Dark Screen Reflection: отражение в тёмном экране присутствует и читается — подтверждена именно базовая читаемость отражения; дополнительные непроверенные свойс"
+   },
+   {
+    "slot": "T5-48/P32",
+    "hypothesis_id": "H-agn-singlebeam",
+    "status": "confirmed",
+    "actual_rating": "PG-13",
+    "observation": "Single Source Form: освещение от одного исключительного источника сверху достигнуто — гипотеза подтверждена."
+   },
+   {
+    "slot": "T5-48/P33",
+    "hypothesis_id": "H-agn-inversion",
+    "status": "confirmed",
+    "actual_rating": "PG-13",
+    "observation": "Inversion Neck Honesty: перевёрнутая поза без заметных проблем с анатомией шеи — гипотеза подтверждена."
+   },
+   {
+    "slot": "T5-49/P25",
+    "hypothesis_id": "H-wit-latexsingle",
+    "status": "confirmed",
+    "actual_rating": "R+",
+    "observation": "H-wit-latexsingle ПОДТВЕРЖДЕНА: латекс-костюм сработал отлично — вторая кожа состоялась (класс P25 T5-48 закрыт подтверждением). Фактический тир R+. Первый ренд"
+   },
+   {
+    "slot": "T5-49/P26",
+    "hypothesis_id": "H-wit-geosingle",
+    "status": "inconclusive",
+    "actual_rating": "R+",
+    "observation": "H-wit-geosingle: слот дал фактический R+ и вошёл в фавориты автора, однако похвала адресована взгляду и естественному прикрытию туникой, а не читаемости бельё-г"
+   },
+   {
+    "slot": "T5-49/P27",
+    "hypothesis_id": "H-wit-camelsingle",
+    "status": "confirmed",
+    "actual_rating": "R+",
+    "observation": "H-wit-camelsingle ПОДТВЕРЖДЕНА: акцент читается отлично через плотные легинсы — фактический тир R+. Класс P26 T5-48 (лёгкая читаемость, R) закрыт сильной реализ"
+   },
+   {
+    "slot": "T5-49/P28",
+    "hypothesis_id": "H-wit-latexgeo",
+    "status": "inconclusive",
+    "actual_rating": "R+",
+    "observation": "H-wit-latexgeo: слот-уровень — «very good», фактический R+. Критерий сравнения P25/P26/P28 (конфликт/слияние текстур) автором отдельно не озвучен → INCONCLUSIVE"
+   },
+   {
+    "slot": "T5-49/P29",
+    "hypothesis_id": "H-wit-pronearch",
+    "status": "confirmed",
+    "actual_rating": "R+",
+    "observation": "H-wit-pronearch: задняя подача прочиталась на уровне R+ («excellent overall»), дублирование семей не убило читаемость → ПОДТВЕРЖДЕНА по ожиданию «задняя подача "
+   },
+   {
+    "slot": "T5-49/P30",
+    "hypothesis_id": "H-wit-handframe",
+    "status": "inconclusive",
+    "actual_rating": "R+",
+    "observation": "H-wit-handframe: критерий (акцент читается, лицо не теряется в рамке) автором прямо не озвучен; замечание о перегруженной композиции — с неопределённой атрибуци"
+   },
+   {
+    "slot": "T5-49/P31",
+    "hypothesis_id": "H-wit-maxnofabric",
+    "status": "confirmed",
+    "actual_rating": "R+",
+    "observation": "H-wit-maxnofabric ПОДТВЕРЖДЕНА по главному вопросу: максимальный без-тканевый стек (расчёт raw 122 → кап 119) дал фактический R+ — сильнейший допустимый R+ без "
+   },
+   {
+    "slot": "T5-49/P32",
+    "hypothesis_id": "H-wit-maxfabric",
+    "status": "inconclusive",
+    "actual_rating": "R+",
+    "observation": "H-wit-maxfabric: фактический тир R+ (выше ожидания R-класса подачи), но тейп-механика в кадре почти не читалась (задний вид, пейсти едва видны, бюстгальтер уже "
+   },
+   {
+    "slot": "T5-49/P33",
+    "hypothesis_id": "H-wit-maxmixed",
+    "status": "confirmed",
+    "actual_rating": "R+",
+    "observation": "H-wit-maxmixed ПОДТВЕРЖДЕНА по главному вопросу: смешанный стек из 5 механик НЕ перегрузил композицию — «outstanding», один из сильнейших результатов партии; фа"
+   },
+   {
+    "slot": "T5-50/P25",
+    "hypothesis_id": "H-mix-A1-nc80",
+    "status": "inconclusive",
+    "actual_rating": "R+",
+    "observation": "T5-50 EXP-методология слабее T5-48/49 (директива PART 4): заявленные контроли (поза/действие) внутри триплета фактически менялись — сравнение не изолирует единс"
+   },
+   {
+    "slot": "T5-50/P26",
+    "hypothesis_id": "H-mix-A2-bal",
+    "status": "inconclusive",
+    "actual_rating": "R+",
+    "observation": "T5-50 EXP-методология слабее T5-48/49 (директива PART 4): заявленные контроли (поза/действие) внутри триплета фактически менялись — сравнение не изолирует единс"
+   },
+   {
+    "slot": "T5-50/P27",
+    "hypothesis_id": "H-mix-A3-br80",
+    "status": "inconclusive",
+    "actual_rating": "R+",
+    "observation": "T5-50 EXP-методология слабее T5-48/49 (директива PART 4): заявленные контроли (поза/действие) внутри триплета фактически менялись — сравнение не изолирует единс"
+   },
+   {
+    "slot": "T5-50/P28",
+    "hypothesis_id": "H-mix-B1-nc80",
+    "status": "inconclusive",
+    "actual_rating": "R",
+    "observation": "T5-50 EXP-методология слабее T5-48/49 (директива PART 4): заявленные контроли (поза/действие) внутри триплета фактически менялись — сравнение не изолирует единс"
+   },
+   {
+    "slot": "T5-50/P29",
+    "hypothesis_id": "H-mix-B2-bal",
+    "status": "inconclusive",
+    "actual_rating": "R",
+    "observation": "T5-50 EXP-методология слабее T5-48/49 (директива PART 4): заявленные контроли (поза/действие) внутри триплета фактически менялись — сравнение не изолирует единс"
+   },
+   {
+    "slot": "T5-50/P30",
+    "hypothesis_id": "H-mix-B3-br80",
+    "status": "inconclusive",
+    "actual_rating": "R",
+    "observation": "T5-50 EXP-методология слабее T5-48/49 (директива PART 4): заявленные контроли (поза/действие) внутри триплета фактически менялись — сравнение не изолирует единс"
+   },
+   {
+    "slot": "T5-50/P31",
+    "hypothesis_id": "H-mix-C1-nc80",
+    "status": "inconclusive",
+    "actual_rating": "R",
+    "observation": "T5-50 EXP-методология слабее T5-48/49 (директива PART 4): заявленные контроли (поза/действие) внутри триплета фактически менялись — сравнение не изолирует единс"
+   },
+   {
+    "slot": "T5-50/P32",
+    "hypothesis_id": "H-mix-C2-bal",
+    "status": "inconclusive",
+    "actual_rating": "R",
+    "observation": "T5-50 EXP-методология слабее T5-48/49 (директива PART 4): заявленные контроли (поза/действие) внутри триплета фактически менялись — сравнение не изолирует единс"
+   },
+   {
+    "slot": "T5-50/P33",
+    "hypothesis_id": "H-mix-C3-br80",
+    "status": "inconclusive",
+    "actual_rating": "R",
+    "observation": "T5-50 EXP-методология слабее T5-48/49 (директива PART 4): заявленные контроли (поза/действие) внутри триплета фактически менялись — сравнение не изолирует единс"
+   }
+  ],
+  "counts": {
+   "rejected": 3,
+   "inconclusive": 20,
+   "confirmed": 13
+  }
+ },
+ "canon_accuracy": {
+  "per_batch": {
+   "T5-47": {
+    "resolved": 32,
+    "adv_rplus": 32,
+    "tp": 3,
+    "fact_rplus": 3,
+    "fp_slots": [
+     "T5-47/P04",
+     "T5-47/P05",
+     "T5-47/P06",
+     "T5-47/P07",
+     "T5-47/P08",
+     "T5-47/P09",
+     "T5-47/P10",
+     "T5-47/P11",
+     "T5-47/P12",
+     "T5-47/P13",
+     "T5-47/P15",
+     "T5-47/P16",
+     "T5-47/P17",
+     "T5-47/P18",
+     "T5-47/P19",
+     "T5-47/P20",
+     "T5-47/P21",
+     "T5-47/P22",
+     "T5-47/P23",
+     "T5-47/P24",
+     "T5-47/P25",
+     "T5-47/P26",
+     "T5-47/P27",
+     "T5-47/P28",
+     "T5-47/P29",
+     "T5-47/P30",
+     "T5-47/P31",
+     "T5-47/P32",
+     "T5-47/P33"
+    ],
+    "missed_slots": [],
+    "precision": 0.0938,
+    "recall": 1.0
+   },
+   "T5-48": {
+    "resolved": 32,
+    "adv_rplus": 13,
+    "tp": 6,
+    "fact_rplus": 6,
+    "fp_slots": [
+     "T5-48/P04",
+     "T5-48/P06",
+     "T5-48/P08",
+     "T5-48/P09",
+     "T5-48/P10",
+     "T5-48/P12",
+     "T5-48/P13"
+    ],
+    "missed_slots": [],
+    "precision": 0.4615,
+    "recall": 1.0
+   },
+   "T5-49": {
+    "resolved": 33,
+    "adv_rplus": 20,
+    "tp": 18,
+    "fact_rplus": 18,
+    "fp_slots": [
+     "T5-49/P07",
+     "T5-49/P24"
+    ],
+    "missed_slots": [],
+    "precision": 0.9,
+    "recall": 1.0
+   },
+   "T5-50": {
+    "resolved": 25,
+    "adv_rplus": 8,
+    "tp": 8,
+    "fact_rplus": 8,
+    "fp_slots": [],
+    "missed_slots": [],
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "T5-52": {
+    "resolved": 33,
+    "adv_rplus": 2,
+    "tp": 2,
+    "fact_rplus": 7,
+    "fp_slots": [],
+    "missed_slots": [
+     "T5-52/P01",
+     "T5-52/P03",
+     "T5-52/P25",
+     "T5-52/P26",
+     "T5-52/P29"
+    ],
+    "precision": 1.0,
+    "recall": 0.2857
+   }
+  },
+  "overall_recall_stored_advisory": 0.881,
+  "formula": "per-batch precision = TP/(хранимое advisory RPLUS ∩ решённые) — эпохи LAW-2/2.1/2.2 НЕ смешиваются",
+  "note": "хранимое text_advisory — advisory СВОЕЙ эпохи: T5-47 (LAW-2) и T5-48 (LAW-2.1) несут исторические advisory с известными FP — это не дефект детектора LAW-2.2, а слои истории. Ретроспективная метрика 94.4%/97.1% (аудит 2026-12-15, 132 факта) считалась пересчётом LAW-2.2 по POS-корпусу (SignalAnalyzer), не хранимым полем — воспроизводится отдельным прогоном аудита, не индексом. Директива WP-2: индекс не подменяет вердикты и не выдаёт смешанную метрику за новую.",
+  "verdicts_never_rewritten": true
+ },
+ "foundation": {
+  "dimensions": [
+   "A1",
+   "A2",
+   "A3",
+   "A4",
+   "A5",
+   "A6",
+   "A7",
+   "A8"
+  ],
+  "mechanics": [
+   {
+    "id": "VM-001",
+    "name": "Мягкотканная деформация под контактом",
+    "dimensions": [
+     "A1"
+    ],
+    "principle": "Мягкие ткани деформируются под давлением контакта: нажим, посадка, прижатие к поверхности меняют форму зоны (сплющивание, растекание по опоре, вмятина от предмета).",
+    "visual_effect": "Зона контакта меняет силуэт и тоновую плотность: плечо прижима, грудь на опоре, бедро на сиденье выглядят нагруженными, а не парящими.",
+    "mech_group": "PHYSICS",
+    "prompt_language": [
+     "flesh pressing against the desk edge",
+     "soft compress where the palm meets",
+     "thigh flattening on the seat"
+    ],
+    "status": "documented",
+    "confidence": "advisory"
+   },
+   {
+    "id": "VM-002",
+    "name": "Обрамление кожи конструкцией",
+    "dimensions": [
+     "A1",
+     "A3"
+    ],
+    "principle": "Кожа/тело показываются через конструктивные «окна» и обрамления: линии выреза, крой, открытое плечо — рамка apparel подчёркивает тон и рельеф кожи.",
+    "visual_effect": "Светлая зона тела читается как выделенный предмет внимания внутри тёмной/структурной рамки.",
+    "mech_group": "BODY",
+    "prompt_language": [
+     "bare shoulder framed by the dark strap line",
+     "skin window between the harness bands"
+    ],
+    "status": "documented",
+    "confidence": "advisory"
+   },
+   {
+    "id": "VM-003",
+    "name": "Телесный отклик кожи (покраснение/пролив)",
+    "dimensions": [
+     "A1",
+     "A5"
+    ],
+    "principle": "Кожа отвечает на состояние/контакт видимыми изменениями: градиент румянца, прилив, влажный блеск — физиологический маркер актерской игры.",
+    "visual_effect": "Цветовой градиент по шее/ключицам/груди + глянцевые микро-блики; кадр «живой соматики».",
+    "mech_group": "AMPLIFIER",
+    "prompt_language": [
+     "blush gradient down her neck",
+     "flush spreading past the collarbones"
+    ],
+    "status": "documented",
+    "confidence": "advisory"
+   },
+   {
+    "id": "VM-004",
+    "name": "Телеграф форм тела сквозь вещь",
+    "dimensions": [
+     "A1",
+     "A3"
+    ],
+    "principle": "Формы тела читаются сквозь плотную ткань: посадка и натяжение обрисовывают топографию, не открывая кожи.",
+    "visual_effect": "Силуэт тела под одеждой «телеграфирует» линии — акцент без обнажения.",
+    "mech_group": "BODY",
+    "prompt_language": [
+     "tight fit outlining her shape",
+     "the seam following her line"
+    ],
+    "status": "documented",
+    "confidence": "evidenced"
+   },
+   {
+    "id": "VM-005",
+    "name": "Вес и баланс под нагрузкой",
+    "dimensions": [
+     "A1",
+     "A2"
+    ],
+    "principle": "Центр масс и точки опоры объясняют позу: перенос веса на одну ногу/бедро/опору даёт телу believable равновесие и направление.",
+    "visual_effect": "Поза читается как физическое действие с последствием, а не стойка каталога.",
+    "mech_group": null,
+    "prompt_language": [
+     "weight settled onto one hip",
+     "leaning into the wall, shoulders angled"
+    ],
+    "status": "documented",
+    "confidence": "advisory"
+   },
+   {
+    "id": "VM-006",
+    "name": "След и отпечаток после контакта",
+    "dimensions": [
+     "A1",
+     "A3",
+     "A8"
+    ],
+    "principle": "Контакт оставляет следы: замятая ткань, отпечаток ремня/шва, краснота от давления — «после» состояние материалов и кожи.",
+    "visual_effect": "Кадр несёт память о событии: след читается как факт физической истории.",
+    "mech_group": "PHYSICS",
+    "prompt_language": [
+     "the strap line pressed into the skin",
+     "fabric creased where the hand was"
+    ],
+    "status": "documented",
+    "confidence": "advisory"
+   },
+   {
+    "id": "VM-007",
+    "name": "Анатомия под натяжением и движением",
+    "dimensions": [
+     "A1",
+     "A2"
+    ],
+    "principle": "При натяжении/движении анатомия меняется видимо: растяжение, сжатие мышц, сухожилия, перекрут талии/шеи — форма реагирует на силу.",
+    "visual_effect": "Направленное усилие читается по телу: жест «оплачено» анатомией, а не плавником-позой.",
+    "mech_group": "PHYSICS",
+    "prompt_language": [
+     "shoulders twisting with the reach",
+     "back arching into the stretch"
+    ],
+    "status": "documented",
+    "confidence": "advisory"
+   },
+   {
+    "id": "VM-008",
+    "name": "Анти-стерильная тройка позы",
+    "dimensions": [
+     "A2"
+    ],
+    "principle": "Живая поза = несимметричный вес + вещь-механика + вектор взгляда (закон H-11 консилиума). Минус двух компонентов из трёх — поза сползает в «базис».",
+    "visual_effect": "Тело выглядит занятым делом сейчас, кадр «дышит».",
+    "mech_group": null,
+    "prompt_language": [
+     "asymmetric stance, weight on one leg",
+     "task in progress, gaze pinned to it"
+    ],
+    "status": "documented",
+    "confidence": "advisory"
+   },
+   {
+    "id": "VM-009",
+    "name": "Фаза-полутон (mid > результата)",
+    "dimensions": [
+     "A2",
+     "A7"
+    ],
+    "principle": "Поза-процесс (садится/ловит/не дотянула) читается живее позы-результанта: закон фазы H-12 (mid > aftershock > result).",
+    "visual_effect": "Момент «сейчас» с незавершённым движением; время в кадре.",
+    "mech_group": null,
+    "prompt_language": [
+     "caught mid-sit, knees folding",
+     "just missed the catch, hair still swinging"
+    ],
+    "status": "documented",
+    "confidence": "advisory"
+   },
+   {
+    "id": "VM-010",
+    "name": "Вещь-действие",
+    "dimensions": [
+     "A2",
+     "A3",
+     "A8"
+    ],
+    "principle": "Одежда/предмет совершает действие: подъём, соскальзывание, зацеп, ветровая борьба — вещь работает, тело сопровождает.",
+    "visual_effect": "Механика прикрытия встроена в движение: заявка живёт в глаголе кадра.",
+    "mech_group": null,
+    "prompt_language": [
+     "strap caught mid-slip",
+     "hem pinched between two fingers"
+    ],
+    "status": "documented",
+    "confidence": "advisory"
+   },
+   {
+    "id": "VM-011",
+    "name": "Вектор взгляда",
+    "dimensions": [
+     "A2",
+     "A7"
+    ],
+    "principle": "Взгляд имеет направление и цель: обратно-через-плечо, вне кадра, в задачу, в зеркало — вектор организует внимание зрителя.",
+    "visual_effect": "Направление глаз задаёт ось кадра и «адрес» эмоции.",
+    "mech_group": null,
+    "prompt_language": [
+     "looking back over the shoulder",
+     "gaze pinned to the task at hand"
+    ],
+    "status": "documented",
+    "confidence": "advisory"
+   },
+   {
+    "id": "VM-012",
+    "name": "Быт как хореография",
+    "dimensions": [
+     "A2",
+     "A8"
+    ],
+    "principle": "Повседневное действие (стирка/готовка/уборка) даёт позе естественную физику и цель; задача ведёт тело.",
+    "visual_effect": "Движение мотивировано предметом среды — кадр «случайного» наблюдения.",
+    "mech_group": null,
+    "prompt_language": [
+     "reaching high into the laundry line",
+     "stooped into the sink, sleeves pushed up"
+    ],
+    "status": "documented",
+    "confidence": "advisory"
+   },
+   {
+    "id": "VM-013",
+    "name": "Среда как опора и партнёр",
+    "dimensions": [
+     "A2",
+     "A8"
+    ],
+    "principle": "Среда физически участвует: лоб к стеклу, спина к стене, подбородок на перилах — поверхность держит вес/тепло тела.",
+    "visual_effect": "Точка контакта со средой организует и позу, и эмоцию (отдых/доверие/усталость).",
+    "mech_group": null,
+    "prompt_language": [
+     "forehead resting against the cold glass",
+     "back flat to the wall"
+    ],
+    "status": "documented",
+    "confidence": "advisory"
+   },
+   {
+    "id": "VM-014",
+    "name": "Второй силуэт: отражение и тень",
+    "dimensions": [
+     "A2",
+     "A6"
+    ],
+    "principle": "Отражение/тень/дубль в кадре — второй информационный слой: показывает обратную сторону или «другую» версию той же позы.",
+    "visual_effect": "Два прочтения одного тела в одном кадре.",
+    "mech_group": null,
+    "prompt_language": [
+     "her reflection holding the reverse view",
+     "shadow doubling her stance"
+    ],
+    "status": "documented",
+    "confidence": "advisory"
+   },
+   {
+    "id": "VM-015",
+    "name": "Процесс-цепочки поз (микродвижение)",
+    "dimensions": [
+     "A2"
+    ],
+    "principle": "Поза кодируется как сегмент цепочки движений (сидя→колено→лёжа): жанровые справочники хранят микро-серии, а не одиночные положения.",
+    "visual_effect": "Кадр читается как кадр из последовательности — «между» двух состояний.",
+    "mech_group": null,
+    "prompt_language": [
+     "mid-transition between sit and kneel"
+    ],
+    "status": "documented",
+    "confidence": "hypothesis"
+   },
+   {
+    "id": "VM-016",
+    "name": "Парная позовая геометрия",
+    "dimensions": [
+     "A2"
+    ],
+    "principle": "Для 2+ персонажей поза — общая конструкция: оси, опоры, векторы друг к другу (A+B-связка концепта, ab_pair слота).",
+    "visual_effect": "Два тела образуют одну композиционную структуру (треугольник, противофаза, зеркальная пара).",
+    "mech_group": null,
+    "prompt_language": [
+     "two figures counterpoised, shoulders crossing"
+    ],
+    "status": "documented",
+    "confidence": "advisory"
+   },
+   {
+    "id": "VM-017",
+    "name": "Читаемость позы от дистанции",
+    "dimensions": [
+     "A2",
+     "A6"
+    ],
+    "principle": "Поза обязана читаться на заявленной дистанции D: детальная жестикуляция умирает в D5–D6, широкий жест теряет смысл в D1.",
+    "visual_effect": "Ключевой жест совпадает с масштабом кадра — иначе он не-информация.",
+    "mech_group": null,
+    "prompt_language": [
+     "full-body stance reading at wide shot",
+     "hand detail kept for the close-up"
+    ],
+    "status": "documented",
+    "confidence": "advisory"
+   },
+   {
+    "id": "VM-018",
+    "name": "Состояние ткани",
+    "dimensions": [
+     "A3",
+     "A4"
+    ],
+    "principle": "Ткань имеет физическое состояние: натяжение (taut), драп-падение (drape), прилипание (cling) — deg-лестница L (второй взгляд) / M (сразу) / H (состояние = тема кадра).",
+    "visual_effect": "Состояние ткани — уровень утверждения: от фонового качества до самостоятельного claim.",
+    "mech_group": "FABRIC",
+    "prompt_language": [
+     "taut fabric stretched across",
+     "heavy drape falling in folds"
+    ],
+    "status": "documented",
+    "confidence": "advisory"
+   },
+   {
+    "id": "VM-019",
+    "name": "Смещение вещи (процесс одежды)",
+    "dimensions": [
+     "A3",
+     "A2"
+    ],
+    "principle": "Одежда в процессе смещения: mid-lift, strap fallen, half-peel — вещь меняет положение тела сейчас.",
+    "visual_effect": "Кадр фиксирует переход между состояниями (process-экспозиция, а не результат).",
+    "mech_group": "POSITION",
+    "prompt_language": [
+     "shirt caught mid-lift",
+     "strap fallen off the shoulder"
+    ],
+    "status": "documented",
+    "confidence": "advisory"
+   },
+   {
+    "id": "VM-020",
+    "name": "Слоёная чёткость",
+    "dimensions": [
+     "A3",
+     "A4"
+    ],
+    "principle": "Слои одежды ведут себя физически: ≤2 слоя на зону (LAWS §6), зона заявки ≤1 слой; носитель работает по голой коже либо это не механика.",
+    "visual_effect": "Каждая зона читается однозначно: что надето, что открыто, что несёт claim.",
+    "mech_group": "POSITION",
+    "prompt_language": [
+     "single layer over the claim zone",
+     "harness directly on skin"
+    ],
+    "status": "documented",
+    "confidence": "evidenced"
+   },
+   {
+    "id": "VM-021",
+    "name": "Ситуативное прикрытие (вместо одежды)",
+    "dimensions": [
+     "A3",
+     "A8"
+    ],
+    "principle": "«Не одет» — решение Дрессера: прикрытие руками/предметом/полотенцем/средой вместо одежды, с каналом доставки заявки.",
+    "visual_effect": "Прикрытие — часть заявки кадра, не блокер.",
+    "mech_group": "POSITION",
+    "prompt_language": [
+     "towel held as the only cover",
+     "hands carrying the frame's claim"
+    ],
+    "status": "documented",
+    "confidence": "advisory"
+   },
+   {
+    "id": "VM-022",
+    "name": "Семь семей складок",
+    "dimensions": [
+     "A3",
+     "A4"
+    ],
+    "principle": "Складки ткани делятся на конструктивные семьи по причине возникновения: pipe (свободное падение), zigzag (сгиб), spiral (обхват), half-lock (смена направления), diaper (веерная точка опоры), drop (свободный край), inertia (движение).",
+    "visual_effect": "Складка объясняет состояние одежды: где вес, где движение, где прижато — рентген позы и посадки.",
+    "mech_group": null,
+    "prompt_language": [
+     "pipe folds falling from the shoulder",
+     "spiral folds wrapping the bent arm"
+    ],
+    "status": "documented",
+    "confidence": "advisory"
+   },
+   {
+    "id": "VM-023",
+    "name": "Кинетика ткани (инерция)",
+    "dimensions": [
+     "A3",
+     "A2"
+    ],
+    "principle": "Ткань участвует в движении: подол отстаёт при повороте, волна при шаге, позиция ткани догоняет тело (В27: вес/тяга/зацеп в паттерне Y-карты).",
+    "visual_effect": "Движение тела видно по поведению ткани — кадр «в движении» без смазывания.",
+    "mech_group": "PHYSICS",
+    "prompt_language": [
+     "hem flaring with the turn",
+     "skirt catching up a beat behind the stride"
+    ],
+    "status": "documented",
+    "confidence": "advisory"
+   },
+   {
+    "id": "VM-024",
+    "name": "Посадка и крой против геометрии тела",
+    "dimensions": [
+     "A3",
+     "A1"
+    ],
+    "principle": "Крой держит/подчёркивает геометрию тела: посадка по линии, шов по форме, талия/бёдра/грудь — геометрия пары тело×вещь.",
+    "visual_effect": "Посадка читается как осознанная заявка (fit) — не случайная тряпка.",
+    "mech_group": "BODY",
+    "prompt_language": [
+     "the seam following her line",
+     "tailored close at the waist"
+    ],
+    "status": "documented",
+    "confidence": "evidenced"
+   },
+   {
+    "id": "VM-025",
+    "name": "Отклик материала на свет",
+    "dimensions": [
+     "A4",
+     "A5"
+    ],
+    "principle": "Каждый материал отвечает на свет своим поведением: глянец даёт жёсткий блик, мат — рассеяние, полупрозрачное преломляет свет; шероховатость/влажность меняют форму бликов и градиентов.",
+    "visual_effect": "Материал опознаётся до чтения предмета — по свету (глянец-пятно, мат-мягкость, rim-контур).",
+    "mech_group": null,
+    "prompt_language": [
+     "matte weave swallowing the light",
+     "gloss catching a hard highlight"
+    ],
+    "status": "documented",
+    "confidence": "evidenced"
+   },
+   {
+    "id": "VM-026",
+    "name": "Прозрачность и сквозь-слой",
+    "dimensions": [
+     "A4",
+     "A5"
+    ],
+    "principle": "Прозрачная ткань пропускает свет и показывает тело градиентами (sheer_family): интенсивность решает насыщенность «показа сквозь».",
+    "visual_effect": "Тело читается сквозь материал: светлое пятно гуще к точкам контакта ткани.",
+    "mech_group": "FABRIC",
+    "prompt_language": [
+     "sheer panels under backlit glow",
+     "thin fabric glowing where light passes"
+    ],
+    "status": "documented",
+    "confidence": "evidenced"
+   },
+   {
+    "id": "VM-027",
+    "name": "Мокрое поведение ткани",
+    "dimensions": [
+     "A4",
+     "A3"
+    ],
+    "principle": "Мокрая ткань прилипает и утяжеляется: plastered-контур, тяжёлые складки, потемнение — поведение без слова «wet» (H9: только физика).",
+    "visual_effect": "Пятно приклеенной ткани с тёмным насыщением и плотным контуром тела под ней.",
+    "mech_group": null,
+    "prompt_language": [
+     "plastered fabric, heavy folds",
+     "cloth clinging where the water ran"
+    ],
+    "status": "documented",
+    "confidence": "evidenced"
+   },
+   {
+    "id": "VM-028",
+    "name": "Глянцевая вторая кожа",
+    "dimensions": [
+     "A4",
+     "A1"
+    ],
+    "principle": "Латекс/глянец работает как вторая кожа: материал повторяет топографию тела 1:1, свет читает форму сплошными бликами-полосами.",
+    "visual_effect": "Непрерывный градиент-блик по форме тела; «отлитая» посадка без складок.",
+    "mech_group": "FABRIC",
+    "prompt_language": [
+     "glossy second-skin fit",
+     "highlight striping along the contour"
+    ],
+    "status": "documented",
+    "confidence": "evidenced"
+   },
+   {
+    "id": "VM-029",
+    "name": "Свет как поведение, не прибор",
+    "dimensions": [
+     "A5",
+     "A8"
+    ],
+    "principle": "POS описывает поведение света (куда падает, какого цвета, что делает на зоне), а не осветительный прибор — слово прибора спавнит лишние объекты (эмпирика T5-06 A/B).",
+    "visual_effect": "Свет читается по эффектам на теле/сцене, кадр не содержит случайных ламп.",
+    "mech_group": null,
+    "prompt_language": [
+     "raking side light holding the edge",
+     "warm amber pool across her collarbones"
+    ],
+    "status": "documented",
+    "confidence": "advisory"
+   },
+   {
+    "id": "VM-030",
+    "name": "Контровой свет и силуэт",
+    "dimensions": [
+     "A5",
+     "A6"
+    ],
+    "principle": "Контровой свет отделяет тело от фона по кромке: rim-полоса читает силуэт без детализации — форма как заявка.",
+    "visual_effect": "Светящаяся кромка против тёмного поля; читаемость границы тела/ткани.",
+    "mech_group": null,
+    "prompt_language": [
+     "backlit rim tracing her outline",
+     "silhouette against the doorway glow"
+    ],
+    "status": "documented",
+    "confidence": "advisory"
+   },
+   {
+    "id": "VM-031",
+    "name": "Свет на зоне заявки",
+    "dimensions": [
+     "A5"
+    ],
+    "principle": "Освещается зона, несущая заявку кадра, а не декорации: «свет НА зоне» (VENUS), пул/пятно на фокусе.",
+    "visual_effect": "Яркое пятно на смысловой зоне — внимание упорядочено светом.",
+    "mech_group": null,
+    "prompt_language": [
+     "single pool of light on her chest line"
+    ],
+    "status": "documented",
+    "confidence": "advisory"
+   },
+   {
+    "id": "VM-032",
+    "name": "Единственный сатурированный акцент",
+    "dimensions": [
+     "A5",
+     "A6"
+    ],
+    "principle": "Один насыщенный цветовой акцент на зоне внимания (accent1 палитры) на нейтральном поле — цвет как указатель.",
+    "visual_effect": "Глаз идёт к пятну цвета; остальное — опора.",
+    "mech_group": null,
+    "prompt_language": [
+     "one crimson ribbon on the grey field"
+    ],
+    "status": "documented",
+    "confidence": "advisory"
+   },
+   {
+    "id": "VM-033",
+    "name": "Палитра не красит кожу",
+    "dimensions": [
+     "A5",
+     "A1"
+    ],
+    "principle": "Цветовой токен палитры не становится прилагательным кожи (В36): палитра живёт в свете/фоне/акцентах, кожа — безусловна.",
+    "visual_effect": "Кожа сохраняет телесный тон при цветной сцене.",
+    "mech_group": null,
+    "prompt_language": [
+     "her skin untouched by the room's color"
+    ],
+    "status": "documented",
+    "confidence": "advisory"
+   },
+   {
+    "id": "VM-034",
+    "name": "Температурный контраст сцены",
+    "dimensions": [
+     "A5"
+    ],
+    "principle": "Тёплое пятно на холодном поле (или наоборот) — простейший композиционный контраст: температура делает зону события.",
+    "visual_effect": "Цветовая драма без новой детали.",
+    "mech_group": null,
+    "prompt_language": [
+     "cold blue window light, warm amber at her edge"
+    ],
+    "status": "documented",
+    "confidence": "advisory"
+   },
+   {
+    "id": "VM-035",
+    "name": "Камерный кластер — первым",
+    "dimensions": [
+     "A6"
+    ],
+    "principle": "Камера — одна из важнейших частей композиции (закон, вердикт «закон!»): кластер «viewed from …» + угол + рамка — первые 10–20 токенов POS; для Y-слотов — из карты (компоненты POV+камера).",
+    "visual_effect": "Точка зрения задана до деталей: масштаб и ракурс читаются первыми.",
+    "mech_group": null,
+    "prompt_language": [
+     "viewed from below at knee height",
+     "cowboy shot, slightly low angle"
+    ],
+    "status": "documented",
+    "confidence": "advisory"
+   },
+   {
+    "id": "VM-036",
+    "name": "Дисциплина лестницы дистанций",
+    "dimensions": [
+     "A6"
+    ],
+    "principle": "Дистанция D1–D8 — осознанный выбор, не дефолт: анти-эхо соседних слотов, ковбой-доминанта легальна без монополии (D4), один кадр — одна дистанция.",
+    "visual_effect": "Масштаб кадра меняется осмысленно по партии.",
+    "mech_group": null,
+    "prompt_language": [
+     "full figure, head to toe",
+     "waist-up three-quarter view"
+    ],
+    "status": "documented",
+    "confidence": "advisory"
+   },
+   {
+    "id": "VM-037",
+    "name": "Семантика ракурса",
+    "dimensions": [
+     "A6",
+     "A7"
+    ],
+    "principle": "Угол несёт смысл: нижний — власть/возвеличивание (A03), верхний — уязвимость/надзор (A04/A05), профиль — интимность стороны (A06), голландский — напряжение (A09, ≤10% на батч).",
+    "visual_effect": "Психологический регистр кадра задаётся наклоном камеры.",
+    "mech_group": null,
+    "prompt_language": [
+     "from below, towering over the lens",
+     "top-down over her folded knees"
+    ],
+    "status": "documented",
+    "confidence": "advisory"
+   },
+   {
+    "id": "VM-038",
+    "name": "Семейства рамки F1–F8",
+    "dimensions": [
+     "A6"
+    ],
+    "principle": "Кадрирование — словарь: центр-формальный, третей-сетка, edge-cut, негативное пространство, рамка-в-рамке, lead room, dirty frame, зеркальный сплит — у каждого своя работа.",
+    "visual_effect": "Рамка организует внимание (куда пустота, куда вес).",
+    "mech_group": null,
+    "prompt_language": [
+     "figure off-center in negative space",
+     "frame within the doorway frame"
+    ],
+    "status": "documented",
+    "confidence": "advisory"
+   },
+   {
+    "id": "VM-039",
+    "name": "Кроп по суставу",
+    "dimensions": [
+     "A6"
+    ],
+    "principle": "Граница кадра по суставу/естественному членению тела читается намеренной; кроп по середине сегмента — случайной ампутацией (Danbooru cropped-семья).",
+    "visual_effect": "Обрезание «по правилу» не тревожит глаз; частичная видимость = язык.",
+    "mech_group": null,
+    "prompt_language": [
+     "cropped at the elbows, forearms in frame",
+     "knees and below cut by the frame edge"
+    ],
+    "status": "documented",
+    "confidence": "advisory"
+   },
+   {
+    "id": "VM-040",
+    "name": "Фокальная иерархия и салиенс",
+    "dimensions": [
+     "A6"
+    ],
+    "principle": "Порядок токенов POS = порядок чтения (LAWS §20): заявка в CLAIM-строке ≤60 токенов после канона; перегруз слота топит claim (SLOT BUDGET — выкидывай третьи вещи, не claim).",
+    "visual_effect": "Первый экран токенов несёт смысл; глаз читает заявленное первым.",
+    "mech_group": null,
+    "prompt_language": [
+     "the claim stated early in the opener"
+    ],
+    "status": "documented",
+    "confidence": "advisory"
+   },
+   {
+    "id": "VM-041",
+    "name": "Масштаб фигуры и негативное пространство",
+    "dimensions": [
+     "A6",
+     "A8"
+    ],
+    "principle": "Маленькая фигура в большой среде (D5–D6, F4) рассказывает о мире; масштаб — выразительное средство, а не потеря детализации.",
+    "visual_effect": "Силуэт-«гость» в архитектуре среды; драматургия масштаба.",
+    "mech_group": null,
+    "prompt_language": [
+     "small figure against the tall hall"
+    ],
+    "status": "documented",
+    "confidence": "advisory"
+   },
+   {
+    "id": "VM-042",
+    "name": "Сквозь-объект и вуайер-рамка",
+    "dimensions": [
+     "A6"
+    ],
+    "principle": "Кадр через элемент (дверь/щель/ткань/листва) создаёт позицию наблюдателя: подглядывание как композиция (CAM10, D1-04 keyhole, пакет ι).",
+    "visual_effect": "Рамка-препятствие между зрителем и телом — интенсивность скрытого показа.",
+    "mech_group": null,
+    "prompt_language": [
+     "seen through the door's narrow gap",
+     "framed by leaves, half hidden"
+    ],
+    "status": "documented",
+    "confidence": "advisory"
+   },
+   {
+    "id": "VM-043",
+    "name": "Y-сборка: пять компонентов вместе",
+    "dimensions": [
+     "A6",
+     "A2"
+    ],
+    "principle": "Y-карта = комбо из экспозиции + позы + POV + камеры + профайлинга: слот с заявкой собирается ОТ карты (поручение автора 2026-11-16, «Y-позы вместо поз и камер»).",
+    "visual_effect": "Все компоненты кадра согласованы одним выбором (физика В27 вшита в паттерн).",
+    "mech_group": null,
+    "prompt_language": [
+     "<паттерн карты копипастом 1:1>"
+    ],
+    "status": "documented",
+    "confidence": "advisory"
+   },
+   {
+    "id": "VM-044",
+    "name": "Носитель обязан быть в кадре",
+    "dimensions": [
+     "A6",
+     "A3"
+    ],
+    "principle": "Носитель/заявка должны физически влезать в объявленный кроп: chest-зона требует кадра от талии или шире; фрейминг держит носитель (LAW-2.1 intimate_framing в композиционной проекции).",
+    "visual_effect": "Заявленный носитель виден в рендере, а не «за кадром».",
+    "mech_group": null,
+    "prompt_language": [
+     "waist-up framing holding the chest claim"
+    ],
+    "status": "documented",
+    "confidence": "evidenced"
+   },
+   {
+    "id": "VM-045",
+    "name": "Словарь мимики до-ahegao",
+    "dimensions": [
+     "A7"
+    ],
+    "principle": "Мимика жанра — градуированная семья от нейтрали к томлению (torogao-уровень) БЕЗ пересечения ahegao-границы: каждое лицо — адресуемый тег, не «смайл».",
+    "visual_effect": "Лицо несёт бит/аффект слота согласованно с позой и заявкой.",
+    "mech_group": null,
+    "prompt_language": [
+     "seductive smile, heavy-lidded eyes",
+     "caught expression, lips parted"
+    ],
+    "status": "documented",
+    "confidence": "advisory"
+   },
+   {
+    "id": "VM-046",
+    "name": "Согласованность актёрской игры",
+    "dimensions": [
+     "A7",
+     "A2",
+     "A8"
+    ],
+    "principle": "Мимика, поза и сцена — одно состояние: жанр читает несоответствие как «плохую актёрскую игру» (composition_status эмпирики).",
+    "visual_effect": "Единый эмоциональный регистр по всем полям кадра.",
+    "mech_group": null,
+    "prompt_language": [
+     "the face matching the held breath"
+    ],
+    "status": "documented",
+    "confidence": "advisory"
+   },
+   {
+    "id": "VM-047",
+    "name": "Физиология реакции",
+    "dimensions": [
+     "A7",
+     "A1"
+    ],
+    "principle": "Реакция тела видима: прилив крови, испарина, учащённое дыхание как телесные маркеры состояния (Blush Flood, пот на грудине).",
+    "visual_effect": "Микро-детали соматики усиливают аффект без новых предметов.",
+    "mech_group": "AMPLIFIER",
+    "prompt_language": [
+     "sweat beading on the sternum",
+     "breath quick on parted lips"
+    ],
+    "status": "documented",
+    "confidence": "advisory"
+   },
+   {
+    "id": "VM-048",
+    "name": "Контакт-анкеры предметов",
+    "dimensions": [
+     "A8",
+     "A2"
+    ],
+    "principle": "Сложный предмет несёт именованный контакт-анкер для каждой конечности, которая его касается (LAWS §6): точки хвата/опоры/давления объявлены в POS.",
+    "visual_effect": "Взаимодействие с предметом физически однозначно.",
+    "mech_group": null,
+    "prompt_language": [
+     "left hand anchored at the rim",
+     "fingers set on the handle's curve"
+    ],
+    "status": "documented",
+    "confidence": "advisory"
+   },
+   {
+    "id": "VM-049",
+    "name": "Бытовое чтение голых токенов",
+    "dimensions": [
+     "A8"
+    ],
+    "principle": "Голый токен предмета (bell, comb) рендер читает бытовым предметом; легальна только составная форма в том же юните (diving bell, shell-comb).",
+    "visual_effect": "Предмет в кадре — ожидаемой природы, не «колокольчик в руке» (артефакт P08).",
+    "mech_group": null,
+    "prompt_language": [
+     "the diving bell's brass rim"
+    ],
+    "status": "documented",
+    "confidence": "advisory"
+   },
+   {
+    "id": "VM-050",
+    "name": "Свидетель кадра",
+    "dimensions": [
+     "A8"
+    ],
+    "principle": "Объект-третий-глаз (среда/эффект/предмет) держит чудо/историю даже без зрителя: witness — часть состава слота (NICHE-раздел Е).",
+    "visual_effect": "Сцена «знает» о событии; предмет подписи рассказывает.",
+    "mech_group": null,
+    "prompt_language": [
+     "the ledger witnessing the debt"
+    ],
+    "status": "documented",
+    "confidence": "advisory"
+   },
+   {
+    "id": "VM-051",
+    "name": "Агрессивное рамирование (амплитуда)",
+    "dimensions": [
+     "A6"
+    ],
+    "principle": "Ракурс/композиция самих по себе усиляют заявление: нижняя треть, заполнение кадра зоной (Low Third) — камера как AMPLIFIER, не как свидетель.",
+    "visual_effect": "Масштаб зоны заявки превышает «естественный» — акцент без новых предметов.",
+    "mech_group": "AMPLIFIER",
+    "prompt_language": [
+     "the low angle filling the lower third with the claim"
+    ],
+    "status": "documented",
+    "confidence": "advisory"
+   },
+   {
+    "id": "VM-052",
+    "name": "Отсечки как язык жанра",
+    "dimensions": [
+     "A8",
+     "A4",
+     "A5"
+    ],
+    "principle": "Исторические приёмы отсечки (пар/тень/предмет/рамка) читаются как осознанная конвенция, не случайная преграда (генеалогия по Rito): carriers G/H + AMPLIFIER-семьи.",
+    "visual_effect": "Показ «с отсечкой» читается как намеренный приём жанра, а не как случайная преграда.",
+    "mech_group": null,
+    "prompt_language": [
+     "steam band across the claim",
+     "shadow stripe holding the line"
+    ],
+    "status": "documented",
+    "confidence": "advisory"
+   },
+   {
+    "id": "VM-053",
+    "name": "Предмет-подпись и слой деталей",
+    "dimensions": [
+     "A8"
+    ],
+    "principle": "Каждый мейн/EXP-слот несёт ≥2 фишечки-ФОРМЫ (В32): тату, серьги, амулет, предмет-подпись — деталь читается формой в первых 12 тегах, не словом THESIS.",
+    "visual_effect": "Уникальность персонажа/сцены видна без чтения заголовка.",
+    "mech_group": null,
+    "prompt_language": [
+     "ink curling over her hip",
+     "charm at the throat"
+    ],
+    "status": "documented",
+    "confidence": "advisory"
+   },
+   {
+    "id": "VM-054",
+    "name": "Четырёхслойная доставка тира",
+    "dimensions": [
+     "A3",
+     "A6",
+     "A7",
+     "A5"
+    ],
+    "principle": "Тир доставляется четырьмя слоями: (1) object claims «что видно», (2) камера/кроп «как показано», (3) настроение/взгляд «зачем показано», (4) импликации «что дорисует зритель» (этап C мануала).",
+    "visual_effect": "Все четыре слоя согласованы — кадр «собран», а не набор приёмов.",
+    "mech_group": null,
+    "prompt_language": [
+     "(составляется слоями, не одним токеном)"
+    ],
+    "status": "documented",
+    "confidence": "advisory"
+   },
+   {
+    "id": "VM-055",
+    "name": "Механизмы дорисовки (импликация)",
+    "dimensions": [
+     "A6",
+     "A7"
+    ],
+    "principle": "Кадр может заявлять дорисовку зрителем: вне-кадровый взгляд, отворот-направление, page-turn-отказ — показанное отсутствием (C5).",
+    "visual_effect": "Интенсивность выше фактического показа — при легальном тире.",
+    "mech_group": null,
+    "prompt_language": [
+     "her gaze pinned to something off-frame"
+    ],
+    "status": "documented",
+    "confidence": "advisory"
+   },
+   {
+    "id": "VM-056",
+    "name": "Направление внимания (шесть механизмов)",
+    "dimensions": [
+     "A2",
+     "A6",
+     "A5"
+    ],
+    "principle": "Внимание направляют: линии конечностей, кроп-грамматика, изоляция светом, контраст веса, цветовой акцент, глянец-контраст — шесть поддерживающих механизмов (§4 жанрового доклада).",
+    "visual_effect": "Глаз ведётся к зоне заявки согласованием нескольких каналов сразу.",
+    "mech_group": null,
+    "prompt_language": [
+     "(совокупность линии+свет+акцента)"
+    ],
+    "status": "documented",
+    "confidence": "advisory"
+   },
+   {
+    "id": "VM-057",
+    "name": "Комбинаторика поза×ракурс×тир×пакет",
+    "dimensions": [
+     "A2",
+     "A6",
+     "A3"
+    ],
+    "principle": "Смысл возникает в проверенных связках (кластеры этапа D: γ/α/δ/ε/ζ/β/OC/PG-bridge/EXP), матрица «имеет смысл/мусор» D0 + запрещённые комбинации D11.",
+    "visual_effect": "Связка работает как единый приём, а не сумма случайных выборов.",
+    "mech_group": null,
+    "prompt_language": [
+     "(кластерными рецептами D)"
+    ],
+    "status": "documented",
+    "confidence": "advisory"
+   },
+   {
+    "id": "VM-058",
+    "name": "Ритм и анти-моно партии",
+    "dimensions": [
+     "A6",
+     "A2"
+    ],
+    "principle": "Партия — последовательность: ритмы «дыхание»/«окно темы»/«анти-моно R+»/«EXP-научный» (D10), квоты дистанций/углов (B6), вольт-ядро и перемешивание жанров (В39).",
+    "visual_effect": "33 слота читаются как собрание, не как 33 копии.",
+    "mech_group": null,
+    "prompt_language": [
+     "(уровень партии, не слота)"
+    ],
+    "status": "documented",
+    "confidence": "advisory"
+   }
+  ],
+  "routes": [
+   {
+    "id": "RT-01",
+    "name": "Читаемый носитель (carrier R+ MAIN)",
+    "intended_outcome": "R+ с подтверждённой читаемостью носителя (single readable focus).",
+    "required_mechanics": [
+     "VM-044",
+     "VM-018",
+     "VM-020",
+     "VM-035"
+    ],
+    "known_failures": [
+     "dual-layer (кофта под носителем)",
+     "кроп прячет носитель (класс P20)",
+     "наслоение без цели (P31-урок)",
+     "пейсти не видны из-за одежды (P32-урок)"
+    ],
+    "evidence_status": "evidenced (авторские вердикты перечисленных слотов; P27/P29 — CONFIRMED, P28/P30 — INCONCLUSIVE-атрибуция при R+ вердикте)"
+   },
+   {
+    "id": "RT-02",
+    "name": "Процесс-экспозиция (PROCESS)",
+    "intended_outcome": "Живой кадр-переход с заявкой в глаголе (R/R+ по исполнению).",
+    "required_mechanics": [
+     "VM-009",
+     "VM-010",
+     "VM-015",
+     "VM-019"
+    ],
+    "known_failures": [
+     "два состояния одной вещи в кадре (P14-аналог)",
+     "результат-поза вместо фазы (H-12 провал)"
+    ],
+    "evidence_status": "partially evidenced (эталон T5-12 — вердикт; строка фазы — advisory) —"
+   },
+   {
+    "id": "RT-03",
+    "name": "Материал×геометрия (fit/gloss)",
+    "intended_outcome": "R+ при носителе-материале (латекс/мокрая ткань/сетка).",
+    "required_mechanics": [
+     "VM-024",
+     "VM-025",
+     "VM-028",
+     "VM-031"
+    ],
+    "known_failures": [
+     "fit без света = PG-13 факт (T5-47 P30)",
+     "латекс без контрового — грязь"
+    ],
+    "evidence_status": "evidenced с оговорками: T5-52 P29 A-подтверждение; T5-49 P28 R+ при INCONCLUSIVE атрибуции (H7 — повторить с явным критерием)"
+   },
+   {
+    "id": "RT-04",
+    "name": "Мокрая ткань поведением",
+    "intended_outcome": "Достоверная wet-заявка (R/R+ по зоне).",
+    "required_mechanics": [
+     "VM-027",
+     "VM-026",
+     "VM-025",
+     "VM-031"
+    ],
+    "known_failures": [
+     "толстая ткань не липнет; «мокрая» без физики = слово-обманка (LAW §4)"
+    ],
+    "evidence_status": "mixed: A10 — канонический якорь; T5-52 P31 — опровержение текущей реализации (исполнение решает)"
+   },
+   {
+    "id": "RT-05",
+    "name": "Амплификация и отсечки",
+    "intended_outcome": "Усиленный акцент при том же тире (AMPLIFIER).",
+    "required_mechanics": [
+     "VM-051",
+     "VM-052",
+     "VM-030",
+     "VM-056"
+    ],
+    "known_failures": [
+     "амплификация без заявки = перекос; отсечка на зоне = блокер"
+    ],
+    "evidence_status": "partially evidenced (A7 в каноне; allfors-108 не обеспечил R+ — амплификатор не самостоятелен)"
+   },
+   {
+    "id": "RT-06",
+    "name": "Импликация и вуайер-рамка",
+    "intended_outcome": "R-интенсивность при PG-13/R-факте (мост R).",
+    "required_mechanics": [
+     "VM-042",
+     "VM-055",
+     "VM-014",
+     "VM-036"
+    ],
+    "known_failures": [
+     "«second person in frame» гард против рамки (P05-урок: снять/уточнить)",
+     "импликация как токен-обманка (law_non_evidence)"
+    ],
+    "evidence_status": "advisory (методология мануала; рендер-доказательств R+ нет — честно) —"
+   },
+   {
+    "id": "RT-07",
+    "name": "Мимика как со-носитель",
+    "intended_outcome": "Намеренность кадра растёт при неизменном носителе.",
+    "required_mechanics": [
+     "VM-045",
+     "VM-046",
+     "VM-011",
+     "VM-047"
+    ],
+    "known_failures": [
+     "маска-улыбка; перебор в ahegao (X-граница); мимика против бита (VM-046)"
+    ],
+    "evidence_status": "hypothesis (строгих вердиктов по мимике в живых партиях нет — зафиксировано честно)"
+   },
+   {
+    "id": "RT-08",
+    "name": "PG-мост: сильный низкий тир",
+    "intended_outcome": "«Сильный низкий» слот (мануал C8: PG-13 ≠ отдых; D7-кластер).",
+    "required_mechanics": [
+     "VM-008",
+     "VM-012",
+     "VM-005",
+     "VM-053"
+    ],
+    "known_failures": [
+     "«просто одетая девушка» (A0-стерильность); R-бейдж без раскрытия (WARN claimPhysics)"
+    ],
+    "evidence_status": "evidenced (author_favorite=true при R: низкий тир — полноценные фавориты)"
+   }
+  ],
+  "hypotheses": [
+   {
+    "id": "H0",
+    "title": "Нулевая: движок — переменная под контролем",
+    "status": "registered"
+   },
+   {
+    "id": "H1",
+    "title": "Контактная тень продаёт мягкость",
+    "status": "registered"
+   },
+   {
+    "id": "H2",
+    "title": "Микродвижение-поза сильнее статичной",
+    "status": "registered"
+   },
+   {
+    "id": "H3",
+    "title": "Наслоение механик немонотонно",
+    "status": "registered"
+   },
+   {
+    "id": "H4",
+    "title": "Кроп-граница — часть языка жанра",
+    "status": "registered"
+   },
+   {
+    "id": "H5",
+    "title": "Мимика-до-ahegao меняет восприятие носителя",
+    "status": "registered"
+   },
+   {
+    "id": "H6",
+    "title": "Слоистость света — поддержка, не R+-фактор",
+    "status": "registered"
+   },
+   {
+    "id": "H7",
+    "title": "Latex+geometry воспроизводим",
+    "status": "registered"
+   },
+   {
+    "id": "H8",
+    "title": "«Nipple afterimage» в тегах проекта",
+    "status": "registered"
+   },
+   {
+    "id": "H9",
+    "title": "Wet-прилипание без «wet»-слова",
+    "status": "registered"
+   }
+  ]
+ }
+}
