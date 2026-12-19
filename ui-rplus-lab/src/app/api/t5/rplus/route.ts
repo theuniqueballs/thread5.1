@@ -107,12 +107,19 @@ async function readStaticData() {
    * реестр того же каталога; в старых снимках может отсутствовать */
   const canon = await readJsonSafe<Record<string, unknown> | null>(
     path.join(DATA_DIR, 'canon.json'), null);
+  /* Evidence-индекс (WP-7 THREAD5.2a Phase 2, 2026-12-19): read-only
+   * производный вид поверх render_observations (165) + визуальный
+   * фундамент; собирает tools/outcome_index.py lab-export; в старых
+   * снимках может отсутствовать — тогда раздел честно скажет об этом */
+  const evidence = await readJsonSafe<Record<string, unknown> | null>(
+    path.join(DATA_DIR, 'evidence-index.json'), null);
   return {
     techniques: techniques?.techniques ?? [],
     techniquesCount: techniques?.count ?? 0,
     sources,
     relationships,
     canon,
+    evidence,
   };
 }
 

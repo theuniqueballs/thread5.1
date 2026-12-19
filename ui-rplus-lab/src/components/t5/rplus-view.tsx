@@ -32,7 +32,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { CopyButton } from '@/components/t5/bits';
 
 /* ---------------------------------------------------------------- типы */
-type Section = 'overview' | 'library' | 'quiz' | 'verdict' | 'explorer' | 'sources' | 'canon';
+type Section = 'overview' | 'library' | 'quiz' | 'verdict' | 'explorer' | 'sources' | 'canon' | 'evidence';
 type Confidence = 'Low' | 'Medium' | 'High';
 type Potential = 'PG-13' | 'R' | 'R+';
 type ReviewStatus = 'not_reviewed' | 'reviewed' | 'accepted' | 'rejected';
@@ -87,7 +87,48 @@ interface CanonData {
 interface Payload {
   techniques: Technique[]; sources: { sources?: SourceRec[] };
   relationships: { pairs?: Relationship[]; pair_count?: number };
-  session: Session; canon?: CanonData | null;
+  session: Session; canon?: CanonData | null; evidence?: EvidenceData | null;
+}
+/* WP-7 (THREAD5.2a Phase 2, 2026-12-19): Evidence-индекс — read-only
+ * производный вид поверх 165 render_observations + фундамент-дайджест;
+ * собирает tools/outcome_index.py lab-export. */
+interface EvMechanicRow {
+  claimed: number; verified: number; rejected_unconfirmed: number;
+  actual_rplus: number; slots: string[];
+  mapping: { canon: string | null; vm: string[]; resolved: boolean };
+}
+interface EvHypothesis { slot: string; hypothesis_id: string | null; status: string | null; actual_rating: string | null; observation: string; }
+interface FoundationMechanic {
+  id: string; name: string; dimensions: string[]; principle: string;
+  visual_effect: string; mech_group: string | null;
+  prompt_language: string[]; status: string; confidence: string;
+}
+interface FoundationRoute {
+  id: string; name: string; intended_outcome: string;
+  required_mechanics: string[]; known_failures: string[];
+  evidence_status: string;
+}
+interface EvidenceData {
+  schema: string; born: string; source: string; principles: string[];
+  summary: {
+    observations: number; resolved: number; unresolved_ratings: number;
+    verified_obs: number; rejected_obs: number; exp_with_status: number;
+    composition_status: Record<string, number>;
+    author_favorites: string[];
+  };
+  mechanics: Record<string, EvMechanicRow>;
+  unresolved: string[];
+  exp: { exp: EvHypothesis[]; counts: Record<string, number> };
+  canon_accuracy: {
+    per_batch: Record<string, { resolved: number; adv_rplus: number; tp: number; precision: number | null; recall: number | null }>;
+    overall_recall_stored_advisory: number | null; note: string;
+  };
+  foundation: {
+    dimensions: string[];
+    mechanics: FoundationMechanic[];
+    routes: FoundationRoute[];
+    hypotheses: { id: string; title: string; status: string }[];
+  } | { note: string };
 }
 
 const CATS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J'] as const;
@@ -120,6 +161,7 @@ const REL_TYPE_RU: Record<string, string> = {
 const SECTION_LABELS: Record<Section, string> = {
   overview: 'Обзор', library: 'Библиотека', quiz: 'Квиз', verdict: 'Вердикт',
   explorer: 'Сочетания', sources: 'Источники', canon: 'Канон Коула',
+  evidence: 'Доказательства',
 };
 
 /* мягкий JSON: шлюз на ошибке отдаёт HTML — не роняет лабораторию */
@@ -241,6 +283,7 @@ export function RplusView() {
     { id: 'explorer', label: SECTION_LABELS.explorer, icon: <Link2 className="size-3.5" /> },
     { id: 'sources', label: SECTION_LABELS.sources, icon: <BookOpen className="size-3.5" /> },
     { id: 'canon', label: SECTION_LABELS.canon, icon: <Table className="size-3.5" /> },
+    { id: 'evidence', label: SECTION_LABELS.evidence, icon: <FlaskConical className="size-3.5" /> },
   ];
 
   return (
@@ -287,6 +330,7 @@ export function RplusView() {
       {ui.section === 'explorer' && <ExplorerSection techniques={techniques} pairs={pairs} />}
       {ui.section === 'sources' && <SourcesSection sources={sources} />}
       {ui.section === 'canon' && <CanonSection canon={data?.canon ?? null} />}
+      {ui.section === 'evidence' && <EvidenceSection evidence={data?.evidence ?? null} />}
 
       {/* принцип сохранения словаря — виден из любого раздела */}
       <section className="t5-panel p-4 text-xs leading-relaxed text-zinc-400">
@@ -1137,6 +1181,201 @@ function SourcesSection({ sources }: { sources: SourceRec[] }) {
           </section>
         ))}
       </div>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* WP-7 (THREAD5.2a Phase 2, 2026-12-19): Evidence — доказательства    */
+/* механик по фактическим рендер-вердиктам (165 наблюдений) +         */
+/* фундамент-дайджест (58 механик / маршруты / гипотезы). Read-only:   */
+/* индекс не переписывает вердикты, не выводит рейтинги, advisory ≠    */
+/* рендер-факт; UNRESOLVED-механики показаны честно без маппинга.     */
+/* ------------------------------------------------------------------ */
+function EvidenceSection({ evidence }: { evidence: EvidenceData | null }) {
+  if (!evidence || !('summary' in evidence && evidence.summary)) {
+    return (
+      <div className="t5-panel p-10 text-center text-sm text-zinc-500">
+        Evidence-индекс не подгрузился — файла evidence-index.json нет в
+        rplus-calibration (собери: python3 tools/outcome_index.py lab-export)
+      </div>
+    );
+  }
+  const s = evidence.summary;
+  const mechRows = Object.entries(evidence.mechics ?? evidence.mechanics ?? {})
+    .sort((a, b) => (b[1].claimed + b[1].verified) - (a[1].claimed + a[1].verified));
+  const unresolved = evidence.unresolved ?? [];
+  const foundationOk = 'mechanics' in evidence.foundation;
+  const fm: FoundationMechanic[] = foundationOk ? (evidence.foundation as { mechanics: FoundationMechanic[] }).mechanics : [];
+  const fr: FoundationRoute[] = foundationOk ? (evidence.foundation as { routes: FoundationRoute[] }).routes : [];
+  const fh = foundationOk ? (evidence.foundation as { hypotheses: { id: string; title: string; status: string }[] }).hypotheses : [];
+  return (
+    <div className="space-y-5">
+      <section className="t5-card border-t5-accent/30 p-5">
+        <p className="t5-label flex items-center gap-2 text-t5-accent"><FlaskConical className="size-3.5" /> Evidence · {evidence.schema}</p>
+        <p className="mt-2 text-sm leading-relaxed text-zinc-400">
+          {s.observations} render-наблюдений (5 партий × 33) — read-only индекс
+          исходов поверх вердиктов автора. Verified/rejected/unconfirmed —
+          эмпирика рендера; advisory ≠ факт; вердикты не переписываются.
+        </p>
+        <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
+          {[
+            ['наблюдений', s.observations], ['решённых', s.resolved],
+            ['без вердикта', s.unresolved_ratings],
+            ['с verified', s.verified_obs], ['с rejected', s.rejected_obs],
+            ['EXP-статусов', s.exp_with_status],
+          ].map(([label, v]) => (
+            <div key={label as string} className="rounded-lg border border-white/5 bg-white/[0.02] p-3 text-center">
+              <div className="font-mono text-xl font-bold tabular-nums text-white">{v as number}</div>
+              <div className="mt-0.5 text-[10px] uppercase tracking-wide text-zinc-500">{label as string}</div>
+            </div>
+          ))}
+        </div>
+        <p className="mt-3 font-mono text-[10px] text-zinc-600">
+          принципы: {evidence.principles.join(' · ')}
+        </p>
+      </section>
+
+      <section className="t5-card p-5">
+        <p className="t5-label">механики → доказательства</p>
+        <p className="mt-1.5 text-xs text-zinc-500">
+          claimed — заявлено в тексте; verified/rejected — подтверждено/не
+          подтверждено рендером (автор); маппинг — честный (UNRESOLVED
+          остаются неразрешёнными).
+        </p>
+        <div className="mt-3 overflow-x-auto">
+          <table className="w-full text-left text-xs">
+            <thead>
+              <tr className="border-b border-white/10 font-mono text-[10px] uppercase text-zinc-500">
+                <th className="py-2 pr-3">механика</th>
+                <th className="py-2 pr-3 text-right">claimed</th>
+                <th className="py-2 pr-3 text-right">verified</th>
+                <th className="py-2 pr-3 text-right">rej/unconf</th>
+                <th className="py-2 pr-3 text-right">R+факт</th>
+                <th className="py-2">маппинг</th>
+              </tr>
+            </thead>
+            <tbody>
+              {mechRows.slice(0, 40).map(([name, r]) => (
+                <tr key={name} className="border-b border-white/5 align-top">
+                  <td className="py-2 pr-3 font-mono text-zinc-300">{name}</td>
+                  <td className="py-2 pr-3 text-right tabular-nums text-zinc-400">{r.claimed}</td>
+                  <td className="py-2 pr-3 text-right tabular-nums text-t5-mint">{r.verified}</td>
+                  <td className="py-2 pr-3 text-right tabular-nums text-t5-rose">{r.rejected_unconfirmed}</td>
+                  <td className="py-2 pr-3 text-right tabular-nums text-white">{r.actual_rplus}</td>
+                  <td className="py-2 font-mono text-[10px] text-zinc-500">
+                    {r.mapping.resolved
+                      ? [r.mapping.canon ? `canon:${r.mapping.canon}` : '', r.mapping.vm.join(',')].filter(Boolean).join(' ') || '—'
+                      : <span className="text-zinc-600">UNRESOLVED</span>}
+                    <span className="block text-zinc-700">{r.slots.slice(0, 4).join(' ')}</span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        {mechRows.length > 40 && (
+          <p className="mt-2 font-mono text-[10px] text-zinc-600">…и ещё {mechRows.length - 40} строк (полная матрица — экспорт JSON)</p>
+        )}
+        <p className="mt-3 font-mono text-[10px] text-zinc-600">
+          UNRESOLVED ({unresolved.length}): {unresolved.slice(0, 12).join(' · ')}{unresolved.length > 12 ? ' …' : ''}
+        </p>
+      </section>
+
+      <section className="t5-card p-5">
+        <p className="t5-label">EXP-гипотезы: подтверждено/отвергнуто/неясно</p>
+        <p className="mt-1.5 font-mono text-[10px] text-zinc-500">
+          {Object.entries(evidence.exp?.counts ?? {}).map(([k, v]) => `${k}: ${v}`).join(' · ')}
+        </p>
+        <div className="mt-3 grid gap-2 lg:grid-cols-2">
+          {(evidence.exp?.exp ?? []).map((h) => (
+            <div key={h.slot + h.hypothesis_id} className="rounded-lg border border-white/5 bg-white/[0.02] p-3">
+              <div className="flex flex-wrap items-baseline gap-2">
+                <span className="font-mono text-[10px] text-t5-accent">{h.hypothesis_id}</span>
+                <span className="font-mono text-[10px] text-zinc-500">{h.slot}</span>
+                <span className="ml-auto">
+                  <Chip tone={h.status === 'confirmed' ? 'good' : h.status === 'rejected' ? 'bad' : 'neutral'}>
+                    {h.status ?? '—'}
+                  </Chip>
+                </span>
+                {h.actual_rating && <span className="font-mono text-[10px] text-zinc-400">тир {h.actual_rating}</span>}
+              </div>
+              <p className="mt-1 text-xs leading-relaxed text-zinc-400">{h.observation}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="t5-card p-5">
+        <p className="t5-label">точность advisory по партиям (эпохи не смешиваются)</p>
+        <div className="mt-3 overflow-x-auto">
+          <table className="w-full text-left text-xs">
+            <thead>
+              <tr className="border-b border-white/10 font-mono text-[10px] uppercase text-zinc-500">
+                <th className="py-2 pr-3">партия</th><th className="py-2 pr-3 text-right">решённых</th>
+                <th className="py-2 pr-3 text-right">advisory R+</th><th className="py-2 pr-3 text-right">TP</th>
+                <th className="py-2 pr-3 text-right">precision</th><th className="py-2 text-right">recall</th>
+              </tr>
+            </thead>
+            <tbody>
+              {Object.entries(evidence.canon_accuracy?.per_batch ?? {}).map(([b, r]) => (
+                <tr key={b} className="border-b border-white/5">
+                  <td className="py-2 pr-3 font-mono text-zinc-300">{b}</td>
+                  <td className="py-2 pr-3 text-right tabular-nums text-zinc-400">{r.resolved}</td>
+                  <td className="py-2 pr-3 text-right tabular-nums text-zinc-400">{r.adv_rplus}</td>
+                  <td className="py-2 pr-3 text-right tabular-nums text-white">{r.tp}</td>
+                  <td className="py-2 pr-3 text-right tabular-nums text-t5-accent">{r.precision ?? '—'}</td>
+                  <td className="py-2 text-right tabular-nums text-t5-accent">{r.recall ?? '—'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-2 font-mono text-[10px] leading-relaxed text-zinc-600">{evidence.canon_accuracy?.note}</p>
+      </section>
+
+      {foundationOk && (
+        <section className="t5-card p-5">
+          <p className="t5-label">визуальный фундамент · {fm.length} механик · A1–A8</p>
+          <p className="mt-1.5 text-xs text-zinc-500">
+            advisory-слой знаний (WP-1): механика → принцип → что меняется в
+            кадре; статус доверия указан у каждой. Маршруты ({fr.length}) и
+            гипотезы ({fh.length}) — advisory, не рейтинговые правила.
+          </p>
+          <div className="mt-3 grid gap-2 lg:grid-cols-2">
+            {fm.slice(0, 12).map((m) => (
+              <div key={m.id} className="rounded-lg border border-white/5 bg-white/[0.02] p-3">
+                <div className="flex flex-wrap items-baseline gap-2">
+                  <span className="font-mono text-[10px] font-bold text-t5-accent">{m.id}</span>
+                  <span className="font-display text-sm font-semibold text-white">{m.name}</span>
+                  <span className="ml-auto font-mono text-[10px] text-zinc-500">{m.dimensions.join('·')}</span>
+                </div>
+                <p className="mt-1 text-xs leading-relaxed text-zinc-400">{m.principle}</p>
+                {m.mech_group && <p className="mt-1 font-mono text-[10px] text-zinc-600">группа: {m.mech_group} · статус: {m.status} ({m.confidence})</p>}
+              </div>
+            ))}
+          </div>
+          <p className="mt-2 font-mono text-[10px] text-zinc-600">…полный каталог — data/visual-foundation/mechanics.json</p>
+          <div className="mt-4 grid gap-2 lg:grid-cols-2">
+            {fr.map((r) => (
+              <div key={r.id} className="rounded-lg border border-white/5 bg-white/[0.02] p-3">
+                <div className="flex flex-wrap items-baseline gap-2">
+                  <span className="font-mono text-[10px] font-bold text-t5-accent">{r.id}</span>
+                  <span className="font-display text-sm font-semibold text-white">{r.name}</span>
+                </div>
+                <p className="mt-1 text-xs leading-relaxed text-zinc-400">{r.intended_outcome}</p>
+                <p className="mt-1 font-mono text-[10px] text-zinc-600">механики: {r.required_mechanics.join(', ')}</p>
+                <p className="mt-1 font-mono text-[10px] text-zinc-600">доказательства: {r.evidence_status}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-4 flex flex-wrap gap-1.5">
+            {fh.map((h) => (
+              <Chip key={h.id} tone={h.status === 'registered' ? 'neutral' : 'good'}>{h.id} · {h.title}</Chip>
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 }
