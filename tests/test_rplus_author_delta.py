@@ -225,11 +225,12 @@ class TestAdvisoryIsolation(unittest.TestCase):
         cal = json.loads(cal_raw)
         self.assertEqual(cal["schema"], "calibration/1")
         # инварианты факта: 300 сценариев калибровки LAW-2; render_observations
-        # 165 = 33×5 (T5-47/48/49/50 + T5-52 — инжест вердиктов директивой
-        # THREAD5.1 INTEGRATE R+ EROTIC ORACLE, 2026-12-17); дельта RPLUS их
-        # не двигала
+        # 198 = 33×6 (T5-47/48/49/50 + T5-52 — инжест вердиктов директивой
+        # THREAD5.1 INTEGRATE R+ EROTIC ORACLE, 2026-12-17; + T5-55 — инжест
+        # директивы T5-55 POST-RENDER FORENSIC AUDIT, 2026-12-20); дельта
+        # RPLUS их не двигала
         self.assertEqual(len(cal["scenarios"]), 300)
-        self.assertEqual(len(cal["render_observations"]), 165)
+        self.assertEqual(len(cal["render_observations"]), 198)
 
     def test_core_code_does_not_reference_delta(self):
         hits = [

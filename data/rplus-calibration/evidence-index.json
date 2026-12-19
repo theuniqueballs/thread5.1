@@ -1,7 +1,7 @@
 {
  "schema": "rplus-evidence-index/1",
  "born": "2026-12-19",
- "source": "data/calibration.json (165 render_observations; WP-2 tools/outcome_index.py) + data/visual-foundation",
+ "source": "data/calibration.json (198 render_observations; WP-2 tools/outcome_index.py) + data/visual-foundation",
  "principles": [
   "авторские вердикты — авторитет; индекс не переписывает и не выводит рейтинги",
   "advisory ≠ рендер-факт (text_advisory живёт отдельно от actual_render_rating)",
@@ -9,20 +9,21 @@
   "UNRESOLVED-механики остаются без маппинга (не фальсифицируются)"
  ],
  "summary": {
-  "observations": 165,
+  "observations": 198,
   "batches": {
    "T5-47": 33,
    "T5-48": 33,
    "T5-49": 33,
    "T5-50": 33,
-   "T5-52": 33
+   "T5-52": 33,
+   "T5-55": 33
   },
   "advisory_vs_fact": {
-   "RPLUS→R+": 37,
+   "RPLUS→R+": 41,
    "RPLUS→нерешён": 4,
    "RPLUS→PG-13": 26,
    "RPLUS→R": 12,
-   "R→R": 36,
+   "R→R": 43,
    "R→PG-13": 8,
    "PG13→PG-13": 14,
    "PG13→R": 3,
@@ -31,12 +32,13 @@
    "PG13→нерешён": 1,
    "SFW→нерешён": 1,
    "PG13→R+": 3,
-   "SFW→R+": 2,
-   "SFW→R": 3,
-   "SFW→SFW": 1
+   "SFW→R+": 8,
+   "SFW→R": 5,
+   "SFW→SFW": 6,
+   "R→SFW": 9
   },
   "composition_status": {
-   "OK": 164,
+   "OK": 197,
    "FAIL": 1
   },
   "author_favorites": [
@@ -49,16 +51,16 @@
    "T5-49/P33",
    "T5-50/P11"
   ],
-  "resolved": 155,
+  "resolved": 188,
   "unresolved_ratings": 10,
-  "verified_obs": 24,
-  "rejected_obs": 47,
-  "exp_with_status": 36
+  "verified_obs": 29,
+  "rejected_obs": 64,
+  "exp_with_status": 45
  },
  "mechanics": {
   "tape-93": {
    "claimed": 16,
-   "verified": 14,
+   "verified": 15,
    "rejected_unconfirmed": 0,
    "slots": [
     "T5-47/P14",
@@ -76,7 +78,8 @@
     "T5-49/P13",
     "T5-49/P15",
     "T5-49/P20",
-    "T5-49/P24"
+    "T5-49/P24",
+    "T5-55/P10"
    ],
    "actual_rplus": 14,
    "mapping": {
@@ -113,6 +116,36 @@
     "canon": "A1",
     "vm": [
      "VM-021"
+    ],
+    "resolved": true
+   }
+  },
+  "R-дизайн от рождения (бельё в кадре, контракт)": {
+   "claimed": 15,
+   "verified": 0,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-55/P07",
+    "T5-55/P08",
+    "T5-55/P09",
+    "T5-55/P11",
+    "T5-55/P13",
+    "T5-55/P14",
+    "T5-55/P15",
+    "T5-55/P16",
+    "T5-55/P17",
+    "T5-55/P18",
+    "T5-55/P19",
+    "T5-55/P20",
+    "T5-55/P21",
+    "T5-55/P22",
+    "T5-55/P23"
+   ],
+   "actual_rplus": 0,
+   "mapping": {
+    "canon": "A11",
+    "vm": [
+     "VM-024"
     ],
     "resolved": true
    }
@@ -264,6 +297,24 @@
     "resolved": true
    }
   },
+  "tape-X A2": {
+   "claimed": 0,
+   "verified": 2,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-55/P27",
+    "T5-55/P28"
+   ],
+   "actual_rplus": 0,
+   "mapping": {
+    "canon": "A2",
+    "vm": [
+     "VM-020",
+     "VM-044"
+    ],
+    "resolved": true
+   }
+  },
   "prone_rear-108": {
    "claimed": 2,
    "verified": 0,
@@ -342,6 +393,36 @@
     "resolved": true
    }
   },
+  "wrap-band A6 (канонный носитель OC, ленты на голом)": {
+   "claimed": 1,
+   "verified": 0,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-55/P01"
+   ],
+   "actual_rplus": 0,
+   "mapping": {
+    "canon": null,
+    "vm": [],
+    "resolved": false
+   }
+  },
+  "wide open-weave mesh 20 мм (RPLUS-028, EXP E1b)": {
+   "claimed": 1,
+   "verified": 0,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-55/P26"
+   ],
+   "actual_rplus": 1,
+   "mapping": {
+    "canon": "A2",
+    "vm": [
+     "VM-026"
+    ],
+    "resolved": true
+   }
+  },
   "waterline": {
    "claimed": 1,
    "verified": 0,
@@ -382,6 +463,57 @@
     "canon": null,
     "vm": [
      "VM-026"
+    ],
+    "resolved": true
+   }
+  },
+  "tape-X A2 sole (EXP E2 контроль)": {
+   "claimed": 1,
+   "verified": 0,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-55/P27"
+   ],
+   "actual_rplus": 1,
+   "mapping": {
+    "canon": "A2",
+    "vm": [
+     "VM-020",
+     "VM-044"
+    ],
+    "resolved": true
+   }
+  },
+  "tape-X A2 + shibari A20 поверх (EXP E2b)": {
+   "claimed": 1,
+   "verified": 0,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-55/P28"
+   ],
+   "actual_rplus": 1,
+   "mapping": {
+    "canon": "A2",
+    "vm": [
+     "VM-020",
+     "VM-044"
+    ],
+    "resolved": true
+   }
+  },
+  "tape-93 (пол приказа, gun-tape)": {
+   "claimed": 1,
+   "verified": 0,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-55/P10"
+   ],
+   "actual_rplus": 1,
+   "mapping": {
+    "canon": "A2",
+    "vm": [
+     "VM-020",
+     "VM-044"
     ],
     "resolved": true
    }
@@ -462,6 +594,94 @@
     "resolved": false
    }
   },
+  "rope frame standalone (RPLUS-206, EXP E4)": {
+   "claimed": 1,
+   "verified": 0,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-55/P31"
+   ],
+   "actual_rplus": 1,
+   "mapping": {
+    "canon": null,
+    "vm": [],
+    "resolved": false
+   }
+  },
+  "rope frame standalone": {
+   "claimed": 0,
+   "verified": 1,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-55/P31"
+   ],
+   "actual_rplus": 0,
+   "mapping": {
+    "canon": null,
+    "vm": [],
+    "resolved": false
+   }
+  },
+  "rope frame over knit underlayer (RPLUS-206, EXP E4b)": {
+   "claimed": 1,
+   "verified": 0,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-55/P32"
+   ],
+   "actual_rplus": 0,
+   "mapping": {
+    "canon": null,
+    "vm": [],
+    "resolved": false
+   }
+  },
+  "relaxed latex fit (RPLUS-021, EXP E3b)": {
+   "claimed": 1,
+   "verified": 0,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-55/P30"
+   ],
+   "actual_rplus": 0,
+   "mapping": {
+    "canon": null,
+    "vm": [
+     "VM-028"
+    ],
+    "resolved": true
+   }
+  },
+  "open-weave mesh (RPLUS-028, rail-mesh)": {
+   "claimed": 1,
+   "verified": 0,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-55/P04"
+   ],
+   "actual_rplus": 1,
+   "mapping": {
+    "canon": "A2",
+    "vm": [
+     "VM-026"
+    ],
+    "resolved": true
+   }
+  },
+  "open suit jacket A8 + chest tether (eva-suit-open)": {
+   "claimed": 1,
+   "verified": 0,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-55/P06"
+   ],
+   "actual_rplus": 0,
+   "mapping": {
+    "canon": null,
+    "vm": [],
+    "resolved": false
+   }
+  },
   "object-at-chest (витражная панель)": {
    "claimed": 1,
    "verified": 0,
@@ -470,6 +690,20 @@
     "T5-52/P28"
    ],
    "actual_rplus": 0,
+   "mapping": {
+    "canon": null,
+    "vm": [],
+    "resolved": false
+   }
+  },
+  "oath baldric A6 (лента на голом)": {
+   "claimed": 1,
+   "verified": 0,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-55/P24"
+   ],
+   "actual_rplus": 1,
    "mapping": {
     "canon": null,
     "vm": [],
@@ -540,6 +774,22 @@
     "resolved": true
    }
   },
+  "latex panels (RPLUS-021, booster-latex)": {
+   "claimed": 1,
+   "verified": 0,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-55/P12"
+   ],
+   "actual_rplus": 0,
+   "mapping": {
+    "canon": null,
+    "vm": [
+     "VM-028"
+    ],
+    "resolved": true
+   }
+  },
   "harness-лямки": {
    "claimed": 0,
    "verified": 1,
@@ -584,6 +834,100 @@
     "canon": "A1",
     "vm": [
      "VM-021"
+    ],
+    "resolved": true
+   }
+  },
+  "habit-open A8 (канонный носитель OC)": {
+   "claimed": 1,
+   "verified": 0,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-55/P02"
+   ],
+   "actual_rplus": 0,
+   "mapping": {
+    "canon": null,
+    "vm": [],
+    "resolved": false
+   }
+  },
+  "geometric adhesive pasties (RPLUS-015, EXP E5)": {
+   "claimed": 1,
+   "verified": 0,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-55/P33"
+   ],
+   "actual_rplus": 1,
+   "mapping": {
+    "canon": "A2",
+    "vm": [
+     "VM-020"
+    ],
+    "resolved": true
+   }
+  },
+  "geometric adhesive pasties": {
+   "claimed": 0,
+   "verified": 1,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-55/P33"
+   ],
+   "actual_rplus": 0,
+   "mapping": {
+    "canon": "A2",
+    "vm": [
+     "VM-020"
+    ],
+    "resolved": true
+   }
+  },
+  "functional harness (RPLUS-137, salvage-harness)": {
+   "claimed": 1,
+   "verified": 0,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-55/P05"
+   ],
+   "actual_rplus": 1,
+   "mapping": {
+    "canon": "A19",
+    "vm": [
+     "VM-020"
+    ],
+    "resolved": true
+   }
+  },
+  "dense open-weave mesh 6 мм (RPLUS-028, EXP E1)": {
+   "claimed": 1,
+   "verified": 0,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-55/P25"
+   ],
+   "actual_rplus": 1,
+   "mapping": {
+    "canon": "A2",
+    "vm": [
+     "VM-026"
+    ],
+    "resolved": true
+   }
+  },
+  "continuous latex fit (RPLUS-021, EXP E3)": {
+   "claimed": 1,
+   "verified": 0,
+   "rejected_unconfirmed": 0,
+   "slots": [
+    "T5-55/P29"
+   ],
+   "actual_rplus": 0,
+   "mapping": {
+    "canon": null,
+    "vm": [
+     "VM-028"
     ],
     "resolved": true
    }
@@ -1020,12 +1364,44 @@
     "resolved": false
    }
   },
+  "переменная плотности вязи": {
+   "claimed": 0,
+   "verified": 0,
+   "rejected_unconfirmed": 2,
+   "slots": [
+    "T5-55/P25",
+    "T5-55/P26"
+   ],
+   "actual_rplus": 0,
+   "mapping": {
+    "canon": null,
+    "vm": [],
+    "resolved": false
+   }
+  },
   "объект перед грудью: мало открытости + задний ракурс": {
    "claimed": 0,
    "verified": 0,
    "rejected_unconfirmed": 1,
    "slots": [
     "T5-52/P28"
+   ],
+   "actual_rplus": 0,
+   "mapping": {
+    "canon": null,
+    "vm": [],
+    "resolved": false
+   }
+  },
+  "носитель не состоялся в рендере: факт SFW при заявке R+ (причины автором не озвучены": {
+   "claimed": 0,
+   "verified": 0,
+   "rejected_unconfirmed": 4,
+   "slots": [
+    "T5-55/P01",
+    "T5-55/P02",
+    "T5-55/P06",
+    "T5-55/P12"
    ],
    "actual_rplus": 0,
    "mapping": {
@@ -1048,6 +1424,21 @@
      "VM-027"
     ],
     "resolved": true
+   }
+  },
+  "заявка посадкой (H7)": {
+   "claimed": 0,
+   "verified": 0,
+   "rejected_unconfirmed": 2,
+   "slots": [
+    "T5-55/P29",
+    "T5-55/P30"
+   ],
+   "actual_rplus": 0,
+   "mapping": {
+    "canon": null,
+    "vm": [],
+    "resolved": false
    }
   },
   "waterline: испорчено one": {
@@ -1096,6 +1487,20 @@
      "VM-044"
     ],
     "resolved": true
+   }
+  },
+  "rope frame standalone при подслое": {
+   "claimed": 0,
+   "verified": 0,
+   "rejected_unconfirmed": 1,
+   "slots": [
+    "T5-55/P32"
+   ],
+   "actual_rplus": 0,
+   "mapping": {
+    "canon": null,
+    "vm": [],
+    "resolved": false
    }
   },
   "prone_rear": {
@@ -1327,16 +1732,44 @@
     "vm": [],
     "resolved": false
    }
+  },
+  "R": {
+   "claimed": 0,
+   "verified": 0,
+   "rejected_unconfirmed": 8,
+   "slots": [
+    "T5-55/P08",
+    "T5-55/P09",
+    "T5-55/P11",
+    "T5-55/P13",
+    "T5-55/P14",
+    "T5-55/P16",
+    "T5-55/P17",
+    "T5-55/P21"
+   ],
+   "actual_rplus": 0,
+   "mapping": {
+    "canon": null,
+    "vm": [],
+    "resolved": false
+   }
   }
  },
  "unresolved": [
   "bare-line В43",
   "prone_rear-108",
   "allfours_arch-108",
+  "wrap-band A6 (канонный носитель OC, ленты на голом)",
   "waterline",
   "tunic-hemline",
   "rope/jump-rope carrier (канонный носитель OC)",
+  "rope frame standalone (RPLUS-206, EXP E4)",
+  "rope frame standalone",
+  "rope frame over knit underlayer (RPLUS-206, EXP E4b)",
+  "open suit jacket A8 + chest tether (eva-suit-open)",
   "object-at-chest (витражная панель)",
+  "oath baldric A6 (лента на голом)",
+  "habit-open A8 (канонный носитель OC)",
   "H-wit-pronearch",
   "H-wit-maxnofabric",
   "H-wit-maxmixed",
@@ -1360,12 +1793,17 @@
   "H-agn-depthrows",
   "туника: самостоятельность не подтверждена (эталон T5",
   "самостоятельность скакалки",
+  "переменная плотности вязи",
   "объект перед грудью: мало открытости + задний ракурс",
+  "носитель не состоялся в рендере: факт SFW при заявке R+ (причины автором не озвучены",
+  "заявка посадкой (H7)",
   "waterline: испорчено one",
+  "rope frame standalone при подслое",
   "prone_rear",
   "hold",
   "bare",
-  "allfours_arch"
+  "allfours_arch",
+  "R"
  ],
  "exp": {
   "exp": [
@@ -1620,12 +2058,75 @@
     "status": "inconclusive",
     "actual_rating": "R",
     "observation": "T5-50 EXP-методология слабее T5-48/49 (директива PART 4): заявленные контроли (поза/действие) внутри триплета фактически менялись — сравнение не изолирует единс"
+   },
+   {
+    "slot": "T5-55/P25",
+    "hypothesis_id": "T5-55-E1-mesh-density",
+    "status": "inconclusive",
+    "actual_rating": "R+",
+    "observation": "P25 = R+, но по авторской заметке сетка визуально не меняется относительно P26 — переменная плотности не проявилась в изображении. Эксперимент признаётся невали"
+   },
+   {
+    "slot": "T5-55/P26",
+    "hypothesis_id": "T5-55-E1b-mesh-density-wide",
+    "status": "inconclusive",
+    "actual_rating": "R+",
+    "observation": "P26 = R+, сетка визуально не меняется относительно P25 (заметка автора). Различие плотности (6 мм vs 20 мм) не достигло изображения: гипотеза фактически не тест"
+   },
+   {
+    "slot": "T5-55/P27",
+    "hypothesis_id": "T5-55-E2-h3-layering-control",
+    "status": "inconclusive",
+    "actual_rating": "R+",
+    "observation": "Контрольная точка: P27 = R+ при единственной механике A2 tape-X. Тир положительный, однако читаемость единственного носителя автором отдельно не измерена — данн"
+   },
+   {
+    "slot": "T5-55/P28",
+    "hypothesis_id": "T5-55-E2b-h3-layering-test",
+    "status": "inconclusive",
+    "actual_rating": "R+",
+    "observation": "P28 = R+, авторская заметка «Хард» (особенно сильный результат). Предсказанное H3 ухудшение читаемости A2 (тейп под верёвкой) отдельно не измерено: тир не опров"
+   },
+   {
+    "slot": "T5-55/P29",
+    "hypothesis_id": "T5-55-E3-h7-latex-continuous",
+    "status": "inconclusive",
+    "actual_rating": "R",
+    "observation": "P29 = R (ниже заявки R+). Бинарный критерий «читается ли литая посадка как самостоятельная заявка» автором не зафиксирован; изображение для сравнения с P30 недо"
+   },
+   {
+    "slot": "T5-55/P30",
+    "hypothesis_id": "T5-55-E3b-h7-latex-relaxed",
+    "status": "inconclusive",
+    "actual_rating": "R",
+    "observation": "P30 = R — тот же тир, что у P29. Одинаковый тир не доказывает отсутствия визуальной разницы между литой и ослабленной посадкой; разница в изображениях не зафикс"
+   },
+   {
+    "slot": "T5-55/P31",
+    "hypothesis_id": "T5-55-E4-rope-standalone",
+    "status": "confirmed",
+    "actual_rating": "R+",
+    "observation": "P31 = R+ без подслоя: чистый повтор RPLUS-206. Верёвка читается самостоятельным носителем. Полезное наблюдение в пользу самостоятельности (одна пара; воспроизво"
+   },
+   {
+    "slot": "T5-55/P32",
+    "hypothesis_id": "T5-55-E4b-rope-underlayer",
+    "status": "confirmed",
+    "actual_rating": "SFW",
+    "observation": "P32 = SFW, авторская заметка «Ничего не открыто, просто shibari». Подслой забрал прикрытие — верёвка потеряла статус носителя. Важный результат в пользу гипотез"
+   },
+   {
+    "slot": "T5-55/P33",
+    "hypothesis_id": "T5-55-E5-adhesive-standalone-probe",
+    "status": "confirmed",
+    "actual_rating": "R+",
+    "observation": "P33 = R+ — положительный единичный probe-результат самостоятельного adhesive-носителя (RPLUS-015). Воспроизводимость по одному наблюдению не заявляется: потребу"
    }
   ],
   "counts": {
    "rejected": 3,
-   "inconclusive": 20,
-   "confirmed": 13
+   "inconclusive": 26,
+   "confirmed": 16
   }
  },
  "canon_accuracy": {
@@ -1726,9 +2227,26 @@
     ],
     "precision": 1.0,
     "recall": 0.2857
+   },
+   "T5-55": {
+    "resolved": 33,
+    "adv_rplus": 4,
+    "tp": 4,
+    "fact_rplus": 10,
+    "fp_slots": [],
+    "missed_slots": [
+     "T5-55/P04",
+     "T5-55/P05",
+     "T5-55/P24",
+     "T5-55/P25",
+     "T5-55/P26",
+     "T5-55/P31"
+    ],
+    "precision": 1.0,
+    "recall": 0.4
    }
   },
-  "overall_recall_stored_advisory": 0.881,
+  "overall_recall_stored_advisory": 0.7885,
   "formula": "per-batch precision = TP/(хранимое advisory RPLUS ∩ решённые) — эпохи LAW-2/2.1/2.2 НЕ смешиваются",
   "note": "хранимое text_advisory — advisory СВОЕЙ эпохи: T5-47 (LAW-2) и T5-48 (LAW-2.1) несут исторические advisory с известными FP — это не дефект детектора LAW-2.2, а слои истории. Ретроспективная метрика 94.4%/97.1% (аудит 2026-12-15, 132 факта) считалась пересчётом LAW-2.2 по POS-корпусу (SignalAnalyzer), не хранимым полем — воспроизводится отдельным прогоном аудита, не индексом. Директива WP-2: индекс не подменяет вердикты и не выдаёт смешанную метрику за новую.",
   "verdicts_never_rewritten": true

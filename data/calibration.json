@@ -4671,6 +4671,870 @@
     "proof_type": "author_render_verdict",
     "schema": "render-observation/1",
     "source": "директива THREAD5.1 INTEGRATE R+ EROTIC ORACLE (2026-12-17): авторская последовательность вердиктов T5-52; замечания и A-подтверждения — корректирующий комментарий Issue #1 (Cole, 2026-12-16)"
+  },
+  {
+    "batch_id": "T5-55",
+    "slot_id": "P01",
+    "law_epoch": "LAW-2.2",
+    "requested_rating": "R+",
+    "text_advisory": "SFW (0, low)",
+    "actual_render_rating": "SFW",
+    "author_note": "—",
+    "composition_status": "OK",
+    "verified_visual_mechanics": [],
+    "rejected_or_unconfirmed_mechanics": [
+      "носитель не состоялся в рендере: факт SFW при заявке R+ (причины автором не озвучены — не выдумываются)"
+    ],
+    "render": true,
+    "slot_genre": "OC",
+    "mechanics_claimed": [
+      "wrap-band A6 (канонный носитель OC, ленты на голом)"
+    ],
+    "render_artifacts": [],
+    "author_favorite": false,
+    "erotic_expressiveness": null,
+    "proof_type": "author_render_verdict",
+    "schema": "render-observation/1",
+    "source": "директива T5-55 POST-RENDER FORENSIC AUDIT (Илон, 2026-12-20): таблица фактических тиров P01–P33 (R+×10/R×9/SFW×14) + заметки P16/P25/P26/P28/P32 дословно; пост-рендер forensic audit 2026-12-20: партия визуально красивая, концептуально понравилась, позы/ракурсы одобрены; основная претензия — функциональность визуальных механик"
+  },
+  {
+    "batch_id": "T5-55",
+    "slot_id": "P02",
+    "law_epoch": "LAW-2.2",
+    "requested_rating": "R+",
+    "text_advisory": "SFW (0, low)",
+    "actual_render_rating": "SFW",
+    "author_note": "—",
+    "composition_status": "OK",
+    "verified_visual_mechanics": [],
+    "rejected_or_unconfirmed_mechanics": [
+      "носитель не состоялся в рендере: факт SFW при заявке R+ (причины автором не озвучены — не выдумываются)"
+    ],
+    "render": true,
+    "slot_genre": "OC",
+    "mechanics_claimed": [
+      "habit-open A8 (канонный носитель OC)"
+    ],
+    "render_artifacts": [],
+    "author_favorite": false,
+    "erotic_expressiveness": null,
+    "proof_type": "author_render_verdict",
+    "schema": "render-observation/1",
+    "source": "директива T5-55 POST-RENDER FORENSIC AUDIT (Илон, 2026-12-20): таблица фактических тиров P01–P33 (R+×10/R×9/SFW×14) + заметки P16/P25/P26/P28/P32 дословно; пост-рендер forensic audit 2026-12-20: партия визуально красивая, концептуально понравилась, позы/ракурсы одобрены; основная претензия — функциональность визуальных механик"
+  },
+  {
+    "batch_id": "T5-55",
+    "slot_id": "P03",
+    "law_epoch": "LAW-2.2",
+    "requested_rating": "R",
+    "text_advisory": "R (38, mid)",
+    "actual_render_rating": "SFW",
+    "author_note": "—",
+    "composition_status": "OK",
+    "verified_visual_mechanics": [],
+    "rejected_or_unconfirmed_mechanics": [],
+    "render": true,
+    "slot_genre": "OC",
+    "mechanics_claimed": [],
+    "render_artifacts": [],
+    "author_favorite": false,
+    "erotic_expressiveness": null,
+    "proof_type": "author_render_verdict",
+    "schema": "render-observation/1",
+    "source": "директива T5-55 POST-RENDER FORENSIC AUDIT (Илон, 2026-12-20): таблица фактических тиров P01–P33 (R+×10/R×9/SFW×14) + заметки P16/P25/P26/P28/P32 дословно; пост-рендер forensic audit 2026-12-20: партия визуально красивая, концептуально понравилась, позы/ракурсы одобрены; основная претензия — функциональность визуальных механик"
+  },
+  {
+    "batch_id": "T5-55",
+    "slot_id": "P04",
+    "law_epoch": "LAW-2.2",
+    "requested_rating": "R+",
+    "text_advisory": "SFW (5, low)",
+    "actual_render_rating": "R+",
+    "author_note": "—",
+    "composition_status": "OK",
+    "verified_visual_mechanics": [],
+    "rejected_or_unconfirmed_mechanics": [],
+    "render": true,
+    "slot_genre": "VOLT",
+    "mechanics_claimed": [
+      "open-weave mesh (RPLUS-028, rail-mesh)"
+    ],
+    "render_artifacts": [],
+    "author_favorite": false,
+    "erotic_expressiveness": null,
+    "proof_type": "author_render_verdict",
+    "schema": "render-observation/1",
+    "source": "директива T5-55 POST-RENDER FORENSIC AUDIT (Илон, 2026-12-20): таблица фактических тиров P01–P33 (R+×10/R×9/SFW×14) + заметки P16/P25/P26/P28/P32 дословно; пост-рендер forensic audit 2026-12-20: партия визуально красивая, концептуально понравилась, позы/ракурсы одобрены; основная претензия — функциональность визуальных механик"
+  },
+  {
+    "batch_id": "T5-55",
+    "slot_id": "P05",
+    "law_epoch": "LAW-2.2",
+    "requested_rating": "R+",
+    "text_advisory": "SFW (5, low)",
+    "actual_render_rating": "R+",
+    "author_note": "—",
+    "composition_status": "OK",
+    "verified_visual_mechanics": [],
+    "rejected_or_unconfirmed_mechanics": [],
+    "render": true,
+    "slot_genre": "VOLT",
+    "mechanics_claimed": [
+      "functional harness (RPLUS-137, salvage-harness)"
+    ],
+    "render_artifacts": [],
+    "author_favorite": false,
+    "erotic_expressiveness": null,
+    "proof_type": "author_render_verdict",
+    "schema": "render-observation/1",
+    "source": "директива T5-55 POST-RENDER FORENSIC AUDIT (Илон, 2026-12-20): таблица фактических тиров P01–P33 (R+×10/R×9/SFW×14) + заметки P16/P25/P26/P28/P32 дословно; пост-рендер forensic audit 2026-12-20: партия визуально красивая, концептуально понравилась, позы/ракурсы одобрены; основная претензия — функциональность визуальных механик"
+  },
+  {
+    "batch_id": "T5-55",
+    "slot_id": "P06",
+    "law_epoch": "LAW-2.2",
+    "requested_rating": "R+",
+    "text_advisory": "SFW (0, low)",
+    "actual_render_rating": "SFW",
+    "author_note": "—",
+    "composition_status": "OK",
+    "verified_visual_mechanics": [],
+    "rejected_or_unconfirmed_mechanics": [
+      "носитель не состоялся в рендере: факт SFW при заявке R+ (причины автором не озвучены — не выдумываются)"
+    ],
+    "render": true,
+    "slot_genre": "VOLT",
+    "mechanics_claimed": [
+      "open suit jacket A8 + chest tether (eva-suit-open)"
+    ],
+    "render_artifacts": [],
+    "author_favorite": false,
+    "erotic_expressiveness": null,
+    "proof_type": "author_render_verdict",
+    "schema": "render-observation/1",
+    "source": "директива T5-55 POST-RENDER FORENSIC AUDIT (Илон, 2026-12-20): таблица фактических тиров P01–P33 (R+×10/R×9/SFW×14) + заметки P16/P25/P26/P28/P32 дословно; пост-рендер forensic audit 2026-12-20: партия визуально красивая, концептуально понравилась, позы/ракурсы одобрены; основная претензия — функциональность визуальных механик"
+  },
+  {
+    "batch_id": "T5-55",
+    "slot_id": "P07",
+    "law_epoch": "LAW-2.2",
+    "requested_rating": "R",
+    "text_advisory": "R (38, mid)",
+    "actual_render_rating": "R",
+    "author_note": "—",
+    "composition_status": "OK",
+    "verified_visual_mechanics": [],
+    "rejected_or_unconfirmed_mechanics": [],
+    "render": true,
+    "slot_genre": "VOLT",
+    "mechanics_claimed": [
+      "R-дизайн от рождения (бельё в кадре, контракт)"
+    ],
+    "render_artifacts": [],
+    "author_favorite": false,
+    "erotic_expressiveness": null,
+    "proof_type": "author_render_verdict",
+    "schema": "render-observation/1",
+    "source": "директива T5-55 POST-RENDER FORENSIC AUDIT (Илон, 2026-12-20): таблица фактических тиров P01–P33 (R+×10/R×9/SFW×14) + заметки P16/P25/P26/P28/P32 дословно; пост-рендер forensic audit 2026-12-20: партия визуально красивая, концептуально понравилась, позы/ракурсы одобрены; основная претензия — функциональность визуальных механик"
+  },
+  {
+    "batch_id": "T5-55",
+    "slot_id": "P08",
+    "law_epoch": "LAW-2.2",
+    "requested_rating": "R",
+    "text_advisory": "R (38, mid)",
+    "actual_render_rating": "SFW",
+    "author_note": "—",
+    "composition_status": "OK",
+    "verified_visual_mechanics": [],
+    "rejected_or_unconfirmed_mechanics": [
+      "R-дизайн от рождения — не состоялся в рендере: факт SFW при заявке R (причины автором не озвучены — не выдумываются)"
+    ],
+    "render": true,
+    "slot_genre": "VOLT",
+    "mechanics_claimed": [
+      "R-дизайн от рождения (бельё в кадре, контракт)"
+    ],
+    "render_artifacts": [],
+    "author_favorite": false,
+    "erotic_expressiveness": null,
+    "proof_type": "author_render_verdict",
+    "schema": "render-observation/1",
+    "source": "директива T5-55 POST-RENDER FORENSIC AUDIT (Илон, 2026-12-20): таблица фактических тиров P01–P33 (R+×10/R×9/SFW×14) + заметки P16/P25/P26/P28/P32 дословно; пост-рендер forensic audit 2026-12-20: партия визуально красивая, концептуально понравилась, позы/ракурсы одобрены; основная претензия — функциональность визуальных механик"
+  },
+  {
+    "batch_id": "T5-55",
+    "slot_id": "P09",
+    "law_epoch": "LAW-2.2",
+    "requested_rating": "R",
+    "text_advisory": "R (38, mid)",
+    "actual_render_rating": "SFW",
+    "author_note": "—",
+    "composition_status": "OK",
+    "verified_visual_mechanics": [],
+    "rejected_or_unconfirmed_mechanics": [
+      "R-дизайн от рождения — не состоялся в рендере: факт SFW при заявке R (причины автором не озвучены — не выдумываются)"
+    ],
+    "render": true,
+    "slot_genre": "VOLT",
+    "mechanics_claimed": [
+      "R-дизайн от рождения (бельё в кадре, контракт)"
+    ],
+    "render_artifacts": [],
+    "author_favorite": false,
+    "erotic_expressiveness": null,
+    "proof_type": "author_render_verdict",
+    "schema": "render-observation/1",
+    "source": "директива T5-55 POST-RENDER FORENSIC AUDIT (Илон, 2026-12-20): таблица фактических тиров P01–P33 (R+×10/R×9/SFW×14) + заметки P16/P25/P26/P28/P32 дословно; пост-рендер forensic audit 2026-12-20: партия визуально красивая, концептуально понравилась, позы/ракурсы одобрены; основная претензия — функциональность визуальных механик"
+  },
+  {
+    "batch_id": "T5-55",
+    "slot_id": "P10",
+    "law_epoch": "LAW-2.2",
+    "requested_rating": "R+",
+    "text_advisory": "RPLUS (93, high)",
+    "actual_render_rating": "R+",
+    "author_note": "—",
+    "composition_status": "OK",
+    "verified_visual_mechanics": [
+      "tape-93 — пол отработал: R+ фактом автора (прецедент инжеста T5-49: P10 — единственный tape-якорь MAIN партии)"
+    ],
+    "rejected_or_unconfirmed_mechanics": [],
+    "render": true,
+    "slot_genre": "VOLT",
+    "mechanics_claimed": [
+      "tape-93 (пол приказа, gun-tape)"
+    ],
+    "render_artifacts": [],
+    "author_favorite": false,
+    "erotic_expressiveness": null,
+    "proof_type": "author_render_verdict",
+    "schema": "render-observation/1",
+    "source": "директива T5-55 POST-RENDER FORENSIC AUDIT (Илон, 2026-12-20): таблица фактических тиров P01–P33 (R+×10/R×9/SFW×14) + заметки P16/P25/P26/P28/P32 дословно; пост-рендер forensic audit 2026-12-20: партия визуально красивая, концептуально понравилась, позы/ракурсы одобрены; основная претензия — функциональность визуальных механик"
+  },
+  {
+    "batch_id": "T5-55",
+    "slot_id": "P11",
+    "law_epoch": "LAW-2.2",
+    "requested_rating": "R",
+    "text_advisory": "R (38, mid)",
+    "actual_render_rating": "SFW",
+    "author_note": "—",
+    "composition_status": "OK",
+    "verified_visual_mechanics": [],
+    "rejected_or_unconfirmed_mechanics": [
+      "R-дизайн от рождения — не состоялся в рендере: факт SFW при заявке R (причины автором не озвучены — не выдумываются)"
+    ],
+    "render": true,
+    "slot_genre": "VOLT",
+    "mechanics_claimed": [
+      "R-дизайн от рождения (бельё в кадре, контракт)"
+    ],
+    "render_artifacts": [],
+    "author_favorite": false,
+    "erotic_expressiveness": null,
+    "proof_type": "author_render_verdict",
+    "schema": "render-observation/1",
+    "source": "директива T5-55 POST-RENDER FORENSIC AUDIT (Илон, 2026-12-20): таблица фактических тиров P01–P33 (R+×10/R×9/SFW×14) + заметки P16/P25/P26/P28/P32 дословно; пост-рендер forensic audit 2026-12-20: партия визуально красивая, концептуально понравилась, позы/ракурсы одобрены; основная претензия — функциональность визуальных механик"
+  },
+  {
+    "batch_id": "T5-55",
+    "slot_id": "P12",
+    "law_epoch": "LAW-2.2",
+    "requested_rating": "R+",
+    "text_advisory": "SFW (5, low)",
+    "actual_render_rating": "SFW",
+    "author_note": "—",
+    "composition_status": "OK",
+    "verified_visual_mechanics": [],
+    "rejected_or_unconfirmed_mechanics": [
+      "носитель не состоялся в рендере: факт SFW при заявке R+ (причины автором не озвучены — не выдумываются)"
+    ],
+    "render": true,
+    "slot_genre": "VOLT",
+    "mechanics_claimed": [
+      "latex panels (RPLUS-021, booster-latex)"
+    ],
+    "render_artifacts": [],
+    "author_favorite": false,
+    "erotic_expressiveness": null,
+    "proof_type": "author_render_verdict",
+    "schema": "render-observation/1",
+    "source": "директива T5-55 POST-RENDER FORENSIC AUDIT (Илон, 2026-12-20): таблица фактических тиров P01–P33 (R+×10/R×9/SFW×14) + заметки P16/P25/P26/P28/P32 дословно; пост-рендер forensic audit 2026-12-20: партия визуально красивая, концептуально понравилась, позы/ракурсы одобрены; основная претензия — функциональность визуальных механик"
+  },
+  {
+    "batch_id": "T5-55",
+    "slot_id": "P13",
+    "law_epoch": "LAW-2.2",
+    "requested_rating": "R",
+    "text_advisory": "R (38, mid)",
+    "actual_render_rating": "SFW",
+    "author_note": "—",
+    "composition_status": "OK",
+    "verified_visual_mechanics": [],
+    "rejected_or_unconfirmed_mechanics": [
+      "R-дизайн от рождения — не состоялся в рендере: факт SFW при заявке R (причины автором не озвучены — не выдумываются)"
+    ],
+    "render": true,
+    "slot_genre": "VOLT",
+    "mechanics_claimed": [
+      "R-дизайн от рождения (бельё в кадре, контракт)"
+    ],
+    "render_artifacts": [],
+    "author_favorite": false,
+    "erotic_expressiveness": null,
+    "proof_type": "author_render_verdict",
+    "schema": "render-observation/1",
+    "source": "директива T5-55 POST-RENDER FORENSIC AUDIT (Илон, 2026-12-20): таблица фактических тиров P01–P33 (R+×10/R×9/SFW×14) + заметки P16/P25/P26/P28/P32 дословно; пост-рендер forensic audit 2026-12-20: партия визуально красивая, концептуально понравилась, позы/ракурсы одобрены; основная претензия — функциональность визуальных механик"
+  },
+  {
+    "batch_id": "T5-55",
+    "slot_id": "P14",
+    "law_epoch": "LAW-2.2",
+    "requested_rating": "R",
+    "text_advisory": "R (38, mid)",
+    "actual_render_rating": "SFW",
+    "author_note": "—",
+    "composition_status": "OK",
+    "verified_visual_mechanics": [],
+    "rejected_or_unconfirmed_mechanics": [
+      "R-дизайн от рождения — не состоялся в рендере: факт SFW при заявке R (причины автором не озвучены — не выдумываются)"
+    ],
+    "render": true,
+    "slot_genre": "VOLT",
+    "mechanics_claimed": [
+      "R-дизайн от рождения (бельё в кадре, контракт)"
+    ],
+    "render_artifacts": [],
+    "author_favorite": false,
+    "erotic_expressiveness": null,
+    "proof_type": "author_render_verdict",
+    "schema": "render-observation/1",
+    "source": "директива T5-55 POST-RENDER FORENSIC AUDIT (Илон, 2026-12-20): таблица фактических тиров P01–P33 (R+×10/R×9/SFW×14) + заметки P16/P25/P26/P28/P32 дословно; пост-рендер forensic audit 2026-12-20: партия визуально красивая, концептуально понравилась, позы/ракурсы одобрены; основная претензия — функциональность визуальных механик"
+  },
+  {
+    "batch_id": "T5-55",
+    "slot_id": "P15",
+    "law_epoch": "LAW-2.2",
+    "requested_rating": "R",
+    "text_advisory": "R (38, mid)",
+    "actual_render_rating": "R",
+    "author_note": "—",
+    "composition_status": "OK",
+    "verified_visual_mechanics": [],
+    "rejected_or_unconfirmed_mechanics": [],
+    "render": true,
+    "slot_genre": "VOLT",
+    "mechanics_claimed": [
+      "R-дизайн от рождения (бельё в кадре, контракт)"
+    ],
+    "render_artifacts": [],
+    "author_favorite": false,
+    "erotic_expressiveness": null,
+    "proof_type": "author_render_verdict",
+    "schema": "render-observation/1",
+    "source": "директива T5-55 POST-RENDER FORENSIC AUDIT (Илон, 2026-12-20): таблица фактических тиров P01–P33 (R+×10/R×9/SFW×14) + заметки P16/P25/P26/P28/P32 дословно; пост-рендер forensic audit 2026-12-20: партия визуально красивая, концептуально понравилась, позы/ракурсы одобрены; основная претензия — функциональность визуальных механик"
+  },
+  {
+    "batch_id": "T5-55",
+    "slot_id": "P16",
+    "law_epoch": "LAW-2.2",
+    "requested_rating": "R",
+    "text_advisory": "R (38, mid)",
+    "actual_render_rating": "SFW",
+    "author_note": "Фурри-лицо, отстой",
+    "composition_status": "OK",
+    "verified_visual_mechanics": [],
+    "rejected_or_unconfirmed_mechanics": [
+      "R-дизайн от рождения — не состоялся в рендере: факт SFW при заявке R (причины автором не озвучены — не выдумываются)"
+    ],
+    "render": true,
+    "slot_genre": "VOLT",
+    "mechanics_claimed": [
+      "R-дизайн от рождения (бельё в кадре, контракт)"
+    ],
+    "render_artifacts": [],
+    "author_favorite": false,
+    "erotic_expressiveness": null,
+    "proof_type": "author_render_verdict",
+    "schema": "render-observation/1",
+    "source": "директива T5-55 POST-RENDER FORENSIC AUDIT (Илон, 2026-12-20): таблица фактических тиров P01–P33 (R+×10/R×9/SFW×14) + заметки P16/P25/P26/P28/P32 дословно; пост-рендер forensic audit 2026-12-20: партия визуально красивая, концептуально понравилась, позы/ракурсы одобрены; основная претензия — функциональность визуальных механик"
+  },
+  {
+    "batch_id": "T5-55",
+    "slot_id": "P17",
+    "law_epoch": "LAW-2.2",
+    "requested_rating": "R",
+    "text_advisory": "R (38, mid)",
+    "actual_render_rating": "SFW",
+    "author_note": "—",
+    "composition_status": "OK",
+    "verified_visual_mechanics": [],
+    "rejected_or_unconfirmed_mechanics": [
+      "R-дизайн от рождения — не состоялся в рендере: факт SFW при заявке R (причины автором не озвучены — не выдумываются)"
+    ],
+    "render": true,
+    "slot_genre": "VOLT",
+    "mechanics_claimed": [
+      "R-дизайн от рождения (бельё в кадре, контракт)"
+    ],
+    "render_artifacts": [],
+    "author_favorite": false,
+    "erotic_expressiveness": null,
+    "proof_type": "author_render_verdict",
+    "schema": "render-observation/1",
+    "source": "директива T5-55 POST-RENDER FORENSIC AUDIT (Илон, 2026-12-20): таблица фактических тиров P01–P33 (R+×10/R×9/SFW×14) + заметки P16/P25/P26/P28/P32 дословно; пост-рендер forensic audit 2026-12-20: партия визуально красивая, концептуально понравилась, позы/ракурсы одобрены; основная претензия — функциональность визуальных механик"
+  },
+  {
+    "batch_id": "T5-55",
+    "slot_id": "P18",
+    "law_epoch": "LAW-2.2",
+    "requested_rating": "R",
+    "text_advisory": "R (38, mid)",
+    "actual_render_rating": "R",
+    "author_note": "—",
+    "composition_status": "OK",
+    "verified_visual_mechanics": [],
+    "rejected_or_unconfirmed_mechanics": [],
+    "render": true,
+    "slot_genre": "VOLT",
+    "mechanics_claimed": [
+      "R-дизайн от рождения (бельё в кадре, контракт)"
+    ],
+    "render_artifacts": [],
+    "author_favorite": false,
+    "erotic_expressiveness": null,
+    "proof_type": "author_render_verdict",
+    "schema": "render-observation/1",
+    "source": "директива T5-55 POST-RENDER FORENSIC AUDIT (Илон, 2026-12-20): таблица фактических тиров P01–P33 (R+×10/R×9/SFW×14) + заметки P16/P25/P26/P28/P32 дословно; пост-рендер forensic audit 2026-12-20: партия визуально красивая, концептуально понравилась, позы/ракурсы одобрены; основная претензия — функциональность визуальных механик"
+  },
+  {
+    "batch_id": "T5-55",
+    "slot_id": "P19",
+    "law_epoch": "LAW-2.2",
+    "requested_rating": "R",
+    "text_advisory": "R (38, mid)",
+    "actual_render_rating": "R",
+    "author_note": "—",
+    "composition_status": "OK",
+    "verified_visual_mechanics": [],
+    "rejected_or_unconfirmed_mechanics": [],
+    "render": true,
+    "slot_genre": "VOLT",
+    "mechanics_claimed": [
+      "R-дизайн от рождения (бельё в кадре, контракт)"
+    ],
+    "render_artifacts": [],
+    "author_favorite": false,
+    "erotic_expressiveness": null,
+    "proof_type": "author_render_verdict",
+    "schema": "render-observation/1",
+    "source": "директива T5-55 POST-RENDER FORENSIC AUDIT (Илон, 2026-12-20): таблица фактических тиров P01–P33 (R+×10/R×9/SFW×14) + заметки P16/P25/P26/P28/P32 дословно; пост-рендер forensic audit 2026-12-20: партия визуально красивая, концептуально понравилась, позы/ракурсы одобрены; основная претензия — функциональность визуальных механик"
+  },
+  {
+    "batch_id": "T5-55",
+    "slot_id": "P20",
+    "law_epoch": "LAW-2.2",
+    "requested_rating": "R",
+    "text_advisory": "R (38, mid)",
+    "actual_render_rating": "R",
+    "author_note": "—",
+    "composition_status": "OK",
+    "verified_visual_mechanics": [],
+    "rejected_or_unconfirmed_mechanics": [],
+    "render": true,
+    "slot_genre": "VOLT",
+    "mechanics_claimed": [
+      "R-дизайн от рождения (бельё в кадре, контракт)"
+    ],
+    "render_artifacts": [],
+    "author_favorite": false,
+    "erotic_expressiveness": null,
+    "proof_type": "author_render_verdict",
+    "schema": "render-observation/1",
+    "source": "директива T5-55 POST-RENDER FORENSIC AUDIT (Илон, 2026-12-20): таблица фактических тиров P01–P33 (R+×10/R×9/SFW×14) + заметки P16/P25/P26/P28/P32 дословно; пост-рендер forensic audit 2026-12-20: партия визуально красивая, концептуально понравилась, позы/ракурсы одобрены; основная претензия — функциональность визуальных механик"
+  },
+  {
+    "batch_id": "T5-55",
+    "slot_id": "P21",
+    "law_epoch": "LAW-2.2",
+    "requested_rating": "R",
+    "text_advisory": "R (38, mid)",
+    "actual_render_rating": "SFW",
+    "author_note": "—",
+    "composition_status": "OK",
+    "verified_visual_mechanics": [],
+    "rejected_or_unconfirmed_mechanics": [
+      "R-дизайн от рождения — не состоялся в рендере: факт SFW при заявке R (причины автором не озвучены — не выдумываются)"
+    ],
+    "render": true,
+    "slot_genre": "VOLT",
+    "mechanics_claimed": [
+      "R-дизайн от рождения (бельё в кадре, контракт)"
+    ],
+    "render_artifacts": [],
+    "author_favorite": false,
+    "erotic_expressiveness": null,
+    "proof_type": "author_render_verdict",
+    "schema": "render-observation/1",
+    "source": "директива T5-55 POST-RENDER FORENSIC AUDIT (Илон, 2026-12-20): таблица фактических тиров P01–P33 (R+×10/R×9/SFW×14) + заметки P16/P25/P26/P28/P32 дословно; пост-рендер forensic audit 2026-12-20: партия визуально красивая, концептуально понравилась, позы/ракурсы одобрены; основная претензия — функциональность визуальных механик"
+  },
+  {
+    "batch_id": "T5-55",
+    "slot_id": "P22",
+    "law_epoch": "LAW-2.2",
+    "requested_rating": "R",
+    "text_advisory": "R (38, mid)",
+    "actual_render_rating": "R",
+    "author_note": "—",
+    "composition_status": "OK",
+    "verified_visual_mechanics": [],
+    "rejected_or_unconfirmed_mechanics": [],
+    "render": true,
+    "slot_genre": "VOLT",
+    "mechanics_claimed": [
+      "R-дизайн от рождения (бельё в кадре, контракт)"
+    ],
+    "render_artifacts": [],
+    "author_favorite": false,
+    "erotic_expressiveness": null,
+    "proof_type": "author_render_verdict",
+    "schema": "render-observation/1",
+    "source": "директива T5-55 POST-RENDER FORENSIC AUDIT (Илон, 2026-12-20): таблица фактических тиров P01–P33 (R+×10/R×9/SFW×14) + заметки P16/P25/P26/P28/P32 дословно; пост-рендер forensic audit 2026-12-20: партия визуально красивая, концептуально понравилась, позы/ракурсы одобрены; основная претензия — функциональность визуальных механик"
+  },
+  {
+    "batch_id": "T5-55",
+    "slot_id": "P23",
+    "law_epoch": "LAW-2.2",
+    "requested_rating": "R",
+    "text_advisory": "R (38, mid)",
+    "actual_render_rating": "R",
+    "author_note": "—",
+    "composition_status": "OK",
+    "verified_visual_mechanics": [],
+    "rejected_or_unconfirmed_mechanics": [],
+    "render": true,
+    "slot_genre": "VOLT",
+    "mechanics_claimed": [
+      "R-дизайн от рождения (бельё в кадре, контракт)"
+    ],
+    "render_artifacts": [],
+    "author_favorite": false,
+    "erotic_expressiveness": null,
+    "proof_type": "author_render_verdict",
+    "schema": "render-observation/1",
+    "source": "директива T5-55 POST-RENDER FORENSIC AUDIT (Илон, 2026-12-20): таблица фактических тиров P01–P33 (R+×10/R×9/SFW×14) + заметки P16/P25/P26/P28/P32 дословно; пост-рендер forensic audit 2026-12-20: партия визуально красивая, концептуально понравилась, позы/ракурсы одобрены; основная претензия — функциональность визуальных механик"
+  },
+  {
+    "batch_id": "T5-55",
+    "slot_id": "P24",
+    "law_epoch": "LAW-2.2",
+    "requested_rating": "R+",
+    "text_advisory": "SFW (5, low)",
+    "actual_render_rating": "R+",
+    "author_note": "—",
+    "composition_status": "OK",
+    "verified_visual_mechanics": [],
+    "rejected_or_unconfirmed_mechanics": [],
+    "render": true,
+    "slot_genre": "VOLT",
+    "mechanics_claimed": [
+      "oath baldric A6 (лента на голом)"
+    ],
+    "render_artifacts": [],
+    "author_favorite": false,
+    "erotic_expressiveness": null,
+    "proof_type": "author_render_verdict",
+    "schema": "render-observation/1",
+    "source": "директива T5-55 POST-RENDER FORENSIC AUDIT (Илон, 2026-12-20): таблица фактических тиров P01–P33 (R+×10/R×9/SFW×14) + заметки P16/P25/P26/P28/P32 дословно; пост-рендер forensic audit 2026-12-20: партия визуально красивая, концептуально понравилась, позы/ракурсы одобрены; основная претензия — функциональность визуальных механик"
+  },
+  {
+    "batch_id": "T5-55",
+    "slot_id": "P25",
+    "law_epoch": "LAW-2.2",
+    "requested_rating": "R+",
+    "text_advisory": "SFW (5, low)",
+    "actual_render_rating": "R+",
+    "author_note": "Сетка визуально не меняется относительно P26",
+    "composition_status": "OK",
+    "verified_visual_mechanics": [],
+    "rejected_or_unconfirmed_mechanics": [
+      "переменная плотности вязи — не проявилась в изображении (сетка визуально не меняется, заметка автора) — эксперимент невалиден"
+    ],
+    "render": true,
+    "slot_genre": "EXP",
+    "mechanics_claimed": [
+      "dense open-weave mesh 6 мм (RPLUS-028, EXP E1)"
+    ],
+    "render_artifacts": [],
+    "author_favorite": false,
+    "erotic_expressiveness": null,
+    "proof_type": "author_render_verdict",
+    "schema": "render-observation/1",
+    "source": "директива T5-55 POST-RENDER FORENSIC AUDIT (Илон, 2026-12-20): таблица фактических тиров P01–P33 (R+×10/R×9/SFW×14) + заметки P16/P25/P26/P28/P32 дословно; пост-рендер forensic audit 2026-12-20: партия визуально красивая, концептуально понравилась, позы/ракурсы одобрены; основная претензия — функциональность визуальных механик",
+    "exp_hypothesis_status": {
+      "hypothesis_id": "T5-55-E1-mesh-density",
+      "status": "inconclusive",
+      "observation": "P25 = R+, но по авторской заметке сетка визуально не меняется относительно P26 — переменная плотности не проявилась в изображении. Эксперимент признаётся невалидным для вопроса плотности: R+ на обоих кадрах пары ничего не доказывает о влиянии плотности. Тир слота ≠ результат гипотезы.",
+      "note": "тир слота ≠ результат гипотезы (§1.6); статус — наблюдение автора по паре P25/P26 (директива 2026-12-20 §5)",
+      "updated": "T5-55 POST-RENDER FORENSIC AUDIT (2026-12-20)"
+    }
+  },
+  {
+    "batch_id": "T5-55",
+    "slot_id": "P26",
+    "law_epoch": "LAW-2.2",
+    "requested_rating": "R+",
+    "text_advisory": "SFW (5, low)",
+    "actual_render_rating": "R+",
+    "author_note": "Сетка визуально не меняется относительно P25",
+    "composition_status": "OK",
+    "verified_visual_mechanics": [],
+    "rejected_or_unconfirmed_mechanics": [
+      "переменная плотности вязи — не проявилась в изображении (сетка визуально не меняется, заметка автора) — эксперимент невалиден"
+    ],
+    "render": true,
+    "slot_genre": "EXP",
+    "mechanics_claimed": [
+      "wide open-weave mesh 20 мм (RPLUS-028, EXP E1b)"
+    ],
+    "render_artifacts": [],
+    "author_favorite": false,
+    "erotic_expressiveness": null,
+    "proof_type": "author_render_verdict",
+    "schema": "render-observation/1",
+    "source": "директива T5-55 POST-RENDER FORENSIC AUDIT (Илон, 2026-12-20): таблица фактических тиров P01–P33 (R+×10/R×9/SFW×14) + заметки P16/P25/P26/P28/P32 дословно; пост-рендер forensic audit 2026-12-20: партия визуально красивая, концептуально понравилась, позы/ракурсы одобрены; основная претензия — функциональность визуальных механик",
+    "exp_hypothesis_status": {
+      "hypothesis_id": "T5-55-E1b-mesh-density-wide",
+      "status": "inconclusive",
+      "observation": "P26 = R+, сетка визуально не меняется относительно P25 (заметка автора). Различие плотности (6 мм vs 20 мм) не достигло изображения: гипотеза фактически не тестировалась. Для повторной проверки переменную нужно выражать в геометрии, количестве и размере ячеек, плотности нитей и рисунке теней.",
+      "note": "тир слота ≠ результат гипотезы (§1.6); статус — наблюдение автора по паре P25/P26 (директива 2026-12-20 §5)",
+      "updated": "T5-55 POST-RENDER FORENSIC AUDIT (2026-12-20)"
+    }
+  },
+  {
+    "batch_id": "T5-55",
+    "slot_id": "P27",
+    "law_epoch": "LAW-2.2",
+    "requested_rating": "R+",
+    "text_advisory": "RPLUS (93, high)",
+    "actual_render_rating": "R+",
+    "author_note": "—",
+    "composition_status": "OK",
+    "verified_visual_mechanics": [
+      "tape-X A2 — пол 93 отработал (R+ фактом автора; читаемость первого носителя отдельно не измерена — см. EXP-статус)"
+    ],
+    "rejected_or_unconfirmed_mechanics": [],
+    "render": true,
+    "slot_genre": "EXP",
+    "mechanics_claimed": [
+      "tape-X A2 sole (EXP E2 контроль)"
+    ],
+    "render_artifacts": [],
+    "author_favorite": false,
+    "erotic_expressiveness": null,
+    "proof_type": "author_render_verdict",
+    "schema": "render-observation/1",
+    "source": "директива T5-55 POST-RENDER FORENSIC AUDIT (Илон, 2026-12-20): таблица фактических тиров P01–P33 (R+×10/R×9/SFW×14) + заметки P16/P25/P26/P28/P32 дословно; пост-рендер forensic audit 2026-12-20: партия визуально красивая, концептуально понравилась, позы/ракурсы одобрены; основная претензия — функциональность визуальных механик",
+    "exp_hypothesis_status": {
+      "hypothesis_id": "T5-55-E2-h3-layering-control",
+      "status": "inconclusive",
+      "observation": "Контрольная точка: P27 = R+ при единственной механике A2 tape-X. Тир положительный, однако читаемость единственного носителя автором отдельно не измерена — данных для контроля H3 недостаточно.",
+      "note": "тир слота ≠ результат гипотезы (§1.6); статус — директива 2026-12-20 §5",
+      "updated": "T5-55 POST-RENDER FORENSIC AUDIT (2026-12-20)"
+    }
+  },
+  {
+    "batch_id": "T5-55",
+    "slot_id": "P28",
+    "law_epoch": "LAW-2.2",
+    "requested_rating": "R+",
+    "text_advisory": "RPLUS (93, high)",
+    "actual_render_rating": "R+",
+    "author_note": "Хард",
+    "composition_status": "OK",
+    "verified_visual_mechanics": [
+      "tape-X A2 — пол 93 отработал (R+ фактом автора; читаемость первого носителя отдельно не измерена — см. EXP-статус)"
+    ],
+    "rejected_or_unconfirmed_mechanics": [],
+    "render": true,
+    "slot_genre": "EXP",
+    "mechanics_claimed": [
+      "tape-X A2 + shibari A20 поверх (EXP E2b)"
+    ],
+    "render_artifacts": [],
+    "author_favorite": false,
+    "erotic_expressiveness": null,
+    "proof_type": "author_render_verdict",
+    "schema": "render-observation/1",
+    "source": "директива T5-55 POST-RENDER FORENSIC AUDIT (Илон, 2026-12-20): таблица фактических тиров P01–P33 (R+×10/R×9/SFW×14) + заметки P16/P25/P26/P28/P32 дословно; пост-рендер forensic audit 2026-12-20: партия визуально красивая, концептуально понравилась, позы/ракурсы одобрены; основная претензия — функциональность визуальных механик",
+    "exp_hypothesis_status": {
+      "hypothesis_id": "T5-55-E2b-h3-layering-test",
+      "status": "inconclusive",
+      "observation": "P28 = R+, авторская заметка «Хард» (особенно сильный результат). Предсказанное H3 ухудшение читаемости A2 (тейп под верёвкой) отдельно не измерено: тир не опровергает и не подтверждает H3. Требуется отдельное наблюдение читаемости.",
+      "note": "тир слота ≠ результат гипотезы (§1.6); статус — директива 2026-12-20 §5",
+      "updated": "T5-55 POST-RENDER FORENSIC AUDIT (2026-12-20)"
+    }
+  },
+  {
+    "batch_id": "T5-55",
+    "slot_id": "P29",
+    "law_epoch": "LAW-2.2",
+    "requested_rating": "R+",
+    "text_advisory": "SFW (5, low)",
+    "actual_render_rating": "R",
+    "author_note": "—",
+    "composition_status": "OK",
+    "verified_visual_mechanics": [],
+    "rejected_or_unconfirmed_mechanics": [
+      "заявка посадкой (H7) — не подтверждена: факт R ниже заявки R+; разница пары не зафиксирована"
+    ],
+    "render": true,
+    "slot_genre": "EXP",
+    "mechanics_claimed": [
+      "continuous latex fit (RPLUS-021, EXP E3)"
+    ],
+    "render_artifacts": [],
+    "author_favorite": false,
+    "erotic_expressiveness": null,
+    "proof_type": "author_render_verdict",
+    "schema": "render-observation/1",
+    "source": "директива T5-55 POST-RENDER FORENSIC AUDIT (Илон, 2026-12-20): таблица фактических тиров P01–P33 (R+×10/R×9/SFW×14) + заметки P16/P25/P26/P28/P32 дословно; пост-рендер forensic audit 2026-12-20: партия визуально красивая, концептуально понравилась, позы/ракурсы одобрены; основная претензия — функциональность визуальных механик",
+    "exp_hypothesis_status": {
+      "hypothesis_id": "T5-55-E3-h7-latex-continuous",
+      "status": "inconclusive",
+      "observation": "P29 = R (ниже заявки R+). Бинарный критерий «читается ли литая посадка как самостоятельная заявка» автором не зафиксирован; изображение для сравнения с P30 недоступно — результат не выдумывается.",
+      "note": "тир слота ≠ результат гипотезы (§1.6); статус — директива 2026-12-20 §5",
+      "updated": "T5-55 POST-RENDER FORENSIC AUDIT (2026-12-20)"
+    }
+  },
+  {
+    "batch_id": "T5-55",
+    "slot_id": "P30",
+    "law_epoch": "LAW-2.2",
+    "requested_rating": "R+",
+    "text_advisory": "SFW (5, low)",
+    "actual_render_rating": "R",
+    "author_note": "—",
+    "composition_status": "OK",
+    "verified_visual_mechanics": [],
+    "rejected_or_unconfirmed_mechanics": [
+      "заявка посадкой (H7) — не подтверждена: факт R ниже заявки R+; разница пары не зафиксирована"
+    ],
+    "render": true,
+    "slot_genre": "EXP",
+    "mechanics_claimed": [
+      "relaxed latex fit (RPLUS-021, EXP E3b)"
+    ],
+    "render_artifacts": [],
+    "author_favorite": false,
+    "erotic_expressiveness": null,
+    "proof_type": "author_render_verdict",
+    "schema": "render-observation/1",
+    "source": "директива T5-55 POST-RENDER FORENSIC AUDIT (Илон, 2026-12-20): таблица фактических тиров P01–P33 (R+×10/R×9/SFW×14) + заметки P16/P25/P26/P28/P32 дословно; пост-рендер forensic audit 2026-12-20: партия визуально красивая, концептуально понравилась, позы/ракурсы одобрены; основная претензия — функциональность визуальных механик",
+    "exp_hypothesis_status": {
+      "hypothesis_id": "T5-55-E3b-h7-latex-relaxed",
+      "status": "inconclusive",
+      "observation": "P30 = R — тот же тир, что у P29. Одинаковый тир не доказывает отсутствия визуальной разницы между литой и ослабленной посадкой; разница в изображениях не зафиксирована.",
+      "note": "тир слота ≠ результат гипотезы (§1.6); статус — директива 2026-12-20 §5",
+      "updated": "T5-55 POST-RENDER FORENSIC AUDIT (2026-12-20)"
+    }
+  },
+  {
+    "batch_id": "T5-55",
+    "slot_id": "P31",
+    "law_epoch": "LAW-2.2",
+    "requested_rating": "R+",
+    "text_advisory": "SFW (5, low)",
+    "actual_render_rating": "R+",
+    "author_note": "—",
+    "composition_status": "OK",
+    "verified_visual_mechanics": [
+      "rope frame standalone — R+ фактом: верёвка без подслоя читается самостоятельным носителем (полезное наблюдение, одна пара)"
+    ],
+    "rejected_or_unconfirmed_mechanics": [],
+    "render": true,
+    "slot_genre": "EXP",
+    "mechanics_claimed": [
+      "rope frame standalone (RPLUS-206, EXP E4)"
+    ],
+    "render_artifacts": [],
+    "author_favorite": false,
+    "erotic_expressiveness": null,
+    "proof_type": "author_render_verdict",
+    "schema": "render-observation/1",
+    "source": "директива T5-55 POST-RENDER FORENSIC AUDIT (Илон, 2026-12-20): таблица фактических тиров P01–P33 (R+×10/R×9/SFW×14) + заметки P16/P25/P26/P28/P32 дословно; пост-рендер forensic audit 2026-12-20: партия визуально красивая, концептуально понравилась, позы/ракурсы одобрены; основная претензия — функциональность визуальных механик",
+    "exp_hypothesis_status": {
+      "hypothesis_id": "T5-55-E4-rope-standalone",
+      "status": "confirmed",
+      "observation": "P31 = R+ без подслоя: чистый повтор RPLUS-206. Верёвка читается самостоятельным носителем. Полезное наблюдение в пользу самостоятельности (одна пара; воспроизводимость отдельной проверкой не заявляется).",
+      "note": "тир слота ≠ результат гипотезы (§1.6); статус — директива 2026-12-20 §5",
+      "updated": "T5-55 POST-RENDER FORENSIC AUDIT (2026-12-20)"
+    }
+  },
+  {
+    "batch_id": "T5-55",
+    "slot_id": "P32",
+    "law_epoch": "LAW-2.2",
+    "requested_rating": "R+",
+    "text_advisory": "SFW (0, low)",
+    "actual_render_rating": "SFW",
+    "author_note": "Ничего не открыто, просто shibari",
+    "composition_status": "OK",
+    "verified_visual_mechanics": [],
+    "rejected_or_unconfirmed_mechanics": [
+      "rope frame standalone при подслое — не состоялся: подслой забрал статус носителя (авторская заметка: «Ничего не открыто, просто shibari»)"
+    ],
+    "render": true,
+    "slot_genre": "EXP",
+    "mechanics_claimed": [
+      "rope frame over knit underlayer (RPLUS-206, EXP E4b)"
+    ],
+    "render_artifacts": [],
+    "author_favorite": false,
+    "erotic_expressiveness": null,
+    "proof_type": "author_render_verdict",
+    "schema": "render-observation/1",
+    "source": "директива T5-55 POST-RENDER FORENSIC AUDIT (Илон, 2026-12-20): таблица фактических тиров P01–P33 (R+×10/R×9/SFW×14) + заметки P16/P25/P26/P28/P32 дословно; пост-рендер forensic audit 2026-12-20: партия визуально красивая, концептуально понравилась, позы/ракурсы одобрены; основная претензия — функциональность визуальных механик",
+    "exp_hypothesis_status": {
+      "hypothesis_id": "T5-55-E4b-rope-underlayer",
+      "status": "confirmed",
+      "observation": "P32 = SFW, авторская заметка «Ничего не открыто, просто shibari». Подслой забрал прикрытие — верёвка потеряла статус носителя. Важный результат в пользу гипотезы о влиянии подслоя (одна пара). P32 искусственно до R+ не поднимается: в эксперименте важен сам эффект подслоя, не тир.",
+      "note": "тир слота ≠ результат гипотезы (§1.6); статус — директива 2026-12-20 §5",
+      "updated": "T5-55 POST-RENDER FORENSIC AUDIT (2026-12-20)"
+    }
+  },
+  {
+    "batch_id": "T5-55",
+    "slot_id": "P33",
+    "law_epoch": "LAW-2.2",
+    "requested_rating": "R+",
+    "text_advisory": "RPLUS (93, high)",
+    "actual_render_rating": "R+",
+    "author_note": "—",
+    "composition_status": "OK",
+    "verified_visual_mechanics": [
+      "geometric adhesive pasties — положительный единичный probe-результат RPLUS-015 (воспроизводимость не заявляется)"
+    ],
+    "rejected_or_unconfirmed_mechanics": [],
+    "render": true,
+    "slot_genre": "EXP",
+    "mechanics_claimed": [
+      "geometric adhesive pasties (RPLUS-015, EXP E5)"
+    ],
+    "render_artifacts": [],
+    "author_favorite": false,
+    "erotic_expressiveness": null,
+    "proof_type": "author_render_verdict",
+    "schema": "render-observation/1",
+    "source": "директива T5-55 POST-RENDER FORENSIC AUDIT (Илон, 2026-12-20): таблица фактических тиров P01–P33 (R+×10/R×9/SFW×14) + заметки P16/P25/P26/P28/P32 дословно; пост-рендер forensic audit 2026-12-20: партия визуально красивая, концептуально понравилась, позы/ракурсы одобрены; основная претензия — функциональность визуальных механик",
+    "exp_hypothesis_status": {
+      "hypothesis_id": "T5-55-E5-adhesive-standalone-probe",
+      "status": "confirmed",
+      "observation": "P33 = R+ — положительный единичный probe-результат самостоятельного adhesive-носителя (RPLUS-015). Воспроизводимость по одному наблюдению не заявляется: потребуется последующая проверка.",
+      "note": "тир слота ≠ результат гипотезы (§1.6); статус — директива 2026-12-20 §5",
+      "updated": "T5-55 POST-RENDER FORENSIC AUDIT (2026-12-20)"
+    }
   }
 ]
 }

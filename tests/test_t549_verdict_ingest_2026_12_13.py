@@ -81,11 +81,12 @@ class T549VerdictIngest(unittest.TestCase):
 
     def test_store_grows_additively(self):
         # Ингест T5-50 (POST-MORTEM PART 2) + T5-52 (директива INTEGRATE
-        # R+ EROTIC ORACLE, 2026-12-17): стор 165 наблюдений (33×5) —
-        # рост аддитивный, T5-47/48/49 не потеряны
+        # R+ EROTIC ORACLE, 2026-12-17) + T5-55 (POST-RENDER FORENSIC
+        # AUDIT, 2026-12-20): стор 198 наблюдений (33×6) — рост
+        # аддитивный, T5-47/48/49 не потеряны
         total = lab.load_render_observations()
-        self.assertEqual(len(total), 165, "стор не 165 наблюдений (33×5)")
-        for batch in ("T5-47", "T5-48", "T5-49", "T5-50", "T5-52"):
+        self.assertEqual(len(total), 198, "стор не 198 наблюдений (33×6)")
+        for batch in ("T5-47", "T5-48", "T5-49", "T5-50", "T5-52", "T5-55"):
             self.assertEqual(
                 len(lab.load_render_observations(batch)), 33, batch)
 

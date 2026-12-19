@@ -7,9 +7,10 @@
      целостность ссылок, словари (7 складок/11 материалов/10 мимик/…),
      маршруты 8, гипотезы 10 (все registered), манифест.
   2. Билдер идемпотентен, аудит PASS, файлы на диске соответствуют.
-  3. WP-2 — outcome-индекс: 165 наблюдений, матрица механик, честные
-     per-batch precision (сверка с аудитом 2026-12-15), UNRESOLVED без
-     фальсификации, lab-export датасет.
+  3. WP-2 — outcome-индекс: 198 наблюдений (165→198 — инжест T5-55,
+     директива POST-RENDER FORENSIC AUDIT 2026-12-20), матрица механик,
+     честные per-batch precision (сверка с аудитом 2026-12-15),
+     UNRESOLVED без фальсификации, lab-export датасет.
   4. WP-3 — визуальный рецепт: инертность для исторических концептов,
      громкие ошибки неизвестных ссылок, детерминизм компиляции, приоритет
      авторского POS, полнота карты механика→поле.
@@ -125,7 +126,7 @@ class TestOutcomeIndex(unittest.TestCase):
         self.obs = oi._observations()
 
     def test_observations_untouched_count(self):
-        self.assertEqual(len(self.obs), 165)
+        self.assertEqual(len(self.obs), 198)
         # индекс не мутирует источник
         snap = json.dumps(self.obs, ensure_ascii=False, sort_keys=True)
         self.oi.summary(self.obs, as_json=True)
@@ -166,7 +167,7 @@ class TestOutcomeIndex(unittest.TestCase):
         self.assertTrue(p.exists())
         d = json.loads(p.read_text(encoding="utf-8"))
         self.assertEqual(d["schema"], "rplus-evidence-index/1")
-        self.assertEqual(d["summary"]["observations"], 165)
+        self.assertEqual(d["summary"]["observations"], 198)
         self.assertEqual(len(d["foundation"]["mechanics"]), 58)
         self.assertEqual(len(d["foundation"]["hypotheses"]), 10)
 
