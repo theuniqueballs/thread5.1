@@ -34,7 +34,7 @@
 ### 1.2. Внутренние (реальные, прочитаны)
 
 - `research/rplus-erotic-oracle/` 01–10 глав + completion/ (FET-01…50, C01–C50, fragments.json 124 строки в 10 категориях, seeds S01–S60; покрытия/кросс-рефы/интеграционная готовность);
-- `data/rplus-calibration/` techniques.json **229** (200 базовых RPLUS-001…200 + 29 автор-дельта RPLUS-201…229 по вердиктам T5-52), relationships.json **263 пар** (взаимоусиление 148/совместимость 17/контекст 43/избыточность 22/конфликт 11/high-risk 22), canon.json **A1–A34 + 6 условных + 9 запретных** (v2026-12-18-cole), combos 50 / seeds 60 / fet 50;
+- `data/rplus-calibration/` techniques.json **229** (200 базовых RPLUS-001…200 + 29 автор-дельта RPLUS-201…229 по вердиктам T5-52), relationships.json **292 пары** (взаимоусиление 174/совместимость 18/контекст 49/избыточность 20/конфликт 10/high-risk 21; коррекция фазы 1.1: прежняя цифра 263 (148/17/43/22/11/22) — стейл-срез первого билда `8fa8e22` 2026-12-13; closeout 2026-12-16 → 255, Oracle-интеграция `0d32e29` 2026-12-17 → 292), canon.json **A1–A34 + 6 условных + 9 запретных** (v2026-12-18-cole), combos 50 / seeds 60 / fet 50;
 - `data/calibration.json`: **165 render_observations** (T5-47/48/49/50/52, по 33) с полями verified_visual_mechanics / rejected_or_unconfirmed_mechanics / composition_status / render_artifacts;
 - вердикты автора: `batches/T5-43/verdicts.md` (8×R+, фавориты P20/P23), `T5-49/verdicts.md` (P27–P33), `T5-50…T5-52/verdicts.md`, постмортем T5-53 (`reports/T5-53-RPLUS-ASSEMBLY-POSTMORTEM.md`), постмортемы 2026-12-14 (T5-50 10 частей);
 - `docs/RATING-CALIBRATION.md`, `docs/LAWS.md`, арs/02-MERCURY (экспозици-классы COVER/PROCESS/LINGERIE/CLOTHED-TIGHT/SHEER).
@@ -65,7 +65,7 @@
 
 ## 4. МЕХАНИЗМЫ АКЦЕНТА (focal accent mechanics)
 
-**[ФАКТ/внутр. 263-pairs + B6]** Жанр держит внимание механизмами:
+**[ФАКТ/внутр. 292-pairs + B6]** Жанр держит внимание механизмами:
 
 | Механизм | Как работает | Представитель THREAD5 |
 |---|---|---|
@@ -171,7 +171,7 @@
 |---|---|---|---|
 | 1. Присутствие | техника заявлена | canon_hits (§9 hardening), словари 229 | T5-53: 14 заявок без drawable-формулы — присутствие было «на словах» |
 | 2. Исполнение | техника видна/читаема | render_observations.verified_visual_mechanics; автор: «читается отлично» | P26→P27: один и тот же cameltoe — слабое чтение против отличного |
-| 3. Комбинация | согласование с др. механиками | relationships.json (263: усиление/конфликт/избыточность) | P31/P32: наслоение без цели; P05 T5-53 «книга съела кадр» |
+| 3. Комбинация | согласование с др. механиками | relationships.json (292: усиление/конфликт/избыточность) | P31/P32: наслоение без цели; P05 T5-53 «книга съела кадр» |
 | 4. Исход | фактический визуальный результат | actual_render_rating, composition_status | T5-52: 18 заявок → 1 исход |
 | 5. Вердикт/доказательство | решение автора + качество | verdicts.md, CONFIRMED/INCONCLUSIVE, author_note | P30: неопределённая атрибуция — «не прикреплять к слоту до уточнения» |
 
