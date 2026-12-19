@@ -1,0 +1,72 @@
+{
+ "schema": "visual-foundation/1",
+ "born": "2026-12-19",
+ "source": "директива ILON THREAD5.2a PHASE 1.1+2 (WP-1/WP-4/WP-5)",
+ "law_epoch": "LAW-2.2 (не меняется: фундамент — advisory-слой, рейтинговые решения — только автор-вердикты)",
+ "count": 5,
+ "entries": [
+  {
+   "id": "SKIN-SSS",
+   "name": "Подповерхностное рассеяние (SSS)",
+   "principle": "Свет входит в кожу и рассеивается под поверхностью: тёплое свечение на тонких зонах (уха, пальцы, мочка, край груди) при контровом/скользящем свете.",
+   "visual": "Тонкие места «светятся изнутри» тёплым; плотные — ровный тон.",
+   "prompt": "translucent warmth at the ear's edge, light passing just under the skin",
+   "conditions": [
+    "Свет за/сбоку (LT02/LT05)",
+    "Тонкая зона в кадре"
+   ],
+   "mechanic": "VM-003",
+   "dimension": "A1"
+  },
+  {
+   "id": "SKIN-TEMP",
+   "name": "Температурный градиент кожи",
+   "principle": "Кровоток рисует карту температуры: горячие зоны краснее (щеки/грудь/уши), холодные — синеватые (колени/локти/кончики).",
+   "visual": "Живой тон вместо равномерной «резины».",
+   "prompt": "warmth blooming at her chest, cooler tones at the knees",
+   "conditions": [
+    "Крупный план (D1–D3)"
+   ],
+   "mechanic": "VM-003",
+   "dimension": "A1"
+  },
+  {
+   "id": "SKIN-TEXTURE",
+   "name": "Микрорельеф поверхности",
+   "principle": "Кожа имеет рельеф (поры/волосяной след/лык): при скользящем свете — видима текстура, при фронтальном — нет.",
+   "visual": "Тактильная достоверность в крупных планах.",
+   "prompt": "skin texture visible under the raking light",
+   "conditions": [
+    "Raking light (LT01)",
+    "D1–D2 дистанция"
+   ],
+   "mechanic": "VM-003",
+   "dimension": "A1"
+  },
+  {
+   "id": "SKIN-CONTACT-SHADOW",
+   "name": "Контактная тень",
+   "principle": "В месте касания (палец/ремень/опора) тень затягивается и углубляется — AO/контактная тень продаёт вес и мягкость.",
+   "visual": "Тёмный обводок вокруг точки контакта; «мягкость» читается без деталей.",
+   "prompt": "deep contact shadow where the strap meets the skin",
+   "conditions": [
+    "Свет сбоку от контакта"
+   ],
+   "mechanic": "VM-001",
+   "dimension": "A1",
+   "hypothesis": "hyp:H1 (контактная тень продаёт мягкость — EXP-кандидат)"
+  },
+  {
+   "id": "SKIN-TONAL-TRANS",
+   "name": "Тональные переходы формы",
+   "principle": "Форма тела читается градиентами тона: terminator (граница света/тени) идёт по объёму, core-shadow держит округлость, reflected light возвращает дно тени.",
+   "visual": "Объём без контура; скульптурность.",
+   "prompt": "rounded form reading through the tonal gradient",
+   "conditions": [
+    "Один направленный свет + отражатель (уместно)"
+   ],
+   "mechanic": "VM-003",
+   "dimension": "A5"
+  }
+ ]
+}

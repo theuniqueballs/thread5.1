@@ -1,0 +1,50 @@
+{
+ "schema": "visual-foundation/1",
+ "born": "2026-12-19",
+ "source": "директива ILON THREAD5.2a PHASE 1.1+2 (WP-1/WP-4/WP-5)",
+ "law_epoch": "LAW-2.2 (не меняется: фундамент — advisory-слой, рейтинговые решения — только автор-вердикты)",
+ "files": [
+  "contact-mechanics.json",
+  "crop-framing.json",
+  "dictionaries.json",
+  "dimensions.json",
+  "expression.json",
+  "folds.json",
+  "hypotheses.json",
+  "material-light.json",
+  "mechanics.json",
+  "routes.json",
+  "skin.json"
+ ],
+ "ownership": {
+  "mechanics.json": "собственность: визуальный фундамент (mechanic-слой таксономии); carrier-mech_groups остаются владельцами своих групп — механики ссылаются, не копируют",
+  "techniques": "владелец: data/rplus-calibration/techniques.json (229) — техника-слой; связи через technique_refs",
+  "canon": "владелец: data/rplus-calibration/canon.json A1–A34 — операционный R+-детектор; связи через canon_refs",
+  "carriers": "владелец: thread5/specs/carriers.json (462, READ ONLY снимок) — классы/группы; связи через carrier_classes",
+  "poses/palettes/lights/camera": "владельцы: thread5/specs/* (READ ONLY); фундамент ссылается",
+  "outcome-evidence": "владелец: data/calibration.json (165) — read-only индекс WP-2 поверх него",
+  "relationships/combos": "владельцы: data/rplus-calibration/{relationships,combos}.json"
+ },
+ "rules": [
+  "существующие реестры каноничны для своих данных; фундамент не создаёт вторых копий",
+  "производственные законы (LAW-2.2/NEG-2/пороги) не меняются",
+  "маршруты и механики — advisory: не рейтинговые правила",
+  "гипотезы H0–H9 — registered; изменение статуса только автор-вердиктом",
+  "новые партии могут нести опциональные mechanic_ids/technique_ids/route_refs (WP-3); исторические контракты не трогаются"
+ ],
+ "counts": {
+  "dimensions": 8,
+  "mechanics": 58,
+  "folds": 7,
+  "material_light": 11,
+  "skin": 5,
+  "crop": 8,
+  "expression": 10,
+  "contact": 8,
+  "process_poses": 4,
+  "local_color": 4,
+  "multi_char": 3,
+  "routes": 8,
+  "hypotheses": 10
+ }
+}

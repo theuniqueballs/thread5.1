@@ -1,0 +1,179 @@
+{
+ "schema": "visual-foundation/1",
+ "born": "2026-12-19",
+ "source": "директива ILON THREAD5.2a PHASE 1.1+2 (WP-1/WP-4/WP-5)",
+ "law_epoch": "LAW-2.2 (не меняется: фундамент — advisory-слой, рейтинговые решения — только автор-вердикты)",
+ "count": 10,
+ "hypotheses": [
+  {
+   "id": "H0",
+   "title": "Нулевая: движок — переменная под контролем",
+   "statement": "Модель-стилизация меняет исполнение одного и того же POS: контрольная гипотеза для всех тестов — заключения переносятся только внутри одного двигателя.",
+   "variable": "рендер-движок",
+   "control": "POS фиксирован",
+   "mapped_mechanics": [
+    "VM-044",
+    "VM-025"
+   ],
+   "mapped_routes": [
+    "RT-01"
+   ],
+   "status": "registered",
+   "source": "Док 2 §10"
+  },
+  {
+   "id": "H1",
+   "title": "Контактная тень продаёт мягкость",
+   "statement": "Механика: contact/AO-тень под контактируемой зоной. Ожидание: «мягкость/вес» считывается без анатомии деталей. Якорь: A24/A25 семьи.",
+   "variable": "наличие deep contact shadow",
+   "control": "та же поза/камера/носитель",
+   "criterion": "авторский бинарный вопрос",
+   "mapped_mechanics": [
+    "VM-001",
+    "SKIN-CONTACT-SHADOW"
+   ],
+   "mapped_routes": [
+    "RT-05"
+   ],
+   "status": "registered",
+   "source": "Док 2 §10"
+  },
+  {
+   "id": "H2",
+   "title": "Микродвижение-поза сильнее статичной",
+   "statement": "Пара: «сидя ровно» vs «сидя, колено валится» (PROCESS-класс). Ожидание: процесс-поза читается живее при равной заявке.",
+   "variable": "фаза позы",
+   "control": "заявка/камера/свет",
+   "criterion": "preference-вердикт",
+   "mapped_mechanics": [
+    "VM-015",
+    "VM-009"
+   ],
+   "mapped_routes": [
+    "RT-02"
+   ],
+   "status": "registered",
+   "source": "Док 2 §10"
+  },
+  {
+   "id": "H3",
+   "title": "Наслоение механик немонотонно",
+   "statement": "Вторая механика без цели снижает читаемость первой (P31-урок). Тест: A2 tape solo vs A2+A20 harness — замер «какой фокус?».",
+   "variable": "количество механик",
+   "control": "исходная механика",
+   "criterion": "free-form ответ автора",
+   "mapped_mechanics": [
+    "VM-020",
+    "VM-057"
+   ],
+   "mapped_routes": [
+    "RT-01"
+   ],
+   "status": "registered",
+   "source": "Док 2 §10"
+  },
+  {
+   "id": "H4",
+   "title": "Кроп-граница — часть языка жанра",
+   "statement": "Тот же носитель при кропе «по суставу» vs «по середине сегмента»: ожидание «намеренный» vs «случайный». Связка с гейтом «одна crop-инструкция».",
+   "variable": "позиция кроп-границы",
+   "control": "носитель/свет",
+   "criterion": "парный выбор",
+   "mapped_mechanics": [
+    "VM-039",
+    "VM-044"
+   ],
+   "mapped_routes": [
+    "RT-01"
+   ],
+   "status": "registered",
+   "source": "Док 2 §10"
+  },
+  {
+   "id": "H5",
+   "title": "Мимика-до-ahegao меняет восприятие носителя",
+   "statement": "A2 tape + neutral face vs A2 tape + seductive smile + heavy-lidded eyes: критерий «какой кадр намереннее».",
+   "variable": "мимика",
+   "control": "носитель",
+   "criterion": "парный выбор",
+   "mapped_mechanics": [
+    "VM-045",
+    "VM-046"
+   ],
+   "mapped_routes": [
+    "RT-07"
+   ],
+   "status": "registered",
+   "source": "Док 2 §10"
+  },
+  {
+   "id": "H6",
+   "title": "Слоистость света — поддержка, не R+-фактор",
+   "statement": "Rim на фоне матового поля: ожидание — тир не меняется, «глянец»-ощущение меняется (тест тезиса «свет — поддержка, не доказательство»).",
+   "variable": "наличие rim-слоя",
+   "control": "носитель/камера",
+   "criterion": "тир неизменен + дифференциация ощущения",
+   "mapped_mechanics": [
+    "VM-030",
+    "VM-025"
+   ],
+   "mapped_routes": [
+    "RT-03",
+    "RT-05"
+   ],
+   "status": "registered",
+   "source": "Док 2 §10"
+  },
+  {
+   "id": "H7",
+   "title": "Latex+geometry воспроизводим",
+   "statement": "P28 — INCONCLUSIVE по критерию: повторить с явным критерием «считывается ли посадка как заявка без текстовой подписи».",
+   "variable": "посадка",
+   "control": "материал/камера",
+   "criterion": "бинарный ответ",
+   "mapped_mechanics": [
+    "VM-024",
+    "VM-028"
+   ],
+   "mapped_routes": [
+    "RT-03"
+   ],
+   "status": "registered",
+   "source": "Док 2 §10"
+  },
+  {
+   "id": "H8",
+   "title": "«Nipple afterimage» в тегах проекта",
+   "statement": "Тег-пара «covered nipples» vs «absent-nipples-through-clothing» создаёт разные исходы; закон №28 — граница. Тест только в EXP-слотах с явным критерием и UNDER автор-контролем тиров.",
+   "variable": "формулировка тега",
+   "control": "сцена/камера",
+   "criterion": "различие рендер-исходов",
+   "mapped_mechanics": [
+    "VM-026",
+    "VM-055"
+   ],
+   "mapped_routes": [
+    "RT-04"
+   ],
+   "status": "registered",
+   "source": "Док 2 §10"
+  },
+  {
+   "id": "H9",
+   "title": "Wet-прилипание без «wet»-слова",
+   "statement": "Только поведение: «plastered fabric, heavy folds». Ожидание: закон «поведение вместо прибора» переносится на материал. Якорь: A10.",
+   "variable": "токен wet vs поведенческие теги",
+   "control": "зона/свет",
+   "criterion": "сравнение пары",
+   "mapped_mechanics": [
+    "VM-027",
+    "VM-026"
+   ],
+   "mapped_routes": [
+    "RT-04"
+   ],
+   "status": "registered",
+   "source": "Док 2 §10"
+  }
+ ]
+}

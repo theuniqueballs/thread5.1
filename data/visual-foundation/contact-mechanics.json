@@ -1,0 +1,89 @@
+{
+ "schema": "visual-foundation/1",
+ "born": "2026-12-19",
+ "source": "директива ILON THREAD5.2a PHASE 1.1+2 (WP-1/WP-4/WP-5)",
+ "law_epoch": "LAW-2.2 (не меняется: фундамент — advisory-слой, рейтинговые решения — только автор-вердикты)",
+ "count": 8,
+ "contacts": [
+  {
+   "id": "CNT-GRIP",
+   "name": "Хват",
+   "kind": "grip",
+   "anchor_rule": "именованная точка + поверхность хвата (за обод/за ремень/за кромку)",
+   "body_response": "пальцы обхватывают, костяшки белеют при усилии",
+   "prompt": "fingers wrapped around the handle's curve",
+   "mechanic": "VM-048",
+   "dimension": "A8"
+  },
+  {
+   "id": "CNT-PRESS",
+   "name": "Нажим",
+   "kind": "press",
+   "anchor_rule": "зона давления + сила (прижата ладонью/локтем)",
+   "body_response": "мягкие ткани деформируются под нагрузкой (VM-001)",
+   "prompt": "palm pressing into the cushion, flesh dimpling",
+   "mechanic": "VM-001",
+   "dimension": "A1"
+  },
+  {
+   "id": "CNT-SUPPORT",
+   "name": "Опора",
+   "kind": "support",
+   "anchor_rule": "часть тела + поверхность: лоб к стеклу, спина к стене, подбородок на перила",
+   "body_response": "вес переносится на опору; дыхание замедляется",
+   "prompt": "chin resting on the rail, weight given over",
+   "mechanic": "VM-013",
+   "dimension": "A8"
+  },
+  {
+   "id": "CNT-LEAN",
+   "name": "Наклон/передача веса",
+   "kind": "lean",
+   "anchor_rule": "направление переноса + поверхность",
+   "body_response": "корпус вытягивается вдоль опоры",
+   "prompt": "leaning the small of her back into the doorway",
+   "mechanic": "VM-013",
+   "dimension": "A2"
+  },
+  {
+   "id": "CNT-TRACE",
+   "name": "Скользящий контакт",
+   "kind": "trace",
+   "anchor_rule": "линия следа + поверхность",
+   "body_response": "лёгкое касание без деформации; тень-пунктир вдоль линии",
+   "prompt": "fingertips trailing along the sill's edge",
+   "mechanic": "VM-048",
+   "dimension": "A8"
+  },
+  {
+   "id": "CNT-PINCH",
+   "name": "Зажим/щипок ткани",
+   "kind": "pinch",
+   "anchor_rule": "пальцы + материал (за подол/за лямку)",
+   "body_response": "ткань собирается в точке захвата (pipe-складки от точки)",
+   "prompt": "hem pinched between two fingers, folds gathering",
+   "mechanic": "VM-048",
+   "dimension": "A3"
+  },
+  {
+   "id": "CNT-OBJECT-WITNESS",
+   "name": "Предмет-свидетель контакта",
+   "kind": "witness",
+   "anchor_rule": "предмет рядом с зоной события, несёт след (след/вмятину/капли)",
+   "body_response": "следы на поверхности/коже (VM-006)",
+   "prompt": "the ledger bearing the dent of her elbow",
+   "mechanic": "VM-050",
+   "dimension": "A8"
+  },
+  {
+   "id": "CNT-ENV-PARTNER",
+   "name": "Среда как партнёр",
+   "kind": "environment",
+   "anchor_rule": "среда принимает вес/тепло/след события",
+   "body_response": "контакт меняет и среду (конденсат, вмятина, след на ткани)",
+   "prompt": "the window fogging under her breath",
+   "mechanic": "VM-013",
+   "dimension": "A8"
+  }
+ ]
+}

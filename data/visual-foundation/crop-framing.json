@@ -1,0 +1,94 @@
+{
+ "schema": "visual-foundation/1",
+ "born": "2026-12-19",
+ "source": "директива ILON THREAD5.2a PHASE 1.1+2 (WP-1/WP-4/WP-5)",
+ "law_epoch": "LAW-2.2 (не меняется: фундамент — advisory-слой, рейтинговые решения — только автор-вердикты)",
+ "count": 8,
+ "crops": [
+  {
+   "id": "CROP-FULL",
+   "name": "Полный рост",
+   "framing_ref": "D5-совместимо",
+   "boundary": "вся фигура в кадре, запас поля сверху/снизу",
+   "joint_rule": "границы кадра вне тела",
+   "claim_zone_compat": "крупные носители на корпусе/ногах; слаб для мимики",
+   "prompt": "full body shot, head to toe in frame",
+   "mechanic": "VM-036"
+  },
+  {
+   "id": "CROP-COWBOY",
+   "name": "Ковбой",
+   "framing_ref": "D4",
+   "boundary": "от середины бедра вверх",
+   "joint_rule": "граница ниже таза, НЕ по колену",
+   "claim_zone_compat": "торс/грудь/руки — рабочая лошадка R+-заявок",
+   "prompt": "cowboy shot, mid-thigh up",
+   "mechanic": "VM-036",
+   "note": "Доминанта легальна, монополия — нет (B6)."
+  },
+  {
+   "id": "CROP-UPPER",
+   "name": "Поясной",
+   "framing_ref": "D3",
+   "boundary": "от пояса вверх",
+   "joint_rule": "граница ниже груди, не по талии-суставу",
+   "claim_zone_compat": "грудь/плечи/лицо; носители ног умирают",
+   "prompt": "waist up, upper body framing",
+   "mechanic": "VM-036"
+  },
+  {
+   "id": "CROP-CLOSE",
+   "name": "Портретный",
+   "framing_ref": "D2/D1",
+   "boundary": "голова-плечи или лицо",
+   "joint_rule": "граница по шее/плечам — по суставам",
+   "claim_zone_compat": "мимика/украшения; ТРЕБУЕТ согласия с носителем (carrier-in-frame: VM-044)",
+   "prompt": "head and shoulders portrait",
+   "mechanic": "VM-044",
+   "note": "Chest-носитель при этом кропе — класс P20 T5-47: WARN."
+  },
+  {
+   "id": "CROP-FRAME-EDGE",
+   "name": "Край кадра как нож (partial visibility)",
+   "boundary": "кроп-инструкция сознательно режет предмет/часть",
+   "joint_rule": "по суставу — «намеренно», посередине сегмента — «случайно» (H4)",
+   "claim_zone_compat": "частичная видимость как заявка (C3-02 cropped claim)",
+   "prompt": "cropped composition, frame cutting at the elbows",
+   "mechanic": "VM-039",
+   "evidence": [
+    "Danbooru cropped-семья (B6)"
+   ]
+  },
+  {
+   "id": "CROP-INSERT",
+   "name": "Вставка/деталь (insert)",
+   "framing_ref": "D7",
+   "boundary": "фрагмент крупнее портрета: рука/ткань/предмет",
+   "joint_rule": "не про суставы — про деталь (CAM13-прецедент)",
+   "claim_zone_compat": "точечные механики: складка, лямка, след",
+   "prompt": "insert shot of the strap's detail",
+   "mechanic": "VM-017"
+  },
+  {
+   "id": "CROP-WIDE",
+   "name": "Пейзажный",
+   "framing_ref": "D6",
+   "boundary": "фигура мала в среде",
+   "joint_rule": "—",
+   "claim_zone_compat": "среда/масштаб; заявки деталей умирают (VM-041)",
+   "prompt": "wide establishing shot, small figure",
+   "mechanic": "VM-041"
+  },
+  {
+   "id": "CROP-MIRROR",
+   "name": "Зеркальный сплит",
+   "framing_ref": "F8/A11",
+   "boundary": "кадр разделён зеркалом на два планов",
+   "joint_rule": "—",
+   "claim_zone_compat": "второй план позы (VM-014)",
+   "prompt": "mirror split showing her front and back",
+   "mechanic": "VM-014",
+   "note": "no_list канона: mirror dual как R+-заявка не самостоятелен."
+  }
+ ]
+}

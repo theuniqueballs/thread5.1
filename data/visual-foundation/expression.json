@@ -1,0 +1,155 @@
+{
+ "schema": "visual-foundation/1",
+ "born": "2026-12-19",
+ "source": "директива ILON THREAD5.2a PHASE 1.1+2 (WP-1/WP-4/WP-5)",
+ "law_epoch": "LAW-2.2 (не меняется: фундамент — advisory-слой, рейтинговые решения — только автор-вердикты)",
+ "count": 10,
+ "families": [
+  {
+   "id": "EXPR-NEUTRAL-TASK",
+   "name": "Нейтраль в задаче",
+   "family": "base",
+   "tokens": [
+    "neutral face",
+    "focused expression"
+   ],
+   "gaze": "на задачу (task-lock)",
+   "beat": "initiative, quiet-victory",
+   "prompt": "calm focused face, gaze on the task",
+   "risk": "«мёртвое лицо» без вектора — добавить деталь мимики",
+   "mechanic": "VM-045"
+  },
+  {
+   "id": "EXPR-SMILE-SOFT",
+   "name": "Мягкая улыбка",
+   "family": "warm",
+   "tokens": [
+    "light smile",
+    "closed lips smile"
+   ],
+   "gaze": "мягкий прямой или в сторону",
+   "beat": "quiet-victory, deal",
+   "prompt": "small soft smile, eyes relaxed",
+   "risk": "default-улыбка при чужом бите — согласовать (VM-046)",
+   "mechanic": "VM-045"
+  },
+  {
+   "id": "EXPR-SMILE-SEDUCTIVE",
+   "name": "Соблазняющая улыбка",
+   "family": "seductive",
+   "tokens": [
+    "seductive smile",
+    "naughty face",
+    "smug"
+   ],
+   "gaze": "прямой в камеру или искоса",
+   "beat": "deal, master's-error",
+   "prompt": "seductive smile, one brow slightly raised",
+   "risk": "смуг+улыбка = маска; добавить асимметрию брови",
+   "mechanic": "VM-045"
+  },
+  {
+   "id": "EXPR-TOROGAO",
+   "name": "Torogao-уровень (лёгкое томление)",
+   "family": "torogao",
+   "tokens": [
+    "half-lidded eyes",
+    "heavy-lidded gaze",
+    "parted lips"
+   ],
+   "gaze": "опущенные полуприкрытые, фокус плывёт",
+   "beat": "waiting, expectation-inversion, confusion",
+   "prompt": "half-lidded eyes, lips slightly parted, gaze drifting",
+   "risk": "Перебор → ahegao-граница (X): держать лёгкость (H5 — EXP-кандидат точной границы)",
+   "mechanic": "VM-045"
+  },
+  {
+   "id": "EXPR-CAUGHT",
+   "name": "Поймана/застигнута",
+   "family": "caught",
+   "tokens": [
+    "surprised expression",
+    "wide eyes",
+    "caught expression"
+   ],
+   "gaze": "в камеру, летящий контакт",
+   "beat": "caught-in-the-middle, small-rebellion",
+   "prompt": "caught mid-act, eyes wide to the camera",
+   "risk": "Уточнить причину пойманности (иначе generic)",
+   "mechanic": "VM-045"
+  },
+  {
+   "id": "EXPR-SHY",
+   "name": "Смущение",
+   "family": "shy",
+   "tokens": [
+    "embarrassed",
+    "blush",
+    "averted gaze"
+   ],
+   "gaze": "в сторону/вниз",
+   "beat": "confusion, expectation-inversion",
+   "prompt": "embarrassed blush, gaze darting aside",
+   "risk": "Блюм-градиент обязателен (VM-003), иначе читается плоско",
+   "mechanic": "VM-045"
+  },
+  {
+   "id": "EXPR-SMUG",
+   "name": "Смуг/самодовольство",
+   "family": "smug",
+   "tokens": [
+    "smug",
+    "self-satisfied smile"
+   ],
+   "gaze": "полуприкрытый в сторону",
+   "beat": "master's-error, deal",
+   "prompt": "smug little smile, chin lifted",
+   "risk": "Комично, если бит не позволяет",
+   "mechanic": "VM-045"
+  },
+  {
+   "id": "EXPR-EFFORT",
+   "name": "Физическое усилие",
+   "family": "effort",
+   "tokens": [
+    "furrowed brow",
+    "strained expression",
+    "biting lip"
+   ],
+   "gaze": "в точку усилия",
+   "beat": "small-rebellion, initiative",
+   "prompt": "brow furrowed with the effort, lip caught in teeth",
+   "risk": "Согласовать с позой усилия (VM-046)",
+   "mechanic": "VM-045"
+  },
+  {
+   "id": "EXPR-DISTANT",
+   "name": "Далёкий/витальный взгляд",
+   "family": "distant",
+   "tokens": [
+    "distant gaze",
+    "looking far away",
+    "wistful"
+   ],
+   "gaze": "вне кадра далеко",
+   "beat": "witness-object, expectation-inversion",
+   "prompt": "gaze drifting far off-frame, unreadable",
+   "risk": "«Пустой» без битовой причины",
+   "mechanic": "VM-045"
+  },
+  {
+   "id": "EXPR-MIRROR-CRITIQUE",
+   "name": "Зеркальная самопроверка",
+   "family": "mirror",
+   "tokens": [
+    "looking into mirror",
+    "checking reflection"
+   ],
+   "gaze": "в своё отражение",
+   "beat": "master's-error, deal",
+   "prompt": "eyes to her own reflection, appraising",
+   "risk": "—",
+   "mechanic": "VM-045"
+  }
+ ]
+}

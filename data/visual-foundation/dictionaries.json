@@ -1,0 +1,114 @@
+{
+ "schema": "visual-foundation/1",
+ "born": "2026-12-19",
+ "source": "директива ILON THREAD5.2a PHASE 1.1+2 (WP-1/WP-4/WP-5)",
+ "law_epoch": "LAW-2.2 (не меняется: фундамент — advisory-слой, рейтинговые решения — только автор-вердикты)",
+ "process_poses": [
+  {
+   "id": "PPC-SIT-KNEE",
+   "chain": "сидя → колено → лёжа",
+   "stages": [
+    "seated upright",
+    "knee folding forward",
+    "settled prone"
+   ],
+   "prompt": "mid-fold between sit and kneel, weight shifting",
+   "source": "B4 (玄光社, серии микродвижений)",
+   "mechanic": "VM-015"
+  },
+  {
+   "id": "PPC-STAND-TURN",
+   "chain": "стойка → поворот через плечо",
+   "stages": [
+    "facing front",
+    "twisting at the waist",
+    "looking back over the shoulder"
+   ],
+   "prompt": "caught mid-turn, shoulders still rotating",
+   "source": "B4; A5-01 back-look",
+   "mechanic": "VM-015"
+  },
+  {
+   "id": "PPC-LIFT-SLIP",
+   "chain": "подъём вещи → соскальзывание → придержка",
+   "stages": [
+    "strap taut",
+    "strap sliding down the shoulder",
+    "hand catching it mid-slip"
+   ],
+   "prompt": "strap caught mid-slip, fingers closing on it",
+   "source": "COMPOSITION A2/A4; canon A28",
+   "mechanic": "VM-015"
+  },
+  {
+   "id": "PPC-REACH-FALL",
+   "chain": "тянется → не дотянулась → падение вещи",
+   "stages": [
+    "reaching high",
+    "fingers missing",
+    "object toppling"
+   ],
+   "prompt": "just missed the catch, hair still swinging",
+   "source": "COMPOSITION A4 (about-to / missed-catch)",
+   "mechanic": "VM-009"
+  }
+ ],
+ "local_color": [
+  {
+   "id": "LC-ACCENT-CLAIM",
+   "name": "Акцент на зоне заявки",
+   "rule": "единственный сатурированный акцент (accent1 палитры) ставится на смысловую зону; фон — нейтральная подушка",
+   "prompt": "one saturated accent on the claim zone against neutral field",
+   "mechanic": "VM-032"
+  },
+  {
+   "id": "LC-ACCENT-SIGNATURE",
+   "name": "Цветовая подпись предмета",
+   "rule": "предмет-подпись (mark/амулет) несёт узнаваемый локальный цвет, не встречающийся больше в кадре",
+   "prompt": "the charm's single cold blue against warm greys",
+   "mechanic": "VM-053"
+  },
+  {
+   "id": "LC-TEMPERATURE-BRIDGE",
+   "name": "Температурный мостик",
+   "rule": "два пятна разной температуры связывают зоны кадра (тёплый предмет у холодной кожи)",
+   "prompt": "warm ribbon meeting her cool-toned skin",
+   "mechanic": "VM-034"
+  },
+  {
+   "id": "LC-SKIN-LOCAL",
+   "name": "Локальный тон кожи",
+   "rule": "кожа — свой локальный тон, независимый от палитры сцены (В36); вариации — по температуре (SKIN-TEMP)",
+   "prompt": "her skin's own warm tone, untouched by scene color",
+   "mechanic": "VM-033"
+  }
+ ],
+ "multi_char": [
+  {
+   "id": "MCP-COUNTER",
+   "name": "Контр-поза двух фигур",
+   "rule": "два тела в противофазе: вес/повороты зеркально противоположны — композиция тянется между ними",
+   "prompt": "two figures counterpoised, weight mirrored",
+   "mechanic": "VM-016"
+  },
+  {
+   "id": "MCP-TRIANGLE",
+   "name": "Треугольник взаимодействия",
+   "rule": "оси двух тел + предмет образуют треугольник: взгляд/рука/опора замыкают формы",
+   "prompt": "her reach and his lean closing a triangle around the object",
+   "mechanic": "VM-016"
+  },
+  {
+   "id": "MCP-BACKPLANE",
+   "name": "Задний план второй фигуры",
+   "rule": "вторая фигура — фоновый слой: расфокус/перекрытие средой, не конкурент за внимание",
+   "prompt": "second figure soft behind the focal plane",
+   "mechanic": "VM-016"
+  }
+ ],
+ "counts": {
+  "process_poses": 4,
+  "local_color": 4,
+  "multi_char": 3
+ }
+}

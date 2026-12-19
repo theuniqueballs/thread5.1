@@ -1,0 +1,202 @@
+{
+ "schema": "visual-foundation/1",
+ "born": "2026-12-19",
+ "source": "директива ILON THREAD5.2a PHASE 1.1+2 (WP-1/WP-4/WP-5)",
+ "law_epoch": "LAW-2.2 (не меняется: фундамент — advisory-слой, рейтинговые решения — только автор-вердикты)",
+ "count": 11,
+ "materials": [
+  {
+   "id": "ML-COTTON",
+   "name": "Хлопок/материя плетения",
+   "material": "cotton",
+   "roughness": "высокая",
+   "specular": "мягкий широкий",
+   "transmission": "нет",
+   "wet_response": "потемнение + лёгкое прилипание, fold-рельеф усиливается",
+   "rim": "короткая бархатная кромка",
+   "best_lights": [
+    "LT05",
+    "LT08",
+    "LT11"
+   ],
+   "prompt": "matte weave swallowing the light, soft diffuse shading",
+   "mechanic": "VM-025"
+  },
+  {
+   "id": "ML-SILK",
+   "name": "Шёлк/сатин",
+   "material": "silk/satin",
+   "roughness": "низкая",
+   "specular": "узкий длинный блик-полоса, сдвигается с углом",
+   "transmission": "частичная лёгкая",
+   "wet_response": "глубокое потемнение + глянец",
+   "rim": "яркая тонкая линия",
+   "best_lights": [
+    "LT02",
+    "LT05",
+    "LT12"
+   ],
+   "prompt": "satin highlight sliding along the fold",
+   "mechanic": "VM-025"
+  },
+  {
+   "id": "ML-SHEER",
+   "name": "Прозрачная вуаль/шифон",
+   "material": "sheer",
+   "roughness": "низкая",
+   "specular": "софт",
+   "transmission": "высокая сквозная (градиенты плотности)",
+   "wet_response": "практически исчезает/слипается",
+   "rim": "свечение по кромке при контровом",
+   "best_lights": [
+    "LT03",
+    "LT02"
+   ],
+   "prompt": "thin fabric glowing where light passes through",
+   "mechanic": "VM-026",
+   "note": "Закон №28: сквозь-ткань как X-доставка; анти-монополия core4_law §4G."
+  },
+  {
+   "id": "ML-LATEX",
+   "name": "Латекс/глянец",
+   "material": "latex",
+   "roughness": "минимальная",
+   "specular": "жёсткие зеркальные полосы-экструзии по форме",
+   "transmission": "нет",
+   "wet_response": "блик усиливается, тело «сквозь» не видно",
+   "rim": "полная кромка-контур",
+   "best_lights": [
+    "LT02",
+    "LT12"
+   ],
+   "prompt": "glossy second-skin with hard reflected strips",
+   "mechanic": "VM-028",
+   "evidence": [
+    "cal:T5-52/P29"
+   ]
+  },
+  {
+   "id": "ML-LEATHER",
+   "name": "Кожа выделанная",
+   "material": "leather",
+   "roughness": "средняя с порами",
+   "specular": "средний тёплый блик",
+   "transmission": "нет",
+   "wet_response": "пятна-затемнения и глянец лужиц",
+   "rim": "жирная тёплая кромка",
+   "best_lights": [
+    "LT01",
+    "LT04"
+   ],
+   "prompt": "leather sheen with pores visible under raking light",
+   "mechanic": "VM-025",
+   "note": "LAWS §3: мёртвая ткань для R+-заявки — как носитель прикрытия слаба; оправдана стилистически."
+  },
+  {
+   "id": "ML-KNIT",
+   "name": "Трикотаж/вязь",
+   "material": "knit",
+   "roughness": "фактурная петля",
+   "specular": "нет (матовый)",
+   "transmission": "нет",
+   "wet_response": "обвисание + потемнение петель",
+   "rim": "зубчатая кромка",
+   "best_lights": [
+    "LT05",
+    "LT07"
+   ],
+   "prompt": "chunky knit texture with shadow in every stitch",
+   "mechanic": "VM-025"
+  },
+  {
+   "id": "ML-MESH",
+   "name": "Сетка/перфорация",
+   "material": "mesh/net",
+   "roughness": "структурная",
+   "specular": "точечные блики на узлах",
+   "transmission": "высокая дискретная (сквозь дыры — кожа)",
+   "wet_response": "узлы темнеют, кожа под ними блестит",
+   "rim": "рифлёная кромка из узлов",
+   "best_lights": [
+    "LT02",
+    "LT11"
+   ],
+   "prompt": "open-weave mesh, skin visible through the grid",
+   "mechanic": "VM-026",
+   "evidence": [
+    "cal:T5-52/P25"
+   ]
+  },
+  {
+   "id": "ML-METAL",
+   "name": "Металл/фурнитура",
+   "material": "metal",
+   "roughness": "полированная/матовая (два режима)",
+   "specular": "зеркальный экструзионный (форма отражает окружение)",
+   "transmission": "нет",
+   "wet_response": "без изменений, блик усиливается",
+   "rim": "двойной контур (кромка + отражение)",
+   "best_lights": [
+    "LT04",
+    "LT09"
+   ],
+   "prompt": "polished hardware catching the room's reflection",
+   "mechanic": "VM-025"
+  },
+  {
+   "id": "ML-GLASS",
+   "name": "Стекло/прозрачные предметы",
+   "material": "glass",
+   "roughness": "нулевая",
+   "specular": "двухгранный, с преломлением краёв",
+   "transmission": "полная с рефракцией",
+   "wet_response": "потёки и дисторсия за каплями",
+   "rim": "тонкий сверкающий контур",
+   "best_lights": [
+    "LT02",
+    "LT10"
+   ],
+   "prompt": "glass edge refracting the light behind it",
+   "mechanic": "VM-025",
+   "note": "Для сцены/предметов; контакт тела×стекло — VM-013/канон A25."
+  },
+  {
+   "id": "ML-WETFABRIC",
+   "name": "Мокрая ткань (состояние)",
+   "material": "wet fabric",
+   "roughness": "падает",
+   "specular": "пятна-зеркала в местах прилипания",
+   "transmission": "локальная (где тонко)",
+   "wet_response": "— (это состояние, не материал)",
+   "rim": "мокрая кромка-пунктир",
+   "best_lights": [
+    "LT03",
+    "LT11"
+   ],
+   "prompt": "plastered fabric, heavy folds, darker where it clings",
+   "mechanic": "VM-027",
+   "evidence": [
+    "canon:A10"
+   ],
+   "note": "H9: описывается поведением (plastered/heavy folds) без слова «wet» в тегах сцены — слово можно, физика обязательна."
+  },
+  {
+   "id": "ML-SKIN-SURFACE",
+   "name": "Кожа человека (поверхность)",
+   "material": "skin",
+   "roughness": "микро-рельеф с вариацией",
+   "specular": "широкий мягкий + узкие блики на выступах",
+   "transmission": "подповерхностная (SSS — см. skin.json)",
+   "wet_response": "равномерный глянец + капли-линзы",
+   "rim": "мягкая светящаяся кромка (Fresnel ~edge glow)",
+   "best_lights": [
+    "LT05",
+    "LT11",
+    "LT13"
+   ],
+   "prompt": "soft skin sheen, subsurface warmth at the edges",
+   "mechanic": "VM-003",
+   "note": "Механики кожи отдельно — skin.json (SSS/temperature)."
+  }
+ ]
+}
