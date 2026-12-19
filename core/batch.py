@@ -593,16 +593,59 @@ def render_gate_report(con: dict, gates: dict) -> str:
         for row in vrep["rows"]:
             lines += [
                 f"- {row['slot']}: механики {', '.join(row['mechanics'])} · "
-                f"техники {', '.join(row['techniques']) or '—'} · маршруты "
+                f"техники {', '.join(row['techniques']) or '—'} · варианты "
+                f"{', '.join(row.get('variants') or []) or '—'} · "
+                f"комбинации {', '.join(row.get('combinations') or [])
+                              or '—'} · маршруты "
                 f"{', '.join(row['routes']) or '—'} · ожидание "
                 f"{row['expected_outcome'] or '—'}",
             ]
-            for field, units in row["proposed_units"].items():
-                for u in units:
-                    covered = (row["covered_by_author"].get(field) or [])
-                    lines.append(
-                        f"    - [{field}] «{u}»" + (
-                            " — покрыто автором" if covered else ""))
+            for ud in row.get("units_detail") or []:
+                lines.append(
+                    f"    - [{ud['field']}] «{ud['unit']}»"
+                    + (" — покрыто автором"
+                       if ud.get("covered_by_author") else "")
+                    + (f" (источник: {ud['source']})"))
+            for adv in row.get("combination_advisories") or []:
+                lines.append(f"    - комбинация (advisory): {adv}")
+            for ra in row.get("route_alignment") or []:
+                miss = ', '.join(ra.get("missing_mechanics") or []) or '—'
+                cand = ', '.join(
+                    ra.get("declared_candidate_techniques") or []) or '—'
+                lines.append(
+                    f"    - маршрут {ra.get('route')} «{ra.get('name')}»: "
+                    f"требует {', '.join(ra.get('required_mechanics')
+                                          or []) or '—'} · НЕ заявлено "
+                    f"в mechanic_ids: {miss} · кандидаты в technique_ids: "
+                    f"{cand} · intended: {ra.get('intended_outcome')}")
+            for ov in row.get("overlaps") or []:
+                lines.append(
+                    f"    - ПЕРЕСЕЧЕНИЕ [{ov.get('field')}]: {ov.get('left')}"
+                    f" и {ov.get('right')} — общее: "
+                    f"{', '.join(ov.get('common_words') or [])}"
+                    " — решение композитора")
+            outcome = row.get("outcome")
+            if outcome:
+                lines.append(
+                    f"    - исход (проверяемая постановка): «"
+                    f"{outcome.get('expected')}»")
+                for er in outcome.get("mechanic_evidence") or []:
+                    if er.get("unresolved"):
+                        lines.append(
+                            f"      · {er.get('vm')}: UNRESOLVED — "
+                            "эмпирики в индексе нет, ожидание "
+                            "проверяемо только рендером+вердиктом автора")
+                    else:
+                        for e in er.get("evidence") or []:
+                            lines.append(
+                                f"      · {er.get('vm')} → механика "
+                                f"«{e.get('mechanic')}»: claimed "
+                                f"{e.get('claimed')} · verified "
+                                f"{e.get('verified')} · actual_rplus "
+                                f"{e.get('actual_rplus')}")
+                lines.append(
+                    "      · тир решает рендер + вердикт автора "
+                    "(evidence-index — read-only эмпирика, advisory)")
         lines += [
             "- приоритет: авторский POS > выборы рецепта > маппинги "
             "механик; slot.pos не перезаписывается",
