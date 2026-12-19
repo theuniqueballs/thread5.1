@@ -434,8 +434,9 @@ def lab_export(obs: list[dict]) -> dict:
     payload = {
         "schema": "rplus-evidence-index/1",
         "born": "2026-12-19",
-        "source": "data/calibration.json (165 render_observations; "
-                  "WP-2 tools/outcome_index.py) + data/visual-foundation",
+        "source": f"data/calibration.json ({len(obs)} render_"
+                  f"observations; WP-2 tools/outcome_index.py) + "
+                  f"data/visual-foundation",
         "principles": [
             "авторские вердикты — авторитет; индекс не переписывает и не "
             "выводит рейтинги",

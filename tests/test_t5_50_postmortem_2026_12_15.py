@@ -344,9 +344,10 @@ class TestT5_50VerdictIngest(unittest.TestCase):
 
     def test_existing_batches_preserved(self):
         # 2026-12-17: +33 T5-52 (директива INTEGRATE R+ EROTIC ORACLE) → 165
+        # 2026-12-20: +33 T5-55 (директива T5-55 POST-RENDER FORENSIC AUDIT) → 198
         total = lab.load_render_observations()
-        self.assertEqual(len(total), 165)
-        for b in ("T5-47", "T5-48", "T5-49", "T5-50", "T5-52"):
+        self.assertEqual(len(total), 198)
+        for b in ("T5-47", "T5-48", "T5-49", "T5-50", "T5-52", "T5-55"):
             self.assertEqual(
                 len([o for o in total if o["batch_id"] == b]), 33, b)
 
