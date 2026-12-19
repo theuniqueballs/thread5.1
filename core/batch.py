@@ -267,6 +267,19 @@ def build(batch_id: str) -> dict:
         gates["warn"] += [f"expControl: {w}"
                           for w in pp.check_exp_controlled_variables(contract)]
 
+        # VISUAL RECIPE (THREAD5.2a Phase 2, WP-3): концепт → визуальный
+        # рецепт → POS-мост. Громкие WARN для планировочных полей
+        # (mechanic_ids/technique_ids/variant_refs/combination_refs/
+        # route_refs/expected_outcome) ТОЛЬКО когда концепт их несёт —
+        # исторические контракты инертны (байт-в-байт не задет).
+        # REPORT о скомпилированных предложениях — в gate-report.
+        from . import visual_recipe as vrmod
+        gates["warn"] += vrmod.recipe_gate(contract)
+        recipe_rep = vrmod.recipe_report(contract)
+        if recipe_rep["visual_recipe"]:
+            gates.setdefault("report", {}).setdefault(
+                "visual_recipe", recipe_rep)
+
     # --- окно ротации (28 поз/89 палитр/Y последних 3 партий)
     window = vv.rotation_window(contract["rotation_window"]["batches"])
     hits = []
@@ -570,6 +583,29 @@ def render_gate_report(con: dict, gates: dict) -> str:
             f"{sp_dr.get('slots_with_species', 0) + sp_dr.get('human_or_plain_slots', 0)}"
             f" · различных рас {sp_dr.get('distinct_species')} — {sp_dr.get('species_counts')}"
             f" · без расы (человек) {sp_dr.get('human_or_plain_slots')}",
+        ]
+    vrep = (dr.get("visual_recipe") or {})
+    if vrep:
+        # VISUAL RECIPE (WP-3, THREAD5.2a Phase 2): детерминированный мост
+        # концепт→POS. REPORT только у партий, чьи концепты несут
+        # планировочные поля фундамента — артефакты истории не меняются.
+        lines += ["", "## VISUAL RECIPE (WP-3 — предложения POS, advisory)"]
+        for row in vrep["rows"]:
+            lines += [
+                f"- {row['slot']}: механики {', '.join(row['mechanics'])} · "
+                f"техники {', '.join(row['techniques']) or '—'} · маршруты "
+                f"{', '.join(row['routes']) or '—'} · ожидание "
+                f"{row['expected_outcome'] or '—'}",
+            ]
+            for field, units in row["proposed_units"].items():
+                for u in units:
+                    covered = (row["covered_by_author"].get(field) or [])
+                    lines.append(
+                        f"    - [{field}] «{u}»" + (
+                            " — покрыто автором" if covered else ""))
+        lines += [
+            "- приоритет: авторский POS > выборы рецепта > маппинги "
+            "механик; slot.pos не перезаписывается",
         ]
     lines += [
         "",
