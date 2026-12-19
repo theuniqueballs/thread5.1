@@ -446,7 +446,8 @@
       "memory": {
         "batches": [
           "T5-42",
-          "T5-46"
+          "T5-46",
+          "T5-55"
         ],
         "so_orders": [],
         "render_receipts": [],
@@ -774,7 +775,8 @@
           "T5-42",
           "T5-43",
           "T5-47",
-          "T5-48"
+          "T5-48",
+          "T5-55"
         ],
         "so_orders": [],
         "render_receipts": [],
@@ -1845,7 +1847,8 @@
         "batches": [
           "T5-42",
           "T5-44",
-          "T5-49"
+          "T5-49",
+          "T5-55"
         ],
         "so_orders": [],
         "render_receipts": [

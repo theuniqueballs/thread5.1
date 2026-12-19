@@ -36,15 +36,32 @@ class TestDualLayerCarrierGate(unittest.TestCase):
             self.assertTrue(problems, f"«{unit}» обязан ловиться")
             self.assertIn("dual-layer", problems[0])
 
+    # Задокументированные ИНТЕНЦИОННЫЕ dual-layer-слоты живых контрактов:
+    # эксперимент партии, не ложный WARN гейта. T5-55 P32 — EXP-протокол
+    # «Rope Frame Carrier dual-layer» (директива ILON 2026-12-19 «BUILD
+    # T5-55 MECHA-MUSUME · VOLT LAB · VISUAL FOUNDATION FIELD TEST»):
+    # репликация рендер-находки T5-52 P03 на уровне текста, пара
+    # P31 (чистый повтор, контроль) / P32 (dual-layer) заморожена — WARN
+    # и есть наблюдение эксперимента (gate-report T5-55, LAW6 P32).
+    DOCUMENTED_INTENTIONAL = {("T5-55", "P32")}
+
     def test_live_contracts_zero_false_positives(self):
-        """Все живые партии (9 × 33 слота) — 0 ложных WARN: гейт не шумит
-        на легальных конструкциях (двойной прогон: wardrobe/weave/action)."""
-        total = 0
+        """Все живые партии — 0 НЕЗАДОКУМЕНТИРОВАННЫХ WARN: гейт не шумит
+        на легальных конструкциях (двойной прогон: wardrobe/weave/action);
+        исключение — интент-слоты DOCUMENTED_INTENTIONAL (эксперимент
+        dual-layer партии T5-55, WARN = наблюдение, не дефект)."""
+        seen = []
         for b in sorted((ROOT / "batches").glob("T5-*/contract.json")):
             c = json.loads(b.read_text(encoding="utf-8"))
+            batch = b.parent.name
             for s in c.get("slots", []):
-                total += len(pp.check_dual_layer_carrier(s))
-        self.assertEqual(total, 0)
+                if pp.check_dual_layer_carrier(s):
+                    seen.append((batch, s["id"]))
+        unexpected = [x for x in seen if x not in self.DOCUMENTED_INTENTIONAL]
+        self.assertEqual(unexpected, [])
+        self.assertEqual(seen, sorted(self.DOCUMENTED_INTENTIONAL),
+                         "интент-слот из списка пропал — протокол партии "
+                         "не собран/изменён; обнови список осознанно")
 
     def test_render_injection_not_caught_and_documented(self):
         """T5-52 P03/P33 — текст был чистым («over bare skin», «a swimsuit
