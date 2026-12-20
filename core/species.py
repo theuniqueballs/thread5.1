@@ -229,3 +229,160 @@ def audit() -> dict:
         "characters_with_species": len(with_race),
         "character_species": with_race,
     }
+
+
+# ------------------------------------- Species в производственном пути (PART III)
+
+# Маркер POS-проводки (директива «CONSOLIDATION + REAL VISUAL RECIPE
+# WIRING» PART III, 2026-12-20): контракт НОВОЙ партии несёт
+# species_pos_wiring=true — build() вписывает анатомию вида в
+# identity/body слота и гарды в NEG ДО assemble_pos/assemble_neg.
+# T5-55 (расы вписаны его билдером вручную) и вся история маркера не
+# несут: их артефакты байт-в-байт (прецедент species_epoch-гейта).
+SPECIES_POS_MARKER = "species_pos_wiring"
+
+# Ориентир баланса партии (директива PART III §4): Species — примерно у
+# ПОЛОВИНЫ слотов (15–17 из 33) — целевой баланс разнообразия, а не
+# принудительная квота; раса назначается осмысленно. Advisory-число:
+SPECIES_BALANCE_TARGET = (15, 17)
+
+# Фильтр анатомии для проводки: метафоры LAW1 («like a») и wardrobe-
+# дрейф не идут в POS-анатомию (централизация фильтров билдеров
+# T5-53/T5-55 в реестровой проводке — второй параллельный механизм не
+# создаётся, стоп-слова те же).
+_ANATOMY_FILTER = ("like a", "dress", "wardrobe", "cuffs", "collar high",
+                   "gold bell", "kimono", "tail-slit",
+                   "wet-look knitwear")
+
+
+def slot_species_bundle(race_id: str, max_tags: int = 4) -> dict | None:
+    """Производственный пакет Species для слота.
+
+    Системный фикс класса P16 (постмортем T5-55 §3.3: «предусмотренный
+    уточнитель человеческого лица не попал в производственный путь»):
+    у видов с границей «human face» в clarifier — телесный fur-тег
+    снимается (fur остаётся только на видовых ушах/хвосте — граница
+    описана самим clarifier), а NEG получает анти-морда гарды
+    («animal muzzle, furry face, animal snout»). Реестр не меняется;
+    граница «звериное = уши/хвост, лицо — человеческое» читается из
+    ДАННЫХ реестра (clarifiers), не придумывается.
+    """
+    r = get(race_id)
+    if not r or r.get("status") not in ("active", "gold"):
+        return None
+    tags = [t for t in (r.get("pos_tags") or [])
+            if not any(w in t for w in _ANATOMY_FILTER)]
+    cl = (r.get("clarifiers") or [None])[0] if r.get("clarifiers") else None
+    neg_guards: list[str] = []
+    if cl and "human face" in cl.lower():
+        # видовая граница «лицо — человеческое»: телесный fur в анатомии
+        # противоречит границе (P16: «Фурри-лицо»). Держим видовые
+        # ушные/хвостовые теги и теги без fur; телесный fur-тег снят
+        # (fur остаётся только на ушах — по границе clarifier)
+        def _keeps_anatomy_boundary(t: str) -> bool:
+            low = t.lower()
+            return "ear" in low or "tail" in low or "fur" not in low
+        tags = [t for t in tags if _keeps_anatomy_boundary(t)]
+        neg_guards = ["animal muzzle", "furry face", "animal snout"]
+    return {
+        "race": r["id"],
+        "race_name": r["name"],
+        "tags": tags[:max_tags],          # анатомия → body (не wardrobe!)
+        "clarifier": cl,                  # уточнение вида → identity
+        "neg_guards": neg_guards,         # анти-морда → neg.extra
+    }
+
+
+def wire_slot_species(slot: dict, concept: dict | None) -> dict | None:
+    """Species POS-проводка СЛОТА (PART III): анатомия вида → body,
+    clarifier → identity, анти-морда гарды → neg.extra.
+
+    Источник истины расы (прецедент quality.species_report):
+    concept.species_id (запланированная раса) либо канон OC —
+    character_species решает kin_race канона в реестр (OC расу не
+    выбирает — наследует подтверждённый канон). Слот без расы —
+    человек/штатный случай: НИЧЕГО не применяется (раса не навязывается
+    каждому слоту — директива PART III «Species не в каждом промпте»).
+
+    Идемпотентно (юнит уже в поле — no-op), append-only, существующие
+    авторские юниты никогда не изменяются. Возвращает отчёт проводки
+    для gate-report или blocked-диагностику (запрещённая раса).
+    """
+    rid = None
+    origin = None
+    if concept:
+        rid = concept.get("species_id")
+        if rid:
+            origin = "concept.species_id (планирование)"
+        elif concept.get("character_id"):
+            cs = character_species(concept["character_id"])
+            if cs:
+                rid = cs["id"]
+                origin = f"канон OC ({cs['raw'][:40]}…)"
+    if not rid:
+        return None
+    if status(rid) not in ("active", "gold"):
+        return {"slot": slot.get("id"), "race": rid, "blocked":
+                f"раса {rid} — статус {status(rid)}: назначение запрещено "
+                "(BAN-01..04 / карантин R30 — законы реестра V1)"}
+    bundle = slot_species_bundle(rid)
+    if bundle is None:
+        return None
+    pos = slot.setdefault("pos", {})
+    applied_tags: list[str] = []
+    body = pos.setdefault("body", [])
+    for t in bundle["tags"]:
+        if t in body:
+            continue
+        body.append(t)
+        applied_tags.append(t)
+    applied_clarifier = None
+    if bundle["clarifier"]:
+        identity = pos.setdefault("identity", [])
+        if bundle["clarifier"] not in identity:
+            identity.append(bundle["clarifier"])
+            applied_clarifier = bundle["clarifier"]
+    applied_guards: list[str] = []
+    neg = slot.setdefault("neg", {})
+    for g in bundle["neg_guards"]:
+        extra = neg.setdefault("extra", [])
+        if g not in extra:
+            extra.append(g)
+            applied_guards.append(g)
+    note = []
+    if applied_clarifier and "human face" in applied_clarifier.lower():
+        note.append("граница вида из clarifier: звериное — уши/хвост, "
+                   "лицо — человеческое (системный фикс класса P16)")
+    return {
+        "slot": slot.get("id"),
+        "race": rid,
+        "race_name": bundle["race_name"],
+        "origin": origin,
+        "body_tags": applied_tags,
+        "identity_clarifier": applied_clarifier,
+        "neg_guards": applied_guards,
+        "note": "; ".join(note),
+    }
+
+
+def wiring_balance_report(slot_species: dict) -> dict:
+    """Advisory-сводка баланса партии для gate-report (PART III §4).
+
+    Ориентир — примерно половина слотов (15–17 из 33): целевой баланс
+    разнообразия, НЕ принудительная квота; advisory-число, не гейт
+    (превращение в квоту — решение автора, не машины).
+    """
+    used = [v for v in slot_species.values() if v]
+    total = len(slot_species) or 33
+    lo, hi = SPECIES_BALANCE_TARGET
+    in_band = lo <= len(used) <= hi
+    return {
+        "slots_with_species": len(used),
+        "slots_total": total,
+        "target_band": [lo, hi],
+        "in_target_band": in_band,
+        "note": ("Species — целевой баланс разнообразия (~половина "
+                 "слотов), не квота: раса назначается осмысленно, слоты "
+                 "без расы — штатные (человек). Расхождение с ориентиром "
+                 "— advisory, решение за композитором/автором"),
+    }

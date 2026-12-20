@@ -42,6 +42,18 @@
 Мост активируется ТОЛЬКО присутствием полей: исторические контракты без
 них не меняют НИ ОДНОГО артефакта (байт-в-байт), замороженные не
 прогоняются вовсе (общий блок незамороженных batch.build).
+
+ПРОВОДКА В РАБОЧИЙ POS (директива «CONSOLIDATION + REAL VISUAL RECIPE
+WIRING» PART II, 2026-12-20; план R1+R2 постмортема T5-55 §2.4):
+apply_proposals(slot, concept) вписывает НЕпокрытые предложения в
+slot.pos[field] ДО assemble_pos() (вызов — core/batch.py, маркер
+контракта visual_recipe_apply; T5-55 и история маркера не несут —
+сборка инертна, артефакты байт-в-байт). Приоритет неизменен:
+авторский POS > выборы рецепта > маппинги механик; append-only,
+идемпотентно, детерминировано, claim-гейт канон/каталог-техник как у
+production apply_canon_template («шаблон обслуживает заявку R+, не
+создаёт её»). covered-семантика — classify_coverage (дословно/≥60%
+слов = покрытие; частичное пересечение юнит НЕ подавляет).
 """
 from __future__ import annotations
 
@@ -59,6 +71,12 @@ _LIGHTS = ROOT / "thread5" / "specs" / "lights.json"
 
 RECIPE_FIELDS = ("mechanic_ids", "technique_ids", "variant_refs",
                  "combination_refs", "route_refs", "expected_outcome")
+
+# Маркер проводки (директива PART II, 2026-12-20): контракт НОВОЙ партии
+# несёт visual_recipe_apply=true — build() применяет предложения рецепта
+# к рабочему POS до assemble_pos(). T5-55 и вся история маркера не несут:
+# их артефакты байт-в-байт (прецедент species_epoch-гейта секции REPORT).
+WIRING_MARKER = "visual_recipe_apply"
 
 
 # ------------------------------------------ техника каталога → поле POS
@@ -505,6 +523,272 @@ def compile_recipe(concept: dict, slot: dict | None = None) -> dict:
         "warnings": warnings,
         "precedence": "авторский POS > выборы рецепта > маппинги "
                       "механик; slot.pos не перезаписывается",
+    }
+
+
+# ------------------------------------- семантика покрытости (PART II §3.2)
+
+# Директива PART II §3.2: словарное пересечение хотя бы по одному слову
+# НЕ доказывает, что визуальный эффект уже реализован автором. Пороги
+# детерминированы: дословное вхождение (нормализованное) ИЛИ ≥60%
+# содержательных слов юнита в авторском тексте = покрытие; меньше —
+# частичное пересечение (юнит НЕ подавляется).
+_FULL_COVERAGE = 0.6
+# Дубль эффекта между ПРИМЕНЁННЫМИ источниками (не автором!): ≥80%
+# меньшего множества содержательных слов — один визуальный эффект.
+_DUPLICATE_EFFECT = 0.8
+
+_STOP_COVER = {
+    "the", "a", "an", "of", "her", "his", "and", "with", "into", "on",
+    "at", "to", "in", "over", "from", "by", "bare", "body", "torso",
+    "skin", "chest", "breasts", "breast", "nipples", "nipple",
+    "shoulders", "legs", "arms", "hands", "hand", "fingers", "face",
+    "eye", "eyes", "hips", "waist", "knees", "elbows", "knee", "elbow",
+}
+
+
+def _content_words(text: str) -> set[str]:
+    import re as _re
+    return {w for w in _re.findall(r"[a-z]+", (text or "").lower())
+            if len(w) > 3 and w not in _STOP_COVER}
+
+
+def _norm(text: str) -> str:
+    import re as _re
+    return _re.sub(r"\s+", " ", (text or "").lower()).strip()
+
+
+def classify_coverage(unit: str, authored_text: str) -> dict:
+    """Семантическая классификация покрытости юнита текстом поля.
+
+    Три исхода (директива §3.2):
+      full    — предложение уже реализовано автором: дословное
+                нормализованное вхождение ИЛИ ≥60% содержательных слов
+                юнита присутствуют в тексте поля → юнит НЕ добавляется
+                (дубль не создаётся);
+      partial — частичное пересечение (0 < доля < 60%) → юнит
+                ПРИМЕНЯЕТСЯ: lexical overlap не доказательство покрытия;
+      none    — содержательных пересечений нет → юнит применяется.
+    """
+    words = _content_words(unit)
+    if not words:
+        # содержательных слов нет (короткий/стоп-юнит) — честно считаем
+        # непокрытым; идемпотентность страхует точная проверка в поле
+        return {"status": "none", "ratio": 0.0, "common": [],
+                "verbatim": False}
+    have = _content_words(authored_text)
+    common = words & have
+    ratio = len(common) / len(words)
+    verbatim = _norm(unit) in _norm(authored_text)
+    if verbatim or ratio >= _FULL_COVERAGE:
+        return {"status": "full", "ratio": round(ratio, 3),
+                "common": sorted(common), "verbatim": verbatim}
+    if common:
+        return {"status": "partial", "ratio": round(ratio, 3),
+                "common": sorted(common), "verbatim": False}
+    return {"status": "none", "ratio": 0.0, "common": [],
+            "verbatim": False}
+
+
+def _same_effect(a: str, b: str) -> bool:
+    """Один визуальный эффект у двух юнитов: ≥80% меньшего множества
+    содержательных слов (минимум 2 общих слова)."""
+    wa, wb = _content_words(a), _content_words(b)
+    if not wa or not wb:
+        return False
+    common = wa & wb
+    return len(common) >= 2 and \
+        len(common) / min(len(wa), len(wb)) >= _DUPLICATE_EFFECT
+
+
+# ------------------------------------------------------------- проводка R1+R2
+
+def apply_proposals(slot: dict, concept: dict) -> dict:
+    """Проводка предложений рецепта в РАБОЧИЙ POS слота (R1+R2 §2.4).
+
+    Вызывается core/batch.py ДО assemble_pos() для контрактов с маркером
+    visual_recipe_apply. Второй сборщик не создаётся — юниты идут в
+    slot.pos существующего билдера. Прецедент приоритета неизменен:
+      1. подтверждённый авторский POS слота — закон;
+      2. валидированные выборы рецепта — предложения;
+      3. детерминированные маппинги механик — предложения с трассировкой.
+
+    Правила:
+      - append-only: новые юниты добавляются в КОНЕЦ поля; существующие
+        юниты никогда не изменяются и не удаляются;
+      - идемпотентно: юнит уже в поле (точное совпадение) — no-op;
+        повторный вызов на том же слоте — ноль диффа;
+      - детерминировано: порядок стабилен (порядок полей реестровых
+        выборок концепта); одинаковый концепт → одинаковый POS;
+      - R2: канон-техники A1–A34 маршрутизируются в ГОТОВЫЙ
+        production-механизм rplus_hardening.apply_canon_template (те же
+        авторские массивы canon.json + anti_fill в NEG — прецедент
+        T5-54), catalog RPLUS-техники — их prompt_language в поле
+        категории; канон/каталог claim-гейтятся заявкой R+ («шаблон
+        обслуживает заявку, не создаёт её», прецедент apply_*): слоты
+        R/SFW их не получают — эскалация рейтинга машиной запрещена,
+        автор пишет такой юнит сам (авторский POS приоритетнее);
+      - механики VM-*, варианты словарей и recipe.light — нейтральные
+        визуальные механики: применяются к любой заявке (это выбор
+        автора в рецепте);
+      - покрытость — семантическая (classify_coverage): full — не
+        дублируем; partial/none — применяем (§3.2);
+      - дубль эффекта между ПРИМЕНЁННЫМИ источниками: один эффект —
+        один юнит, второй источник честно фиксируется (§3.1);
+      - author-текст поля не трогаем НИКОГДА (никаких перезаписей).
+
+    Возвращает отчёт проводки для gate-report (§3.4): applied/
+    covered/claim_gated/duplicate_effect/canon_templates + trace —
+    источник каждого применённого юнита виден (source → field[+unit]).
+    """
+    comp = compile_recipe(concept, slot)
+    canon_tech = [t for t in (concept.get("technique_ids") or [])
+                  if t in _canon_codes()]
+    claim = slot.get("claim")
+    pos = slot.setdefault("pos", {})
+    applied: list[dict] = []
+    covered: list[dict] = []
+    claim_gated: list[dict] = []
+    dup_effect: list[dict] = []
+    canon_rows: list[dict] = []
+    trace: list[str] = []
+
+    # --- R2: канон-техники → готовый production-механизм -----------
+    if canon_tech:
+        from .rplus_hardening import apply_canon_template
+        for code in canon_tech:
+            if claim != "R+":
+                reason = (f"claim {claim or '—'} ≠ R+: канон-техника "
+                          "обслуживает заявку R+ (шаблон не создаёт "
+                          "заявку) — юниты не применяются")
+                claim_gated.append({"source": code, "reason": reason})
+                trace.append(f"{code}: {reason}")
+                continue
+            snap = {f: list(u) for f, u in pos.items()}
+            snap_neg = list((slot.get("neg") or {}).get("extra") or [])
+            try:
+                apply_canon_template(slot, code)
+            except ValueError as e:
+                trace.append(f"{code}: apply_canon_template — {e}")
+                continue
+            added = [{"field": f, "unit": u}
+                     for f in pos for u in pos[f]
+                     if f not in snap or u not in snap[f]]
+            neg_added = [u for u in (slot.get("neg") or {})
+                         .get("extra") or []
+                         if u not in snap_neg]
+            if not added and not neg_added:
+                trace.append(f"{code}: apply_canon_template — механика "
+                             "уже опознана/юниты на месте (no-op)")
+            for a in added:
+                applied.append({"field": a["field"], "unit": a["unit"],
+                                "source": code,
+                                "coverage": "none",
+                                "via": "apply_canon_template"})
+                trace.append(f"applied: {code} → {a['field']}"
+                             f"[+ «{a['unit']}»] "
+                             "(apply_canon_template)")
+            for u in neg_added:
+                trace.append(f"applied NEG-guard: {code} → "
+                             f"neg.extra[+ «{u}»]")
+            canon_rows.append({"code": code,
+                               "pos_units": added,
+                               "neg_guards": neg_added})
+
+    # --- предложения механик/вариантов/каталога/света -----------------
+    for field, items in comp["proposals"].items():
+        existing = pos.setdefault(field, [])
+        # снимок АВТОРСКИХ юнитов поля (до применений этого вызова):
+        # покрытость считается против авторского текста (§3.2), а
+        # идемпотентность — против авторских + уже применённых юнитов
+        author_units = list(existing)
+        authored_text = ", ".join(author_units)
+        applied_this_field = [a["unit"] for a in applied
+                              if a["field"] == field]
+        for item in items:
+            unit, source = item["unit"], item["source"]
+            if source in canon_tech:
+                # обработано apply_canon_template выше (или claim-гейт)
+                continue
+            catalog = source.startswith("RPLUS-")
+            if catalog and claim != "R+":
+                reason = (f"claim {claim or '—'} ≠ R+: техника реестра "
+                          "R+-калибровки применяется только к заявке R+ "
+                          "(эскалация рейтинга машиной запрещена; автор "
+                          "пишет юнит сам — авторский POS приоритетнее)")
+                claim_gated.append({"source": source, "reason": reason})
+                trace.append(f"{source}: {reason}")
+                continue
+            if unit in author_units:
+                covered.append({"field": field, "unit": unit,
+                                "source": source, "ratio": 1.0,
+                                "verbatim": True})
+                trace.append(f"покрыто авторским POS (дословно): "
+                             f"{source} → {field} — не добавляем (дубль "
+                             "не создаётся)")
+                continue
+            if unit in existing:
+                trace.append(f"{source}: юнит уже в {field} — "
+                             "no-op (идемпотентно)")
+                continue
+            cov = classify_coverage(unit, authored_text)
+            if cov["status"] == "full":
+                covered.append({"field": field, "unit": unit,
+                                "source": source,
+                                "ratio": cov["ratio"],
+                                "verbatim": cov["verbatim"]})
+                trace.append(
+                    f"покрыто текстом поля ({'дословно' if cov['verbatim'] else f"semantics {cov['ratio']:g}"}): "
+                    f"{source} → {field} — не добавляем (дубль не "
+                    "создаётся)")
+                continue
+            # дубль эффекта между ПРИМЕНЁННЫМИ источниками (не автором —
+            # частичное авторское пересечение юнит НЕ подавляет, §3.2)
+            twin = next((u for u in applied_this_field
+                         if _same_effect(unit, u)), None)
+            if twin is not None:
+                dup_effect.append({"field": field, "unit": unit,
+                                   "source": source, "twin": twin})
+                trace.append(f"дубль эффекта: {source} «{unit}» ≈ уже "
+                              f"применённое «{twin}» — один эффект один "
+                              "юнит (бессмысленного дублирования нет)")
+                continue
+            existing.append(unit)
+            applied_this_field.append(unit)
+            applied.append({"field": field, "unit": unit,
+                             "source": source,
+                             "coverage": cov["status"]})
+            trace.append(f"applied: {source} → {field}[+ «{unit}»]"
+                         + (" (частичное авторское пересечение — юнит "
+                            "не подавляется)" if cov["status"] == "partial"
+                            else ""))
+
+    counts = {
+        "applied": len(applied),
+        "covered_by_author": len(covered),
+        "claim_gated": len(claim_gated),
+        "duplicate_effect": len(dup_effect),
+        "canon_templates": len(canon_rows),
+    }
+    trace.append(f"проводка {concept.get('id')}: применено "
+                 f"{counts['applied']}, покрыто автором "
+                 f"{counts['covered_by_author']}, claim-гейт "
+                 f"{counts['claim_gated']}, дублей эффекта "
+                 f"{counts['duplicate_effect']}")
+    return {
+        "slot": slot.get("id") or concept.get("id"),
+        "claim": claim,
+        "concept_id": concept.get("id"),
+        "applied": applied,
+        "covered_by_author": covered,
+        "claim_gated": claim_gated,
+        "duplicate_effect": dup_effect,
+        "canon_templates": canon_rows,
+        "trace": trace,
+        "counts": counts,
+        "precedence": "авторский POS > выборы рецепта > маппинги "
+                      "механик; исходные авторские юниты не изменены "
+                      "(append-only)",
     }
 
 

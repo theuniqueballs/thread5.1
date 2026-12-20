@@ -40,7 +40,9 @@ from . import lights as lt
 from . import policy as pol
 from . import prompt as pp
 from . import quality as q
+from . import species as spw
 from . import visual as vv
+from . import visual_recipe as vrmod
 
 ROOT = Path(__file__).resolve().parent.parent
 BATCHES = ROOT / "batches"
@@ -94,8 +96,42 @@ def build(batch_id: str) -> dict:
     strict_neg = pp.resolve_neg_epoch(contract.get("neg_epoch"))
 
     # --- сборка слотов (ASSEMBLY): POS-текст из полей грамматики
+    # VISUAL RECIPE WIRING + SPECIES POS WIRING (директива «CONSOLIDATION
+    # + REAL VISUAL RECIPE WIRING» PART II/III, 2026-12-20): предложения
+    # рецепта (apply_proposals — механики/техники/варианты/свет) и
+    # анатомия Species (wire_slot_species — теги/clarifier/анти-морда)
+    # вписываются в РАБОЧИЙ POS слота ДО assemble_pos()/assemble_neg() —
+    # выбранные элементы рецепта реально влияют на финальный промпт.
+    # Маркеры контракта visual_recipe_apply / species_pos_wiring (новые
+    # партии): T5-55 (рецепт присутствовал, проводки не было — находка
+    # постмортема §2.2; расы вписаны его билдером вручную) и вся история
+    # маркеров не несут — сборка инертна, артефакты байт-в-байт
+    # (прецедент species_epoch-гейта секции REPORT; замороженные вовсе
+    # не прогоняются).
+    concepts_by_id = {c.get("id"): c
+                      for c in contract.get("concepts") or []}
+    apply_recipe = bool(contract.get(vrmod.WIRING_MARKER)) \
+        and batch_id not in FROZEN
+    apply_species = bool(contract.get(spw.SPECIES_POS_MARKER)) \
+        and batch_id not in FROZEN
+    recipe_wirings: dict = {}
+    species_wirings: dict = {}
+    wiring_warns: list[str] = []
     slots = []
     for s in contract["slots"]:
+        if apply_recipe:
+            c = concepts_by_id.get(s.get("id"))
+            if c is not None and any(c.get(f) for f in vrmod.RECIPE_FIELDS):
+                recipe_wirings[s["id"]] = vrmod.apply_proposals(s, c)
+        if apply_species:
+            wired = spw.wire_slot_species(s, concepts_by_id.get(s.get("id")))
+            if wired is not None:
+                if wired.get("blocked"):
+                    wiring_warns.append(
+                        f"speciesWiring: {wired['slot']}: "
+                        f"{wired['blocked']}")
+                else:
+                    species_wirings[s["id"]] = wired
         pos_text = pp.assemble_pos(s["pos"])
         # F7 (аудит 2026-12-11): сборка NEG по стандарту эпохи — post-LAW
         # партия подавляет claimed по границе слова (как LAW2/LAW3),
@@ -113,6 +149,9 @@ def build(batch_id: str) -> dict:
 
     # --- гейты (QUALITY)
     gates = q.lint_gates(contract, chars, projections)
+    # SPECIES WIRING: диагностика запрещённых/карантинных рас из проводки
+    # (PART III: banned/quarantine не назначаются никогда — громкий WARN)
+    gates["warn"] += wiring_warns
     # SPECIES (директива ILON §3, 2026-12-17): Species-метрика появляется
     # только у незамороженных партий — замороженные артефакты байт-в-байт
     # (species-секция снимается до рендера; прецедент — oracle-gate выше)
@@ -267,18 +306,51 @@ def build(batch_id: str) -> dict:
         gates["warn"] += [f"expControl: {w}"
                           for w in pp.check_exp_controlled_variables(contract)]
 
+        # R+ COMPOSITIONAL DESIGN + EXP DESIGN PRINCIPLES (директива
+        # PART IV/V, 2026-12-20): композиционная логика R+ слота
+        # (rplus_composition) и новая схема EXP-планирования (question/
+        # pos_expression/falsification) — опциональные ПОЛЯ концептов;
+        # отсутствуют у истории → проверки молчат (артефакты байт-в-байт).
+        # Уровень WARN для композитора; перевод в FAIL — решение автора.
+        from . import planning as pln
+        slots_by_id = {s.get("id"): s for s in contract.get("slots") or []}
+        for c in contract.get("concepts") or []:
+            gates["warn"] += [f"{c.get('id')} {w}"
+                              for w in pln.rplus_composition_check(c)]
+            gates["warn"] += [f"{c.get('id')} {w}"
+                              for w in pln.exp_planning_check(
+                                  c, slots_by_id.get(c.get("id")))]
+        gates["warn"] += [f"expPlan: {w}"
+                          for w in pln.exp_pairing_check(contract)]
+
         # VISUAL RECIPE (THREAD5.2a Phase 2, WP-3): концепт → визуальный
         # рецепт → POS-мост. Громкие WARN для планировочных полей
         # (mechanic_ids/technique_ids/variant_refs/combination_refs/
         # route_refs/expected_outcome) ТОЛЬКО когда концепт их несёт —
         # исторические контракты инертны (байт-в-байт не задет).
         # REPORT о скомпилированных предложениях — в gate-report.
-        from . import visual_recipe as vrmod
+        # ПРОВОДКА (директива PART II/III, 2026-12-20): отчёты
+        # применённых юнитов рецепта и Species вкладываются в REPORT —
+        # только когда маркеры visual_recipe_apply/species_pos_wiring
+        # активны (исторические контракты артефактов не меняют).
         gates["warn"] += vrmod.recipe_gate(contract)
         recipe_rep = vrmod.recipe_report(contract)
         if recipe_rep["visual_recipe"]:
+            if recipe_wirings:
+                recipe_rep["wiring"] = recipe_wirings
             gates.setdefault("report", {}).setdefault(
                 "visual_recipe", recipe_rep)
+        if species_wirings:
+            slot_species = {
+                sid: (wired.get("race"))
+                for sid, wired in species_wirings.items()}
+            gates.setdefault("report", {}).setdefault(
+                "species_wiring", {
+                    "slots": species_wirings,
+                    "balance": spw.wiring_balance_report(
+                        {s["id"]: None for s in contract["slots"]}
+                        | slot_species),
+                })
 
     # --- окно ротации (28 поз/89 палитр/Y последних 3 партий)
     window = vv.rotation_window(contract["rotation_window"]["batches"])
@@ -650,6 +722,89 @@ def render_gate_report(con: dict, gates: dict) -> str:
             "- приоритет: авторский POS > выборы рецепта > маппинги "
             "механик; slot.pos не перезаписывается",
         ]
+        wiring = vrep.get("wiring") or {}
+        if wiring:
+            # ПРОВОДКА РЕЦЕПТА (PART II §3.4, 2026-12-20): не декоративная
+            # секция — доказательство воздействия на реальный POS. Видно:
+            # скомпилировано → применено (источник каждого юнита) →
+            # покрыто автором → claim-гейт → дубли эффекта.
+            lines += ["",
+                      "### ПРОВОДКА (visual_recipe_apply — предложения "
+                      "реально применены в рабочий POS)"]
+            for sid, w in wiring.items():
+                c = w.get("counts") or {}
+                lines += [
+                    f"- {sid} (claim {w.get('claim') or '—'}): применено "
+                    f"{c.get('applied', 0)} · покрыто автором "
+                    f"{c.get('covered_by_author', 0)} · claim-гейт "
+                    f"{c.get('claim_gated', 0)} · дублей эффекта "
+                    f"{c.get('duplicate_effect', 0)}",
+                ]
+                for a in w.get("applied") or []:
+                    via = (f" ({a['via']})" if a.get("via") else "")
+                    extra = (" (частичное авторское пересечение — юнит "
+                             "не подавляется)"
+                             if a.get("coverage") == "partial" else "")
+                    lines.append(
+                        f"    - применено: {a['source']} → "
+                        f"{a['field']}[+ «{a['unit']}»]{via}{extra}")
+                for cv in w.get("covered_by_author") or []:
+                    how = ("дословно" if cv.get("verbatim")
+                           else f"semantics {cv.get('ratio'):g}")
+                    lines.append(
+                        f"    - покрыто авторским POS ({how}): "
+                        f"{cv['source']} «{cv['unit']}» → {cv['field']} — "
+                        "юнит не дублируется")
+                for g in w.get("claim_gated") or []:
+                    lines.append(
+                        f"    - claim-гейт: {g['source']} — {g['reason']}")
+                for d in w.get("duplicate_effect") or []:
+                    lines.append(
+                        f"    - дубль эффекта: {d['source']} "
+                        f"«{d['unit']}» ≈ применённое «{d['twin']}» — "
+                        "один эффект один юнит")
+                for t in w.get("canon_templates") or []:
+                    if t.get("neg_guards"):
+                        lines.append(
+                            f"    - канон-шаблон {t['code']}: NEG-гарды "
+                            f"anti_fill[+ {', '.join(t['neg_guards'])}]")
+            lines += [
+                "- порядок: append-only; повторная сборка детерминирована; "
+                "повторное применение идемпотентно (юнит уже в поле — no-op)",
+            ]
+    sw_rep = (dr.get("species_wiring") or {})
+    if sw_rep:
+        # SPECIES POS WIRING (PART III, 2026-12-20): расы реально вписаны
+        # в анатомию identity/body (не wardrobe) + clarifier + анти-морда
+        # гарды NEG (системный фикс класса P16 постмортема T5-55).
+        lines += ["", "## SPECIES POS WIRING (species_pos_wiring)"]
+        for sid, w in (sw_rep.get("slots") or {}).items():
+            origin = w.get("origin") or "—"
+            lines.append(
+                f"- {sid}: {w.get('race')} {w.get('race_name', '')} "
+                f"· источник: {origin}")
+            if w.get("body_tags"):
+                lines.append(f"    - body[+]: {'; '.join(w['body_tags'])}")
+            if w.get("identity_clarifier"):
+                lines.append(
+                    f"    - identity[+ clarifier]: "
+                    f"{w['identity_clarifier']}")
+            if w.get("neg_guards"):
+                lines.append(
+                    f"    - neg.extra[+ анти-морда]: "
+                    f"{', '.join(w['neg_guards'])}")
+            if w.get("note"):
+                lines.append(f"    - {w['note']}")
+        bal = sw_rep.get("balance") or {}
+        if bal:
+            lines += [
+                f"- баланс партии: слотов с расой "
+                f"{bal.get('slots_with_species')} из "
+                f"{bal.get('slots_total')} · ориентир ~½ "
+                f"({bal.get('target_band')} — advisory, не квота) · "
+                f"в диапазоне: {bal.get('in_target_band')}",
+                f"- {bal.get('note', '')}",
+            ]
     lines += [
         "",
         "## Якоря приказа (фикстуры, НЕ вывод движка)",
