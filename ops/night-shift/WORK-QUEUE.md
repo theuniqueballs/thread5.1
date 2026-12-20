@@ -3257,3 +3257,65 @@ EXP-вопросы T5-55 (E1 невалидны, E2/E3 inconclusive, E4 — ре
 — дизайн СЛЕДУЮЩЕГО контракта. SHA этой записи: `70e9b26` (вписан
 следом отдельным коммитом — прецедент 798345b). PAT не печатался;
 push — origin/v2-beta fast-forward.
+
+---
+
+## DONE 97 — ДНЕВНАЯ ДИРЕКТИВА «CONSOLIDATION + REAL VISUAL RECIPE WIRING» (2026-12-20)
+
+Статус: **ВЫПОЛНЕНО** (дневной пакет поверх закрытой ночи 3.0).
+
+**PART I (консолидация):** cherry-pick b7954b1 → e756801 (вердикты
+T5-55: 165→198 obs байт-идентично, +33 ровно один раз, R+×10/R×9/SFW×14,
+постмортем, инжест-инструменты; повторный инжест НЕ выполнялся — перенос,
+не пересоздание) + cherry-pick 46a4d21/e9d26eb → f83551d/3af1366
+(PHASE 2.1: судьба шести полей, E2E 15). Конфликтов 0 (файловые наборы
+не пересекались с ночными ops-изменениями). Ветки audit/t5-55-postmortem
+и feat/visual-recipe-readiness удалены (remote + local) после
+верификации переноса 12/12; thread5-2a-impl удалена локально. Default
+branch НЕ переключён: PATCH API → 403 (PAT без Administration:write);
+удаление main → «refusing to delete the current branch» — причина и
+действия зафиксированы в отчёте A.5, не имитировано. main — предок
+v2-beta, уникального материала 0: v2-beta — единая рабочая точка.
+
+**PART II (проводка рецепта):** visual_recipe.apply_proposals (R1+R2
+постмортема): предложения вписываются в slot.pos ДО assemble_pos
+(маркер visual_recipe_apply; T5-55 и история инертны байт-в-байт —
+доказано прямым сравнением сборок до/после изменений). Канон A1–A34 —
+routing на production apply_canon_template (claim-гейт R+, anti_fill в
+NEG); каталог 229 — claim-гейт R+; VM-механики/варианты/свет — нейтральные
+(любая заявка). covered-семантика §3.2: дословно/≥60% = full (дублей
+нет), частичное — юнит НЕ подавляется; дубль эффекта между источниками —
+один эффект один юнит. Трассировка §3.4 в gate-report: применено/покрыто/
+claim-гейт/дубли с source каждого юнита. КЛЮЧЕВОЙ тест директивы (смена
+механики меняет финальный POS) — зелёный; до поставки физически не мог
+быть зелёным (0 применённых из 212 предложений T5-55).
+
+**PART III (Species):** wire_slot_species в batch.build (маркер
+species_pos_wiring): анатомия → body, clarifier → identity, анти-морда →
+neg.extra. Системный фикс P16-класса: у human-face видов телесный fur-тег
+снимается, граница — из данных реестра; реестр/characters.json не тронуты.
+OC наследует канон; banned/quarantine — blocked + WARN; баланс ~½
+(15–17/33) advisory в отчёте.
+
+**PART IV/V (планирование):** core/planning.py (rplus_composition_check
+· exp_planning_check · exp_pairing_check — все инертны без новых
+опциональных полей) + docs/RPLUS-COMPOSITION-PLAYBOOK.md (композиционные
+рекомендации, НЕ шаблон) + docs/EXP-DESIGN-PRINCIPLES.md (9
+самостоятельных задач, pos_expression обязан жить в POS — урок E1).
+
+**PART VII (валидация):** 883 OK + 1 skip (+7 инжест, +15 Phase 2.1,
++37 новых) · validate OK · policy exit 0 · fund 617 · species фонд
+74/69/60 · замороженные PASS байт-в-байт (6fbd3cf95c9fbb82/
+3f01a2ae8912379f) · LAW-гейты = заданные исходы (47/48/49 ЧИСТ, 50×4,
+51×6, 52×28) · секреты 0 · V2-STATE обновлён (165→198, PRODUCTION-WIRED).
+
+**BLOCKED за автором (новое):** переключение default branch на v2-beta
+(нужен Administration:write или Web UI — затем удаление main);
+сборка следующего батча — до директивы автора. Исторические pending
+не изменились: OC-тройка T5-50 · Doe-locks T5-51 · тиры P03 T5-47 /
+P02 T5-48 / T5-50×8 · рендер-вердикты T5-51 · F2/N2/N3/N1 · P16 (закрыт
+системно для будущих партий — исторический рендер не переписывается).
+
+Отчёт поставки: reports/2026-12-20-CONSOLIDATION-VISUAL-RECIPE-WIRING.md
+(разделы A–F: консолидация / рецепт / species / R+·EXP / QA / git).
+SHA этой записи вписан следом отдельным коммитом (прецедент 798345b).
