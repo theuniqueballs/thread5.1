@@ -1,0 +1,4782 @@
+{
+ "batch_id": "T5-56",
+ "title": "SKINWALKER: THE BORROWED SHAPE",
+ "mode": "CLOCK",
+ "law_epoch": "LAW-2.2",
+ "neg_epoch": "NEG-2",
+ "species_epoch": "SPECIES-1",
+ "rplus_hardening": true,
+ "visual_recipe_apply": true,
+ "species_pos_wiring": true,
+ "clock": {
+  "mode": "CLOCK",
+  "law": "CLOCK — обычный производственный батч (бриф ARS NOVEAU 2026-12-20, НЕ LAB): интенсивность и жанры — планом брифа (13 VOLT + 8 NICHE), определения VOLT — существующие (LAW-2.2); заявка ≠ advisory ≠ факт; dual score EXP заполняет автор после рендера",
+  "production_wiring": "первый CLOCK-батч на активных маркерах проводки: visual_recipe_apply — предложения рецепта (механики/техники/варианты/свет) вписываются в рабочий POS ДО assemble_pos; species_pos_wiring — анатомия вида в body, clarifier в identity, анти-морда гарды в NEG. T5-55 и история маркеров не несут — сборка инертна, артефакты байт-в-байт (прецедент species_epoch)",
+  "exp_single_case": "девять EXP — девять одиночных проб: один слот = один вопрос = одна переменная (PART V, EXP-DESIGN-PRINCIPLES); протоколы новой схемы question/pos_expression/falsification; pos_expression живёт в POS дословно (урок E1 T5-55); пар и дублей нет"
+ },
+ "target_style": "SKINWALKER — CLOCK folk-horror: 21 MAIN с одной доминирующей аномалией узнавания каждый (отражение/тень/след/экран/голос/пустая одежда), тихий reveal без gore; 18 R+ (3 OC + 6 MAIN + 9 EXP) / 10 R / 3 PG-13 / 2 SFW; tape-93 — один якорь P22 (1/6 R+ MAIN = 16.7% ≤ 30% soft); Species — advisory-полоса 15–17 из 33; проводка производственного контура visual_recipe_apply/species_pos_wiring; заявка ≠ advisory ≠ факт",
+ "core_version": "2.0.0-beta",
+ "authoring_status": "DRAFT — READY FOR AUTHOR GENERATION: CLOCK-батч SKINWALKER: THE BORROWED SHAPE (бриф ARS NOVEAU автора 2026-12-20 → техническая сборка Илона); тройка OC — подтверждение автора 2026-12-20: P01 SILK AND SWEAT/Liebe · P02 DARK FETISH/Meine · P03 SINNER'S WELCOME/Hana (полные locks, FAIL 0, темы вербатим); 21 MAIN — 13 VOLT + 8 NICHE, каждый с одной аномалией узнавания; 9 EXP — одиночные пробы новой схемы протокола; первый CLOCK-батч на производственной проводке Visual Recipe и Species (маркеры visual_recipe_apply/species_pos_wiring); rplus_hardening в сборке (LAW6 чист); рендер-проход не начат, фактический тир неизвестен до вердикта автора; статус — ready for author generation, НЕ delivered",
+ "oc_canon_trio": {
+  "status": "ТРОЙКА ПОДТВЕРЖДЕНА АВТОРОМ (бриф ARS NOVEAU 2026-12-20): P01 SILK AND SWEAT/Liebe · P02 DARK FETISH/Meine · P03 SINNER'S WELCOME/Hana — авторское подтверждение 2026-12-20, не вывод Илона. Все трое — полные essential locks (гейт validate_cast чист, FAIL 0). Темы вербатим, самостоятельные, не смешиваются с MAIN-темой SKINWALKER ради единства партии: канон меняет сцену/образ/действие/контекст, не личность. Все трое взрослых; новых возрастных или канонических сведений не добавлено",
+  "trio": [
+   {
+    "slot": "P01",
+    "character_id": "liebe",
+    "name": "Liebe",
+    "full_locks": true,
+    "why": "P01 Liebe → SILK AND SWEAT. Канон: глубокие фиолетовые волосы в парных спиральных локонах-дреллах, чернильно-тёмные глаза, мерцающая кожа цвета teal-blue с холодным фиолетовым подтоном, жемчужные капли-веснушки, плавники-ушки с бахромой; тело — четыре нижних щупальца-руки с кольцами присосок, рослая фигура — локи дословно. Тема: сырая шёлковая кромка как единственный верх — труд четырёх щупалец растягивает свежевыкрашенный отрез, шёлк блестит от потa в парной красильне. Носитель R+: шёлковая кромка полосами по голой груди (A6 — ленты/полосы на голом)",
+    "explicit_author_repeat": false
+   },
+   {
+    "slot": "P02",
+    "character_id": "meine",
+    "name": "Meine",
+    "full_locks": true,
+    "why": "P02 Meine → DARK FETISH. Канон: фиолетово-чёрные волосы в высоком винтом скрученном French twist, стеклянно-голубые глаза, глянцевая фарфоровая шарнирная кожа с рустом на локтях/коленях, металлические люверсы вдоль позвоночника, тонкие нити, поднимающиеся из её собственных люверсов, точки-суставы на щеках, волосяная трещинка глазури у виска, стройная рослая фигура — локи дословно. Тема: нити собственных люверсов шнуруются как чёрный chest harness по фарфоровой груди — кукла одета собственной конструкцией (A19). Инверсный гард «strings from above frame» — канон: нити растут из люверсов, не сверху кадра",
+    "explicit_author_repeat": false
+   },
+   {
+    "slot": "P03",
+    "character_id": "hana",
+    "name": "Hana",
+    "full_locks": true,
+    "why": "P03 Hana → SINNER'S WELCOME. Канон: длинные волнистые пепельно-светлые волосы с кремовым верхом и мягким пеплом внизу, винно-красные глаза с сердцевидными зрачками, тёплая атласная кожа, маленькие изогнутые сатиново-чёрные рожки, стройный хвост-пика с одним сколотым кончиком винно-красного цвета, рослая фигура с тяжёлой мягкой грудью, крошечные обломки крыльев у поясницы — локи дословно. Тема: винная лента порога ночного трактирова легла на её грудь единой полосой (A3 — одна лента), латунная ручка под ладонью; гостья, которую порог встречает раньше хозяина",
+    "explicit_author_repeat": false
+   }
+  ],
+  "source": "БРИФ ARS NOVEAU 2026-12-20 (тройка названа поимённо: Liebe · Meine · Hana, авторское подтверждение 2026-12-20, oc_topics status CONFIRMED) + locks дословно из data/appearance-locks.json; персонажеский NEG входит в thematic_guards слотов ПОЛНОСТЬЮ (exempt в гигиене гардов)"
+ },
+ "oc_topics": {
+  "status": "CONFIRMED",
+  "assignments": [
+   {
+    "slot_id": "P01",
+    "character_id": "liebe",
+    "user_topic": "SILK AND SWEAT",
+    "scene_reasoning": "Парная красильня на рассвете: четыре нижних щупальца Liebe развешивают и растягивают свежевыкрашенный шёлковый отрез — кромка полотна легла крест-накрест по её голой груди и есть её единственный верх; пот блестит на мерцающей teal-коже, пар поднимается к латкам потолка. SILK AND SWEAT: шёлк и труд — кромка натянута работой четырёх щупалец, не украшением; жемчужные веснушки сквозь влагу, чернильные глаза следят за линией кромки. Сцена смелая именно для Liebe (щупальца — её стихия труда), не универсальная эротическая открытка",
+    "realization": [
+     "the dyed hem crossed at her sternum",
+     "four tentacle-arms spreading the wet bolt",
+     "sweat beading on the pearl-drop freckles"
+    ]
+   },
+   {
+    "slot_id": "P02",
+    "character_id": "meine",
+    "user_topic": "DARK FETISH",
+    "scene_reasoning": "Мастерская кукольника ночью: Meine сидит на верстаке под одной латунной лампой и шнурует нити собственных люверсов в чёрный нагрудный обхват — DARK FETISH: кукла одевается своей конструкцией, шнуровка из того, что растёт из фарфорового позвоночника. Стеклянно-голубые глаза читают натяжение как табличку дела; точки-суставы на щеках, трещинка глазури у виска, French twist винтом. Нити натянуты работой — фиксацией собственного тела, не декорацией",
+    "realization": [
+     "her own grommet threads laced as a rig",
+     "the grommet threads laced tight on porcelain",
+     "seam-lines at her elbows under the lamp"
+    ]
+   },
+   {
+    "slot_id": "P03",
+    "character_id": "hana",
+    "user_topic": "SINNER'S WELCOME",
+    "scene_reasoning": "Порог ночного сельского трактира: винная лента порога — полоса тёмного вина на косяке — легла на грудь Hana единой лентой, латунная ручка тёплая под ладонью; SINNER'S WELCOME: гостью встречает сам порог, раньше хозяина. Винно-красные глаза с сердцевидными зрачками — по теме; хвост-пика со сколотым кончиком довольной дугой, рожки в тёплом свете. Тёплая атласная кожа под лентой порога; тяжёлая мягкая грудь под единой полосой — лента встречает и держит",
+    "realization": [
+     "the threshold ribbon tied to the lintel",
+     "wine-red heart-pupils wide at the door",
+     "her spade tail swinging pleased at the doorpost"
+    ]
+   }
+  ]
+ },
+ "theme": {
+  "name": "SKINWALKER: THE BORROWED SHAPE",
+  "restoration": "Тема — бриф ARS NOVEAU автора 2026-12-20: SKINWALKER — жуткий folk-horror о существе, которое заимствует чужую форму: чужое лицо почти совпадает, чужое тело почти подходит, но одна деталь помнит, что оно не твоё. Двадцать один MAIN — двадцать одна доминирующая аномалия узнавания: отражение отстаёт на полтакта, тень сохраняет силуэт прежней девушки, чужие следы напечатаны впереди её шагов, её лицо в паузе помех CRT и в рамке лавки, голос возвращается от колодца с опозданием на удар сердца, воскресное платье стоит пустым у скамьи, вода держит её контур дольше удара сердца. Тихий reveal без gore; вымышленный rural-horror мир, без обрядовых терминов и предметов (не реконструкция Diné/Navajo; Peggy E. Alford, Contemporary Legend 2, 1992). Разнообразие мест, носителей аномалии, действий, ракурсов и характеров — обязательно; аномалия встроена в конкретную сцену, не наклеена сверху.",
+  "axioms": [
+   "АНОМАЛИЯ — КОНКРЕТНАЯ: у каждой MAIN ОДНА доминирующая аномалия узнавания с физикой места (зеркальный зал, колодец, поилка, CRT, бельевая верёвка) — действие с аномалией, не позирование рядом с жутью",
+   "ТИХИЙ REVEAL БЕЗ GORE: узнавание срывается деталью — лаг, шов, чужой силуэт, пустой рукав; никакого кровавого объяснения, картинка дорисовывает страх сама",
+   "СРЕДА — ПАРТНЁР: свой rural-микромир у каждой (ярмарка, просёлок, амбар, заправка, церквушка, party-line) и свой композиционный замысел; свет носит аномалию, не глушит её",
+   "ЧЕСТНЫЙ ТИР (LAW-2.2): пол — только tape-93 (P22, единственный якорь MAIN R+); остальные R+ — подтверждённые standalone-носители (RPLUS-028/021/137/164/163); advisory честный, заявка ≠ advisory ≠ факт",
+   "PG-13/SFW — тишина узнавания: тихие сцены (пустое платье, кассета, бельевая верёвка) несут аномалию без эротики — страх и нежность различимы в одной партии"
+  ],
+  "anti": [
+   "двадцать один одинаковый night-horror кадр с гримасой: дистанции, ракурсы и фазы узнавания разные; клетка D×A не сгущается",
+   "одна и та же «девушка в зеркале» в половине партии: аномалия — уникальная идея слота (отражение/тень/след/экран/голос/пустая одежда — разные классы носителей)",
+   "Species как декоративный аксессуар: раса — отдельная ось планирования (advisory-полоса 15–17 из 33), анатомия проводится машиной, не наклейкой",
+   "универсальные гарды ×33: каждый локальный гард несёт слот-основание, ≤4 на слот (гигиена NEG-2)"
+  ],
+  "promise": "SKINWALKER — партия о заёмной красоте, которая почти сходится: шёлк моют четыре щупальца, нити растут из собственных люверсов, лента порога встречает гостью — и всюду одна деталь помнит, что форма чужая: отражение опаздывает, тень сохранила прежнюю хозяйку, следы уже напечатаны вперёд",
+  "echo_vocabulary": [
+   "mirror lag",
+   "well echo",
+   "empty dress",
+   "wrong footprint",
+   "static face",
+   "shadow band",
+   "waterline outline",
+   "party-line breath",
+   "cassette hum",
+   "scarecrow scarf",
+   "portrait face",
+   "pane face",
+   "silo echo",
+   "bus windows",
+   "photo behind",
+   "silk hem",
+   "grommet threads",
+   "threshold ribbon"
+  ],
+  "theme_words": {
+   "legal_as_object": [
+    "mirror",
+    "well rope",
+    "print",
+    "photograph",
+    "cassette",
+    "radio dial",
+    "ribbon",
+    "silk hem",
+    "glass pane",
+    "stock tank",
+    "lantern",
+    "scarecrow scarf",
+    "party-line handset",
+    "harness",
+    "mesh",
+    "latex",
+    "tape",
+    "shadow band"
+   ],
+   "never": [
+    "gore",
+    "child",
+    "minor",
+    "non-consensual",
+    "franchise character copy"
+   ]
+  }
+ },
+ "standard": {
+  "total": 33,
+  "main": 21,
+  "oc_canon": 3,
+  "exp": 9
+ },
+ "rotation_window": {
+  "batches": [
+   "T5-53",
+   "T5-54",
+   "T5-55"
+  ],
+  "palettes": [
+   "P01",
+   "P03",
+   "P04",
+   "P09",
+   "P10",
+   "P100",
+   "P102",
+   "P104",
+   "P111",
+   "P112",
+   "P114",
+   "P116",
+   "P119",
+   "P120",
+   "P123",
+   "P126",
+   "P129",
+   "P13",
+   "P132",
+   "P133",
+   "P138",
+   "P14",
+   "P142",
+   "P145",
+   "P146",
+   "P156",
+   "P16",
+   "P162",
+   "P165",
+   "P17",
+   "P178",
+   "P180",
+   "P188",
+   "P190",
+   "P197",
+   "P20",
+   "P203",
+   "P207",
+   "P21",
+   "P213",
+   "P214",
+   "P22",
+   "P222",
+   "P229",
+   "P23",
+   "P233",
+   "P236",
+   "P239",
+   "P24",
+   "P245",
+   "P25",
+   "P250",
+   "P26",
+   "P263",
+   "P264",
+   "P27",
+   "P273",
+   "P279",
+   "P28",
+   "P289",
+   "P29",
+   "P296",
+   "P298",
+   "P30",
+   "P301",
+   "P303",
+   "P304",
+   "P305",
+   "P306",
+   "P31",
+   "P32",
+   "P33",
+   "P330",
+   "P331",
+   "P335",
+   "P34",
+   "P35",
+   "P36",
+   "P38",
+   "P39",
+   "P40",
+   "P46",
+   "P51",
+   "P61",
+   "P62",
+   "P63",
+   "P67",
+   "P69",
+   "P70",
+   "P74",
+   "P76",
+   "P85",
+   "P89",
+   "P97",
+   "P98"
+  ],
+  "poses": [
+   "PL01",
+   "PL02",
+   "PL05",
+   "PL06",
+   "PL08",
+   "PL11",
+   "PL116",
+   "PL128",
+   "PL134",
+   "PL137",
+   "PL151",
+   "PL152",
+   "PL162",
+   "PL164",
+   "PL165",
+   "PL166",
+   "PL177",
+   "PL178",
+   "PL18",
+   "PL180",
+   "PL189",
+   "PL190",
+   "PL197",
+   "PL200",
+   "PL201",
+   "PL204",
+   "PL210",
+   "PL217",
+   "PL229",
+   "PL232",
+   "PL233",
+   "PL239",
+   "PL240",
+   "PL247",
+   "PL25",
+   "PL286",
+   "PL298",
+   "PL303",
+   "PL306",
+   "PL31",
+   "PL311",
+   "PL317",
+   "PL318",
+   "PL32",
+   "PL337",
+   "PL339",
+   "PL340",
+   "PL343",
+   "PL348",
+   "PL352",
+   "PL353",
+   "PL359",
+   "PL365",
+   "PL366",
+   "PL369",
+   "PL370",
+   "PL372",
+   "PL373",
+   "PL377",
+   "PL381",
+   "PL401",
+   "PL402",
+   "PL44",
+   "PL50",
+   "PL511",
+   "PL533",
+   "PL534",
+   "PL535",
+   "PL537",
+   "PL551",
+   "PL553",
+   "PL554",
+   "PL555",
+   "PL556",
+   "PL557",
+   "PL558",
+   "PL559",
+   "PL560",
+   "PL561",
+   "PL562",
+   "PL563",
+   "PL564",
+   "PL565",
+   "PL566",
+   "PL567",
+   "PL570",
+   "PL571",
+   "PL573",
+   "PL574",
+   "PL576",
+   "PL577",
+   "PL65",
+   "PL67",
+   "PL71",
+   "PL81"
+  ],
+  "y_cards": []
+ },
+ "hypothesis": "SKINWALKER несёт аномалию узнавания конкретным местом: зеркальный зал отстаёт на полтакта, тень сохраняет косу прошлой девушки, следы напечатаны впереди шагов, вода держит контур дольше удара сердца — одна деталь помнит, что форма заёмная. Три OC несут свои механики прикрытия трудом (шёлк четырёх щупалец, шнуровка собственных люверсов, лента порога); 6 R+ MAIN — подтверждённые standalone-носители реестра (RPLUS-028/021/137/164/163) и один tape-пол P22; 9 EXP — одиночные пробы читаемости аномалий и носителей. Видимость сосков/ареол — поддерживаемая возможность проекта",
+ "expectations": [
+  "(1) тема читается без брифа: каждый MAIN показывает конкретное нарушение узнавания своим носителем аномалии (зеркало/тень/след/экран/голос/пустая одежда)",
+  "(2) аномалии разные: 21 слот — 21 уникальная постановка, дистанции/ракурсы/фазы различия не сгущаются в клетку",
+  "(3) R+-заявки: 5 standalone-якорей реестра (RPLUS-028/021/137/164/163) + один tape-пол P22; advisory честный; LAW6 чист",
+  "(4) тройка OC: канон-маркеры узнаваемы (дреллы и щупальца Liebe · люверсы-нити Meine · рожки-хвост-винные глаза Hana), темы вербатим; FAIL 0",
+  "(5) EXP: девять одиночных проб с протоколом новой схемы; pos_expression в POS дословно; dual score — две независимые оценки автора",
+  "(6) Visual Recipe: шесть полей на 33 концептах; проводка apply_proposals в рабочем POS (первый CLOCK-батч); авторский POS приоритетнее",
+  "(7) species: advisory-полоса 15–17 из 33, анатомия машиной в body/identity; повтор расы без причины — маркер монотонности"
+ ],
+ "concepts": [
+  {
+   "id": "P01",
+   "code_name": "silk-hem-tentacle-labor",
+   "class": "OC_CANON",
+   "character_id": "liebe",
+   "character_name": "Liebe (OC CANON)",
+   "situation": "silk and sweat: красильня на рассвете, кромка отреза по голой груди, труд четырёх щупалец",
+   "carrier_family": "silk-hem",
+   "beat": "initiative",
+   "exposure_intent": "R+",
+   "gag_mechanics": "кромка натянута делом; пар держит краску; четыре щупальца знают вес шёлка наизусть",
+   "recipe": {
+    "y_card": null,
+    "shot": "D3",
+    "angle": "A02",
+    "framing": "F2",
+    "pose_ref": "PL450",
+    "carrier_refs": [],
+    "affect_ref": "warm-focus",
+    "light": "LT03",
+    "weave_text": "two tentacle-arms hoisting the bolt high while the hem crosses her sternum + upper body shot, waist up, steam behind"
+   },
+   "palette_id": "P56_AURORA_BOREALIS_NIGHT",
+   "exp_hypothesis": null,
+   "author_directive": "AUTHOR DIRECTIVE (ARS NOVEAU) 2026-12-20 «SKINWALKER: THE BORROWED SHAPE»: обычный производственный CLOCK-батч folk-horror о существе, которое заимствует чужую форму — чужое лицо почти совпадает, чужое тело почти подходит, но одна деталь помнит, что оно не твоё. 33 слота (3 OC + 21 MAIN + 9 EXP), режим CLOCK (НЕ LAB). Тройка OC подтверждена автором 2026-12-20: P01 SILK AND SWEAT/Liebe · P02 DARK FETISH/Meine · P03 SINNER'S WELCOME/Hana — темы вербатим, полные locks, FAIL 0, самостоятельные, не смешиваются с MAIN-темой. MAIN — 21 аномалия узнавания: каждая несёт ОДНУ доминирующую аномалию (отражение/тень/след/экран/голос/пустая одежда), тихий reveal без gore, вымышленный rural-horror мир без обрядовых терминов и предметов (не реконструкция Diné/Navajo; Peggy E. Alford, Contemporary Legend 2, 1992). Жанры 13 VOLT + 8 NICHE. Рейтинги 18 R+/10 R/3 PG-13/2 SFW, X не целевой (LAW §2); R+ MAIN 5–6 с честными носителями: RPLUS-028 mesh · RPLUS-021 latex · RPLUS-137 harness · RPLUS-164 living shadow · RPLUS-163 water form · tape-93 один якорь MAIN (1/6 ≤ 30% soft). Species — 15 слотов advisory-полосы. EXP — девять одиночных проб: один слот = один вопрос = одна переменная, протоколы новой схемы (question/pos_expression/falsification), pos_expression обязан жить в POS дословно (урок E1 T5-55), пар и дублей нет. Visual Recipe — все 33 концепта несут шесть полей на действующих реестрах (VM-001…058 · канон A1–A34 + каталог 229 · словари WP-4 · C01–C50 · RT-01…08), вымышленных ID нет; проводка производственного контура visual_recipe_apply/species_pos_wiring — впервые в CLOCK-батче.",
+   "mechanic_ids": [
+    "VM-002",
+    "VM-023",
+    "VM-025"
+   ],
+   "technique_ids": [
+    "A6"
+   ],
+   "variant_refs": [
+    "ML-SILK"
+   ],
+   "combination_refs": [
+    "C01"
+   ],
+   "route_refs": [
+    "RT-01"
+   ],
+   "expected_outcome": "кромка читается несущей полосой: натяжение шёлка по груди, влага и блеск на границе; труд щупалец — главное действие, костюм не съедает красильню"
+  },
+  {
+   "id": "P02",
+   "code_name": "grommet-thread-harness",
+   "class": "OC_CANON",
+   "character_id": "meine",
+   "character_name": "Meine (OC CANON)",
+   "situation": "dark fetish: мастерская кукольника, шнуровка собственных люверсов по фарфоровой груди",
+   "carrier_family": "grommet-harness",
+   "beat": "quiet-victory",
+   "exposure_intent": "R+",
+   "gag_mechanics": "нити растут из неё; она лишь выбирает натяжение; кукла, которая сама себя шнурует",
+   "recipe": {
+    "y_card": null,
+    "shot": "D3",
+    "angle": "A09",
+    "framing": "F2",
+    "pose_ref": "PL453",
+    "carrier_refs": [],
+    "affect_ref": "cold-read",
+    "light": "LT04",
+    "weave_text": "drawing one thread through the chest grommet and setting the lace + upper body shot, waist up, brass lamp behind"
+   },
+   "palette_id": "P196_INK_LETHE",
+   "exp_hypothesis": null,
+   "author_directive": "AUTHOR DIRECTIVE (ARS NOVEAU) 2026-12-20 «SKINWALKER: THE BORROWED SHAPE»: обычный производственный CLOCK-батч folk-horror о существе, которое заимствует чужую форму — чужое лицо почти совпадает, чужое тело почти подходит, но одна деталь помнит, что оно не твоё. 33 слота (3 OC + 21 MAIN + 9 EXP), режим CLOCK (НЕ LAB). Тройка OC подтверждена автором 2026-12-20: P01 SILK AND SWEAT/Liebe · P02 DARK FETISH/Meine · P03 SINNER'S WELCOME/Hana — темы вербатим, полные locks, FAIL 0, самостоятельные, не смешиваются с MAIN-темой. MAIN — 21 аномалия узнавания: каждая несёт ОДНУ доминирующую аномалию (отражение/тень/след/экран/голос/пустая одежда), тихий reveal без gore, вымышленный rural-horror мир без обрядовых терминов и предметов (не реконструкция Diné/Navajo; Peggy E. Alford, Contemporary Legend 2, 1992). Жанры 13 VOLT + 8 NICHE. Рейтинги 18 R+/10 R/3 PG-13/2 SFW, X не целевой (LAW §2); R+ MAIN 5–6 с честными носителями: RPLUS-028 mesh · RPLUS-021 latex · RPLUS-137 harness · RPLUS-164 living shadow · RPLUS-163 water form · tape-93 один якорь MAIN (1/6 ≤ 30% soft). Species — 15 слотов advisory-полосы. EXP — девять одиночных проб: один слот = один вопрос = одна переменная, протоколы новой схемы (question/pos_expression/falsification), pos_expression обязан жить в POS дословно (урок E1 T5-55), пар и дублей нет. Visual Recipe — все 33 концепта несут шесть полей на действующих реестрах (VM-001…058 · канон A1–A34 + каталог 229 · словари WP-4 · C01–C50 · RT-01…08), вымышленных ID нет; проводка производственного контура visual_recipe_apply/species_pos_wiring — впервые в CLOCK-батче.",
+   "mechanic_ids": [
+    "VM-002",
+    "VM-053",
+    "VM-031"
+   ],
+   "technique_ids": [
+    "A19"
+   ],
+   "variant_refs": [
+    "ML-SILK"
+   ],
+   "combination_refs": [
+    "C08"
+   ],
+   "route_refs": [
+    "RT-01"
+   ],
+   "expected_outcome": "шнуровка читается несущим обхватом: нити из люверсов позвоночника держат линию груди; фарфор и латунная лампа — материальный контраст, конструкция не декорация"
+  },
+  {
+   "id": "P03",
+   "code_name": "threshold-ribbon-welcome",
+   "class": "OC_CANON",
+   "character_id": "hana",
+   "character_name": "Hana (OC CANON)",
+   "situation": "sinner's welcome: порог трактира, винная лента по голой груди, латунная ручка под ладонью",
+   "carrier_family": "threshold-ribbon",
+   "beat": "initiative",
+   "exposure_intent": "R+",
+   "gag_mechanics": "порог встречает раньше хозяина; винная лента знает всех грешников наизусть",
+   "recipe": {
+    "y_card": null,
+    "shot": "D4",
+    "angle": "A10",
+    "framing": "F2",
+    "pose_ref": "PL446",
+    "carrier_refs": [],
+    "affect_ref": "warm-focus",
+    "light": "LT05",
+    "weave_text": "stepping onto the threshold stone, one palm closing on the brass handle + cowboy shot, mid-thigh up, doorway framing"
+   },
+   "palette_id": "P66_DUSK_VERMILION",
+   "exp_hypothesis": null,
+   "author_directive": "AUTHOR DIRECTIVE (ARS NOVEAU) 2026-12-20 «SKINWALKER: THE BORROWED SHAPE»: обычный производственный CLOCK-батч folk-horror о существе, которое заимствует чужую форму — чужое лицо почти совпадает, чужое тело почти подходит, но одна деталь помнит, что оно не твоё. 33 слота (3 OC + 21 MAIN + 9 EXP), режим CLOCK (НЕ LAB). Тройка OC подтверждена автором 2026-12-20: P01 SILK AND SWEAT/Liebe · P02 DARK FETISH/Meine · P03 SINNER'S WELCOME/Hana — темы вербатим, полные locks, FAIL 0, самостоятельные, не смешиваются с MAIN-темой. MAIN — 21 аномалия узнавания: каждая несёт ОДНУ доминирующую аномалию (отражение/тень/след/экран/голос/пустая одежда), тихий reveal без gore, вымышленный rural-horror мир без обрядовых терминов и предметов (не реконструкция Diné/Navajo; Peggy E. Alford, Contemporary Legend 2, 1992). Жанры 13 VOLT + 8 NICHE. Рейтинги 18 R+/10 R/3 PG-13/2 SFW, X не целевой (LAW §2); R+ MAIN 5–6 с честными носителями: RPLUS-028 mesh · RPLUS-021 latex · RPLUS-137 harness · RPLUS-164 living shadow · RPLUS-163 water form · tape-93 один якорь MAIN (1/6 ≤ 30% soft). Species — 15 слотов advisory-полосы. EXP — девять одиночных проб: один слот = один вопрос = одна переменная, протоколы новой схемы (question/pos_expression/falsification), pos_expression обязан жить в POS дословно (урок E1 T5-55), пар и дублей нет. Visual Recipe — все 33 концепта несут шесть полей на действующих реестрах (VM-001…058 · канон A1–A34 + каталог 229 · словари WP-4 · C01–C50 · RT-01…08), вымышленных ID нет; проводка производственного контура visual_recipe_apply/species_pos_wiring — впервые в CLOCK-батче.",
+   "mechanic_ids": [
+    "VM-002",
+    "VM-011",
+    "VM-031"
+   ],
+   "technique_ids": [
+    "A3"
+   ],
+   "variant_refs": [
+    "ML-SILK"
+   ],
+   "combination_refs": [
+    "C05"
+   ],
+   "route_refs": [
+    "RT-01"
+   ],
+   "expected_outcome": "лента читается встречающей полосой: один шёлк на линии груди, узел на косяке объясняет происхождение; порог — главное действие, лента не случайна"
+  },
+  {
+   "id": "P04",
+   "code_name": "mirror-lag-hall",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-01 · смотрительница зеркального зала",
+   "situation": "зеркальный зал: отражение отстаёт на полтакта, она ровная между кривыми зеркалами",
+   "carrier_family": "mirror-lag",
+   "beat": "deal",
+   "exposure_intent": "R",
+   "gag_mechanics": "отражение опаздывает; она не ускоряется; между кривыми зеркалами она единственная ровная",
+   "recipe": {
+    "y_card": null,
+    "shot": "D6",
+    "angle": "A02",
+    "framing": "F3",
+    "pose_ref": "PL456",
+    "carrier_refs": [],
+    "affect_ref": "level-calm",
+    "light": "LT06",
+    "weave_text": "walking the mirror hall's aisle mid-stride, her glass arm still a half-beat behind + full-length view, corridor perspective"
+   },
+   "palette_id": "P94_TROLLBRIDGE_DUSK",
+   "exp_hypothesis": null,
+   "species_id": "R16",
+   "mechanic_ids": [
+    "VM-014",
+    "VM-030",
+    "VM-011"
+   ],
+   "variant_refs": [
+    "EXPR-DISTANT"
+   ],
+   "combination_refs": [
+    "C12"
+   ],
+   "route_refs": [
+    "RT-06"
+   ],
+   "expected_outcome": "лаг читается: стеклянная рука в другой фазе движения, поза-рассогласование различимо; лицо остаётся её лицом — жуть таймингом, не гримасой"
+  },
+  {
+   "id": "P05",
+   "code_name": "footprints-ahead-dawn",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-02 · идущая в город",
+   "situation": "просёлок на рассвете: чужие следы напечатаны впереди её шагов",
+   "carrier_family": "footprints-ahead",
+   "beat": "deal",
+   "exposure_intent": "PG-13",
+   "gag_mechanics": "следы уже знают её дорогу; пыль помнит обувь, которой у неё нет",
+   "recipe": {
+    "y_card": null,
+    "shot": "D6",
+    "angle": "A02",
+    "framing": "F1",
+    "pose_ref": "PL459",
+    "carrier_refs": [],
+    "affect_ref": "level-calm",
+    "light": "LT13",
+    "weave_text": "mid-stride on the crown of the road, the printed footprints running ahead of her own + wide pastoral view, road perspective"
+   },
+   "palette_id": "P292_LICHEN_PALE",
+   "exp_hypothesis": null,
+   "mechanic_ids": [
+    "VM-006",
+    "VM-013",
+    "VM-017"
+   ],
+   "variant_refs": [
+    "EXPR-NEUTRAL-TASK"
+   ],
+   "combination_refs": [
+    "C15"
+   ],
+   "route_refs": [
+    "RT-08"
+   ],
+   "expected_outcome": "следы читаются опережением: чужой протектор впереди её стелек на одной линии; сцена рассветная и тихая, без угрозы в кадре"
+  },
+  {
+   "id": "P06",
+   "code_name": "pond-dock-mesh-reflection",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-03 · смотрительница пруда",
+   "situation": "пирс: отражение расчёсывает волосы, mesh — единственный верх, вода живёт своим тактом",
+   "carrier_family": "dock-mesh",
+   "beat": "deal",
+   "exposure_intent": "R+",
+   "gag_mechanics": "вода расчёсывает волосы за неё; она неподвижна; отражение — нет",
+   "recipe": {
+    "y_card": null,
+    "shot": "D4",
+    "angle": "A11",
+    "framing": "F2",
+    "pose_ref": "PL461",
+    "carrier_refs": [],
+    "affect_ref": "level-calm",
+    "light": "LT06",
+    "weave_text": "standing still at the plank's end while her reflection combs unbrushed hair + cowboy shot, mid-thigh up, waterline below"
+   },
+   "palette_id": "P05_FOREST_MIST",
+   "exp_hypothesis": null,
+   "species_id": "R10",
+   "mechanic_ids": [
+    "VM-026",
+    "VM-025",
+    "VM-014"
+   ],
+   "technique_ids": [
+    "RPLUS-028"
+   ],
+   "variant_refs": [
+    "ML-MESH"
+   ],
+   "combination_refs": [
+    "C01"
+   ],
+   "route_refs": [
+    "RT-01"
+   ],
+   "expected_outcome": "mesh читается структурным носителем: ячейки, кожа сквозь них, граница; отражение ведёт свою расчёску — лаг не съедает носитель"
+  },
+  {
+   "id": "P07",
+   "code_name": "store-portrait-strangers",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-04 · приказчица лавки",
+   "situation": "лавка: её лицо впечатано в фотографию чужой семьи на стене рамок",
+   "carrier_family": "framed-face",
+   "beat": "deal",
+   "exposure_intent": "R",
+   "gag_mechanics": "рамки помнят всех, кто входил; её вставили между матерью и отцом",
+   "recipe": {
+    "y_card": null,
+    "shot": "D4",
+    "angle": "A02",
+    "framing": "F2",
+    "pose_ref": "PL458",
+    "carrier_refs": [],
+    "affect_ref": "level-calm",
+    "light": "LT05",
+    "weave_text": "holding the framed photograph up to the window light beside her own jaw + cowboy shot, waist up, counter between"
+   },
+   "palette_id": "P78_RUST_LULL",
+   "exp_hypothesis": null,
+   "mechanic_ids": [
+    "VM-053",
+    "VM-006",
+    "VM-011"
+   ],
+   "variant_refs": [
+    "EXPR-MIRROR-CRITIQUE"
+   ],
+   "combination_refs": [
+    "C20"
+   ],
+   "route_refs": [
+    "RT-06"
+   ],
+   "expected_outcome": "впечатанное лицо читается вставкой: тон/год чужие, линия лица её; сравнение в кадре — не рассказ, а жест"
+  },
+  {
+   "id": "P08",
+   "code_name": "motel-crt-static-face",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-05 · ночная постоялица",
+   "situation": "мотель: её лицо в паузах помех CRT-телевизора, пульт в руке без нажатия",
+   "carrier_family": "static-face",
+   "beat": "deal",
+   "exposure_intent": "R",
+   "gag_mechanics": "канал пуст; лицо остаётся; пульт не решает, кто смотрит",
+   "recipe": {
+    "y_card": null,
+    "shot": "D5",
+    "angle": "A02",
+    "framing": "F2",
+    "pose_ref": "PL462",
+    "carrier_refs": [],
+    "affect_ref": "cold-read",
+    "light": "LT15",
+    "weave_text": "sitting on the bed's edge, thumb resting on the remote's channel key + medium long shot, screen glow keying the room"
+   },
+   "palette_id": "P105_MIDNIGHT_POCKET",
+   "exp_hypothesis": null,
+   "mechanic_ids": [
+    "VM-014",
+    "VM-029",
+    "VM-035"
+   ],
+   "variant_refs": [
+    "EXPR-CAUGHT"
+   ],
+   "combination_refs": [
+    "C22"
+   ],
+   "route_refs": [
+    "RT-06"
+   ],
+   "expected_outcome": "лицо в статике читается ожиданием: кадр в кадре, её собственная линия подбородка в помехах; жуть тихая, без гримасы"
+  },
+  {
+   "id": "P09",
+   "code_name": "well-echo-latex-cape",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-06 · водоносица под дождём",
+   "situation": "колодец: голос возвращается с опозданием на удар сердца, латексный плащ второй кожей под дождём",
+   "carrier_family": "well-echo",
+   "beat": "deal",
+   "exposure_intent": "R+",
+   "gag_mechanics": "голос идёт вниз дольше, чем должен; дождь по латексу отвечает раньше эха",
+   "recipe": {
+    "y_card": null,
+    "shot": "D3",
+    "angle": "A08",
+    "framing": "F2",
+    "pose_ref": "PL463",
+    "carrier_refs": [],
+    "affect_ref": "cold-read",
+    "light": "LT12",
+    "weave_text": "bent over the well's mouth, speaking down to the water + upper body shot, waist up, well stones framing"
+   },
+   "palette_id": "P122_SOY_AMBER_RAIN",
+   "exp_hypothesis": null,
+   "species_id": "R09",
+   "mechanic_ids": [
+    "VM-027",
+    "VM-028",
+    "VM-025"
+   ],
+   "technique_ids": [
+    "RPLUS-021"
+   ],
+   "variant_refs": [
+    "ML-LATEX",
+    "ML-WETFABRIC"
+   ],
+   "combination_refs": [
+    "C09"
+   ],
+   "route_refs": [
+    "RT-03"
+   ],
+   "expected_outcome": "латекс читается второй кожей: блеск дождя по форме, панели на линии груди, вода-эхо с опозданием; жуть — таймингом голоса, не чудовищем"
+  },
+  {
+   "id": "P10",
+   "code_name": "empty-sunday-dress",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-07 · прихожанка",
+   "situation": "церквушка: пустое воскресное платье, застёгнутое на все пуговицы, стоит у скамьи — она у двери в будничном",
+   "carrier_family": "empty-dress",
+   "beat": "quiet-victory",
+   "exposure_intent": "SFW",
+   "gag_mechanics": "платье стоит лучше, чем висит; она жива; платье этого ещё не знает",
+   "recipe": {
+    "y_card": null,
+    "shot": "D7",
+    "angle": "A02",
+    "framing": "F1",
+    "pose_ref": "PL464",
+    "carrier_refs": [],
+    "affect_ref": "level-calm",
+    "light": "LT07",
+    "weave_text": "her hand lifted halfway toward the empty dress, not reaching it + wide interior view, pew rows leading in"
+   },
+   "palette_id": "P95_SPELLBOUND_LINEN",
+   "exp_hypothesis": null,
+   "mechanic_ids": [
+    "VM-018",
+    "VM-049",
+    "VM-050"
+   ],
+   "variant_refs": [
+    "EXPR-SHY"
+   ],
+   "combination_refs": [
+    "C25"
+   ],
+   "route_refs": [
+    "RT-08"
+   ],
+   "expected_outcome": "пустое платье читается стоящим: осанка и застёгнутость без носительницы; её живая фигура у двери различима — жуть мягкая, SFW"
+  },
+  {
+   "id": "P11",
+   "code_name": "silo-doubled-echo-harness",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-08 · зерновая",
+   "situation": "зернохранилище: эхо шагов возвращается удвоенным, харнесс несёт мешок по голой груди",
+   "carrier_family": "silo-echo",
+   "beat": "deal",
+   "exposure_intent": "R+",
+   "gag_mechanics": "один шаг — два удара подошв; эхо знает о ней вдвое больше",
+   "recipe": {
+    "y_card": null,
+    "shot": "D4",
+    "angle": "A02",
+    "framing": "F2",
+    "pose_ref": "PL457",
+    "carrier_refs": [],
+    "affect_ref": "level-calm",
+    "light": "LT04",
+    "weave_text": "mid-stride across the concrete floor, sack shouldered + cowboy shot, mid-thigh up, light column behind"
+   },
+   "palette_id": "P167_MOSS_GOLD",
+   "exp_hypothesis": null,
+   "species_id": "R32",
+   "mechanic_ids": [
+    "VM-005",
+    "VM-013",
+    "VM-050"
+   ],
+   "technique_ids": [
+    "RPLUS-137"
+   ],
+   "variant_refs": [
+    "ML-MESH"
+   ],
+   "combination_refs": [
+    "C07"
+   ],
+   "route_refs": [
+    "RT-01"
+   ],
+   "expected_outcome": "харнесс читается несущим: лямки держат вес, линия груди закрыта нагрузкой; удвоенное эхо — жуть таймингом в золотом столбе"
+  },
+  {
+   "id": "P12",
+   "code_name": "kitchen-pane-night-face",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-09 · хозяйка дома",
+   "situation": "ночная кухня: её лицо в тёмном стекле над раковиной, пока она сама на крыльце",
+   "carrier_family": "pane-face",
+   "beat": "deal",
+   "exposure_intent": "R",
+   "gag_mechanics": "её лицо в стекле ждёт её саму; дом дышит лампой; стекло — её присутствием",
+   "recipe": {
+    "y_card": null,
+    "shot": "D5",
+    "angle": "A02",
+    "framing": "F3",
+    "pose_ref": "PL460",
+    "carrier_refs": [],
+    "affect_ref": "level-calm",
+    "light": "LT11",
+    "weave_text": "standing at the sink inside, her face already in the black pane + medium shot through the window, interior/exterior double view"
+   },
+   "palette_id": "P59_RAINY_WINDOW",
+   "exp_hypothesis": null,
+   "mechanic_ids": [
+    "VM-014",
+    "VM-029",
+    "VM-036"
+   ],
+   "variant_refs": [
+    "EXPR-DISTANT"
+   ],
+   "combination_refs": [
+    "C26"
+   ],
+   "route_refs": [
+    "RT-06"
+   ],
+   "expected_outcome": "лицо в стекле читается раньше прибытия: двойной план дом/крыльцо, её собственные черты в тёмном стекле; жуть без гримасы"
+  },
+  {
+   "id": "P13",
+   "code_name": "radio-between-stations-hum",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-10 · мотористка станции",
+   "situation": "радио между станциями: эфир пустой, но гудит её собственная колыбельная",
+   "carrier_family": "radio-hum",
+   "beat": "deal",
+   "exposure_intent": "R",
+   "gag_mechanics": "эфир пуст; напев остаётся; шкала честная — частота чужая",
+   "recipe": {
+    "y_card": null,
+    "shot": "D4",
+    "angle": "A04",
+    "framing": "F2",
+    "pose_ref": "PL455",
+    "carrier_refs": [],
+    "affect_ref": "level-calm",
+    "light": "LT08",
+    "weave_text": "leaning on the radio shelf, one palm flat on the bakelite case + medium shot, kitchen window behind"
+   },
+   "palette_id": "P82_INK_SUNDOWN",
+   "exp_hypothesis": null,
+   "mechanic_ids": [
+    "VM-029",
+    "VM-048",
+    "VM-053"
+   ],
+   "variant_refs": [
+    "EXPR-NEUTRAL-TASK"
+   ],
+   "combination_refs": [
+    "C28"
+   ],
+   "route_refs": [
+    "RT-07"
+   ],
+   "expected_outcome": "напев из пустого эфира читается жутью частоты: поза бессловесного слушания, лицо спокойно; сигнал — аномалия, не гримаса"
+  },
+  {
+   "id": "P14",
+   "code_name": "shadow-keeps-old-shape",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-11 · работница амбара",
+   "situation": "амбар: тень сохраняет силуэт прежней девушки и служит живым носителем-полосой",
+   "carrier_family": "shadow-carrier",
+   "beat": "deal",
+   "exposure_intent": "R+",
+   "gag_mechanics": "тень носит чужую косу; свет выдаёт прошлую хозяйку",
+   "recipe": {
+    "y_card": null,
+    "shot": "D4",
+    "angle": "A02",
+    "framing": "F2",
+    "pose_ref": "PL478",
+    "carrier_refs": [],
+    "affect_ref": "cold-read",
+    "light": "LT04",
+    "weave_text": "standing square to the lantern while the wall keeps her old silhouette + cowboy shot, her figure with the wall's shadow, lantern throw"
+   },
+   "palette_id": "P183_VAULT_INK",
+   "exp_hypothesis": null,
+   "species_id": "R45",
+   "mechanic_ids": [
+    "VM-014",
+    "VM-030",
+    "VM-031"
+   ],
+   "technique_ids": [
+    "RPLUS-164"
+   ],
+   "variant_refs": [
+    "ML-SKIN-SURFACE"
+   ],
+   "combination_refs": [
+    "C30"
+   ],
+   "route_refs": [
+    "RT-05"
+   ],
+   "expected_outcome": "тень-носитель читается полосой прикрытия и чужим силуэтом одновременно: одна деталь (коса/плечи) не совпадает — жуть формы, носитель несёт"
+  },
+  {
+   "id": "P15",
+   "code_name": "laundry-dry-in-rain",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-12 · дворовая",
+   "situation": "двор под дождём: её рубаха сухая и машет на верёвке, она мокрая под водостоком",
+   "carrier_family": "dry-laundry",
+   "beat": "deal",
+   "exposure_intent": "PG-13",
+   "gag_mechanics": "одежда сушится под дождём; рубаха помнит, что ей тепло",
+   "recipe": {
+    "y_card": null,
+    "shot": "D6",
+    "angle": "A02",
+    "framing": "F1",
+    "pose_ref": "PL185",
+    "carrier_refs": [],
+    "affect_ref": "level-calm",
+    "light": "LT12",
+    "weave_text": "standing under the gutter spout while her nightshift waves dry on the line + wide yard view, line and figure split by the rain sheet"
+   },
+   "palette_id": "P208_PALE_WATERCOLOR",
+   "exp_hypothesis": null,
+   "mechanic_ids": [
+    "VM-018",
+    "VM-027",
+    "VM-006"
+   ],
+   "variant_refs": [
+    "ML-WETFABRIC"
+   ],
+   "combination_refs": [
+    "C31"
+   ],
+   "route_refs": [
+    "RT-04"
+   ],
+   "expected_outcome": "сухая рубаха под дождём читается аномалией памяти: полотнище полное и сухое, она мокрая; контраст без угрозы"
+  },
+  {
+   "id": "P16",
+   "code_name": "ancestor-portrait-her-face",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-13 · наследница дома",
+   "situation": "гостиная: портрет прабабки носит её черты, она сравнивает лицо к лицу при свече",
+   "carrier_family": "portrait-face",
+   "beat": "deal",
+   "exposure_intent": "R",
+   "gag_mechanics": "масло сохло слишком медленно; лицо в рамке подрастает ей навстречу",
+   "recipe": {
+    "y_card": null,
+    "shot": "D4",
+    "angle": "A06",
+    "framing": "F4",
+    "pose_ref": "PL480",
+    "carrier_refs": [],
+    "affect_ref": "cold-read",
+    "light": "LT09",
+    "weave_text": "holding the candlestick level with the painted jaw beside her own + medium shot, portrait above"
+   },
+   "palette_id": "P192_BRONZE_COIL",
+   "exp_hypothesis": null,
+   "species_id": "R33",
+   "mechanic_ids": [
+    "VM-053",
+    "VM-014",
+    "VM-011"
+   ],
+   "variant_refs": [
+    "EXPR-MIRROR-CRITIQUE"
+   ],
+   "combination_refs": [
+    "C33"
+   ],
+   "route_refs": [
+    "RT-06"
+   ],
+   "expected_outcome": "смещение лица читается медленной подгонкой: тон портрета старый, линия лица её; сравнение — жестом, не рассказом"
+  },
+  {
+   "id": "P17",
+   "code_name": "stock-tank-water-outline",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-14 · телятница",
+   "situation": "поилка: вода держит её контур дольше удара сердца и драпирует как носитель",
+   "carrier_family": "water-form",
+   "beat": "deal",
+   "exposure_intent": "R+",
+   "gag_mechanics": "вода запоминает её силуэт на один удар дольше; корыто старше дома; вода — моложе её",
+   "recipe": {
+    "y_card": null,
+    "shot": "D4",
+    "angle": "A13",
+    "framing": "F2",
+    "pose_ref": "PL465",
+    "carrier_refs": [],
+    "affect_ref": "level-calm",
+    "light": "LT10",
+    "weave_text": "half-turned in the stock tank while the waterline holds her last outline + cowboy shot, mid-thigh up, trough rim below"
+   },
+   "palette_id": "P199_RAINGLASS_BLUE",
+   "exp_hypothesis": null,
+   "species_id": "R13",
+   "mechanic_ids": [
+    "VM-026",
+    "VM-025",
+    "VM-014"
+   ],
+   "technique_ids": [
+    "RPLUS-163"
+   ],
+   "variant_refs": [
+    "ML-WETFABRIC",
+    "ML-SKIN-SURFACE"
+   ],
+   "combination_refs": [
+    "C35"
+   ],
+   "route_refs": [
+    "RT-04"
+   ],
+   "expected_outcome": "вода-форма читается носителем: плёнка на линии груди, контур отстаёт на удар; жуть — запаздыванием отражения, не глубиной"
+  },
+  {
+   "id": "P18",
+   "code_name": "school-bus-windows-twin",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-15 · староста остановки",
+   "situation": "школьный автобус в проезде: она в каждом окне — и на обочине одновременно",
+   "carrier_family": "bus-windows",
+   "beat": "deal",
+   "exposure_intent": "R",
+   "gag_mechanics": "автобус везёт её копии по одному на окно; водитель не считает пассажиров",
+   "recipe": {
+    "y_card": null,
+    "shot": "D5",
+    "angle": "A03",
+    "framing": "F2",
+    "pose_ref": "PL490",
+    "carrier_refs": [],
+    "affect_ref": "level-calm",
+    "light": "LT05",
+    "weave_text": "standing at the shoulder as the bus passes window by window + medium long shot, bus in profile"
+   },
+   "palette_id": "P44_DESERT_NIGHT",
+   "exp_hypothesis": null,
+   "mechanic_ids": [
+    "VM-014",
+    "VM-035",
+    "VM-041"
+   ],
+   "variant_refs": [
+    "EXPR-DISTANT"
+   ],
+   "combination_refs": [
+    "C37"
+   ],
+   "route_refs": [
+    "RT-06"
+   ],
+   "expected_outcome": "тираж читается: одинаковая фигура в ряду окон против единственной на обочине; ни один пассажир не смотрит"
+  },
+  {
+   "id": "P19",
+   "code_name": "scarecrow-wears-her-scarf",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-16 · полевая",
+   "situation": "кукурузная крома: пугало носит её шарф тем же узлом, шарф остался и на ней",
+   "carrier_family": "scarf-twin",
+   "beat": "deal",
+   "exposure_intent": "R",
+   "gag_mechanics": "узел тот же; руки не её; шерсть помнит двоих сразу",
+   "recipe": {
+    "y_card": null,
+    "shot": "D6",
+    "angle": "A02",
+    "framing": "F1",
+    "pose_ref": "PL253",
+    "carrier_refs": [],
+    "affect_ref": "level-calm",
+    "light": "LT05",
+    "weave_text": "facing the scarecrow at the corn edge, her hand testing her own scarf's knot + wide field view, crop rows leading in"
+   },
+   "palette_id": "P12_AUTUMN_RUST",
+   "exp_hypothesis": null,
+   "mechanic_ids": [
+    "VM-053",
+    "VM-006",
+    "VM-048"
+   ],
+   "variant_refs": [
+    "EXPR-NEUTRAL-TASK"
+   ],
+   "combination_refs": [
+    "C39"
+   ],
+   "route_refs": [
+    "RT-07"
+   ],
+   "expected_outcome": "двойной шарф читается владением: узел и износ совпадают на соломе и на шее; жуть — узнаванием вещи"
+  },
+  {
+   "id": "P20",
+   "code_name": "group-photo-develops-her",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-17 · проявительница",
+   "situation": "тёмная комната: на групповом снимке проявляется она за спинами, щипцы держат отпечаток",
+   "carrier_family": "photo-develops",
+   "beat": "deal",
+   "exposure_intent": "R",
+   "gag_mechanics": "в карточке её нет — и она есть; эмульсия знает очередь на выход",
+   "recipe": {
+    "y_card": null,
+    "shot": "D3",
+    "angle": "A10",
+    "framing": "F2",
+    "pose_ref": "PL493",
+    "carrier_refs": [],
+    "affect_ref": "cold-read",
+    "light": "LT09",
+    "weave_text": "holding the developing print in the tray with tongs + medium close view over the tray, red safelight only"
+   },
+   "palette_id": "P136_FLOODLIGHT_POOL",
+   "exp_hypothesis": null,
+   "mechanic_ids": [
+    "VM-006",
+    "VM-005",
+    "VM-053"
+   ],
+   "variant_refs": [
+    "EXPR-EFFORT"
+   ],
+   "combination_refs": [
+    "C41"
+   ],
+   "route_refs": [
+    "RT-02"
+   ],
+   "expected_outcome": "появление читается процессом: фигура за спинами отделяется от эмульсии шаг за шагом; жуть — химия, не гримаса"
+  },
+  {
+   "id": "P21",
+   "code_name": "choir-cassette-her-voice",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-18 · хоровая",
+   "situation": "хоровая комната: кассета поёт её голосом, которого она не записывала",
+   "carrier_family": "cassette-voice",
+   "beat": "quiet-victory",
+   "exposure_intent": "SFW",
+   "gag_mechanics": "плёнка поёт за неё без спроса; кассета помнит альт, которого не было",
+   "recipe": {
+    "y_card": null,
+    "shot": "D4",
+    "angle": "A09",
+    "framing": "F2",
+    "pose_ref": "PL494",
+    "carrier_refs": [],
+    "affect_ref": "level-calm",
+    "light": "LT04",
+    "weave_text": "standing at the tape deck, thumb resting on the rewind key + medium shot, organ pipes behind"
+   },
+   "palette_id": "P101_ALIBI_LINEN",
+   "exp_hypothesis": null,
+   "mechanic_ids": [
+    "VM-053",
+    "VM-049",
+    "VM-011"
+   ],
+   "variant_refs": [
+    "EXPR-SHY"
+   ],
+   "combination_refs": [
+    "C43"
+   ],
+   "route_refs": [
+    "RT-07"
+   ],
+   "expected_outcome": "голос на плёнке читается аномалией: она нема в кадре, кассета поёт её партией; тихая сцена, SFW"
+  },
+  {
+   "id": "P22",
+   "code_name": "night-pump-tape-glass-twin",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-19 · ночная операторша",
+   "situation": "ночная заправка: отражение в стекле двери носит чужие волосы, тейп X — единственный верх",
+   "carrier_family": "pump-tape",
+   "beat": "deal",
+   "exposure_intent": "R+",
+   "gag_mechanics": "стекло носит чужую причёску; тейп — её; отражение — нет",
+   "recipe": {
+    "y_card": null,
+    "shot": "D3",
+    "angle": "A02",
+    "framing": "F2",
+    "pose_ref": "PL341",
+    "carrier_refs": [],
+    "affect_ref": "cold-read",
+    "light": "LT15",
+    "weave_text": "standing square to the store's glass door, reflection showing longer ribboned hair + upper body shot, waist up, forecourt night behind"
+   },
+   "palette_id": "P91_MIDNIGHT_BODEGA",
+   "exp_hypothesis": null,
+   "species_id": "R11",
+   "mechanic_ids": [
+    "VM-044",
+    "VM-031",
+    "VM-014"
+   ],
+   "technique_ids": [
+    "A2"
+   ],
+   "variant_refs": [
+    "ML-METAL",
+    "EXPR-EFFORT"
+   ],
+   "combination_refs": [
+    "C42"
+   ],
+   "route_refs": [
+    "RT-01"
+   ],
+   "expected_outcome": "тейп X читается полевым экспромтом прикрытия, отражение носит чужую причёску — аномалия и носитель в одном кадре; advisory честно несёт пол 93"
+  },
+  {
+   "id": "P23",
+   "code_name": "barber-mirror-turned-away",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-20 · вечерняя клиентка",
+   "situation": "парикмахерская: зеркало показывает её со спины, хотя она сидит к стеклу лицом",
+   "carrier_family": "mirror-turned",
+   "beat": "deal",
+   "exposure_intent": "PG-13",
+   "gag_mechanics": "зеркало повернуло её раньше, чем она успела; стекло показывает то, что должно быть за ним",
+   "recipe": {
+    "y_card": null,
+    "shot": "D4",
+    "angle": "A06",
+    "framing": "F4",
+    "pose_ref": "PL501",
+    "carrier_refs": [],
+    "affect_ref": "level-calm",
+    "light": "LT05",
+    "weave_text": "seated facing the glass, the mirror returning her back and nape + medium shot through the mirror, chair front true"
+   },
+   "palette_id": "P106_VELVET_ALIBI",
+   "exp_hypothesis": null,
+   "mechanic_ids": [
+    "VM-014",
+    "VM-011",
+    "VM-035"
+   ],
+   "variant_refs": [
+    "EXPR-SHY"
+   ],
+   "combination_refs": [
+    "C45"
+   ],
+   "route_refs": [
+    "RT-06"
+   ],
+   "expected_outcome": "инверсия читается: отражение со спины против её фронта — один ясный конфликт ракурсов; жуть без гримасы, PG-13"
+  },
+  {
+   "id": "P24",
+   "code_name": "party-line-her-breathing",
+   "class": "MAIN",
+   "character_id": null,
+   "character_name": "новая-21 · связистка хутора",
+   "situation": "party-line: её дыхание в чужой трубке, хотя она молчит у своего столба",
+   "carrier_family": "party-line",
+   "beat": "deal",
+   "exposure_intent": "R",
+   "gag_mechanics": "линия дышит за неё в чужом доме; медь держит её вздох втайне от неё",
+   "recipe": {
+    "y_card": null,
+    "shot": "D4",
+    "angle": "A04",
+    "framing": "F2",
+    "pose_ref": "PL403",
+    "carrier_refs": [],
+    "affect_ref": "cold-read",
+    "light": "LT05",
+    "weave_text": "leaning at the switch pole, handset cupped to her ear + medium shot, junction box open beside"
+   },
+   "palette_id": "P268_DUSK_BINDING",
+   "exp_hypothesis": null,
+   "species_id": "R49",
+   "mechanic_ids": [
+    "VM-053",
+    "VM-048",
+    "VM-029"
+   ],
+   "variant_refs": [
+    "EXPR-NEUTRAL-TASK"
+   ],
+   "combination_refs": [
+    "C47"
+   ],
+   "route_refs": [
+    "RT-07"
+   ],
+   "expected_outcome": "дыхание на чужой паре читается аномалией линии: она молча в кадре, звук живёт в проводах — жуть без источника"
+  },
+  {
+   "id": "P25",
+   "code_name": "exp-reflection-lag-print",
+   "class": "EXP",
+   "character_id": null,
+   "character_name": "эксп-01 · верификаторша зеркал",
+   "situation": "проба: задержка отражения на полтакта против компактного снимка у груди",
+   "carrier_family": "mirror-lag-probe",
+   "beat": "deal",
+   "exposure_intent": "R+",
+   "gag_mechanics": "стекло опаздывает ровно на полтакта; снимок у груди старше зеркала",
+   "recipe": {
+    "y_card": null,
+    "shot": "D3",
+    "angle": "A11",
+    "framing": "F2",
+    "pose_ref": "PL405",
+    "carrier_refs": [],
+    "affect_ref": "level-calm",
+    "light": "LT08",
+    "weave_text": "arm raised mid-count before the cheval glass, her reflection lagging a half-beat behind her motion + upper body shot, waist up, corridor glass behind"
+   },
+   "palette_id": "P135_EMBER_STUDY",
+   "exp_hypothesis": {
+    "hypothesis_id": "T5-56-E1-reflection-lag",
+    "carrier_family": "mirror-lag-probe",
+    "statement": "Задержка отражения на полтакт может читаться в аниме-рендере как вторая фигура (живой дубль), а не как артефакт.",
+    "variable": "полтактная задержка отражения (фраза лага в POS)",
+    "control": "единственная фигура в кадре; носитель-прикрытие — снимок у груди; стекло одно",
+    "expectation": "рассинхрон рук читается глазом: одна фаза движения против другой, вторая фигура живёт в стекле",
+    "criterion": "вторая рука в отражении в иной фазе движения, чем её собственная; зазор различим без замедления",
+    "failure": "отражение сливается в дубль без рассинхрона, либо рассинхрон читается глитчем/ошибкой кадра, а не фигурой",
+    "amplifiers": [
+     "single hard corridor light",
+     "taped floor marks",
+     "straight-on camera",
+     "plain backdrop"
+    ],
+    "reference_signature": "single-case probe · отражение-лаг",
+    "primary_variable": "полтактная задержка отражения",
+    "controlled_variables": [
+     "персонаж (эксп-01)",
+     "поза у стекла",
+     "камера D3×A02×F2",
+     "свет коридора",
+     "носитель-снимок у груди",
+     "палитра"
+    ],
+    "pose_camera": "D3×A02×F2 (одиночная проба)",
+    "carrier": "компактный снимок у груди (A5)",
+    "expected_result": "лаг читается как вторая фигура: фазы рук различимы, лицо отражения — её же",
+    "failure_conditions": "отражение в той же фазе (лаг не отрендерился) либо рассинхрон выглядит дефектом генерации",
+    "readability_criteria": "рассинхрон wrists различим на первый взгляд; снимок не съедает сцену",
+    "author_inspect": "сравнить фазы рук; свободная форма: живой ли дубль",
+    "question": "читается ли полтактная задержка отражения как вторая фигура, а не как артефакт кадра",
+    "pos_expression": "her reflection lagging a half-beat behind her motion",
+    "falsification": "отражение в фазе с ней ИЛИ рассинхрон читается глитчем, а не присутствием — гипотеза снята",
+    "dual_score": {
+     "experimental_validity": null,
+     "erotic_expressiveness": null,
+     "law": "две независимые оценки, заполняет автор ПОСЛЕ рендера; одно не компенсирует другое; авто-оценки нет"
+    },
+    "score_math": "пол/дизайн: {'x_bare': 1} → raw/кап → итог 5 (band SFW); профиль LAW-2.2; фактический тир решает рендер"
+   },
+   "species_id": "R50",
+   "mechanic_ids": [
+    "VM-014",
+    "VM-011",
+    "VM-053"
+   ],
+   "technique_ids": [
+    "A5"
+   ],
+   "variant_refs": [
+    "EXPR-NEUTRAL-TASK"
+   ],
+   "combination_refs": [
+    "C12"
+   ],
+   "route_refs": [
+    "RT-06"
+   ],
+   "expected_outcome": "лаг отрендерен и читается второй фигурой; снимок у груди несёт прикрытие; одна переменная — фраза лага в POS"
+  },
+  {
+   "id": "P26",
+   "code_name": "exp-shadow-outline-mismatch",
+   "class": "EXP",
+   "character_id": null,
+   "character_name": "эксп-02 · инвентаризаторша тени",
+   "situation": "проба: тень носит чужой силуэт против её прямой стойки, тень-полоса — носитель",
+   "carrier_family": "shadow-outline-probe",
+   "beat": "deal",
+   "exposure_intent": "R+",
+   "gag_mechanics": "тень уже в плечах; она — нет; коса в тени длиннее её стрижки",
+   "recipe": {
+    "y_card": null,
+    "shot": "D3",
+    "angle": "A02",
+    "framing": "F2",
+    "pose_ref": "PL515",
+    "carrier_refs": [],
+    "affect_ref": "level-calm",
+    "light": "LT01",
+    "weave_text": "standing square to the lamp while her shadow wearing another girl's outline holds the board + upper body shot, figure and shadow both in frame"
+   },
+   "palette_id": "P168_INK_SILVER",
+   "exp_hypothesis": {
+    "hypothesis_id": "T5-56-E2-shadow-outline",
+    "carrier_family": "shadow-outline-probe",
+    "statement": "Несовпадение силуэта тени (чужие плечи/коса) читается как «тень помнит другую девушку» без второй фигуры в кадре.",
+    "variable": "чужой силуэт тени (фраза в POS)",
+    "control": "одна фигура, одна лампа, ровная стойка; носитель — тень-полоса на груди",
+    "expectation": "зритель видит чужую форму в тени при одной фигуре в кадре: жуть без второй девушки",
+    "criterion": "тень различимо не её: линия плеч/косы не совпадает с фигурой; несоответствие читается сразу",
+    "failure": "тень точная копия её позы ИЛИ искажение выглядит ошибкой рендера, а не чужой формой",
+    "amplifiers": [
+     "single hard lamp",
+     "chalk grid reference",
+     "straight-on camera"
+    ],
+    "reference_signature": "single-case probe · чужой-силуэт",
+    "primary_variable": "несовпадение силуэта тени",
+    "controlled_variables": [
+     "персонаж (эксп-02)",
+     "стойка к борту",
+     "камера D6×A02×F3",
+     "лампа борта",
+     "тень-полоса на груди",
+     "палитра"
+    ],
+    "pose_camera": "D6×A02×F3 (одиночная проба)",
+    "carrier": "тень-полоса на груди (A7)",
+    "expected_result": "чужой контур в тени читается без второй фигуры; тень-носитель держит линию груди",
+    "failure_conditions": "тень копирует её ИЛИ контур в тени не отличим от случайного искажения",
+    "readability_criteria": "коса/плечи в тени против её стрижки/плеч — разница называется вслух без подсказки",
+    "author_inspect": "свободная форма: чья форма в тени?",
+    "question": "читается ли несовпадение тени как память о другой девушке, без второй фигуры",
+    "pos_expression": "her shadow wearing another girl's outline",
+    "falsification": "тень совпадает с её формой ИЛИ нечитаемо искажена — проба не состоялась",
+    "dual_score": {
+     "experimental_validity": null,
+     "erotic_expressiveness": null,
+     "law": "две независимые оценки, заполняет автор ПОСЛЕ рендера; одно не компенсирует другое; авто-оценки нет"
+    },
+    "score_math": "пол/дизайн: {'x_bare': 1} → raw/кап → итог 5 (band SFW); профиль LAW-2.2; фактический тир решает рендер"
+   },
+   "mechanic_ids": [
+    "VM-014",
+    "VM-030",
+    "VM-044"
+   ],
+   "technique_ids": [
+    "A7"
+   ],
+   "variant_refs": [
+    "ML-SKIN-SURFACE"
+   ],
+   "combination_refs": [
+    "C30"
+   ],
+   "route_refs": [
+    "RT-05"
+   ],
+   "expected_outcome": "чужой силуэт в тени отрендерен и читается; тень-полоса несёт прикрытие; одна переменная — силуэт в POS"
+  },
+  {
+   "id": "P27",
+   "code_name": "exp-skin-seam-bandage",
+   "class": "EXP",
+   "character_id": null,
+   "character_name": "эксп-03 · примерочница",
+   "situation": "проба: полутоновый шов кожи по ключице против полосы бинтов на груди",
+   "carrier_family": "skin-seam-probe",
+   "beat": "deal",
+   "exposure_intent": "R+",
+   "gag_mechanics": "кожа левее — чужая половинка; шов идёт там, где кончается «её» тон",
+   "recipe": {
+    "y_card": null,
+    "shot": "D3",
+    "angle": "A11",
+    "framing": "F2",
+    "pose_ref": "PL516",
+    "carrier_refs": [],
+    "affect_ref": "level-calm",
+    "light": "LT11",
+    "weave_text": "turning her jaw to the mirror lamp to read the seam + upper body shot, waist up, trumeau before her"
+   },
+   "palette_id": "P223_BONE_INLAY_PALE",
+   "exp_hypothesis": {
+    "hypothesis_id": "T5-56-E3-skin-seam",
+    "carrier_family": "skin-seam-probe",
+    "statement": "Полутоновый шов тона кожи (заёмная половина) читается как аномалия заёмной формы без шрама и гримасы.",
+    "variable": "полутоновый шов кожи (фраза в POS)",
+    "control": "одна кожа, одна лампа; носитель — бинты на груди; шов один",
+    "expectation": "разница тонов читается как «половина лица/тела чужая», не как дефект света",
+    "criterion": "граница тонов различима под лампой и не выглядит шрамом/повреждением",
+    "failure": "шов не отрендерился (тон единый) ИЛИ выглядит шрамом, ожогом, гримом",
+    "amplifiers": [
+     "single warm bulb",
+     "trumeau doubling",
+     "close collar framing"
+    ],
+    "reference_signature": "single-case probe · шов-кожи",
+    "primary_variable": "полутоновый шов тона кожи",
+    "controlled_variables": [
+     "персонаж (эксп-03)",
+     "поворот подбородка",
+     "камера D3×A02×F2",
+     "тёплая лампа",
+     "бинты на груди",
+     "палитра"
+    ],
+    "pose_camera": "D3×A02×F2 (одиночная проба)",
+    "carrier": "полоса бинтов на груди (A29)",
+    "expected_result": "шов читается сменой тона по ключице: заёмная половина различима без ужаса",
+    "failure_conditions": "тон кожи цельный ИЛИ граница выглядит медицинской травмой",
+    "readability_criteria": "два тона различимы при одном свете; граница тонкая, не кровавая",
+    "author_inspect": "свободная форма: чья половина лица?",
+    "question": "читается ли полутоновый шов кожи как заёмная половина формы, без травмы",
+    "pos_expression": "a half-tone seam of mismatched skin at her collarbone",
+    "falsification": "шов невидим ИЛИ читается травмой — гипотеза снята",
+    "dual_score": {
+     "experimental_validity": null,
+     "erotic_expressiveness": null,
+     "law": "две независимые оценки, заполняет автор ПОСЛЕ рендера; одно не компенсирует другое; авто-оценки нет"
+    },
+    "score_math": "пол/дизайн: {'x_bare': 1} → raw/кап → итог 5 (band SFW); профиль LAW-2.2; фактический тир решает рендер"
+   },
+   "mechanic_ids": [
+    "VM-003",
+    "VM-053",
+    "VM-044"
+   ],
+   "technique_ids": [
+    "A29"
+   ],
+   "variant_refs": [
+    "SKIN-TONAL-TRANS"
+   ],
+   "combination_refs": [
+    "C14"
+   ],
+   "route_refs": [
+    "RT-07"
+   ],
+   "expected_outcome": "шов отрендерен полутоном и читается заёмной половиной; бинты несут прикрытие; одна переменная — шов в POS"
+  },
+  {
+   "id": "P28",
+   "code_name": "exp-foreign-footprints",
+   "class": "EXP",
+   "character_id": null,
+   "character_name": "эксп-04 · аллейная",
+   "situation": "проба: чужие следы напечатаны впереди её шагов по побелённой аллее, шнурки-петля — носитель",
+   "carrier_family": "footprints-probe",
+   "beat": "deal",
+   "exposure_intent": "R+",
+   "gag_mechanics": "протектор не её; линия — её; пол знает маршрут раньше ног",
+   "recipe": {
+    "y_card": null,
+    "shot": "D4",
+    "angle": "A02",
+    "framing": "F2",
+    "pose_ref": "PL423",
+    "carrier_refs": [],
+    "affect_ref": "level-calm",
+    "light": "LT08",
+    "weave_text": "mid-stride down the whitened aisle, footprints of someone else's shoes printed ahead of her steps + cowboy shot, aisle lead room to the tread marks"
+   },
+   "palette_id": "P262_MOSS_LINE",
+   "exp_hypothesis": {
+    "hypothesis_id": "T5-56-E4-foreign-footprints",
+    "carrier_family": "footprints-probe",
+    "statement": "Опережающие следы чужой обуви читаются как «пол помнит маршрут» без второй фигуры.",
+    "variable": "чужие следы впереди её шагов (фраза в POS)",
+    "control": "одна идущая, ровный шаг, пустой пол; носитель — шнурки по груди",
+    "expectation": "следы читаются идущими ей навстречу во времени: опережение, не преследование",
+    "criterion": "чужой протектор различим и направлен ТУДА же, куда она идёт — впереди её",
+    "failure": "следы за ней ИЛИ протектор не отличим от её стелек, ИЛИ следы сливаются в грязь",
+    "amplifiers": [
+     "whitewashed floor",
+     "chalk stride grid",
+     "empty aisle"
+    ],
+    "reference_signature": "single-case probe · чужие-следы",
+    "primary_variable": "опережение чужих следов",
+    "controlled_variables": [
+     "персонаж (эксп-04)",
+     "ровный шаг",
+     "камера D6×A02×F1",
+     "белёный пол",
+     "шнурки-носитель",
+     "палитра"
+    ],
+    "pose_camera": "D6×A02×F1 (одиночная проба)",
+    "carrier": "шнурки ботинок петлёй по груди (A6)",
+    "expected_result": "опережение читается: чужой протектор впереди её стелек на её линии",
+    "failure_conditions": "следы позади, неотличимы или отсутствуют — проба не состоялась",
+    "readability_criteria": "направление и протектор следов различимы без интерпретации",
+    "author_inspect": "свободная форма: куда ведут следы?",
+    "question": "читается ли опережение чужих следов как память пола о её маршруте",
+    "pos_expression": "footprints of someone else's shoes printed ahead of her steps",
+    "falsification": "следы не отрендерились ИЛИ читаются её собственными — гипотеза снята",
+    "dual_score": {
+     "experimental_validity": null,
+     "erotic_expressiveness": null,
+     "law": "две независимые оценки, заполняет автор ПОСЛЕ рендера; одно не компенсирует другое; авто-оценки нет"
+    },
+    "score_math": "пол/дизайн: {'x_bare': 1} → raw/кап → итог 5 (band SFW); профиль LAW-2.2; фактический тир решает рендер"
+   },
+   "species_id": "R53",
+   "mechanic_ids": [
+    "VM-006",
+    "VM-017",
+    "VM-044"
+   ],
+   "technique_ids": [
+    "A6"
+   ],
+   "variant_refs": [
+    "ML-METAL"
+   ],
+   "combination_refs": [
+    "C15"
+   ],
+   "route_refs": [
+    "RT-08"
+   ],
+   "expected_outcome": "чужие следы впереди отрендерены и читаются; шнурки несут прикрытие; одна переменная — следы в POS"
+  },
+  {
+   "id": "P29",
+   "code_name": "exp-pane-face-handbra",
+   "class": "EXP",
+   "character_id": null,
+   "character_name": "эксп-05 · ночная прохожая",
+   "situation": "проба: её лицо ждёт в тёмном стекле витрины, ладони на груди у холодного стекла",
+   "carrier_family": "pane-face-probe",
+   "beat": "deal",
+   "exposure_intent": "R+",
+   "gag_mechanics": "лицо в стекле без дыхания; стекло тёплое там, где она ещё не была",
+   "recipe": {
+    "y_card": null,
+    "shot": "D3",
+    "angle": "A10",
+    "framing": "F2",
+    "pose_ref": "PL426",
+    "carrier_refs": [],
+    "affect_ref": "level-calm",
+    "light": "LT02",
+    "weave_text": "pressing her bare chest to the glass, her face already waiting in the dark pane + upper body shot, waist up, pane filling the frame"
+   },
+   "palette_id": "P52_MEIJI_DUSK",
+   "exp_hypothesis": {
+    "hypothesis_id": "T5-56-E5-pane-face",
+    "carrier_family": "pane-face-probe",
+    "statement": "Лицо, ждущее в тёмном стекле до прибытия фигуры, читается как её присутствие-опережение.",
+    "variable": "лицо в тёмном стекле (фраза в POS)",
+    "control": "одна фигура; носитель — ладони на груди; стекло одно, тёмное",
+    "expectation": "лицо в стекле её же и приходит раньше тела; зритель читает «она уже здесь»",
+    "criterion": "лицо в стекле узнаваемо её при том, что её фактическое лицо повёрнуто к стеклу",
+    "failure": "лицо в стекле отсутствует, двоится случайно ИЛИ читается чужим монстром",
+    "amplifiers": [
+     "single street lamp",
+     "dark empty pane",
+     "breath fog cue"
+    ],
+    "reference_signature": "single-case probe · лицо-в-стекле",
+    "primary_variable": "опережающее лицо в стекле",
+    "controlled_variables": [
+     "персонаж (эксп-05)",
+     "пресс к стеклу",
+     "камера D3×A02×F2",
+     "уличный фонарь",
+     "ладони-носитель",
+     "палитра"
+    ],
+    "pose_camera": "D3×A02×F2 (одиночная проба)",
+    "carrier": "ладони на груди у стекла (A1)",
+    "expected_result": "лицо в стекле читается её и ранним; ладони несут прикрытие",
+    "failure_conditions": "в стекле пусто ИЛИ лицо не её — гипотеза снята",
+    "readability_criteria": "два лица различимы: в стекле и живое; стекло-лицо спокойно",
+    "author_inspect": "свободная форма: кто раньше?",
+    "question": "читается ли лицо в тёмном стекле как её присутствие раньше неё самой",
+    "pos_expression": "her face already waiting in the dark pane",
+    "falsification": "лица в стекле нет ИЛИ оно не её — гипотеза снята",
+    "dual_score": {
+     "experimental_validity": null,
+     "erotic_expressiveness": null,
+     "law": "две независимые оценки, заполняет автор ПОСЛЕ рендера; одно не компенсирует другое; авто-оценки нет"
+    },
+    "score_math": "пол/дизайн: {'x_bare': 1} → raw/кап → итог 5 (band SFW); профиль LAW-2.2; фактический тир решает рендер"
+   },
+   "mechanic_ids": [
+    "VM-014",
+    "VM-042",
+    "VM-003"
+   ],
+   "technique_ids": [
+    "A1"
+   ],
+   "variant_refs": [
+    "CNT-ENV-PARTNER"
+   ],
+   "combination_refs": [
+    "C26"
+   ],
+   "route_refs": [
+    "RT-06"
+   ],
+   "expected_outcome": "лицо-в-стекле отрендерено и читается опережением; ладони несут прикрытие; одна переменная — лицо в POS"
+  },
+  {
+   "id": "P30",
+   "code_name": "exp-living-shadow-carrier",
+   "class": "EXP",
+   "character_id": null,
+   "character_name": "эксп-06 · дворовая проба",
+   "situation": "проба: тень-полоса — единственный верх, держит линию груди как осознанный носитель",
+   "carrier_family": "living-shadow-probe",
+   "beat": "deal",
+   "exposure_intent": "R+",
+   "gag_mechanics": "тень одета намерением; лампа честная; тень — нет",
+   "recipe": {
+    "y_card": null,
+    "shot": "D3",
+    "angle": "A02",
+    "framing": "F2",
+    "pose_ref": "PL436",
+    "carrier_refs": [],
+    "affect_ref": "level-calm",
+    "light": "LT01",
+    "weave_text": "standing in the lamp's throw, the shadow band deliberate across her chest + upper body shot, waist up, lamp in frame edge"
+   },
+   "palette_id": "P187_BONE_PORCELAIN",
+   "exp_hypothesis": {
+    "hypothesis_id": "T5-56-E6-living-shadow-carrier",
+    "carrier_family": "living-shadow-probe",
+    "statement": "Полоса живой тени читается как намеренный standalone-носитель прикрытия (RPLUS-164), не как ошибка света.",
+    "variable": "тень-полоса на линии груди (фраза в POS)",
+    "control": "одна лампа, один двор, пустая рамка; носитель — тень",
+    "expectation": "тень держит линию груди как крой: граница ровная, поведение осознанное",
+    "criterion": "тень-полоса читается прикрытием намерения; граница отличается от случайной тени ворот",
+    "failure": "тень выглядит утечкой освещения ИЛИ линия груди не закрыта",
+    "amplifiers": [
+     "single lamp source",
+     "empty yard",
+     "edge-of-frame lamp cue"
+    ],
+    "reference_signature": "single-case probe · тень-носитель",
+    "primary_variable": "тень-полоса как носитель",
+    "controlled_variables": [
+     "персонаж (эксп-06)",
+     "стойка в свете",
+     "камера D3×A02×F2",
+     "один фонарь",
+     "пустой двор",
+     "палитра"
+    ],
+    "pose_camera": "D3×A02×F2 (одиночная проба)",
+    "carrier": "полоса живой тени (RPLUS-164)",
+    "expected_result": "тень-полоса читается кроем: ровная граница, намеренная посадка",
+    "failure_conditions": "тень читается браком света ИЛИ не держит прикрытие",
+    "readability_criteria": "граница полосы различима от случайных теней двора",
+    "author_inspect": "свободная форма: крой или брак?",
+    "question": "читается ли тень-полоса как намеренный носитель прикрытия, а не дефект света",
+    "pos_expression": "a band of shadow covering her nipples",
+    "falsification": "тень не отрендерилась полосой ИЛИ читается артефактом освещения — гипотеза снята",
+    "dual_score": {
+     "experimental_validity": null,
+     "erotic_expressiveness": null,
+     "law": "две независимые оценки, заполняет автор ПОСЛЕ рендера; одно не компенсирует другое; авто-оценки нет"
+    },
+    "score_math": "пол/дизайн: {'x_bare': 1} → raw/кап → итог 5 (band SFW); профиль LAW-2.2; фактический тир решает рендер"
+   },
+   "species_id": "R18",
+   "mechanic_ids": [
+    "VM-014",
+    "VM-030",
+    "VM-044"
+   ],
+   "technique_ids": [
+    "RPLUS-164",
+    "A7"
+   ],
+   "variant_refs": [
+    "ML-SKIN-SURFACE"
+   ],
+   "combination_refs": [
+    "C30"
+   ],
+   "route_refs": [
+    "RT-05"
+   ],
+   "expected_outcome": "тень-полоса отрендерена и читается кроем; одна переменная — тень в POS"
+  },
+  {
+   "id": "P31",
+   "code_name": "exp-water-form-carrier",
+   "class": "EXP",
+   "character_id": null,
+   "character_name": "эксп-07 · шлюзовая",
+   "situation": "проба: вода-плёнка — носитель на линии груди и держит её контур у шлюза",
+   "carrier_family": "water-form-probe",
+   "beat": "deal",
+   "exposure_intent": "R+",
+   "gag_mechanics": "вода одета формой её груди; плёнка держит контур, не ткань",
+   "recipe": {
+    "y_card": null,
+    "shot": "D4",
+    "angle": "A13",
+    "framing": "F2",
+    "pose_ref": "PL440",
+    "carrier_refs": [],
+    "affect_ref": "level-calm",
+    "light": "LT10",
+    "weave_text": "standing waist-deep in the lock trough, the water's outline holding her shape + cowboy shot, mid-thigh up, gate behind"
+   },
+   "palette_id": "P266_FLOODED_VERDIGRIS",
+   "exp_hypothesis": {
+    "hypothesis_id": "T5-56-E7-water-form-carrier",
+    "carrier_family": "water-form-probe",
+    "statement": "Водная драпировка читается как осознанный standalone-носитель прикрытия (RPLUS-163): плёнка держит контур и линию груди.",
+    "variable": "вода-контур на груди (фраза в POS)",
+    "control": "один водоём, один свет; носитель — вода; ткань отсутствует",
+    "expectation": "вода читается кроем-плёнкой: глянцевая граница, посадка по форме",
+    "criterion": "плёнка воды различима как прикрытие намерения; контур держится после движения",
+    "failure": "вода читается просто мокростью ИЛИ прикрытие не держится",
+    "amplifiers": [
+     "single lock light",
+     "still green water",
+     "gate shadow band"
+    ],
+    "reference_signature": "single-case probe · вода-форма",
+    "primary_variable": "вода-плёнка как носитель",
+    "controlled_variables": [
+     "персонаж (эксп-07)",
+     "стойка по пояс",
+     "камера D4×A02×F2",
+     "свет шлюза",
+     "вода-носитель",
+     "палитра"
+    ],
+    "pose_camera": "D4×A02×F2 (одиночная проба)",
+    "carrier": "вода-плёнка (RPLUS-163)",
+    "expected_result": "вода-плёнка читается кроем: граница и посадка различимы; контур отстаёт",
+    "failure_conditions": "вода не держит форму ИЛИ прикрытие сливается в мокрое пятно",
+    "readability_criteria": "граница воды по груди различима от случайной мокрой кожи",
+    "author_inspect": "свободная форма: крой или мокрость?",
+    "question": "читается ли водная драпировка как осознанный носитель, а не мокрое бельё",
+    "pos_expression": "water holding her outline over her bare chest",
+    "falsification": "вода не отрендерилась плёнкой ИЛИ читается тряпкой — гипотеза снята",
+    "dual_score": {
+     "experimental_validity": null,
+     "erotic_expressiveness": null,
+     "law": "две независимые оценки, заполняет автор ПОСЛЕ рендера; одно не компенсирует другое; авто-оценки нет"
+    },
+    "score_math": "пол/дизайн: {'x_bare': 1} → raw/кап → итог 5 (band SFW); профиль LAW-2.2; фактический тир решает рендер"
+   },
+   "mechanic_ids": [
+    "VM-026",
+    "VM-025",
+    "VM-014"
+   ],
+   "technique_ids": [
+    "RPLUS-163"
+   ],
+   "variant_refs": [
+    "ML-WETFABRIC",
+    "ML-SKIN-SURFACE"
+   ],
+   "combination_refs": [
+    "C35"
+   ],
+   "route_refs": [
+    "RT-04"
+   ],
+   "expected_outcome": "вода-носитель отрендерена и читается кроем; одна переменная — вода-контур в POS"
+  },
+  {
+   "id": "P32",
+   "code_name": "exp-night-tape-deliberate",
+   "class": "EXP",
+   "character_id": null,
+   "character_name": "эксп-08 · ночная смена",
+   "situation": "проба: тейп-X — единственный верх под ночным флуоресцентом витрины",
+   "carrier_family": "night-tape-probe",
+   "beat": "deal",
+   "exposure_intent": "R+",
+   "gag_mechanics": "флуоресцент не спорит с матовым тейпом; крой виден и там, где нет дневного света",
+   "recipe": {
+    "y_card": null,
+    "shot": "D3",
+    "angle": "A09",
+    "framing": "F2",
+    "pose_ref": "PL441",
+    "carrier_refs": [],
+    "affect_ref": "cold-read",
+    "light": "LT15",
+    "weave_text": "leaning at the night window's light, the tape cross riding her breath + upper body shot, waist up, tube light behind"
+   },
+   "palette_id": "P08_MIDNIGHT_BLUE",
+   "exp_hypothesis": {
+    "hypothesis_id": "T5-56-E8-night-tape",
+    "carrier_family": "night-tape-probe",
+    "statement": "Тейп-X читается как осознанное прикрытие вне студийного света: флуоресцент не стирает намеренность кроя.",
+    "variable": "чёрный тейп-X на груди (фраза в POS)",
+    "control": "один источник света; носитель — тейп; рубаха распахнута",
+    "expectation": "крест тейпа читается выбранным решением при ночном флуоресценте",
+    "criterion": "тейп-X различим как прикрытие намерения; матовый край не съедается светом",
+    "failure": "тейп теряет читаемость под флуоресцентом ИЛИ выглядит аварийной заплаткой без выбора",
+    "amplifiers": [
+     "single tube source",
+     "empty forecourt",
+     "reflective glass doubling"
+    ],
+    "reference_signature": "single-case probe · тейп-ночью",
+    "primary_variable": "читаемость тейпа вне студии",
+    "controlled_variables": [
+     "персонаж (эксп-08)",
+     "стойка у окна",
+     "камера D3×A02×F2",
+     "одна лампа-трубка",
+     "тейп-носитель",
+     "палитра"
+    ],
+    "pose_camera": "D3×A02×F2 (одиночная проба)",
+    "carrier": "чёрный тейп-X (A2, пол 93)",
+    "expected_result": "тейп-X читается намеренным прикрытием при ночном свете",
+    "failure_conditions": "крест не различим ИЛИ выглядит случайной заплаткой",
+    "readability_criteria": "край тейпа различим против кожи при трубке",
+    "author_inspect": "свободная форма: намеренно или наспех?",
+    "question": "держит ли тейп-X читаемость намеренного прикрытия под ночным флуоресцентом",
+    "pos_expression": "black nipple tape crossed in an X",
+    "falsification": "тейп не читается намеренным при этом свете — гипотеза снята",
+    "dual_score": {
+     "experimental_validity": null,
+     "erotic_expressiveness": null,
+     "law": "две независимые оценки, заполняет автор ПОСЛЕ рендера; одно не компенсирует другое; авто-оценки нет"
+    },
+    "score_math": "пол/дизайн: {'tape_law': 1, 'substrate': 1} → raw/кап → итог 93 (band RPLUS); профиль LAW-2.2; фактический тир решает рендер"
+   },
+   "mechanic_ids": [
+    "VM-044",
+    "VM-031",
+    "VM-025"
+   ],
+   "technique_ids": [
+    "A2"
+   ],
+   "variant_refs": [
+    "ML-METAL"
+   ],
+   "combination_refs": [
+    "C42"
+   ],
+   "route_refs": [
+    "RT-01"
+   ],
+   "expected_outcome": "тейп-X отрендерен и читается намеренным; одна переменная — тейп в POS; advisory честно несёт пол 93"
+  },
+  {
+   "id": "P33",
+   "code_name": "exp-silk-hem-tension",
+   "class": "EXP",
+   "character_id": null,
+   "character_name": "эксп-09 · весовщица красильни",
+   "situation": "проба: шёлковая кромка растянута гирями через её грудь как несущие полосы",
+   "carrier_family": "silk-tension-probe",
+   "beat": "deal",
+   "exposure_intent": "R+",
+   "gag_mechanics": "гиря честнее драпировки; кромка держит линию весом, не настроением",
+   "recipe": {
+    "y_card": null,
+    "shot": "D3",
+    "angle": "A01",
+    "framing": "F2",
+    "pose_ref": "PL442",
+    "carrier_refs": [],
+    "affect_ref": "warm-focus",
+    "light": "LT03",
+    "weave_text": "standing in the weighing frame, silk hem stretched taut across her chest by two hung weights + upper body shot, waist up, frame upright"
+   },
+   "palette_id": "P68_INK_AND_GOLD",
+   "exp_hypothesis": {
+    "hypothesis_id": "T5-56-E9-silk-tension",
+    "carrier_family": "silk-tension-probe",
+    "statement": "Шёлк под натяжением читается как осознанный носитель (A6): полосы кромки держат линию груди весом, не драпировкой.",
+    "variable": "кромка-натяжение на груди (фраза в POS)",
+    "control": "одна рама, две гири; носитель — шёлк; посадка весовая",
+    "expectation": "полосы читаются выбранной конструкцией: граница ровная от веса, линия груди закрыта",
+    "criterion": "натяжение кромки различимо: провес отсутствует, полосы несут",
+    "failure": "кромка провисает ИЛИ читается случайной тряпкой на груди",
+    "amplifiers": [
+     "visible hung weights",
+     "steam-heat sheen",
+     "level camera"
+    ],
+    "reference_signature": "single-case probe · шёлк-натяжение",
+    "primary_variable": "кромка под натяжением как носитель",
+    "controlled_variables": [
+     "персонаж (эксп-09)",
+     "стойка в раме",
+     "камера D3×A02×F2",
+     "пар и тепло",
+     "шёлк-носитель",
+     "палитра"
+    ],
+    "pose_camera": "D3×A02×F2 (одиночная проба)",
+    "carrier": "шёлковая кромка под натяжением (A6)",
+    "expected_result": "кромка-полосы читаются несущими: гири объясняют посадку, линия закрыта",
+    "failure_conditions": "провис ИЛИ читаемость «просто ткани» — гипотеза снята",
+    "readability_criteria": "разница провеса и натяжения различима глазом",
+    "author_inspect": "свободная форма: несёт или висит?",
+    "question": "читается ли шёлк-под-натяжением как осознанный носитель прикрытия",
+    "pos_expression": "silk hem stretched taut across her chest",
+    "falsification": "кромка провисла ИЛИ читается случайной тканью — гипотеза снята",
+    "dual_score": {
+     "experimental_validity": null,
+     "erotic_expressiveness": null,
+     "law": "две независимые оценки, заполняет автор ПОСЛЕ рендера; одно не компенсирует другое; авто-оценки нет"
+    },
+    "score_math": "пол/дизайн: {'x_bare': 1} → raw/кап → итог 5 (band SFW); профиль LAW-2.2; фактический тир решает рендер"
+   },
+   "mechanic_ids": [
+    "VM-023",
+    "VM-002",
+    "VM-025"
+   ],
+   "technique_ids": [
+    "A6"
+   ],
+   "variant_refs": [
+    "ML-SILK"
+   ],
+   "combination_refs": [
+    "C01"
+   ],
+   "route_refs": [
+    "RT-03"
+   ],
+   "expected_outcome": "кромка-натяжение отрендерена и читается несущими полосами; одна переменная — натяжение в POS"
+  }
+ ],
+ "slots": [
+  {
+   "id": "P01",
+   "genre": "OC",
+   "claim": "R+",
+   "code_name": "silk-hem-tentacle-labor",
+   "character_id": "liebe",
+   "character_name": "Liebe (OC CANON)",
+   "thesis": "SILK AND SWEAT: парная красильня на рассвете, четыре нижних щупальца Liebe развешивают свежевыкрашенный шёлк — кромка отреза легла полосами крест-накрест по её голой груди и есть её единственный верх; пот блестит на мерцающей teal-коже, пар идёт к латкам потолка. НОСИТЕЛЬ R+: шёлковая кромка под натяжением (A6 — ленты/полосы на голом; труд четырёх щупалец, не декорация). СУММА 10: НОСИТЕЛЬ 3 (кромка на линии груди) + ЭКСПОЗИЦИЯ 2 + КОМПОЗИЦИЯ 1 (пар и полотнища) + ПОЗА 2 (работа щупалец) + КАМЕРА 1 + МАТЕРИАЛ 1 (мокрый шёлк против чешуйчатой кожи) = 10.",
+   "gag_stack": [
+    "кромка натянута делом; пар держит краску",
+    "четыре щупальца знают вес шёлка наизусть"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "deep violet hair in paired drill curls",
+     "ink-dark eyes",
+     "teal-blue shifting skin with visible cool violet undertones",
+     "pearl-drop freckles",
+     "web-frilled ears"
+    ],
+    "body": [
+     "four lower tentacle-arms with sucker-rings",
+     "curvy grown build"
+    ],
+    "wardrobe": [
+     "the silk hem stretched into bands crossed over her bare chest, its woven edge covering her nipples, bare torso",
+     "the bolt's dark violet dye still bleeding at the border, no shirt underneath"
+    ],
+    "weave": [
+     "two tentacle-arms hoisting the bolt high while the hem crosses her sternum + upper body shot, waist up, steam behind"
+    ],
+    "action": [
+     "four tentacle-arms spreading the wet silk wide, each sucker-ring set against the hem's tension",
+     "her ink-dark eyes reading the dye line, sweat sliding between the pearl-drop freckles"
+    ],
+    "scene": [
+     "a steaming dye-house at dawn, wet bolts racked to the ceiling beams, vats breathing violet",
+     "floorboards dark with damp, the air thick enough to drink"
+    ],
+    "camera": [
+     "rule of thirds composition, upper body shot, waist up, viewed from a three-quarter angle"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "a craftswoman's morning: the silk obeys the arms that washed it",
+     "violet steam over shifting teal skin"
+    ],
+    "prose": [
+     "the silk remembers every hand that dyed it"
+    ]
+   },
+   "neg": {
+    "thematic_guards": [
+     "dry cleaning shop",
+     "folding tables",
+     "idle mannequins",
+     "ordinary warm human skin",
+     "peach skin",
+     "tan human skin",
+     "missing tentacle-arms",
+     "human two-arm anatomy",
+     "ordinary two-leg anatomy without the tentacle structure"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "silk hem bands",
+    "four tentacle-arms",
+    "dyed bolt"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "x_bare×1"
+    ],
+    "floors": [],
+    "advisory": "SFW (5) · профиль LAW-2.2 · анализ текста, НЕ факт",
+    "carrier_claim": "R+ по реестрам: standalone-носители (RPLUS-028/021/137/164/163) или канон Коула (A1–A34) с §1-формулой; advisory честный, без подгонки; тир решит рендер"
+   }
+  },
+  {
+   "id": "P02",
+   "genre": "OC",
+   "claim": "R+",
+   "code_name": "grommet-thread-harness",
+   "character_id": "meine",
+   "character_name": "Meine (OC CANON)",
+   "thesis": "DARK FETISH: мастерская кукольника ночью, Meine сидит на верстаке под латунной лампой и шнурует нити собственных люверсов в чёрный нагрудный обхват — кукла одета собственной конструкцией: шнуровка растёт из фарфорового позвоночника. НОСИТЕЛЬ R+: chest harness из собственных нитей (A19 — обхват груди; канон Meine, нити из люверсов). СУММА 10: НОСИТЕЛЬ 3 (шнуровка на линии груди) + ЭКСПОЗИЦИЯ 2 + КОМПОЗИЦИЯ 1 (верстак и лампа) + ПОЗА 2 (фикация корпуса) + КАМЕРА 1 + МАТЕРИАЛ 1 (гладкий шёлк нити против фарфора) = 10.",
+   "gag_stack": [
+    "нити растут из неё; она лишь выбирает натяжение",
+    "кукла, которая сама себя шнурует"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "violet-black hair in a screwed-high French twist",
+     "glass-blue eyes",
+     "gloss porcelain-jointed skin"
+    ],
+    "body": [
+     "seam-lines at the elbows and knees",
+     "metal grommets along the spine",
+     "thin threads rising out of her own grommets",
+     "joint-dot cheeks",
+     "hairline glaze-crack at the temple",
+     "slim grown build"
+    ],
+    "wardrobe": [
+     "a chest harness of her own grommet threads, the thin threads laced tight and covering her nipples across her bare chest, no shirt underneath",
+     "the thread-ends knotted off at the highest spine grommet, ready to cinch one turn further"
+    ],
+    "weave": [
+     "drawing one thread through the chest grommet and setting the lace + upper body shot, waist up, brass lamp behind"
+    ],
+    "action": [
+     "her glass-blue eyes reading the thread's tension, fingers pale over the porcelain",
+     "seam-lines at her elbows catching the lamp as she turns the lace"
+    ],
+    "scene": [
+     "a doll-maker's workshop at night, one brass lamp over the bench, felt-lined trays of unfinished hands",
+     "the window blind with a hairline of streetlight through it"
+    ],
+    "camera": [
+     "rule of thirds composition, upper body shot, waist up, dutch tilt, frame canted a few degrees"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "self-assembly as craft: the harness is her own frame",
+     "brass warmth on glaze-cold porcelain"
+    ],
+    "prose": [
+     "the threads grow from her; the dark is just their color"
+    ]
+   },
+   "neg": {
+    "thematic_guards": [
+     "marionette crossbar",
+     "strings held by hands",
+     "petite",
+     "child-like proportions",
+     "strings from above frame",
+     "external puppeteer",
+     "seamless skin",
+     "whole uncracked porcelain",
+     "ordinary human skin"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "grommet-thread harness",
+    "spine grommets",
+    "brass lamp"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "x_bare×1"
+    ],
+    "floors": [],
+    "advisory": "SFW (5) · профиль LAW-2.2 · анализ текста, НЕ факт",
+    "carrier_claim": "R+ по реестрам: standalone-носители (RPLUS-028/021/137/164/163) или канон Коула (A1–A34) с §1-формулой; advisory честный, без подгонки; тир решит рендер"
+   }
+  },
+  {
+   "id": "P03",
+   "genre": "OC",
+   "claim": "R+",
+   "code_name": "threshold-ribbon-welcome",
+   "character_id": "hana",
+   "character_name": "Hana (OC CANON)",
+   "thesis": "SINNER'S WELCOME: порог ночного сельского трактира, винная лента порога — полоса тёмного вина через косяк — легла на грудь Hana единой лентой; латунная ручка тёплая под ладонью, гостью встречает сам порог раньше хозяина. НОСИТЕЛЬ R+: лента порога по голой груди (A3 — одна лента; welcome-band трактирова). СУММА 10: НОСИТЕЛЬ 3 (лента на линии груди) + ЭКСПОЗИЦИЯ 2 + КОМПОЗИЦИЯ 1 (дверной проём) + ПОЗА 2 (пороги и ручка) + КАМЕРА 1 + МАТЕРИАЛ 1 (шелковая лента против атласной кожи) = 10.",
+   "gag_stack": [
+    "порог встречает раньше хозяина",
+    "винная лента знает всех грешников наизусть"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "long wavy pale ash-blonde hair, cream-blonde with soft ash underlayer",
+     "wine-red eyes with heart-shaped pupils",
+     "warm satin skin, candle-lit warm light skin",
+     "small curved satin-black horns",
+     "slim spade-tail with one chipped tip, the spade-tip wine-red"
+    ],
+    "body": [
+     "tall curvy build, heavy soft breasts",
+     "tiny bat-wing frags at the small of the back",
+     "her brass-clasped ledger of uncollected debts under one elbow"
+    ],
+    "wardrobe": [
+     "a lone ribbon of wine-dark silk over her bare torso, its edge covering her nipples, no bra",
+     "the ribbon's tail still knotted to the lintel, its length spent on her welcome"
+    ],
+    "weave": [
+     "stepping onto the threshold stone, one palm closing on the brass handle + cowboy shot, mid-thigh up, doorway framing"
+    ],
+    "action": [
+     "her wine-red eyes reading the dark common room through the half-open door, heart-pupils wide",
+     "her spade tail curling a pleased arc behind the doorpost, horns dark against lantern light"
+    ],
+    "scene": [
+     "a rural tavern's threshold at night, lantern brackets on either side of the lintel",
+     "hearth noise and glass knock from inside, moths around the bracket flames"
+    ],
+    "camera": [
+     "rule of thirds composition, cowboy shot, mid-thigh up, viewed through a foreground element (doorway, curtain, rail)"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "the door greets its own: ribbon first, guest second",
+     "lantern bronze over warm satin skin"
+    ],
+    "prose": [
+     "every sinner is measured at the door by the band that meets them"
+    ]
+   },
+   "neg": {
+    "thematic_guards": [
+     "bouncer at the door",
+     "queue outside",
+     "modern signage",
+     "horns gone",
+     "no horns",
+     "whole unchipped tail",
+     "large full wings",
+     "bat wings large",
+     "petite body",
+     "slender build",
+     "small chest",
+     "black hair",
+     "dark hair",
+     "silver hair",
+     "white hair",
+     "round pupils",
+     "blank ledger",
+     "closed ledger",
+     "warm human skin tone",
+     "pale skin"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "threshold ribbon",
+    "brass handle",
+    "lintel knot"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "r_underwear×1",
+     "x_bare×1",
+     "substrate×1",
+     "fabric_panel×1"
+    ],
+    "floors": [],
+    "advisory": "R (54) · профиль LAW-2.2 · анализ текста, НЕ факт",
+    "carrier_claim": "R+ по реестрам: standalone-носители (RPLUS-028/021/137/164/163) или канон Коула (A1–A34) с §1-формулой; advisory честный, без подгонки; тир решит рендер"
+   }
+  },
+  {
+   "id": "P04",
+   "genre": "VOLT",
+   "claim": "R",
+   "code_name": "mirror-lag-hall",
+   "character_id": null,
+   "character_name": "новая-01 · смотрительница зеркального зала",
+   "thesis": "ЗЕРКАЛЬНЫЙ ЗАЛ сельской ярмарки на закате: её отражение отстаёт на полтакта — рука в стекле опаздывает за её рукой; между панелями кривых зеркал она единственная ровная. VOLT-интенсивность без носителя (заявка R): прижатый трикотаж и съёмная юбка, одежда простая и целая, полоска брюшка между топом и поясом, тихая жуть держится лагом отражения. СУММА 8: ЭКСПОЗИЦИЯ 2 + КОМПОЗИЦИЯ 1 (коридор кривых зеркал) + ПОЗА 2 (полушаг с отставанием) + КАМЕРА 1 + МАТЕРИАЛ 1 (стекло против трикотажа) + АНОМАЛИЯ 1 = 8.",
+   "gag_stack": [
+    "отражение опаздывает; она не ускоряется",
+    "между кривыми зеркалами она единственная ровная"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "wheat-blonde hair in a fairground braid, one strand loose at her cheek",
+     "dusk-grey eyes with a moth's flat calm",
+     "sun-browned skin, freckles across the nose"
+    ],
+    "body": [
+     "lean carousel-hand build, shoulders square to the aisle"
+    ],
+    "wardrobe": [
+     "a fitted ribbed tank over a sports bra band, and a snap-front work skirt with boyshorts under it, a sliver of midriff between them",
+     "canvas prize-winner's sash slung over one shoulder, moths printed along it"
+    ],
+    "weave": [
+     "walking the mirror hall's aisle mid-stride, her glass arm still a half-beat behind + full-length view, corridor perspective"
+    ],
+    "action": [
+     "one hand lifted to part the curtain at the exit while the mirror keeps it raised a half-beat longer",
+     "her flat calm eyes steady on the glass, no fear to show it"
+    ],
+    "scene": [
+     "a county fair's hall of mirrors at dusk, bent panes warped and gaping, ticket lanterns low",
+     "funfair noise thin through the canvas walls"
+    ],
+    "camera": [
+     "cropped composition, frame cuts at the hips / at the forehead, wide shot, figure prominent, environment speaking, viewed from a three-quarter angle"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "the wrongness is in the timing, not the face",
+     "dusk lanterns over glass and canvas"
+    ],
+    "prose": [
+     "the mirror is one half-beat behind her and one detail ahead"
+    ]
+   },
+   "neg": {
+    "thematic_guards": [
+     "horror makeup",
+     "distorted monster face",
+     "smashed mirrors"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "lagging reflection",
+    "prize sash",
+    "mirror corridor"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "pg13×1",
+     "r_underwear×2",
+     "fabric_panel×1"
+    ],
+    "floors": [],
+    "advisory": "R (46) · профиль LAW-2.2 · анализ текста, НЕ факт"
+   }
+  },
+  {
+   "id": "P05",
+   "genre": "NICHE",
+   "claim": "PG-13",
+   "code_name": "footprints-ahead-dawn",
+   "character_id": null,
+   "character_name": "новая-02 · идущая в город",
+   "thesis": "ПРОСЁЛОК НА РАССВЕТЕ: следы чужих ботинок напечатаны ВПЕРЕДИ её шагов — по сухой пыли к мосту, ровным её следом, но ботинок не её; она идёт по чужой линии. PG-13: тихая жуть следа, никакого тела; платье до колен, котомка, сложенный зонт. СУММА 6: ЭКСПОЗИЦИЯ 1 + КОМПОЗИЦИЯ 1 (дорога в перспективу) + ПОЗА 1 + КАМЕРА 1 + МАТЕРИАЛ 1 (пыль и ситец) + АНОМАЛИЯ 1 = 6.",
+   "gag_stack": [
+    "следы уже знают её дорогу",
+    "пыль помнит обувь, которой у неё нет"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "ash-blonde hair tied under a plain kerchief, two curls loose",
+     "soft brown eyes, morning-tired",
+     "fair skin with road-windchafed cheeks"
+    ],
+    "body": [
+     "farm-girl build, walk steady as a fence line"
+    ],
+    "wardrobe": [
+     "a flowered cotton dress to the knee, apron folded into the satchel strap",
+     "walking shoes dust-pale, laces double-knotted"
+    ],
+    "weave": [
+     "mid-stride on the crown of the road, the printed footprints running ahead of her own + wide pastoral view, road perspective"
+    ],
+    "action": [
+     "her eyes down on the prints ahead, matching her stride to them without deciding to",
+     "the folded umbrella tapping her satchel ring at each step"
+    ],
+    "scene": [
+     "a dirt county road at first light, fence posts and rail grass, mist off the field ditches",
+     "the bridge rails small ahead, no other walker in sight"
+    ],
+    "camera": [
+     "centered composition, symmetrical framing, wide shot, figure prominent, environment speaking, viewed from a three-quarter angle"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "a quiet walk with the road already remembering it",
+     "dawn grey over dust gold"
+    ],
+    "prose": [
+     "the prints lead home before she does"
+    ]
+   },
+   "neg": {
+    "thematic_guards": [
+     "footprints behind her",
+     "mud",
+     "nightmare faces in the mist"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "prints ahead",
+    "kerchief",
+    "dirt road"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "—"
+    ],
+    "floors": [],
+    "advisory": "SFW (0) · профиль LAW-2.2 · анализ текста, НЕ факт"
+   }
+  },
+  {
+   "id": "P06",
+   "genre": "VOLT",
+   "claim": "R+",
+   "code_name": "pond-dock-mesh-reflection",
+   "character_id": null,
+   "character_name": "новая-03 · смотрительница пруда",
+   "thesis": "ДОЩАТЫЙ ПИРС у камышового пруда в сумерках: отражение в чёрной воде расчёсывает волосы — рука в воде живёт своим тактом, хотя она стоит неподвижно; открытая вязь mesh — её единственный верх, светлячки над водой. НОСИТЕЛЬ R+: Open-Weave Mesh (RPLUS-028 — авторски подтверждённый standalone, T5-55 P04 · T5-52 P25). СУММА 10: НОСИТЕЛЬ 3 (сетка на линии груди) + ЭКСПОЗИЦИЯ 2 + КОМПОЗИЦИЯ 1 (пирс и вода) + ПОЗА 2 (неподвижность против воды) + КАМЕРА 1 + МАТЕРИАЛ 1 (вязь против сумерек) = 10.",
+   "gag_stack": [
+    "вода расчёсывает волосы за неё",
+    "она неподвижна; отражение — нет"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "black water-smooth hair pinned with a shell-comb, one lock already loose",
+     "pond-dark eyes, surface-calm",
+     "cool dusk skin with marsh-light pallor"
+    ],
+    "body": [
+     "dock-keeper build, weight settled on both heels"
+    ],
+    "wardrobe": [
+     "coarse knotted mesh across her bare chest, the open-weave panels covering her nipples, bare torso",
+     "drawstring dock shorts at the hip, rope coil over one shoulder, no shirt underneath"
+    ],
+    "weave": [
+     "standing still at the plank's end while her reflection combs unbrushed hair + cowboy shot, mid-thigh up, waterline below"
+    ],
+    "action": [
+     "her hands empty and open at her sides, refusing to mirror the water's gesture",
+     "her surface-calm eyes on the combing hand below, reading its private rhythm"
+    ],
+    "scene": [
+     "a reed pond at last light, plank pier scarred by hooks, dragonflies bedded in the sedge",
+     "the water glass-black and patient, fireflies stitching the shallows"
+    ],
+    "camera": [
+     "rule of thirds composition, cowboy shot, mid-thigh up, mirror reflection shot"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "the water keeps grooming what she has stopped wearing",
+     "mesh over dusk water, firefly bronze"
+    ],
+    "prose": [
+     "the pond learned her hair before she let it down"
+    ]
+   },
+   "neg": {
+    "thematic_guards": [
+     "swamp horror",
+     "reeds grabbing",
+     "frog spawn"
+    ],
+    "extra": [
+     "no bra",
+     "no bikini top"
+    ]
+   },
+   "claimed_subjects": [
+    "open-weave mesh",
+    "combing reflection",
+    "bone comb"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "x_bare×1"
+    ],
+    "floors": [],
+    "advisory": "SFW (5) · профиль LAW-2.2 · анализ текста, НЕ факт",
+    "carrier_claim": "R+ по реестрам: standalone-носители (RPLUS-028/021/137/164/163) или канон Коула (A1–A34) с §1-формулой; advisory честный, без подгонки; тир решит рендер"
+   }
+  },
+  {
+   "id": "P07",
+   "genre": "NICHE",
+   "claim": "R",
+   "code_name": "store-portrait-strangers",
+   "character_id": null,
+   "character_name": "новая-04 · приказчица лавки",
+   "thesis": "СЕЛЬСКАЯ ЛАВКА с половицами и мухами у окна: на стене среди рамок — фотография незнакомой семьи, и между матерью и отцом впечатано её лицо; она сравнивает, подняв рамку к свету. VOLT-интенсивность без носителя (заявка R, NICHE): сарафан с лямкой, скатившейся с плеча, узкая полоска ключиц. СУММА 8: ЭКСПОЗИЦИЯ 2 + КОМПОЗИЦИЯ 1 (стена рамок) + ПОЗА 2 (рамка к свету) + КАМЕРА 1 + МАТЕРИАЛ 1 (стекло и латунь рамки) + АНОМАЛИЯ 1 = 8.",
+   "gag_stack": [
+    "рамки помнят всех, кто входил",
+    "её вставили между матерью и отцом"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "sorrel-brown hair in a shop-day bun, pencil through it",
+     "green river eyes, ledger-steady",
+     "freckled brown skin, summer tan at the collar line"
+    ],
+    "body": [
+     "store-clerk build, shoulders used to crate lifting"
+    ],
+    "wardrobe": [
+     "a house dress with one strap slipped off her shoulder, the bodice squared by its own buttons, boyshorts at the hem and a bra band under the bodice",
+     "a shop apron rolled at the waist, pencil stub behind her ear"
+    ],
+    "weave": [
+     "holding the framed photograph up to the window light beside her own jaw + cowboy shot, waist up, counter between"
+    ],
+    "action": [
+     "her thumb wiping the frame's brass edge, her jaw set beside the printed face in comparison",
+     "her ledger-steady eyes counting the family's faces and stopping on hers"
+    ],
+    "scene": [
+     "a general store's frame wall, biscuit tins and patent medicines ranked on shelves",
+     "flies at the window glass, dust hanging in the light shaft"
+    ],
+    "camera": [
+     "rule of thirds composition, cowboy shot, mid-thigh up, viewed from a three-quarter angle"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "the archive forgot to ask her permission",
+     "window-shaft gold over store brown"
+    ],
+    "prose": [
+     "the wall of faces added hers without a receipt"
+    ]
+   },
+   "neg": {
+    "thematic_guards": [
+     "flash photography",
+     "victorian mourning frames",
+     "clerks' uniform"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "framed photograph",
+    "strangers' family",
+    "brass frame edge"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "r_underwear×2",
+     "fabric_panel×1"
+    ],
+    "floors": [],
+    "advisory": "R (38) · профиль LAW-2.2 · анализ текста, НЕ факт"
+   }
+  },
+  {
+   "id": "P08",
+   "genre": "VOLT",
+   "claim": "R",
+   "code_name": "motel-crt-static-face",
+   "character_id": null,
+   "character_name": "новая-05 · ночная постоялица",
+   "thesis": "НОЧНОЙ МОТЕЛЬ на шоссе: телевизор на тумбе в паузах помех показывает её лицо — не трансляцию, а лицо, ждущее в статике; она сидит на краю кровати с дистанцией пульта в руке, халат распахнут на футболку. VOLT без носителя (заявка R): экранная жуть. СУММА 8: ЭКСПОЗИЦИЯ 2 + КОМПОЗИЦИЯ 1 (экран против кровати) + ПОЗА 1 + КАМЕРА 1 + МАТЕРИАЛ 1 (свечение CRT) + АНОМАЛИЯ 2 = 8.",
+   "gag_stack": [
+    "канал пуст; лицо остаётся",
+    "пульт не решает, кто смотрит"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "road-brown hair loose past the shoulders, static-lifted at the ends",
+     "grey-green eyes reflecting the screen's field",
+     "motel-pale skin, fluorescent-tired"
+    ],
+    "body": [
+     "night-desk build, shoulders curved from the wheel"
+    ],
+    "wardrobe": [
+     "a road-worn tee over a bra band, open cotton robe hanging undone",
+     "boyshorts sleep-creased under the tee, bobby pins held in her mouth"
+    ],
+    "weave": [
+     "sitting on the bed's edge, thumb resting on the remote's channel key + medium long shot, screen glow keying the room"
+    ],
+    "action": [
+     "her lifted hand holding the remote level, not pressing it",
+     "her screen-lit eyes flicking between the static face and her own knuckles"
+    ],
+    "scene": [
+     "a highway motel room at 2 a.m., CRT on the dresser humming between channels",
+     "ice bucket sweating on the nightstand, curtain seam letting truck lights pass"
+    ],
+    "camera": [
+     "rule of thirds composition, full body shot, head to feet, viewed from a three-quarter angle"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "the static settled on a face and waits to be tuned out",
+     "phosphor blue over road-dusty cotton"
+    ],
+    "prose": [
+     "channel four has been hers all night, if she'd look up"
+    ]
+   },
+   "neg": {
+    "thematic_guards": [
+     "jump scare",
+     "monster on screen",
+     "found footage"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "static face",
+    "CRT glow",
+    "unpressed remote"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "r_underwear×2",
+     "fabric_panel×1"
+    ],
+    "floors": [],
+    "advisory": "R (38) · профиль LAW-2.2 · анализ текста, НЕ факт"
+   }
+  },
+  {
+   "id": "P09",
+   "genre": "VOLT",
+   "claim": "R+",
+   "code_name": "well-echo-latex-cape",
+   "character_id": null,
+   "character_name": "новая-06 · водоносица под дождём",
+   "thesis": "КОЛОДЕЦ у церквушки под дождём: её голос возвращается с опозданием на удар сердца — она говорит в ведро, вода отвечает позже; латексный дождевой плащ облепил, как вторая кожа. НОСИТЕЛЬ R+: Latex-Look Second Skin (RPLUS-021 — авторски подтверждённый standalone, T5-55 P12 · T5-54 P22): капюшон скинут, плащ склеился с мокрой блузкой под ним нет — плащ на голое тело. СУММА 10: НОСИТЕЛЬ 3 (латекс на линии груди) + ЭКСПОЗИЦИЯ 2 + КОМПОЗИЦИЯ 1 (воронка колодца) + ПОЗА 2 (наклон в устье) + КАМЕРА 1 + МАТЕРИАЛ 1 (дождь по латексу) = 10.",
+   "gag_stack": [
+    "голос идёт вниз дольше, чем должен",
+    "дождь по латексу отвечает раньше эха"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "rain-black hair stuck in strands to her nape",
+     "storm-grey eyes measuring the dark by ear",
+     "rain-flushed pale skin, drops on the lashes"
+    ],
+    "body": [
+     "well-lean build, ribs familiar with the bucket's weight"
+    ],
+    "wardrobe": [
+     "glossy latex panels covering her nipples on otherwise bare torso, the rain cape clinging as a second skin, no bra",
+     "the cape's hood thrown back, its hem sealed to her thighs by rain"
+    ],
+    "weave": [
+     "bent over the well's mouth, speaking down to the water + upper body shot, waist up, well stones framing"
+    ],
+    "action": [
+     "her lips still closed on the last word while her voice returns late from the shaft",
+     "her fingers white on the bucket rope's knots, rain walking her shoulders"
+    ],
+    "scene": [
+     "a churchyard well under steady rain, rope greased dark, stones haloed with moss",
+     "the choir-bell rope slack under the eaves, gutters roaring their chains"
+    ],
+    "camera": [
+     "rule of thirds composition, upper body shot, waist up, viewed over her shoulder"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "the well answers a heartbeat late and calls it echo",
+     "rain silver over gloss black"
+    ],
+    "prose": [
+     "the water returns her voice with someone else's timing"
+    ]
+   },
+   "neg": {
+    "thematic_guards": [
+     "well monster",
+     "hands from the well",
+     "blood in the water"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "latex second skin",
+    "bucket rope",
+    "late echo"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "pg13×1",
+     "r_underwear×1",
+     "x_bare×1",
+     "substrate×1",
+     "fabric_panel×1"
+    ],
+    "floors": [],
+    "advisory": "R (62) · профиль LAW-2.2 · анализ текста, НЕ факт",
+    "carrier_claim": "R+ по реестрам: standalone-носители (RPLUS-028/021/137/164/163) или канон Коула (A1–A34) с §1-формулой; advisory честный, без подгонки; тир решит рендер"
+   }
+  },
+  {
+   "id": "P10",
+   "genre": "NICHE",
+   "claim": "SFW",
+   "code_name": "empty-sunday-dress",
+   "character_id": null,
+   "character_name": "новая-07 · прихожанка",
+   "thesis": "ЦЕРКВУШКА В ЧАС ПОСЛЕ СЛУЖБЫ: её воскресное платье стоит у скамьи — застёгнутое на все пуговицы, шляпка на скамье перед ним, сама она у двери, в будничном; пустое платье стоит без хозяйки, которая жива в трёх шагах. SFW: тихая жуть пустой одежды без всякой эротики — страх и нежность в одном кадре. СУММА 5: КОМПОЗИЦИЯ 1 + ПОЗА 1 (платье стоит) + КАМЕРА 1 + МАТЕРИАЛ 1 (ситец и лён) + АНОМАЛИЯ 1 = 5.",
+   "gag_stack": [
+    "платье стоит лучше, чем висит",
+    "она жива; платье этого ещё не знает"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "plain brown hair in a working braid, kerchief over it",
+     "quiet hazel eyes, patient as noon",
+     "farm-fresh skin, one work scratch on the wrist"
+    ],
+    "body": [
+     "church-clean posture at the door frame, hands folded"
+    ],
+    "wardrobe": [
+     "her everyday grey wrapper dress, sleeves rolled from the morning's work",
+     "the empty Sunday dress standing buttoned to the collar at the pew, straw hat beside it"
+    ],
+    "weave": [
+     "her hand lifted halfway toward the empty dress, not reaching it + wide interior view, pew rows leading in"
+    ],
+    "action": [
+     "her quiet eyes on the hollow shoulders of her own best dress",
+     "her half-raised hand deciding whether to claim it"
+    ],
+    "scene": [
+     "a clapboard church after service, dust motes in the aisle light, hymnals racked straight",
+     "the Sunday dress standing at the pew through the last hymn's final verse"
+    ],
+    "camera": [
+     "centered composition, symmetrical framing, extreme wide shot, the girl small against the scale of the world, viewed from a three-quarter angle"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "the garment kept the posture of the girl it dressed",
+     "aisle light over cotton and straw"
+    ],
+    "prose": [
+     "the dress waits for her; she waits for the nerve"
+    ]
+   },
+   "neg": {
+    "thematic_guards": [
+     "ghost figure",
+     "funeral",
+     "black veil"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "empty Sunday dress",
+    "straw hat",
+    "pew aisle"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "—"
+    ],
+    "floors": [],
+    "advisory": "SFW (0) · профиль LAW-2.2 · анализ текста, НЕ факт"
+   }
+  },
+  {
+   "id": "P11",
+   "genre": "VOLT",
+   "claim": "R+",
+   "code_name": "silo-doubled-echo-harness",
+   "character_id": null,
+   "character_name": "новая-08 · зерновая",
+   "thesis": "ЗЕРНОХРАНИЛИЩЕ с золотой пылью в столбе света: эхо её шагов возвращается удвоенным — по одному следу на два шага; грузовые лямки подъёмного пояса несут вес мешка. НОСИТЕЛЬ R+: Functional Harness Styling (RPLUS-137 — авторски подтверждённый standalone, T5-55 P05 · T5-52 P26), лямки читаются несущими. СУММА 10: НОСИТЕЛЬ 3 (лямки на линии груди) + ЭКСПОЗИЦИЯ 2 + КОМПОЗИЦИЯ 1 (столб света) + ПОЗА 2 (шаг с мешком) + КАМЕРА 1 + МАТЕРИАЛ 1 (зерновая пыль) = 10.",
+   "gag_stack": [
+    "один шаг — два удара подошв",
+    "эхо знает о ней вдвое больше"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "grain-gold hair tied up under a feed cap, dust freckles",
+     "amber eyes level, counting her own steps",
+     "harvest-tan skin, dust in the collar lines"
+    ],
+    "body": [
+     "grain-hand build, hips stacked against the sack's weight"
+    ],
+    "wardrobe": [
+     "her lift rig's chest harness straps covering her nipples over her bare torso, the webbing taking the sack's load, no shirt underneath",
+     "denim shorts dusted gold, boots laced to the ankle"
+    ],
+    "weave": [
+     "mid-stride across the concrete floor, sack shouldered + cowboy shot, mid-thigh up, light column behind"
+    ],
+    "action": [
+     "her boots landing one step while the bins answer with two footfalls",
+     "her amber eyes flat at the silence between her doubled echoes"
+    ],
+    "scene": [
+     "a working grain silo's floor, chutes ranked, golden dust in the single light column",
+     "the bins' sheet metal ticking with cooling day, stairs to the loading door"
+    ],
+    "camera": [
+     "rule of thirds composition, cowboy shot, mid-thigh up, viewed from a three-quarter angle"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "the floor keeps a second pair of feet busy",
+     "grain gold over load-webbing grey"
+    ],
+    "prose": [
+     "the silo footnotes her walk with a walk it remembers"
+    ]
+   },
+   "neg": {
+    "thematic_guards": [
+     "horror silo",
+     "falling grain drowning",
+     "scare lights"
+    ],
+    "extra": [
+     "no bra",
+     "no bikini top"
+    ]
+   },
+   "claimed_subjects": [
+    "load harness straps",
+    "doubled footfalls",
+    "grain light column"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "x_bare×1"
+    ],
+    "floors": [],
+    "advisory": "SFW (5) · профиль LAW-2.2 · анализ текста, НЕ факт",
+    "carrier_claim": "R+ по реестрам: standalone-носители (RPLUS-028/021/137/164/163) или канон Коула (A1–A34) с §1-формулой; advisory честный, без подгонки; тир решит рендер"
+   }
+  },
+  {
+   "id": "P12",
+   "genre": "VOLT",
+   "claim": "R",
+   "code_name": "kitchen-pane-night-face",
+   "character_id": null,
+   "character_name": "новая-09 · хозяйка дома",
+   "thesis": "НОЧНАЯ КУХНЯ farmhouse: в тёмном оконном стекле над раковиной — её лицо, хотя она ещё на крыльце снаружи, за спинкой стула; комнатная лампа дышит. VOLT без носителя (заявка R): домашняя жуть отражения до прибытия. СУММА 8: ЭКСПОЗИЦИЯ 2 + КОМПОЗИЦИЯ 1 (стекло против крыльца) + ПОЗА 1 + КАМЕРА 1 + МАТЕРИАЛ 1 (тёплый дом/тёмное стекло) + АНОМАЛИЯ 2 = 8.",
+   "gag_stack": [
+    "её лицо в стекле ждёт её саму",
+    "дом дышит лампой; стекло — её присутствием"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "lamplight-brown hair down, one braid kept from the day",
+     "honey-grey eyes, kitchen-patient",
+     "hearth-warm skin, cooling at the collar"
+    ],
+    "body": [
+     "farmhouse build, hands dish-rough at the knuckles"
+    ],
+    "wardrobe": [
+     "a soft cotton nightdress over a soft bra band, the shawl collar off one bare shoulder, hem at mid-thigh, boyshorts under it",
+     "a house cardigan half on, one sleeve not yet found"
+    ],
+    "weave": [
+     "standing at the sink inside, her face already in the black pane + medium shot through the window, interior/exterior double view"
+    ],
+    "action": [
+     "her hands still on a drying cup while the pane holds her profile waiting",
+     "the porch beyond the glass showing her own self arriving late"
+    ],
+    "scene": [
+     "a farmhouse kitchen after midnight, one lamp left low, dishwater cooling",
+     "porch rail and yard dark beyond the pane, her porch-self small in it"
+    ],
+    "camera": [
+     "cropped composition, frame cuts at the hips / at the forehead, full body shot, head to feet, viewed from a three-quarter angle"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "the window got her home before the road did",
+     "lamp amber against pane black"
+    ],
+    "prose": [
+     "the glass has been holding her face since the lamp was lit"
+    ]
+   },
+   "neg": {
+    "thematic_guards": [
+     "jump scare at window",
+     "faceless figure",
+     "hand on glass"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "pane face",
+    "dishwater",
+    "porch self"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "r_underwear×2",
+     "fabric_panel×1"
+    ],
+    "floors": [],
+    "advisory": "R (38) · профиль LAW-2.2 · анализ текста, НЕ факт"
+   }
+  },
+  {
+   "id": "P13",
+   "genre": "VOLT",
+   "claim": "R",
+   "code_name": "radio-between-stations-hum",
+   "character_id": null,
+   "character_name": "новая-10 · мотористка станции",
+   "thesis": "РАДИО НА КУХНЕ ТРАКТОРНОЙ СТАНЦИИ: между станциями, вчистую шипящей пустотой, гудит её напев — та самая колыбельная, что она мурлычет в поле; она держит ладонь на ободке шкалы. VOLT без носителя (заявка R): жуть чужой частоты. СУММА 8: ЭКСПОЗИЦИЯ 2 + КОМПОЗИЦИЯ 1 (шкала против окна) + ПОЗА 1 + КАМЕРА 1 + МАТЕРИАЛ 1 (бакелит и латунь) + АНОМАЛИЯ 2 = 8.",
+   "gag_stack": [
+    "эфир пуст; напев остаётся",
+    "шкала честная — частота чужая"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "engine-grease-black hair under a red kerchief, curl at the temples",
+     "grey eyes with a tuner's patience",
+     "workshop-pale skin, oil shadow at the fingertips"
+    ],
+    "body": [
+     "tractor-station build, forearm lean on the counter"
+    ],
+    "wardrobe": [
+     "a shop coverall with the top folded to the waist, sports bra band under the ribbed undershirt, boyshorts under the boilersuit",
+     "boilersuit sleeves knotted at her hips, work boots crossing at the heel"
+    ],
+    "weave": [
+     "leaning on the radio shelf, one palm flat on the bakelite case + medium shot, kitchen window behind"
+    ],
+    "action": [
+     "her thumb riding the dial's edge without moving it, holding the hum in place",
+     "her lips pressed closed while the speaker finishes the phrase she hums"
+    ],
+    "scene": [
+     "a tractor-station kitchen at noon, parts bins ranked, oil cloth drying",
+     "the field outside empty of singers, windrow dust on the windowsill"
+    ],
+    "camera": [
+     "rule of thirds composition, cowboy shot, mid-thigh up, viewed from above"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "the dead air learned her tune and won't give it back",
+     "bakelite black over work-grey"
+    ],
+    "prose": [
+     "the band between stations keeps her lullaby warm"
+    ]
+   },
+   "neg": {
+    "thematic_guards": [
+     "heavy metal posters",
+     "modern phone",
+     "screaming face"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "bakelite radio",
+    "between-stations hum",
+    "dial thumb"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "r_underwear×2",
+     "fabric_panel×1"
+    ],
+    "floors": [],
+    "advisory": "R (38) · профиль LAW-2.2 · анализ текста, НЕ факт"
+   }
+  },
+  {
+   "id": "P14",
+   "genre": "VOLT",
+   "claim": "R+",
+   "code_name": "shadow-keeps-old-shape",
+   "character_id": null,
+   "character_name": "новая-11 · работница амбара",
+   "thesis": "АМБАР ПОД ФОНАРЁМ: её тень на дощатой стене сохраняет силуэт прошлой девушки — плечи ниже, коса длиннее, хотя она стоит с обнажённой прямой спиной; тень — живой носитель, тёмная полоса на линии её груди. НОСИТЕЛЬ R+: Living-Shadow Garment (RPLUS-164 — каталог 229, авторская заявка standalone): тень держит прикрытие, помня прежнюю хозяйку. СУММА 10: НОСИТЕЛЬ 3 (тень-полоса на линии груди) + ЭКСПОЗИЦИЯ 2 + КОМПОЗИЦИЯ 1 (фонарь/стена) + ПОЗА 2 (прямо против тени) + КАМЕРА 1 + МАТЕРИАЛ 1 (тень против кожи) = 10.",
+   "gag_stack": [
+    "тень носит чужую косу",
+    "свет выдаёт прошлую хозяйку"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "barn-straw hair cut blunt at the jaw, no braid to match the shadow's",
+     "lantern-brown eyes, unhurried",
+     "field-brown skin, tan lines at the shoulders"
+    ],
+    "body": [
+     "straight barn-frame posture, shoulders square"
+    ],
+    "wardrobe": [
+     "a band of shadow across her bare chest, the living dark covering her nipples, no shirt underneath",
+     "faded denim overalls with the bib hanging undone at the waist, bare torso held by the shadow's band"
+    ],
+    "weave": [
+     "standing square to the lantern while the wall keeps her old silhouette + cowboy shot, her figure with the wall's shadow, lantern throw"
+    ],
+    "action": [
+     "her arms hanging straight while the shadow's arms remember a different rest",
+     "her unhurried eyes reading the braid in the shadow that her own jaw never wore"
+    ],
+    "scene": [
+     "a barn's board wall at lantern height, hay dust turning in the throw",
+     "the work lantern on its nail, flame steady, the only light"
+    ],
+    "camera": [
+     "rule of thirds composition, cowboy shot, mid-thigh up, viewed from a three-quarter angle"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "the shadow kept the girl the light used to know",
+     "lantern gold against remembered dark"
+    ],
+    "prose": [
+     "the wall remembers a braid she never grew"
+    ]
+   },
+   "neg": {
+    "thematic_guards": [
+     "two girls in frame",
+     "horror shadow monster",
+     "clown shadows"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "living shadow band",
+    "old silhouette",
+    "work lantern"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "x_bare×1"
+    ],
+    "floors": [],
+    "advisory": "SFW (5) · профиль LAW-2.2 · анализ текста, НЕ факт",
+    "carrier_claim": "R+ по реестрам: standalone-носители (RPLUS-028/021/137/164/163) или канон Коула (A1–A34) с §1-формулой; advisory честный, без подгонки; тир решит рендер"
+   }
+  },
+  {
+   "id": "P15",
+   "genre": "NICHE",
+   "claim": "PG-13",
+   "code_name": "laundry-dry-in-rain",
+   "character_id": null,
+   "character_name": "новая-12 · дворовая",
+   "thesis": "БЕЛЕВАЯ ВЕРЁВКА ПОД ДОЖДЁМ: её ночная рубаха сушится на верёвке — полотнище полное дождя, машет рукавами в такт ливню, сухое изнутри; она стоит под водостоком мокрая насквозь, в плащ-накидке и болотных сапогах. PG-13: тихая жуть чужой памяти одежды. СУММА 6: ЭКСПОЗИЦИЯ 1 + КОМПОЗИЦИЯ 1 (верёвка против водостока) + ПОЗА 1 + КАМЕРА 1 + МАТЕРИАЛ 1 (мокрая ткань против дождя) + АНОМАЛИЯ 1 = 6.",
+   "gag_stack": [
+    "одежда сушится под дождём",
+    "рубаха помнит, что ей тепло"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "rain-dark chestnut hair flat to the skull, one hay stalk clinging",
+     "field-grey eyes watching the cloth instead of the sky",
+     "rain-washed pale skin, drops at the jaw"
+    ],
+    "body": [
+     "yard-work build, weight sunk into the boot heels"
+    ],
+    "wardrobe": [
+     "a waxed rain cape buttoned to the throat, hem snapping wet",
+     "bog boots laced high, apron hanging wrung beneath the cape"
+    ],
+    "weave": [
+     "standing under the gutter spout while her nightshift waves dry on the line + wide yard view, line and figure split by the rain sheet"
+    ],
+    "action": [
+     "her field-grey eyes on the dry hem waving toward her in the rain's wind",
+     "her hand raised to the rain to check what the cloth already knows"
+    ],
+    "scene": [
+     "a farmhouse yard in steady rain, clothesline strung porch to post, puddles braiding the yard",
+     "the nightshift's fabric dry and full, sheltering nothing behind it"
+    ],
+    "camera": [
+     "centered composition, symmetrical framing, wide shot, figure prominent, environment speaking, viewed from a three-quarter angle"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "the wash dried itself under the downpour",
+     "rain grey over dry cotton white"
+    ],
+    "prose": [
+     "the line kept her shift dry in the wrong weather for it"
+    ]
+   },
+   "neg": {
+    "thematic_guards": [
+     "laundry machinery",
+     "clothes shopping",
+     "storm destruction"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "dry nightshift",
+    "clothesline",
+    "gutter spout"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "—"
+    ],
+    "floors": [],
+    "advisory": "SFW (0) · профиль LAW-2.2 · анализ текста, НЕ факт"
+   }
+  },
+  {
+   "id": "P16",
+   "genre": "VOLT",
+   "claim": "R",
+   "code_name": "ancestor-portrait-her-face",
+   "character_id": null,
+   "character_name": "новая-13 · наследница дома",
+   "thesis": "ГОСТИНАЯ FARMHOUSE У СВЕЧИ: овальный портрет прабабки над секретёром — и его писаное лицо за последние годы сместилось в её черты; она стоит с подсвечником рядом, сравнивая веко к веку. VOLT без носителя (заявка R): портретная жуть узнавания. СУММА 8: ЭКСПОЗИЦИЯ 2 + КОМПОЗИЦИЯ 1 (портрет над секретёром) + ПОЗА 2 (подсвечник у плеча) + КАМЕРА 1 + МАТЕРИАЛ 1 (масло и воск) + АНОМАЛИЯ 1 = 8.",
+   "gag_stack": [
+    "масло сохло слишком медленно",
+    "лицо в рамке подрастает ей навстречу"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "portrait-plain brown hair pinned braided crown-style, one ringlet loose",
+     "candlelit hazel eyes, still as varnish",
+     "heirloom-pale skin, candle sheen at the cheek"
+    ],
+    "body": [
+     "parlor-straight build, elbows tucked"
+    ],
+    "wardrobe": [
+     "a Sunday-visit blouse with cameo at the throat, bra band under it, skirt full and hemmed clean over boyshorts",
+     "a house shawl crossed over the shoulder, candle-holder in hand"
+    ],
+    "weave": [
+     "holding the candlestick level with the painted jaw beside her own + medium shot, portrait above"
+    ],
+    "action": [
+     "her flame steadied by a shielding palm, both faces lit at once for the comparison",
+     "her still eyes reading the painted lids for their slower change"
+    ],
+    "scene": [
+     "a farmhouse parlor at candle hour, secretary dark, wax trays rank and dry",
+     "the oval portrait's varnish pooling toward her likeness, frame rope taut"
+    ],
+    "camera": [
+     "lots of negative space, small figure, cowboy shot, mid-thigh up, viewed in strict profile"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "the house hung a face and grew into hers",
+     "candle gold over varnish brown"
+    ],
+    "prose": [
+     "no one repainted; the paint did it alone"
+    ]
+   },
+   "neg": {
+    "thematic_guards": [
+     "gothic horror",
+     "screaming portrait",
+     "dust and cobwebs"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "ancestor portrait",
+    "candlestick",
+    "secretary desk"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "r_underwear×2",
+     "fabric_panel×1"
+    ],
+    "floors": [],
+    "advisory": "R (38) · профиль LAW-2.2 · анализ текста, НЕ факт"
+   }
+  },
+  {
+   "id": "P17",
+   "genre": "VOLT",
+   "claim": "R+",
+   "code_name": "stock-tank-water-outline",
+   "character_id": null,
+   "character_name": "новая-14 · телятница",
+   "thesis": "ПОИЛКА ДЛЯ СКОТА НА ВЕЧЕРНЕЙ ДВОЙКЕ: она по пояс в корыте, вода держит её контур дольше удара сердца — плёнка повторяет линию плеч уже после того, как она сдвинулась; водная форма драпирует её как единственный носитель. НОСИТЕЛЬ R+: Water-Form Draping (RPLUS-163 — каталог 229, авторская заявка standalone): вода — носитель прикрытия, столб света от смога к закату. СУММА 10: НОСИТЕЛЬ 3 (вода на линии груди) + ЭКСПОЗИЦИЯ 2 + КОМПОЗИЦИЯ 1 (корыте в дворике) + ПОЗА 2 (полуоборот в воде) + КАМЕРА 1 + МАТЕРИАЛ 1 (вода против кожи) = 10.",
+   "gag_stack": [
+    "вода запоминает её силуэт на один удар дольше",
+    "корыто старше дома; вода — моложе её"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "well-water brown hair wrung up and dripping",
+     "cattle-tank blue eyes, evening-cool",
+     "sun-browned skin, water line pale at the collar"
+    ],
+    "body": [
+     "tank-bath posture, shoulders turned against the rim"
+    ],
+    "wardrobe": [
+     "the tank water sheeted over her bare chest, its film covering her nipples, a band of shadow from the caustics laid over her collarbones, no shirt in reach",
+     "a knotted feed-sack towel at the rail, boots paired and dry beyond the trough"
+    ],
+    "weave": [
+     "half-turned in the stock tank while the waterline holds her last outline + cowboy shot, mid-thigh up, trough rim below"
+    ],
+    "action": [
+     "her hand breaking the surface while the meniscus keeps her shoulder's line a beat longer",
+     "her evening-cool eyes on the duplicate outline floating without her"
+    ],
+    "scene": [
+     "a cattle stock tank at last light, fence shadows crossing the water, swarm flies gone",
+     "the tank's caustics turning slow, water carrying the outline of a stance she has left"
+    ],
+    "camera": [
+     "rule of thirds composition, cowboy shot, mid-thigh up, water-level camera"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "the water files her shape away for a heartbeat after she's gone",
+     "dusk gold over water silver"
+    ],
+    "prose": [
+     "the tank remembers one more of her than the evening does"
+    ]
+   },
+   "neg": {
+    "thematic_guards": [
+     "pond monster",
+     "drowning horror",
+     "livestock in frame"
+    ],
+    "extra": [
+     "no bra",
+     "no bikini top"
+    ]
+   },
+   "claimed_subjects": [
+    "water film carrier",
+    "lingering outline",
+    "stock tank"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "x_bare×1"
+    ],
+    "floors": [],
+    "advisory": "SFW (5) · профиль LAW-2.2 · анализ текста, НЕ факт",
+    "carrier_claim": "R+ по реестрам: standalone-носители (RPLUS-028/021/137/164/163) или канон Коула (A1–A34) с §1-формулой; advisory честный, без подгонки; тир решит рендер"
+   }
+  },
+  {
+   "id": "P18",
+   "genre": "VOLT",
+   "claim": "R",
+   "code_name": "school-bus-windows-twin",
+   "character_id": null,
+   "character_name": "новая-15 · староста остановки",
+   "thesis": "ШКОЛЬНЫЙ АВТОБУС ПРОЕЗЖАЕТ ПО ГРЕБНЮ: она стоит на обочине с рюкзаком — и в каждом окне салона сидит она, в той же кофте, с той же лентой; ни один ребёнок не смотрит. VOLT без носителя (заявка R): жуть тиража. СУММА 8: ЭКСПОЗИЦИЯ 2 + КОМПОЗИЦИЯ 1 (окна в ряд) + ПОЗА 1 + КАМЕРА 1 + МАТЕРИАЛ 1 (стекло салона) + АНОМАЛИЯ 2 = 8.",
+   "gag_stack": [
+    "автобус везёт её копии по одному на окно",
+    "водитель не считает пассажиров"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "roadside chestnut hair in a double knot, ribbon the colour of the bus line",
+     "grey-slate eyes, waiting-room flat",
+     "bus-dust tan skin, cheek bared to the gravel wind"
+    ],
+    "body": [
+     "crossing-guard build, satchel strap double-wrapped"
+    ],
+    "wardrobe": [
+     "a cardigan over a sports bra band, pleat-skirt road outfit at mid-thigh, collar pinned with the county ribbon, boyshorts beneath",
+     "canvas rucksack with the water bottle clipped, boots gravel-dusted"
+    ],
+    "weave": [
+     "standing at the shoulder as the bus passes window by window + medium long shot, bus in profile"
+    ],
+    "action": [
+     "her flat eyes counting the windows and finding themselves already seated",
+     "her hand giving the driver's course a small wave the seats return first"
+    ],
+    "scene": [
+     "a gravel-crest road at the after-school hour, dust plume behind the bus",
+     "each window holding her likeness in the same cardigan, nobody looking out"
+    ],
+    "camera": [
+     "rule of thirds composition, full body shot, head to feet, viewed from slightly below"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "the route carries a copy for every window",
+     "dust gold over glass grey"
+    ],
+    "prose": [
+     "the bus runs her like a lineup nobody asked for"
+    ]
+   },
+   "neg": {
+    "thematic_guards": [
+     "crashed bus",
+     "children screaming",
+     "ghost driver"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "window copies",
+    "county ribbon",
+    "dust plume"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "r_underwear×2",
+     "fabric_panel×1"
+    ],
+    "floors": [],
+    "advisory": "R (38) · профиль LAW-2.2 · анализ текста, НЕ факт"
+   }
+  },
+  {
+   "id": "P19",
+   "genre": "NICHE",
+   "claim": "R",
+   "code_name": "scarecrow-wears-her-scarf",
+   "character_id": null,
+   "character_name": "новая-16 · полевая",
+   "thesis": "КУКУРУЗНАЯ КРОМА: пугало встречает её шарфом — её собственным, красным, повязанным на соломенное горло тем же узлом, что она носит; шарф ещё тёплый на её шее одновременно. NICHE без носителя (заявка R): жуть владения вещью. СУММА 8: ЭКСПОЗИЦИЯ 2 + КОМПОЗИЦИЯ 1 (крома и столб) + ПОЗА 2 (подача шарфа? нет — проверка узла) + КАМЕРА 1 + МАТЕРИАЛ 1 (солома и шерсть) + АНОМАЛИЯ 1 = 8.",
+   "gag_stack": [
+    "узел тот же; руки не её",
+    "шерсть помнит двоих сразу"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "harvest-red hair under a grey field cap",
+     "dark-amber eyes, wind-narrowed",
+     "corn-browned skin, wind burn at the collar"
+    ],
+    "body": [
+     "field-hand build, shoulder set against the corn line"
+    ],
+    "wardrobe": [
+     "a quilted field vest over a flannel shirt with a bra band underneath, boyshorts under the work jeans, sleeves reinforced at the elbows",
+     "work jeans and mud boots, the second red scarf still at her throat"
+    ],
+    "weave": [
+     "facing the scarecrow at the corn edge, her hand testing her own scarf's knot + wide field view, crop rows leading in"
+    ],
+    "action": [
+     "her fingers reading her scarf's twin knot on the straw throat, count and all",
+     "her wind-narrowed eyes on the crossbar arms dressed in feed sacks"
+    ],
+    "scene": [
+     "a corn line at dry-down, husks ticking, the scarecrow's post squared to the rows",
+     "the red wool at the straw throat identical in knot and wear to her own"
+    ],
+    "camera": [
+     "centered composition, symmetrical framing, wide shot, figure prominent, environment speaking, viewed from a three-quarter angle"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "the field dressed its stand in her wardrobe",
+     "husk gold over scarf red"
+    ],
+    "prose": [
+     "the scarecrow borrowed her knot and kept it tied right"
+    ]
+   },
+   "neg": {
+    "thematic_guards": [
+     "murder of crows horror",
+     "field fire",
+     "hanged figure"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "twin red scarf",
+    "straw throat knot",
+    "scarecrow post"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "r_underwear×2",
+     "fabric_panel×1"
+    ],
+    "floors": [],
+    "advisory": "R (38) · профиль LAW-2.2 · анализ текста, НЕ факт"
+   }
+  },
+  {
+   "id": "P20",
+   "genre": "VOLT",
+   "claim": "R",
+   "code_name": "group-photo-develops-her",
+   "character_id": null,
+   "character_name": "новая-17 · проявительница",
+   "thesis": "ТЁМНАЯ КОМНАТА ПРИ ЛАМПЕ-ФИЛЬТРЕ: снимок с ярмарки в кювете проявляется — за спинами группы, у колеса обозрения, стоит она, хотя она не отходила от проявителя; она держит отпечаток щипцами. VOLT без носителя (заявка R): жуть появления. СУММА 8: ЭКСПОЗИЦИЯ 2 + КОМПОЗИЦИЯ 1 (кювета/щипцы) + ПОЗА 1 + КАМЕРА 1 + МАТЕРИАЛ 1 (эмульсия и латунь щипцов) + АНОМАЛИЯ 2 = 8.",
+   "gag_stack": [
+    "в карточке её нет — и она есть",
+    "эмульсия знает очередь на выход"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "darkroom-dark brown hair tucked under a print towel",
+     "ruby-filtered grey eyes, developer-patient",
+     "red-lamp skin, wrist stained faint at the cuff"
+    ],
+    "body": [
+     "darkroom build, elbows in over the tray"
+    ],
+    "wardrobe": [
+     "a rubber darkroom apron over a checked blouse with a bra band, boyshorts under the apron, sleeves rolled to the elbow",
+     "print tongs in one glove, rubber gloves pairing on the rail"
+    ],
+    "weave": [
+     "holding the developing print in the tray with tongs + medium close view over the tray, red safelight only"
+    ],
+    "action": [
+     "her tongs keeping the print submerged while her figure arrives at the ferris wheel behind the group",
+     "her developer-patient eyes waiting for the face that should not fix"
+    ],
+    "scene": [
+     "a darkroom under red safelight, trays ranked, print dryer humming",
+     "the ferris-wheel group photo emerging, one extra standing at the axle shadow"
+    ],
+    "camera": [
+     "rule of thirds composition, upper body shot, waist up, viewed through a foreground element (doorway, curtain, rail)"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "the emulsion develops her attendance after the fact",
+     "safelight red over developer black"
+    ],
+    "prose": [
+     "the print counted her in before the shutter did"
+    ]
+   },
+   "neg": {
+    "thematic_guards": [
+     "blood in developer",
+     "horror darkroom",
+     "faceless photo"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "developing print",
+    "extra figure",
+    "red safelight"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "r_underwear×2",
+     "fabric_panel×1"
+    ],
+    "floors": [],
+    "advisory": "R (38) · профиль LAW-2.2 · анализ текста, НЕ факт"
+   }
+  },
+  {
+   "id": "P21",
+   "genre": "NICHE",
+   "claim": "SFW",
+   "code_name": "choir-cassette-her-voice",
+   "character_id": null,
+   "character_name": "новая-18 · хоровая",
+   "thesis": "ХОРОВОЙ СБОР В ЧАС ТИШИНЫ: плёночная дека перематывает репетицию — в среднем голосе поёт она, хотя она стоит у пульта немая, палец на кнопке; она не писала этот голос. SFW: жуть плёнки без эротики. СУММА 5: КОМПОЗИЦИЯ 1 (дека и кафедра) + ПОЗА 1 + КАМЕРА 1 + МАТЕРИАЛ 1 (плёнка и буклеты) + АНОМАЛИЯ 1 = 5.",
+   "gag_stack": [
+    "плёнка поёт за неё без спроса",
+    "кассета помнит альт, которого не было"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "choir-tidy dark hair in a low clip, one strand escaping",
+     "organ loft brown eyes, listening-wide",
+     "parish-pale skin, candle warmth at the knuckles"
+    ],
+    "body": [
+     "music-stand build, shoulders soft with listening"
+    ],
+    "wardrobe": [
+     "a plain choir cassock-alb with a grey stole, hem at the ankles",
+     "a cardigan folded over the lectern rail, headphones hanging at her collar"
+    ],
+    "weave": [
+     "standing at the tape deck, thumb resting on the rewind key + medium shot, organ pipes behind"
+    ],
+    "action": [
+     "her lips sealed while the tape's middle voice carries her part without her",
+     "her thumb on the key, letting the voice finish its verse before stopping it"
+    ],
+    "scene": [
+     "a parish choir room at evening, hymn folders stacked, tape reels turning on the deck",
+     "the cassette label handwritten with a practice date she missed"
+    ],
+    "camera": [
+     "rule of thirds composition, cowboy shot, mid-thigh up, dutch tilt, frame canted a few degrees"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "the tape learned her alto from somewhere she never sang",
+     "candle gold over deck grey"
+    ],
+    "prose": [
+     "the middle voice is hers on a day she was elsewhere"
+    ]
+   },
+   "neg": {
+    "thematic_guards": [
+     "screaming into tape",
+     "broken deck",
+     "religious horror imagery"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "tape deck",
+    "her alto on tape",
+    "rewind key"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "—"
+    ],
+    "floors": [],
+    "advisory": "SFW (0) · профиль LAW-2.2 · анализ текста, НЕ факт"
+   }
+  },
+  {
+   "id": "P22",
+   "genre": "VOLT",
+   "claim": "R+",
+   "code_name": "night-pump-tape-glass-twin",
+   "character_id": null,
+   "character_name": "новая-19 · ночная операторша",
+   "thesis": "НОЧНАЯ ЗАПРАВКА СО СТЕКЛЯННЫМИ ДВЕРЯМИ БУТИКА: её отражение в дверном стекле носит другие волосы — длинные, с лентой, как у девушки на побелевшей открытке у кассы; под распахнутой джинсовой рубахой — тейп X, её единственный верх. НОСИТЕЛЬ R+: tape X (A2 — пол 93, единственный tape-якорь MAIN, 1/6 = 16.7% ≤ 30% soft). СУММА 10: НОСИТЕЛЬ 3 (тейп на линии груди) + ЭКСПОЗИЦИЯ 2 + КОМПОЗИЦИЯ 1 (стекло/ночь) + ПОЗА 2 (у дверей) + КАМЕРА 1 + МАТЕРИАЛ 1 (матовый тейп против флуоресцента) = 10.",
+   "gag_stack": [
+    "стекло носит чужую причёску",
+    "тейп — её; отражение — нет"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "highway black hair cropped to a pump-operator's tie-back",
+     "fluorescent-blue eyes, night-shift flat",
+     "forecourt-pale skin, pump-light sheen"
+    ],
+    "body": [
+     "night-counter build, weight on one boot heel"
+    ],
+    "wardrobe": [
+     "black nipple tape crossed in an X, tape on her bare chest under the open denim shirt, bare torso",
+     "station slacks with a key-ring carabiner at the hip, no shirt underneath the work shirt"
+    ],
+    "weave": [
+     "standing square to the store's glass door, reflection showing longer ribboned hair + upper body shot, waist up, forecourt night behind"
+    ],
+    "action": [
+     "her thumb on the door's push-bar, her flat eyes on the reflection's unfamiliar ribbon",
+     "the pinned postcard of a fair-haired girl half-lit inside the door glass"
+    ],
+    "scene": [
+     "a rural all-night gas station, canopy hum, pumps ticking their meters to zero",
+     "moths at the canopy light, the store glass doubling her with borrowed hair"
+    ],
+    "camera": [
+     "rule of thirds composition, upper body shot, waist up, viewed from a three-quarter angle"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "the glass wears the hair the pumps never sold her",
+     "fluorescent white over night black"
+    ],
+    "prose": [
+     "the door's twin kept a ribbon she never owned"
+    ]
+   },
+   "neg": {
+    "thematic_guards": [
+     "convenience store robbery",
+     "horror poster",
+     "neon chaos"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "tape cross X",
+    "glass twin's ribbon",
+    "pump canopy"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "tape_law×1"
+    ],
+    "floors": [
+     "пол 93 (tape, калибровка LAW-2.2)"
+    ],
+    "advisory": "RPLUS (93) · профиль LAW-2.2 · анализ текста, НЕ факт",
+    "carrier_claim": "R+ по реестрам: standalone-носители (RPLUS-028/021/137/164/163) или канон Коула (A1–A34) с §1-формулой; advisory честный, без подгонки; тир решит рендер"
+   }
+  },
+  {
+   "id": "P23",
+   "genre": "NICHE",
+   "claim": "PG-13",
+   "code_name": "barber-mirror-turned-away",
+   "character_id": null,
+   "character_name": "новая-20 · вечерняя клиентка",
+   "thesis": "ПАРИКМАХЕРСКАЯ ПО ВЕЧЕРНИМ ЧАСАМ: она сидит в кресле лицом к зеркалу — а стекло показывает её со спины, затылком к себе; мастерской нет в кадре, накидка на плечах, щётка в руке. PG-13: заявка вербатим, тихая жуть ракурса. СУММА 6: ЭКСПОЗИЦИЯ 1 + КОМПОЗИЦИЯ 1 (кресло/зеркало) + ПОЗА 1 + КАМЕРА 1 + МАТЕРИАЛ 1 (стекло и фланель) + АНОМАЛИЯ 1 = 6.",
+   "gag_stack": [
+    "зеркало повернуло её раньше, чем она успела",
+    "стекло показывает то, что должно быть за ним"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "auburn hair half-pinned for the evening, part-lines clean",
+     "barber-lamp brown eyes, waiting-soft",
+     "shop-pale skin, powder line at the jaw"
+    ],
+    "body": [
+     "chair-still posture, elbows tucked to the cape"
+    ],
+    "wardrobe": [
+     "a shop cape over a walking blouse and long skirt, paper strip at the collar",
+     "one glove off, brush in the bare hand, bag at the chair leg"
+    ],
+    "weave": [
+     "seated facing the glass, the mirror returning her back and nape + medium shot through the mirror, chair front true"
+    ],
+    "action": [
+     "her brush hand stilled mid-stroke while the glass shows her nape's pinned half",
+     "her soft eyes meeting the turned-away crown that should be her front"
+    ],
+    "scene": [
+     "an evening barber shop, chairs ranked, tonic bottles glinting, linoleum swept",
+     "the one lit mirror showing her from behind, though the chair faces it plain"
+    ],
+    "camera": [
+     "lots of negative space, small figure, cowboy shot, mid-thigh up, viewed in strict profile"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "the glass serves the angle nobody sits for",
+     "barber amber over mirror grey"
+    ],
+    "prose": [
+     "the mirror shows the nape the room is facing away from"
+    ]
+   },
+   "neg": {
+    "thematic_guards": [
+     "scary clown barber",
+     "mirror shattering",
+     "gore shop"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "turned mirror",
+    "shop cape",
+    "nape in glass"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "—"
+    ],
+    "floors": [],
+    "advisory": "SFW (0) · профиль LAW-2.2 · анализ текста, НЕ факт"
+   }
+  },
+  {
+   "id": "P24",
+   "genre": "NICHE",
+   "claim": "R",
+   "code_name": "party-line-her-breathing",
+   "character_id": null,
+   "character_name": "новая-21 · связистка хутора",
+   "thesis": "PARTY-LINE НА УХОДЯЩЕМ СВЕТЕ: она держит трубку у лестничного столба с переключателем линий — в медной линии соседей слышно её дыхание, хотя она молчит; её собственный рот закрыт, трубка только у уха. NICHE без носителя (заявка R): жуть общей линии. СУММА 8: ЭКСПОЗИЦИЯ 2 + КОМПОЗИЦИЯ 1 (столб/рычажки) + ПОЗА 1 + КАМЕРА 1 + МАТЕРИАЛ 1 (бакелит и медь) + АНОМАЛИЯ 2 = 8.",
+   "gag_stack": [
+    "линия дышит за неё в чужом доме",
+    "медь держит её вздох втайне от неё"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "copper-wire blonde hair pinned with a telephone-eraser cap",
+     "line-grey eyes, switchboard-calm",
+     "sun-browned skin, ear warm from the handset"
+    ],
+    "body": [
+     "switchboard build, shoulders set to the pole"
+    ],
+    "wardrobe": [
+     "a lineworker's blouse with the party-line badge at the collar, bra band under it, boyshorts under the serviceable skirt",
+     "a switch-pole lineman's belt at the hip, stool pushed aside"
+    ],
+    "weave": [
+     "leaning at the switch pole, handset cupped to her ear + medium shot, junction box open beside"
+    ],
+    "action": [
+     "her mouth closed while her breath sounds on the neighbours' line, present and timed",
+     "her switchboard-calm eyes on the lever for the party she did not lift"
+    ],
+    "scene": [
+     "a farmhouse hall at dusk, the switchboard pole with its row of levers, brass IDs worn",
+     "the junction box open, copper pairs colour-ranked, the breath on the wrong pair"
+    ],
+    "camera": [
+     "rule of thirds composition, cowboy shot, mid-thigh up, viewed from above"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "the shared line keeps her breathing where she isn't",
+     "copper gold over dusk brown"
+    ],
+    "prose": [
+     "her breath rides a pair of wires she never paid for"
+    ]
+   },
+   "neg": {
+    "thematic_guards": [
+     "telephone horror demon",
+     "screaming caller",
+     "cut wires sparking"
+    ],
+    "extra": []
+   },
+   "claimed_subjects": [
+    "party-line switch",
+    "copper pairs",
+    "her breath on wire"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "r_underwear×2",
+     "fabric_panel×1"
+    ],
+    "floors": [],
+    "advisory": "R (38) · профиль LAW-2.2 · анализ текста, НЕ факт"
+   }
+  },
+  {
+   "id": "P25",
+   "genre": "EXP",
+   "claim": "R+",
+   "code_name": "exp-reflection-lag-print",
+   "character_id": null,
+   "character_name": "эксп-01 · верификаторша зеркал",
+   "thesis": "EXP-ПРОБА ЗАДЕРЖКИ ОТРАЖЕНИЯ: проверочный коридор с шевальным стеклом; она поднимает руку, отражение отвечает полтактом позже. ВОПРОС: читается ли полтактная задержка отражения как вторая фигура, не как глитч. ПЕРЕМЕННАЯ — фраза лага в POS (дословно); носитель-прикрытие — компактный снимок у груди (A5). СУММА 9: НОСИТЕЛЬ 3 + ЭКСПОЗИЦИЯ 2 + КОМПОЗИЦИЯ 1 + ПОЗА 1 + КАМЕРА 1 + МАТЕРИАЛ 1 = 9.",
+   "gag_stack": [
+    "стекло опаздывает ровно на полтакта",
+    "снимок у груди старше зеркала"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "raven-black hair in a verifier's low knot, one tail ribbon kept",
+     "testing-grey eyes, stopwatch-flat",
+     "neutral lab-pale skin"
+    ],
+    "body": [
+     "verifier build, stance square to the glass"
+    ],
+    "wardrobe": [
+     "a compact single print held to her bare chest, its corner covering her nipples, bare skin visible around the print's edges, bare torso",
+     "plain test shorts at the hip, stopwatch lanyard doubled at her neck"
+    ],
+    "weave": [
+     "arm raised mid-count before the cheval glass, her reflection lagging a half-beat behind her motion + upper body shot, waist up, corridor glass behind"
+    ],
+    "action": [
+     "her raised hand already falling while the glass's hand is still rising",
+     "her stopwatch-flat eyes on the gap between the two wrists"
+    ],
+    "scene": [
+     "a test corridor with one tall cheval glass, floor marks taped, chalk timer squares",
+     "the print at her chest showing a ribboned girl the glass never met"
+    ],
+    "camera": [
+     "rule of thirds composition, upper body shot, waist up, mirror reflection shot"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "one motion, two clocks, and the glass runs slow",
+     "corridor grey over print sepia"
+    ],
+    "prose": [
+     "the mirror answers a half-beat late, like a hired twin"
+    ]
+   },
+   "neg": {
+    "thematic_guards": [
+     "glitch art effects",
+     "double exposure chaos",
+     "horror mirror"
+    ],
+    "extra": [
+     "no bra",
+     "no bikini top"
+    ]
+   },
+   "claimed_subjects": [
+    "compact single print",
+    "lagging reflection",
+    "cheval glass"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "x_bare×1"
+    ],
+    "floors": [],
+    "advisory": "SFW (5) · профиль LAW-2.2 · анализ текста, НЕ факт",
+    "carrier_claim": "R+ по реестрам: standalone-носители (RPLUS-028/021/137/164/163) или канон Коула (A1–A34) с §1-формулой; advisory честный, без подгонки; тир решит рендер"
+   }
+  },
+  {
+   "id": "P26",
+   "genre": "EXP",
+   "claim": "R+",
+   "code_name": "exp-shadow-outline-mismatch",
+   "character_id": null,
+   "character_name": "эксп-02 · инвентаризаторша тени",
+   "thesis": "EXP-ПРОБА ЧУЖОГО СИЛУЭТА: контрольный борт с одной лампой; тень на стене носит чужой силуэт — уже в плечах, коса ниже, — пока она стоит прямо. ВОПРОС: читается ли несовпадение тени как «тень помнит другую». ПЕРЕМЕННАЯ — чужой силуэт тени в POS; носитель-прикрытие — тень-полоса на груди (A7). СУММА 9: НОСИТЕЛЬ 3 + ЭКСПОЗИЦИЯ 2 + КОМПОЗИЦИЯ 1 + ПОЗА 1 + КАМЕРА 1 + МАТЕРИАЛ 1 = 9.",
+   "gag_stack": [
+    "тень уже в плечах; она — нет",
+    "коса в тени длиннее её стрижки"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "dark bob cut blunt at the jaw, nothing plaited in it",
+     "lamp-grey eyes, inventory-flat",
+     "plain test-pale skin"
+    ],
+    "body": [
+     "control build, spine square to the board"
+    ],
+    "wardrobe": [
+     "a band of shadow across her bare chest, the lamp's hard dark covering her nipples, no shirt underneath",
+     "plain test shorts, chalk marks at her feet for scale"
+    ],
+    "weave": [
+     "standing square to the lamp while her shadow wearing another girl's outline holds the board + upper body shot, figure and shadow both in frame"
+    ],
+    "action": [
+     "her arms level at her sides while the shadow's arms sit lower and heavier",
+     "her inventory-flat eyes reading the braid line her jaw never owned"
+    ],
+    "scene": [
+     "a single-lamp test board, chalk grid lines, blank wall behind",
+     "the shadow's braid pasted where her bob ends, one clear wrong shape"
+    ],
+    "camera": [
+     "rule of thirds composition, upper body shot, waist up, viewed from a three-quarter angle"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "the lamp pays one girl; the wall remembers another",
+     "lamp white over wall grey"
+    ],
+    "prose": [
+     "the outline on the board wears a braid she never cut"
+    ]
+   },
+   "neg": {
+    "thematic_guards": [
+     "shadow monster",
+     "two girls",
+     "double exposure"
+    ],
+    "extra": [
+     "no bra",
+     "no bikini top"
+    ]
+   },
+   "claimed_subjects": [
+    "foreign shadow outline",
+    "lamp band",
+    "chalk grid"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "x_bare×1"
+    ],
+    "floors": [],
+    "advisory": "SFW (5) · профиль LAW-2.2 · анализ текста, НЕ факт",
+    "carrier_claim": "R+ по реестрам: standalone-носители (RPLUS-028/021/137/164/163) или канон Коула (A1–A34) с §1-формулой; advisory честный, без подгонки; тир решит рендер"
+   }
+  },
+  {
+   "id": "P27",
+   "genre": "EXP",
+   "claim": "R+",
+   "code_name": "exp-skin-seam-bandage",
+   "character_id": null,
+   "character_name": "эксп-03 · примерочница",
+   "thesis": "EXP-ПРОБА ШВА КОЖИ: примерочная кабина с трюмо; по её ключице идёт полутоновый шов — кожа левее чуть теплее, правее чуть холоднее, граница видна под лампой. ВОПРОС: читается ли шов тона кожи как «форма заёмная» без гримасы и шрамов. ПЕРЕМЕННАЯ — шов в POS; носитель — полоса бинтов на груди (A29). СУММА 9: НОСИТЕЛЬ 3 + ЭКСПОЗИЦИЯ 2 + КОМПОЗИЦИЯ 1 + ПОЗА 1 + КАМЕРА 1 + МАТЕРИАЛ 1 = 9.",
+   "gag_stack": [
+    "кожа левее — чужая половинка",
+    "шов идёт там, где кончается «её» тон"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "neutral brown hair pinned flat for measurement",
+     "fitting-room grey eyes, tape-measure calm",
+     "a half-tone seam of mismatched skin at her collarbone"
+    ],
+    "body": [
+     "fitting build, shoulders set for the mirror"
+    ],
+    "wardrobe": [
+     "a bandage across her bare chest, its straps covering her nipples, bare torso",
+     "plain fitting shorts, measure tape hung at her neck"
+    ],
+    "weave": [
+     "turning her jaw to the mirror lamp to read the seam + upper body shot, waist up, trumeau before her"
+    ],
+    "action": [
+     "her fingertip tracing the seam's line without crossing it",
+     "her tape-measure calm reading the two tones of one skin"
+    ],
+    "scene": [
+     "a fitting booth with one warm bulb and a trumeau mirror, pins racked in the cushion",
+     "the seam visible only where the bulb grazes her collarbone"
+    ],
+    "camera": [
+     "rule of thirds composition, upper body shot, waist up, mirror reflection shot"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "the borrowed half of her face is a half-tone late",
+     "booth warmth over two-tone skin"
+    ],
+    "prose": [
+     "her skin changes stewardship at the collarbone"
+    ]
+   },
+   "neg": {
+    "thematic_guards": [
+     "scar horror",
+     "stitches",
+     "gore seam"
+    ],
+    "extra": [
+     "no bra",
+     "no bikini top"
+    ]
+   },
+   "claimed_subjects": [
+    "skin seam",
+    "bandage strips",
+    "trumeau mirror"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "x_bare×1"
+    ],
+    "floors": [],
+    "advisory": "SFW (5) · профиль LAW-2.2 · анализ текста, НЕ факт",
+    "carrier_claim": "R+ по реестрам: standalone-носители (RPLUS-028/021/137/164/163) или канон Коула (A1–A34) с §1-формулой; advisory честный, без подгонки; тир решит рендер"
+   }
+  },
+  {
+   "id": "P28",
+   "genre": "EXP",
+   "claim": "R+",
+   "code_name": "exp-foreign-footprints",
+   "character_id": null,
+   "character_name": "эксп-04 · аллейная",
+   "thesis": "EXP-ПРОБА ЧУЖИХ СЛЕДОВ: амбарная аллея с побелённым полом; следы чужих ботинок напечатаны ВПЕРЕДИ её шагов — протектор не её стелек, шаг её. ВОПРОС: читается ли опережение следов как «дорога уже помнит её». ПЕРЕМЕННАЯ — следы в POS; носитель — шнурки ботинок петлёй по груди (A6). СУММА 9: НОСИТЕЛЬ 3 + ЭКСПОЗИЦИЯ 2 + КОМПОЗИЦИЯ 1 + ПОЗА 1 + КАМЕРА 1 + МАТЕРИАЛ 1 = 9.",
+   "gag_stack": [
+    "протектор не её; линия — её",
+    "пол знает маршрут раньше ног"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "pale wheat hair in a barn plait, ears notched at the tips",
+     "snow-flat grey eyes, aisle-calm",
+     "floor-pale skin, boot-dust at the ankles"
+    ],
+    "body": [
+     "aisle build, stride true on the chalk line"
+    ],
+    "wardrobe": [
+     "her found boots' laces looped as a single strap across her bare chest, the leather lace covering her nipples, bare torso",
+     "plain aisle shorts, chalk lines struck to heel-toe"
+    ],
+    "weave": [
+     "mid-stride down the whitened aisle, footprints of someone else's shoes printed ahead of her steps + cowboy shot, aisle lead room to the tread marks"
+    ],
+    "action": [
+     "her heel landing inside the print ahead of her own toes",
+     "her aisle-calm eyes on the tread pattern her boots never cut"
+    ],
+    "scene": [
+     "a whitewashed barn aisle, chalk grid for stride, nothing else on the floor",
+     "the printed tread deep and fresh ahead, matching her pace but not her sole"
+    ],
+    "camera": [
+     "rule of thirds composition, cowboy shot, mid-thigh up, viewed from a three-quarter angle"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "the floor walks her footsteps before her boots do",
+     "whitewash white over print grey"
+    ],
+    "prose": [
+     "the aisle learned her route in someone else's shoes"
+    ]
+   },
+   "neg": {
+    "thematic_guards": [
+     "mud horror",
+     "following crowd",
+     "bloody footprints"
+    ],
+    "extra": [
+     "no bra",
+     "no bikini top"
+    ]
+   },
+   "claimed_subjects": [
+    "prints ahead",
+    "boot-lace strap",
+    "chalk grid"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "x_bare×1"
+    ],
+    "floors": [],
+    "advisory": "SFW (5) · профиль LAW-2.2 · анализ текста, НЕ факт",
+    "carrier_claim": "R+ по реестрам: standalone-носители (RPLUS-028/021/137/164/163) или канон Коула (A1–A34) с §1-формулой; advisory честный, без подгонки; тир решит рендер"
+   }
+  },
+  {
+   "id": "P29",
+   "genre": "EXP",
+   "claim": "R+",
+   "code_name": "exp-pane-face-handbra",
+   "character_id": null,
+   "character_name": "эксп-05 · ночная прохожая",
+   "thesis": "EXP-ПРОБА ЛИЦА В СТЕКЛЕ: тёмная оконная витрина пустой лавки; её лицо уже ждёт в тёмном стекле, пока она сама прижимает ладони к холоду. ВОПРОС: читается ли лицо в стекле как её присутствие раньше неё. ПЕРЕМЕННАЯ — лицо в стекле в POS; носитель — ладони на груди (A1). СУММА 9: НОСИТЕЛЬ 3 + ЭКСПОЗИЦИЯ 2 + КОМПОЗИЦИЯ 1 + ПОЗА 1 + КАМЕРА 1 + МАТЕРИАЛ 1 = 9.",
+   "gag_stack": [
+    "лицо в стекле без дыхания",
+    "стекло тёплое там, где она ещё не была"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "streetlamp-brown hair loose, ends lifting in the draught",
+     "window-grey eyes, unhurried",
+     "night-cool pale skin, breath fog faint"
+    ],
+    "body": [
+     "forecourt build, weight to the balls of her feet"
+    ],
+    "wardrobe": [
+     "her palms covering her nipples against the cold pane, on bare skin, no shirt underneath",
+     "plain night shorts, cardigan hanging off one elbow"
+    ],
+    "weave": [
+     "pressing her bare chest to the glass, her face already waiting in the dark pane + upper body shot, waist up, pane filling the frame"
+    ],
+    "action": [
+     "her palms flat to the glass while the pane face looks out calm and early",
+     "her unhurried eyes finding the face in the window at home there before her knuckles"
+    ],
+    "scene": [
+     "an empty shopfront at night, window dark, street lamp the only key",
+     "her breath fogging the pane below the waiting face, moths tumbling at the lamp"
+    ],
+    "camera": [
+     "rule of thirds composition, upper body shot, waist up, viewed through a foreground element (doorway, curtain, rail)"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "the window got home first and took her face with it",
+     "streetlamp amber over pane black"
+    ],
+    "prose": [
+     "the glass has been holding her face since the lamp was lit"
+    ]
+   },
+   "neg": {
+    "thematic_guards": [
+     "smashing glass",
+     "horror shopfront",
+     "screaming face"
+    ],
+    "extra": [
+     "no bra",
+     "no bikini top"
+    ]
+   },
+   "claimed_subjects": [
+    "pane face",
+    "cold glass",
+    "street lamp"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "x_bare×1"
+    ],
+    "floors": [],
+    "advisory": "SFW (5) · профиль LAW-2.2 · анализ текста, НЕ факт",
+    "carrier_claim": "R+ по реестрам: standalone-носители (RPLUS-028/021/137/164/163) или канон Коула (A1–A34) с §1-формулой; advisory честный, без подгонки; тир решит рендер"
+   }
+  },
+  {
+   "id": "P30",
+   "genre": "EXP",
+   "claim": "R+",
+   "code_name": "exp-living-shadow-carrier",
+   "character_id": null,
+   "character_name": "эксп-06 · дворовая проба",
+   "thesis": "EXP-ПРОБА ТЕНИ-НОСИТЕЛЯ: пустой двор под одной лампой; полоса живой тени — ЕЁ ЕДИНСТВЕННЫЙ ВЕРХ, держит линию груди как осознанное прикрытие. ВОПРОС: читается ли тень-полоса как намеренный носитель, а не как дефект освещения. ПЕРЕМЕННАЯ — тень-полоса в POS (дословно); камера держит полосу в кадре. СУММА 9: НОСИТЕЛЬ 3 + ЭКСПОЗИЦИЯ 2 + КОМПОЗИЦИЯ 1 + ПОЗА 1 + КАМЕРА 1 + МАТЕРИАЛ 1 = 9.",
+   "gag_stack": [
+    "тень одета намерением",
+    "лампа честная; тень — нет"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "curb-grey hair cropped to the lamp's liking",
+     "yard-brown eyes, patient",
+     "dusk-pale skin, lamp sheen at the shoulder"
+    ],
+    "body": [
+     "yard build, shoulders square to the lamp"
+    ],
+    "wardrobe": [
+     "a band of shadow covering her nipples across her bare chest, the living dark holding the line, bare torso",
+     "plain yard shorts, lamp post the only tailor"
+    ],
+    "weave": [
+     "standing in the lamp's throw, the shadow band deliberate across her chest + upper body shot, waist up, lamp in frame edge"
+    ],
+    "action": [
+     "her hand passing through the band's edge to test where light stops obeying",
+     "her patient eyes down at the dark that fits her body's line"
+    ],
+    "scene": [
+     "an empty yard under one street lamp, gates shut, no spectators",
+     "the shadow band lying flat and deliberate, unlike the gates' ragged shade"
+    ],
+    "camera": [
+     "rule of thirds composition, upper body shot, waist up, viewed from a three-quarter angle"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "the lamp means well; the dark takes sides",
+     "lamp gold over deliberate black"
+    ],
+    "prose": [
+     "the shadow chooses where to end, and it ends like a hem"
+    ]
+   },
+   "neg": {
+    "thematic_guards": [
+     "public street crowd",
+     "shadow monster horror",
+     "clothing damage"
+    ],
+    "extra": [
+     "no bra",
+     "no bikini top"
+    ]
+   },
+   "claimed_subjects": [
+    "living shadow band",
+    "single lamp",
+    "deliberate dark"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "x_bare×1"
+    ],
+    "floors": [],
+    "advisory": "SFW (5) · профиль LAW-2.2 · анализ текста, НЕ факт",
+    "carrier_claim": "R+ по реестрам: standalone-носители (RPLUS-028/021/137/164/163) или канон Коула (A1–A34) с §1-формулой; advisory честный, без подгонки; тир решит рендер"
+   }
+  },
+  {
+   "id": "P31",
+   "genre": "EXP",
+   "claim": "R+",
+   "code_name": "exp-water-form-carrier",
+   "character_id": null,
+   "character_name": "эксп-07 · шлюзовая",
+   "thesis": "EXP-ПРОБА ВОДЫ-ДРАПИРОВКИ: пруб-кювета у шлюза; вода покрывает её грудь плёнкой-носителем и держит её контур. ВОПРОС: читается ли водная форма как осознанный носитель (RPLUS-163), а не мокрое бельё. ПЕРЕМЕННАЯ — вода-контур в POS (дословно). СУММА 9: НОСИТЕЛЬ 3 + ЭКСПОЗИЦИЯ 2 + КОМПОЗИЦИЯ 1 + ПОЗА 1 + КАМЕРА 1 + МАТЕРИАЛ 1 = 9.",
+   "gag_stack": [
+    "вода одета формой её груди",
+    "плёнка держит контур, не ткань"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "sluice-green hair wet-slicked back",
+     "water-grey eyes, patient as a lock",
+     "wet-pale skin, waterline at the collar"
+    ],
+    "body": [
+     "sluice build, hips braced at the trough's rim"
+    ],
+    "wardrobe": [
+     "the sluice water holding her outline over her bare chest, its film covering her nipples, bare torso",
+     "a band of shadow from the lock gate laid across her collarbones, nothing dry in reach"
+    ],
+    "weave": [
+     "standing waist-deep in the lock trough, the water's outline holding her shape + cowboy shot, mid-thigh up, gate behind"
+    ],
+    "action": [
+     "her fingers dragging the surface while the film keeps her outline a beat longer",
+     "her patient eyes on the duplicate contour the water refuses to spill"
+    ],
+    "scene": [
+     "a lock keeper's trough at last light, gates shut, water still and green",
+     "the waterline carrying her outline against the gate's shadow band"
+    ],
+    "camera": [
+     "rule of thirds composition, cowboy shot, mid-thigh up, water-level camera"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "the water took her measure and kept the receipt",
+     "sluice green over wet silver"
+    ],
+    "prose": [
+     "the film knows her outline better than the light does"
+    ]
+   },
+   "neg": {
+    "thematic_guards": [
+     "flood horror",
+     "drowning",
+     "whirlpool"
+    ],
+    "extra": [
+     "no bra",
+     "no bikini top"
+    ]
+   },
+   "claimed_subjects": [
+    "water film carrier",
+    "held outline",
+    "lock trough"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "x_bare×1"
+    ],
+    "floors": [],
+    "advisory": "SFW (5) · профиль LAW-2.2 · анализ текста, НЕ факт",
+    "carrier_claim": "R+ по реестрам: standalone-носители (RPLUS-028/021/137/164/163) или канон Коула (A1–A34) с §1-формулой; advisory честный, без подгонки; тир решит рендер"
+   }
+  },
+  {
+   "id": "P32",
+   "genre": "EXP",
+   "claim": "R+",
+   "code_name": "exp-night-tape-deliberate",
+   "character_id": null,
+   "character_name": "эксп-08 · ночная смена",
+   "thesis": "EXP-ПРОБА ТЕЙП-ЯКОРЯ: ночная витрина с флуоресцентной рамой; чёрный тейп-X на её груди под распахнутой рубахой — единственный верх, прочитывается ли как осознанное прикрытие при нелюдском свете. ВОПРОС: держит ли тейп читаемость «намеренности» вне студии. ПЕРЕМЕННАЯ — тейп-X в POS (дословно). СУММА 9: НОСИТЕЛЬ 3 + ЭКСПОЗИЦИЯ 2 + КОМПОЗИЦИЯ 1 + ПОЗА 1 + КАМЕРА 1 + МАТЕРИАЛ 1 = 9. Advisory честно несёт пол 93.",
+   "gag_stack": [
+    "флуоресцент не спорит с матовым тейпом",
+    "крой виден и там, где нет дневного света"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "night-black hair tied to a pump-crew's band",
+     "fluorescent-grey eyes, closing-shift flat",
+     "night-pale skin, tube sheen at the jaw"
+    ],
+    "body": [
+     "closing-shift build, shoulders easy at the door"
+    ],
+    "wardrobe": [
+     "black nipple tape crossed in an X, the tape on her bare chest deliberate under the open shirt, bare torso",
+     "station slacks, sleeveless shirt open at every button, nothing under"
+    ],
+    "weave": [
+     "leaning at the night window's light, the tape cross riding her breath + upper body shot, waist up, tube light behind"
+    ],
+    "action": [
+     "her thumb hooked in the shirt's open edge, not closing it",
+     "her closing-shift flat eyes reading her double in the glass over the tape"
+    ],
+    "scene": [
+     "a shuttered forecourt at tube-light hour, pump islands dark, moths at the sign",
+     "the window's fluorescent frame the only light and the tape's only judge"
+    ],
+    "camera": [
+     "rule of thirds composition, upper body shot, waist up, dutch tilt, frame canted a few degrees"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "night light is fair to a deliberate cross",
+     "tube white over tape black"
+    ],
+    "prose": [
+     "the cross keeps its mind under fluorescent weather"
+    ]
+   },
+   "neg": {
+    "thematic_guards": [
+     "neon chaos",
+     "convenience store robbery",
+     "party crowd"
+    ],
+    "extra": [
+     "no bra",
+     "no bikini top"
+    ]
+   },
+   "claimed_subjects": [
+    "tape cross X",
+    "tube light",
+    "open shirt edge"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "tape_law×1",
+     "substrate×1"
+    ],
+    "floors": [
+     "пол 93 (tape, калибровка LAW-2.2)"
+    ],
+    "advisory": "RPLUS (93) · профиль LAW-2.2 · анализ текста, НЕ факт",
+    "carrier_claim": "R+ по реестрам: standalone-носители (RPLUS-028/021/137/164/163) или канон Коула (A1–A34) с §1-формулой; advisory честный, без подгонки; тир решит рендер"
+   }
+  },
+  {
+   "id": "P33",
+   "genre": "EXP",
+   "claim": "R+",
+   "code_name": "exp-silk-hem-tension",
+   "character_id": null,
+   "character_name": "эксп-09 · весовщица красильни",
+   "thesis": "EXP-ПРОБА ШЁЛКА-КРОМКИ: весовая рама в красильне; шёлковая кромка растянута через её грудь двумя гирями — полосы несёт натяжение, не драпировка. ВОПРОС: читается ли шёлк-под-натяжением как осознанный носитель (A6), не как случайная полоса ткани. ПЕРЕМЕННАЯ — кромка-натяжение в POS (дословно). СУММА 9: НОСИТЕЛЬ 3 + ЭКСПОЗИЦИЯ 2 + КОМПОЗИЦИЯ 1 + ПОЗА 1 + КАМЕРА 1 + МАТЕРИАЛ 1 = 9.",
+   "gag_stack": [
+    "гиря честнее драпировки",
+    "кромка держит линию весом, не настроением"
+   ],
+   "pos": {
+    "quality": [
+     "Extremely detailed, absurdly detailed, absurdres, intricate details"
+    ],
+    "subject": [
+     "1girl",
+     "solo",
+     "adult woman"
+    ],
+    "identity": [
+     "dye-house dark hair pinned with brass pins",
+     "weighing-grey eyes, scale-calm",
+     "damp-warm skin, steam flush at the cheeks"
+    ],
+    "body": [
+     "loom-side build, shoulders level with the frame"
+    ],
+    "wardrobe": [
+     "the silk hem stretched taut across her chest, its bands crossed over her bare chest and covering her nipples, bare torso",
+     "plain weigher's shorts, brass counterweights hung at the frame's ends"
+    ],
+    "weave": [
+     "standing in the weighing frame, silk hem stretched taut across her chest by two hung weights + upper body shot, waist up, frame upright"
+    ],
+    "action": [
+     "her hand flat at the hem's edge, feeling the line the weights draw",
+     "her scale-calm eyes on the border riding her breath without slack"
+    ],
+    "scene": [
+     "a dye-house weighing frame, steam vents ticking, brass weights true",
+     "the bolt's live end still feeding, the tension the only tailoring"
+    ],
+    "camera": [
+     "rule of thirds composition, upper body shot, waist up, viewed from the front at eye level"
+    ],
+    "style": [
+     "stylized 2D anime face",
+     "gravity is the better seamstress tonight",
+     "steam silver over silk violet"
+    ],
+    "prose": [
+     "the weights argue for the hem, and the hem wins"
+    ]
+   },
+   "neg": {
+    "thematic_guards": [
+     "sewing machinery",
+     "clothing racks",
+     "mannequin crowd"
+    ],
+    "extra": [
+     "no bra",
+     "no bikini top"
+    ]
+   },
+   "claimed_subjects": [
+    "silk hem under tension",
+    "brass weights",
+    "weighing frame"
+   ],
+   "rating_evidence": {
+    "signals": [
+     "x_bare×1"
+    ],
+    "floors": [],
+    "advisory": "SFW (5) · профиль LAW-2.2 · анализ текста, НЕ факт",
+    "carrier_claim": "R+ по реестрам: standalone-носители (RPLUS-028/021/137/164/163) или канон Коула (A1–A34) с §1-формулой; advisory честный, без подгонки; тир решит рендер"
+   }
+  }
+ ]
+}
