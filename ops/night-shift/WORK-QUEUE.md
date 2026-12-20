@@ -3155,3 +3155,38 @@ thread5/ — 0 правок; пороги/полы/профили — 0 прав
 PAT-PROTOCOL, токен живёт в config секунды пуша). NEXT (за автором):
 рендер-проход T5-55 (33 слота + 9 EXP dual score) · вердикты T5-51…55 ·
 прочие BLOCKED §7 ночи 3.0 — без изменений.
+
+## DONE 94 (НОЧЬ 3.0 · 1/3 — AUDIT & DISCOVERY 2026-12-20, 03:05 МСК)
+
+Пост-интеграционный аудит стабильности на v2-beta `a58456e`; ночных
+инженерных правок — 0 (правило №17). Отчёт:
+`ops/night-shift/audits/2026-12-20-post-integration-audit.md`.
+
+Прогоны: тесты **824 OK + 1 skip** (skip — test_live_rplus_and_counter,
+канон DONE 67) · validate OK · policy OK (живой контракт T5-55: 33 =
+21/3/9; тройка Nier/Ruuj/Mab — REPORT) · fund OK cards_total **617**.
+Фикстуры: 229 техник · 292 связи · 24 источника · render_observations
+**165 = 33×5** (на v2-beta). Замороженные T5-42-beta/T5-43 — verify-only
+PASS байт-в-байт (`6fbd3cf95c9fbb82` / `3f01a2ae8912379f`). Точки
+интеграции: A_ARCHETYPES 10 (4+6) · advisory T5-52 воспроизведён
+(BELOW_TARGET 2/21, tape 2) · advisory T5-55 — OK 6/21, tape 16.7% ≤30% ·
+dual-layer по 14 партиям — 1 WARN = T5-55/P32 DOCUMENTED_INTENTIONAL
+(незадокументированных 0; вердикт автора P32 SFW подтверждает гейт) ·
+cast-policy [5,6] · V2-STATE counter_batches →T5-55.
+
+Вердикты автора T5-55 (R+×10 / R×9 / SFW×14): инжест по канону
+T5-47/48/49/50/52 **уже выполнен** в `b7954b1` на ветке
+`audit/t5-55-postmortem` (директива постмортема запрещала ей v2-beta);
+ночная стадия повторный инжест не делала (запрет №13). Верификация
+`b7954b1`: 165 старых наблюдений байт-и-объектно целы; +33 T5-55
+P01–P33, маппинг 33/33, ремарки дословные; evidence-index 198 = 6×33;
+дифф без generation-входов; на ветке **831 OK + 1 skip** + validate OK.
+Доказанных дефектов 0, ложных тревог 0 — только документированные
+дрейфы дневных директив.
+
+NEXT (за автором): **BLOCKED — слияние `b7954b1` → v2-beta**
+(fast-forward: вердикты 198 obs + постмортем T5-55 + мини-план R1–R7
+без внедрения) · независимая проверка/слияние `feat/visual-recipe-readiness`
+(`e9d26eb`, PHASE 2.1 OPS-READINESS, merge-base fd6fdbf) · стадия 2/3
+ночи 3.0 — по карте стадии 1. PAT не печатался; push — origin/v2-beta
+fast-forward.
