@@ -3591,3 +3591,59 @@ FAIL/WARN не скрыты; зависимостей — 0; UI не трога�
 SHA записи DONE 100: `56d55d3` (стадия 3 2026-12-21: отчёт
 ops/night-shift/2026-12-21-post-integration-final.md + эта запись одним
 коммитом; вписывание — следом, прецедент 798345b).
+
+
+---
+
+## CORE HARDENING 2026-12-21 (вечер) — инженерное укрепление контура V2
+(задание пользователя: CORE HARDENING MASTER BRIEF; НЕ ночная смена —
+запись для континуитета инж. работ)
+
+Исходная точка: remote HEAD `d1756af` (=DONE 100). Checkpoint-коммиты
+(каждый запушен, ls-remote сверен, force push не применялся):
+Stage 0 `4d6b656` (baseline: манифест SHA-256 1170 защищённых файлов,
+матрица H1–H10 подтверждена кодом/данными; T5-56 POSTMORTEM полный
+текст не найден — работа от §1.3 брифа) → Stage 1 `064c5f3` (H1: единый
+подготовительный слой core/prompt_prep.prepare_contract — build и LAW
+CLI на ОДНОМ входе; CLI LAW на подготовленном T5-56 = 37 == gate-report
+build-эпохи (расхождение 35-vs-37 закрыто); --check-only; таблицы
+T5-47..55 == диск байт-в-байт) → Stage 2 `ac29430` (H2: provenance —
+авторский снимок ДО apply_canon_template, статусы юнитов, recipe_report
+на фактическом wiring) → Stage 3 `5301ab4` (H3: приоритет канона
+Species, конфликт→NEEDS AUTHOR REVIEW, финальный canon-audit
+guard-aware; 0 mismatch на истории; T5-56 canon-чист) → Stage 4
+`b6746e2` (H4/H5: EXP one-variable + нормализованный pairing jaccard
+0.75; R+ composition содержательность — placeholder/повтор/пустая
+связь/противоречивая камера ловятся, шаблона нет) → Stage 5 `d548926`
+(H6: финальный POS-бюджет с атрибуцией автор/система после всей
+проводки; H7: core/traceability.py + docs/TRACEABILITY-SCHEMA.md —
+матрица режимов + Deviation Records, ретроактивных правок нет; H8:
+core/readiness.py — STRUCTURAL/ENGINEERING/AUTHORING/RENDER раздельно,
+receipt-семантика не тронута, dispositions UNRESOLVED не скрыты; H9:
+unresolved beat/affect видимые, массовый beat advisory) → Stage 6
+(H10.1: CI workflow подготовлен и проверен локально — push
+.github/workflows отклонён GitHub: PAT без scope workflow (бриф §3:
+без force); содержимое закоммичено в ops/hardening/github-workflow-
+ci.yml.txt — установка требует авторского действия (PAT с workflow
+scope либо ручное создание файла в web UI); H10.2 runtime smoke —
+честный BLOCKED (npm-установка); итоговый отчёт
+ops/hardening/2026-12-21-core-hardening-final-report.md + эта запись).
+
+Итоги: сьют 884 → **946 OK + 1 skip** (+62 регрессии; 0 неожидаемых
+FAIL/ERROR); замороженные verify-only PASS байт-в-байт
+(6fbd3cf95c9fbb82 / 3f01a2ae8912379f) на каждом этапе; манифест защиты
+1170/1170 OK (история байт-в-байт); секретов 0; validate OK / policy
+exit 0 / fund exit 0 (617). Runtime/UI smoke — честный BLOCKED (подъём
+run_ui.sh требует npm-установки — бриф §2.2-10; HTTP-проверки не
+выполнялись, «UI PASS» не заявляется). Ограничения: CI push требует
+PAT с workflow scope (файл готов в ops/hardening/github-workflow-
+ci.yml.txt); Species
+approved-override механизма нет (mismatch всегда author review —
+директива автора при необходимости); T5-56 POSTMORTEM не передан;
+исторические WARN T5-56 (35 format-перерасходов, beat deal ×28/33)
+задокументированы, не правлены (§2.2-4). Финальный статус:
+**ENGINEERING PARTIALLY READY — AUTHOR DECISIONS REQUIRED** (два
+авторских действия: CI-workflow загрузка и runtime-зависимости; после
+них — ENGINEERING READY — READY FOR NEXT AUTHOR BRIEF; творческая
+часть следующей партии — отдельная работа; батчи/изображения не
+создавались).
