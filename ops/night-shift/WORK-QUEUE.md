@@ -3747,4 +3747,4 @@ SHA записи T5-57 AUTHORING STAGE 0: `093d957` (2026-12-21 вечер:
 
 Блокеры/дальше (автор): рендер 33 слотов → вердикты → dual score EXP; CI-установка (PAT workflow scope / web UI); OC-тройка следующей партии (policy предлагает Nier/Ruuj/Qwen). Статус партии: **DRAFT — READY FOR AUTHOR GENERATION, НЕ delivered**.
 
-SHA записи: <вписывается follow-up коммитом>
+SHA записи: 73023ee (см. git log); follow-up вписание SHA — прецедент 798345b/56d55d3/037f08e
