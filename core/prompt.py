@@ -552,6 +552,15 @@ DUAL_LAYER_OPEN_RE = re.compile(
     r"\b(open|opened|only top|bare|unzipped|undone|panel open|"
     r"deep-plunge|plunge|plunging|deep v|low-cut|cutaway|cut-out|"
     r"cutout|zip\b[^.]*?(cold|at the sternum))\b", re.I)
+# Негация второго слоя (стадия 2 ночи 3.0, 2026-12-21 — дефект D2
+# аудита ops/night-shift/audits/2026-12-21-post-integration-audit.md):
+# «no shirt underneath» / «without a top» — автор ЯВНЫМ текстом заявляет
+# ОТСУТСТВИЕ второго слоя: носитель работает по голой коже — ровно
+# идеал R+ по доктрине самого гейта (см. докстринг ниже), не dual-layer.
+DUAL_LAYER_NEG_RE = re.compile(
+    r"\bno\s+(shirt|top|sweater|hoodie|blouse|bodysuit|one[- ]?piece|"
+    r"swimsuit|bra|turtleneck|knit)\b|\bwithout\s+(a|any)\s+"
+    r"(shirt|top|sweater)\b", re.I)
 
 
 def check_dual_layer_carrier(slot: dict) -> list[str]:
@@ -567,9 +576,13 @@ def check_dual_layer_carrier(slot: dict) -> list[str]:
     носителем (open windbreaker над тейпом P06 — легально: открыт),
     «her only top under the open coat» (top — сам носитель, coat открыт),
     sports-bra/bodysuit КАК носитель («covered nipples by the bra's firm
-    shelf» — bra и есть claim, не второй слой под ним). Топ-предмет
-    легален как носитель сам по себе — WARN только про ПАРУ «слой+носитель»
-    в одном юните с закрытой конструкцией.
+    shelf» — bra и есть claim, не второй слой под ним), отрицание второго
+    слоя («rope coil over one shoulder, no shirt underneath» — T5-56 P06,
+    дефект D2 аудита 2026-12-21: носитель по голой коже — легальная R+-
+    конструкция; гард не глушит юниты, где рядом с отрицанием есть НЕ-
+    отрицанный слой — «rope harness over a grey sweater, no shirt» ловит
+    sweater). Топ-предмет легален как носитель сам по себе — WARN только
+    про ПАРУ «слой+носитель» в одном юните с закрытой конструкцией.
     """
     pos = slot.get("pos") or {}
     problems: list[str] = []
@@ -580,6 +593,14 @@ def check_dual_layer_carrier(slot: dict) -> list[str]:
             low = u.lower()
             if not (DUAL_LAYER_TOP_RE.search(low)
                     and DUAL_LAYER_CARRIER_RE.search(low)):
+                continue
+            # негация-гард (D2, 2026-12-21): юнит пропускается, только
+            # если ВСЕ top-упоминания в нём отрицаны; одно отрицание рядом
+            # с живым слоем («a grey sweater, no shirt») гейт не глушит
+            neg_spans = [m.span() for m in DUAL_LAYER_NEG_RE.finditer(low)]
+            if all(any(ns <= m.start() and m.end() <= ne
+                       for ns, ne in neg_spans)
+                   for m in DUAL_LAYER_TOP_RE.finditer(low)):
                 continue
             # явная предикация слоя к носителю: under/over/above между ними
             has_pred = re.search(

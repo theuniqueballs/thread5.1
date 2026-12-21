@@ -82,7 +82,10 @@ class TestDualLayerCarrierGate(unittest.TestCase):
         windbreaker над тейпом P06) · «her only top under the open coat»
         (top — сам носитель) · sports-bra/bodysuit КАК носитель ·
         deep-plunge (T5-44 P06: вырез открыт, harness — носитель) ·
-        топ-предмет без предикации к носителю."""
+        топ-предмет без предикации к носителю · отрицание второго слоя
+        (D2 аудита 2026-12-21: T5-56 P06 «no shirt underneath» — носитель
+        по голой коже, легальная R+-конструкция; до фикса гейт ловил
+        «shirt» в отрицании и красил квиток сборки ложным dual: WARN)."""
         legal = [
             "black nipple tape crossed in an X, tape on her bare chest "
             "under the open windbreaker",
@@ -94,11 +97,36 @@ class TestDualLayerCarrierGate(unittest.TestCase):
             "underbust harness, covered nipples by the harness lattice",
             "the annex bodysuit in scale-pattern mesh, low at the spine",
             "her wrap of silk ribbon trailing the scene",
+            # D2 (аудит 2026-12-21): дословный юнит T5-56/P06 — отрицание
+            # второго слоя, носитель работает по голой коже
+            "drawstring dock shorts at the hip, rope coil over one "
+            "shoulder, no shirt underneath",
+            # вторая форма отрицания (без «no»): явное отсутствие слоя
+            "without a top, rope coil across her bare chest",
         ]
         for unit in legal:
             self.assertEqual(
                 pp.check_dual_layer_carrier({"pos": {"wardrobe": [unit]}}), [],
                 f"ложный WARN на легальном «{unit[:40]}…»")
+
+    def test_negation_does_not_silence_live_layer(self):
+        """Гард отрицания (D2) не глушит юниты, где рядом с отрицанием
+        есть НЕ-отрицанный слой: «rope harness over a grey sweater, no
+        shirt underneath» — sweater живой (второй слой), WARN обязателен;
+        в докстринге гейта это требование регрессии зафиксировано."""
+        mixed = [
+            "rope harness over a grey sweater, no shirt underneath",
+            "rope coil over one shoulder, no shirt underneath, a grey "
+            "sweater tied at the waist",
+            "mesh across her chest, no shirt, but a hoodie draped over "
+            "the mesh at her collar",
+        ]
+        for unit in mixed:
+            problems = pp.check_dual_layer_carrier(
+                {"pos": {"wardrobe": [unit]}})
+            self.assertTrue(
+                problems, f"гард заглушил живой слой в «{unit[:50]}…»")
+            self.assertIn("dual-layer", problems[0])
 
     def test_wired_as_warn_not_fail(self):
         """Ярус — WARN (не FAIL): вызов в core/batch.py рядом с
