@@ -104,7 +104,7 @@ def build(batch_id: str) -> dict:
     profile, post_law = prep["profile"], prep["post_law"]
     recipe_wirings = prep["recipe_wirings"]
     species_wirings = prep["species_wirings"]
-    wiring_warns = prep["wiring_warns"]
+    wiring_warns = prep["wiring_warns"] + prep["canon_audit"]
 
     # --- гейты (QUALITY)
     gates = q.lint_gates(contract, chars, projections)

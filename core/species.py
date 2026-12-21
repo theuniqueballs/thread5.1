@@ -41,6 +41,9 @@ import json
 import re
 from pathlib import Path
 
+from .characters import (appearance_locks, character_neg_guards,
+                         locked_pos_units)
+
 ROOT = Path(__file__).resolve().parent.parent          # thread5.1/
 SPECIES_FILE = ROOT / "data" / "species.json"
 CORE_FILE = ROOT / "data" / "characters.json"
@@ -297,28 +300,61 @@ def wire_slot_species(slot: dict, concept: dict | None) -> dict | None:
     """Species POS-проводка СЛОТА (PART III): анатомия вида → body,
     clarifier → identity, анти-морда гарды → neg.extra.
 
-    Источник истины расы (прецедент quality.species_report):
-    concept.species_id (запланированная раса) либо канон OC —
-    character_species решает kin_race канона в реестр (OC расу не
-    выбирает — наследует подтверждённый канон). Слот без расы —
-    человек/штатный случай: НИЧЕГО не применяется (раса не навязывается
-    каждому слоту — директива PART III «Species не в каждом промпте»).
+    H3.1 (CORE HARDENING, 2026-12-21): приоритет источника расы —
+    КАНОН ПЕРСОНАЖА. Если слот ссылается на персонажа Character Core,
+    canonical kin_race этого персонажа — источник истины:
+      - концепт задаёт ТУ ЖЕ Species — штатная проводка (допустимо);
+      - концепт задаёт ДРУГУЮ Species — явный КОНФЛИКТ, не молчаливое
+        переопределение: плановая раса НЕ применяется, канон НЕ
+        подменяется, диагностика уходит в NEEDS AUTHOR REVIEW
+        (approved override-механизма в схеме нет — молча не выдумываем);
+      - канонический персонаж БЕЗ расы (human/«—») + запланированная
+        nonhuman Species — вид НЕ назначается автоматически: author
+        review (раса навязывается не каждому слоту — директива PART III).
+    Анонимный/фондовый персонаж (без character_id): поле species_id
+    задаёт плановую расу согласно действующим правилам.
+    Banned/quarantine остаются blocked (законы реестра V1).
 
     Идемпотентно (юнит уже в поле — no-op), append-only, существующие
     авторские юниты никогда не изменяются. Возвращает отчёт проводки
-    для gate-report или blocked-диагностику (запрещённая раса).
+    для gate-report или blocked-диагностику (конфликт/запрещённая раса).
     """
     rid = None
     origin = None
     if concept:
-        rid = concept.get("species_id")
-        if rid:
-            origin = "concept.species_id (планирование)"
-        elif concept.get("character_id"):
-            cs = character_species(concept["character_id"])
-            if cs:
+        char_id = concept.get("character_id")
+        planned = concept.get("species_id")
+        if char_id:
+            cs = character_species(char_id)
+            if cs is not None:
+                # канон персонажа — источник истины (H3.1)
+                if planned and planned != cs["id"]:
+                    return {
+                        "slot": slot.get("id"), "race": cs["id"],
+                        "planned": planned, "blocked":
+                        f"Species конфликт: канон {char_id} — "
+                        f"{cs['id']} ({cs['raw'][:30]}…), плановая "
+                        f"{planned} — плановая НЕ применяется, канон НЕ "
+                        "подменяется молча; NEEDS AUTHOR REVIEW "
+                        "(approved override механизма в схеме нет — "
+                        "CORE HARDENING H3.1)",
+                    }
                 rid = cs["id"]
                 origin = f"канон OC ({cs['raw'][:40]}…)"
+            elif planned:
+                # канонический персонаж без расы + плановая nonhuman
+                return {
+                    "slot": slot.get("id"), "race": None,
+                    "planned": planned, "blocked":
+                    f"канонический персонаж {char_id} без расы "
+                    f"(human), плановая {planned} — вид НЕ назначается "
+                    "автоматически; NEEDS AUTHOR REVIEW (CORE HARDENING "
+                    "H3.1)",
+                }
+        elif planned:
+            # анонимный/фондовый персонаж — плановая раса по правилам
+            rid = planned
+            origin = "concept.species_id (планирование)"
     if not rid:
         return None
     if status(rid) not in ("active", "gold"):
@@ -363,6 +399,96 @@ def wire_slot_species(slot: dict, concept: dict | None) -> dict | None:
         "neg_guards": applied_guards,
         "note": "; ".join(note),
     }
+
+
+# ------------------------------------------------ финальный canon-audit (H3.2)
+
+# Маркер активации финального канон-аудита (CORE HARDENING H3.2): контракт
+# НОВОЙ партии эпохи проводки — species_pos_wiring (аудит подготовленного
+# prompt после ВСЕЙ проводки; исторические контракты без маркера —
+# инертны, артефакты байт-в-байт).
+CANON_AUDIT_MARKER = SPECIES_POS_MARKER
+
+# Слова-инверсии: «no horns» против обязательных horns — базовый
+# стоп-набор канонических анатомических признаков (расширение — данными
+# реестра, не кодом: анализируются locked_pos_units персонажей).
+_NEG_INV_RE_TMPL = r"\b(no|without|not any|neither)\s+(?:a\s+|an\s+|any\s+)?{w}\b"
+
+
+def final_canon_audit(contract: dict) -> list[str]:
+    """Финальная проверка КАНОНА ПЕРСОНАЖА на ПОДГОТОВЛЕННОМ prompt
+    (CORE HARDENING H3.2, 2026-12-21).
+
+    Вызывается на подготовленном контракте (после recipe+species wiring,
+    POS/NEG собраны — prepare_contract): проверяет по ДАННЫМ
+    core/characters.py (appearance_locks / locked_pos_units /
+    character_neg_guards — копий канона не создаётся):
+      1. обязательные locked_pos_units персонажа присутствуют в
+         финальном pos_text (буквально);
+      2. обязательные NEG-гарды персонажа (character_neg_guards)
+         присутствуют в финальном neg_text;
+      3. прямые инверсии «no <обязательный признак>» в финальном NEG
+         против обязательных признаков (horns/tail/... из locked units)
+         — громкая диагностика конфликта POS↔NEG.
+
+    Возвращает список WARN-строк «canonAudit: …» (громко, до сборки
+    квитка; инверсия/потеря лока —候选 HOLD-причина H8, здесь —
+    диагностика). Конфликт, не классифицируемый машиной надёжно,
+    НЕ «доказывается отсутствующим»: формулировка диагностики честно
+    ссылается на буквальную семантику.
+    Инертность: контракт без CANON_AUDIT_MARKER — пустой список
+    (история байт-в-байт; T5-56 не пересобирается — §2.2-4).
+    """
+    if not (contract.get(CANON_AUDIT_MARKER)
+            or contract.get("visual_recipe_apply")):
+        return []
+    problems: list[str] = []
+    for s in contract.get("slots") or []:
+        cid = s.get("character_id")
+        if not cid:
+            continue
+        locks = appearance_locks(cid)
+        if locks is None:
+            continue
+        pos_text = (s.get("pos_text") or "").lower()
+        neg_text = (s.get("neg_text") or "").lower()
+        sid = s.get("id")
+        guards_raw = character_neg_guards(cid) or []
+        for field, units in (locked_pos_units(cid) or {}).items():
+            for u in units:
+                if u.lower() not in pos_text:
+                    problems.append(
+                        f"canonAudit: {sid}: обязательный lock "
+                        f"«{u}» ({field}, {cid}) отсутствует в финальном "
+                        "POS — канонический признак потерян проводкой/"
+                        "компактизацией (H3.2)")
+        for g in guards_raw:
+            if g.lower() not in neg_text:
+                problems.append(
+                    f"canonAudit: {sid}: обязательный NEG-гард «{g}» "
+                    f"({cid}) отсутствует в финальном NEG (H3.2)")
+        # прямые инверсии обязательных признаков в NEG: «no <признак>»
+        # против lock. ИСКЛЮЧЕНИЕ: найденный оборот сам является частью
+        # обязательного guard'а персонажа (у hana «no horns» в NEG —
+        # ЗАЩИТА лока «horns», не инверсия; «horns gone» оборота не
+        # содержит). Оборот, входящий в guard-юнит — легален; прочие
+        # вхождения того же паттерна (например «without horns») — конфликт
+        for field, units in (locked_pos_units(cid) or {}).items():
+            for u in units:
+                words = [w for w in re.findall(r"[a-z]+", u.lower())
+                         if len(w) > 3]
+                for w in words:
+                    pattern = _NEG_INV_RE_TMPL.format(w=re.escape(w))
+                    for m in re.finditer(pattern, neg_text):
+                        if any(m.group(0) in g.lower()
+                               for g in guards_raw):
+                            continue
+                        problems.append(
+                            f"canonAudit: {sid}: инверсия обязательного "
+                            f"признака «{m.group(0)}» в финальном NEG "
+                            f"против lock «{u}» ({cid}) — конфликт "
+                            "POS↔NEG (H3.2; HOLD-кандидат H8)")
+    return problems
 
 
 def wiring_balance_report(slot_species: dict) -> dict:

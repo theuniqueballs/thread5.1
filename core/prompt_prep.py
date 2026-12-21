@@ -109,11 +109,18 @@ def prepare_contract(contract: dict, *, batch_id: str,
         s["advisory"] = analyzer.analyze(s["pos"], post_law=post_law,
                                          profile=profile)
 
+    # H3.2 (CORE HARDENING): финальный канон-аудит на ПОДГОТОВЛЕННОМ
+    # prompt — после ВСЕЙ проводки (recipe+species), на собранных
+    # pos_text/neg_text: locks/NEG-гарды/инверсии из данных персонажей.
+    # Инертен для контрактов без wiring-маркеров (история байт-в-байт).
+    canon_audit = spw.final_canon_audit(prepared)
+
     return {
         "contract": prepared,
         "recipe_wirings": recipe_wirings,
         "species_wirings": species_wirings,
         "wiring_warns": wiring_warns,
+        "canon_audit": canon_audit,
         "profile": profile,
         "post_law": post_law,
         "strict_neg": strict_neg,
