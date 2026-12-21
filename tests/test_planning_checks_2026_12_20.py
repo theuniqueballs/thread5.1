@@ -44,10 +44,13 @@ class TestRplusComposition(unittest.TestCase):
         c = {"id": "P02", "exposure_intent": "R+",
              "rplus_composition": {"carrier": "х"}}
         problems = pln.rplus_composition_check(c)
-        self.assertEqual(len(problems), 4)  # остальные ключи пустые
+        # 4 недостающих ключа + 1 placeholder-WARN «х» (H5 CORE
+        # HARDENING 2026-12-21: filler больше не считается заполненным)
+        self.assertEqual(len(problems), 5)
         for key in ("carrier_state", "body_connection",
                     "readability", "framing_support"):
             self.assertTrue(any(key in p for p in problems))
+        self.assertTrue(any("placeholder" in p for p in problems))
 
     def test_field_absent_inert(self):
         self.assertEqual(pln.rplus_composition_check({"id": "P01"}), [])
@@ -167,8 +170,11 @@ class TestPlanningPipelineIntegration(unittest.TestCase):
                  if "rplus_composition" in w]
         # 4 недостающих ключа + 1 «логика R+ вне заявки» (P01 мини —
         # exposure_intent PG-13: честная планировочная диагностика)
-        self.assertEqual(len(warns), 5)
+        # + 1 placeholder-WARN «х» (H5 CORE HARDENING 2026-12-21:
+        # filler больше не считается заполненным)
+        self.assertEqual(len(warns), 6)
         self.assertTrue(any("без заявки" in w for w in warns))
+        self.assertTrue(any("placeholder" in w for w in warns))
 
     def test_pipeline_warns_exp_variable_not_in_pos(self):
         def mutate(c):
