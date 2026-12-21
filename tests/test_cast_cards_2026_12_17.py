@@ -15,7 +15,6 @@ OC CANON (ядро) / CHARACTER MEMORY (рабочая) / APPEARANCE LOCKS (ма
 from __future__ import annotations
 
 import json
-import subprocess
 import sys
 import unittest
 from pathlib import Path
@@ -114,11 +113,43 @@ class TestCastCards(unittest.TestCase):
                 self.assertIn(field, c, f"{c['id']} без поля {field}")
 
     def test_rebuild_idempotent(self):
-        r = subprocess.run([sys.executable, "tools/build_cast_cards.py"],
-                           cwd=ROOT, capture_output=True, text=True)
-        self.assertEqual(r.returncode, 0, r.stderr)
-        fresh = json.loads(CARDS.read_text(encoding="utf-8"))
-        self.assertEqual(fresh["characters"], self.d["characters"])
+        """Rebuild идемпотентен и БЕЗ сайд-эффектов на репо (гигиена D3,
+        аудит 2026-12-21 §6): прежняя версия запускала builder НА
+        производственном файле — на устаревшем реестре первый прогон
+        сьюта давал FAIL и мутировал data/cast/character-cards.json прямо
+        в тесте (детектор D3 с побочным эффектом, «git status чист» после
+        прогонов обманывался). Теперь builder пишет во временный путь
+        (OUT сборщика подменяется в процессе, сам tools/build_cast_cards.py
+        не меняется — дефолтное поведение байт-в-байт), а закоммиченный
+        реестр обязан байт-в-байт равняться его выводу: сравнение контента
+        сохранено и усилено (весь файл, не только characters) — детектор
+        отставания реестра стал детерминированным (ловит на КАЖДОМ
+        прогоне, не только на первом после checkout)."""
+        import io
+        import tempfile
+        from contextlib import redirect_stdout
+
+        import tools.build_cast_cards as bcc
+
+        committed = CARDS.read_bytes()
+        with tempfile.TemporaryDirectory() as td:
+            tmp_out = Path(td) / "character-cards.json"
+            orig_out = bcc.OUT
+            bcc.OUT = tmp_out
+            try:
+                with redirect_stdout(io.StringIO()):
+                    rc = bcc.main()
+            finally:
+                bcc.OUT = orig_out
+            self.assertEqual(rc, 0)
+            self.assertEqual(
+                tmp_out.read_bytes(), committed,
+                "закоммиченный cast-cards-реестр отстал от вывода "
+                "builder'а — перегенерировать: python3 "
+                "tools/build_cast_cards.py (реестр ПРОИЗВОДНЫЙ)")
+        # тест не оставляет следов в репо: производственный файл
+        # байт-в-байт после прогона
+        self.assertEqual(CARDS.read_bytes(), committed)
 
 
 if __name__ == "__main__":
