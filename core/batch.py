@@ -39,6 +39,7 @@ from . import law
 from . import lights as lt
 from . import policy as pol
 from . import prompt as pp
+from . import prompt_prep as prep_mod
 from . import quality as q
 from . import species as spw
 from . import visual as vv
@@ -83,69 +84,27 @@ def build(batch_id: str) -> dict:
     projections = json.loads(
         cc.PROJ_FILE.read_text(encoding="utf-8"))["projections"]
 
-    # --- эпоха/профиль закона (F2, аудит 2026-12-11): разрешается ОДИН
-    # раз из маркера law_epoch до сборки и анализа — сборка NEG (F7:
-    # word_boundary=post_law), advisory и LAW-гейт работают в одной эпохе;
-    # реестра/маркера нет — legacy-путь, артефакты байт-в-байт
-    profile, post_law = q.resolve_law_profile(contract.get("law_epoch"))
-
-    # --- эпоха NEG (директива автора 2026-12-12, §4.1): strict-семантика
-    # base_units для партий NEG-2 (компактное ядро + явные списки);
-    # исторические партии без маркера — legacy байт-в-байт (их NEG уже
-    # отрендерен, история не переписывается)
-    strict_neg = pp.resolve_neg_epoch(contract.get("neg_epoch"))
-
-    # --- сборка слотов (ASSEMBLY): POS-текст из полей грамматики
-    # VISUAL RECIPE WIRING + SPECIES POS WIRING (директива «CONSOLIDATION
-    # + REAL VISUAL RECIPE WIRING» PART II/III, 2026-12-20): предложения
-    # рецепта (apply_proposals — механики/техники/варианты/свет) и
-    # анатомия Species (wire_slot_species — теги/clarifier/анти-морда)
-    # вписываются в РАБОЧИЙ POS слота ДО assemble_pos()/assemble_neg() —
-    # выбранные элементы рецепта реально влияют на финальный промпт.
-    # Маркеры контракта visual_recipe_apply / species_pos_wiring (новые
-    # партии): T5-55 (рецепт присутствовал, проводки не было — находка
-    # постмортема §2.2; расы вписаны его билдером вручную) и вся история
-    # маркеров не несут — сборка инертна, артефакты байт-в-байт
-    # (прецедент species_epoch-гейта секции REPORT; замороженные вовсе
-    # не прогоняются).
-    concepts_by_id = {c.get("id"): c
-                      for c in contract.get("concepts") or []}
-    apply_recipe = bool(contract.get(vrmod.WIRING_MARKER)) \
-        and batch_id not in FROZEN
-    apply_species = bool(contract.get(spw.SPECIES_POS_MARKER)) \
-        and batch_id not in FROZEN
-    recipe_wirings: dict = {}
-    species_wirings: dict = {}
-    wiring_warns: list[str] = []
-    slots = []
-    for s in contract["slots"]:
-        if apply_recipe:
-            c = concepts_by_id.get(s.get("id"))
-            if c is not None and any(c.get(f) for f in vrmod.RECIPE_FIELDS):
-                recipe_wirings[s["id"]] = vrmod.apply_proposals(s, c)
-        if apply_species:
-            wired = spw.wire_slot_species(s, concepts_by_id.get(s.get("id")))
-            if wired is not None:
-                if wired.get("blocked"):
-                    wiring_warns.append(
-                        f"speciesWiring: {wired['slot']}: "
-                        f"{wired['blocked']}")
-                else:
-                    species_wirings[s["id"]] = wired
-        pos_text = pp.assemble_pos(s["pos"])
-        # F7 (аудит 2026-12-11): сборка NEG по стандарту эпохи — post-LAW
-        # партия подавляет claimed по границе слова (как LAW2/LAW3),
-        # legacy — исторический substring (замороженные байт-в-байт:
-        # T5-42-beta P11/P13 держатся на substring-подавлении, см.
-        # докстринг assemble_neg и пред-проверку R3 аудита §5)
-        # Эпоха NEG (директива 2026-12-12, §4.1): strict-семантика
-        # base_units — параметром из маркера neg_epoch контракта
-        neg_text = s.get("neg_text") or pp.assemble_neg(
-            s["neg"], claimed_subjects=s.get("claimed_subjects"),
-            word_boundary=post_law, strict_base_units=strict_neg)
-        slot = {**s, "pos_text": pos_text, "neg_text": neg_text}
-        slots.append(slot)
-    contract["slots"] = slots
+    # --- ЕДИНЫЙ ПОДГОТОВИТЕЛЬНЫЙ СЛОЙ (CORE HARDENING H1, 2026-12-21,
+    # Stage 1): подготовка контракта для аналитики вынесена в
+    # core/prompt_prep.prepare_contract — ОДИН путь для build И LAW CLI
+    # (tools/law_check.py). Функционально идентичен прежнему встроенному
+    # блоку (функции/условия/параметры те же): эпоха law_epoch/neg_epoch
+    # решается тем же кодом; wiring рецепта/Species — теми же вызовами по
+    # тем же маркерам (маркер в контракте + batch не в FROZEN); финальные
+    # POS/NEG собираются теми же assemble_pos/assemble_neg с теми же
+    # параметрами; advisory — после подготовки POS. Слой работает на
+    # ГЛУБОКОЙ КОПИИ (mutation boundary): исходный загруженный contract
+    # больше не мутируется — вход build байт-в-байт тот же вход, что
+    # получает CLI. Артефакты всех исторических партий — байт-в-байт
+    # прежние (проверяется verify-only замороженных и регрессией
+    # tests/test_prompt_prep_parity_2026_12_21.py).
+    prep = prep_mod.prepare_contract(
+        contract, batch_id=batch_id, frozen=batch_id in FROZEN)
+    contract = prep["contract"]
+    profile, post_law = prep["profile"], prep["post_law"]
+    recipe_wirings = prep["recipe_wirings"]
+    species_wirings = prep["species_wirings"]
+    wiring_warns = prep["wiring_warns"]
 
     # --- гейты (QUALITY)
     gates = q.lint_gates(contract, chars, projections)
@@ -161,18 +120,14 @@ def build(batch_id: str) -> dict:
                                             contract["standard"])
     gates["fail"] += [f"concepts: {p}" for p in concept_problems]
 
-    # --- сигнальный анализ (advisory, НЕ факт)
-    # Эпоха закона (F1/F2, аудит 2026-12-10): контракт с маркером law_epoch
-    # анализируется post-LAW — термы law_non_evidence (LAW §4: не
-    # доказательство R+) вычитаются, матчинг по границе слова. Контракт
-    # БЕЗ маркера — legacy-путь: advisory печатается в артефакты
-    # замороженных партий, verify-only байт-в-байт обязателен;
-    # существующие партии (T5-42-beta…T5-46) маркера не несут.
-    # F2: пост-LAW advisory атрибутируется профилем (ключ «profile»)
-    analyzer = q.SignalAnalyzer()
-    for s in contract["slots"]:
-        s["advisory"] = analyzer.analyze(s["pos"], post_law=post_law,
-                                         profile=profile)
+    # --- сигнальный анализ (advisory, НЕ факт): вычислен ЕДИНЫМ
+    # подготовительным слоем (H1) — prepare_contract считает advisory
+    # на ПОДГОТОВЛЕННОМ pos ПОСЛЕ проводки тем же analyzer/эпохой/
+    # профилем и теми же значениями, что прежний встроенный блок
+    # (F1/F2 эпохи закона, аудит 2026-12-10/11); регрессия parity
+    # (tests/test_prompt_prep_parity_2026_12_21.py) сверяет байт-в-байт.
+    # Блок здесь — документационная точка: значения приходят из
+    # prep["contract"].
 
     # --- LAW-гейт (F5, аудит 2026-12-10; LAW §5): проверки подключены к
     # реальному build. Уровень REPORT: вердикт печатается в gate-report,

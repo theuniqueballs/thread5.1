@@ -103,14 +103,16 @@ def cmd_build(batch: str) -> int:
     return 0 if r["verdict"] == "PASS" else 1
 
 
-def cmd_law(batch: str) -> int:
+def cmd_law(batch: str, check_only: bool = False) -> int:
     """LAW-гейт партии (PROMPT AUTHORING LAW, core/law.py): пять проверок
-    поверх конвейерных гейтов; рейтинговая таблица — только незамороженным
-    (FROZEN-гард, F5 аудита 2026-12-10). Уровень REPORT: код выхода
-    отражает нарушения, конвейерные ярусы не меняются (перевод в FAIL —
-    решение автора)."""
+    поверх конвейерных гейтов на ПОДГОТОВЛЕННОМ входе (CORE HARDENING
+    H1: единый слой с build); рейтинговая таблица — только незамороженным
+    (FROZEN-гард, F5 аудита 2026-12-10; исторические wiring-партии —
+    NO_RATING_TABLE_WRITE). --check-only — read-only без записи таблицы.
+    Уровень REPORT: код выхода отражает нарушения, конвейерные ярусы не
+    меняются (перевод в FAIL — решение автора)."""
     import law_check  # tools/law_check.py — CLI-обёртка над core.law
-    return law_check.run(batch)
+    return law_check.run(batch, check_only=check_only)
 
 
 def cmd_lab(batch: str) -> int:
@@ -254,6 +256,10 @@ def main() -> int:
     p_sig = sub.add_parser("signals"); p_sig.add_argument("batch")
     p_bld = sub.add_parser("build"); p_bld.add_argument("batch")
     p_law = sub.add_parser("law"); p_law.add_argument("batch")
+    p_law.add_argument("--check-only", "--no-write", dest="check_only",
+                       action="store_true",
+                       help="read-only прогон: подготовка + LAW без записи "
+                            "rating-table.md (CORE HARDENING H1)")
     p_lab = sub.add_parser("lab"); p_lab.add_argument("batch")
     sub.add_parser("fund")
     sub.add_parser("policy")
@@ -266,6 +272,8 @@ def main() -> int:
         return cmd_migrate(force=args.force)
     if args.cmd == "species":
         return cmd_species(args.query)
+    if args.cmd == "law":
+        return cmd_law(args.batch, check_only=args.check_only)
     dispatch = {
         "migrate": cmd_migrate, "validate": cmd_validate,
         "characters": cmd_characters, "signals": cmd_signals,
