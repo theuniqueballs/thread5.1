@@ -289,7 +289,7 @@ def build(batch_id: str) -> dict:
         # только когда маркеры visual_recipe_apply/species_pos_wiring
         # активны (исторические контракты артефактов не меняют).
         gates["warn"] += vrmod.recipe_gate(contract)
-        recipe_rep = vrmod.recipe_report(contract)
+        recipe_rep = vrmod.recipe_report(contract, wiring=recipe_wirings)
         if recipe_rep["visual_recipe"]:
             if recipe_wirings:
                 recipe_rep["wiring"] = recipe_wirings

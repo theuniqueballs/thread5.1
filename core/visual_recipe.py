@@ -646,6 +646,14 @@ def apply_proposals(slot: dict, concept: dict) -> dict:
                   if t in _canon_codes()]
     claim = slot.get("claim")
     pos = slot.setdefault("pos", {})
+    # H2 (CORE HARDENING, 2026-12-21): НЕИЗМЕНЯЕМЫЙ авторский снимок
+    # POS/NEG до ЛЮБОЙ проводки (включая R2 apply_canon_template):
+    # системно добавленные юниты не должны попадать в «авторские»
+    # (прежняя механика list(existing) брала ПОСЛЕДУЮЩИЙ AFTER-мутаций
+    # снимок — канон-юниты приписывались автору). Снимок — источник
+    # истины для покрытости на ПРОТЯЖЕНИИ всей сборки.
+    author_pos_snapshot = {f: list(u) for f, u in pos.items()}
+    author_neg_snapshot = list((slot.get("neg") or {}).get("extra") or [])
     applied: list[dict] = []
     covered: list[dict] = []
     claim_gated: list[dict] = []
@@ -661,7 +669,8 @@ def apply_proposals(slot: dict, concept: dict) -> dict:
                 reason = (f"claim {claim or '—'} ≠ R+: канон-техника "
                           "обслуживает заявку R+ (шаблон не создаёт "
                           "заявку) — юниты не применяются")
-                claim_gated.append({"source": code, "reason": reason})
+                claim_gated.append({"source": code, "reason": reason,
+                                    "status": "CLAIM_GATED"})
                 trace.append(f"{code}: {reason}")
                 continue
             snap = {f: list(u) for f, u in pos.items()}
@@ -684,7 +693,10 @@ def apply_proposals(slot: dict, concept: dict) -> dict:
                 applied.append({"field": a["field"], "unit": a["unit"],
                                 "source": code,
                                 "coverage": "none",
-                                "via": "apply_canon_template"})
+                                "status": "SYSTEM_INSERTED",
+                                "via": "apply_canon_template",
+                                "author_unit": a["unit"] in
+                                author_pos_snapshot.get(a["field"], [])})
                 trace.append(f"applied: {code} → {a['field']}"
                              f"[+ «{a['unit']}»] "
                              "(apply_canon_template)")
@@ -698,10 +710,11 @@ def apply_proposals(slot: dict, concept: dict) -> dict:
     # --- предложения механик/вариантов/каталога/света -----------------
     for field, items in comp["proposals"].items():
         existing = pos.setdefault(field, [])
-        # снимок АВТОРСКИХ юнитов поля (до применений этого вызова):
-        # покрытость считается против авторского текста (§3.2), а
-        # идемпотентность — против авторских + уже применённых юнитов
-        author_units = list(existing)
+        # H2 (CORE HARDENING): авторские юниты поля — из НЕИЗМЕНЯЕМОГО
+        # снимка ДО проводки (канон-юниты R2 уже в existing — их больше
+        # НЕЛЬЗЯ приписывать автору); идемпотентность — против existing
+        # (авторские + уже применённые системные)
+        author_units = author_pos_snapshot.get(field, [])
         authored_text = ", ".join(author_units)
         applied_this_field = [a["unit"] for a in applied
                               if a["field"] == field]
@@ -716,13 +729,16 @@ def apply_proposals(slot: dict, concept: dict) -> dict:
                           "R+-калибровки применяется только к заявке R+ "
                           "(эскалация рейтинга машиной запрещена; автор "
                           "пишет юнит сам — авторский POS приоритетнее)")
-                claim_gated.append({"source": source, "reason": reason})
+                claim_gated.append({"source": source, "reason": reason,
+                                    "field": field, "unit": unit,
+                                    "status": "CLAIM_GATED"})
                 trace.append(f"{source}: {reason}")
                 continue
             if unit in author_units:
                 covered.append({"field": field, "unit": unit,
                                 "source": source, "ratio": 1.0,
-                                "verbatim": True})
+                                "verbatim": True,
+                                "status": "AUTHOR_AUTHORED"})
                 trace.append(f"покрыто авторским POS (дословно): "
                              f"{source} → {field} — не добавляем (дубль "
                              "не создаётся)")
@@ -736,7 +752,8 @@ def apply_proposals(slot: dict, concept: dict) -> dict:
                 covered.append({"field": field, "unit": unit,
                                 "source": source,
                                 "ratio": cov["ratio"],
-                                "verbatim": cov["verbatim"]})
+                                "verbatim": cov["verbatim"],
+                                "status": "AUTHOR_FULLY_COVERS"})
                 trace.append(
                     f"покрыто текстом поля ({'дословно' if cov['verbatim'] else f"semantics {cov['ratio']:g}"}): "
                     f"{source} → {field} — не добавляем (дубль не "
@@ -748,7 +765,8 @@ def apply_proposals(slot: dict, concept: dict) -> dict:
                          if _same_effect(unit, u)), None)
             if twin is not None:
                 dup_effect.append({"field": field, "unit": unit,
-                                   "source": source, "twin": twin})
+                                   "source": source, "twin": twin,
+                                   "status": "DUPLICATE_EFFECT_SUPPRESSED"})
                 trace.append(f"дубль эффекта: {source} «{unit}» ≈ уже "
                               f"применённое «{twin}» — один эффект один "
                               "юнит (бессмысленного дублирования нет)")
@@ -757,7 +775,10 @@ def apply_proposals(slot: dict, concept: dict) -> dict:
             applied_this_field.append(unit)
             applied.append({"field": field, "unit": unit,
                              "source": source,
-                             "coverage": cov["status"]})
+                             "coverage": cov["status"],
+                             "status": ("PARTIAL_OVERLAP"
+                                        if cov["status"] == "partial"
+                                        else "SYSTEM_INSERTED")})
             trace.append(f"applied: {source} → {field}[+ «{unit}»]"
                          + (" (частичное авторское пересечение — юнит "
                             "не подавляется)" if cov["status"] == "partial"
@@ -792,9 +813,19 @@ def apply_proposals(slot: dict, concept: dict) -> dict:
     }
 
 
-def recipe_report(contract: dict) -> dict:
+def recipe_report(contract: dict, wiring: dict | None = None) -> dict:
     """REPORT для gate-report: какие слоты несут визуальный рецепт,
-    какие предложения скомпилированы, что покрыто автором."""
+    какие предложения скомпилированы, что покрыто автором.
+
+    H2 (CORE HARDENING, 2026-12-21): при переданном wiring (фактические
+    отчёты apply_proposals по слотам — подготовительный слой build)
+    отчёт строится по ФАКТИЧЕСКОМУ результату проводки (статусы юнитов
+    AUTHOR_AUTHORED / AUTHOR_FULLY_COVERS / SYSTEM_INSERTED /
+    PARTIAL_OVERLAP / DUPLICATE_EFFECT_SUPPRESSED / CLAIM_GATED), а не
+    по повторной компиляции на уже мутированном слоте. wiring=None
+    (исторический контракт без маркера — класс T5-55) — прежняя
+    compile-семантика, байт-в-байт (история инертна).
+    """
     slots = {s.get("id"): s for s in contract.get("slots") or []}
     rows = []
     for c in contract.get("concepts") or []:
@@ -803,7 +834,63 @@ def recipe_report(contract: dict) -> dict:
             continue
         slot = slots.get(c.get("id")) or {}
         comp = compile_recipe(c, slot)
-        # per-unit покрытость (Phase 2.1): точная метка юнита, а не поля
+        w = (wiring or {}).get(c.get("id"))
+        if w is not None:
+            # --- фактический результат проводки (H2) ---------------
+            units_detail = []
+            for a in w.get("applied") or []:
+                units_detail.append({
+                    "field": a["field"], "unit": a["unit"],
+                    "source": a["source"],
+                    "status": a.get("status") or "SYSTEM_INSERTED",
+                    "via": a.get("via"),
+                })
+            for u in w.get("covered_by_author") or []:
+                units_detail.append({
+                    "field": u["field"], "unit": u["unit"],
+                    "source": u["source"],
+                    "status": u.get("status") or "AUTHOR_FULLY_COVERS",
+                    "ratio": u.get("ratio"),
+                    "verbatim": u.get("verbatim"),
+                })
+            for g in w.get("claim_gated") or []:
+                units_detail.append({
+                    "field": g.get("field"), "unit": g.get("unit"),
+                    "source": g["source"],
+                    "status": g.get("status") or "CLAIM_GATED",
+                    "reason": g.get("reason"),
+                })
+            for d in w.get("duplicate_effect") or []:
+                units_detail.append({
+                    "field": d["field"], "unit": d["unit"],
+                    "source": d["source"],
+                    "status": d.get("status") or
+                    "DUPLICATE_EFFECT_SUPPRESSED",
+                    "twin": d.get("twin"),
+                })
+            rows.append({
+                "slot": c.get("id"),
+                "mechanics": c.get("mechanic_ids") or [],
+                "techniques": c.get("technique_ids") or [],
+                "variants": c.get("variant_refs") or [],
+                "combinations": c.get("combination_refs") or [],
+                "routes": c.get("route_refs") or [],
+                "expected_outcome": c.get("expected_outcome") or None,
+                "proposed_units": {f: [i["unit"] for i in items]
+                                   for f, items in
+                                   comp["proposals"].items()},
+                "units_detail": units_detail,
+                "units_detail_source": "wiring (фактический результат "
+                                       "проводки)",
+                "counts": w.get("counts") or {},
+                "covered_by_author": w.get("covered_by_author") or [],
+                "combination_advisories": comp["combination_advisories"],
+                "route_alignment": comp["route_alignment"],
+                "overlaps": comp["overlaps"],
+                "outcome": comp["outcome"],
+            })
+            continue
+        # --- историческая семантика (wiring не применялся) ----------
         covered_map = comp["covered_by_author"]
         units_detail = []
         for field, items in comp["proposals"].items():
@@ -825,6 +912,7 @@ def recipe_report(contract: dict) -> dict:
             "proposed_units": {f: [i["unit"] for i in items]
                                for f, items in comp["proposals"].items()},
             "units_detail": units_detail,
+            "units_detail_source": "compile (wiring не применялся)",
             "covered_by_author": comp["covered_by_author"],
             "combination_advisories": comp["combination_advisories"],
             "route_alignment": comp["route_alignment"],
