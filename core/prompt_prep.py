@@ -102,11 +102,32 @@ def prepare_contract(contract: dict, *, batch_id: str,
         slots.append({**s, "pos_text": pos_text, "neg_text": neg_text})
     prepared["slots"] = slots
 
+    # H6 (CORE HARDENING): финальный POS-бюджет — на ФИНАЛЬНОМ pos_text
+    # каждого слота ПОСЛЕ всей проводки, с атрибуцией источников
+    # (авторские слова = сборка исходного pos до проводки; системные =
+    # итог − авторские). Токенизация — документированная каноническая
+    # pp.pos_word_count (regex [A-Za-z0-9'’_-]+); лимит —
+    # pp.POS_WORDS_HARD (220; не поднимается этой задачей).
+    pos_budget: list[dict] = []
+    for raw_s, s in zip(contract.get("slots") or [], prepared["slots"]):
+        final_words = pp.pos_word_count(s.get("pos_text") or "")
+        author_words = pp.pos_word_count(
+            pp.assemble_pos(raw_s.get("pos") or {}))
+        pos_budget.append({
+            "slot": s.get("id"),
+            "words": final_words,
+            "author_words": author_words,
+            "system_words": max(final_words - author_words, 0),
+            "limit": pp.POS_WORDS_HARD,
+            "over": final_words > pp.POS_WORDS_HARD,
+        })
+
     # advisory — ПОСЛЕ подготовки POS (как в production build: анализируется
     # рабочий pos слота после проводки, эпоха law_epoch атрибутируется)
     analyzer = q.SignalAnalyzer()
     for s in prepared["slots"]:
-        s["advisory"] = analyzer.analyze(s["pos"], post_law=post_law,
+        s["advisory"] = analyzer.analyze(s.get("pos") or {},
+                                         post_law=post_law,
                                          profile=profile)
 
     # H3.2 (CORE HARDENING): финальный канон-аудит на ПОДГОТОВЛЕННОМ
@@ -121,6 +142,7 @@ def prepare_contract(contract: dict, *, batch_id: str,
         "species_wirings": species_wirings,
         "wiring_warns": wiring_warns,
         "canon_audit": canon_audit,
+        "pos_budget": pos_budget,
         "profile": profile,
         "post_law": post_law,
         "strict_neg": strict_neg,

@@ -41,6 +41,7 @@ from . import policy as pol
 from . import prompt as pp
 from . import prompt_prep as prep_mod
 from . import quality as q
+from . import readiness as rd
 from . import species as spw
 from . import visual as vv
 from . import visual_recipe as vrmod
@@ -327,6 +328,34 @@ def build(batch_id: str) -> dict:
     # громко репортится в квитанции и gate-report.
     if len(gates["warn"]) > gates["warn_budget"]:
         gates["warn_over_budget"] = len(gates["warn"]) - gates["warn_budget"]
+
+    # --- READINESS (CORE HARDENING H8, 2026-12-21): СТРУКТУРНЫЙ PASS
+    # (существующая семантика receipt.verdict) ОТДЕЛЬНО от допуска к
+    # выпуску: ENGINEERING_READINESS (PASS/HOLD) + AUTHORING_READINESS
+    # (READY_FOR_AUTHOR_REVIEW / NEEDS_AUTHOR_REVIEW / HOLD) +
+    # RENDER_READINESS=NOT_RENDER_VERIFIED (до авторского рендер-прохода
+    # факт визуального качества не заявляется). Receipt-семантика НЕ
+    # меняется; REPORT-секция — только для незамороженных. Источник —
+    # подготовительный слой (pos_budget/canon_audit/wiring_warns) +
+    # планировочные гейты + traceability.json пакета, если он задан (H7:
+    # механизм будущих партий; исторические пакеты файла не несут —
+    # ретроактивно не фабрикуется). WARN budget/LAW findings — с
+    # disposition-логикой (неразобранные = UNRESOLVED, не скрываются).
+    if batch_id not in FROZEN:
+        tr_data = None
+        tr_path = bdir / "traceability.json"
+        if tr_path.exists():
+            try:
+                tr_data = json.loads(tr_path.read_text(encoding="utf-8"))
+            except (ValueError, OSError):
+                tr_data = None
+        gates.setdefault("report", {})["readiness"] = \
+            rd.build_readiness_report(
+                prep, gates=gates, fails=len(gates["fail"]),
+                traceability=tr_data)
+        # H6: финальный POS-бюджет по слотам (с атрибуцией источников)
+        # — в REPORT; рендер печатает секцию POS-БЮДЖЕТ с превышениями
+        gates.setdefault("report", {})["pos_budget"] = prep["pos_budget"]
 
     # --- артефакты: запись или (для замороженных) сверка без записи.
     # Имя файла — из batch_id контракта (для T5-42-beta это «T5-42.md» —
@@ -760,6 +789,51 @@ def render_gate_report(con: dict, gates: dict) -> str:
                 f"в диапазоне: {bal.get('in_target_band')}",
                 f"- {bal.get('note', '')}",
             ]
+
+    # --- READINESS (CORE HARDENING H6/H8, 2026-12-21): структурный
+    # результат и допуск к выпуску — РАЗДЕЛЬНО; бюджет финального POS —
+    # по слотам с атрибуцией источников. Только незамороженные партии
+    # (замороженные — байт-в-байт verify-only, секций не несут).
+    rd_rep = (gates.get("report") or {}).get("readiness")
+    if rd_rep is not None:
+        lines += [
+            "",
+            "## READINESS (допуск к выпуску — отдельно от "
+            "structural verdict, H8)",
+            f"- STRUCTURAL_RESULT: **{rd_rep['structural_result']}** "
+            "(существующая семантика receipt.verdict — не меняется)",
+            f"- ENGINEERING_READINESS: **"
+            f"{rd_rep['engineering_readiness']}**",
+            f"- AUTHORING_READINESS: **{rd_rep['authoring_readiness']}**",
+            f"- RENDER_READINESS: **{rd_rep['render_readiness']}** — "
+            "до авторского рендер-прохода факт визуального качества "
+            "не заявляется",
+        ]
+        for r in rd_rep.get("hold_reasons") or []:
+            lines.append(f"  - HOLD: {r}")
+        for r in rd_rep.get("review_reasons") or []:
+            lines.append(f"  - REVIEW: {r}")
+        for r in rd_rep.get("info_reasons") or []:
+            lines.append(f"  - info: {r}")
+        lines.append(f"  - {rd_rep['dispositions']['note']}"
+                     f" (LAW findings: "
+                     f"{rd_rep['dispositions']['law_findings']})")
+        lines.append(f"  - {rd_rep['advisory_note']}")
+    pb_rep = (gates.get("report") or {}).get("pos_budget")
+    if pb_rep:
+        over = [b for b in pb_rep if b.get("over")]
+        lines += [
+            "",
+            "## POS-БЮДЖЕТ (финальный POS после всех проводок, H6)",
+            f"- токенизация: `[A-Za-z0-9'’_-]+` (pp.pos_word_count) · "
+            f"лимит {pb_rep[0]['limit'] if pb_rep else '—'} · превышений: "
+            f"**{len(over)}** из {len(pb_rep)} слотов",
+        ]
+        for b in over:
+            lines.append(
+                f"  - {b['slot']}: {b['words']} слов > {b['limit']} "
+                f"(авторские {b['author_words']}, системная проводка "
+                f"+{b['system_words']}) — тихого обрезания нет")
     lines += [
         "",
         "## Якоря приказа (фикстуры, НЕ вывод движка)",
