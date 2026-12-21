@@ -3730,3 +3730,21 @@ generation-входы/история/thread5/ не тронуты, изобра�
 
 SHA записи T5-57 AUTHORING STAGE 0: `093d957` (2026-12-21 вечер:
 инжест брифа ops/authoring/ + отчёт приёмки ops/authoring/2026-12-21-T5-57-brief-intake-verification.md + эта запись одним коммитом; вписывание — следом, прецедент 798345b / 56d55d3).
+
+## 2026-12-22 · T5-57 AUTHORING STAGE 1 — ТЕХНИЧЕСКАЯ СБОРКА AFTERIMAGE (сборка по апруву автора)
+
+**Задание автора 2026-12-22:** «а ты чё сразу то не собрал / собирай давай, балда. результаты в гит, а потом запускаешь UI СРАЗУ, не ждёшь моей команды» — снятие HOLD Stage 0 (093d957: сборка T5-57 держалась до авторского апрува чек-листа §6 брифа). Выполнено:
+
+1. **СБОРКА T5-57 «AFTERIMAGE: THE EYE KEEPS THE LIGHT»** (CLOCK, 33 = 3 OC + 21 MAIN + 9 EXP): тройка Lua/Miyu/Mab (темы вербатим GHOSTRUNNER / REMNANTS OF WAR / FUJIWARA FIRE — THE LACQUER GEISHA, полные locks FAIL 0, adult_markers не добавлены); 21 MAIN — 21 различная механика последействия света (строб/дуга/прожектор/неон/проектор/CRT-фосфор/печь/светофор/биолюм/лазер/флюоресцент/фейерверк/пинхол/фонарь), след перцептивный — в поле зрения героини, не физическая проекция; 9 EXP — одиночные пробы новой схемы протокола (question/pos_expression/falsification, pos_expression в POS дословно — урок E1 T5-55).
+2. **Состав:** рейтинги 11 R+ (все — standalone-носители канона Коула A3/A5/A6/A7/A12/A14/A20/A23/A26/A28/A29; тейп-семьи 0, доля tape среди R+ MAIN 0/6=0% ≤ 30% soft) / 16 R / 3 PG-13 / 3 SFW; жанры MAIN 12 VOLT + 9 NICHE — документированное минимальное отклонение от плана 13+8: P18 PHOSPHOR (заявка PG-13 вербатим) собран NICHE по гейту VOLT≥R (директива 2026-12-12 §2; бриф §0 сам запрещает поднимать заявку ради таблицы; прецедент T5-56 P23); Species 15/33 (12 MAIN + 3 EXP, все различные, тройка OC без рас — канон); ротация T5-54/55/56 соблюдена (позы/палитры/тройка без пересечений).
+3. **TRACEABILITY (H7) — впервые применён к новой партии:** матрица traceability/1 ДО билдера (batches/T5-57/traceability.json; brief_hash = sha256 брифа 23ac5851…; 33 записи 1:1; ядро замысла AUTHOR_LOCKED; deviations = 0); validate_traceability + deviation_holds в build — чисто.
+4. **POS-БЮДЖЕТ (H6) — исполнение §5 брифа («Count after all wiring»):** билдер проверяет финальный ≤220 слов/слот ПОСЛЕ ВСЕЙ проводки рецепта/Species каноническим prepare_contract ДО записи (dry-run) — итог max 219 / avg 203, превышений 0/33; тихого обрезания нет.
+5. **Гейты:** build T5-57 — **PASS · FAIL 0 · WARN 48** (бюджет 60; sha `da95761c32220d8c`); READINESS: STRUCTURAL PASS / **ENGINEERING PASS** / AUTHORING NEEDS_AUTHOR_REVIEW (32 LAW-наблюдения REPORT без disposition — канон честного advisory, тот же паттерн что T5-56: LAW2×11 standalone без пола, LAW4×11 advisory ниже заявки, LAW5×5 группы счётов) / RENDER NOT_RENDER_VERIFIED; law T5-57 — рейтинговая таблица записана; сьют **946 OK + 1 skip** (skip — live-counter до запуска UI); validate OK; policy exit 0; fund exit 0 (cards_total 617); замороженные T5-42-beta/T5-43 verify-only PASS байт-в-байт (6fbd3cf95c9fbb82 / 3f01a2ae8912379f); verdicts.md — шаблон 0-отмеченных для автора.
+6. **D3-гигиена:** data/cast/character-cards.json перегенерирован производным builder'ом (+T5-57 в реестре партий; test_rebuild_idempotent зелёный).
+7. **Запуск UI — СРАЗУ после гита** (команда автора): tools/run_ui.sh (ops/RECOVERY.md §3) — прилавок :3000, живой smoke (/api 200, мост 15/15), test_live_rplus_and_counter живым прогоном.
+
+Артефакты: tools/build_t5_57.py · batches/T5-57/** (contract, traceability, T5-57.md, concepts.md, gate-report.md, receipt.json, brief.md, exp-protocols.md, rating-table.md, verdicts.md) · data/cast/character-cards.json · отчёт ops/authoring/2026-12-22-T5-57-build-report.md.
+
+Блокеры/дальше (автор): рендер 33 слотов → вердикты → dual score EXP; CI-установка (PAT workflow scope / web UI); OC-тройка следующей партии (policy предлагает Nier/Ruuj/Qwen). Статус партии: **DRAFT — READY FOR AUTHOR GENERATION, НЕ delivered**.
+
+SHA записи: <вписывается follow-up коммитом>
