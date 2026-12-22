@@ -3748,3 +3748,61 @@ SHA записи T5-57 AUTHORING STAGE 0: `093d957` (2026-12-21 вечер:
 Блокеры/дальше (автор): рендер 33 слотов → вердикты → dual score EXP; CI-установка (PAT workflow scope / web UI); OC-тройка следующей партии (policy предлагает Nier/Ruuj/Qwen). Статус партии: **DRAFT — READY FOR AUTHOR GENERATION, НЕ delivered**.
 
 SHA записи: 73023ee (см. git log); follow-up вписание SHA — прецедент 798345b/56d55d3/037f08e
+
+
+---
+
+## DONE 101 (НОЧЬ 3.0 · 1/3 — AUDIT & DISCOVERY 2026-12-22, 03:05 МСК)
+
+Стек **ЗЕЛЁНЫЙ на всём контуре**, дефектов 0 → правило №17: ночь без
+инженерных правок. Прогон (v2-beta @ `9256943`): сьют **946 OK · 0 skip**
+при поднятом прилавке (живой `test_live_rplus_and_counter` ПРОЙДЕН —
+второй живой прогон в истории; канон вечного skip DONE 67 снят при живом
+прилавке; прогон до подъёма UI — 946 OK + 1 skip, канон hardening-финала)
+· validate OK · policy exit 0 · fund exit 0 (cards_total 617) ·
+LAB-фикстуры 229 · 292 · 24 · render_observations **198 = 33×6**
+(T5-47/48/49/50/52/55 — дрейф 165→198 задокументирован DONE 97) ·
+замороженные T5-42-beta/T5-43 verify-only PASS байт-в-байт
+(6fbd3cf95c9fbb82 / 3f01a2ae8912379f), дерево чистое · A_ARCHETYPES 10 ·
+cast-policy [5,6] REPORT · advisory: T5-52 BELOW_TARGET 2/21 tape 2
+(канон-якорь) · T5-56 OK 6/21 tape 16.7% · T5-57 OK 6/21 tape 0% NO_TAPE
+(6 различных carrier-семей) · dual-layer по 16 контрактам — 1 WARN =
+T5-55/P32 DOCUMENTED_INTENTIONAL (закрыто аудитом 2026-12-20, не
+повторял) · V2-STATE: counter_batches до T5-57, rplus_lab ORACLE
+INTEGRATED 229.
+
+Инжест: T5-51 — шаблон цел, рендер-проход не начат, инжестить нечего;
+T5-57 — вердикты 33/33 записаны авторской линией (CLOCK→verdicts.md,
+Stage A `dc85814`), дубль-инжест не выполнялся.
+
+Линия T5-57 POST-RENDER между ночами (вся в origin/v2-beta, WORK-QUEUE
+записи не имеет — см. F2 аудита): прилавок `0a2ba08` (T5-57 доставлен под
+рендер-проход автора) → Stage A `dc85814` (33 вердикта: 10 R+ · 4 R ·
+18 SFW · 1 X) → Stage B `0843fc1` (forensic 16 заявок R: 2 R + 2
+borderline + 12 SFW; advisory-расхождения P01/P26) → Stage C `6e8b4d4`
+(root-cause: VM-002 во все 11 R+, 11/11 D3 waist-up, слияние классов —
+производственный контур, не LAW) → Stage D `a90f3db` (предложение
+T5-next, ПРОЕКТ без внедрения) → Stage E `ed0c764`/`9256943` (handoff).
+Generation-входы не тронуты (дифф = verdicts.md + 4 файла ops/authoring/).
+
+Прилавок поднят в сессии стадии 1 (`tools/run_ui.sh`): мост 16 партий
+T5-42-beta…T5-57, паритет T5-57 OK · 33 слота; `/` 200 ·
+`/api/t5/batches` 200 (slug T5-57 на полке) · `/api/t5/rplus` 200.
+Процесс живёт в рамках активной сессии песочницы (известное ограничение,
+прецедент T5-57 Stage 0); постоянный хостинг — tools/run_ui.sh на стороне
+автора (ops/RECOVERY.md §3).
+
+Находки стадии 1 (карта стадии 2 ПУСТА): F1 — CONTEXT-секция
+maintenance-промпта отстала (665→946, 165→198, T5-52→T5-57); минимальный
+фикс — при следующем пересоздании cron-payload (авторское действие);
+F2 — WORK-QUEUE не имеет записи линии T5-57 POST-RENDER (указатель — эта
+запись, дубль авторской записи не создавался); F3 — advisory-слепота —
+не новая находка, доказана Stage B/C и оформлена в Stage D (правки —
+только авторское решение); F4 — сессионность прилавка (см. выше).
+Ожидают автора (не блокеры ночи): тройка Nier/Ruuj/Qwen; архитектурное
+предложение T5-next (7 решений §4 Stage D); CI-workflow (PAT workflow
+scope / web UI); рендер-проход T5-51.
+
+SHA записи DONE 101: `<SHA_AUDIT>` (стадия 1 2026-12-22: отчёт
+ops/night-shift/audits/2026-12-22-post-integration-audit.md + эта запись
+одним коммитом; вписывание — следом, прецедент 798345b/56d55d3/037f08e).
