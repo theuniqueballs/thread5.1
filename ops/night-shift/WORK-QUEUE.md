@@ -4059,3 +4059,5 @@ NEG запрещает» vs substring-гейт — принять как защ�
 старого T5-58), WARN 475 > 60 (прецедент T5-58: 71), рендер-проход.
 Отчёт §8-§10 в ops/authoring/2026-12-23-T5-58-VOLT-2-brief-intake-
 verification.md. РЕНДЕРОВ 0. PAT не печатался.
+
+SHA записи DONE 108 (faad1e4) вписан в WORK-QUEUE — прецедент 10e4cb7/9a6df8f; remote v2-beta HEAD верифицирован = faad1e4.
