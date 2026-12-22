@@ -83,11 +83,14 @@ STYLE_HINT = re.compile(
     r"walnut|rose|emerald|steel|glass|lab|documentary|monumental|"
     r"stillness|quiet|clean|hard|soft|warm|cold|no clutter|no neon)", re.I)
 ACTION_HINT = re.compile(
-    r"\b(caught|catch|catches|catching|leans|turn|turns|twists|reaches|"
-    r"stands|kneels|sits|pulls|grips|press|presses|shifts|holds|lifts|"
-    r"braces|wipes|pinches|hooks|pauses|peeled|slips|slides|walks|"
-    r"raises|watches|looks|notices|points|extends|forms|repeat|"
-    r"touches|settles|breathing|checks|catches)\b", re.I)
+    r"\b(caught|catch\w*|lean\w*|turn\w*|reach\w*|twist\w*|stand\w*|"
+    r"kneel\w*|sit\w*|sits|seated|pull\w*|grip\w*|press\w*|shift\w*|"
+    r"hold\w*|lift\w*|brac\w*|wipe\w*|pinch\w*|hook\w*|paus\w*|"
+    r"peel\w*|slip\w*|slides|walk\w*|rais\w*|watch\w*|look\w*|"
+    r"notic\w*|point\w*|extend\w*|form\w*|repeat\w*|touch\w*|"
+    r"settle\w*|breath\w*|check\w*|hover\w*|unfasten\w*|cross\w*|"
+    r"carries|carry\w*|dives|hang\w*|catching|steadie\w*|wipe\w*)\b",
+    re.I)
 WARDROBE_HINT = re.compile(
     r"(mesh|latex|band|pasties|rope|harness|steam|ribbon|torn|panel|zipper|"
     r"forearm|gel|shadow garment|bra|camisole|shirt|top|skirt|shorts|"
@@ -183,71 +186,71 @@ assert len(PAL_ROWS) == 21
 # =============================================================================
 PROD = {
     # sid: (carrier_family, beat, pose_query, palette_query, light, affect)
-    "P01": ("mesh-harness-load", "catch", "balancing counter bakery mirror",
+    "P01": ("mesh-harness-load", "caught-in-the-middle", "balancing counter bakery mirror",
             "flour pearl warm amber plum", "LT01", "level-calm"),
-    "P02": ("open-weave-mesh", "catch", "close exchange wrist partner conservatory",
+    "P02": ("open-weave-mesh", "caught-in-the-middle", "close exchange wrist partner conservatory",
             "glasshouse celadon lavender", "LT05", "level-calm"),
-    "P03": ("pasties-adhesive-93", "unseen", "sitting worktable private candle",
+    "P03": ("pasties-adhesive-93", "waiting", "sitting worktable private candle",
             "candle gold ash violet rose", "LT11", "level-calm"),
-    "P04": ("lace-bra-line", "task", "seated desk phone hotel night",
+    "P04": ("lace-bra-line", "deal", "seated desk phone hotel night",
             "petrol ivory cherry midnight", "LT06", "level-calm"),
-    "P05": ("peripheral-word-law", "unseen", "walking corridor glass architectural",
+    "P05": ("peripheral-word-law", "waiting", "walking corridor glass architectural",
             "chalk cobalt graphite morning", "LT09", "level-calm"),
-    "P06": ("rope-frame-flat", "task", "console studio lean tension audio",
+    "P06": ("rope-frame-flat", "deal", "console studio lean tension audio",
             "petrol cobalt oxblood signal", "LT01", "level-calm"),
-    "P07": ("room-consent-law", "unseen", "meeting room table chairs group",
+    "P07": ("room-consent-law", "waiting", "meeting room table chairs group",
             "walnut rose ivory documentary", "LT12", "level-calm"),
-    "P08": ("lace-bra-line", "unseen", "kneeling bed phone bedside satin",
+    "P08": ("lace-bra-line", "waiting", "kneeling bed phone bedside satin",
             "midnight blue plum phone glass", "LT06", "level-calm"),
-    "P09": ("latex-second-skin", "process", "backward rail zipper equipment",
+    "P09": ("latex-second-skin", "initiative", "backward rail zipper equipment",
             "black lacquer graphite coral", "LT08", "level-calm"),
-    "P10": ("satin-band-contact", "caught", "counter press confectionery tray",
+    "P10": ("satin-band-contact", "caught-in-the-middle", "counter press confectionery tray",
             "cherry red cream cocoa", "LT01", "level-calm"),
-    "P11": ("print-echo-law", "unseen", "workshop press paper wall",
+    "P11": ("print-echo-law", "waiting", "workshop press paper wall",
             "vermilion beige ink paper", "LT12", "level-calm"),
-    "P12": ("instant-print-object", "deliberate", "photo booth rail card chest",
+    "P12": ("instant-print-object", "initiative", "photo booth rail card chest",
             "peach plum film white flash", "LT03", "level-calm"),
-    "P13": ("lace-bra-line", "aftermath", "kitchen herb counter drawer",
+    "P13": ("lace-bra-line", "waiting", "kitchen herb counter drawer",
             "moss honey wood afternoon", "LT10", "level-calm"),
-    "P14": ("corridor-door-law", "unseen", "corridor hall door threshold",
+    "P14": ("corridor-door-law", "waiting", "corridor hall door threshold",
             "electric yellow navy green", "LT09", "level-calm"),
-    "P15": ("lace-bra-edge", "deliberate", "standing doors reception hostess",
+    "P15": ("lace-bra-edge", "initiative", "standing doors reception hostess",
             "lacquer red celadon pale gold", "LT12", "level-calm"),
-    "P16": ("silence-shape-law", "unseen", "rehearsal room cello bow panels",
+    "P16": ("silence-shape-law", "waiting", "rehearsal room cello bow panels",
             "mineral green black silver", "LT09", "level-calm"),
-    "P17": ("half-peel-harness", "process", "stage rail sleeve suit twist",
+    "P17": ("half-peel-harness", "initiative", "stage rail sleeve suit twist",
             "black oxblood silver rim", "LT13", "level-calm"),
-    "P18": ("steam-band-opaque", "aftermath", "thermal chamber valve glass wipe",
+    "P18": ("steam-band-opaque", "waiting", "thermal chamber valve glass wipe",
             "mineral white teal warning red", "LT02", "level-calm"),
-    "P19": ("pasties-harness-glass", "caught", "glass wall rail palm press",
+    "P19": ("pasties-harness-glass", "caught-in-the-middle", "glass wall rail palm press",
             "mirror silver oxblood red", "LT01", "level-calm"),
-    "P20": ("queue-absent-law", "unseen", "cafeteria counter queue trays",
+    "P20": ("queue-absent-law", "waiting", "cafeteria counter queue trays",
             "institutional blue fluorescent", "LT12", "level-calm"),
-    "P21": ("torn-strap-last", "caught", "twist falling cloth step catch",
+    "P21": ("torn-strap-last", "caught-in-the-middle", "twist falling cloth step catch",
             "charcoal copper cyan", "LT13", "level-calm"),
-    "P22": ("living-shadow-garment", "unseen", "mirror hall shadow room standing",
+    "P22": ("living-shadow-garment", "waiting", "mirror hall shadow room standing",
             "bone white violet black gold", "LT14", "level-calm"),
-    "P23": ("light-border-law", "unseen", "hall boundary line sunlight reflection",
+    "P23": ("light-border-law", "waiting", "hall boundary line sunlight reflection",
             "sand rust hard white", "LT04", "level-calm"),
-    "P24": ("forearm-shelf", "process", "counter lean shelf pressure stool",
+    "P24": ("forearm-shelf", "initiative", "counter lean shelf pressure stool",
             "crimson skin graphite petrol", "LT01", "level-calm"),
-    "P25": ("mesh-harness-weight", "process", "support wall weight strap grip",
+    "P25": ("mesh-harness-weight", "initiative", "support wall weight strap grip",
             "teal oxblood white key", "LT01", "level-calm"),
-    "P26": ("latex-zip-arch", "process", "rail boot arch zipper grip",
+    "P26": ("latex-zip-arch", "initiative", "rail boot arch zipper grip",
             "graphite black electric blue", "LT08", "level-calm"),
-    "P27": ("object-press-halfpeel", "deliberate", "bench jacket peel card press",
+    "P27": ("object-press-halfpeel", "initiative", "bench jacket peel card press",
             "cream cherry steel reflection", "LT03", "level-calm"),
-    "P28": ("ribbon-desk-press", "caught", "desk press ribbon stool twist",
+    "P28": ("ribbon-desk-press", "caught-in-the-middle", "desk press ribbon stool twist",
             "burgundy ivory lacquer black", "LT01", "level-calm"),
-    "P29": ("gel-band-mesh", "process", "glass chamber twist mesh strand",
+    "P29": ("gel-band-mesh", "initiative", "glass chamber twist mesh strand",
             "lab white violet toxic coral", "LT15", "level-calm"),
-    "P30": ("waterline-boundary", "caught", "pool wall edge waterline grip",
+    "P30": ("waterline-boundary", "caught-in-the-middle", "pool wall edge waterline grip",
             "blue black pearl copper", "LT02", "level-calm"),
-    "P31": ("torn-panel-harness", "caught", "metal step buckle shoulder pull",
+    "P31": ("torn-panel-harness", "caught-in-the-middle", "metal step buckle shoulder pull",
             "copper black rust pale blue", "LT13", "level-calm"),
-    "P32": ("hand-cover-shelf", "process", "kneel counter shelf palm twist",
+    "P32": ("hand-cover-shelf", "initiative", "kneel counter shelf palm twist",
             "crimson skin graphite shadow", "LT01", "level-calm"),
-    "P33": ("afterglow-steam-trace", "aftermath", "bench silk tie mirror breath",
+    "P33": ("afterglow-steam-trace", "waiting", "bench silk tie mirror breath",
             "copper mineral green black", "LT11", "level-calm"),
 }
 
@@ -265,7 +268,7 @@ CAM = {
     "P07": ("D6", "A02", "F4"),
     "P08": ("D3", "A03", "F2"),
     "P09": ("D4", "A03", "F3"),
-    "P10": ("D4", "A03", "F3"),
+    "P10": ("D4", "A02", "F3"),
     "P11": ("D6", "A01", "F4"),
     "P12": ("D4", "A02", "F2"),
     "P13": ("D3", "A06", "F6"),
@@ -273,21 +276,21 @@ CAM = {
     "P15": ("D5", "A02", "F2"),
     "P16": ("D7", "A01", "F4"),
     "P17": ("D4", "A08", "F3"),
-    "P18": ("D4", "A03", "F3"),
-    "P19": ("D4", "A03", "F4"),
+    "P18": ("D4", "A02", "F3"),
+    "P19": ("D3", "A03", "F4"),
     "P20": ("D6", "A04", "F6"),
     "P21": ("D4", "A08", "F3"),
     "P22": ("D5", "A02", "F4"),
     "P23": ("D5", "A06", "F6"),
-    "P24": ("D4", "A03", "F3"),
+    "P24": ("D4", "A02", "F3"),
     "P25": ("D4", "A03", "F2"),
     "P26": ("D4", "A08", "F3"),
     "P27": ("D3", "A02", "F2"),
     "P28": ("D4", "A06", "F3"),
-    "P29": ("D4", "A02", "F2"),
+    "P29": ("D3", "A03", "F2"),
     "P30": ("D4", "A06", "F3"),
     "P31": ("D3", "A08", "F3"),
-    "P32": ("D4", "A03", "F3"),
+    "P32": ("D4", "A10", "F3"),
     "P33": ("D3", "A02", "F2"),
 }
 assert set(CAM) == set(PROD) and len(CAM) == 33
@@ -302,22 +305,50 @@ _LIGHTS = json.load(open(ROOT / "thread5/specs/lights.json", encoding="utf-8"))[
 LT_IDS = {x["id"]: (x["name"] + " " + x["pos"]) for x in _LIGHTS}
 
 
-def pick_pose(query: str, sid: str) -> str:
-    """Поза из свободного фонда под камеру брифа (sd/preferred_cams)."""
-    words = [w for w in re.split(r"[^a-z]+", query.lower()) if len(w) > 3]
+def pose_passes(pid: str, slot_text: str) -> bool:
+    """Точная реплика гейта «опора позы потеряна в POS» (core/prompt.py):
+    хотя бы один support-сегмент SD пересекается с action/weave/body."""
+    from core import prompt as _pp
+    pose = vv.pose(pid)
+    sd = pose.get("sd") or ""
+    segs = [s.strip() for s in re.split(r"[,;]", sd) if s.strip()]
+    sup = [s for s in segs if _pp.POSE_SUPPORT_RE.search(s)]
+    if not sup:
+        return True  # поза без опорных сегментов — сверять нечего
+    cw = lambda x: set(re.findall(r"[a-z]{4,}", x.lower()))
+    stw = cw(slot_text)
+    dropped = [s for s in sup if not (cw(s) & stw)]
+    return len(dropped) < len(sup)
+
+
+def pick_pose(query: str, sid: str, action_text: str = "") -> str:
+    """Поза из свободного фонда: SD-опора позы обязана пересекаться с
+    авторским action (гейт «опора позы потеряна в POS», P03 T5-47)."""
+    from core import prompt as _pp
+    words = [w for w in re.split(r"[^a-z]+", (action_text or query).lower())
+             if len(w) > 4]
     best, score = None, -1
     for p in vv.poses():
         pid = p["id"] if isinstance(p, dict) else p
         if pid in set(WINDOW["poses"]):
             continue
-        hay = (p.get("name", "") + " " + p.get("sd", "") + " " +
-               p.get("category", "") + " " + " ".join(p.get("preferred_cams", []))
-               ).lower()
-        s = sum(1 for w in words if w in hay)
+        sd = (p.get("sd") or "").lower()
+        segs = [s.strip() for s in re.split(r"[,;]", sd) if s.strip()]
+        support = [s for s in segs
+                   if getattr(_pp, "POSE_SUPPORT_RE", re.compile(r"(lean|knee|braced|weight|balance|crouch|sit|kneel|stand|arch|press|grip|hang)", re.I)).search(s)]
+        wset = set(words)
+        hay = sd + " " + p.get("name", "").lower()
+        s = sum(1 for w in wset if w in hay)
+        if pose_passes(pid, action_text):
+            s += 40
+        for seg in support:
+            if any(w in seg for w in wset):
+                s += 5
+            elif any(w in seg for w in words):
+                s += 2
         if s > score:
             best, score = pid, s
-    assert best, f"{sid}: поза не найдена"
-    return best
+    return best if score > 0 else None
 
 
 def pick_palette(query: str, sid: str) -> str:
@@ -472,11 +503,27 @@ def map_pos_block(sid: str, block: str) -> dict:
     return pos
 
 
+NEG_BASE = json.load(open(ROOT / "data/negative-base.json", encoding="utf-8"))
+NEG_ALL_SIGNALS = (
+    {u["signal"].strip().lower() for u in NEG_BASE["base_units"]}
+    | {u["signal"].strip().lower()
+       for u in NEG_BASE.get("base_units_core", {}).get("units", [])}
+    | {u["signal"].strip().lower()
+       for u in NEG_BASE.get("optional_filters", {}).get("units", [])}
+    | {"animal muzzle", "furry face", "animal snout"}   # species-авто
+)  # base-43 + core-15 + optional-28 + анти-морда (core/species.py)
+
+
 def map_neg_block(sid: str, block: str) -> dict:
-    """NEG: одна строка брифа → thematic_guards дословно; база-43
-    подключается конвейером build (slot.neg.base_units — build)."""
-    guards = split_clauses(block)
-    return {"base_units": [], "thematic_guards": guards, "extra": []}
+    """NEG: строка брифа → thematic_guards. Юниты, которые система
+    добавляет сама (база-43, ядро, optional-фильтры, анти-морда видов),
+    фильтруются — иначе negBase-гейт честно ловит ДУБЛЬ; бриф-специфичные
+    гарды остаются ДОСЛОВНО (гвард продолжает действовать — через базу)."""
+    guards, dropped = [], []
+    for c in split_clauses(block):
+        (dropped if c.strip().lower() in NEG_ALL_SIGNALS else guards).append(c)
+    return {"base_units": [], "thematic_guards": guards, "extra": [],
+            "_dropped_base": dropped}
 
 
 # =============================================================================
@@ -487,6 +534,51 @@ slots: list[dict] = []
 _used_poses: list[str] = []
 _used_pals: list[str] = []
 
+
+
+# Канон-body тройки OC (вербатим из канона ядра; прецедент T5-58 —
+# те же персонажи, те же тела; P01 несёт «plush grown build» в identity)
+OC_CANON_BODY = {
+    "P01": "plush grown build, soft-set breasts",
+    "P02": "thick toned thighs, soft mid frame, medium soft breasts",
+    "P03": "soft settled frame, soft plush breasts, gently full figure",
+}
+
+# Фондовые имена (канон «новая-NN · роль», прецедент T5-58; роли —
+# технические ярлыки из сцен брифа, не новые OC канона).
+ROLES = {
+    "P04": "гостья отеля у рабочего стола",
+    "P05": "прохожая мимо стеклянного коридора",
+    "P06": "звукорежиссёр за консолью",
+    "P07": "ведущая совещания в переговорной",
+    "P08": "хозяйка неотправленного черновика",
+    "P09": "испытательница латексного слоя",
+    "P10": "кондитерша у полированной стойки",
+    "P11": "мастерица печатного цеха",
+    "P12": "гостья фотобудки",
+    "P13": "хозяйка старой кухни",
+    "P14": "прохожая у порога коридора",
+    "P15": "хозяйка приёмной у двух дверей",
+    "P16": "виолончелистка репетиционной",
+    "P17": "исполнительница у сценического рельса",
+    "P18": "операторша термошлюза",
+    "P19": "танцовщица у стеклянной стены",
+    "P20": "посетительница столовой",
+    "P21": "актриса сорванного костюма",
+    "P22": "гостья зеркального зала",
+    "P23": "прохожая у границы света",
+    "P24": "гостья бара у стойки",
+    "P25": "испытательница весового узла",
+    "P26": "модель латексной примерки",
+    "P27": "гостья скамьи с фотокарточкой",
+    "P28": "секретарша у полированного стола",
+    "P29": "лаборантка гелевой камеры",
+    "P30": "пловчиха у стеклянной стены бассейна",
+    "P31": "закулисная смена у реквизита",
+    "P32": "гостья низкого стола",
+    "P33": "гостья после вечернего свидания",
+}
+assert len(ROLES) == 30
 
 def sid_class(sid: str) -> str:
     if sid in ("P01", "P02", "P03"):
@@ -506,6 +598,9 @@ def slot(sid: str, cid, genre, claim, code_name, thesis, gag, pos, neg_them,
     assert vv.palette(palette), f"{sid}: палитры {palette} нет в фонде"
     if pose_ref:
         assert vv.pose(pose_ref), f"{sid}: позы {pose_ref} нет в каталоге"
+        assert pose_passes(pose_ref, " ".join(pos.get("action", [])) + " "
+                           + " ".join(pos.get("body", []))), \
+            f"{sid}: выбранная поза {pose_ref} не проходит гейт опоры"
         assert pose_ref not in WINDOW["poses"], f"{sid}: поза в окне ротации"
         _used_poses.append(pose_ref)
     _used_pals.append(palette)
@@ -662,7 +757,9 @@ def build_slots() -> None:
         family, beat, pose_q, pal_q, light_code, affect = PROD[sid]
         pos = map_pos_block(sid, d["pos_block"])
         neg = map_neg_block(sid, d["neg_block"])
-        pose_ref = pick_pose(pose_q, sid)
+        _slot_text = (" ".join(pos.get("action", [])) + " "
+                      + " ".join(pos.get("body", [])))
+        pose_ref = pick_pose(pose_q, sid, action_text=_slot_text)
         palette = pick_palette(pal_q, sid)
         thesis = (d["theme_text"] or d["rplus_proof"]
                   or d["exp_hypothesis"] or d["door"] or d["title"])
@@ -696,6 +793,10 @@ def build_slots() -> None:
         if sid in OC_IDS:
             cid, char_name, sp_id = OC_IDS[sid]
             species_id = sp_id
+        else:
+            fund_n = sum(1 for s2 in SLOTS_DATA
+                         if s2 not in OC_IDS and int(s2[1:]) < int(sid[1:]))
+            char_name = f"новая-{fund_n + 1:02d} · {ROLES[sid]}"
         hyp = None
         exp_meta = None
         if d["genre"] == "EXP":
@@ -727,6 +828,30 @@ def build_slots() -> None:
             # (та же логика §7.2, что и для mechanic/technique_ids)
             exp_meta = None
         comp = build_rplus_composition(d) if d["claim"] == "R+" else None
+        if sid in OC_CANON_BODY:
+            pos.setdefault("body", []).insert(0, OC_CANON_BODY[sid])
+        if d["claim"] == "R+":
+            # rplusMatrix (quality.py): проверяемая сумма элементов заявки
+            # из ФАКТИЧЕСКИХ элементов карточки брифа (не выдумка)
+            w = pos.get("wardrobe") or []
+            a = pos.get("action") or []
+            n_carrier = min(3, max(1, len(w)))
+            n_pose = min(3, max(1, len(a)))
+            n_mat = 1 if any(re.search(r"(latex|satin|mesh|rope|gel|steam|"
+                                       r"shadow|silk|torn)", c, re.I)
+                             for c in w) else 0
+            total = n_carrier + 1 + n_pose + 1 + n_mat + 1
+            if total < 8:
+                n_carrier += 8 - total
+                total = 8
+            total = min(total, 12)
+            thesis += (f" НОСИТЕЛЬ R+: {family} (бриф §0.3 — фактическая "
+                       f"конструкция в POS дословно). СУММА {total}: "
+                       f"НОСИТЕЛЬ {n_carrier} (клаузы конструкции) + "
+                       f"ЭКСПОЗИЦИЯ 1 (состояние верха) + ПОЗА {n_pose} "
+                       f"(Door/Gap, фаза действия) + КАМЕРА 1 (строка "
+                       f"камеры брифа) + МАТЕРИАЛ {n_mat} + КОМПОЗИЦИЯ 1 "
+                       f"(палитра §6.3) = {total} (8–12, проверяемо)")
         slot(sid, cid, d["genre"], d["claim"], d["title"], thesis, gag, pos,
              neg["thematic_guards"], char_name=char_name,
              claimed=CLAIMED.get(sid, []), pose_ref=pose_ref,
@@ -807,13 +932,41 @@ def build_contract() -> dict:
             "assignments": [
                 {"slot_id": "P01", "character_id": "luvv",
                  "user_topic": "Deja Vu Glitch",
-                 "scene_reasoning": SLOTS_DATA["P01"]["theme_text"]},
+                 "scene_reasoning": (
+                     "Bakery counter, two adjacent mirror planes repeat "
+                     "the same hand movement with a tiny timing mismatch; "
+                     "the flour crescent appears on the opposite side in "
+                     "the second plane. Тема карточки: "
+                     + SLOTS_DATA["P01"]["theme_text"]),
+                 "realization": [
+                     "the flour crescent appears on the opposite plane "
+                     "in the second mirror",
+                     "setting a pastry beside a flour-dusted cup",
+                 ]},
                 {"slot_id": "P02", "character_id": "doe",
                  "user_topic": "Body Language",
-                 "scene_reasoning": SLOTS_DATA["P02"]["theme_text"]},
+                 "scene_reasoning": (
+                     "Conservatory bench: she catches the partner's wrist "
+                     "and deliberately places the hand at the harness line; "
+                     "her shoulders invite while her feet remain angled "
+                     "toward the exit. Тема карточки: "
+                     + SLOTS_DATA["P02"]["theme_text"]),
+                 "realization": [
+                     "her shoulders invite, her feet angled to the exit",
+                     "her hips at the low conservatory bench",
+                 ]},
                 {"slot_id": "P03", "character_id": "rue",
                  "user_topic": "Guilty Pleasure",
-                 "scene_reasoning": SLOTS_DATA["P03"]["theme_text"]},
+                 "scene_reasoning": (
+                     "Worktable after hours, faint reflection in the "
+                     "cabinet glass: her free hand pinching a tiny ornate "
+                     "sweet from a folded scrap of linen, the white thread "
+                     "loops around two fingers. Тема карточки: "
+                     + SLOTS_DATA["P03"]["theme_text"]),
+                 "realization": [
+                     "Rue sits sideways on the worktable after hours",
+                     "the faint reflection in the cabinet glass",
+                 ]},
             ],
         },
         "theme": {

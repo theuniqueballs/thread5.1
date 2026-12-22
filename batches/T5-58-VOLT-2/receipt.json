@@ -1,0 +1,10 @@
+{
+  "batch": "T5-58-VOLT-2",
+  "date": "2026-12-22",
+  "fail": 17,
+  "warn": 475,
+  "sha256": "f27c219088b49e7e",
+  "verdict": "FAIL",
+  "authoring_status": "DRAFT — IMPORTED VOLT-2, AWAITING AUTHOR REVIEW (пакет автора T5-58-SUBLIMINAL-VOLT-2-CREATIVE-MASTER-BRIEF.md 2026-12-22, sha256 ba43c422… → технический импорт Илона §7.3; РЕНДЕР-ГЕЙТ: изображения НЕ генерируются до явного апрува автора §7.1.8; старый batches/T5-58/ не тронут — манифест-тест границы)",
+  "law_profile": "LAW-2.2"
+}

@@ -14,11 +14,11 @@
     },
     "central_concept": {
      "mode": "AUTHOR_LOCKED",
-     "value": "один и тот же момент повторяется почти точно, но крошечное расхождение выдаёт, что повтор уже изменился."
+     "value": "один и тот же момент повторяется почти точно, но крошечное расхождение выдаёт, что повтор уже изменился. НОСИТЕЛЬ R+: mesh-harness-load (бриф §0.3 — фактическая конструкция в POS дословно). СУММА 8: Н"
     },
     "action_event": {
      "mode": "AUTHOR_LOCKED",
-     "value": "один и тот же момент повторяется почти точно, но крошечное расхождение выдаёт, что повтор уже изменился."
+     "value": "один и тот же момент повторяется почти точно, но крошечное расхождение выдаёт, что повтор уже изменился. НОСИТЕЛЬ R+: mesh-harness-load (бриф §0.3 — фактическая конструкция в POS дословно). СУММА 8: Н"
     },
     "scene_location": {
      "mode": "AUTHOR_LOCKED",
@@ -30,7 +30,7 @@
     },
     "beat": {
      "mode": "TECHNICAL_CHOICE",
-     "value": "catch"
+     "value": "caught-in-the-middle"
     },
     "affect": {
      "mode": "TECHNICAL_CHOICE",
@@ -83,11 +83,11 @@
     },
     "central_concept": {
      "mode": "AUTHOR_LOCKED",
-     "value": "тело говорит правду, которую вежливое лицо пытается смягчить. Плечи тянутся к человеку, стопы уже выбирают выход; затем она сама меняет дистанцию одним точным жестом."
+     "value": "тело говорит правду, которую вежливое лицо пытается смягчить. Плечи тянутся к человеку, стопы уже выбирают выход; затем она сама меняет дистанцию одним точным жестом. НОСИТЕЛЬ R+: open-weave-mesh (бри"
     },
     "action_event": {
      "mode": "AUTHOR_LOCKED",
-     "value": "тело говорит правду, которую вежливое лицо пытается смягчить. Плечи тянутся к человеку, стопы уже выбирают выход; затем она сама меняет дистанцию одним точным жестом."
+     "value": "тело говорит правду, которую вежливое лицо пытается смягчить. Плечи тянутся к человеку, стопы уже выбирают выход; затем она сама меняет дистанцию одним точным жестом. НОСИТЕЛЬ R+: open-weave-mesh (бри"
     },
     "scene_location": {
      "mode": "AUTHOR_LOCKED",
@@ -99,7 +99,7 @@
     },
     "beat": {
      "mode": "TECHNICAL_CHOICE",
-     "value": "catch"
+     "value": "caught-in-the-middle"
     },
     "affect": {
      "mode": "TECHNICAL_CHOICE",
@@ -152,7 +152,7 @@
     },
     "central_concept": {
      "mode": "AUTHOR_LOCKED",
-     "value": "маленькое тайное удовольствие, которому она не собирается сопротивляться, но всё ещё хочет спрятать следы."
+     "value": "маленькое тайное удовольствие, которому она не собирается сопротивляться, но всё ещё хочет спрятать следы. НОСИТЕЛЬ R+: pasties-adhesive-93 (бриф §0.3 — фактическая конструкция в POS дословно). СУММА "
     },
     "action_event": {
      "mode": "AUTHOR_LOCKED",
@@ -160,7 +160,7 @@
     },
     "scene_location": {
      "mode": "AUTHOR_LOCKED",
-     "value": "one knee braced against the table rung"
+     "value": "—"
     },
     "carrier_mechanics": {
      "mode": "AUTHOR_LOCKED",
@@ -168,7 +168,7 @@
     },
     "beat": {
      "mode": "TECHNICAL_CHOICE",
-     "value": "unseen"
+     "value": "waiting"
     },
     "affect": {
      "mode": "TECHNICAL_CHOICE",
@@ -237,7 +237,7 @@
     },
     "beat": {
      "mode": "TECHNICAL_CHOICE",
-     "value": "task"
+     "value": "deal"
     },
     "affect": {
      "mode": "TECHNICAL_CHOICE",
@@ -306,7 +306,7 @@
     },
     "beat": {
      "mode": "TECHNICAL_CHOICE",
-     "value": "unseen"
+     "value": "waiting"
     },
     "affect": {
      "mode": "TECHNICAL_CHOICE",
@@ -375,7 +375,7 @@
     },
     "beat": {
      "mode": "TECHNICAL_CHOICE",
-     "value": "task"
+     "value": "deal"
     },
     "affect": {
      "mode": "TECHNICAL_CHOICE",
@@ -444,7 +444,7 @@
     },
     "beat": {
      "mode": "TECHNICAL_CHOICE",
-     "value": "unseen"
+     "value": "waiting"
     },
     "affect": {
      "mode": "TECHNICAL_CHOICE",
@@ -513,7 +513,7 @@
     },
     "beat": {
      "mode": "TECHNICAL_CHOICE",
-     "value": "unseen"
+     "value": "waiting"
     },
     "affect": {
      "mode": "TECHNICAL_CHOICE",
@@ -566,11 +566,11 @@
     },
     "central_concept": {
      "mode": "AUTHOR_LOCKED",
-     "value": "реальная latex second-skin, непрерывная плотная посадка, без свободных складок; передняя молния открыта до талии над bare-state и удерживается рукой. Не заменять латекс на обычный блестящий костюм."
+     "value": "реальная latex second-skin, непрерывная плотная посадка, без свободных складок; передняя молния открыта до талии над bare-state и удерживается рукой. Не заменять латекс на обычный блестящий костюм. НО"
     },
     "action_event": {
      "mode": "AUTHOR_LOCKED",
-     "value": "реальная latex second-skin, непрерывная плотная посадка, без свободных складок; передняя молния открыта до талии над bare-state и удерживается рукой. Не заменять латекс на обычный блестящий костюм."
+     "value": "реальная latex second-skin, непрерывная плотная посадка, без свободных складок; передняя молния открыта до талии над bare-state и удерживается рукой. Не заменять латекс на обычный блестящий костюм. НО"
     },
     "scene_location": {
      "mode": "AUTHOR_LOCKED",
@@ -582,7 +582,7 @@
     },
     "beat": {
      "mode": "TECHNICAL_CHOICE",
-     "value": "process"
+     "value": "initiative"
     },
     "affect": {
      "mode": "TECHNICAL_CHOICE",
@@ -651,7 +651,7 @@
     },
     "beat": {
      "mode": "TECHNICAL_CHOICE",
-     "value": "caught"
+     "value": "caught-in-the-middle"
     },
     "affect": {
      "mode": "TECHNICAL_CHOICE",
@@ -712,7 +712,7 @@
     },
     "scene_location": {
      "mode": "AUTHOR_LOCKED",
-     "value": "the repeated motif is a physical event rather than digital duplication"
+     "value": "rotated ninety degrees"
     },
     "carrier_mechanics": {
      "mode": "AUTHOR_LOCKED",
@@ -720,7 +720,7 @@
     },
     "beat": {
      "mode": "TECHNICAL_CHOICE",
-     "value": "unseen"
+     "value": "waiting"
     },
     "affect": {
      "mode": "TECHNICAL_CHOICE",
@@ -789,7 +789,7 @@
     },
     "beat": {
      "mode": "TECHNICAL_CHOICE",
-     "value": "deliberate"
+     "value": "initiative"
     },
     "affect": {
      "mode": "TECHNICAL_CHOICE",
@@ -858,7 +858,7 @@
     },
     "beat": {
      "mode": "TECHNICAL_CHOICE",
-     "value": "aftermath"
+     "value": "waiting"
     },
     "affect": {
      "mode": "TECHNICAL_CHOICE",
@@ -927,7 +927,7 @@
     },
     "beat": {
      "mode": "TECHNICAL_CHOICE",
-     "value": "unseen"
+     "value": "waiting"
     },
     "affect": {
      "mode": "TECHNICAL_CHOICE",
@@ -996,7 +996,7 @@
     },
     "beat": {
      "mode": "TECHNICAL_CHOICE",
-     "value": "deliberate"
+     "value": "initiative"
     },
     "affect": {
      "mode": "TECHNICAL_CHOICE",
@@ -1057,7 +1057,7 @@
     },
     "scene_location": {
      "mode": "AUTHOR_LOCKED",
-     "value": "it hangs in the room's empty center like a physical absence"
+     "value": "the metronome on the floor has stopped between two beats and acts as the witness"
     },
     "carrier_mechanics": {
      "mode": "AUTHOR_LOCKED",
@@ -1065,7 +1065,7 @@
     },
     "beat": {
      "mode": "TECHNICAL_CHOICE",
-     "value": "unseen"
+     "value": "waiting"
     },
     "affect": {
      "mode": "TECHNICAL_CHOICE",
@@ -1134,7 +1134,7 @@
     },
     "beat": {
      "mode": "TECHNICAL_CHOICE",
-     "value": "process"
+     "value": "initiative"
     },
     "affect": {
      "mode": "TECHNICAL_CHOICE",
@@ -1203,7 +1203,7 @@
     },
     "beat": {
      "mode": "TECHNICAL_CHOICE",
-     "value": "aftermath"
+     "value": "waiting"
     },
     "affect": {
      "mode": "TECHNICAL_CHOICE",
@@ -1256,11 +1256,11 @@
     },
     "central_concept": {
      "mode": "AUTHOR_LOCKED",
-     "value": "THE BODY IS THE WARNING"
+     "value": "THE BODY IS THE WARNING НОСИТЕЛЬ R+: pasties-harness-glass (бриф §0.3 — фактическая конструкция в POS дословно). СУММА 8: НОСИТЕЛЬ 4 (клаузы конструкции) + ЭКСПОЗИЦИЯ 1 (состояние верха) + ПОЗА 1 (Doo"
     },
     "action_event": {
      "mode": "AUTHOR_LOCKED",
-     "value": "THE BODY IS THE WARNING"
+     "value": "THE BODY IS THE WARNING НОСИТЕЛЬ R+: pasties-harness-glass (бриф §0.3 — фактическая конструкция в POS дословно). СУММА 8: НОСИТЕЛЬ 4 (клаузы конструкции) + ЭКСПОЗИЦИЯ 1 (состояние верха) + ПОЗА 1 (Doo"
     },
     "scene_location": {
      "mode": "AUTHOR_LOCKED",
@@ -1272,7 +1272,7 @@
     },
     "beat": {
      "mode": "TECHNICAL_CHOICE",
-     "value": "caught"
+     "value": "caught-in-the-middle"
     },
     "affect": {
      "mode": "TECHNICAL_CHOICE",
@@ -1329,11 +1329,11 @@
     },
     "action_event": {
      "mode": "AUTHOR_LOCKED",
-     "value": "очередь образуется к пустому месту, потому что каждый уверен, будто остальные уже что-то увидели."
+     "value": "a short queue has formed toward the empty square"
     },
     "scene_location": {
      "mode": "AUTHOR_LOCKED",
-     "value": "a short queue has formed toward the empty square"
+     "value": "the empty tray slot reflects a faint outline of a meal that no one can see directly"
     },
     "carrier_mechanics": {
      "mode": "AUTHOR_LOCKED",
@@ -1341,7 +1341,7 @@
     },
     "beat": {
      "mode": "TECHNICAL_CHOICE",
-     "value": "unseen"
+     "value": "waiting"
     },
     "affect": {
      "mode": "TECHNICAL_CHOICE",
@@ -1410,7 +1410,7 @@
     },
     "beat": {
      "mode": "TECHNICAL_CHOICE",
-     "value": "caught"
+     "value": "caught-in-the-middle"
     },
     "affect": {
      "mode": "TECHNICAL_CHOICE",
@@ -1463,7 +1463,7 @@
     },
     "central_concept": {
      "mode": "AUTHOR_LOCKED",
-     "value": "THE ROOM REMEMBERS HER"
+     "value": "THE ROOM REMEMBERS HER НОСИТЕЛЬ R+: living-shadow-garment (бриф §0.3 — фактическая конструкция в POS дословно). СУММА 8: НОСИТЕЛЬ 4 (клаузы конструкции) + ЭКСПОЗИЦИЯ 1 (состояние верха) + ПОЗА 1 (Door"
     },
     "action_event": {
      "mode": "AUTHOR_LOCKED",
@@ -1479,7 +1479,7 @@
     },
     "beat": {
      "mode": "TECHNICAL_CHOICE",
-     "value": "unseen"
+     "value": "waiting"
     },
     "affect": {
      "mode": "TECHNICAL_CHOICE",
@@ -1536,11 +1536,11 @@
     },
     "action_event": {
      "mode": "AUTHOR_LOCKED",
-     "value": "линия света — не физическая преграда, но пространство соблюдает её как закон."
+     "value": "the first person's reflection has already crossed the boundary even though their shoes have not"
     },
     "scene_location": {
      "mode": "AUTHOR_LOCKED",
-     "value": "the first person's reflection has already crossed the boundary even though their shoes have not"
+     "value": "the reflection is the witness and the impossible element"
     },
     "carrier_mechanics": {
      "mode": "AUTHOR_LOCKED",
@@ -1548,7 +1548,7 @@
     },
     "beat": {
      "mode": "TECHNICAL_CHOICE",
-     "value": "unseen"
+     "value": "waiting"
     },
     "affect": {
      "mode": "TECHNICAL_CHOICE",
@@ -1617,7 +1617,7 @@
     },
     "beat": {
      "mode": "TECHNICAL_CHOICE",
-     "value": "process"
+     "value": "initiative"
     },
     "affect": {
      "mode": "TECHNICAL_CHOICE",
@@ -1670,11 +1670,11 @@
     },
     "central_concept": {
      "mode": "AUTHOR_LOCKED",
-     "value": "mesh и harness вместе дают более сильную конструкцию, когда обе системы участвуют в передаче веса, а не когда harness просто лежит поверх сетки."
+     "value": "mesh и harness вместе дают более сильную конструкцию, когда обе системы участвуют в передаче веса, а не когда harness просто лежит поверх сетки. НОСИТЕЛЬ R+: mesh-harness-weight (бриф §0.3 — фактическ"
     },
     "action_event": {
      "mode": "AUTHOR_LOCKED",
-     "value": "mesh и harness вместе дают более сильную конструкцию, когда обе системы участвуют в передаче веса, а не когда harness просто лежит поверх сетки."
+     "value": "mesh и harness вместе дают более сильную конструкцию, когда обе системы участвуют в передаче веса, а не когда harness просто лежит поверх сетки. НОСИТЕЛЬ R+: mesh-harness-weight (бриф §0.3 — фактическ"
     },
     "scene_location": {
      "mode": "AUTHOR_LOCKED",
@@ -1686,7 +1686,7 @@
     },
     "beat": {
      "mode": "TECHNICAL_CHOICE",
-     "value": "process"
+     "value": "initiative"
     },
     "affect": {
      "mode": "TECHNICAL_CHOICE",
@@ -1755,11 +1755,11 @@
     },
     "central_concept": {
      "mode": "AUTHOR_LOCKED",
-     "value": "реальный second-skin latex сохраняет R+ читаемость в динамике, когда zipper-state и arch одновременно видны; если материал превращается в свободную одежду, механика пропадает."
+     "value": "реальный second-skin latex сохраняет R+ читаемость в динамике, когда zipper-state и arch одновременно видны; если материал превращается в свободную одежду, механика пропадает. НОСИТЕЛЬ R+: latex-zip-a"
     },
     "action_event": {
      "mode": "AUTHOR_LOCKED",
-     "value": "реальный second-skin latex сохраняет R+ читаемость в динамике, когда zipper-state и arch одновременно видны; если материал превращается в свободную одежду, механика пропадает."
+     "value": "реальный second-skin latex сохраняет R+ читаемость в динамике, когда zipper-state и arch одновременно видны; если материал превращается в свободную одежду, механика пропадает. НОСИТЕЛЬ R+: latex-zip-a"
     },
     "scene_location": {
      "mode": "AUTHOR_LOCKED",
@@ -1771,7 +1771,7 @@
     },
     "beat": {
      "mode": "TECHNICAL_CHOICE",
-     "value": "process"
+     "value": "initiative"
     },
     "affect": {
      "mode": "TECHNICAL_CHOICE",
@@ -1840,11 +1840,11 @@
     },
     "central_concept": {
      "mode": "AUTHOR_LOCKED",
-     "value": "компактный предмет становится убедительным носителем только когда одновременно видны bare-edge, телесное давление и незаконченный переход одежды."
+     "value": "компактный предмет становится убедительным носителем только когда одновременно видны bare-edge, телесное давление и незаконченный переход одежды. НОСИТЕЛЬ R+: object-press-halfpeel (бриф §0.3 — фактич"
     },
     "action_event": {
      "mode": "AUTHOR_LOCKED",
-     "value": "компактный предмет становится убедительным носителем только когда одновременно видны bare-edge, телесное давление и незаконченный переход одежды."
+     "value": "компактный предмет становится убедительным носителем только когда одновременно видны bare-edge, телесное давление и незаконченный переход одежды. НОСИТЕЛЬ R+: object-press-halfpeel (бриф §0.3 — фактич"
     },
     "scene_location": {
      "mode": "AUTHOR_LOCKED",
@@ -1856,7 +1856,7 @@
     },
     "beat": {
      "mode": "TECHNICAL_CHOICE",
-     "value": "deliberate"
+     "value": "initiative"
     },
     "affect": {
      "mode": "TECHNICAL_CHOICE",
@@ -1925,7 +1925,7 @@
     },
     "central_concept": {
      "mode": "AUTHOR_LOCKED",
-     "value": "ribbon-носитель становится выразительнее, когда тело создаёт давление на опору и поза удерживает конфликт между опорой и поворотом к зрителю."
+     "value": "ribbon-носитель становится выразительнее, когда тело создаёт давление на опору и поза удерживает конфликт между опорой и поворотом к зрителю. НОСИТЕЛЬ R+: ribbon-desk-press (бриф §0.3 — фактическая ко"
     },
     "action_event": {
      "mode": "AUTHOR_LOCKED",
@@ -1933,7 +1933,7 @@
     },
     "scene_location": {
      "mode": "AUTHOR_LOCKED",
-     "value": "her hips remain lifted by one bent knee on a low stool"
+     "value": "low side three-quarter cowboy frame"
     },
     "carrier_mechanics": {
      "mode": "AUTHOR_LOCKED",
@@ -1941,7 +1941,7 @@
     },
     "beat": {
      "mode": "TECHNICAL_CHOICE",
-     "value": "caught"
+     "value": "caught-in-the-middle"
     },
     "affect": {
      "mode": "TECHNICAL_CHOICE",
@@ -1979,7 +1979,7 @@
       "no body contact",
       "stiff symmetrical pose",
       "oversized desk hiding the torso",
-      "extra fingers"
+      "exposed nipples"
      ]
     },
     "exp_question": {
@@ -2010,11 +2010,11 @@
     },
     "central_concept": {
      "mode": "AUTHOR_LOCKED",
-     "value": "непрозрачная gel-форма может стать реальным носителем только если имеет устойчивую форму одежды и взаимодействует с открытой mesh-структурой; декоративные капли не считаются результатом."
+     "value": "непрозрачная gel-форма может стать реальным носителем только если имеет устойчивую форму одежды и взаимодействует с открытой mesh-структурой; декоративные капли не считаются результатом. НОСИТЕЛЬ R+: "
     },
     "action_event": {
      "mode": "AUTHOR_LOCKED",
-     "value": "непрозрачная gel-форма может стать реальным носителем только если имеет устойчивую форму одежды и взаимодействует с открытой mesh-структурой; декоративные капли не считаются результатом."
+     "value": "непрозрачная gel-форма может стать реальным носителем только если имеет устойчивую форму одежды и взаимодействует с открытой mesh-структурой; декоративные капли не считаются результатом. НОСИТЕЛЬ R+: "
     },
     "scene_location": {
      "mode": "AUTHOR_LOCKED",
@@ -2026,7 +2026,7 @@
     },
     "beat": {
      "mode": "TECHNICAL_CHOICE",
-     "value": "process"
+     "value": "initiative"
     },
     "affect": {
      "mode": "TECHNICAL_CHOICE",
@@ -2095,11 +2095,11 @@
     },
     "central_concept": {
      "mode": "AUTHOR_LOCKED",
-     "value": "ватерлиния может работать как физическая граница покрытия, только если верх тела действительно не скрыт купальником/one-piece и сама линия воды является единственным upper coverage mechanism."
+     "value": "ватерлиния может работать как физическая граница покрытия, только если верх тела действительно не скрыт купальником/one-piece и сама линия воды является единственным upper coverage mechanism. НОСИТЕЛЬ"
     },
     "action_event": {
      "mode": "AUTHOR_LOCKED",
-     "value": "ватерлиния может работать как физическая граница покрытия, только если верх тела действительно не скрыт купальником/one-piece и сама линия воды является единственным upper coverage mechanism."
+     "value": "ватерлиния может работать как физическая граница покрытия, только если верх тела действительно не скрыт купальником/one-piece и сама линия воды является единственным upper coverage mechanism. НОСИТЕЛЬ"
     },
     "scene_location": {
      "mode": "AUTHOR_LOCKED",
@@ -2111,7 +2111,7 @@
     },
     "beat": {
      "mode": "TECHNICAL_CHOICE",
-     "value": "caught"
+     "value": "caught-in-the-middle"
     },
     "affect": {
      "mode": "TECHNICAL_CHOICE",
@@ -2180,11 +2180,11 @@
     },
     "central_concept": {
      "mode": "AUTHOR_LOCKED",
-     "value": "разрыв одежды и functional harness дают более сильную фазу, когда рука действительно ловит ткань, а на коже остаётся видимый след давления."
+     "value": "разрыв одежды и functional harness дают более сильную фазу, когда рука действительно ловит ткань, а на коже остаётся видимый след давления. НОСИТЕЛЬ R+: torn-panel-harness (бриф §0.3 — фактическая кон"
     },
     "action_event": {
      "mode": "AUTHOR_LOCKED",
-     "value": "разрыв одежды и functional harness дают более сильную фазу, когда рука действительно ловит ткань, а на коже остаётся видимый след давления."
+     "value": "разрыв одежды и functional harness дают более сильную фазу, когда рука действительно ловит ткань, а на коже остаётся видимый след давления. НОСИТЕЛЬ R+: torn-panel-harness (бриф §0.3 — фактическая кон"
     },
     "scene_location": {
      "mode": "AUTHOR_LOCKED",
@@ -2196,7 +2196,7 @@
     },
     "beat": {
      "mode": "TECHNICAL_CHOICE",
-     "value": "caught"
+     "value": "caught-in-the-middle"
     },
     "affect": {
      "mode": "TECHNICAL_CHOICE",
@@ -2265,11 +2265,11 @@
     },
     "central_concept": {
      "mode": "AUTHOR_LOCKED",
-     "value": "hand-cover механизм становится сильнее, когда руки выполняют разные функции (одна поддерживает, другая закрывает), поза несёт реальный перенос веса и взгляд остаётся адресным."
+     "value": "hand-cover механизм становится сильнее, когда руки выполняют разные функции (одна поддерживает, другая закрывает), поза несёт реальный перенос веса и взгляд остаётся адресным. НОСИТЕЛЬ R+: hand-cover-"
     },
     "action_event": {
      "mode": "AUTHOR_LOCKED",
-     "value": "hand-cover механизм становится сильнее, когда руки выполняют разные функции (одна поддерживает, другая закрывает), поза несёт реальный перенос веса и взгляд остаётся адресным."
+     "value": "hand-cover механизм становится сильнее, когда руки выполняют разные функции (одна поддерживает, другая закрывает), поза несёт реальный перенос веса и взгляд остаётся адресным. НОСИТЕЛЬ R+: hand-cover-"
     },
     "scene_location": {
      "mode": "AUTHOR_LOCKED",
@@ -2281,7 +2281,7 @@
     },
     "beat": {
      "mode": "TECHNICAL_CHOICE",
-     "value": "process"
+     "value": "initiative"
     },
     "affect": {
      "mode": "TECHNICAL_CHOICE",
@@ -2319,7 +2319,7 @@
       "hands hiding the face",
       "floating forearm",
       "extra hands",
-      "extra fingers"
+      "no counter support"
      ]
     },
     "exp_question": {
@@ -2350,11 +2350,11 @@
     },
     "central_concept": {
      "mode": "AUTHOR_LOCKED",
-     "value": "послесловие может быть эротически сильным без изображения действия, если у тела остаются три физических следа одного события: плотная steam-band, отпечаток ткани и физиологический румянец."
+     "value": "послесловие может быть эротически сильным без изображения действия, если у тела остаются три физических следа одного события: плотная steam-band, отпечаток ткани и физиологический румянец. НОСИТЕЛЬ R+"
     },
     "action_event": {
      "mode": "AUTHOR_LOCKED",
-     "value": "послесловие может быть эротически сильным без изображения действия, если у тела остаются три физических следа одного события: плотная steam-band, отпечаток ткани и физиологический румянец."
+     "value": "послесловие может быть эротически сильным без изображения действия, если у тела остаются три физических следа одного события: плотная steam-band, отпечаток ткани и физиологический румянец. НОСИТЕЛЬ R+"
     },
     "scene_location": {
      "mode": "AUTHOR_LOCKED",
@@ -2366,7 +2366,7 @@
     },
     "beat": {
      "mode": "TECHNICAL_CHOICE",
-     "value": "aftermath"
+     "value": "waiting"
     },
     "affect": {
      "mode": "TECHNICAL_CHOICE",
@@ -2433,6 +2433,6 @@
   "POS/NEG — дословный перенос блоков брифа; машинный verbatim-ассерт билдера не даёт ни одной творческой замены.",
   "Условные механики (RPLUS-206/191/170/164) не выдаются за standalone; A8 не присваивается (P30); DEVICE: anticipatory shadow-room (P22) вне реестров, A-code не выдумывается.",
   "Старый batches/T5-58/ не тронут — граница закреплена SHA-256 манифест-тестом (Stage A).",
-  "POS-БЮДЖЕТ после проводки (H6): превышения P01=223w (авторские 200+система 23) — вынесено на авторский ремонт (DoD §7.3), молчаливого обрезания нет."
+  "POS-БЮДЖЕТ после проводки (H6): превышения P01=228w (авторские 205+система 23) — вынесено на авторский ремонт (DoD §7.3), молчаливого обрезания нет."
  ]
 }

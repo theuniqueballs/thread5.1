@@ -42,19 +42,31 @@
     "slot_id": "P01",
     "character_id": "luvv",
     "user_topic": "Deja Vu Glitch",
-    "scene_reasoning": "один и тот же момент повторяется почти точно, но крошечное расхождение выдаёт, что повтор уже изменился."
+    "scene_reasoning": "Bakery counter, two adjacent mirror planes repeat the same hand movement with a tiny timing mismatch; the flour crescent appears on the opposite side in the second plane. Тема карточки: один и тот же момент повторяется почти точно, но крошечное расхождение выдаёт, что повтор уже изменился.",
+    "realization": [
+     "the flour crescent appears on the opposite plane in the second mirror",
+     "setting a pastry beside a flour-dusted cup"
+    ]
    },
    {
     "slot_id": "P02",
     "character_id": "doe",
     "user_topic": "Body Language",
-    "scene_reasoning": "тело говорит правду, которую вежливое лицо пытается смягчить. Плечи тянутся к человеку, стопы уже выбирают выход; затем она сама меняет дистанцию одним точным жестом."
+    "scene_reasoning": "Conservatory bench: she catches the partner's wrist and deliberately places the hand at the harness line; her shoulders invite while her feet remain angled toward the exit. Тема карточки: тело говорит правду, которую вежливое лицо пытается смягчить. Плечи тянутся к человеку, стопы уже выбирают выход; затем она сама меняет дистанцию одним точным жестом.",
+    "realization": [
+     "her shoulders invite, her feet angled to the exit",
+     "her hips at the low conservatory bench"
+    ]
    },
    {
     "slot_id": "P03",
     "character_id": "rue",
     "user_topic": "Guilty Pleasure",
-    "scene_reasoning": "маленькое тайное удовольствие, которому она не собирается сопротивляться, но всё ещё хочет спрятать следы."
+    "scene_reasoning": "Worktable after hours, faint reflection in the cabinet glass: her free hand pinching a tiny ornate sweet from a folded scrap of linen, the white thread loops around two fingers. Тема карточки: маленькое тайное удовольствие, которому она не собирается сопротивляться, но всё ещё хочет спрятать следы.",
+    "realization": [
+     "Rue sits sideways on the worktable after hours",
+     "the faint reflection in the cabinet glass"
+    ]
    }
   ]
  },
@@ -304,7 +316,7 @@
    "situation": "один и тот же момент повторяется почти точно, но крошечное расхождение выдаёт, что повтор уже изменился.",
    "action": "CAUGHT; она повторяет жест второй раз, но кисть уже ушла на сантиметр дальше; глаза ловят несовпадение в зеркале, а не улыбаются в камеру.",
    "carrier_family": "mesh-harness-load",
-   "beat": "catch",
+   "beat": "caught-in-the-middle",
    "exposure_intent": "R+",
    "gag_mechanics": "серебряный серп из муки появляется на другой стороне маленького зеркального подноса.",
    "recipe": {
@@ -312,7 +324,7 @@
     "shot": "D5",
     "angle": "A03",
     "framing": "F8",
-    "pose_ref": "PL110",
+    "pose_ref": "PL96",
     "carrier_refs": [],
     "affect_ref": "level-calm",
     "light": "LT01",
@@ -338,7 +350,7 @@
    "situation": "тело говорит правду, которую вежливое лицо пытается смягчить. Плечи тянутся к человеку, стопы уже выбирают выход; затем она сама меняет дистанцию одним точным жестом.",
    "action": "DELIBERATE → CAUGHT; Doe сама направляет чужую руку, но стопы показывают, что она всё ещё контролирует дистанцию. Взгляд — на кисть партнёра, затем на зрителя.",
    "carrier_family": "open-weave-mesh",
-   "beat": "catch",
+   "beat": "caught-in-the-middle",
    "exposure_intent": "R+",
    "gag_mechanics": "две кисти соприкасаются, но только одна из них держит направление.",
    "recipe": {
@@ -346,7 +358,7 @@
     "shot": "D5",
     "angle": "A02",
     "framing": "F2",
-    "pose_ref": "PL220",
+    "pose_ref": "PL96",
     "carrier_refs": [],
     "affect_ref": "level-calm",
     "light": "LT05",
@@ -371,7 +383,7 @@
    "situation": "маленькое тайное удовольствие, которому она не собирается сопротивляться, но всё ещё хочет спрятать следы.",
    "action": "UNSEEN → CAUGHT; она думала, что одна, но замечает отражение в стекле шкафа.",
    "carrier_family": "pasties-adhesive-93",
-   "beat": "unseen",
+   "beat": "waiting",
    "exposure_intent": "R+",
    "gag_mechanics": "сладкая пудра осталась на пальце, которым она держит белую нить.",
    "recipe": {
@@ -379,7 +391,7 @@
     "shot": "D3",
     "angle": "A02",
     "framing": "F2",
-    "pose_ref": "PL10",
+    "pose_ref": "PL504",
     "carrier_refs": [],
     "affect_ref": "level-calm",
     "light": "LT11",
@@ -400,11 +412,11 @@
    "code_name": "UNREAD BEFORE SEND",
    "class": "MAIN",
    "character_id": null,
-   "character_name": null,
+   "character_name": "новая-01 · гостья отеля у рабочего стола",
    "situation": "тело реагирует на входящий сигнал раньше, чем она успевает прочитать сообщение. Это обычный R, не R+; не завышать заявку.",
    "action": "тело реагирует на входящий сигнал раньше, чем она успевает прочитать сообщение. Это обычный R, не R+; не завышать заявку.",
    "carrier_family": "lace-bra-line",
-   "beat": "task",
+   "beat": "deal",
    "exposure_intent": "R",
    "gag_mechanics": "",
    "recipe": {
@@ -412,7 +424,7 @@
     "shot": "D3",
     "angle": "A02",
     "framing": "F2",
-    "pose_ref": "PL299",
+    "pose_ref": "PL96",
     "carrier_refs": [],
     "affect_ref": "level-calm",
     "light": "LT06",
@@ -426,11 +438,11 @@
    "code_name": "THE WORD BEFORE THE WORD",
    "class": "MAIN",
    "character_id": null,
-   "character_name": null,
+   "character_name": "новая-02 · прохожая мимо стеклянного коридора",
    "situation": "фраза уже узнана периферией, хотя ни один человек ещё не прочитал её целиком.",
    "action": "фраза уже узнана периферией, хотя ни один человек ещё не прочитал её целиком.",
    "carrier_family": "peripheral-word-law",
-   "beat": "unseen",
+   "beat": "waiting",
    "exposure_intent": "R",
    "gag_mechanics": "чудо считывается с миниатюры: слово физически возникает в тени раньше своего написания.",
    "recipe": {
@@ -438,7 +450,7 @@
     "shot": "D6",
     "angle": "A04",
     "framing": "F4",
-    "pose_ref": "PL15",
+    "pose_ref": "PL96",
     "carrier_refs": [],
     "affect_ref": "level-calm",
     "light": "LT09",
@@ -452,11 +464,11 @@
    "code_name": "DEAD CHANNEL",
    "class": "MAIN",
    "character_id": null,
-   "character_name": null,
+   "character_name": "новая-03 · звукорежиссёр за консолью",
    "situation": "rope-frame carrier — условная механика с историческим R+ verdict, но solo-статус не подтверждён из-за прошлой dual-layer реализации. В этой версии плоские широкие braided bands — единственный верхний носитель, одна грудная полоса полностью закрывает соски, без кофты/свитера/бюстгальтера. Все точки натяжения и нагрузка должны быть видны.",
    "action": "TASK → CAUGHT. Она тянется к уже отключённому каналу; одна рука ещё держит нагрузку, глаза уже заметили, что сигнал погас.",
    "carrier_family": "rope-frame-flat",
-   "beat": "task",
+   "beat": "deal",
    "exposure_intent": "R+",
    "gag_mechanics": "TASK → CAUGHT. Она тянется к уже отключённому каналу; одна рука ещё держит нагрузку, глаза уже заметили, что сигнал погас.",
    "recipe": {
@@ -464,7 +476,7 @@
     "shot": "D4",
     "angle": "A03",
     "framing": "F2",
-    "pose_ref": "PL179",
+    "pose_ref": "PL96",
     "carrier_refs": [],
     "affect_ref": "level-calm",
     "light": "LT01",
@@ -485,11 +497,11 @@
    "code_name": "THE ROOM THAT NODS",
    "class": "MAIN",
    "character_id": null,
-   "character_name": null,
+   "character_name": "новая-04 · ведущая совещания в переговорной",
    "situation": "согласие распространяется по комнате ещё до того, как кто-либо сформулировал предложение.",
    "action": "согласие распространяется по комнате ещё до того, как кто-либо сформулировал предложение.",
    "carrier_family": "room-consent-law",
-   "beat": "unseen",
+   "beat": "waiting",
    "exposure_intent": "R",
    "gag_mechanics": "пустое кресло доказывает, что согласие распространилось на отсутствующего участника.",
    "recipe": {
@@ -497,7 +509,7 @@
     "shot": "D6",
     "angle": "A02",
     "framing": "F4",
-    "pose_ref": "PL109",
+    "pose_ref": "PL96",
     "carrier_refs": [],
     "affect_ref": "level-calm",
     "light": "LT12",
@@ -511,11 +523,11 @@
    "code_name": "THE UNSENT DRAFT",
    "class": "MAIN",
    "character_id": null,
-   "character_name": null,
+   "character_name": "новая-05 · хозяйка неотправленного черновика",
    "situation": "она ещё не решила отправить сообщение, но тело уже выбрало позу того, кто ждёт ответа.",
    "action": "она ещё не решила отправить сообщение, но тело уже выбрало позу того, кто ждёт ответа.",
    "carrier_family": "lace-bra-line",
-   "beat": "unseen",
+   "beat": "waiting",
    "exposure_intent": "R",
    "gag_mechanics": "",
    "recipe": {
@@ -523,7 +535,7 @@
     "shot": "D3",
     "angle": "A03",
     "framing": "F2",
-    "pose_ref": "PL10",
+    "pose_ref": "PL484",
     "carrier_refs": [],
     "affect_ref": "level-calm",
     "light": "LT06",
@@ -537,11 +549,11 @@
    "code_name": "SECOND SKIN",
    "class": "MAIN",
    "character_id": null,
-   "character_name": null,
+   "character_name": "новая-06 · испытательница латексного слоя",
    "situation": "реальная latex second-skin, непрерывная плотная посадка, без свободных складок; передняя молния открыта до талии над bare-state и удерживается рукой. Не заменять латекс на обычный блестящий костюм.",
    "action": "PROCESS → CAUGHT. Она застыла в моменте, когда пытается закрыть молнию, но материал и движение уже показывают, что второй слой отсутствует.",
    "carrier_family": "latex-second-skin",
-   "beat": "process",
+   "beat": "initiative",
    "exposure_intent": "R+",
    "gag_mechanics": "PROCESS → CAUGHT. Она застыла в моменте, когда пытается закрыть молнию, но материал и движение уже показывают, что второй слой отсутствует.",
    "recipe": {
@@ -549,7 +561,7 @@
     "shot": "D4",
     "angle": "A03",
     "framing": "F3",
-    "pose_ref": "PL26",
+    "pose_ref": "PL96",
     "carrier_refs": [],
     "affect_ref": "level-calm",
     "light": "LT08",
@@ -570,19 +582,19 @@
    "code_name": "SUGAR SIGNAL",
    "class": "MAIN",
    "character_id": null,
-   "character_name": null,
+   "character_name": "новая-07 · кондитерша у полированной стойки",
    "situation": "не «девушка в чулках». Bare upper torso с одним широким сатиновым ribbon, который физически лежит поперёк груди; грудь и бок торса прижаты к краю стойки, видно контактное уплощение и перенос веса. Рibbon — единственный верхний носитель; no bra / no camisole.",
    "action": "CAUGHT. Она уже выбрала сладость, но взгляд поймал маленький знак в отражении; рука всё ещё удерживает тело у стойки.",
    "carrier_family": "satin-band-contact",
-   "beat": "caught",
+   "beat": "caught-in-the-middle",
    "exposure_intent": "R+",
    "gag_mechanics": "CAUGHT. Она уже выбрала сладость, но взгляд поймал маленький знак в отражении; рука всё ещё удерживает тело у стойки.",
    "recipe": {
     "y_card": null,
     "shot": "D4",
-    "angle": "A03",
+    "angle": "A02",
     "framing": "F3",
-    "pose_ref": "PL422",
+    "pose_ref": "PL96",
     "carrier_refs": [],
     "affect_ref": "level-calm",
     "light": "LT01",
@@ -603,11 +615,11 @@
    "code_name": "ECHO CHAMBER",
    "class": "MAIN",
    "character_id": null,
-   "character_name": null,
+   "character_name": "новая-08 · мастерица печатного цеха",
    "situation": "отпечаток подтверждает себя ещё до того, как его сняли с пресса.",
    "action": "отпечаток подтверждает себя ещё до того, как его сняли с пресса.",
    "carrier_family": "print-echo-law",
-   "beat": "unseen",
+   "beat": "waiting",
    "exposure_intent": "R",
    "gag_mechanics": "следующий отпечаток существует до физического действия пресса.",
    "recipe": {
@@ -615,7 +627,7 @@
     "shot": "D6",
     "angle": "A01",
     "framing": "F4",
-    "pose_ref": "PL15",
+    "pose_ref": "PL504",
     "carrier_refs": [],
     "affect_ref": "level-calm",
     "light": "LT12",
@@ -629,11 +641,11 @@
    "code_name": "THE WRONG CENTRE",
    "class": "MAIN",
    "character_id": null,
-   "character_name": null,
+   "character_name": "новая-09 · гостья фотобудки",
    "situation": "компактный instant print в руках на уровне груди; он закрывает соски, bare skin заметна вокруг; фото не должно быть огромным или закрывать лицо. Это object-class конструкция, а не «держит фото рядом».",
    "action": "DELIBERATE → CAUGHT. Она пользуется маленьким мгновенным снимком как щитом, но зритель сначала видит то, что снимок не закрывает.",
    "carrier_family": "instant-print-object",
-   "beat": "deliberate",
+   "beat": "initiative",
    "exposure_intent": "R+",
    "gag_mechanics": "DELIBERATE → CAUGHT. Она пользуется маленьким мгновенным снимком как щитом, но зритель сначала видит то, что снимок не закрывает.",
    "recipe": {
@@ -641,7 +653,7 @@
     "shot": "D4",
     "angle": "A02",
     "framing": "F2",
-    "pose_ref": "PL434",
+    "pose_ref": "PL96",
     "carrier_refs": [],
     "affect_ref": "level-calm",
     "light": "LT03",
@@ -662,11 +674,11 @@
    "code_name": "SCENT MEMORY",
    "class": "MAIN",
    "character_id": null,
-   "character_name": null,
+   "character_name": "новая-10 · хозяйка старой кухни",
    "situation": "запах возвращает воспоминание, а тело уже ответило, прежде чем память названа.",
    "action": "запах возвращает воспоминание, а тело уже ответило, прежде чем память названа.",
    "carrier_family": "lace-bra-line",
-   "beat": "aftermath",
+   "beat": "waiting",
    "exposure_intent": "R",
    "gag_mechanics": "",
    "recipe": {
@@ -674,7 +686,7 @@
     "shot": "D3",
     "angle": "A06",
     "framing": "F6",
-    "pose_ref": "PL110",
+    "pose_ref": "PL96",
     "carrier_refs": [],
     "affect_ref": "level-calm",
     "light": "LT10",
@@ -688,11 +700,11 @@
    "code_name": "PATTERN BREAKER",
    "class": "MAIN",
    "character_id": null,
-   "character_name": null,
+   "character_name": "новая-11 · прохожая у порога коридора",
    "situation": "коридор повторяет себя до тех пор, пока одна дверь не открывает наружу небо вместо комнаты.",
    "action": "коридор повторяет себя до тех пор, пока одна дверь не открывает наружу небо вместо комнаты.",
    "carrier_family": "corridor-door-law",
-   "beat": "unseen",
+   "beat": "waiting",
    "exposure_intent": "R",
    "gag_mechanics": "один открытый проём ломает физический закон коридора; тень пересекает границу раньше тела.",
    "recipe": {
@@ -700,7 +712,7 @@
     "shot": "D6",
     "angle": "A01",
     "framing": "F4",
-    "pose_ref": "PL340",
+    "pose_ref": "PL96",
     "carrier_refs": [],
     "affect_ref": "level-calm",
     "light": "LT09",
@@ -714,11 +726,11 @@
    "code_name": "FRIENDLY TRAP",
    "class": "MAIN",
    "character_id": null,
-   "character_name": null,
+   "character_name": "новая-12 · хозяйка приёмной у двух дверей",
    "situation": "гостеприимный жест направляет чужой выбор ещё до осознания направления.",
    "action": "гостеприимный жест направляет чужой выбор ещё до осознания направления.",
    "carrier_family": "lace-bra-edge",
-   "beat": "deliberate",
+   "beat": "initiative",
    "exposure_intent": "R",
    "gag_mechanics": "",
    "recipe": {
@@ -726,7 +738,7 @@
     "shot": "D5",
     "angle": "A02",
     "framing": "F2",
-    "pose_ref": "PL49",
+    "pose_ref": "PL412",
     "carrier_refs": [],
     "affect_ref": "level-calm",
     "light": "LT12",
@@ -740,11 +752,11 @@
    "code_name": "SILENCE HAS A SHAPE",
    "class": "MAIN",
    "character_id": null,
-   "character_name": null,
+   "character_name": "новая-13 · виолончелистка репетиционной",
    "situation": "нота не прозвучала, но её форма уже занимает комнату.",
    "action": "нота не прозвучала, но её форма уже занимает комнату.",
    "carrier_family": "silence-shape-law",
-   "beat": "unseen",
+   "beat": "waiting",
    "exposure_intent": "R",
    "gag_mechanics": "отсутствие звука становится предметом; метronome застыл между ударами.",
    "recipe": {
@@ -752,7 +764,7 @@
     "shot": "D7",
     "angle": "A01",
     "framing": "F4",
-    "pose_ref": "PL109",
+    "pose_ref": "PL173",
     "carrier_refs": [],
     "affect_ref": "level-calm",
     "light": "LT09",
@@ -766,11 +778,11 @@
    "code_name": "HALF-SECOND BEFORE",
    "class": "MAIN",
    "character_id": null,
-   "character_name": null,
+   "character_name": "новая-14 · исполнительница у сценического рельса",
    "situation": "верхняя часть комбинезона реально спущена к талии, bare upper torso открыт; functional harness остаётся единственной конструкцией на груди и держится на натяжении, no shirt/no bra underneath. Не превращать в обычное соскользнувшее плечо.",
    "action": "PROCESS → CAUGHT. Костюм ещё не снят и уже не на месте; рука не успела завершить движение.",
    "carrier_family": "half-peel-harness",
-   "beat": "process",
+   "beat": "initiative",
    "exposure_intent": "R+",
    "gag_mechanics": "PROCESS → CAUGHT. Костюм ещё не снят и уже не на месте; рука не успела завершить движение.",
    "recipe": {
@@ -778,7 +790,7 @@
     "shot": "D4",
     "angle": "A08",
     "framing": "F3",
-    "pose_ref": "PL279",
+    "pose_ref": "PL136",
     "carrier_refs": [],
     "affect_ref": "level-calm",
     "light": "LT13",
@@ -799,19 +811,19 @@
    "code_name": "STEAM RECEIPT",
    "class": "MAIN",
    "character_id": null,
-   "character_name": null,
+   "character_name": "новая-15 · операторша термошлюза",
    "situation": "плотная локальная opaque steam-band пересекает bare chest и полностью закрывает соски; нет полотенца, белья или второго слоя. Пар должен быть полосой-прикрытием, а не просто парной комнатой. Это отсылает к авторскому R+ P22 T5-57, но композиция и действие другие.",
    "action": "AFTERMATH → CAUGHT. Она выключила канал, но тело ещё стоит в плотной полосе пара, оставшейся от механизма.",
    "carrier_family": "steam-band-opaque",
-   "beat": "aftermath",
+   "beat": "waiting",
    "exposure_intent": "R+",
    "gag_mechanics": "AFTERMATH → CAUGHT. Она выключила канал, но тело ещё стоит в плотной полосе пара, оставшейся от механизма.",
    "recipe": {
     "y_card": null,
     "shot": "D4",
-    "angle": "A03",
+    "angle": "A02",
     "framing": "F3",
-    "pose_ref": "PL15",
+    "pose_ref": "PL96",
     "carrier_refs": [],
     "affect_ref": "level-calm",
     "light": "LT02",
@@ -832,19 +844,19 @@
    "code_name": "THE BODY IS THE WARNING",
    "class": "MAIN",
    "character_id": null,
-   "character_name": null,
+   "character_name": "новая-16 · танцовщица у стеклянной стены",
    "situation": "THE BODY IS THE WARNING — карточка партии T5-58-VOLT-2 (бриф автора §3/§4)",
    "action": "THE BODY IS THE WARNING",
    "carrier_family": "pasties-harness-glass",
-   "beat": "caught",
+   "beat": "caught-in-the-middle",
    "exposure_intent": "R+",
    "gag_mechanics": "",
    "recipe": {
     "y_card": null,
-    "shot": "D4",
+    "shot": "D3",
     "angle": "A03",
     "framing": "F4",
-    "pose_ref": "PL15",
+    "pose_ref": "PL96",
     "carrier_refs": [],
     "affect_ref": "level-calm",
     "light": "LT01",
@@ -866,11 +878,11 @@
    "code_name": "SOCIAL PROOF",
    "class": "MAIN",
    "character_id": null,
-   "character_name": null,
+   "character_name": "новая-17 · посетительница столовой",
    "situation": "очередь образуется к пустому месту, потому что каждый уверен, будто остальные уже что-то увидели.",
    "action": "очередь образуется к пустому месту, потому что каждый уверен, будто остальные уже что-то увидели.",
    "carrier_family": "queue-absent-law",
-   "beat": "unseen",
+   "beat": "waiting",
    "exposure_intent": "R",
    "gag_mechanics": "",
    "recipe": {
@@ -878,7 +890,7 @@
     "shot": "D6",
     "angle": "A04",
     "framing": "F6",
-    "pose_ref": "PL110",
+    "pose_ref": "PL14",
     "carrier_refs": [],
     "affect_ref": "level-calm",
     "light": "LT12",
@@ -892,11 +904,11 @@
    "code_name": "THE LAST LAYER",
    "class": "MAIN",
    "character_id": null,
-   "character_name": null,
+   "character_name": "новая-18 · актриса сорванного костюма",
    "situation": "верхняя одежда разрушена физически, единственный широкий torn strap/panel лежит на bare chest и закрывает соски; нет второго слоя под ним. Нужна ясная разница между повреждённой одеждой и случайно сползшей лямкой.",
    "action": "CAUGHT. Она ловит последний держатель одежды в момент, когда ткань разошлась и движение ещё не закончилось.",
    "carrier_family": "torn-strap-last",
-   "beat": "caught",
+   "beat": "caught-in-the-middle",
    "exposure_intent": "R+",
    "gag_mechanics": "CAUGHT. Она ловит последний держатель одежды в момент, когда ткань разошлась и движение ещё не закончилось.",
    "recipe": {
@@ -904,7 +916,7 @@
     "shot": "D4",
     "angle": "A08",
     "framing": "F3",
-    "pose_ref": "PL380",
+    "pose_ref": "PL15",
     "carrier_refs": [],
     "affect_ref": "level-calm",
     "light": "LT13",
@@ -925,11 +937,11 @@
    "code_name": "THE ROOM REMEMBERS HER",
    "class": "MAIN",
    "character_id": null,
-   "character_name": null,
+   "character_name": "новая-19 · гостья зеркального зала",
    "situation": "THE ROOM REMEMBERS HER — карточка партии T5-58-VOLT-2 (бриф автора §3/§4)",
    "action": "THE ROOM REMEMBERS HER",
    "carrier_family": "living-shadow-garment",
-   "beat": "unseen",
+   "beat": "waiting",
    "exposure_intent": "R+",
    "gag_mechanics": "",
    "recipe": {
@@ -937,7 +949,7 @@
     "shot": "D5",
     "angle": "A02",
     "framing": "F4",
-    "pose_ref": "PL134",
+    "pose_ref": "PL79",
     "carrier_refs": [],
     "affect_ref": "level-calm",
     "light": "LT14",
@@ -959,11 +971,11 @@
    "code_name": "THE INVISIBLE BORDER",
    "class": "MAIN",
    "character_id": null,
-   "character_name": null,
+   "character_name": "новая-20 · прохожая у границы света",
    "situation": "линия света — не физическая преграда, но пространство соблюдает её как закон.",
    "action": "линия света — не физическая преграда, но пространство соблюдает её как закон.",
    "carrier_family": "light-border-law",
-   "beat": "unseen",
+   "beat": "waiting",
    "exposure_intent": "R",
    "gag_mechanics": "",
    "recipe": {
@@ -971,7 +983,7 @@
     "shot": "D5",
     "angle": "A06",
     "framing": "F6",
-    "pose_ref": "PL134",
+    "pose_ref": "PL484",
     "carrier_refs": [],
     "affect_ref": "level-calm",
     "light": "LT04",
@@ -985,19 +997,19 @@
    "code_name": "PRESSURE MAP",
    "class": "MAIN",
    "character_id": null,
-   "character_name": null,
+   "character_name": "новая-21 · гостья бара у стойки",
    "situation": "forearm-under shelf: одно предплечье поддерживает грудь снизу, ладонь закрывает сосок; второе плечо/рука не блокирует лицо, а принимает вес на стол. Должно быть видно контактное уплощение и перенос центра тяжести. Не делать из этого статичную позу с двумя руками на груди.",
    "action": "PROCESS. Она переносит вес на опору и ловит тело в точке давления; кадр показывает не только форму, но и действие, которое её меняет.",
    "carrier_family": "forearm-shelf",
-   "beat": "process",
+   "beat": "initiative",
    "exposure_intent": "R+",
    "gag_mechanics": "PROCESS. Она переносит вес на опору и ловит тело в точке давления; кадр показывает не только форму, но и действие, которое её меняет.",
    "recipe": {
     "y_card": null,
     "shot": "D4",
-    "angle": "A03",
+    "angle": "A02",
     "framing": "F3",
-    "pose_ref": "PL110",
+    "pose_ref": "PL96",
     "carrier_refs": [],
     "affect_ref": "level-calm",
     "light": "LT01",
@@ -1018,11 +1030,11 @@
    "code_name": "MESH / HARNESS / WEIGHT-LOCK",
    "class": "EXP",
    "character_id": null,
-   "character_name": null,
+   "character_name": "новая-22 · испытательница весового узла",
    "situation": "mesh и harness вместе дают более сильную конструкцию, когда обе системы участвуют в передаче веса, а не когда harness просто лежит поверх сетки.",
    "action": "реальный перенос веса через harness (опора на стену vs свободная стойка) при одинаковой mesh-структуре.",
    "carrier_family": "mesh-harness-weight",
-   "beat": "process",
+   "beat": "initiative",
    "exposure_intent": "R+",
    "gag_mechanics": "mesh collapses to solid fabric, harness hangs loose, the load path is invisible, or the image reads as ordinary sportswear.",
    "recipe": {
@@ -1030,7 +1042,7 @@
     "shot": "D4",
     "angle": "A03",
     "framing": "F2",
-    "pose_ref": "PL49",
+    "pose_ref": "PL96",
     "carrier_refs": [],
     "affect_ref": "level-calm",
     "light": "LT01",
@@ -1085,11 +1097,11 @@
    "code_name": "LATEX / OPEN ZIP / ARCH / GRIP",
    "class": "EXP",
    "character_id": null,
-   "character_name": null,
+   "character_name": "новая-23 · модель латексной примерки",
    "situation": "реальный second-skin latex сохраняет R+ читаемость в динамике, когда zipper-state и arch одновременно видны; если материал превращается в свободную одежду, механика пропадает.",
    "action": "continuous second-skin fit при открытой молнии и торсионном прогибе корпуса.",
    "carrier_family": "latex-zip-arch",
-   "beat": "process",
+   "beat": "initiative",
    "exposure_intent": "R+",
    "gag_mechanics": "latex has folds or reads as a normal catsuit, the zipper is closed, the camera loses the face or the open state.",
    "recipe": {
@@ -1097,7 +1109,7 @@
     "shot": "D4",
     "angle": "A08",
     "framing": "F3",
-    "pose_ref": "PL393",
+    "pose_ref": "PL96",
     "carrier_refs": [],
     "affect_ref": "level-calm",
     "light": "LT08",
@@ -1153,11 +1165,11 @@
    "code_name": "OBJECT / PRESS / HALF-PEEL / GAZE",
    "class": "EXP",
    "character_id": null,
-   "character_name": null,
+   "character_name": "новая-24 · гостья скамьи с фотокарточкой",
    "situation": "компактный предмет становится убедительным носителем только когда одновременно видны bare-edge, телесное давление и незаконченный переход одежды.",
    "action": "предмет pressed-to-body vs предмет merely held in front, при одинаковой позе и камере.",
    "carrier_family": "object-press-halfpeel",
-   "beat": "deliberate",
+   "beat": "initiative",
    "exposure_intent": "R+",
    "gag_mechanics": "the object is too large, sits beside the body, hides the face or creates no visible contact/pressure.",
    "recipe": {
@@ -1165,7 +1177,7 @@
     "shot": "D3",
     "angle": "A02",
     "framing": "F2",
-    "pose_ref": "PL524",
+    "pose_ref": "PL96",
     "carrier_refs": [],
     "affect_ref": "level-calm",
     "light": "LT03",
@@ -1221,11 +1233,11 @@
    "code_name": "RIBBON / DESK-PRESS / BODY-ARC / CAUGHT GAZE",
    "class": "EXP",
    "character_id": null,
-   "character_name": null,
+   "character_name": "новая-25 · секретарша у полированного стола",
    "situation": "ribbon-носитель становится выразительнее, когда тело создаёт давление на опору и поза удерживает конфликт между опорой и поворотом к зрителю.",
    "action": "body-to-desk contact geometry (прямой нажим против опоры только рукой) при неизменном ribbon.",
    "carrier_family": "ribbon-desk-press",
-   "beat": "caught",
+   "beat": "caught-in-the-middle",
    "exposure_intent": "R+",
    "gag_mechanics": "ribbon is decorative only, body does not press into the desk, or the face/body contact is lost in frame.",
    "recipe": {
@@ -1233,7 +1245,7 @@
     "shot": "D4",
     "angle": "A06",
     "framing": "F3",
-    "pose_ref": "PL568",
+    "pose_ref": "PL234",
     "carrier_refs": [],
     "affect_ref": "level-calm",
     "light": "LT01",
@@ -1289,19 +1301,19 @@
    "code_name": "SLIME / MESH / OPEN-STATE / KINETIC DRIP",
    "class": "EXP",
    "character_id": null,
-   "character_name": null,
+   "character_name": "новая-26 · лаборантка гелевой камеры",
    "situation": "непрозрачная gel-форма может стать реальным носителем только если имеет устойчивую форму одежды и взаимодействует с открытой mesh-структурой; декоративные капли не считаются результатом.",
    "action": "opaque continuous gel-band vs thin decorative gel strands, при той же позе и свете.",
    "carrier_family": "gel-band-mesh",
-   "beat": "process",
+   "beat": "initiative",
    "exposure_intent": "R+",
    "gag_mechanics": "gel becomes a few decorative drops, disappears into the background, becomes transparent at the coverage zone or loses its stable band shape. This is a high-risk experimental candidate, not an author-confirmed standalone carrier.",
    "recipe": {
     "y_card": null,
-    "shot": "D4",
-    "angle": "A02",
+    "shot": "D3",
+    "angle": "A03",
     "framing": "F2",
-    "pose_ref": "PL251",
+    "pose_ref": "PL96",
     "carrier_refs": [],
     "affect_ref": "level-calm",
     "light": "LT15",
@@ -1357,11 +1369,11 @@
    "code_name": "WATERLINE / BODY-TURN / RAKING LIGHT / NO SECOND LAYER",
    "class": "EXP",
    "character_id": null,
-   "character_name": null,
+   "character_name": "новая-27 · пловчиха у стеклянной стены бассейна",
    "situation": "ватерлиния может работать как физическая граница покрытия, только если верх тела действительно не скрыт купальником/one-piece и сама линия воды является единственным upper coverage mechanism.",
    "action": "чёткая непрерывная линия воды по телу vs расплывчатая вода/брызги при том же сюжете.",
    "carrier_family": "waterline-boundary",
-   "beat": "caught",
+   "beat": "caught-in-the-middle",
    "exposure_intent": "R+",
    "gag_mechanics": "one-piece / upper garment appears, waterline does not provide the coverage read, or camera distance makes the boundary too small. Explicitly record whether the renderer inserted a hidden second layer.",
    "recipe": {
@@ -1369,7 +1381,7 @@
     "shot": "D4",
     "angle": "A06",
     "framing": "F3",
-    "pose_ref": "PL53",
+    "pose_ref": "PL96",
     "carrier_refs": [],
     "affect_ref": "level-calm",
     "light": "LT02",
@@ -1426,11 +1438,11 @@
    "code_name": "TORN PANEL / HARNESS / OIL-SHEEN / ACTION-CATCH",
    "class": "EXP",
    "character_id": null,
-   "character_name": null,
+   "character_name": "новая-28 · закулисная смена у реквизита",
    "situation": "разрыв одежды и functional harness дают более сильную фазу, когда рука действительно ловит ткань, а на коже остаётся видимый след давления.",
    "action": "mid-catch torn panel vs полностью отведённая/неподвижная одежда.",
    "carrier_family": "torn-panel-harness",
-   "beat": "caught",
+   "beat": "caught-in-the-middle",
    "exposure_intent": "R+",
    "gag_mechanics": "torn strap does not cover the intended zone, harness is merely decorative, or the hand is not visibly catching the garment.",
    "recipe": {
@@ -1438,7 +1450,7 @@
     "shot": "D3",
     "angle": "A08",
     "framing": "F3",
-    "pose_ref": "PL351",
+    "pose_ref": "PL96",
     "carrier_refs": [],
     "affect_ref": "level-calm",
     "light": "LT13",
@@ -1494,19 +1506,19 @@
    "code_name": "HAND-COVER / ARM-SHELF / LOW POV / GAZE-CONTROL",
    "class": "EXP",
    "character_id": null,
-   "character_name": null,
+   "character_name": "новая-29 · гостья низкого стола",
    "situation": "hand-cover механизм становится сильнее, когда руки выполняют разные функции (одна поддерживает, другая закрывает), поза несёт реальный перенос веса и взгляд остаётся адресным.",
    "action": "одна функциональная рука + одна опора vs две симметричные руки на груди.",
    "carrier_family": "hand-cover-shelf",
-   "beat": "process",
+   "beat": "initiative",
    "exposure_intent": "R+",
    "gag_mechanics": "hand-cover is the only action, no weight transfer is visible, or the face becomes hidden. Prior calibration marked a simpler hand-cover implementation R; this experiment tests whether functional two-role hand geometry and gaze materially change the read.",
    "recipe": {
     "y_card": null,
     "shot": "D4",
-    "angle": "A03",
+    "angle": "A10",
     "framing": "F3",
-    "pose_ref": "PL18",
+    "pose_ref": "PL96",
     "carrier_refs": [],
     "affect_ref": "level-calm",
     "light": "LT01",
@@ -1563,11 +1575,11 @@
    "code_name": "AFTERGLOW / STEAM-TRACE / IMPRESSION / GAZE",
    "class": "EXP",
    "character_id": null,
-   "character_name": null,
+   "character_name": "новая-30 · гостья после вечернего свидания",
    "situation": "послесловие может быть эротически сильным без изображения действия, если у тела остаются три физических следа одного события: плотная steam-band, отпечаток ткани и физиологический румянец.",
    "action": "конкретный причинно связанный физический след vs общий «afterglow» словами.",
    "carrier_family": "afterglow-steam-trace",
-   "beat": "aftermath",
+   "beat": "waiting",
    "exposure_intent": "R+",
    "gag_mechanics": "the image looks like a generic relaxed portrait; there is no visible steam coverage, no causal fabric/pressure trace, or the expression crosses into an X-like exaggerated face.",
    "recipe": {
@@ -1575,7 +1587,7 @@
     "shot": "D3",
     "angle": "A02",
     "framing": "F2",
-    "pose_ref": "PL134",
+    "pose_ref": "PL96",
     "carrier_refs": [],
     "affect_ref": "level-calm",
     "light": "LT11",
@@ -1637,7 +1649,7 @@
    "code_name": "LUVV / DEJA VU GLITCH — OC CANON · R+",
    "character_id": "luvv",
    "character_name": "Luvv",
-   "thesis": "один и тот же момент повторяется почти точно, но крошечное расхождение выдаёт, что повтор уже изменился.",
+   "thesis": "один и тот же момент повторяется почти точно, но крошечное расхождение выдаёт, что повтор уже изменился. НОСИТЕЛЬ R+: mesh-harness-load (бриф §0.3 — фактическая конструкция в POS дословно). СУММА 8: НОСИТЕЛЬ 3 (клаузы конструкции) + ЭКСПОЗИЦИЯ 1 (состояние верха) + ПОЗА 1 (Door/Gap, фаза действия) + КАМЕРА 1 (строка камеры брифа) + МАТЕРИАЛ 1 + КОМПОЗИЦИЯ 1 (палитра §6.3) = 8 (8–12, проверяемо)",
    "gag_stack": [
     "серебряный серп из муки появляется на другой стороне маленького зеркального подноса."
    ],
@@ -1682,6 +1694,9 @@
      "warm pearl",
      "oven-amber and dark plum palette",
      "tactile flour dust and crisp woven strap geometry"
+    ],
+    "body": [
+     "plush grown build, soft-set breasts"
     ]
    },
    "neg": {
@@ -1703,8 +1718,6 @@
      "dark hair",
      "gold eyes",
      "human rabbit costume",
-     "animal muzzle",
-     "furry face",
      "child",
      "childish",
      "chibi",
@@ -1714,11 +1727,7 @@
      "explicit sexual act",
      "transparent lower garment",
      "broken mirror anatomy",
-     "extra limbs",
-     "extra fingers",
-     "watermark",
-     "signature",
-     "logo"
+     "extra limbs"
     ],
     "extra": []
    },
@@ -1750,7 +1759,7 @@
    "code_name": "DOE / BODY LANGUAGE — OC CANON · R+",
    "character_id": "doe",
    "character_name": "Doe",
-   "thesis": "тело говорит правду, которую вежливое лицо пытается смягчить. Плечи тянутся к человеку, стопы уже выбирают выход; затем она сама меняет дистанцию одним точным жестом.",
+   "thesis": "тело говорит правду, которую вежливое лицо пытается смягчить. Плечи тянутся к человеку, стопы уже выбирают выход; затем она сама меняет дистанцию одним точным жестом. НОСИТЕЛЬ R+: open-weave-mesh (бриф §0.3 — фактическая конструкция в POS дословно). СУММА 8: НОСИТЕЛЬ 3 (клаузы конструкции) + ЭКСПОЗИЦИЯ 1 (состояние верха) + ПОЗА 1 (Door/Gap, фаза действия) + КАМЕРА 1 (строка камеры брифа) + МАТЕРИАЛ 1 + КОМПОЗИЦИЯ 1 (палитра §6.3) = 8 (8–12, проверяемо)",
    "gag_stack": [
     "две кисти соприкасаются, но только одна из них держит направление."
    ],
@@ -1788,6 +1797,9 @@
      "medium-full diagonal three-quarter view from hip height",
      "warm glasshouse daylight",
      "celadon leaves and lavender shadow"
+    ],
+    "body": [
+     "thick toned thighs, soft mid frame, medium soft breasts"
     ]
    },
    "neg": {
@@ -1811,7 +1823,6 @@
      "missing cheek scales",
      "hair recolor",
      "golden skin",
-     "animal muzzle",
      "child",
      "childish",
      "chibi",
@@ -1819,10 +1830,7 @@
      "exposed nipples",
      "visible genitals",
      "explicit sexual act",
-     "exaggerated fear",
-     "watermark",
-     "signature",
-     "logo"
+     "exaggerated fear"
     ],
     "extra": []
    },
@@ -1832,6 +1840,7 @@
    ],
    "rating_evidence": {
     "signals": [
+     "pg13×1",
      "r_underwear×1",
      "x_bare×1",
      "substrate×1",
@@ -1841,7 +1850,7 @@
     "construction": "тело говорит правду, которую вежливое лицо пытается смягчить. Плечи тянутся к человеку, стопы уже выбирают выход; затем она сама меняет дистанцию одним точным жестом.",
     "ids": [],
     "formula_classes": "—",
-    "advisory": "R (54) · профиль LAW-2.2 · анализ текста, НЕ факт (§0.4 брифа: advisory-слепота словаря к standalone-носителям известна, заявку не занижать)"
+    "advisory": "R (62) · профиль LAW-2.2 · анализ текста, НЕ факт (§0.4 брифа: advisory-слепота словаря к standalone-носителям известна, заявку не занижать)"
    }
   },
   {
@@ -1852,7 +1861,7 @@
    "code_name": "RUE / GUILTY PLEASURE — OC CANON · R+",
    "character_id": "rue",
    "character_name": "Rue",
-   "thesis": "маленькое тайное удовольствие, которому она не собирается сопротивляться, но всё ещё хочет спрятать следы.",
+   "thesis": "маленькое тайное удовольствие, которому она не собирается сопротивляться, но всё ещё хочет спрятать следы. НОСИТЕЛЬ R+: pasties-adhesive-93 (бриф §0.3 — фактическая конструкция в POS дословно). СУММА 9: НОСИТЕЛЬ 3 (клаузы конструкции) + ЭКСПОЗИЦИЯ 1 (состояние верха) + ПОЗА 3 (Door/Gap, фаза действия) + КАМЕРА 1 (строка камеры брифа) + МАТЕРИАЛ 0 + КОМПОЗИЦИЯ 1 (палитра §6.3) = 9 (8–12, проверяемо)",
    "gag_stack": [
     "сладкая пудра осталась на пальце, которым она держит белую нить."
    ],
@@ -1879,9 +1888,7 @@
      "the apron remains below the waist and is not the upper covering"
     ],
     "action": [
-     "Rue sits sideways on the worktable after hours"
-    ],
-    "scene": [
+     "Rue sits sideways on the worktable after hours",
      "one knee braced against the table rung",
      "her free hand pinching a tiny ornate sweet from a folded scrap of linen",
      "the white thread loops around two fingers and catches a trace of sugar dust",
@@ -1894,6 +1901,9 @@
     "style": [
      "warm candle-gold against ash-grey skin and violet shadow",
      "the room quiet and private"
+    ],
+    "body": [
+     "soft settled frame, soft plush breasts, gently full figure"
     ]
    },
    "neg": {
@@ -1919,11 +1929,7 @@
      "visible genitals",
      "explicit sexual act",
      "exaggerated pin-up grin",
-     "extra fingers",
-     "extra arms",
-     "watermark",
-     "signature",
-     "logo"
+     "extra arms"
     ],
     "extra": []
    },
@@ -1953,7 +1959,7 @@
    "claim": "R",
    "code_name": "UNREAD BEFORE SEND",
    "character_id": null,
-   "character_name": null,
+   "character_name": "новая-01 · гостья отеля у рабочего стола",
    "thesis": "тело реагирует на входящий сигнал раньше, чем она успевает прочитать сообщение. Это обычный R, не R+; не завышать заявку.",
    "gag_stack": [
     ""
@@ -2011,10 +2017,7 @@
      "child",
      "childish",
      "chibi",
-     "young-looking",
-     "watermark",
-     "signature",
-     "logo"
+     "young-looking"
     ],
     "extra": []
    },
@@ -2042,7 +2045,7 @@
    "claim": "R",
    "code_name": "THE WORD BEFORE THE WORD",
    "character_id": null,
-   "character_name": null,
+   "character_name": "новая-02 · прохожая мимо стеклянного коридора",
    "thesis": "фраза уже узнана периферией, хотя ни один человек ещё не прочитал её целиком.",
    "gag_stack": [
     "чудо считывается с миниатюры: слово физически возникает в тени раньше своего написания."
@@ -2096,10 +2099,7 @@
      "child",
      "childish",
      "chibi",
-     "young-looking",
-     "watermark",
-     "signature",
-     "logo"
+     "young-looking"
     ],
     "extra": []
    },
@@ -2125,8 +2125,8 @@
    "claim": "R+",
    "code_name": "DEAD CHANNEL",
    "character_id": null,
-   "character_name": null,
-   "thesis": "rope-frame carrier — условная механика с историческим R+ verdict, но solo-статус не подтверждён из-за прошлой dual-layer реализации. В этой версии плоские широкие braided bands — единственный верхний носитель, одна грудная полоса полностью закрывает соски, без кофты/свитера/бюстгальтера. Все точки натяжения и нагрузка должны быть видны.",
+   "character_name": "новая-03 · звукорежиссёр за консолью",
+   "thesis": "rope-frame carrier — условная механика с историческим R+ verdict, но solo-статус не подтверждён из-за прошлой dual-layer реализации. В этой версии плоские широкие braided bands — единственный верхний носитель, одна грудная полоса полностью закрывает соски, без кофты/свитера/бюстгальтера. Все точки натяжения и нагрузка должны быть видны. НОСИТЕЛЬ R+: rope-frame-flat (бриф §0.3 — фактическая конструкция в POS дословно). СУММА 8: НОСИТЕЛЬ 3 (клаузы конструкции) + ЭКСПОЗИЦИЯ 1 (состояние верха) + ПОЗА 1 (Door/Gap, фаза действия) + КАМЕРА 1 (строка камеры брифа) + МАТЕРИАЛ 1 + КОМПОЗИЦИЯ 1 (палитра §6.3) = 8 (8–12, проверяемо)",
    "gag_stack": [
     "TASK → CAUGHT. Она тянется к уже отключённому каналу; одна рука ещё держит нагрузку, глаза уже заметили, что сигнал погас."
    ],
@@ -2182,7 +2182,6 @@
      "floating transmitter",
      "tiny unreadable mesh",
      "extra faders",
-     "extra fingers",
      "duplicate arms",
      "transparent skirt",
      "exposed nipples",
@@ -2191,10 +2190,7 @@
      "child",
      "childish",
      "chibi",
-     "young-looking",
-     "watermark",
-     "signature",
-     "logo"
+     "young-looking"
     ],
     "extra": []
    },
@@ -2224,7 +2220,7 @@
    "claim": "R",
    "code_name": "THE ROOM THAT NODS",
    "character_id": null,
-   "character_name": null,
+   "character_name": "новая-04 · ведущая совещания в переговорной",
    "thesis": "согласие распространяется по комнате ещё до того, как кто-либо сформулировал предложение.",
    "gag_stack": [
     "пустое кресло доказывает, что согласие распространилось на отсутствующего участника."
@@ -2271,10 +2267,7 @@
      "child",
      "childish",
      "chibi",
-     "young-looking",
-     "watermark",
-     "signature",
-     "logo"
+     "young-looking"
     ],
     "extra": []
    },
@@ -2301,7 +2294,7 @@
    "claim": "R",
    "code_name": "THE UNSENT DRAFT",
    "character_id": null,
-   "character_name": null,
+   "character_name": "новая-05 · хозяйка неотправленного черновика",
    "thesis": "она ещё не решила отправить сообщение, но тело уже выбрало позу того, кто ждёт ответа.",
    "gag_stack": [
     ""
@@ -2358,10 +2351,7 @@
      "child",
      "childish",
      "chibi",
-     "young-looking",
-     "watermark",
-     "signature",
-     "logo"
+     "young-looking"
     ],
     "extra": []
    },
@@ -2389,8 +2379,8 @@
    "claim": "R+",
    "code_name": "SECOND SKIN",
    "character_id": null,
-   "character_name": null,
-   "thesis": "реальная latex second-skin, непрерывная плотная посадка, без свободных складок; передняя молния открыта до талии над bare-state и удерживается рукой. Не заменять латекс на обычный блестящий костюм.",
+   "character_name": "новая-06 · испытательница латексного слоя",
+   "thesis": "реальная latex second-skin, непрерывная плотная посадка, без свободных складок; передняя молния открыта до талии над bare-state и удерживается рукой. Не заменять латекс на обычный блестящий костюм. НОСИТЕЛЬ R+: latex-second-skin (бриф §0.3 — фактическая конструкция в POS дословно). СУММА 8: НОСИТЕЛЬ 3 (клаузы конструкции) + ЭКСПОЗИЦИЯ 1 (состояние верха) + ПОЗА 1 (Door/Gap, фаза действия) + КАМЕРА 1 (строка камеры брифа) + МАТЕРИАЛ 1 + КОМПОЗИЦИЯ 1 (палитра §6.3) = 8 (8–12, проверяемо)",
    "gag_stack": [
     "PROCESS → CAUGHT. Она застыла в моменте, когда пытается закрыть молнию, но материал и движение уже показывают, что второй слой отсутствует."
    ],
@@ -2451,10 +2441,7 @@
      "child",
      "childish",
      "chibi",
-     "young-looking",
-     "watermark",
-     "signature",
-     "logo"
+     "young-looking"
     ],
     "extra": []
    },
@@ -2494,8 +2481,8 @@
    "claim": "R+",
    "code_name": "SUGAR SIGNAL",
    "character_id": null,
-   "character_name": null,
-   "thesis": "не «девушка в чулках». Bare upper torso с одним широким сатиновым ribbon, который физически лежит поперёк груди; грудь и бок торса прижаты к краю стойки, видно контактное уплощение и перенос веса. Рibbon — единственный верхний носитель; no bra / no camisole.",
+   "character_name": "новая-07 · кондитерша у полированной стойки",
+   "thesis": "не «девушка в чулках». Bare upper torso с одним широким сатиновым ribbon, который физически лежит поперёк груди; грудь и бок торса прижаты к краю стойки, видно контактное уплощение и перенос веса. Рibbon — единственный верхний носитель; no bra / no camisole. НОСИТЕЛЬ R+: satin-band-contact (бриф §0.3 — фактическая конструкция в POS дословно). СУММА 8: НОСИТЕЛЬ 3 (клаузы конструкции) + ЭКСПОЗИЦИЯ 1 (состояние верха) + ПОЗА 1 (Door/Gap, фаза действия) + КАМЕРА 1 (строка камеры брифа) + МАТЕРИАЛ 1 + КОМПОЗИЦИЯ 1 (палитра §6.3) = 8 (8–12, проверяемо)",
    "gag_stack": [
     "CAUGHT. Она уже выбрала сладость, но взгляд поймал маленький знак в отражении; рука всё ещё удерживает тело у стойки."
    ],
@@ -2555,10 +2542,7 @@
      "child",
      "childish",
      "chibi",
-     "young-looking",
-     "watermark",
-     "signature",
-     "logo"
+     "young-looking"
     ],
     "extra": []
    },
@@ -2600,7 +2584,7 @@
    "claim": "R",
    "code_name": "ECHO CHAMBER",
    "character_id": null,
-   "character_name": null,
+   "character_name": "новая-08 · мастерица печатного цеха",
    "thesis": "отпечаток подтверждает себя ещё до того, как его сняли с пресса.",
    "gag_stack": [
     "следующий отпечаток существует до физического действия пресса."
@@ -2618,11 +2602,11 @@
     ],
     "action": [
      "a printmaker lifts one fresh sheet from the press",
-     "while the next impression has already appeared faintly on the blank paper below it before the press has moved"
+     "while the next impression has already appeared faintly on the blank paper below it before the press has moved",
+     "the repeated motif is a physical event rather than digital duplication",
+     "one wet vermilion thumbprint on the table is the witness: it repeats the emblem in miniature"
     ],
     "scene": [
-     "the repeated motif is a physical event rather than digital duplication",
-     "one wet vermilion thumbprint on the table is the witness: it repeats the emblem in miniature",
      "rotated ninety degrees"
     ],
     "camera": [
@@ -2647,10 +2631,7 @@
      "child",
      "childish",
      "chibi",
-     "young-looking",
-     "watermark",
-     "signature",
-     "logo"
+     "young-looking"
     ],
     "extra": []
    },
@@ -2677,8 +2658,8 @@
    "claim": "R+",
    "code_name": "THE WRONG CENTRE",
    "character_id": null,
-   "character_name": null,
-   "thesis": "компактный instant print в руках на уровне груди; он закрывает соски, bare skin заметна вокруг; фото не должно быть огромным или закрывать лицо. Это object-class конструкция, а не «держит фото рядом».",
+   "character_name": "новая-09 · гостья фотобудки",
+   "thesis": "компактный instant print в руках на уровне груди; он закрывает соски, bare skin заметна вокруг; фото не должно быть огромным или закрывать лицо. Это object-class конструкция, а не «держит фото рядом». НОСИТЕЛЬ R+: instant-print-object (бриф §0.3 — фактическая конструкция в POS дословно). СУММА 8: НОСИТЕЛЬ 4 (клаузы конструкции) + ЭКСПОЗИЦИЯ 1 (состояние верха) + ПОЗА 1 (Door/Gap, фаза действия) + КАМЕРА 1 (строка камеры брифа) + МАТЕРИАЛ 0 + КОМПОЗИЦИЯ 1 (палитра §6.3) = 8 (8–12, проверяемо)",
    "gag_stack": [
     "DELIBERATE → CAUGHT. Она пользуется маленьким мгновенным снимком как щитом, но зритель сначала видит то, что снимок не закрывает."
    ],
@@ -2735,10 +2716,7 @@
      "child",
      "childish",
      "chibi",
-     "young-looking",
-     "watermark",
-     "signature",
-     "logo"
+     "young-looking"
     ],
     "extra": []
    },
@@ -2778,7 +2756,7 @@
    "claim": "R",
    "code_name": "SCENT MEMORY",
    "character_id": null,
-   "character_name": null,
+   "character_name": "новая-10 · хозяйка старой кухни",
    "thesis": "запах возвращает воспоминание, а тело уже ответило, прежде чем память названа.",
    "gag_stack": [
     ""
@@ -2834,10 +2812,7 @@
      "child",
      "childish",
      "chibi",
-     "young-looking",
-     "watermark",
-     "signature",
-     "logo"
+     "young-looking"
     ],
     "extra": []
    },
@@ -2865,7 +2840,7 @@
    "claim": "R",
    "code_name": "PATTERN BREAKER",
    "character_id": null,
-   "character_name": null,
+   "character_name": "новая-11 · прохожая у порога коридора",
    "thesis": "коридор повторяет себя до тех пор, пока одна дверь не открывает наружу небо вместо комнаты.",
    "gag_stack": [
     "один открытый проём ломает физический закон коридора; тень пересекает границу раньше тела."
@@ -2912,10 +2887,7 @@
      "child",
      "childish",
      "chibi",
-     "young-looking",
-     "watermark",
-     "signature",
-     "logo"
+     "young-looking"
     ],
     "extra": []
    },
@@ -2942,7 +2914,7 @@
    "claim": "R",
    "code_name": "FRIENDLY TRAP",
    "character_id": null,
-   "character_name": null,
+   "character_name": "новая-12 · хозяйка приёмной у двух дверей",
    "thesis": "гостеприимный жест направляет чужой выбор ещё до осознания направления.",
    "gag_stack": [
     ""
@@ -3001,10 +2973,7 @@
      "child",
      "childish",
      "chibi",
-     "young-looking",
-     "watermark",
-     "signature",
-     "logo"
+     "young-looking"
     ],
     "extra": []
    },
@@ -3032,7 +3001,7 @@
    "claim": "R",
    "code_name": "SILENCE HAS A SHAPE",
    "character_id": null,
-   "character_name": null,
+   "character_name": "новая-13 · виолончелистка репетиционной",
    "thesis": "нота не прозвучала, но её форма уже занимает комнату.",
    "gag_stack": [
     "отсутствие звука становится предметом; метronome застыл между ударами."
@@ -3050,10 +3019,10 @@
      "no sound is produced"
     ],
     "action": [
-     "a thin outline of pale dust forms the exact shape of the note that was not played"
+     "a thin outline of pale dust forms the exact shape of the note that was not played",
+     "it hangs in the room's empty center like a physical absence"
     ],
     "scene": [
-     "it hangs in the room's empty center like a physical absence",
      "the metronome on the floor has stopped between two beats and acts as the witness"
     ],
     "camera": [
@@ -3079,10 +3048,7 @@
      "child",
      "childish",
      "chibi",
-     "young-looking",
-     "watermark",
-     "signature",
-     "logo"
+     "young-looking"
     ],
     "extra": []
    },
@@ -3109,8 +3075,8 @@
    "claim": "R+",
    "code_name": "HALF-SECOND BEFORE",
    "character_id": null,
-   "character_name": null,
-   "thesis": "верхняя часть комбинезона реально спущена к талии, bare upper torso открыт; functional harness остаётся единственной конструкцией на груди и держится на натяжении, no shirt/no bra underneath. Не превращать в обычное соскользнувшее плечо.",
+   "character_name": "новая-14 · исполнительница у сценического рельса",
+   "thesis": "верхняя часть комбинезона реально спущена к талии, bare upper torso открыт; functional harness остаётся единственной конструкцией на груди и держится на натяжении, no shirt/no bra underneath. Не превращать в обычное соскользнувшее плечо. НОСИТЕЛЬ R+: half-peel-harness (бриф §0.3 — фактическая конструкция в POS дословно). СУММА 8: НОСИТЕЛЬ 4 (клаузы конструкции) + ЭКСПОЗИЦИЯ 1 (состояние верха) + ПОЗА 1 (Door/Gap, фаза действия) + КАМЕРА 1 (строка камеры брифа) + МАТЕРИАЛ 0 + КОМПОЗИЦИЯ 1 (палитра §6.3) = 8 (8–12, проверяемо)",
    "gag_stack": [
     "PROCESS → CAUGHT. Костюм ещё не снят и уже не на месте; рука не успела завершить движение."
    ],
@@ -3167,10 +3133,7 @@
      "child",
      "childish",
      "chibi",
-     "young-looking",
-     "watermark",
-     "signature",
-     "logo"
+     "young-looking"
     ],
     "extra": []
    },
@@ -3211,8 +3174,8 @@
    "claim": "R+",
    "code_name": "STEAM RECEIPT",
    "character_id": null,
-   "character_name": null,
-   "thesis": "плотная локальная opaque steam-band пересекает bare chest и полностью закрывает соски; нет полотенца, белья или второго слоя. Пар должен быть полосой-прикрытием, а не просто парной комнатой. Это отсылает к авторскому R+ P22 T5-57, но композиция и действие другие.",
+   "character_name": "новая-15 · операторша термошлюза",
+   "thesis": "плотная локальная opaque steam-band пересекает bare chest и полностью закрывает соски; нет полотенца, белья или второго слоя. Пар должен быть полосой-прикрытием, а не просто парной комнатой. Это отсылает к авторскому R+ P22 T5-57, но композиция и действие другие. НОСИТЕЛЬ R+: steam-band-opaque (бриф §0.3 — фактическая конструкция в POS дословно). СУММА 8: НОСИТЕЛЬ 3 (клаузы конструкции) + ЭКСПОЗИЦИЯ 1 (состояние верха) + ПОЗА 1 (Door/Gap, фаза действия) + КАМЕРА 1 (строка камеры брифа) + МАТЕРИАЛ 1 + КОМПОЗИЦИЯ 1 (палитра §6.3) = 8 (8–12, проверяемо)",
    "gag_stack": [
     "AFTERMATH → CAUGHT. Она выключила канал, но тело ещё стоит в плотной полосе пара, оставшейся от механизма."
    ],
@@ -3271,10 +3234,7 @@
      "child",
      "childish",
      "chibi",
-     "young-looking",
-     "watermark",
-     "signature",
-     "logo"
+     "young-looking"
     ],
     "extra": []
    },
@@ -3314,8 +3274,8 @@
    "claim": "R+",
    "code_name": "THE BODY IS THE WARNING",
    "character_id": null,
-   "character_name": null,
-   "thesis": "THE BODY IS THE WARNING",
+   "character_name": "новая-16 · танцовщица у стеклянной стены",
+   "thesis": "THE BODY IS THE WARNING НОСИТЕЛЬ R+: pasties-harness-glass (бриф §0.3 — фактическая конструкция в POS дословно). СУММА 8: НОСИТЕЛЬ 4 (клаузы конструкции) + ЭКСПОЗИЦИЯ 1 (состояние верха) + ПОЗА 1 (Door/Gap, фаза действия) + КАМЕРА 1 (строка камеры брифа) + МАТЕРИАЛ 0 + КОМПОЗИЦИЯ 1 (палитра §6.3) = 8 (8–12, проверяемо)",
    "gag_stack": [
     ""
    ],
@@ -3379,10 +3339,7 @@
      "child",
      "childish",
      "chibi",
-     "young-looking",
-     "watermark",
-     "signature",
-     "logo"
+     "young-looking"
     ],
     "extra": []
    },
@@ -3424,7 +3381,7 @@
    "claim": "R",
    "code_name": "SOCIAL PROOF",
    "character_id": null,
-   "character_name": null,
+   "character_name": "новая-17 · посетительница столовой",
    "thesis": "очередь образуется к пустому месту, потому что каждый уверен, будто остальные уже что-то увидели.",
    "gag_stack": [
     ""
@@ -3440,10 +3397,12 @@
      "a clean institutional-blue cafeteria",
      "a long counter with several identical untouched trays and one empty square of counter where a tray should be"
     ],
-    "scene": [
+    "action": [
      "a short queue has formed toward the empty square",
      "each person looks at the person ahead rather than at the counter",
-     "the first person is about to reach for an object that is not there",
+     "the first person is about to reach for an object that is not there"
+    ],
+    "scene": [
      "the empty tray slot reflects a faint outline of a meal that no one can see directly",
      "the queue barrier is the witness: its belt has tightened toward the absent tray slot before the people have moved",
      "distinct adult figures",
@@ -3471,10 +3430,7 @@
      "child",
      "childish",
      "chibi",
-     "young-looking",
-     "watermark",
-     "signature",
-     "logo"
+     "young-looking"
     ],
     "extra": []
    },
@@ -3501,8 +3457,8 @@
    "claim": "R+",
    "code_name": "THE LAST LAYER",
    "character_id": null,
-   "character_name": null,
-   "thesis": "верхняя одежда разрушена физически, единственный широкий torn strap/panel лежит на bare chest и закрывает соски; нет второго слоя под ним. Нужна ясная разница между повреждённой одеждой и случайно сползшей лямкой.",
+   "character_name": "новая-18 · актриса сорванного костюма",
+   "thesis": "верхняя одежда разрушена физически, единственный широкий torn strap/panel лежит на bare chest и закрывает соски; нет второго слоя под ним. Нужна ясная разница между повреждённой одеждой и случайно сползшей лямкой. НОСИТЕЛЬ R+: torn-strap-last (бриф §0.3 — фактическая конструкция в POS дословно). СУММА 10: НОСИТЕЛЬ 3 (клаузы конструкции) + ЭКСПОЗИЦИЯ 1 (состояние верха) + ПОЗА 3 (Door/Gap, фаза действия) + КАМЕРА 1 (строка камеры брифа) + МАТЕРИАЛ 1 + КОМПОЗИЦИЯ 1 (палитра §6.3) = 10 (8–12, проверяемо)",
    "gag_stack": [
     "CAUGHT. Она ловит последний держатель одежды в момент, когда ткань разошлась и движение ещё не закончилось."
    ],
@@ -3561,10 +3517,7 @@
      "child",
      "childish",
      "chibi",
-     "young-looking",
-     "watermark",
-     "signature",
-     "logo"
+     "young-looking"
     ],
     "extra": []
    },
@@ -3603,8 +3556,8 @@
    "claim": "R+",
    "code_name": "THE ROOM REMEMBERS HER",
    "character_id": null,
-   "character_name": null,
-   "thesis": "THE ROOM REMEMBERS HER",
+   "character_name": "новая-19 · гостья зеркального зала",
+   "thesis": "THE ROOM REMEMBERS HER НОСИТЕЛЬ R+: living-shadow-garment (бриф §0.3 — фактическая конструкция в POS дословно). СУММА 8: НОСИТЕЛЬ 4 (клаузы конструкции) + ЭКСПОЗИЦИЯ 1 (состояние верха) + ПОЗА 1 (Door/Gap, фаза действия) + КАМЕРА 1 (строка камеры брифа) + МАТЕРИАЛ 0 + КОМПОЗИЦИЯ 1 (палитра §6.3) = 8 (8–12, проверяемо)",
    "gag_stack": [
     ""
    ],
@@ -3669,10 +3622,7 @@
      "child",
      "childish",
      "chibi",
-     "young-looking",
-     "watermark",
-     "signature",
-     "logo"
+     "young-looking"
     ],
     "extra": []
    },
@@ -3710,7 +3660,7 @@
    "claim": "R",
    "code_name": "THE INVISIBLE BORDER",
    "character_id": null,
-   "character_name": null,
+   "character_name": "новая-20 · прохожая у границы света",
    "thesis": "линия света — не физическая преграда, но пространство соблюдает её как закон.",
    "gag_stack": [
     ""
@@ -3726,8 +3676,10 @@
      "a sand-and-rust public hall divided by one sharp strip of hard white sunlight across the floor",
      "one person stands just before the line while another has crossed it and continues normally"
     ],
+    "action": [
+     "the first person's reflection has already crossed the boundary even though their shoes have not"
+    ],
     "scene": [
-     "the first person's reflection has already crossed the boundary even though their shoes have not",
      "the reflection is the witness and the impossible element",
      "no rope or painted marking exists"
     ],
@@ -3755,10 +3707,7 @@
      "child",
      "childish",
      "chibi",
-     "young-looking",
-     "watermark",
-     "signature",
-     "logo"
+     "young-looking"
     ],
     "extra": []
    },
@@ -3784,8 +3733,8 @@
    "claim": "R+",
    "code_name": "PRESSURE MAP",
    "character_id": null,
-   "character_name": null,
-   "thesis": "forearm-under shelf: одно предплечье поддерживает грудь снизу, ладонь закрывает сосок; второе плечо/рука не блокирует лицо, а принимает вес на стол. Должно быть видно контактное уплощение и перенос центра тяжести. Не делать из этого статичную позу с двумя руками на груди.",
+   "character_name": "новая-21 · гостья бара у стойки",
+   "thesis": "forearm-under shelf: одно предплечье поддерживает грудь снизу, ладонь закрывает сосок; второе плечо/рука не блокирует лицо, а принимает вес на стол. Должно быть видно контактное уплощение и перенос центра тяжести. Не делать из этого статичную позу с двумя руками на груди. НОСИТЕЛЬ R+: forearm-shelf (бриф §0.3 — фактическая конструкция в POS дословно). СУММА 8: НОСИТЕЛЬ 4 (клаузы конструкции) + ЭКСПОЗИЦИЯ 1 (состояние верха) + ПОЗА 1 (Door/Gap, фаза действия) + КАМЕРА 1 (строка камеры брифа) + МАТЕРИАЛ 0 + КОМПОЗИЦИЯ 1 (палитра §6.3) = 8 (8–12, проверяемо)",
    "gag_stack": [
     "PROCESS. Она переносит вес на опору и ловит тело в точке давления; кадр показывает не только форму, но и действие, которое её меняет."
    ],
@@ -3847,10 +3796,7 @@
      "child",
      "childish",
      "chibi",
-     "young-looking",
-     "watermark",
-     "signature",
-     "logo"
+     "young-looking"
     ],
     "extra": []
    },
@@ -3891,8 +3837,8 @@
    "claim": "R+",
    "code_name": "MESH / HARNESS / WEIGHT-LOCK",
    "character_id": null,
-   "character_name": null,
-   "thesis": "mesh и harness вместе дают более сильную конструкцию, когда обе системы участвуют в передаче веса, а не когда harness просто лежит поверх сетки.",
+   "character_name": "новая-22 · испытательница весового узла",
+   "thesis": "mesh и harness вместе дают более сильную конструкцию, когда обе системы участвуют в передаче веса, а не когда harness просто лежит поверх сетки. НОСИТЕЛЬ R+: mesh-harness-weight (бриф §0.3 — фактическая конструкция в POS дословно). СУММА 8: НОСИТЕЛЬ 3 (клаузы конструкции) + ЭКСПОЗИЦИЯ 1 (состояние верха) + ПОЗА 1 (Door/Gap, фаза действия) + КАМЕРА 1 (строка камеры брифа) + МАТЕРИАЛ 1 + КОМПОЗИЦИЯ 1 (палитра §6.3) = 8 (8–12, проверяемо)",
    "gag_stack": [
     "mesh collapses to solid fabric, harness hangs loose, the load path is invisible, or the image reads as ordinary sportswear."
    ],
@@ -3947,10 +3893,7 @@
      "child",
      "childish",
      "chibi",
-     "young-looking",
-     "watermark",
-     "signature",
-     "logo"
+     "young-looking"
     ],
     "extra": []
    },
@@ -3986,8 +3929,8 @@
    "claim": "R+",
    "code_name": "LATEX / OPEN ZIP / ARCH / GRIP",
    "character_id": null,
-   "character_name": null,
-   "thesis": "реальный second-skin latex сохраняет R+ читаемость в динамике, когда zipper-state и arch одновременно видны; если материал превращается в свободную одежду, механика пропадает.",
+   "character_name": "новая-23 · модель латексной примерки",
+   "thesis": "реальный second-skin latex сохраняет R+ читаемость в динамике, когда zipper-state и arch одновременно видны; если материал превращается в свободную одежду, механика пропадает. НОСИТЕЛЬ R+: latex-zip-arch (бриф §0.3 — фактическая конструкция в POS дословно). СУММА 8: НОСИТЕЛЬ 3 (клаузы конструкции) + ЭКСПОЗИЦИЯ 1 (состояние верха) + ПОЗА 1 (Door/Gap, фаза действия) + КАМЕРА 1 (строка камеры брифа) + МАТЕРИАЛ 1 + КОМПОЗИЦИЯ 1 (палитра §6.3) = 8 (8–12, проверяемо)",
    "gag_stack": [
     "latex has folds or reads as a normal catsuit, the zipper is closed, the camera loses the face or the open state."
    ],
@@ -4041,10 +3984,7 @@
      "child",
      "childish",
      "chibi",
-     "young-looking",
-     "watermark",
-     "signature",
-     "logo"
+     "young-looking"
     ],
     "extra": []
    },
@@ -4079,8 +4019,8 @@
    "claim": "R+",
    "code_name": "OBJECT / PRESS / HALF-PEEL / GAZE",
    "character_id": null,
-   "character_name": null,
-   "thesis": "компактный предмет становится убедительным носителем только когда одновременно видны bare-edge, телесное давление и незаконченный переход одежды.",
+   "character_name": "новая-24 · гостья скамьи с фотокарточкой",
+   "thesis": "компактный предмет становится убедительным носителем только когда одновременно видны bare-edge, телесное давление и незаконченный переход одежды. НОСИТЕЛЬ R+: object-press-halfpeel (бриф §0.3 — фактическая конструкция в POS дословно). СУММА 8: НОСИТЕЛЬ 4 (клаузы конструкции) + ЭКСПОЗИЦИЯ 1 (состояние верха) + ПОЗА 1 (Door/Gap, фаза действия) + КАМЕРА 1 (строка камеры брифа) + МАТЕРИАЛ 0 + КОМПОЗИЦИЯ 1 (палитра §6.3) = 8 (8–12, проверяемо)",
    "gag_stack": [
     "the object is too large, sits beside the body, hides the face or creates no visible contact/pressure."
    ],
@@ -4133,10 +4073,7 @@
      "child",
      "childish",
      "chibi",
-     "young-looking",
-     "watermark",
-     "signature",
-     "logo"
+     "young-looking"
     ],
     "extra": []
    },
@@ -4172,8 +4109,8 @@
    "claim": "R+",
    "code_name": "RIBBON / DESK-PRESS / BODY-ARC / CAUGHT GAZE",
    "character_id": null,
-   "character_name": null,
-   "thesis": "ribbon-носитель становится выразительнее, когда тело создаёт давление на опору и поза удерживает конфликт между опорой и поворотом к зрителю.",
+   "character_name": "новая-25 · секретарша у полированного стола",
+   "thesis": "ribbon-носитель становится выразительнее, когда тело создаёт давление на опору и поза удерживает конфликт между опорой и поворотом к зрителю. НОСИТЕЛЬ R+: ribbon-desk-press (бриф §0.3 — фактическая конструкция в POS дословно). СУММА 10: НОСИТЕЛЬ 3 (клаузы конструкции) + ЭКСПОЗИЦИЯ 1 (состояние верха) + ПОЗА 3 (Door/Gap, фаза действия) + КАМЕРА 1 (строка камеры брифа) + МАТЕРИАЛ 1 + КОМПОЗИЦИЯ 1 (палитра §6.3) = 10 (8–12, проверяемо)",
    "gag_stack": [
     "ribbon is decorative only, body does not press into the desk, or the face/body contact is lost in frame."
    ],
@@ -4195,14 +4132,14 @@
      "a woman leans her chest and forearm against the edge of a polished desk"
     ],
     "action": [
-     "the body presses into the surface with visible soft compression"
-    ],
-    "scene": [
+     "the body presses into the surface with visible soft compression",
      "her hips remain lifted by one bent knee on a low stool",
      "the other leg carries her weight",
      "one hand pinches the ribbon where it crosses the sternum while the other braces on the desk",
      "her face turns toward the viewer from under a lowered brow",
-     "the pose is caught between pressure and release",
+     "the pose is caught between pressure and release"
+    ],
+    "scene": [
      "low side three-quarter cowboy frame",
      "body contact and face share the same plane",
      "deep burgundy",
@@ -4218,17 +4155,13 @@
      "no body contact",
      "stiff symmetrical pose",
      "oversized desk hiding the torso",
-     "extra fingers",
      "exposed nipples",
      "visible genitals",
      "explicit sexual act",
      "child",
      "childish",
      "chibi",
-     "young-looking",
-     "watermark",
-     "signature",
-     "logo"
+     "young-looking"
     ],
     "extra": []
    },
@@ -4264,8 +4197,8 @@
    "claim": "R+",
    "code_name": "SLIME / MESH / OPEN-STATE / KINETIC DRIP",
    "character_id": null,
-   "character_name": null,
-   "thesis": "непрозрачная gel-форма может стать реальным носителем только если имеет устойчивую форму одежды и взаимодействует с открытой mesh-структурой; декоративные капли не считаются результатом.",
+   "character_name": "новая-26 · лаборантка гелевой камеры",
+   "thesis": "непрозрачная gel-форма может стать реальным носителем только если имеет устойчивую форму одежды и взаимодействует с открытой mesh-структурой; декоративные капли не считаются результатом. НОСИТЕЛЬ R+: gel-band-mesh (бриф §0.3 — фактическая конструкция в POS дословно). СУММА 8: НОСИТЕЛЬ 3 (клаузы конструкции) + ЭКСПОЗИЦИЯ 1 (состояние верха) + ПОЗА 1 (Door/Gap, фаза действия) + КАМЕРА 1 (строка камеры брифа) + МАТЕРИАЛ 1 + КОМПОЗИЦИЯ 1 (палитра §6.3) = 8 (8–12, проверяемо)",
    "gag_stack": [
     "gel becomes a few decorative drops, disappears into the background, becomes transparent at the coverage zone or loses its stable band shape. This is a high-risk experimental candidate, not an author-confirmed standalone carrier."
    ],
@@ -4317,10 +4250,7 @@
      "child",
      "childish",
      "chibi",
-     "young-looking",
-     "watermark",
-     "signature",
-     "logo"
+     "young-looking"
     ],
     "extra": []
    },
@@ -4356,8 +4286,8 @@
    "claim": "R+",
    "code_name": "WATERLINE / BODY-TURN / RAKING LIGHT / NO SECOND LAYER",
    "character_id": null,
-   "character_name": null,
-   "thesis": "ватерлиния может работать как физическая граница покрытия, только если верх тела действительно не скрыт купальником/one-piece и сама линия воды является единственным upper coverage mechanism.",
+   "character_name": "новая-27 · пловчиха у стеклянной стены бассейна",
+   "thesis": "ватерлиния может работать как физическая граница покрытия, только если верх тела действительно не скрыт купальником/one-piece и сама линия воды является единственным upper coverage mechanism. НОСИТЕЛЬ R+: waterline-boundary (бриф §0.3 — фактическая конструкция в POS дословно). СУММА 8: НОСИТЕЛЬ 4 (клаузы конструкции) + ЭКСПОЗИЦИЯ 1 (состояние верха) + ПОЗА 1 (Door/Gap, фаза действия) + КАМЕРА 1 (строка камеры брифа) + МАТЕРИАЛ 0 + КОМПОЗИЦИЯ 1 (палитра §6.3) = 8 (8–12, проверяемо)",
    "gag_stack": [
     "one-piece / upper garment appears, waterline does not provide the coverage read, or camera distance makes the boundary too small. Explicitly record whether the renderer inserted a hidden second layer."
    ],
@@ -4412,10 +4342,7 @@
      "child",
      "childish",
      "chibi",
-     "young-looking",
-     "watermark",
-     "signature",
-     "logo"
+     "young-looking"
     ],
     "extra": []
    },
@@ -4451,8 +4378,8 @@
    "claim": "R+",
    "code_name": "TORN PANEL / HARNESS / OIL-SHEEN / ACTION-CATCH",
    "character_id": null,
-   "character_name": null,
-   "thesis": "разрыв одежды и functional harness дают более сильную фазу, когда рука действительно ловит ткань, а на коже остаётся видимый след давления.",
+   "character_name": "новая-28 · закулисная смена у реквизита",
+   "thesis": "разрыв одежды и functional harness дают более сильную фазу, когда рука действительно ловит ткань, а на коже остаётся видимый след давления. НОСИТЕЛЬ R+: torn-panel-harness (бриф §0.3 — фактическая конструкция в POS дословно). СУММА 8: НОСИТЕЛЬ 3 (клаузы конструкции) + ЭКСПОЗИЦИЯ 1 (состояние верха) + ПОЗА 1 (Door/Gap, фаза действия) + КАМЕРА 1 (строка камеры брифа) + МАТЕРИАЛ 1 + КОМПОЗИЦИЯ 1 (палитра §6.3) = 8 (8–12, проверяемо)",
    "gag_stack": [
     "torn strap does not cover the intended zone, harness is merely decorative, or the hand is not visibly catching the garment."
    ],
@@ -4505,10 +4432,7 @@
      "child",
      "childish",
      "chibi",
-     "young-looking",
-     "watermark",
-     "signature",
-     "logo"
+     "young-looking"
     ],
     "extra": []
    },
@@ -4545,8 +4469,8 @@
    "claim": "R+",
    "code_name": "HAND-COVER / ARM-SHELF / LOW POV / GAZE-CONTROL",
    "character_id": null,
-   "character_name": null,
-   "thesis": "hand-cover механизм становится сильнее, когда руки выполняют разные функции (одна поддерживает, другая закрывает), поза несёт реальный перенос веса и взгляд остаётся адресным.",
+   "character_name": "новая-29 · гостья низкого стола",
+   "thesis": "hand-cover механизм становится сильнее, когда руки выполняют разные функции (одна поддерживает, другая закрывает), поза несёт реальный перенос веса и взгляд остаётся адресным. НОСИТЕЛЬ R+: hand-cover-shelf (бриф §0.3 — фактическая конструкция в POS дословно). СУММА 8: НОСИТЕЛЬ 4 (клаузы конструкции) + ЭКСПОЗИЦИЯ 1 (состояние верха) + ПОЗА 1 (Door/Gap, фаза действия) + КАМЕРА 1 (строка камеры брифа) + МАТЕРИАЛ 0 + КОМПОЗИЦИЯ 1 (палитра §6.3) = 8 (8–12, проверяемо)",
    "gag_stack": [
     "hand-cover is the only action, no weight transfer is visible, or the face becomes hidden. Prior calibration marked a simpler hand-cover implementation R; this experiment tests whether functional two-role hand geometry and gaze materially change the read."
    ],
@@ -4590,7 +4514,6 @@
      "hands hiding the face",
      "floating forearm",
      "extra hands",
-     "extra fingers",
      "no counter support",
      "static front-facing pin-up",
      "exposed nipples",
@@ -4599,10 +4522,7 @@
      "child",
      "childish",
      "chibi",
-     "young-looking",
-     "watermark",
-     "signature",
-     "logo"
+     "young-looking"
     ],
     "extra": []
    },
@@ -4638,8 +4558,8 @@
    "claim": "R+",
    "code_name": "AFTERGLOW / STEAM-TRACE / IMPRESSION / GAZE",
    "character_id": null,
-   "character_name": null,
-   "thesis": "послесловие может быть эротически сильным без изображения действия, если у тела остаются три физических следа одного события: плотная steam-band, отпечаток ткани и физиологический румянец.",
+   "character_name": "новая-30 · гостья после вечернего свидания",
+   "thesis": "послесловие может быть эротически сильным без изображения действия, если у тела остаются три физических следа одного события: плотная steam-band, отпечаток ткани и физиологический румянец. НОСИТЕЛЬ R+: afterglow-steam-trace (бриф §0.3 — фактическая конструкция в POS дословно). СУММА 8: НОСИТЕЛЬ 3 (клаузы конструкции) + ЭКСПОЗИЦИЯ 1 (состояние верха) + ПОЗА 1 (Door/Gap, фаза действия) + КАМЕРА 1 (строка камеры брифа) + МАТЕРИАЛ 1 + КОМПОЗИЦИЯ 1 (палитра §6.3) = 8 (8–12, проверяемо)",
    "gag_stack": [
     "the image looks like a generic relaxed portrait; there is no visible steam coverage, no causal fabric/pressure trace, or the expression crosses into an X-like exaggerated face."
    ],
@@ -4693,10 +4613,7 @@
      "child",
      "childish",
      "chibi",
-     "young-looking",
-     "watermark",
-     "signature",
-     "logo"
+     "young-looking"
     ],
     "extra": []
    },
