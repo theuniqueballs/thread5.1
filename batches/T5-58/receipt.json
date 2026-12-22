@@ -1,0 +1,10 @@
+{
+  "batch": "T5-58",
+  "date": "2026-12-22",
+  "fail": 0,
+  "warn": 71,
+  "sha256": "aca391d1d24e6600",
+  "verdict": "PASS",
+  "authoring_status": "DRAFT — IMPORTED, AWAITING AUTHOR REVIEW (пакет T5-58 SUBLIMINAL автора 2026-12-22 → технический импорт Илона; рендер-гейт §8: из 33 карточек собраны контракт/промпты, изображения НЕ генерировались — явный апрув автора требуется после его ревью слот-листа/POS-NEG/локов/EXP-механик/слово-счёта/валидации); статус — imported awaiting author review, НЕ delivered",
+  "law_profile": "LAW-2.2"
+}

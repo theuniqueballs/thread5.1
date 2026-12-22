@@ -579,6 +579,101 @@
     "pale skin"
    ],
    "identity_note": "Sol — OCID канона (Верховная Жрица, FIRE); уши-лисы с золотыми кольцами — канонический знак (в POS всегда); вид «висячие, не торчком» — критический лок"
+  },
+  "luvv": {
+   "name": "Luvv",
+   "source": "канон ядра data/characters.json (OCID Luvv · R42 Moon-rabbit-kin; ЛОК вербатим промпта T5-16 P28 + закрепление рендером автора 2026-11-08 «канон = рендер») + T5-58 SUBLIMINAL package §3 OC-01 (автор 2026-12-22) — locks добавлены для тройки T5-58 (гейт полных locks, прецедент T5-53/T5-57); раса R42 — КАНОН персонажа (источник истины H3.1), не плановое назначение Species",
+   "identity_units": [
+    "snow-white hair crowned in braids",
+    "ruby eyes",
+    "flour-pearl glow skin with flour dust on the forearms",
+    "long moon-white rabbit ears, one locator ear turned backward",
+    "powder-puff round rabbit tail",
+    "silver crescent marking at the collarbone"
+   ],
+   "body_units": [
+    "plush grown build, soft-set breasts"
+   ],
+   "critical_lock": "уши — длинные лунно-белые заячьи, ОДНА развёрнута назад (локатор; бриф T5-58 OC-01 вербатим «one locator ear turned backward»); хвост — помпон (powder-puff); серп — серебряное КЛЕЙМО у ключицы (НЕ блеск в глазах — у Лувв серп живёт клеймом, регистр расы R42 это фиксирует); волосы — снег, КОРОНА КОС (не боб); глаза ruby; кожа — мука-жемчуг (chroma-veil); телосложение plush grown (НЕ petite — anti_shield канона)",
+   "no_pos_words": [],
+   "adult_markers": [],
+   "neg_guards": [
+    "ears drooping",
+    "petite",
+    "child-like",
+    "slender",
+    "long legs",
+    "dark hair",
+    "golden eyes",
+    "extra ears",
+    "extra tails",
+    "missing collarbone crescent",
+    "hair recolor"
+   ]
+  },
+  "doe": {
+   "name": "Doe",
+   "source": "канон ядра data/characters.json (OCID Doe · ocid_num 6; канон круглых очков подтверждён автором 2026-11-26 «Это канон... очки-пенсне круглые») + T5-58 SUBLIMINAL package §3 OC-02 (автор 2026-12-22) — locks добавлены для тройки T5-58 (гейт полных locks)",
+   "identity_units": [
+    "shoulder-length wavy lavender hair with side-swept bangs",
+    "expressive golden-yellow eyes, light purple eyeliner",
+    "soft fair porcelain skin",
+    "round glasses",
+    "band-aid on the bridge of the nose",
+    "one small hoop earring in the left ear, asymmetric",
+    "small soft-purple scales on the cheeks",
+    "small smooth deer-dragon antler-horns, not branched, not curved backward"
+   ],
+   "body_units": [
+    "thick toned thighs, soft mid frame, medium soft breasts"
+   ],
+   "critical_lock": "НЕ ПУТАТЬ DOE С DOVE (бриф T5-58 OC-02 вербатим); очки — круглые пенсне-класса, у лица ВСЕГДА (урок SO-12 рендера: «пропали круглые очки у Doe»); рога — гладкие deer-dragon, НЕ ветвистые, НЕ загнуты назад; повязка — мостик носа; серьга — ОДНА, левое ухо; чешуйки — мягкие фиолетовые на щеках; кожа — фарфор (never tan, never golden — фикс автора 2026-09-08)",
+   "no_pos_words": [],
+   "adult_markers": [],
+   "neg_guards": [
+    "glowing eyes",
+    "curved backward horns",
+    "branched antlers",
+    "symmetric earrings",
+    "missing band-aid",
+    "missing cheek scales",
+    "hair recolor",
+    "tan skin",
+    "golden skin"
+   ]
+  },
+  "rue": {
+   "name": "Rue",
+   "source": "канон ядра data/characters.json (OCID Rue · ocid_num 13; PH-REWRITE 2026-09-04 — каноническая Rue, supersedes N13) + T5-58 SUBLIMINAL package §3 OC-03 (автор 2026-12-22) — locks добавлены для тройки T5-58 (гейт полных locks)",
+   "identity_units": [
+    "dusty-rose hair in a crown braid halo, small escaped nape strands",
+    "haunted ruby eyes, level and somewhere else",
+    "flat ash-grey skin dusted in violet",
+    "thin ivory-bone circlet at the hairline",
+    "single asymmetric drop earring at the right ear",
+    "a white cotton thread held between her fingers"
+   ],
+   "body_units": [
+    "soft settled frame, soft plush breasts, gently full figure"
+   ],
+   "critical_lock": "кожа — cel-shaded ash-grey с фиолетовой пылью красильни (PH-rewrite 2026-09-04): НИКОГДА тёплая/розовая/porcelain/golden/зелёная; серьга — ОДНА капля, ПРАВОЕ ухо; circlet — тонкий ivory-bone у линии волос; белая хлопковая нить — В ПАЛЬЦАХ (привычный жест работы, не намотка на палец); гардероб-дефолт — льняная рубашка + рабочий фартук, монотонные фиолетовые пятна",
+   "no_pos_words": [],
+   "adult_markers": [],
+   "neg_guards": [
+    "warm skin",
+    "rosy skin",
+    "pink undertone",
+    "porcelain skin",
+    "golden skin",
+    "beige skin",
+    "green skin",
+    "grey-green skin",
+    "matching earrings",
+    "both ears with earrings",
+    "cheerful bright expression",
+    "extra jewelry",
+    "missing cotton thread"
+   ]
   }
  }
 }

@@ -82,9 +82,11 @@ class TestCastCards(unittest.TestCase):
         self.assertEqual(cls_counts := self.d["counts"]["total"], 113)
         self.assertEqual(self.d["counts"]["kinds"]["OC"], 34)
         self.assertEqual(self.d["counts"]["with_species"], 60)
-        # 17 с 2026-12-18: локи Sol добавлены директивой ILON «VOLT RESTORE +
-        # IRA DOMINI LAB» (тройка T5-54 Sue/Sol/Dove — прецедент ILON §4)
-        self.assertEqual(self.d["counts"]["with_full_locks"], 17)
+        # 20 с 2026-12-22: +локи тройки T5-58 Luvv/Doe/Rue — пакет
+        # SUBLIMINAL §3 автора (прецедент: локи Sol 2026-12-18, тройка
+        # T5-54 — «17 с 2026-12-18: локи Sol добавлены директивой ILON»);
+        # регистрация локов тройки по директиве брифа — штатный механизм
+        self.assertEqual(self.d["counts"]["with_full_locks"], 20)
         # новые OC не создаются (директива §4: «существующие каноны
         # сохранить. Не создавать новых OC без прямого указания автора»)
         self.assertEqual(self.d["source"]["core"],

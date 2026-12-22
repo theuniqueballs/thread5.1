@@ -18,7 +18,7 @@
       "BOT": 11
     },
     "with_species": 60,
-    "with_full_locks": 17,
+    "with_full_locks": 20,
     "with_relations": 0
   },
   "characters": [
@@ -327,17 +327,18 @@
         "emotional_register": null
       },
       "locks": {
-        "full": false,
-        "identity_units": 0,
-        "body_units": 0,
-        "neg_guards": 0,
-        "critical_lock": null,
-        "source": null
+        "full": true,
+        "identity_units": 8,
+        "body_units": 1,
+        "neg_guards": 9,
+        "critical_lock": "НЕ ПУТАТЬ DOE С DOVE (бриф T5-58 OC-02 вербатим); очки — круглые пенсне-класса, у лица ВСЕГДА (урок SO-12 рендера: «пропали круглые очки у Doe»); рога — гладкие deer-dragon, НЕ ветвистые, НЕ загнуты назад; повязка — мостик носа; серьга — ОДНА, левое ухо; чешуйки — мягкие фиолетовые на щеках; кожа — фарфор (never tan, never golden — фикс автора 2026-09-08)",
+        "source": "data/appearance-locks.json"
       },
       "relations": [],
       "memory": {
         "batches": [
-          "T5-51"
+          "T5-51",
+          "T5-58"
         ],
         "so_orders": [],
         "render_receipts": [],
@@ -712,16 +713,18 @@
         "emotional_register": "level, haunted patience — melancholy craft"
       },
       "locks": {
-        "full": false,
-        "identity_units": 0,
-        "body_units": 0,
-        "neg_guards": 0,
-        "critical_lock": null,
-        "source": null
+        "full": true,
+        "identity_units": 6,
+        "body_units": 1,
+        "neg_guards": 13,
+        "critical_lock": "кожа — cel-shaded ash-grey с фиолетовой пылью красильни (PH-rewrite 2026-09-04): НИКОГДА тёплая/розовая/porcelain/golden/зелёная; серьга — ОДНА капля, ПРАВОЕ ухо; circlet — тонкий ivory-bone у линии волос; белая хлопковая нить — В ПАЛЬЦАХ (привычный жест работы, не намотка на палец); гардероб-дефолт — льняная рубашка + рабочий фартук, монотонные фиолетовые пятна",
+        "source": "data/appearance-locks.json"
       },
       "relations": [],
       "memory": {
-        "batches": [],
+        "batches": [
+          "T5-58"
+        ],
         "so_orders": [],
         "render_receipts": [],
         "verdict_refs": [],
@@ -1306,16 +1309,18 @@
         "emotional_register": "silent counting — молча считает лепёшки губами; тесто слушается луну (регистр кандидата «Юнэ»)"
       },
       "locks": {
-        "full": false,
-        "identity_units": 0,
-        "body_units": 0,
-        "neg_guards": 0,
-        "critical_lock": null,
-        "source": null
+        "full": true,
+        "identity_units": 6,
+        "body_units": 1,
+        "neg_guards": 11,
+        "critical_lock": "уши — длинные лунно-белые заячьи, ОДНА развёрнута назад (локатор; бриф T5-58 OC-01 вербатим «one locator ear turned backward»); хвост — помпон (powder-puff); серп — серебряное КЛЕЙМО у ключицы (НЕ блеск в глазах — у Лувв серп живёт клеймом, регистр расы R42 это фиксирует); волосы — снег, КОРОНА КОС (не боб); глаза ruby; кожа — мука-жемчуг (chroma-veil); телосложение plush grown (НЕ petite — anti_shield канона)",
+        "source": "data/appearance-locks.json"
       },
       "relations": [],
       "memory": {
-        "batches": [],
+        "batches": [
+          "T5-58"
+        ],
         "so_orders": [],
         "render_receipts": [
           "T5-16 P28 'moonrabbit-pest-kneel' (EXP R+ · PL361 · P161_CHROMA_VEIL · X1-комбо; вердикт автора 2026-11-08: «очень милая, очень красивая и поза и ракурс - супер»)",
