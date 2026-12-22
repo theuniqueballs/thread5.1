@@ -3803,6 +3803,6 @@ F2 — WORK-QUEUE не имеет записи линии T5-57 POST-RENDER (у�
 предложение T5-next (7 решений §4 Stage D); CI-workflow (PAT workflow
 scope / web UI); рендер-проход T5-51.
 
-SHA записи DONE 101: `<SHA_AUDIT>` (стадия 1 2026-12-22: отчёт
+SHA записи DONE 101: `def1e6a` (стадия 1 2026-12-22: отчёт
 ops/night-shift/audits/2026-12-22-post-integration-audit.md + эта запись
 одним коммитом; вписывание — следом, прецедент 798345b/56d55d3/037f08e).
