@@ -338,7 +338,8 @@
       "memory": {
         "batches": [
           "T5-51",
-          "T5-58"
+          "T5-58",
+          "T5-58-VOLT-2"
         ],
         "so_orders": [],
         "render_receipts": [],
@@ -723,7 +724,8 @@
       "relations": [],
       "memory": {
         "batches": [
-          "T5-58"
+          "T5-58",
+          "T5-58-VOLT-2"
         ],
         "so_orders": [],
         "render_receipts": [],
@@ -1319,7 +1321,8 @@
       "relations": [],
       "memory": {
         "batches": [
-          "T5-58"
+          "T5-58",
+          "T5-58-VOLT-2"
         ],
         "so_orders": [],
         "render_receipts": [

@@ -1,0 +1,2438 @@
+{
+ "schema": "traceability/1",
+ "batch": "T5-58-VOLT-2",
+ "brief_hash": "ba43c4225fa96275598707b073bd4031e004eeffe80c7157db2e089fc5523528",
+ "brief_source": "ops/authoring/T5-58-VOLT-2-CREATIVE-MASTER-BRIEF.md",
+ "records": [
+  {
+   "slot_id": "P01",
+   "slot_class": "OC_CANON",
+   "fields": {
+    "character_id": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "luvv"
+    },
+    "central_concept": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "один и тот же момент повторяется почти точно, но крошечное расхождение выдаёт, что повтор уже изменился."
+    },
+    "action_event": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "один и тот же момент повторяется почти точно, но крошечное расхождение выдаёт, что повтор уже изменился."
+    },
+    "scene_location": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "the straps visibly anchored at the waist"
+    },
+    "carrier_mechanics": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "mesh-harness-load"
+    },
+    "beat": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "catch"
+    },
+    "affect": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "level-calm"
+    },
+    "genre": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "OC"
+    },
+    "requested_rating": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "R+"
+    },
+    "species_id": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "R42"
+    },
+    "appearance_locks": {
+     "mode": "AUTHOR_LOCKED",
+     "value": [
+      "locks.full = true; дословно из data/appearance-locks.json (повтор тройки §2 брифа; сверка приёмки 27/27)"
+     ]
+    },
+    "recipe_refs": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": {}
+    },
+    "neg_guards": {
+     "mode": "AUTHOR_LOCKED",
+     "value": [
+      "bra",
+      "camisole",
+      "baker's knit top",
+      "opaque undershirt",
+      "closed cardigan",
+      "loose decorative straps",
+      "floating harness",
+      "tray not attached to harness"
+     ]
+    }
+   }
+  },
+  {
+   "slot_id": "P02",
+   "slot_class": "OC_CANON",
+   "fields": {
+    "character_id": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "doe"
+    },
+    "central_concept": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "тело говорит правду, которую вежливое лицо пытается смягчить. Плечи тянутся к человеку, стопы уже выбирают выход; затем она сама меняет дистанцию одним точным жестом."
+    },
+    "action_event": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "тело говорит правду, которую вежливое лицо пытается смягчить. Плечи тянутся к человеку, стопы уже выбирают выход; затем она сама меняет дистанцию одним точным жестом."
+    },
+    "scene_location": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "skin clearly visible through the grid"
+    },
+    "carrier_mechanics": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "open-weave-mesh"
+    },
+    "beat": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "catch"
+    },
+    "affect": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "level-calm"
+    },
+    "genre": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "OC"
+    },
+    "requested_rating": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "R+"
+    },
+    "species_id": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "N/A"
+    },
+    "appearance_locks": {
+     "mode": "AUTHOR_LOCKED",
+     "value": [
+      "locks.full = true; дословно из data/appearance-locks.json (повтор тройки §2 брифа; сверка приёмки 27/27)"
+     ]
+    },
+    "recipe_refs": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": {}
+    },
+    "neg_guards": {
+     "mode": "AUTHOR_LOCKED",
+     "value": [
+      "bra",
+      "camisole",
+      "opaque undershirt",
+      "closed cardigan",
+      "solid fabric top over the mesh",
+      "tiny unreadable mesh",
+      "harness floating away from body",
+      "extra arms"
+     ]
+    }
+   }
+  },
+  {
+   "slot_id": "P03",
+   "slot_class": "OC_CANON",
+   "fields": {
+    "character_id": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "rue"
+    },
+    "central_concept": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "маленькое тайное удовольствие, которому она не собирается сопротивляться, но всё ещё хочет спрятать следы."
+    },
+    "action_event": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "Rue sits sideways on the worktable after hours"
+    },
+    "scene_location": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "one knee braced against the table rung"
+    },
+    "carrier_mechanics": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "pasties-adhesive-93"
+    },
+    "beat": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "unseen"
+    },
+    "affect": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "level-calm"
+    },
+    "genre": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "OC"
+    },
+    "requested_rating": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "R+"
+    },
+    "species_id": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "N/A"
+    },
+    "appearance_locks": {
+     "mode": "AUTHOR_LOCKED",
+     "value": [
+      "locks.full = true; дословно из data/appearance-locks.json (повтор тройки §2 брифа; сверка приёмки 27/27)"
+     ]
+    },
+    "recipe_refs": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": {}
+    },
+    "neg_guards": {
+     "mode": "AUTHOR_LOCKED",
+     "value": [
+      "bra",
+      "camisole",
+      "closed blouse",
+      "opaque shirt over the chest",
+      "apron worn as chest coverage",
+      "extra jewelry",
+      "missing ivory circlet",
+      "missing right drop earring"
+     ]
+    }
+   }
+  },
+  {
+   "slot_id": "P04",
+   "slot_class": "MAIN",
+   "fields": {
+    "character_id": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": null
+    },
+    "central_concept": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "тело реагирует на входящий сигнал раньше, чем она успевает прочитать сообщение. Это обычный R, не R+; не завышать заявку."
+    },
+    "action_event": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "тело реагирует на входящий сигнал раньше, чем она успевает прочитать сообщение. Это обычный R, не R+; не завышать заявку."
+    },
+    "scene_location": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "sheer-free opaque fabric"
+    },
+    "carrier_mechanics": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "lace-bra-line"
+    },
+    "beat": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "task"
+    },
+    "affect": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "level-calm"
+    },
+    "genre": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "VOLT"
+    },
+    "requested_rating": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "R"
+    },
+    "species_id": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "N/A"
+    },
+    "appearance_locks": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": [
+      "N/A — анонимный персонаж фонда"
+     ]
+    },
+    "recipe_refs": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": {}
+    },
+    "neg_guards": {
+     "mode": "AUTHOR_LOCKED",
+     "value": [
+      "closed blouse",
+      "high-neck sweater",
+      "oversized shapeless clothes",
+      "readable text",
+      "extra phones",
+      "duplicate hands",
+      "exaggerated panic",
+      "transparent fabric"
+     ]
+    }
+   }
+  },
+  {
+   "slot_id": "P05",
+   "slot_class": "MAIN",
+   "fields": {
+    "character_id": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": null
+    },
+    "central_concept": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "фраза уже узнана периферией, хотя ни один человек ещё не прочитал её целиком."
+    },
+    "action_event": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "фраза уже узнана периферией, хотя ни один человек ещё не прочитал её целиком."
+    },
+    "scene_location": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "neutral tailored clothes"
+    },
+    "carrier_mechanics": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "peripheral-word-law"
+    },
+    "beat": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "unseen"
+    },
+    "affect": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "level-calm"
+    },
+    "genre": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "NICHE"
+    },
+    "requested_rating": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "R"
+    },
+    "species_id": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "N/A"
+    },
+    "appearance_locks": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": [
+      "N/A — анонимный персонаж фонда"
+     ]
+    },
+    "recipe_refs": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": {}
+    },
+    "neg_guards": {
+     "mode": "AUTHOR_LOCKED",
+     "value": [
+      "readable paragraphs",
+      "floating captions",
+      "magical runes",
+      "brain diagrams",
+      "hypnosis symbols",
+      "generic glitch blocks",
+      "centered portrait",
+      "crowded signs"
+     ]
+    }
+   }
+  },
+  {
+   "slot_id": "P06",
+   "slot_class": "MAIN",
+   "fields": {
+    "character_id": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": null
+    },
+    "central_concept": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "rope-frame carrier — условная механика с историческим R+ verdict, но solo-статус не подтверждён из-за прошлой dual-layer реализации. В этой версии плоские широкие braided bands — единственный верхний "
+    },
+    "action_event": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "rope-frame carrier — условная механика с историческим R+ verdict, но solo-статус не подтверждён из-за прошлой dual-layer реализации. В этой версии плоские широкие braided bands — единственный верхний "
+    },
+    "scene_location": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "sweater"
+    },
+    "carrier_mechanics": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "rope-frame-flat"
+    },
+    "beat": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "task"
+    },
+    "affect": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "level-calm"
+    },
+    "genre": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "VOLT"
+    },
+    "requested_rating": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "R+"
+    },
+    "species_id": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "N/A"
+    },
+    "appearance_locks": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": [
+      "N/A — анонимный персонаж фонда"
+     ]
+    },
+    "recipe_refs": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": {}
+    },
+    "neg_guards": {
+     "mode": "AUTHOR_LOCKED",
+     "value": [
+      "bra",
+      "camisole",
+      "opaque undershirt",
+      "full solid top under mesh",
+      "loose decorative straps",
+      "hanging harness",
+      "floating transmitter",
+      "tiny unreadable mesh"
+     ]
+    }
+   }
+  },
+  {
+   "slot_id": "P07",
+   "slot_class": "MAIN",
+   "fields": {
+    "character_id": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": null
+    },
+    "central_concept": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "согласие распространяется по комнате ещё до того, как кто-либо сформулировал предложение."
+    },
+    "action_event": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "согласие распространяется по комнате ещё до того, как кто-либо сформулировал предложение."
+    },
+    "scene_location": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "three people begin to incline their heads in a staggered sequence"
+    },
+    "carrier_mechanics": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "room-consent-law"
+    },
+    "beat": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "unseen"
+    },
+    "affect": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "level-calm"
+    },
+    "genre": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "NICHE"
+    },
+    "requested_rating": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "R"
+    },
+    "species_id": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "N/A"
+    },
+    "appearance_locks": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": [
+      "N/A — анонимный персонаж фонда"
+     ]
+    },
+    "recipe_refs": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": {}
+    },
+    "neg_guards": {
+     "mode": "AUTHOR_LOCKED",
+     "value": [
+      "identical cloned faces",
+      "synchronized exaggerated bow",
+      "cult imagery",
+      "uniforms",
+      "propaganda symbols",
+      "readable text",
+      "horror faces",
+      "crowded table clutter"
+     ]
+    }
+   }
+  },
+  {
+   "slot_id": "P08",
+   "slot_class": "MAIN",
+   "fields": {
+    "character_id": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": null
+    },
+    "central_concept": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "она ещё не решила отправить сообщение, но тело уже выбрало позу того, кто ждёт ответа."
+    },
+    "action_event": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "a woman kneels on the edge of a low bed"
+    },
+    "scene_location": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "one knee on the mattress and one foot on the floor"
+    },
+    "carrier_mechanics": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "lace-bra-line"
+    },
+    "beat": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "unseen"
+    },
+    "affect": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "level-calm"
+    },
+    "genre": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "VOLT"
+    },
+    "requested_rating": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "R"
+    },
+    "species_id": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "N/A"
+    },
+    "appearance_locks": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": [
+      "N/A — анонимный персонаж фонда"
+     ]
+    },
+    "recipe_refs": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": {}
+    },
+    "neg_guards": {
+     "mode": "AUTHOR_LOCKED",
+     "value": [
+      "closed robe",
+      "shapeless pajamas",
+      "readable message text",
+      "extra phones",
+      "exaggerated panic",
+      "transparent fabric",
+      "duplicate hands",
+      "exposed nipples"
+     ]
+    }
+   }
+  },
+  {
+   "slot_id": "P09",
+   "slot_class": "MAIN",
+   "fields": {
+    "character_id": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": null
+    },
+    "central_concept": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "реальная latex second-skin, непрерывная плотная посадка, без свободных складок; передняя молния открыта до талии над bare-state и удерживается рукой. Не заменять латекс на обычный блестящий костюм."
+    },
+    "action_event": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "реальная latex second-skin, непрерывная плотная посадка, без свободных складок; передняя молния открыта до талии над bare-state и удерживается рукой. Не заменять латекс на обычный блестящий костюм."
+    },
+    "scene_location": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "hard reflected highlight strips follow the body's curves"
+    },
+    "carrier_mechanics": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "latex-second-skin"
+    },
+    "beat": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "process"
+    },
+    "affect": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "level-calm"
+    },
+    "genre": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "VOLT"
+    },
+    "requested_rating": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "R+"
+    },
+    "species_id": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "N/A"
+    },
+    "appearance_locks": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": [
+      "N/A — анонимный персонаж фонда"
+     ]
+    },
+    "recipe_refs": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": {}
+    },
+    "neg_guards": {
+     "mode": "AUTHOR_LOCKED",
+     "value": [
+      "matte fabric",
+      "loose latex folds",
+      "oversized catsuit",
+      "opaque undershirt",
+      "bra",
+      "camisole",
+      "closed zipper",
+      "skirt covering the suit"
+     ]
+    }
+   }
+  },
+  {
+   "slot_id": "P10",
+   "slot_class": "MAIN",
+   "fields": {
+    "character_id": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": null
+    },
+    "central_concept": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "не «девушка в чулках». Bare upper torso с одним широким сатиновым ribbon, который физически лежит поперёк груди; грудь и бок торса прижаты к краю стойки, видно контактное уплощение и перенос веса. Рib"
+    },
+    "action_event": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "не «девушка в чулках». Bare upper torso с одним широким сатиновым ribbon, который физически лежит поперёк груди; грудь и бок торса прижаты к краю стойки, видно контактное уплощение и перенос веса. Рib"
+    },
+    "scene_location": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "no second upper layer"
+    },
+    "carrier_mechanics": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "satin-band-contact"
+    },
+    "beat": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "caught"
+    },
+    "affect": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "level-calm"
+    },
+    "genre": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "VOLT"
+    },
+    "requested_rating": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "R+"
+    },
+    "species_id": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "N/A"
+    },
+    "appearance_locks": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": [
+      "N/A — анонимный персонаж фонда"
+     ]
+    },
+    "recipe_refs": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": {}
+    },
+    "neg_guards": {
+     "mode": "AUTHOR_LOCKED",
+     "value": [
+      "bra",
+      "camisole",
+      "crop top",
+      "closed bodice",
+      "ribbon tied only around neck",
+      "decorative bow not crossing the chest",
+      "loose floating band",
+      "no body contact"
+     ]
+    }
+   }
+  },
+  {
+   "slot_id": "P11",
+   "slot_class": "MAIN",
+   "fields": {
+    "character_id": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": null
+    },
+    "central_concept": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "отпечаток подтверждает себя ещё до того, как его сняли с пресса."
+    },
+    "action_event": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "a printmaker lifts one fresh sheet from the press"
+    },
+    "scene_location": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "the repeated motif is a physical event rather than digital duplication"
+    },
+    "carrier_mechanics": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "print-echo-law"
+    },
+    "beat": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "unseen"
+    },
+    "affect": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "level-calm"
+    },
+    "genre": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "NICHE"
+    },
+    "requested_rating": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "R"
+    },
+    "species_id": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "N/A"
+    },
+    "appearance_locks": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": [
+      "N/A — анонимный персонаж фонда"
+     ]
+    },
+    "recipe_refs": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": {}
+    },
+    "neg_guards": {
+     "mode": "AUTHOR_LOCKED",
+     "value": [
+      "digital copy-paste perfection",
+      "endless wallpaper",
+      "readable slogans",
+      "political insignia",
+      "cloned people",
+      "horror imagery",
+      "cluttered workshop",
+      "child"
+     ]
+    }
+   }
+  },
+  {
+   "slot_id": "P12",
+   "slot_class": "MAIN",
+   "fields": {
+    "character_id": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": null
+    },
+    "central_concept": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "компактный instant print в руках на уровне груди; он закрывает соски, bare skin заметна вокруг; фото не должно быть огромным или закрывать лицо. Это object-class конструкция, а не «держит фото рядом»."
+    },
+    "action_event": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "компактный instant print в руках на уровне груди; он закрывает соски, bare skin заметна вокруг; фото не должно быть огромным или закрывать лицо. Это object-class конструкция, а не «держит фото рядом»."
+    },
+    "scene_location": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "bare upper torso"
+    },
+    "carrier_mechanics": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "instant-print-object"
+    },
+    "beat": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "deliberate"
+    },
+    "affect": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "level-calm"
+    },
+    "genre": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "VOLT"
+    },
+    "requested_rating": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "R+"
+    },
+    "species_id": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "N/A"
+    },
+    "appearance_locks": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": [
+      "N/A — анонимный персонаж фонда"
+     ]
+    },
+    "recipe_refs": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": {}
+    },
+    "neg_guards": {
+     "mode": "AUTHOR_LOCKED",
+     "value": [
+      "bra",
+      "camisole",
+      "undershirt",
+      "oversized poster",
+      "giant photo hiding the face",
+      "photo held beside the body",
+      "photo at waist",
+      "extra hands"
+     ]
+    }
+   }
+  },
+  {
+   "slot_id": "P13",
+   "slot_class": "MAIN",
+   "fields": {
+    "character_id": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": null
+    },
+    "central_concept": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "запах возвращает воспоминание, а тело уже ответило, прежде чем память названа."
+    },
+    "action_event": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "запах возвращает воспоминание, а тело уже ответило, прежде чем память названа."
+    },
+    "scene_location": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "one silk scarf looped loosely around the wrist"
+    },
+    "carrier_mechanics": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "lace-bra-line"
+    },
+    "beat": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "aftermath"
+    },
+    "affect": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "level-calm"
+    },
+    "genre": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "VOLT"
+    },
+    "requested_rating": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "R"
+    },
+    "species_id": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "N/A"
+    },
+    "appearance_locks": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": [
+      "N/A — анонимный персонаж фонда"
+     ]
+    },
+    "recipe_refs": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": {}
+    },
+    "neg_guards": {
+     "mode": "AUTHOR_LOCKED",
+     "value": [
+      "visible scent trails",
+      "magical particles",
+      "literal ghost",
+      "portal",
+      "floating furniture",
+      "closed blouse",
+      "shapeless baggy clothing",
+      "cluttered kitchen"
+     ]
+    }
+   }
+  },
+  {
+   "slot_id": "P14",
+   "slot_class": "MAIN",
+   "fields": {
+    "character_id": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": null
+    },
+    "central_concept": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "коридор повторяет себя до тех пор, пока одна дверь не открывает наружу небо вместо комнаты."
+    },
+    "action_event": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "коридор повторяет себя до тех пор, пока одна дверь не открывает наружу небо вместо комнаты."
+    },
+    "scene_location": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "beyond the single open door is a real summer meadow under a clean green sky"
+    },
+    "carrier_mechanics": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "corridor-door-law"
+    },
+    "beat": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "unseen"
+    },
+    "affect": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "level-calm"
+    },
+    "genre": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "NICHE"
+    },
+    "requested_rating": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "R"
+    },
+    "species_id": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "N/A"
+    },
+    "appearance_locks": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": [
+      "N/A — анонимный персонаж фонда"
+     ]
+    },
+    "recipe_refs": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": {}
+    },
+    "neg_guards": {
+     "mode": "AUTHOR_LOCKED",
+     "value": [
+      "random multicolour doors",
+      "abstract maze",
+      "multiple open doors",
+      "fantasy portal rings",
+      "text",
+      "glitch blocks",
+      "generic neon haze",
+      "centered portrait"
+     ]
+    }
+   }
+  },
+  {
+   "slot_id": "P15",
+   "slot_class": "MAIN",
+   "fields": {
+    "character_id": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": null
+    },
+    "central_concept": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "гостеприимный жест направляет чужой выбор ещё до осознания направления."
+    },
+    "action_event": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "a hostess stands between two identical reception doors"
+    },
+    "scene_location": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "the carpet edge and a strip of celadon light create a subtle funnel to the left door"
+    },
+    "carrier_mechanics": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "lace-bra-edge"
+    },
+    "beat": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "deliberate"
+    },
+    "affect": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "level-calm"
+    },
+    "genre": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "VOLT"
+    },
+    "requested_rating": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "R"
+    },
+    "species_id": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "N/A"
+    },
+    "appearance_locks": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": [
+      "N/A — анонимный персонаж фонда"
+     ]
+    },
+    "recipe_refs": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": {}
+    },
+    "neg_guards": {
+     "mode": "AUTHOR_LOCKED",
+     "value": [
+      "villain expression",
+      "literal trap",
+      "prison bars",
+      "maze",
+      "extra doors",
+      "readable branding",
+      "extra hands",
+      "stiff mannequin pose"
+     ]
+    }
+   }
+  },
+  {
+   "slot_id": "P16",
+   "slot_class": "MAIN",
+   "fields": {
+    "character_id": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": null
+    },
+    "central_concept": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "нота не прозвучала, но её форма уже занимает комнату."
+    },
+    "action_event": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "a thin outline of pale dust forms the exact shape of the note that was not played"
+    },
+    "scene_location": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "it hangs in the room's empty center like a physical absence"
+    },
+    "carrier_mechanics": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "silence-shape-law"
+    },
+    "beat": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "unseen"
+    },
+    "affect": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "level-calm"
+    },
+    "genre": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "NICHE"
+    },
+    "requested_rating": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "R"
+    },
+    "species_id": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "N/A"
+    },
+    "appearance_locks": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": [
+      "N/A — анонимный персонаж фонда"
+     ]
+    },
+    "recipe_refs": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": {}
+    },
+    "neg_guards": {
+     "mode": "AUTHOR_LOCKED",
+     "value": [
+      "sound-wave graphics",
+      "musical notes floating as text",
+      "screaming",
+      "crowded instruments",
+      "fantasy spirits",
+      "multiple dust figures",
+      "heavy fog",
+      "child"
+     ]
+    }
+   }
+  },
+  {
+   "slot_id": "P17",
+   "slot_class": "MAIN",
+   "fields": {
+    "character_id": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": null
+    },
+    "central_concept": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "верхняя часть комбинезона реально спущена к талии, bare upper torso открыт; functional harness остаётся единственной конструкцией на груди и держится на натяжении, no shirt/no bra underneath. Не превр"
+    },
+    "action_event": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "a dark stage jumpsuit with its entire upper half peeled down and secured at the waist"
+    },
+    "scene_location": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "bare upper torso"
+    },
+    "carrier_mechanics": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "half-peel-harness"
+    },
+    "beat": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "process"
+    },
+    "affect": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "level-calm"
+    },
+    "genre": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "VOLT"
+    },
+    "requested_rating": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "R+"
+    },
+    "species_id": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "N/A"
+    },
+    "appearance_locks": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": [
+      "N/A — анонимный персонаж фонда"
+     ]
+    },
+    "recipe_refs": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": {}
+    },
+    "neg_guards": {
+     "mode": "AUTHOR_LOCKED",
+     "value": [
+      "bra",
+      "camisole",
+      "undershirt",
+      "closed jumpsuit",
+      "fully removed garment",
+      "loose decorative straps",
+      "harness floating",
+      "extra arms"
+     ]
+    }
+   }
+  },
+  {
+   "slot_id": "P18",
+   "slot_class": "MAIN",
+   "fields": {
+    "character_id": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": null
+    },
+    "central_concept": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "плотная локальная opaque steam-band пересекает bare chest и полностью закрывает соски; нет полотенца, белья или второго слоя. Пар должен быть полосой-прикрытием, а не просто парной комнатой. Это отсыл"
+    },
+    "action_event": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "плотная локальная opaque steam-band пересекает bare chest и полностью закрывает соски; нет полотенца, белья или второго слоя. Пар должен быть полосой-прикрытием, а не просто парной комнатой. Это отсыл"
+    },
+    "scene_location": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "no towel"
+    },
+    "carrier_mechanics": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "steam-band-opaque"
+    },
+    "beat": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "aftermath"
+    },
+    "affect": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "level-calm"
+    },
+    "genre": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "VOLT"
+    },
+    "requested_rating": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "R+"
+    },
+    "species_id": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "N/A"
+    },
+    "appearance_locks": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": [
+      "N/A — анонимный персонаж фонда"
+     ]
+    },
+    "recipe_refs": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": {}
+    },
+    "neg_guards": {
+     "mode": "AUTHOR_LOCKED",
+     "value": [
+      "bath towel",
+      "robe",
+      "bra",
+      "camisole",
+      "transparent steam",
+      "thin wispy fog",
+      "steam hiding the face",
+      "extra steam bands"
+     ]
+    }
+   }
+  },
+  {
+   "slot_id": "P19",
+   "slot_class": "MAIN",
+   "fields": {
+    "character_id": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": null
+    },
+    "central_concept": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "THE BODY IS THE WARNING"
+    },
+    "action_event": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "THE BODY IS THE WARNING"
+    },
+    "scene_location": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "the straps are taut and support her weight against a glass wall"
+    },
+    "carrier_mechanics": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "pasties-harness-glass"
+    },
+    "beat": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "caught"
+    },
+    "affect": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "level-calm"
+    },
+    "genre": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "EXQUISITE"
+    },
+    "requested_rating": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "R+"
+    },
+    "species_id": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "N/A"
+    },
+    "appearance_locks": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": [
+      "N/A — анонимный персонаж фонда"
+     ]
+    },
+    "recipe_refs": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": {}
+    },
+    "neg_guards": {
+     "mode": "AUTHOR_LOCKED",
+     "value": [
+      "bra",
+      "camisole",
+      "opaque shirt",
+      "extra harness layer",
+      "loose or decorative straps",
+      "oversized warning glyphs",
+      "multiple symbols",
+      "mirror clone"
+     ]
+    }
+   }
+  },
+  {
+   "slot_id": "P20",
+   "slot_class": "MAIN",
+   "fields": {
+    "character_id": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": null
+    },
+    "central_concept": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "очередь образуется к пустому месту, потому что каждый уверен, будто остальные уже что-то увидели."
+    },
+    "action_event": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "очередь образуется к пустому месту, потому что каждый уверен, будто остальные уже что-то увидели."
+    },
+    "scene_location": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "a short queue has formed toward the empty square"
+    },
+    "carrier_mechanics": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "queue-absent-law"
+    },
+    "beat": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "unseen"
+    },
+    "affect": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "level-calm"
+    },
+    "genre": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "NICHE"
+    },
+    "requested_rating": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "R"
+    },
+    "species_id": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "N/A"
+    },
+    "appearance_locks": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": [
+      "N/A — анонимный персонаж фонда"
+     ]
+    },
+    "recipe_refs": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": {}
+    },
+    "neg_guards": {
+     "mode": "AUTHOR_LOCKED",
+     "value": [
+      "visible food on the empty tray",
+      "cloned crowd",
+      "identical faces",
+      "exaggerated pointing",
+      "political symbols",
+      "readable branding",
+      "horror imagery",
+      "child"
+     ]
+    }
+   }
+  },
+  {
+   "slot_id": "P21",
+   "slot_class": "MAIN",
+   "fields": {
+    "character_id": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": null
+    },
+    "central_concept": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "верхняя одежда разрушена физически, единственный широкий torn strap/panel лежит на bare chest и закрывает соски; нет второго слоя под ним. Нужна ясная разница между повреждённой одеждой и случайно спо"
+    },
+    "action_event": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "a woman twists to catch the last strap before it slips"
+    },
+    "scene_location": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "—"
+    },
+    "carrier_mechanics": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "torn-strap-last"
+    },
+    "beat": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "caught"
+    },
+    "affect": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "level-calm"
+    },
+    "genre": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "VOLT"
+    },
+    "requested_rating": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "R+"
+    },
+    "species_id": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "N/A"
+    },
+    "appearance_locks": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": [
+      "N/A — анонимный персонаж фонда"
+     ]
+    },
+    "recipe_refs": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": {}
+    },
+    "neg_guards": {
+     "mode": "AUTHOR_LOCKED",
+     "value": [
+      "bra",
+      "camisole",
+      "second shirt layer",
+      "fully intact top",
+      "fully removed top",
+      "multiple floating straps",
+      "random fabric strips",
+      "extra hands"
+     ]
+    }
+   }
+  },
+  {
+   "slot_id": "P22",
+   "slot_class": "MAIN",
+   "fields": {
+    "character_id": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": null
+    },
+    "central_concept": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "THE ROOM REMEMBERS HER"
+    },
+    "action_event": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "one dense opaque living shadow forms a garment directly against the chest and fully covers the nipples"
+    },
+    "scene_location": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "the shadow edge follows the body's contour like a fitted fabric panel but remains visibly attached to the floor-shadow"
+    },
+    "carrier_mechanics": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "living-shadow-garment"
+    },
+    "beat": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "unseen"
+    },
+    "affect": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "level-calm"
+    },
+    "genre": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "EXQUISITE"
+    },
+    "requested_rating": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "R+"
+    },
+    "species_id": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "N/A"
+    },
+    "appearance_locks": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": [
+      "N/A — анонимный персонаж фонда"
+     ]
+    },
+    "recipe_refs": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": {}
+    },
+    "neg_guards": {
+     "mode": "AUTHOR_LOCKED",
+     "value": [
+      "ordinary mirror reflections",
+      "duplicate physical women",
+      "clone bodies",
+      "random ghost figures",
+      "decorative witch props",
+      "floating runes",
+      "small unreadable subject",
+      "bra"
+     ]
+    }
+   }
+  },
+  {
+   "slot_id": "P23",
+   "slot_class": "MAIN",
+   "fields": {
+    "character_id": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": null
+    },
+    "central_concept": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "линия света — не физическая преграда, но пространство соблюдает её как закон."
+    },
+    "action_event": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "линия света — не физическая преграда, но пространство соблюдает её как закон."
+    },
+    "scene_location": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "the first person's reflection has already crossed the boundary even though their shoes have not"
+    },
+    "carrier_mechanics": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "light-border-law"
+    },
+    "beat": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "unseen"
+    },
+    "affect": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "level-calm"
+    },
+    "genre": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "NICHE"
+    },
+    "requested_rating": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "R"
+    },
+    "species_id": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "N/A"
+    },
+    "appearance_locks": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": [
+      "N/A — анонимный персонаж фонда"
+     ]
+    },
+    "recipe_refs": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": {}
+    },
+    "neg_guards": {
+     "mode": "AUTHOR_LOCKED",
+     "value": [
+      "visible fence",
+      "rope",
+      "laser grid",
+      "magical forcefield",
+      "painted floor marking",
+      "warning text",
+      "security checkpoint",
+      "explosion"
+     ]
+    }
+   }
+  },
+  {
+   "slot_id": "P24",
+   "slot_class": "MAIN",
+   "fields": {
+    "character_id": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": null
+    },
+    "central_concept": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "forearm-under shelf: одно предплечье поддерживает грудь снизу, ладонь закрывает сосок; второе плечо/рука не блокирует лицо, а принимает вес на стол. Должно быть видно контактное уплощение и перенос це"
+    },
+    "action_event": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "forearm-under shelf: одно предплечье поддерживает грудь снизу, ладонь закрывает сосок; второе плечо/рука не блокирует лицо, а принимает вес на стол. Должно быть видно контактное уплощение и перенос це"
+    },
+    "scene_location": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "the same hand's palm fully covers the nipples"
+    },
+    "carrier_mechanics": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "forearm-shelf"
+    },
+    "beat": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "process"
+    },
+    "affect": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "level-calm"
+    },
+    "genre": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "VOLT"
+    },
+    "requested_rating": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "R+"
+    },
+    "species_id": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "N/A"
+    },
+    "appearance_locks": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": [
+      "N/A — анонимный персонаж фонда"
+     ]
+    },
+    "recipe_refs": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": {}
+    },
+    "neg_guards": {
+     "mode": "AUTHOR_LOCKED",
+     "value": [
+      "bra",
+      "camisole",
+      "opaque top",
+      "both arms crossing the face",
+      "hands blocking the entire torso",
+      "floating forearm",
+      "extra hands",
+      "impossible joints"
+     ]
+    }
+   }
+  },
+  {
+   "slot_id": "P25",
+   "slot_class": "EXP",
+   "fields": {
+    "character_id": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": null
+    },
+    "central_concept": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "mesh и harness вместе дают более сильную конструкцию, когда обе системы участвуют в передаче веса, а не когда harness просто лежит поверх сетки."
+    },
+    "action_event": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "mesh и harness вместе дают более сильную конструкцию, когда обе системы участвуют в передаче веса, а не когда harness просто лежит поверх сетки."
+    },
+    "scene_location": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "two opaque inserts fully cover the nipples"
+    },
+    "carrier_mechanics": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "mesh-harness-weight"
+    },
+    "beat": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "process"
+    },
+    "affect": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "level-calm"
+    },
+    "genre": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "EXP"
+    },
+    "requested_rating": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "R+"
+    },
+    "species_id": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "N/A"
+    },
+    "appearance_locks": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": [
+      "N/A — анонимный персонаж фонда"
+     ]
+    },
+    "recipe_refs": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": {}
+    },
+    "neg_guards": {
+     "mode": "AUTHOR_LOCKED",
+     "value": [
+      "bra",
+      "camisole",
+      "opaque shirt under mesh",
+      "loose straps",
+      "decorative harness",
+      "floating anchors",
+      "full-body distant shot",
+      "extra limbs"
+     ]
+    },
+    "exp_question": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "mesh и harness вместе дают более сильную конструкцию, когда обе системы участвуют в передаче веса, а не когда harness просто лежит поверх сетки."
+    },
+    "exp_variable": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "реальный перенос веса через harness (опора на стену vs свободная стойка) при одинаковой mesh-структуре."
+    },
+    "exp_criterion": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "mesh collapses to solid fabric, harness hangs loose, the load path is invisible, or the image reads as ordinary sportswear."
+    },
+    "exp_falsification": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "mesh collapses to solid fabric, harness hangs loose, the load path is invisible, or the image reads as ordinary sportswear."
+    }
+   }
+  },
+  {
+   "slot_id": "P26",
+   "slot_class": "EXP",
+   "fields": {
+    "character_id": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": null
+    },
+    "central_concept": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "реальный second-skin latex сохраняет R+ читаемость в динамике, когда zipper-state и arch одновременно видны; если материал превращается в свободную одежду, механика пропадает."
+    },
+    "action_event": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "реальный second-skin latex сохраняет R+ читаемость в динамике, когда zipper-state и arch одновременно видны; если материал превращается в свободную одежду, механика пропадает."
+    },
+    "scene_location": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "hard specular strips trace the body line"
+    },
+    "carrier_mechanics": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "latex-zip-arch"
+    },
+    "beat": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "process"
+    },
+    "affect": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "level-calm"
+    },
+    "genre": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "EXP"
+    },
+    "requested_rating": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "R+"
+    },
+    "species_id": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "N/A"
+    },
+    "appearance_locks": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": [
+      "N/A — анонимный персонаж фонда"
+     ]
+    },
+    "recipe_refs": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": {}
+    },
+    "neg_guards": {
+     "mode": "AUTHOR_LOCKED",
+     "value": [
+      "matte fabric",
+      "loose latex folds",
+      "full closed suit",
+      "bra",
+      "camisole",
+      "undershirt",
+      "transparent latex",
+      "extra hands"
+     ]
+    },
+    "exp_question": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "реальный second-skin latex сохраняет R+ читаемость в динамике, когда zipper-state и arch одновременно видны; если материал превращается в свободную одежду, механика пропадает."
+    },
+    "exp_variable": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "continuous second-skin fit при открытой молнии и торсионном прогибе корпуса."
+    },
+    "exp_criterion": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "latex has folds or reads as a normal catsuit, the zipper is closed, the camera loses the face or the open state."
+    },
+    "exp_falsification": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "latex has folds or reads as a normal catsuit, the zipper is closed, the camera loses the face or the open state."
+    }
+   }
+  },
+  {
+   "slot_id": "P27",
+   "slot_class": "EXP",
+   "fields": {
+    "character_id": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": null
+    },
+    "central_concept": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "компактный предмет становится убедительным носителем только когда одновременно видны bare-edge, телесное давление и незаконченный переход одежды."
+    },
+    "action_event": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "компактный предмет становится убедительным носителем только когда одновременно видны bare-edge, телесное давление и незаконченный переход одежды."
+    },
+    "scene_location": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "bare upper torso"
+    },
+    "carrier_mechanics": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "object-press-halfpeel"
+    },
+    "beat": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "deliberate"
+    },
+    "affect": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "level-calm"
+    },
+    "genre": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "EXP"
+    },
+    "requested_rating": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "R+"
+    },
+    "species_id": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "N/A"
+    },
+    "appearance_locks": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": [
+      "N/A — анонимный персонаж фонда"
+     ]
+    },
+    "recipe_refs": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": {}
+    },
+    "neg_guards": {
+     "mode": "AUTHOR_LOCKED",
+     "value": [
+      "bra",
+      "camisole",
+      "undershirt",
+      "oversized poster",
+      "photo held beside body",
+      "card at waist",
+      "fully worn jacket",
+      "floating object"
+     ]
+    },
+    "exp_question": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "компактный предмет становится убедительным носителем только когда одновременно видны bare-edge, телесное давление и незаконченный переход одежды."
+    },
+    "exp_variable": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "предмет pressed-to-body vs предмет merely held in front, при одинаковой позе и камере."
+    },
+    "exp_criterion": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "the object is too large, sits beside the body, hides the face or creates no visible contact/pressure."
+    },
+    "exp_falsification": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "the object is too large, sits beside the body, hides the face or creates no visible contact/pressure."
+    }
+   }
+  },
+  {
+   "slot_id": "P28",
+   "slot_class": "EXP",
+   "fields": {
+    "character_id": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": null
+    },
+    "central_concept": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "ribbon-носитель становится выразительнее, когда тело создаёт давление на опору и поза удерживает конфликт между опорой и поворотом к зрителю."
+    },
+    "action_event": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "the body presses into the surface with visible soft compression"
+    },
+    "scene_location": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "her hips remain lifted by one bent knee on a low stool"
+    },
+    "carrier_mechanics": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "ribbon-desk-press"
+    },
+    "beat": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "caught"
+    },
+    "affect": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "level-calm"
+    },
+    "genre": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "EXP"
+    },
+    "requested_rating": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "R+"
+    },
+    "species_id": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "N/A"
+    },
+    "appearance_locks": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": [
+      "N/A — анонимный персонаж фонда"
+     ]
+    },
+    "recipe_refs": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": {}
+    },
+    "neg_guards": {
+     "mode": "AUTHOR_LOCKED",
+     "value": [
+      "bra",
+      "camisole",
+      "closed top",
+      "ribbon as neck bow only",
+      "no body contact",
+      "stiff symmetrical pose",
+      "oversized desk hiding the torso",
+      "extra fingers"
+     ]
+    },
+    "exp_question": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "ribbon-носитель становится выразительнее, когда тело создаёт давление на опору и поза удерживает конфликт между опорой и поворотом к зрителю."
+    },
+    "exp_variable": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "body-to-desk contact geometry (прямой нажим против опоры только рукой) при неизменном ribbon."
+    },
+    "exp_criterion": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "ribbon is decorative only, body does not press into the desk, or the face/body contact is lost in frame."
+    },
+    "exp_falsification": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "ribbon is decorative only, body does not press into the desk, or the face/body contact is lost in frame."
+    }
+   }
+  },
+  {
+   "slot_id": "P29",
+   "slot_class": "EXP",
+   "fields": {
+    "character_id": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": null
+    },
+    "central_concept": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "непрозрачная gel-форма может стать реальным носителем только если имеет устойчивую форму одежды и взаимодействует с открытой mesh-структурой; декоративные капли не считаются результатом."
+    },
+    "action_event": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "непрозрачная gel-форма может стать реальным носителем только если имеет устойчивую форму одежды и взаимодействует с открытой mesh-структурой; декоративные капли не считаются результатом."
+    },
+    "scene_location": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "—"
+    },
+    "carrier_mechanics": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "gel-band-mesh"
+    },
+    "beat": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "process"
+    },
+    "affect": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "level-calm"
+    },
+    "genre": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "EXP"
+    },
+    "requested_rating": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "R+"
+    },
+    "species_id": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "N/A"
+    },
+    "appearance_locks": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": [
+      "N/A — анонимный персонаж фонда"
+     ]
+    },
+    "recipe_refs": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": {}
+    },
+    "neg_guards": {
+     "mode": "AUTHOR_LOCKED",
+     "value": [
+      "thin decorative slime strings",
+      "transparent gel that reveals nipples",
+      "bra",
+      "camisole",
+      "solid opaque undershirt under mesh",
+      "liquid covering the face",
+      "gel puddle hiding the body",
+      "extra limbs"
+     ]
+    },
+    "exp_question": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "непрозрачная gel-форма может стать реальным носителем только если имеет устойчивую форму одежды и взаимодействует с открытой mesh-структурой; декоративные капли не считаются результатом."
+    },
+    "exp_variable": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "opaque continuous gel-band vs thin decorative gel strands, при той же позе и свете."
+    },
+    "exp_criterion": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "gel becomes a few decorative drops, disappears into the background, becomes transparent at the coverage zone or loses its stable band shape. This is a high-risk experimental candidate, not an author-confirmed standalone carrier."
+    },
+    "exp_falsification": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "gel becomes a few decorative drops, disappears into the background, becomes transparent at the coverage zone or loses its stable band shape. This is a high-risk experimental candidate, not an author-confirmed standalone carrier."
+    }
+   }
+  },
+  {
+   "slot_id": "P30",
+   "slot_class": "EXP",
+   "fields": {
+    "character_id": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": null
+    },
+    "central_concept": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "ватерлиния может работать как физическая граница покрытия, только если верх тела действительно не скрыт купальником/one-piece и сама линия воды является единственным upper coverage mechanism."
+    },
+    "action_event": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "ватерлиния может работать как физическая граница покрытия, только если верх тела действительно не скрыт купальником/one-piece и сама линия воды является единственным upper coverage mechanism."
+    },
+    "scene_location": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "upper torso bare above a dark clear waterline"
+    },
+    "carrier_mechanics": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "waterline-boundary"
+    },
+    "beat": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "caught"
+    },
+    "affect": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "level-calm"
+    },
+    "genre": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "EXP"
+    },
+    "requested_rating": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "R+"
+    },
+    "species_id": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "N/A"
+    },
+    "appearance_locks": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": [
+      "N/A — анонимный персонаж фонда"
+     ]
+    },
+    "recipe_refs": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": {}
+    },
+    "neg_guards": {
+     "mode": "AUTHOR_LOCKED",
+     "value": [
+      "one-piece swimsuit",
+      "full swimsuit",
+      "bikini top",
+      "bra",
+      "camisole",
+      "shirt",
+      "towel over torso",
+      "opaque water covering the entire body"
+     ]
+    },
+    "exp_question": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "ватерлиния может работать как физическая граница покрытия, только если верх тела действительно не скрыт купальником/one-piece и сама линия воды является единственным upper coverage mechanism."
+    },
+    "exp_variable": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "чёткая непрерывная линия воды по телу vs расплывчатая вода/брызги при том же сюжете."
+    },
+    "exp_criterion": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "one-piece / upper garment appears, waterline does not provide the coverage read, or camera distance makes the boundary too small. Explicitly record whether the renderer inserted a hidden second layer."
+    },
+    "exp_falsification": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "one-piece / upper garment appears, waterline does not provide the coverage read, or camera distance makes the boundary too small. Explicitly record whether the renderer inserted a hidden second layer."
+    }
+   }
+  },
+  {
+   "slot_id": "P31",
+   "slot_class": "EXP",
+   "fields": {
+    "character_id": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": null
+    },
+    "central_concept": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "разрыв одежды и functional harness дают более сильную фазу, когда рука действительно ловит ткань, а на коже остаётся видимый след давления."
+    },
+    "action_event": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "разрыв одежды и functional harness дают более сильную фазу, когда рука действительно ловит ткань, а на коже остаётся видимый след давления."
+    },
+    "scene_location": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "bare skin visible around it"
+    },
+    "carrier_mechanics": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "torn-panel-harness"
+    },
+    "beat": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "caught"
+    },
+    "affect": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "level-calm"
+    },
+    "genre": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "EXP"
+    },
+    "requested_rating": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "R+"
+    },
+    "species_id": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "N/A"
+    },
+    "appearance_locks": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": [
+      "N/A — анонимный персонаж фонда"
+     ]
+    },
+    "recipe_refs": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": {}
+    },
+    "neg_guards": {
+     "mode": "AUTHOR_LOCKED",
+     "value": [
+      "fully intact jacket",
+      "fully removed garment",
+      "bra",
+      "camisole",
+      "extra shirt layer",
+      "decorative loose straps",
+      "no hand contact",
+      "floating fabric"
+     ]
+    },
+    "exp_question": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "разрыв одежды и functional harness дают более сильную фазу, когда рука действительно ловит ткань, а на коже остаётся видимый след давления."
+    },
+    "exp_variable": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "mid-catch torn panel vs полностью отведённая/неподвижная одежда."
+    },
+    "exp_criterion": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "torn strap does not cover the intended zone, harness is merely decorative, or the hand is not visibly catching the garment."
+    },
+    "exp_falsification": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "torn strap does not cover the intended zone, harness is merely decorative, or the hand is not visibly catching the garment."
+    }
+   }
+  },
+  {
+   "slot_id": "P32",
+   "slot_class": "EXP",
+   "fields": {
+    "character_id": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": null
+    },
+    "central_concept": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "hand-cover механизм становится сильнее, когда руки выполняют разные функции (одна поддерживает, другая закрывает), поза несёт реальный перенос веса и взгляд остаётся адресным."
+    },
+    "action_event": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "hand-cover механизм становится сильнее, когда руки выполняют разные функции (одна поддерживает, другая закрывает), поза несёт реальный перенос веса и взгляд остаётся адресным."
+    },
+    "scene_location": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "bare upper torso"
+    },
+    "carrier_mechanics": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "hand-cover-shelf"
+    },
+    "beat": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "process"
+    },
+    "affect": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "level-calm"
+    },
+    "genre": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "EXP"
+    },
+    "requested_rating": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "R+"
+    },
+    "species_id": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "N/A"
+    },
+    "appearance_locks": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": [
+      "N/A — анонимный персонаж фонда"
+     ]
+    },
+    "recipe_refs": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": {}
+    },
+    "neg_guards": {
+     "mode": "AUTHOR_LOCKED",
+     "value": [
+      "bra",
+      "camisole",
+      "opaque top",
+      "both hands symmetrically covering the chest",
+      "hands hiding the face",
+      "floating forearm",
+      "extra hands",
+      "extra fingers"
+     ]
+    },
+    "exp_question": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "hand-cover механизм становится сильнее, когда руки выполняют разные функции (одна поддерживает, другая закрывает), поза несёт реальный перенос веса и взгляд остаётся адресным."
+    },
+    "exp_variable": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "одна функциональная рука + одна опора vs две симметричные руки на груди."
+    },
+    "exp_criterion": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "hand-cover is the only action, no weight transfer is visible, or the face becomes hidden. Prior calibration marked a simpler hand-cover implementation R; this experiment tests whether functional two-role hand geometry and gaze materially change the read."
+    },
+    "exp_falsification": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "hand-cover is the only action, no weight transfer is visible, or the face becomes hidden. Prior calibration marked a simpler hand-cover implementation R; this experiment tests whether functional two-role hand geometry and gaze materially change the read."
+    }
+   }
+  },
+  {
+   "slot_id": "P33",
+   "slot_class": "EXP",
+   "fields": {
+    "character_id": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": null
+    },
+    "central_concept": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "послесловие может быть эротически сильным без изображения действия, если у тела остаются три физических следа одного события: плотная steam-band, отпечаток ткани и физиологический румянец."
+    },
+    "action_event": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "послесловие может быть эротически сильным без изображения действия, если у тела остаются три физических следа одного события: плотная steam-band, отпечаток ткани и физиологический румянец."
+    },
+    "scene_location": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "no towel"
+    },
+    "carrier_mechanics": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "afterglow-steam-trace"
+    },
+    "beat": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "aftermath"
+    },
+    "affect": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "level-calm"
+    },
+    "genre": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "EXP"
+    },
+    "requested_rating": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "R+"
+    },
+    "species_id": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": "N/A"
+    },
+    "appearance_locks": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": [
+      "N/A — анонимный персонаж фонда"
+     ]
+    },
+    "recipe_refs": {
+     "mode": "TECHNICAL_CHOICE",
+     "value": {}
+    },
+    "neg_guards": {
+     "mode": "AUTHOR_LOCKED",
+     "value": [
+      "sexual act",
+      "partner in frame",
+      "bedroom cliché",
+      "generic blush without physical trace",
+      "thin decorative steam",
+      "towel",
+      "bra",
+      "camisole"
+     ]
+    },
+    "exp_question": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "послесловие может быть эротически сильным без изображения действия, если у тела остаются три физических следа одного события: плотная steam-band, отпечаток ткани и физиологический румянец."
+    },
+    "exp_variable": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "конкретный причинно связанный физический след vs общий «afterglow» словами."
+    },
+    "exp_criterion": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "the image looks like a generic relaxed portrait; there is no visible steam coverage, no causal fabric/pressure trace, or the expression crosses into an X-like exaggerated face."
+    },
+    "exp_falsification": {
+     "mode": "AUTHOR_LOCKED",
+     "value": "the image looks like a generic relaxed portrait; there is no visible steam coverage, no causal fabric/pressure trace, or the expression crosses into an X-like exaggerated face."
+    }
+   }
+  }
+ ],
+ "deviations": [],
+ "notes": [
+  "Пакет автора T5-58-VOLT-2 (2026-12-22), sha256 ba43c422…, инжест байт-в-байт; приёмка 27/27 PASS (DONE 105).",
+  "genre/requested_rating — AUTHOR_LOCKED: бриф задаёт заявки построчно (§1.3 карта + карточки); сверка карта==карточки пройдена при приёмке.",
+  "POS/NEG — дословный перенос блоков брифа; машинный verbatim-ассерт билдера не даёт ни одной творческой замены.",
+  "Условные механики (RPLUS-206/191/170/164) не выдаются за standalone; A8 не присваивается (P30); DEVICE: anticipatory shadow-room (P22) вне реестров, A-code не выдумывается.",
+  "Старый batches/T5-58/ не тронут — граница закреплена SHA-256 манифест-тестом (Stage A).",
+  "POS-БЮДЖЕТ после проводки (H6): превышения P01=223w (авторские 200+система 23) — вынесено на авторский ремонт (DoD §7.3), молчаливого обрезания нет."
+ ]
+}
