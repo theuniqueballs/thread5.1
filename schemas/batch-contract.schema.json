@@ -6,7 +6,11 @@
   "type": "object",
   "required": ["batch_id", "title", "mode", "theme", "standard", "rotation_window", "concepts", "slots"],
   "properties": {
-    "batch_id": {"type": "string", "pattern": "^T5-[0-9]+$"},
+    "batch_id": {
+      "type": "string",
+      "pattern": "^T5-[0-9]+(?:-[A-Z0-9-]+)?$",
+      "description": "базовый номер + опциональный ВЕРХНЕРАГИСТРОВЫЙ суффикс через дефис (прецедент T5-42-beta; T5-58-VOLT-2 — отдельная творческая версия старой партии, бриф §7.1.3 2026-12-23: минимальное расширение паттерна, сортировка/исторические партии не меняются)"
+    },
     "title": {"type": "string"},
     "mode": {
       "enum": ["CLOCK", "LAB"],
