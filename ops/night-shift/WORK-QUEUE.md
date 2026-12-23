@@ -4120,5 +4120,4 @@ rplus_lab: ORACLE INTEGRATED + 229 + CANON COLE (тест зелёный) ·
 стадии 2 (04:05 МСК). РЕНДЕРОВ 0; новых партий 0; PAT не печатался.
 Отчёт: ops/night-shift/audits/2026-12-23-post-integration-audit.md.
 
-SHA записи DONE 109: вписывание — следом, прецедент
-10e4cb7/9a6df8f/faad1e4.
+SHA записи DONE 109 (`ba86ee9`) вписан в WORK-QUEUE — прецедент 10e4cb7/9a6df8f/faad1e4.
