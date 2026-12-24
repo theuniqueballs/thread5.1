@@ -96,5 +96,4 @@ planets/LAWS-V1 (п. «оставлено в v2-beta»).
 
 ## Удалённый SHA рабочей ветки
 
-`git ls-remote --heads origin flash/5.1` — см. инскрипцию внизу
-(вписывается после финального пуша Stage D).
+Stage C+D: `a13df08e4467960e3ca3afb8b72c33a7e7f11e1b` · ls-remote == HEAD (байт-в-байт, 2026-12-25).
