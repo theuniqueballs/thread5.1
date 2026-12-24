@@ -84,25 +84,27 @@ export interface T5DocMeta {
  * Группы: 'memory' — доки памяти; 'ars' — АРС · ПЛАНЕТЫ (сеансы конвейера).
  */
 export const T5_DOCS: T5DocMeta[] = [
-  { name: 'LAWS', title: 'ЗАКОНЫ', hint: 'рабочий лист писца: флоры, формат, чеклист', group: 'memory' },
+  // ── FLASH KNOWLEDGE PACK (ветка flash/5.1) ──
+  { name: 'FLASH-PRIMER', title: 'FLASH-ПРАЙМЕР', hint: 'что такое Flash и как собирать батчи: 21/3/9, POS, цикл', group: 'memory' },
+  { name: 'LAWS', title: 'ЗАКОНЫ', hint: 'лёгкие законы FLASH: взрослые, drawable, R+ концепт', group: 'memory' },
+  { name: 'RATING-KNOWLEDGE', title: 'РЕЙТИНГИ', hint: 'гигантский аудит: лестница, 10 семейств R+, рендер-законы, доказательства', group: 'memory' },
+  { name: 'CREATIVE-PLAYBOOK', title: 'КРЕАТИВ', hint: 'жанры VOLT/NICHE/EXQUISITE, тема, разнообразие, композиция', group: 'memory' },
+  { name: 'OC-CANON', title: 'OC-КАНОН', hint: 'карточки персонажей: Miyu/Sol/Sue/Yui + ростер 32', group: 'memory' },
+  { name: 'NEG-BASE', title: 'NEG-БАЗА', hint: 'компактные негативы: флооры, грды механик, грды канона', group: 'memory' },
+  { name: 'CALIBRATION-LAB', title: 'КАЛИБР-ЛАБ', hint: 'тетрадь калибровки: статусы, наблюдения автора, журнал', group: 'memory' },
+  { name: 'REFERENCE-FORMAT', title: 'РЕФЕРЕНС', hint: 'батчи Грега: происхождение, что берём/что нельзя', group: 'memory' },
+  { name: 'ORACLE', title: 'ОРАКУЛ', hint: 'оракул V1: как читать подсказки', group: 'memory' },
+  // ── перенесённые доки знаний V1 ──
   { name: 'ARS-NOVEAU', title: 'ARS NOVEAU', hint: 'раскрытие темы: истории до тегов', group: 'memory' },
+  { name: 'COMPOSITION-MANUAL', title: 'КОМПОЗИЦИЯ', hint: 'ручник композиции V1', group: 'memory' },
+  { name: 'JUICE-MANUAL', title: 'СОЧНОСТЬ', hint: 'ручник сочности/эччи-подачи V1', group: 'memory' },
   { name: 'RENDER-TROUBLES', title: 'ТРАВМЫ РЕНДЕРА', hint: 'каталог проблем T4 → лечение', group: 'memory' },
   { name: 'RENDERER_FACTS', title: 'ФИЗИКА РЕНДЕРА', hint: 'что рисует и что мертво', group: 'memory' },
   { name: 'NICHE', title: 'НИША', hint: 'доктрина жанра чуда', group: 'memory' },
   { name: 'TASTE', title: 'ВКУС', hint: '28 законов вкуса автора', group: 'memory' },
   { name: 'LIVING-NOTES', title: 'ЖИВОЙ ЛИСТ', hint: 'квитанции вердиктов: решения автора', group: 'memory' },
-  { name: 'CONSILIUM', title: 'КОНСИЛИУМ', hint: 'композиция/позы/живость: сессии + пакеты Гроку/ЧатГПТ', group: 'memory' },
-  { name: 'OC-CANON', title: 'OC-КАНОН', hint: 'личный канон OC: тело, глаза, щиты', group: 'memory' },
   { name: 'SPECIAL-ROSTER', title: 'РОСТЕР ГОСТЕЙ', hint: 'чужие персонажи Special Orders: канон-раны под рукой', group: 'memory' },
   { name: 'OC-BODY-ARCHIVE', title: 'АРХИВ ТЕЛ', hint: 'личный архив тел OC', group: 'memory' },
   { name: 'GOLDEN-CORPUS', title: 'КОРПУС', hint: 'золотой корпус пар POS/NEG', group: 'memory' },
-  { name: 'AGENTS', title: 'ПРАВИЛА АГЕНТА', hint: 'что нельзя агенту: запреты, команды перед коммитом, режимы цеха (вместо HANDOVER)', group: 'memory' },
-  { name: 'README', title: 'ПЕТЛЯ', hint: 'как работает тред', group: 'memory' },
-  // ── АРС · ПЛАНЕТЫ: пять сеансов конвейера + карта системы ──
-  { name: 'ARS-00', title: 'ОБЗОР СИСТЕМЫ', hint: 'карта ARS NOVEAU v2: планеты-сеансы конвейера', group: 'ars' },
-  { name: 'ARS-01', title: '01 · SOL', hint: 'сеанс 1: ядро — идея, истории слотов, раскрытие темы', group: 'ars' },
-  { name: 'ARS-02', title: '02 · MERCURY', hint: 'сеанс 2: спавн — каст, кости, дрессер', group: 'ars' },
-  { name: 'ARS-03', title: '03 · VENUS', hint: 'сеанс 3: корпус сцены — RAW+ теги', group: 'ars' },
-  { name: 'ARS-04', title: '04 · EARTH', hint: 'сеанс 4: сборка и полировка промптов', group: 'ars' },
-  { name: 'ARS-05', title: '05 · FURNACE', hint: 'сеанс 5: ревью, негативы, блокнот ошибок', group: 'ars' },
+  { name: 'README', title: 'ПЕТЛЯ', hint: 'как работает Flash', group: 'memory' },
 ];

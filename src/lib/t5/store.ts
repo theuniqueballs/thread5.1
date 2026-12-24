@@ -327,6 +327,10 @@ const DOC_WHITELIST = [
   'OC-CANON', 'OC-BODY-ARCHIVE', 'GOLDEN-CORPUS', 'SPECIAL-ROSTER',
   // АРС · ПЛАНЕТЫ — сеансы конвейера (подпуть docs/ars/)
   'ARS-00', 'ARS-01', 'ARS-02', 'ARS-03', 'ARS-04', 'ARS-05',
+  // ── FLASH KNOWLEDGE PACK (ветка flash/5.1): доки читаются из docs/<name>.md ──
+  'FLASH-PRIMER', 'CREATIVE-PLAYBOOK', 'NEG-BASE', 'RATING-KNOWLEDGE',
+  'CALIBRATION-LAB', 'REFERENCE-FORMAT', 'COMPOSITION-MANUAL', 'JUICE-MANUAL',
+  'ORACLE',
 ] as const;
 export type DocName = (typeof DOC_WHITELIST)[number];
 
@@ -412,6 +416,14 @@ export async function readDoc(name: string): Promise<string | null> {
       return null;
     }
   }
+  // FLASH (flash/5.1): рукописный docs/<name>.md приоритетнее сырой json-спеки —
+  // карточка OC-CANON.md (дистиллят) перекрывает дамп specs/oc-canon.json;
+  // при отсутствии md — прежнее поведение (спека → корень).
+  try {
+    return await readFile(path.join(DOCS_DIR, `${name}.md`), 'utf8');
+  } catch {
+    // не существует — идём дальше, не поднимая ошибку
+  }
   const specPath = SPEC_DOCS[name as DocName];
   if (specPath) {
     try {
@@ -422,12 +434,8 @@ export async function readDoc(name: string): Promise<string | null> {
     }
   }
   try {
-    return await readFile(path.join(DOCS_DIR, `${name}.md`), 'utf8');
+    return await readFile(path.join(T5_ROOT, `${name}.md`), 'utf8');
   } catch {
-    try {
-      return await readFile(path.join(T5_ROOT, `${name}.md`), 'utf8');
-    } catch {
-      return null;
-    }
+    return null;
   }
 }
