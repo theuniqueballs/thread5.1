@@ -1,33 +1,48 @@
-# runtime-дерево прилавка (мост V2 → legacy UI) — генерируется tools/run_ui.sh
-.runtime-ui/
+# THREAD5.1 FLASH — gitignore (одиночная раскладка: приложение + контент в корне)
 
-# изолированная runtime-копия приложения прилавка (зависимости — ТОЛЬКО
-# сюда, исторический thread5/ не трогается; приказ 2026-12-08)
-.runtime-ui-app/
+# зависимости / сборка
+node_modules/
+/.pnp
+.pnp.*
+.next/
+/out/
+/build/
+*.tsbuildinfo
+next-env.d.ts
 
-# секреты не хранятся в репозитории (PAT живёт вне репо);
-# .env.example — единственный файл-пример с ПУСТЫМИ placeholder, он не секрет
-.env
-.env.*
-!.env.example
+# misc / debug
+.DS_Store
+*.pem
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+dev.log
+dev.out.log
+server.log
+*.log
 
-# git credential store ночной смены (PAT) — живёт ВНЕ репо
-# (/home/z/my-project/.t5-gh-credentials, chmod 600); паттерны — защита
-# на случай случайного переноса внутрь репозитория
-.t5-gh-credentials
-.t5-gh-credentials.*
-*.pat
+# env
+.env*
 
-# python-кэш
+# верcel / песочница
+.vercel
+.claude
+.z-ai-config
+.zscripts/
+tool-results/
+/skills/
 __pycache__/
 *.pyc
 
-# bun-мусор аудита phase2
-tools/audit_docx/node_modules/
-tool-results/
+# сессия R+ Lab (личные ответы/вердикты автора — не для гита, как квиз V1)
+/rplus-calibration-session.json
 
-# bun-зависимости гейтов FORGE (tokens.mjs: js-tiktoken; ставятся локально
-# в bot-forge/tools/, исторический thread5/ не трогается)
-bot-forge/tools/node_modules/
-bot-forge/tools/package.json
-bot-forge/tools/bun.lock
+# инбокс: журналы/файлы автора, живущие только локально
+/inbox/*
+!/inbox/.gitkeep
+
+# одноразовые локальные артефакты
+/test
+/prompt
+local-*

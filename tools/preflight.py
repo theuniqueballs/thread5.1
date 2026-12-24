@@ -1,0 +1,239 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""tools/preflight.py — THREAD5.1 FLASH: лёгкий префлайт (не CORE-валидатор).
+
+Бриф §6: небольшой полезный preflight, НЕ новая тяжёлая система:
+  1. целостность структуры батча (заголовок, слоты, POS/NEG на месте);
+  2. количество слотов (грамматика 3 OC + 21 MAIN + 9 EXP = 33);
+  3. наличие POS/NEG у каждого слота (не пустые);
+  4. уникальность идентификаторов P##;
+  5. ссылки на существующие каноны (имя OC в specs/oc-canon.json);
+  6. базовая проверка файлов (маркер, specs, лаборатория, reference);
+  7. UI smoke (опционально: T5_UI_SMOKE=1 — прилавок уже поднят).
+
+Только stdlib. Творческое качество (композиция, вкус, попадание в рейтинг)
+префлайтом НЕ проверяется — это работа автора.
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+import sys
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+FAILS: list[str] = []
+WARNS: list[str] = []
+OKS: list[str] = []
+
+SLOT_RE = re.compile(r"^P(\d{1,3})\s*[—–-]\s*(\S[^(]*?)\s*\((.+)\)\s*[^()]*$", re.M)
+META_SPLIT = "·"
+RATINGS = {"SFW", "PG-13", "R", "R+", "X", "XXX"}
+GENRES = {"OC", "NICHE", "VOLT", "EXQUISITE", "EXP"}
+
+REF_SHAS = {
+    "T5-59": "728835279f4b1db14f12eae50253f1e15719e5ed",
+    "T5-60": "28899c1540acf59ae029eefc274d49cbb746c569",
+}
+REF_FILES = {
+    "T5-59": "reference/T5-59-PAPER-PLANES.md",
+    "T5-60": "reference/T5-60-WILD-CARD.md",
+}
+CORE_SPECS = [
+    "specs/camera.json",
+    "specs/oc-canon.json",
+    "specs/forge-bridge.json",
+    "specs/carriers.json",
+    "specs/raw-plus.json",
+]
+LAB_FILES = ["rplus-calibration/techniques.json", "rplus-calibration/sources.json", "rplus-calibration/relationships.json"]
+
+
+def ok(msg: str) -> None:
+    OKS.append(msg)
+
+
+def fail(msg: str) -> None:
+    FAILS.append(msg)
+
+
+def warn(msg: str) -> None:
+    WARNS.append(msg)
+
+
+def check_files() -> None:
+    marker = ROOT / "FLASH-STATE.json"
+    if not marker.is_file():
+        fail("нет FLASH-STATE.json — рабочая зона FLASH не распознана")
+        return
+    try:
+        state = json.loads(marker.read_text(encoding="utf-8"))
+        ok(f"FLASH-STATE.json: {state.get('project')} {state.get('version')}, ветка {state.get('active_branch')}")
+        listed = state.get("counter_batches") or []
+        for slug in listed:
+            if not (ROOT / "batches" / f"{slug}.md").is_file():
+                fail(f"counter_batches: нет batches/{slug}.md")
+    except Exception as exc:  # noqa: BLE001
+        fail(f"FLASH-STATE.json не парсится: {exc}")
+        return
+    for rel in CORE_SPECS + LAB_FILES:
+        if (ROOT / rel).is_file():
+            ok(f"файл: {rel}")
+        else:
+            fail(f"нет файла {rel}")
+    for slug, rel in REF_FILES.items():
+        p = ROOT / rel
+        if not p.is_file():
+            fail(f"нет reference-оригинала {rel}")
+        else:
+            ok(f"reference: {rel} ({p.stat().st_size} B, SHA в manifest: {REF_SHAS[slug][:12]}…)")
+    fmt = ROOT / "docs" / "REFERENCE-FORMAT.md"
+    if fmt.is_file():
+        text = fmt.read_text(encoding="utf-8")
+        for slug, sha in REF_SHAS.items():
+            if sha in text:
+                ok(f"REFERENCE-FORMAT.md фиксирует SHA {slug}")
+            else:
+                fail(f"REFERENCE-FORMAT.md не фиксирует SHA {slug} ({sha})")
+    else:
+        warn("docs/REFERENCE-FORMAT.md отсутствует (Stage B не завершён)")
+
+
+def check_batch(path: Path) -> None:
+    slug = path.name[:-3]
+    text = path.read_text(encoding="utf-8")
+    if not text.startswith("# "):
+        warn(f"{slug}: нет H1-заголовка")
+    if f"Batch {slug}" not in text:
+        warn(f"{slug}: H1 не содержит «Batch {slug}» — парсер возьмёт slug из имени файла")
+    heads = SLOT_RE.findall(text)
+    if not heads:
+        fail(f"{slug}: слоты не распознаны")
+        return
+    ids = [f"P{h[0]}" for h in heads]
+    dupes = {i for i in ids if ids.count(i) > 1}
+    if dupes:
+        fail(f"{slug}: неуникальные id: {sorted(dupes)}")
+    else:
+        ok(f"{slug}: {len(ids)} слотов, id уникальны")
+
+    # грамматика: 3 OC + 21 MAIN + 9 EXP
+    def band(i: int) -> str:
+        n = int(i)
+        return "OC" if n <= 3 else ("MAIN" if n <= 24 else "EXP")
+
+    counts = {"OC": 0, "MAIN": 0, "EXP": 0}
+    for h in heads:
+        counts[band(h[0])] += 1
+    if counts == {"OC": 3, "MAIN": 21, "EXP": 9}:
+        ok(f"{slug}: грамматика 3 OC + 21 MAIN + 9 EXP")
+    else:
+        fail(f"{slug}: грамматика сломана — {counts} (ожидалось 3/21/9)")
+
+    # канон OC-имён
+    oc_names: set[str] = set()
+    oc_path = ROOT / "specs" / "oc-canon.json"
+    if oc_path.is_file():
+        try:
+            oc_names = set(json.loads(oc_path.read_text(encoding="utf-8"))["ocs"].keys())
+        except Exception as exc:  # noqa: BLE001
+            warn(f"oc-canon.json не распознан: {exc}")
+
+    # POS/NEG по слотам
+    body = text.splitlines()
+    cur: str | None = None
+    pos: dict[str, str] = {}
+    neg: dict[str, str] = {}
+    field: str | None = None
+    slot_head_re = re.compile(r"^P(\d{1,3})\s*[—–-]\s*\S")
+    for line in body:
+        t = line.strip()
+        m = slot_head_re.match(t)
+        if m:
+            cur = f"P{m.group(1)}"
+            field = None
+            continue
+        fm = re.match(r"^(POS|NEG):\s*(.*)$", t)
+        if fm and cur:
+            field = fm.group(1).lower()
+            val = {cur: fm.group(2).strip()}
+            if field == "pos":
+                pos.update(val)
+            else:
+                neg.update(val)
+            continue
+        if field and t:
+            if field == "pos":
+                pos[cur] = (pos.get(cur, "") + " " + t).strip()
+            else:
+                neg[cur] = (neg.get(cur, "") + " " + t).strip()
+    for i in ids:
+        if not pos.get(i):
+            fail(f"{slug} {i}: POS пуст")
+        if not neg.get(i):
+            fail(f"{slug} {i}: NEG пуст")
+    if len(pos) == len(ids) and len(neg) == len(ids) and all(pos.values()) and all(neg.values()):
+        ok(f"{slug}: POS/NEG у всех слотов ({len(ids)})")
+
+    # жанры/рейтинги/OC-канон по мете-строке
+    for h in heads:
+        pid = f"P{h[0]}"
+        parts = [p.strip() for p in h[2].split(META_SPLIT) if p.strip()]
+        genres = [p for p in parts if p.upper() in GENRES]
+        ratings = [p for p in parts if p in RATINGS]
+        if not genres:
+            warn(f"{slug} {pid}: жанр не распознан в «({h[2]})»")
+        if not ratings:
+            warn(f"{slug} {pid}: рейтинг не распознан в «({h[2]})»")
+        if band(h[0]) == "OC" and oc_names:
+            named = [p for p in parts if p not in RATINGS and p.upper() not in GENRES and p != "—"]
+            if named and named[0] not in oc_names:
+                fail(f"{slug} {pid}: OC «{named[0]}» отсутствует в specs/oc-canon.json")
+
+
+def smoke() -> None:
+    port = os.environ.get("T5_UI_PORT", "3001")
+    base = f"http://localhost:{port}"
+    for path, expect in [("/", "HTML"), ("/api/t5/batches", "JSON")]:
+        try:
+            with urllib.request.urlopen(f"{base}{path}", timeout=10) as resp:  # noqa: S310
+                code = resp.getcode()
+                payload = resp.read(2_000_000)
+        except Exception as exc:  # noqa: BLE001
+            fail(f"UI smoke {path}: недоступен ({exc})")
+            continue
+        if code == 200 and payload:
+            ok(f"UI smoke {path}: HTTP 200 ({len(payload)} B)")
+        else:
+            fail(f"UI smoke {path}: код {code}")
+        if path == "/api/t5/batches":
+            try:
+                data = json.loads(payload.decode("utf-8"))
+                n = len(data.get("batches", []))
+                ok(f"UI smoke: полка отдаёт {n} партий")
+            except Exception as exc:  # noqa: BLE001
+                fail(f"UI smoke: /api/t5/batches не JSON ({exc})")
+
+
+def main() -> int:
+    print("── THREAD5.1 FLASH preflight (лёгкий)")
+    check_files()
+    for path in sorted((ROOT / "batches").glob("T5-*.md")):
+        check_batch(path)
+    if os.environ.get("T5_UI_SMOCK") == "1" or os.environ.get("T5_UI_SMOKE") == "1":
+        smoke()
+    print()
+    for line in OKS:
+        print(f"  ok   {line}")
+    for line in WARNS:
+        print(f"  warn {line}")
+    for line in FAILS:
+        print(f"  FAIL {line}")
+    print(f"\nИтог: {len(OKS)} ok · {len(WARNS)} warn · {len(FAILS)} fail")
+    return 1 if FAILS else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,54 @@
+{
+ "project": "THREAD5.1 FLASH",
+ "version": "FLASH-1.0 (Stage A)",
+ "marker_purpose": "Машинно-проверяемый маркер рабочей зоны THREAD5.1 FLASH — облегчённой производственной системы (бриф FLASH BUILD DIRECTIVE, 2026-12-25). Заменяет V2-STATE.json рабочей зоны v2-beta: префлайт лаунчера и префлайт-проверки пакета требуют именно этот файл.",
+ "active_branch": "flash/5.1",
+ "repo": "github.com/theuniqueballs/thread5.1",
+ "base_branch": "v2-beta",
+ "base_commit": "412609f0d8eb3ac6a403254b85fbd001e62cb46d",
+ "born": "2026-12-25",
+ "ui": {
+  "launcher": "tools/run_ui.sh",
+  "layout": "single-tree: исходники приложения и контент живут в корне репо; T5_ROOT = корень (резолвер store.ts видит batches/ в cwd); runtime-копия и симлинки не нужны — оверлеи прилавка (R+ LAB, SFW-алфавит, суффиксные batch_id, CONTROL ROOM) запечены в src/",
+  "counter_port": 3001,
+  "port_env": "T5_UI_PORT (по умолчанию 3001; прилавок v2-beta живёт на 3000)"
+ },
+ "knowledge_pack": {
+  "home": "docs/",
+  "files": ["FLASH-PRIMER", "CREATIVE-PLAYBOOK", "OC-CANON", "NEG-BASE", "RATING-KNOWLEDGE", "CALIBRATION-LAB", "REFERENCE-FORMAT", "LAWS"],
+  "carried_from_v1": ["TASTE", "NICHE", "ARS-NOVEAU", "RENDERER_FACTS", "RENDER-TROUBLES", "LIVING-NOTES", "COMPOSITION-MANUAL", "JUICE-MANUAL", "ORACLE"]
+ },
+ "rplus_lab": {
+  "data": "rplus-calibration/",
+  "session_runtime": "rplus-calibration-session.json (в корне, gitignored — сессия автора)",
+  "scope": "исследовательская библиотека калибровки R+: 229 техник, 292 пары, 24 источника, канон A1–A34, evidence-индекс; вердикты автора НЕ подменяются advisory"
+ },
+ "so_shelf": {
+  "path": "special/",
+  "orders": 26,
+  "note": "SO-полка перенесена байт-в-байт из v2-beta (история — ветка v2-beta)"
+ },
+ "reference_batches": {
+  "T5-59": {
+   "file": "reference/T5-59-PAPER-PLANES.md",
+   "origin_repo": "theuniqueballs/thread5",
+   "origin_branch": "flash/T5-59-paper-planes",
+   "origin_commit_sha": "728835279f4b1db14f12eae50253f1e15719e5ed",
+   "ui_pack": "batches/T5-59.md (POS/NEG вербатим; мета нормализована под парсер)"
+  },
+  "T5-60": {
+   "file": "reference/T5-60-WILD-CARD.md",
+   "origin_repo": "theuniqueballs/thread5",
+   "origin_branch": "flash/T5-60-wild-card",
+   "origin_commit_sha": "28899c1540acf59ae029eefc274d49cbb746c569",
+   "ui_pack": "batches/T5-60.md (POS/NEG вербатим; мета нормализована под парсер)"
+  }
+ },
+ "counter_batches": ["T5-59", "T5-60"],
+ "preflight": "tools/preflight.py (лёгкие проверки: структура батча, слоты, POS/NEG, уникальность id, ссылки на канон, файлы, опц. UI smoke)",
+ "docs": {
+  "manifest": "FLASH-MANIFEST.md — полная карта решений переноса (взято/адаптировано/оставлено/исключено)",
+  "primer": "README.md"
+ },
+ "v2_source": "Ветка v2-beta того же репо — история Git, тяжёлая инфраструктура (core, contracts, receipts, LAW-гейты, ночные протоколы, тесты, V2-партии) остаются там; FLASH не удаляет историю — компактно только его рабочее дерево"
+}
