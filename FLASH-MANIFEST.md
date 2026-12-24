@@ -97,4 +97,4 @@
 
 ## 9. Push-инскрипция
 
-_(вписывается после пуша: SHA Stage A, сверка ls-remote)_
+**Stage A push:** commit `dcd514e35e6620d927f6ac24ae0b13da7ea2d288` · `git ls-remote --heads origin flash/5.1` == HEAD — сверка выполнена 2026-12-25 (совпадение байт-в-байт).
