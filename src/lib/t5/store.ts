@@ -322,11 +322,12 @@ export async function saveVerdict(slug: string, text: string): Promise<StoredVer
 
 const DOC_WHITELIST = [
   'README', 'LAWS', 'TASTE', 'RENDERER_FACTS', 'NICHE', 'LIVING-NOTES',
-  'AGENTS', 'ARS-NOVEAU', 'RENDER-TROUBLES', 'CONSILIUM',
+  'ARS-NOVEAU', 'RENDER-TROUBLES',
   // личные активы автора из specs/ (main — полный кабинет; в friend-pass ветке файлы-заглушки)
   'OC-CANON', 'OC-BODY-ARCHIVE', 'GOLDEN-CORPUS', 'SPECIAL-ROSTER',
-  // АРС · ПЛАНЕТЫ — сеансы конвейера (подпуть docs/ars/)
-  'ARS-00', 'ARS-01', 'ARS-02', 'ARS-03', 'ARS-04', 'ARS-05',
+  // FLASH REFINE 2026-12-25: имена AGENTS/CONSILIUM/ARS-00…05 убраны —
+  // соответствующих файлов в flash/5.1 нет (доки остались в v2-beta);
+  // мёртвые имена whitelist несут только 404.
   // ── FLASH KNOWLEDGE PACK (ветка flash/5.1): доки читаются из docs/<name>.md ──
   'FLASH-PRIMER', 'CREATIVE-PLAYBOOK', 'NEG-BASE', 'RATING-KNOWLEDGE',
   'CALIBRATION-LAB', 'REFERENCE-FORMAT', 'COMPOSITION-MANUAL', 'JUICE-MANUAL',
@@ -350,15 +351,9 @@ const SPEC_DOCS: Partial<Record<DocName, string>> = {
   'RATING-TECHNIQUES': 'specs/rating-techniques.json',
 };
 
-/** имя дока → файл внутри thread5/ по подпути (планеты АРС) */
-const DOC_PATHS: Partial<Record<DocName, string>> = {
-  'ARS-00': 'docs/ars/00-OVERVIEW.md',
-  'ARS-01': 'docs/ars/01-SOL.md',
-  'ARS-02': 'docs/ars/02-MERCURY.md',
-  'ARS-03': 'docs/ars/03-VENUS.md',
-  'ARS-04': 'docs/ars/04-EARTH.md',
-  'ARS-05': 'docs/ars/05-FURNACE.md',
-};
+/** имя дока → файл внутри thread5/ по подпути (планеты АРС; во FLASH пусто —
+ * доки АРС остались в v2-beta; механизм сохранён на случай их возврата) */
+const DOC_PATHS: Partial<Record<DocName, string>> = {};
 
 export function isDocName(name: string): name is DocName {
   return (DOC_WHITELIST as readonly string[]).includes(name);

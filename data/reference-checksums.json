@@ -1,0 +1,98 @@
+{
+  "schema": "flash-reference-checksums/1",
+  "algorithm": "SHA-256 (содержимое файла) + git blob SHA-1 (для сверки с git-объектами); происхождение — repo/branch/commit/path источника",
+  "generated": "2026-12-25",
+  "files": [
+    {
+      "path": "reference/T5-59-PAPER-PLANES.md",
+      "sha256": "3c41ada606915dd47cca0cecc4d3ec2ec0aef36be7fabe06a50c53e2aca4ad87",
+      "git_blob_sha1": "1b70e81bd7dce985e96d289e41e181050382e042",
+      "bytes": 17143,
+      "origin": {
+        "repo": "theuniqueballs/thread5",
+        "branch": "flash/T5-59-paper-planes",
+        "commit": "728835279f4b1db14f12eae50253f1e15719e5ed",
+        "path": "T5-59-PAPER-PLANES.md"
+      },
+      "policy": "оригинал Грега, байт-в-байт, не редактируется (LAWS §7)"
+    },
+    {
+      "path": "reference/T5-60-WILD-CARD.md",
+      "sha256": "867a0b1250f783f927eacd9654e33955e53b1515ebcb739071dc216b78ee27d1",
+      "git_blob_sha1": "89ff5644f5ffc42ee41353e72a18f5f5c015bf1b",
+      "bytes": 17349,
+      "origin": {
+        "repo": "theuniqueballs/thread5",
+        "branch": "flash/T5-60-wild-card",
+        "commit": "28899c1540acf59ae029eefc274d49cbb746c569",
+        "path": "T5-60-WILD-CARD.md"
+      },
+      "policy": "оригинал Грега, байт-в-байт, не редактируется (LAWS §7)"
+    },
+    {
+      "path": "reference/T5-59-FLASH-NOTE.md",
+      "sha256": "02687fa4555969214461ef721b6fa70de3bf734c51eb07fb3bcde2e3ae9ec09f",
+      "git_blob_sha1": "f85a31fc679f676cecae98d78e392d97969c2055",
+      "bytes": 638,
+      "origin": {
+        "repo": "theuniqueballs/thread5",
+        "branch": "flash/T5-59-paper-planes",
+        "commit": "728835279f4b1db14f12eae50253f1e15719e5ed",
+        "path": "T5-59-FLASH-NOTE.md"
+      },
+      "policy": "сопроводительная записка автора о партии, не редактируется"
+    },
+    {
+      "path": "rplus-calibration/source/THREAD5.1-CALIBRATION-LAB-v0.2-FOR-FLASH.md",
+      "sha256": "c0fb86327dd6a34cec3dc59b79a5534ffa529aacf53ff3b605c5401c923894bc",
+      "git_blob_sha1": "a1954fbbca5df26969cbbdb18bf73874e4df1a4b",
+      "bytes": 40433,
+      "origin": {
+        "repo": "theuniqueballs/thread5.1",
+        "branch": "v2-beta",
+        "commit": "60cbfa33b091a4a8be0a1ff37909a76dcb655160",
+        "path": "THREAD5.1-CALIBRATION-LAB-v0.2-FOR-FLASH.md"
+      },
+      "policy": "оригинал Calibration Lab v0.2, загружен автором (Add files via upload, 2026-12-24), не редактируется"
+    },
+    {
+      "path": "rplus-calibration/source/RPLUS-author-calibration-decisions-2026-12-13.md",
+      "sha256": "dedaced26cc6cf4e1d9a106072384b6a778cbfe31bb1e920c1f5bdb66b8c1477",
+      "git_blob_sha1": "76db709d9d36704889e25580459726bb19e44178",
+      "bytes": 9323,
+      "origin": {
+        "repo": "theuniqueballs/thread5.1",
+        "branch": "v2-beta",
+        "commit": "зафиксирован в rplus-calibration/author-delta-2026-12-13.json (source_file)",
+        "path": "data/rplus-calibration/source/RPLUS-author-calibration-decisions-2026-12-13.md"
+      },
+      "policy": "авторские уточнения калибровки, не редактируется"
+    },
+    {
+      "path": "batches/T5-59.md",
+      "sha256": "9717f3e1533ef2533dae96299d85555ce956cc66e93e71d341b9be036ae501d9",
+      "git_blob_sha1": "0c1a0909a17056febdd2f771eacff66509ef0ed8",
+      "bytes": 16925,
+      "origin": {
+        "repo": "theuniqueballs/thread5",
+        "branch": "flash/T5-59-paper-planes",
+        "commit": "728835279f4b1db14f12eae50253f1e15719e5ed",
+        "path": "T5-59-PAPER-PLANES.md (POS/NEG вербатим; мета нормализована под парсер)"
+      },
+      "policy": "UI-упаковка: POS/NEG дословные из оригинала — тоже под защитой байт"
+    },
+    {
+      "path": "batches/T5-60.md",
+      "sha256": "b16e0bfec00bc379bc5874fe7fbe90c892660dfa419fea4b91d915a2df71a990",
+      "git_blob_sha1": "c1f6209a3885837dc21e6407a5c98c96c858a888",
+      "bytes": 17731,
+      "origin": {
+        "repo": "theuniqueballs/thread5",
+        "branch": "flash/T5-60-wild-card",
+        "commit": "28899c1540acf59ae029eefc274d49cbb746c569",
+        "path": "T5-60-WILD-CARD.md (POS/NEG вербатим; мета нормализована под парсер)"
+      },
+      "policy": "UI-упаковка: POS/NEG дословные из оригинала — тоже под защитой байт"
+    }
+  ]
+}

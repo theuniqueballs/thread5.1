@@ -700,6 +700,7 @@ function QuizSection({ techniques, session, saveAnswer }: {
   }, [techniques, session]);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- инициализация-один-раз при приходе данных (легаси-паттерн V1, поведение не меняется)
     if (!startedRef.current && techniques.length) { setQueue(buildQueue('sequential', 'A')); startedRef.current = true; }
   }, [techniques, buildQueue]);
 
@@ -832,12 +833,14 @@ function VerdictSection({ techniques, session, saveVerdict }: {
   const existing = current ? session?.verdicts?.[current.id] : undefined;
 
   useEffect(() => {
+    /* eslint-disable react-hooks/set-state-in-effect -- синхронизация формы из сессии при смене выбора (легаси-паттерн V1, поведение не меняется) */
     if (!current) return;
     const v = session?.verdicts?.[current.id];
     setRating(v?.actual_rating ?? 'R'); setConf(v?.confidence ?? 'medium'); setNotes(v?.notes ?? '');
     setBatchRef(v?.batch_ref ?? ''); setSlotRef(v?.slot_ref ?? '');
     setFlags({ worked: v?.worked_as_intended ?? true, readable: v?.readable_composition ?? true, redundant: v?.redundant_or_poorly_combined ?? false });
     setExpressiveness(v?.erotic_expressiveness ?? null);
+    /* eslint-enable react-hooks/set-state-in-effect */
   }, [sel, current, session]);
 
   const save = async () => {

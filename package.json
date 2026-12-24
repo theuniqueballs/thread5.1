@@ -5,16 +5,16 @@
   "scripts": {
     "dev": "next dev -p ${T5_UI_PORT:-3001} 2>&1 | tee dev.log",
     "build": "next build && rm -rf .next/standalone/.next/static && cp -r .next/static .next/standalone/.next/ && cp -r public .next/standalone/",
-    "gates": "python3 tools/gates.py",
     "lint": "eslint .",
-    "oracle:vectors": "bun tools/make_oracle_vectors.ts",
     "start": "NODE_ENV=production bun .next/standalone/server.js 2>&1 | tee server.log",
-    "taste": "python3 tools/taste.py",
-    "test": "bun test tests/unit",
-    "test:py": "python3 -m unittest discover -s tests/python -v",
     "typecheck": "tsc --noEmit",
-    "validate": "python3 tools/validate.py",
-    "window": "python3 tools/window.py"
+    "flash:preflight": "python3 tools/preflight.py",
+    "flash:test": "bun test tests/flash && python3 tests/flash/run_py.py",
+    "flash:test:python": "python3 tests/flash/run_py.py",
+    "flash:doctor": "python3 tools/flash_doctor.py",
+    "flash:checksums": "python3 tools/reference_checksums.py --check",
+    "flash:crosswalk": "python3 tools/build_calibration_crosswalk.py",
+    "flash:oc-audit": "python3 tools/oc_audit.py"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.3.2",
