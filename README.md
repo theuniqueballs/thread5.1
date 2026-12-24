@@ -8,13 +8,15 @@
 осталась в `v2-beta`, история Git общая и не переписывалась.
 
 - Маркер рабочей зоны: `FLASH-STATE.json` · Полная карта решений:
-  `FLASH-MANIFEST.md`
+  `FLASH-MANIFEST.md` · Карта знаний/зависимостей: `docs/FLASH-KNOWLEDGE-MAP.md`
 - Знания: `docs/` (FLASH-PRIMER, CREATIVE-PLAYBOOK, OC-CANON, NEG-BASE,
-  RATING-KNOWLEDGE, CALIBRATION-LAB, REFERENCE-FORMAT + перенесённые доки
-  знаний V1)
+  RATING-KNOWLEDGE, RATING-RUBRIC, CALIBRATION-LAB, REFERENCE-FORMAT +
+  перенесённые доки знаний V1)
 - Прилавок: `bash tools/run_ui.sh` → http://localhost:3001 (порт: `T5_UI_PORT`)
 - Префлайт пакета: `python3 tools/preflight.py` (лёгкие проверки; UI smoke:
-  `T5_UI_SMOKE=1`)
+  `T5_UI_SMOKE=1`) · Выбор данных для POS: `python3 tools/lookup.py`
+  (palette/pose/camera/carrier, search, random, compatible) · Аудит OC:
+  `python3 tools/oc_audit.py` (32/32)
 - Полка: `batches/` (T5-59, T5-60 — форматные примеры Грега, не эталоны) ·
   `special/` (SO-полка) · `verdicts/` (вердикты автора, записываются
   прилавком)

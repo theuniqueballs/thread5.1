@@ -1,5 +1,12 @@
 # FLASH-MANIFEST — Source Audit & Branch Bootstrap (Stage A)
 
+> **REFINE 2026-12-25:** цифры camera/carriers выше исправлены по фактическому
+> пересчёту (camera 617, carriers 462/14; исходные 521/339 — ошибки записи
+> Stage A, доказанные инвентарём REFINE). Полная карта знаний/зависимостей —
+> `docs/FLASH-KNOWLEDGE-MAP.md`; аудит OC 32/32 — `docs/OC-AUDIT-32.md`;
+> интеграция Calibration Lab v0.2 — `docs/CALIBRATION-LAB.md` +
+> `rplus-calibration/calibration-lab-crosswalk.json`.
+
 **Проект:** THREAD5.1 FLASH · **Ветка:** `flash/5.1` (от `v2-beta` @ `412609f0d8eb3ac6a403254b85fbd001e62cb46d`)
 **Дата:** 2026-12-25 · **Директива:** FLASH BUILD DIRECTIVE (автор) + голосовое дополнение (гигантский аудит рейтингов)
 **Правила соблюдены:** `v2-beta` не изменён · `main` не изменён · V1-репо `theuniqueballs/thread5` не изменён · веток новых в V1-репо не создавалось · force push нет · история Git не переписана (удаления — только в рабочем дереве FLASH; всё «оставленное» доступно в истории ветки) · старые батчи/вердикты/наблюдения не переписаны.
@@ -28,7 +35,7 @@
 | `data/rplus-calibration/` → **корень** `rplus-calibration/` (229 техник, 292 пары, 24 источника, canon A1–A34, evidence-index, combos, oracle-seeds, fet-directions, author-delta×2, source/…) | ~820K | R+ CALIBRATION LAB прилавка + данные аудита | живая функция UI; путь перенесён, содержимое байт-в-байт |
 | `ui-rplus-lab/`, `ui-control-room/` (исходники оверлеев) | 232K | происхождение/ремонт запечённых патчей | возможность пере-применения |
 | `docs/` V1-знаний: TASTE, NICHE, ARS-NOVEAU, RENDERER_FACTS, RENDER-TROUBLES, LIVING-NOTES, COMPOSITION-MANUAL, JUICE-MANUAL, ORACLE | ~400K | Memory прилавка + база Knowledge Pack | приказ: знания, а не только структура |
-| `specs/` (из V1-снимка): camera (521 Y-карта), oc-canon (32 OC), oc-body-archive, golden-corpus, special-roster, delivery-index, carriers, raw-plus, rating-recipes, rating-techniques, poses, palettes, hair-eye-library, niche-archetypes, niche-doors | ~2.9M | реестры знаний: OC-канон UI, Y-карты оракула, R+-канон V1, позы/палитры | живые функции UI + знания для аудита |
+| `specs/` (из V1-снимка): camera (**617 Y-карт** — полный каталог v2-beta, проверено REFINE 2026-12-25: ID-множества байт-идентичны; «521» в исходной записи Stage A — ошибка записи), oc-canon (32 OC), oc-body-archive, golden-corpus, special-roster, delivery-index, carriers (**462 носителя в 14 классах**; «339/13» в исходной записи — устаревшее), raw-plus, rating-recipes, rating-techniques, poses (586), palettes (335), hair-eye-library, niche-archetypes, niche-doors | ~2.9M | реестры знаний: OC-канон UI, Y-карты оракула, R+-канон V1, позы/палитры | живые функции UI + знания для аудита |
 | `quiz/`, `sok/` | 100K | Квиз и СОК прилавка | живые функции UI |
 | Исходники приложения: `src/`, `bun.lock`, `next.config.ts`, `tsconfig.json`, `postcss.config.mjs`, `components.json`, `eslint.config.mjs`, `public/{logo.svg, robots.txt, t5/hero-city.jpg}` (из V1-снимка `thread5/`) | ~900K | сам прилавок (9 табов + R+ LAB) | приказ §7: UI обязателен |
 
@@ -74,7 +81,7 @@
 |---|---|---|
 | **Грег, T5-59 Paper Planes** — repo `theuniqueballs/thread5`, ветка `flash/T5-59-paper-planes`, commit **`728835279f4b1db14f12eae50253f1e15719e5ed`** (`7288352 «T5-59 Paper Planes — THREAD 5.1 Flash calibration batch»`) | получен через локальный клон V1-репо (worktree ветки) | оригинал байт-в-байт в `reference/T5-59-PAPER-PLANES.md` (+ `T5-59-FLASH-NOTE.md`, `ILON-UI-PACK-PROMPT.md` не переносится — упаковочные инструкции уже исполнены); **не эталон творческого качества — форматный пример** |
 | **Грег, T5-60 Wild Card** — ветка `flash/T5-60-wild-card`, commit **`28899c1540acf59ae029eefc274d49cbb746c569`** (создание партии `4541868` + правка `28899c1 «strip OC names and adult woman from POS tags»`) | получен там же | оригинал байт-в-байт в `reference/T5-60-WILD-CARD.md`; авторская оценка (рейтинги в основном взяты; исключения P27/P29; тема раскрыта поверхностно; одно семейство визуальных механизмов) фиксируется в docs/RATING-KNOWLEDGE.md и REFERENCE-FORMAT.md |
-| **`THREAD5.1-CALIBRATION-LAB-v0.2-FOR-FLASH.md`** | **НЕ доставлен в сандбокс** (проверено: `upload/`, zip-вложение 2026-12-05, все ветки `thread5.1` и `thread5`, GitHub-поиск) | каркас `docs/CALIBRATION-LAB.md` строится строго по §4 брифа (категории/статусы/принципы — слова автора); содержимое карточек НЕ выдумывается — ждёт вложения автора для заполнения |
+| **`THREAD5.1-CALIBRATION-LAB-v0.2-FOR-FLASH.md`** | Доставлен автором на `v2-beta` @ `60cbfa33` (коммит «Add files via upload», 2026-12-24) | интегрирован REFINE Stage 1 (2026-12-25): оригинал байт-в-байт в `rplus-calibration/source/…`, crosswalk 310 записей, индекс/журнал `docs/CALIBRATION-LAB.md`, рубрика `docs/RATING-RUBRIC.md`, авторское наблюдение 2026-12-25 в `author-delta-2026-12-25.json` |
 
 ## 6. Инвентаризация UI (приказ §7) — что сохранено
 

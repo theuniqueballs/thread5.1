@@ -92,6 +92,9 @@ export const T5_DOCS: T5DocMeta[] = [
   { name: 'OC-CANON', title: 'OC-КАНОН', hint: 'карточки персонажей: Miyu/Sol/Sue/Yui + ростер 32', group: 'memory' },
   { name: 'NEG-BASE', title: 'NEG-БАЗА', hint: 'компактные негативы: флооры, грды механик, грды канона', group: 'memory' },
   { name: 'CALIBRATION-LAB', title: 'КАЛИБР-ЛАБ', hint: 'тетрадь калибровки: статусы, наблюдения автора, журнал', group: 'memory' },
+  { name: 'RATING-RUBRIC', title: 'РЕЙТИНГ-РУБРИКА', hint: 'положительные критерии R/R+ и self-review перед рендером', group: 'memory' },
+  { name: 'FLASH-KNOWLEDGE-MAP', title: 'КАРТА ЗНАНИЙ', hint: 'где лежат данные, кто их читает, как доходят до промпта', group: 'memory' },
+  { name: 'OC-AUDIT-32', title: 'OC-АУДИТ 32/32', hint: 'машинный аудит персонажей: покрытие канона, локов, рас', group: 'memory' },
   { name: 'REFERENCE-FORMAT', title: 'РЕФЕРЕНС', hint: 'батчи Грега: происхождение, что берём/что нельзя', group: 'memory' },
   { name: 'ORACLE', title: 'ОРАКУЛ', hint: 'оракул V1: как читать подсказки', group: 'memory' },
   // ── перенесённые доки знаний V1 ──
@@ -107,4 +110,9 @@ export const T5_DOCS: T5DocMeta[] = [
   { name: 'OC-BODY-ARCHIVE', title: 'АРХИВ ТЕЛ', hint: 'личный архив тел OC', group: 'memory' },
   { name: 'GOLDEN-CORPUS', title: 'КОРПУС', hint: 'золотой корпус пар POS/NEG', group: 'memory' },
   { name: 'README', title: 'ПЕТЛЯ', hint: 'как работает Flash', group: 'memory' },
+  // ── реестры данных (specs, вербатим-JSON через SPEC_DOCS) ──
+  { name: 'PALETTES', title: 'ПАЛИТРЫ', hint: '335 палитр: id, цвета, light_type, sd_fragment для POS', group: 'memory' },
+  { name: 'POSES', title: 'ПОЗЫ', hint: '586 PL-карт: sd, категория, risk, preferred_cams, коридор', group: 'memory' },
+  { name: 'CARRIERS', title: 'НОСИТЕЛИ', hint: '462 носителя 14 классов: carrier-фразы для POS', group: 'memory' },
+  { name: 'RATING-TECHNIQUES', title: 'R+ ТЕХНИКИ V1', hint: '166 тег-карт V1 (история) + законы автора', group: 'memory' },
 ];

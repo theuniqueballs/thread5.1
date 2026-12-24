@@ -88,6 +88,9 @@ THESIS, POS, NEG (см. src/lib/t5/parse.ts; проверка — tools/prefligh
 | Прилавок (9 табов: батчи, карточки, POS/NEG копирование, Special Orders, Инбокс, Memory, Оракул, FORGE, Квиз, СОК, R+ ЛАБ) | `bash tools/run_ui.sh` → http://localhost:3001 |
 | Законы | docs/LAWS.md |
 | Рейтинги и R+-механики (главный документ) | docs/RATING-KNOWLEDGE.md |
+| Рубрика self-review R/R+ | docs/RATING-RUBRIC.md |
+| Карта знаний (где что лежит и как доходит до промпта) | docs/FLASH-KNOWLEDGE-MAP.md |
+| Выбор позы/камеры/палитры/носителя для POS | `python3 tools/lookup.py` (palette/pose/camera/carrier · search · random · compatible) |
 | Жанры/композиция/тема | docs/CREATIVE-PLAYBOOK.md |
 | Персонажи | docs/OC-CANON.md + specs/oc-canon.json (32 OC) |
 | Негативы | docs/NEG-BASE.md |

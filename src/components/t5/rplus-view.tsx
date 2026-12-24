@@ -1202,7 +1202,7 @@ function EvidenceSection({ evidence }: { evidence: EvidenceData | null }) {
     );
   }
   const s = evidence.summary;
-  const mechRows = Object.entries(evidence.mechics ?? evidence.mechanics ?? {})
+  const mechRows = Object.entries(evidence.mechanics ?? {})
     .sort((a, b) => (b[1].claimed + b[1].verified) - (a[1].claimed + a[1].verified));
   const unresolved = evidence.unresolved ?? [];
   const foundationOk = 'mechanics' in evidence.foundation;

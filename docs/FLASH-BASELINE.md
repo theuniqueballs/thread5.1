@@ -1,7 +1,14 @@
-# FLASH-BASELINE — First Flash Baseline (Stage D, 2026-12-25)
+# FLASH-BASELINE — REFINE-состояние (Stage 0–4, 2026-12-25)
 
-Первая пригодная к использованию версия THREAD5.1 FLASH. Стадии A–D брифа
-выполнены и запушены в `flash/5.1` (репозиторий `theuniqueballs/thread5.1`).
+Первая пригодная к использованию версия THREAD5.1 FLASH (Stage A–D) — см. историю
+коммитов; REFINE (мастер-бриф 2026-12-25) обновил её до цельной системы.
+Актуальное состояние знаний — `docs/FLASH-KNOWLEDGE-MAP.md` (карта всех данных,
+потребителей и пути в промпт); отчёт рефайна — `docs/FLASH-REFINE-REPORT.md`.
+
+## Исходный Stage D (сохранён для истории)
+
+Стадии A–D брифа выполнены и запушены в `flash/5.1` (репозиторий
+`theuniqueballs/thread5.1`).
 
 ## Дерево проекта (рабочее, без node_modules)
 
@@ -18,11 +25,14 @@ flash/5.1 (worktree /home/z/my-project/flash51)
 │                               species, visual-foundation, rplus-pos-templates,
 │                               negative-base
 ├── rplus-calibration/        — R+ Lab: 229 техник, 292 пары, 24 источника,
-│                               канон A1–A34, evidence-index, combos, deltas
-├── specs/                    — camera (521 Y), oc-canon (32 OC), golden-corpus,
-│                               special-roster, delivery-index, carriers, raw-plus,
-│                               rating-recipes/techniques, poses, palettes,
-│                               hair-eye-library, niche-archetypes/doors, forge-bridge
+│                               канон A1–A34, evidence-index, combos, deltas,
+│                               source/ (Calibration Lab v0.2 — байт-в-байт) +
+│                               calibration-lab-crosswalk.json (310 записей)
+├── specs/                    — camera (617 Y), oc-canon (32 OC), poses (586),
+│                               palettes (335), carriers (462/14), golden-corpus,
+│                               special-roster, delivery-index, raw-plus,
+│                               rating-recipes/techniques, hair-eye-library,
+│                               niche-archetypes/doors, forge-bridge
 ├── special/                  — SO-полка (26 заказов)
 ├── bot-forge/                 — FORGE: bots B-01…B-11, specs, templates, доки
 ├── quiz/ sok/                — Квиз и СОК данные
@@ -80,11 +90,11 @@ planets/LAWS-V1 (п. «оставлено в v2-beta»).
 - v2-beta не тронут (worktree v2-beta чист); V1-репо thread5 не тронут
   (только чтение); force push нет; новых веток кроме flash/5.1 нет.
 
-## Оставшиеся проблемы / что не сделано
+## Оставшиеся проблемы / что не сделано (Stage D; обновлено REFINE)
 
-1. **Вложение `THREAD5.1-CALIBRATION-LAB-v0.2-FOR-FLASH.md` не доставлено**
-   в рабочую среду (проверено: upload/, zip, все ветки обоих репо, GitHub).
-   docs/CALIBRATION-LAB.md — каркас строго по §4 брифа; карточки ждут файла.
+1. ~~Вложение `THREAD5.1-CALIBRATION-LAB-v0.2-FOR-FLASH.md` не доставлено~~ —
+   доставлено автором на v2-beta@60cbfa33 и интегрировано REFINE Stage 1
+   (оригинал байт-в-байт + crosswalk 310 + журнал).
 2. Оракул: мини-сервис (:3031) не поднимался никогда (и в v2-прилавке) —
    работает встроенный lite-движок; status-роут отвечает честно.
 3. Вердикты пустые: инжест вердиктов автора стартует с их появления.
@@ -93,6 +103,7 @@ planets/LAWS-V1 (п. «оставлено в v2-beta»).
 5. Календарная шапка T5-59 хранит `adult woman` + имена OC в POS —
    историческое состояние оригинала, не переносится в новые партии.
 6. Новые рендеры не запускались (запрещено без разрешения автора).
+7. Перечень решений автора после REFINE — docs/FLASH-REFINE-REPORT.md.
 
 ## Удалённый SHA рабочей ветки
 

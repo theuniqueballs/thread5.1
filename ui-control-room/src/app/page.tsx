@@ -66,7 +66,7 @@ function parseHash(): HashState {
   if (raw.startsWith('memory')) {
     const doc = raw.slice('memory/'.length);
     const known = T5_DOCS.find((d) => d.name === doc);
-    return { tab: 'docs', view: { kind: 'list' }, doc: known ? doc.name : DEFAULT_DOC };
+    return { tab: 'docs', view: { kind: 'list' }, doc: known ? doc : DEFAULT_DOC };
   }
   if (raw === 'special') return { tab: 'special', view: { kind: 'list' }, doc: DEFAULT_DOC };
   if (raw === 'inbox') return { tab: 'inbox', view: { kind: 'list' }, doc: DEFAULT_DOC };

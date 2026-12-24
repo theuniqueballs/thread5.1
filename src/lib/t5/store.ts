@@ -331,6 +331,9 @@ const DOC_WHITELIST = [
   'FLASH-PRIMER', 'CREATIVE-PLAYBOOK', 'NEG-BASE', 'RATING-KNOWLEDGE',
   'CALIBRATION-LAB', 'REFERENCE-FORMAT', 'COMPOSITION-MANUAL', 'JUICE-MANUAL',
   'ORACLE',
+  // ── FLASH REFINE (2026-12-25): рубрика, карта знаний, аудит OC + реестры данных ──
+  'RATING-RUBRIC', 'FLASH-KNOWLEDGE-MAP', 'OC-AUDIT-32',
+  'PALETTES', 'POSES', 'CARRIERS', 'RATING-TECHNIQUES',
 ] as const;
 export type DocName = (typeof DOC_WHITELIST)[number];
 
@@ -340,6 +343,11 @@ const SPEC_DOCS: Partial<Record<DocName, string>> = {
   'OC-BODY-ARCHIVE': 'specs/oc-body-archive.json',
   'GOLDEN-CORPUS': 'specs/golden-corpus.json',
   'SPECIAL-ROSTER': 'specs/special-roster.json',
+  // ── FLASH REFINE: реестры данных через Memory (поиск по ID в браузере) ──
+  'PALETTES': 'specs/palettes.json',
+  'POSES': 'specs/poses.json',
+  'CARRIERS': 'specs/carriers.json',
+  'RATING-TECHNIQUES': 'specs/rating-techniques.json',
 };
 
 /** имя дока → файл внутри thread5/ по подпути (планеты АРС) */
