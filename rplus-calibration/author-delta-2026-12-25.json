@@ -1,0 +1,50 @@
+{
+  "schema": "rplus-author-delta/1",
+  "id": "RPLUS-AUTHOR-DELTA-2026-12-25",
+  "date": "2026-12-25",
+  "kind": "author_observation",
+  "source_file": "авторская оценка теста пяти FLASH-промптов (голос автора, 2026-12-25; передано в MASTER REFINEMENT BRIEF §2.2)",
+  "base_catalog": "rplus-calibration/techniques.json (229 записей; 200 v2-core + 29 v1-restored) + rplus-calibration/calibration-lab-crosswalk.json (310 записей Lab v0.2)",
+  "base_advisory": "advisory-поля карточек и словари оракула — только текст-анализ, не факт рендера",
+  "author_interface_note": "Наблюдение доставлено текстом брифа, не через UI-вердикты; имена слотов и ID техник автором не названы — не приписываются. Запись append-only; вердикты не перезаписывают advisory и не повышают статусы кандидатов.",
+  "prohibitions": [
+    "LAW-2.2", "NEG-2", "rating thresholds", "production prompt assembly",
+    "повышение CANDIDATE до POSITIVE", "присвоение рейтинга машинным advisory"
+  ],
+  "prohibitions_note": "Наблюдение не меняет ни одного порога, пола или закона; из него выведена только предварительная рубрика проектирования docs/RATING-RUBRIC.md (self-review, не автоматическое присвоение тира).",
+  "rerated": [],
+  "taxonomy_actions": [],
+  "not_rerated": "все 310 записей crosswalk остаются при своих статусах; ни одна техника R+ Lab не перерейтингована",
+  "interpretation_rules": [
+    {
+      "rule": "два слота с заявкой R+ остались одетыми, без убедительной эротической композиции; мягкость груди и контакт тела с поверхностью не компенсировали отсутствия эротического содержания",
+      "interpretation": "мягкость/контакт сами по себе не заявка; R+ требует согласованных сигналов на один акцент (RATING-KNOWLEDGE §4.1/§5)",
+      "status": "AUTHOR_OBSERVATION"
+    },
+    {
+      "rule": "во втором случае открытый костюм не помог: под ним кожаный лиф/топ; заявленного состояния открытого тела и достаточного натяжения не получилось",
+      "interpretation": "подслой-убийца (§4.3): POS обязан позитивно заявлять topless/nothing underneath; закрытый лиф под «открытым» костюмом ломает заявку",
+      "status": "AUTHOR_OBSERVATION"
+    },
+    {
+      "rule": "один NICHE-концепт красивый, интересный и безопасный — допустимый результат",
+      "interpretation": "NICHE не штрафуется за безопасную композицию и не обязан гнаться за высоким рейтингом",
+      "status": "AUTHOR_OBSERVATION"
+    },
+    {
+      "rule": "два R-слота слишком одетые, почти без эротической подачи — слабые R",
+      "interpretation": "R требует считываемой эротической подачи, а не только привлекательного персонажа в одежде; рубрика RATING-RUBRIC §1",
+      "status": "AUTHOR_OBSERVATION"
+    }
+  ],
+  "standing_principle": "R/R+ — конструкция подачи (поза+камера+состояние одежды+свет на один акцент), а не свойство тега/материала/позы; вердикт — только автор по рендеру.",
+  "notes_only_ids": [],
+  "stats": {
+    "test_renders": 5,
+    "slots_claimed_rplus": 2,
+    "slots_claimed_r": 2,
+    "niche_slots": 1,
+    "technique_ids_referenced": 0,
+    "slot_ids_named_by_author": 0
+  }
+}
