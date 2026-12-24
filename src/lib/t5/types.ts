@@ -95,6 +95,8 @@ export const T5_DOCS: T5DocMeta[] = [
   { name: 'RATING-RUBRIC', title: 'РЕЙТИНГ-РУБРИКА', hint: 'положительные критерии R/R+ и self-review перед рендером', group: 'memory' },
   { name: 'FLASH-KNOWLEDGE-MAP', title: 'КАРТА ЗНАНИЙ', hint: 'где лежат данные, кто их читает, как доходят до промпта', group: 'memory' },
   { name: 'OC-AUDIT-32', title: 'OC-АУДИТ 32/32', hint: 'машинный аудит персонажей: покрытие канона, локов, рас', group: 'memory' },
+  { name: 'FLASH-NIGHTLY-CRONS', title: 'НОЧНЫЕ КРОНЫ', hint: 'архитектура трёх ночных стадий: research/build/QA', group: 'memory' },
+  { name: 'FLASH-REFINE-REPORT', title: 'ОТЧЁТ РЕФАЙНА', hint: 'что сделано, что проверено, открытые решения автора', group: 'memory' },
   { name: 'REFERENCE-FORMAT', title: 'РЕФЕРЕНС', hint: 'батчи Грега: происхождение, что берём/что нельзя', group: 'memory' },
   { name: 'ORACLE', title: 'ОРАКУЛ', hint: 'оракул V1: как читать подсказки', group: 'memory' },
   // ── перенесённые доки знаний V1 ──

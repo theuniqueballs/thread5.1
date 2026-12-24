@@ -57,7 +57,9 @@ export async function GET(req: Request) {
     } else if (cur && typeof cur === 'object') {
       const vals = Object.values(cur as Record<string, unknown>);
       if (vals.length && vals.every(Array.isArray)) {
-        list = vals.flat();
+        list = vals.flat(); // carriers.classes: класс → список носителей
+      } else if (vals.length && vals.every((v) => v && typeof v === 'object')) {
+        list = vals; // oc-canon.ocs: имя → карточка
       }
     }
   }

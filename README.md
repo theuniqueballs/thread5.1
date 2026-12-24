@@ -13,10 +13,14 @@
   RATING-KNOWLEDGE, RATING-RUBRIC, CALIBRATION-LAB, REFERENCE-FORMAT +
   перенесённые доки знаний V1)
 - Прилавок: `bash tools/run_ui.sh` → http://localhost:3001 (порт: `T5_UI_PORT`)
-- Префлайт пакета: `python3 tools/preflight.py` (лёгкие проверки; UI smoke:
-  `T5_UI_SMOKE=1`) · Выбор данных для POS: `python3 tools/lookup.py`
-  (palette/pose/camera/carrier, search, random, compatible) · Аудит OC:
-  `python3 tools/oc_audit.py` (32/32)
+- Команды (все проверены на текущем HEAD): `bun run lint` · `bun run
+  typecheck` · `bun run flash:test` (bun 3 + python 45) · `bun run
+  flash:preflight` · `bun run flash:doctor` (вес/секреты/гигиена) · `bun run
+  flash:checksums` (immutable-байты) · `bun run flash:oc-audit` (32/32) ·
+  `bun run flash:crosswalk` (310/310)
+- Выбор данных для POS: `python3 tools/lookup.py` (palette/pose/camera/
+  carrier, search, random, compatible) · Отчёт рефайна:
+  `docs/FLASH-REFINE-REPORT.md`
 - Полка: `batches/` (T5-59, T5-60 — форматные примеры Грега, не эталоны) ·
   `special/` (SO-полка) · `verdicts/` (вердикты автора, записываются
   прилавком)

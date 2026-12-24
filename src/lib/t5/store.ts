@@ -334,6 +334,7 @@ const DOC_WHITELIST = [
   'ORACLE',
   // ── FLASH REFINE (2026-12-25): рубрика, карта знаний, аудит OC + реестры данных ──
   'RATING-RUBRIC', 'FLASH-KNOWLEDGE-MAP', 'OC-AUDIT-32',
+  'FLASH-NIGHTLY-CRONS', 'FLASH-REFINE-REPORT',
   'PALETTES', 'POSES', 'CARRIERS', 'RATING-TECHNIQUES',
 ] as const;
 export type DocName = (typeof DOC_WHITELIST)[number];
