@@ -3,13 +3,12 @@
 Первый производственный батч FLASH (не CORE с новой наклейкой). Eye Candy — это не «красивая
 девушка с конфетой»: тема живёт всей конструкцией кадра — глянец и свет, витрина и отражение,
 масштаб предмета, состояние ткани, палитра и вольтаж заявки. IDs карточек F01-01…F01-30,
-режим FLASH, F01-28…F01-30 — явные резервы под X-заказы автора через Грега (материалов
-на remote пока нет — слоты не заполняются выдуманным содержанием).
+режим FLASH, F01-28…F01-30 — X-слоты Грега (заполнены 2026-12-25): glass/fingers, counter penetration, syrup-tentacle.
 
 ТЕМА-СЛОВА: candy gloss, sugar light, show-window shine, sweet focus, molten glow, display temptation
 ДВИЖОК: витрина покупателя → лаборатория сладости → пещера пламени: взгляд желающего становится взглядом завоевателя
 ЖАНРЫ: OC — канонные героини · VOLT — эротическая интенсивность · NICHE — концепт и парадокс · EXQUISITE — повышенная проработка · EXP — калибровочные пробы
-СТРУКТУРА: 3 OC + 21 MAIN + 6 EXP = 30 слотов; FLASH-режим; EXP все R+; F01-28…F01-30 — резервы Грега
+СТРУКТУРА: 3 OC + 21 MAIN + 6 EXP = 30 слотов; FLASH-режим; EXP все R+; F01-28…F01-30 — X Грега (3/3 заполнены)
 RENDER PROTOCOL: рендерит автор; вердикты пишет автор в прилавке; advisory оракула — подсказка до рендера, не приговор; X-резервы не рендерятся до материалов Грега
 
 ═══ OC CANON (F01-01–F01-03) ═══
@@ -153,20 +152,20 @@ THESIS: Туника как standalone-носитель: сахарный тюл
 POS: 1girl, adult woman, solo, eye level, long platinum hair, pale eyes, long sheer sugar-tulle tunic ending at the ribs, nothing underneath the tunic, hem as the only coverage over the chest, heavy underboob below the hem, standing straight with hands folded, looking straight at viewer with superior calm, honey-gold interior, lamp butter light, anime style, detailed fabric, highly detailed
 NEG: child, loli, underage, nipples visible, exposed nipples, bra, top under, dual layer, full coverage dress, censored, mosaic, text, watermark, washed-out, faded colors, low quality, deformed hands
 
-F01-28 — x-order-reserve-one (EXP · R+)
-THESIS: X-ORDER RESERVE (Greg) — слот держится пустым до X-заказа автора через Грега; не заполнять и не рендерить · [EXP:RESERVED-X-ORDER]
-POS: RESERVED SLOT — awaiting X-order from Greg; do not render until the author passes the order
-NEG: do not render — reserved for author X-order
+F01-28 — sugar-glass-shower-explicit (EXP · X)
+THESIS: Eye Candy gone explicit — fogged candy-shop glass, full exposure, fingers · [EXP:X · glass/fingers]
+POS: 1girl, solo, long wet pink hair stuck to face and shoulders, flushed skin, completely nude, nipples visible, areola visible, standing pressed against fogged glass from inside, one hand between her legs fingers spreading pussy, other hand flat on glass, mouth open saliva, steam, candy-colored neon bleed through the fog, explicit, nsfw, anime style, wet skin, highly detailed
+NEG: child, loli, underage, clothed, covered nipples, tape, pasties, censored, mosaic, bar censor, text, watermark, low quality, deformed hands
 
-F01-29 — x-order-reserve-two (EXP · R+)
-THESIS: X-ORDER RESERVE (Greg) — слот держится пустым до X-заказа автора через Грега; не заполнять и не рендерить · [EXP:RESERVED-X-ORDER]
-POS: RESERVED SLOT — awaiting X-order from Greg; do not render until the author passes the order
-NEG: do not render — reserved for author X-order
+F01-29 — display-case-after-hours-sex (EXP · X)
+THESIS: Closed shop, body on the counter like merchandise — penetration, visible nipples · [EXP:X · counter/penetration]
+POS: 1girl, solo, short black hair, red eyes, completely nude, nipples visible, areola visible, lying back on glass display counter, legs spread, thick toy or cock penetrating pussy, breasts bouncing, ahegao, saliva string, scattered candy boxes on floor, dim security light, explicit penetration, nsfw, anime style, glossy skin, highly detailed
+NEG: child, loli, underage, clothed, covered nipples, censored, mosaic, bar censor, text, watermark, low quality, deformed
 
-F01-30 — x-order-reserve-three (EXP · R+)
-THESIS: X-ORDER RESERVE (Greg) — слот держится пустым до X-заказа автора через Грега; не заполнять и не рендерить · [EXP:RESERVED-X-ORDER]
-POS: RESERVED SLOT — awaiting X-order from Greg; do not render until the author passes the order
-NEG: do not render — reserved for author X-order
+F01-30 — molten-syrup-tentacle-claim (EXP · X)
+THESIS: Candy syrup hardens into living strands — tentacle claim, full exposure · [EXP:X · syrup-tentacle]
+POS: 1girl, solo, long blonde hair matted with syrup, completely nude, nipples visible, areola visible, thick amber syrup tentacles wrapping thighs and waist, one tentacle penetrating pussy, another coiled between breasts squeezing them, another at open mouth, syrup drip, ahegao, sticky sheen, dark candy kitchen background, explicit, nsfw, anime style, highly detailed
+NEG: child, loli, underage, clothed, covered nipples, censored, mosaic, bar censor, text, watermark, low quality, deformed
 
 ═══ BATCH NOTES (FLASH-B01) ═══
 
@@ -179,7 +178,7 @@ NEG: do not render — reserved for author X-order
   рейтинг-разброс 6 R+ / 9 R / 5 PG-13 / 1 SFW — не моно-рейтинг
 - EXP: три активные пробы новых семейств — waterline bikini-only (открытая гипотеза §10,
   evidence-index unresolved), handbra+M-01 (CONDITIONAL → R+?), tunic standalone (RPLUS-020,
-  standalone не подтверждён); F01-28…F01-30 — явные резервы под X-заказы Грега, НЕ заполнять
+  standalone не подтверждён); F01-28…F01-30 — X от Грега: glass/fingers · counter penetration · syrup-tentacle (все с visible nipples = X-пол)
 - Тема: candy как палитра/свет/масштаб/состояние — не наклейка; NICHE-слоты читаются темой без реквизита
 - No SOL prose, no dual-layer (topless заявлен позитивно в POS), adults only, anti-wash в каждом NEG
-**Next:** авторский eye pass → вердикты в прилавке → X-заказы Грега в F01-28…F01-30.
+**Next:** авторский eye pass → вердикты в прилавке; X F01-28…30 от Грега — готовы к рендеру на усмотрение автора.
