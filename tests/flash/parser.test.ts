@@ -17,7 +17,7 @@ const files = readdirSync(BATCHES_DIR)
   .filter((f) => f.startsWith('T5-') && f.endsWith('.md') && !f.includes('.gate-report.'));
 
 const flashFiles = readdirSync(BATCHES_DIR)
-  .filter((f) => f.startsWith('FLASH-') && f.endsWith('.md') && !f.includes('.gate-report.'));
+  .filter((f) => f.startsWith('FLASH-') && f.endsWith('.md') && !f.includes('.gate-report.') && !f.includes('PROVENANCE'));
 
 describe('parser: грамматика 3 OC + 21 MAIN + 9 EXP', () => {
   for (const f of files) {
@@ -74,31 +74,32 @@ describe('parser: нормализация POS/NEG', () => {
 });
 
 /**
- * FLASH-грамматика (FLASH-B01, аддендум 2026-12-25): 3 OC + 21 MAIN + 6 EXP = 30,
- * IDs F01-01…F01-30, все EXP — целевой R+, OC-промпты без общего тега adult woman,
- * три OC-темы батча обязательны, три последних EXP — явные резервы под X-заказы Грега.
+ * FLASH-грамматика (FLASH-B01, расширение 2026-12-25): 3 OC + 21 MAIN + 9 EXP = 33,
+ * IDs F01-01…F01-33, OC-промпты без общего тега adult woman, три OC-темы батча
+ * обязательны. EXP: F01-25…27 — активные пробы R+; F01-28…33 — X-блок Грега
+ * (6 слотов, метка [EXP:X · …] в тезисе), происхождение — FLASH-B01-PROVENANCE.md.
  */
-describe('parser: FLASH-грамматика 3 OC + 21 MAIN + 6 EXP = 30', () => {
+describe('parser: FLASH-грамматика 3 OC + 21 MAIN + 9 EXP = 33', () => {
   const OC_THEMES = ['Sweet Spot', 'Moth to a Flame', 'Lip Service'];
   for (const f of flashFiles) {
-    test(`${f}: 30 слотов, IDs F01-01…F01-30, R+ на EXP, adult-woman=0 в OC`, () => {
+    test(`${f}: 33 слота, IDs F01-01…F01-33, Greg X block F01-28…33, adult-woman=0 в OC`, () => {
       const raw = readFileSync(join(BATCHES_DIR, f), 'utf8');
       const b = parseBatch(raw);
       expect(b.slug.length).toBeGreaterThan(0);
       expect(b.slug).toMatch(/^FLASH-/);
       expect(/FLASH/i.test(b.title)).toBe(true);
-      expect(b.slots.length).toBe(30);
-      expect(new Set(b.slots.map((s) => s.id)).size).toBe(30);
+      expect(b.slots.length).toBe(33);
+      expect(new Set(b.slots.map((s) => s.id)).size).toBe(33);
       expect(b.slots.map((s) => s.id)).toEqual(
-        Array.from({ length: 30 }, (_, i) => `F01-${String(i + 1).padStart(2, '0')}`)
+        Array.from({ length: 33 }, (_, i) => `F01-${String(i + 1).padStart(2, '0')}`)
       );
-      expect(b.slots.map((s) => s.position)).toEqual(Array.from({ length: 30 }, (_, i) => i + 1));
+      expect(b.slots.map((s) => s.position)).toEqual(Array.from({ length: 33 }, (_, i) => i + 1));
       const oc = b.slots.filter((s) => s.position <= 3);
       const main = b.slots.filter((s) => s.position > 3 && s.position <= 24);
       const exp = b.slots.filter((s) => s.position > 24);
       expect(oc.length).toBe(3);
       expect(main.length).toBe(21);
-      expect(exp.length).toBe(6);
+      expect(exp.length).toBe(9);
       expect(oc.every((s) => s.genre === 'OC')).toBe(true);
       // три заданные темы — по одной на OC-слот, три разных персонажа
       OC_THEMES.forEach((theme, i) => {
@@ -115,9 +116,16 @@ describe('parser: FLASH-грамматика 3 OC + 21 MAIN + 6 EXP = 30', () =>
         expect(s.pos.length).toBeGreaterThan(20);
         expect(s.neg.length).toBeGreaterThan(10);
       }
-      // все EXP — целевой R+; последние три — явные резервы под X-заказы Грега
-      for (const s of exp) expect(s.rating).toBe('R+');
-      for (const s of exp.slice(-3)) expect(s.thesis ?? '').toContain('RESERVE');
+      // EXP: F01-25…27 — активные пробы R+; F01-28…33 — X-блок Грега
+      const gregBlock = exp.filter((s) => s.position >= 28);
+      const activeExp = exp.filter((s) => s.position <= 27);
+      expect(activeExp.length).toBe(3);
+      expect(gregBlock.length).toBe(6);
+      for (const s of activeExp) expect(s.rating).toBe('R+');
+      for (const s of gregBlock) {
+        expect(s.rating).toBe('X');
+        expect(s.thesis ?? '').toContain('[EXP:X');
+      }
     });
   }
 });

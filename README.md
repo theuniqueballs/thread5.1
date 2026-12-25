@@ -22,7 +22,9 @@
   carrier, search, random, compatible) · Отчёт рефайна:
   `docs/FLASH-REFINE-REPORT.md`
 - Полка: `batches/` (**FLASH-B01 «EYE CANDY» — первый производственный FLASH-батч,
-  IDs F01-01…F01-30**; T5-59, T5-60 — форматные примеры Грега, не эталоны) ·
+  33 слота: 3 OC + 21 MAIN + 9 EXP, IDs F01-01…F01-33; F01-28…F01-33 —
+  X-блок Грега, происхождение в `batches/FLASH-B01-PROVENANCE.md`**;
+  T5-59, T5-60 — форматные примеры Грега, не эталоны) ·
   `special/` (SO-полка) · `verdicts/` (вердикты автора, записываются
   прилавком)
 - Исследовательская библиотека R+: `rplus-calibration/` (229 техник, пары,

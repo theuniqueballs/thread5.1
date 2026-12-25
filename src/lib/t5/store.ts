@@ -162,8 +162,10 @@ async function listSource(source: 'batches' | 'special'): Promise<BatchListItem[
   const prefixes = source === 'batches' ? ['T5-', 'FLASH-'] : ['SO-'];
   let files: string[] = [];
   try {
+    // FLASH (2026-12-25): FLASH-B01-PROVENANCE.md — карта происхождения, не батч;
+    // на полку и в API-список она не попадает
     files = (await readdir(dir))
-      .filter((f) => f.endsWith('.md') && prefixes.some((p) => f.startsWith(p)) && !f.includes('.gate-report.'))
+      .filter((f) => f.endsWith('.md') && prefixes.some((p) => f.startsWith(p)) && !f.includes('.gate-report.') && !f.includes('PROVENANCE'))
       .sort(shelfOrder); // FLASH-полка сверху, дальше T5-9 < T5-10 < T5-100
   } catch {
     return []; // папки может не быть (friend-pass) — полка просто пуста

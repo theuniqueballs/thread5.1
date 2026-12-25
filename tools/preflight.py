@@ -124,7 +124,8 @@ def check_batch(path: Path) -> None:
     else:
         ok(f"{slug}: {len(ids)} слотов, id уникальны")
 
-    # грамматика: T5 — 3 OC + 21 MAIN + 9 EXP; FLASH — 3 OC + 21 MAIN + 6 EXP
+    # грамматика: 3 OC + 21 MAIN + 9 EXP = 33 (T5-батчи и FLASH-B01: расширение
+    # 2026-12-25 X-блоком Грега F01-28…F01-33 — EXP теперь 9, из них 6 X)
     def band(pid: str) -> str:
         n = slot_number(pid)
         return "OC" if n <= 3 else ("MAIN" if n <= 24 else "EXP")
@@ -132,7 +133,7 @@ def check_batch(path: Path) -> None:
     counts = {"OC": 0, "MAIN": 0, "EXP": 0}
     for h in heads:
         counts[band(h[0])] += 1
-    expected = {"OC": 3, "MAIN": 21, "EXP": 6} if slug.startswith("FLASH-") else {"OC": 3, "MAIN": 21, "EXP": 9}
+    expected = {"OC": 3, "MAIN": 21, "EXP": 9}
     if counts == expected:
         ok(f"{slug}: грамматика {expected['OC']} OC + {expected['MAIN']} MAIN + {expected['EXP']} EXP")
     else:
@@ -226,7 +227,10 @@ def smoke() -> None:
 def main() -> int:
     print("── THREAD5.1 FLASH preflight (лёгкий)")
     check_files()
-    batch_paths = sorted((ROOT / "batches").glob("T5-*.md")) + sorted((ROOT / "batches").glob("FLASH-*.md"))
+    # PROVENANCE-карты (FLASH-B01-PROVENANCE.md) — не батчи: полка и префлайт их не читают
+    batch_paths = sorted((ROOT / "batches").glob("T5-*.md")) + sorted(
+        p for p in (ROOT / "batches").glob("FLASH-*.md") if "PROVENANCE" not in p.name
+    )
     for path in batch_paths:
         check_batch(path)
     if os.environ.get("T5_UI_SMOCK") == "1" or os.environ.get("T5_UI_SMOKE") == "1":
