@@ -52,8 +52,13 @@ export function isSafeSlug(slug: string): boolean {
  * Терпит хвост «.md» и суффикс R: работает и для слагов, и для имён файлов.
  */
 const SHELF_NUM_RE = /^(T5|SO)-(\d+)(R)?(?:-([A-Za-z0-9-]+))?(?=\.|$)/iu;
+/** FLASH-серия (FLASH-B01…): первая производственная линия — всегда поверх полки */
+const isFlashShelf = (name: string): boolean => /^FLASH-/iu.test(name);
 
 export function shelfOrder(a: string, b: string): number {
+  const fa = isFlashShelf(a);
+  const fb = isFlashShelf(b);
+  if (fa !== fb) return fa ? -1 : 1;
   const ma = SHELF_NUM_RE.exec(a);
   const mb = SHELF_NUM_RE.exec(b);
   if (ma && mb) {
@@ -152,12 +157,14 @@ function summarize(slug: string, batch: T5Batch, mtime: Date, verdictCount: numb
  */
 async function listSource(source: 'batches' | 'special'): Promise<BatchListItem[]> {
   const dir = source === 'batches' ? BATCHES_DIR : SPECIAL_DIR;
-  const prefix = source === 'batches' ? 'T5-' : 'SO-';
+  // FLASH (FLASH-B01, 2026-12-25): FLASH-батчи живут на той же полке batches/;
+  // T5-упаковки Грега не тронуты и по-прежнему читаются как раньше.
+  const prefixes = source === 'batches' ? ['T5-', 'FLASH-'] : ['SO-'];
   let files: string[] = [];
   try {
     files = (await readdir(dir))
-      .filter((f) => f.endsWith('.md') && f.startsWith(prefix) && !f.includes('.gate-report.'))
-      .sort(shelfOrder); // естественный порядок: T5-9 < T5-10 < T5-100
+      .filter((f) => f.endsWith('.md') && prefixes.some((p) => f.startsWith(p)) && !f.includes('.gate-report.'))
+      .sort(shelfOrder); // FLASH-полка сверху, дальше T5-9 < T5-10 < T5-100
   } catch {
     return []; // папки может не быть (friend-pass) — полка просто пуста
   }

@@ -58,7 +58,9 @@ export type T5BatchBody = Omit<T5Batch, 'raw'>;
 // ⚗-метка может стоять ПОСЛЕ закрывающей скобки («…P153_…) ⚗») — такие слоты
 // раньше выпадали из прилавка целиком (урок T5-11: 29 вместо 33). Терпим
 // любой хвост без скобок после меты: жадный (.+) берёт ДО последней «)».
-const SLOT_RE = /^P(\d{1,3})\s*[—–-]\s*(\S[^(]*?)\s*\((.+)\)\s*[^()]*$/u;
+// FLASH-режим (FLASH-B01, 2026-12-25): IDs вида F01-01…F01-30 — группа 2;
+// позиция слота — хвост после дефиса. T5-грамматика P\d{1,3} не тронута.
+const SLOT_RE = /^(?:(P\d{1,3})|(F\d{2}-\d{2}))\s*[—–-]\s*(\S[^(]*?)\s*\((.+)\)\s*[^()]*$/u;
 const FIELD_RE = /^(THESIS|Canon|Spine|Stack|POS|NEG):(.*)$/u;
 /** поля тела вне FIELD_RE: THESIS-многострочность обязана останавливаться
  * на них, иначе «Corridor:»/«Channel:» после THESIS молча уезжают в тезис */
@@ -282,16 +284,21 @@ export function parseBatch(raw: string): T5Batch {
     const slotM = t.match(SLOT_RE);
     if (slotM) {
       currentField = null;
-      const id = `P${slotM[1]}`;
-      const header = parseSlotHeader(slotM[3].trim());
+      const pId = slotM[1]; // "P01" (T5-батчи)
+      const fId = slotM[2]; // "F01-01" (FLASH-батчи)
+      const id = pId ?? fId;
+      const position = pId
+        ? Number.parseInt(pId.slice(1), 10)
+        : Number.parseInt((fId ?? '').split('-')[1] ?? '0', 10);
+      const header = parseSlotHeader(slotM[4].trim());
       // ⚗ может стоять и за скобкой — как gates.py (Slot.mark смотрит всю
       // строку шапки, не только скобки; паритет прилавка и печи, 2026-11-20)
       const experimental = header.experimental || /⚗/u.test(t);
       current = {
         id,
-        position: Number.parseInt(slotM[1], 10),
-        slug: slotM[2].trim(),
-        rawMeta: slotM[3].trim(),
+        position,
+        slug: slotM[3].trim(),
+        rawMeta: slotM[4].trim(),
         thesis: null,
         canon: null,
         spine: null,

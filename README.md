@@ -21,7 +21,8 @@
 - Выбор данных для POS: `python3 tools/lookup.py` (palette/pose/camera/
   carrier, search, random, compatible) · Отчёт рефайна:
   `docs/FLASH-REFINE-REPORT.md`
-- Полка: `batches/` (T5-59, T5-60 — форматные примеры Грега, не эталоны) ·
+- Полка: `batches/` (**FLASH-B01 «EYE CANDY» — первый производственный FLASH-батч,
+  IDs F01-01…F01-30**; T5-59, T5-60 — форматные примеры Грега, не эталоны) ·
   `special/` (SO-полка) · `verdicts/` (вердикты автора, записываются
   прилавком)
 - Исследовательская библиотека R+: `rplus-calibration/` (229 техник, пары,

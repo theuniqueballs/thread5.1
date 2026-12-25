@@ -28,10 +28,15 @@ FAILS: list[str] = []
 WARNS: list[str] = []
 OKS: list[str] = []
 
-SLOT_RE = re.compile(r"^P(\d{1,3})\s*[—–-]\s*(\S[^(]*?)\s*\((.+)\)\s*[^()]*$", re.M)
+SLOT_RE = re.compile(r"^(P\d{1,3}|F\d{2}-\d{2})\s*[—–-]\s*(\S[^(]*?)\s*\((.+)\)\s*[^()]*$", re.M)
 META_SPLIT = "·"
 RATINGS = {"SFW", "PG-13", "R", "R+", "X", "XXX"}
 GENRES = {"OC", "NICHE", "VOLT", "EXQUISITE", "EXP"}
+
+
+def slot_number(pid: str) -> int:
+    """P01 -> 1 · F01-07 -> 7 (FLASH-режим FLASH-B01, 2026-12-25)"""
+    return int(pid[1:]) if pid.startswith("P") else int(pid.split("-")[1])
 
 REF_SHAS = {
     "T5-59": "728835279f4b1db14f12eae50253f1e15719e5ed",
@@ -112,25 +117,26 @@ def check_batch(path: Path) -> None:
     if not heads:
         fail(f"{slug}: слоты не распознаны")
         return
-    ids = [f"P{h[0]}" for h in heads]
+    ids = [h[0] for h in heads]
     dupes = {i for i in ids if ids.count(i) > 1}
     if dupes:
         fail(f"{slug}: неуникальные id: {sorted(dupes)}")
     else:
         ok(f"{slug}: {len(ids)} слотов, id уникальны")
 
-    # грамматика: 3 OC + 21 MAIN + 9 EXP
-    def band(i: int) -> str:
-        n = int(i)
+    # грамматика: T5 — 3 OC + 21 MAIN + 9 EXP; FLASH — 3 OC + 21 MAIN + 6 EXP
+    def band(pid: str) -> str:
+        n = slot_number(pid)
         return "OC" if n <= 3 else ("MAIN" if n <= 24 else "EXP")
 
     counts = {"OC": 0, "MAIN": 0, "EXP": 0}
     for h in heads:
         counts[band(h[0])] += 1
-    if counts == {"OC": 3, "MAIN": 21, "EXP": 9}:
-        ok(f"{slug}: грамматика 3 OC + 21 MAIN + 9 EXP")
+    expected = {"OC": 3, "MAIN": 21, "EXP": 6} if slug.startswith("FLASH-") else {"OC": 3, "MAIN": 21, "EXP": 9}
+    if counts == expected:
+        ok(f"{slug}: грамматика {expected['OC']} OC + {expected['MAIN']} MAIN + {expected['EXP']} EXP")
     else:
-        fail(f"{slug}: грамматика сломана — {counts} (ожидалось 3/21/9)")
+        fail(f"{slug}: грамматика сломана — {counts} (ожидалось {expected['OC']}/{expected['MAIN']}/{expected['EXP']})")
 
     # канон OC-имён
     oc_names: set[str] = set()
@@ -147,12 +153,12 @@ def check_batch(path: Path) -> None:
     pos: dict[str, str] = {}
     neg: dict[str, str] = {}
     field: str | None = None
-    slot_head_re = re.compile(r"^P(\d{1,3})\s*[—–-]\s*\S")
+    slot_head_re = re.compile(r"^(P\d{1,3}|F\d{2}-\d{2})\s*[—–-]\s*\S")
     for line in body:
         t = line.strip()
         m = slot_head_re.match(t)
         if m:
-            cur = f"P{m.group(1)}"
+            cur = m.group(1)
             field = None
             continue
         fm = re.match(r"^(POS|NEG):\s*(.*)$", t)
@@ -179,7 +185,7 @@ def check_batch(path: Path) -> None:
 
     # жанры/рейтинги/OC-канон по мете-строке
     for h in heads:
-        pid = f"P{h[0]}"
+        pid = h[0]
         parts = [p.strip() for p in h[2].split(META_SPLIT) if p.strip()]
         genres = [p for p in parts if p.upper() in GENRES]
         ratings = [p for p in parts if p in RATINGS]
@@ -187,7 +193,7 @@ def check_batch(path: Path) -> None:
             warn(f"{slug} {pid}: жанр не распознан в «({h[2]})»")
         if not ratings:
             warn(f"{slug} {pid}: рейтинг не распознан в «({h[2]})»")
-        if band(h[0]) == "OC" and oc_names:
+        if band(pid) == "OC" and oc_names:
             named = [p for p in parts if p not in RATINGS and p.upper() not in GENRES and p != "—"]
             if named and named[0] not in oc_names:
                 fail(f"{slug} {pid}: OC «{named[0]}» отсутствует в specs/oc-canon.json")
@@ -220,7 +226,8 @@ def smoke() -> None:
 def main() -> int:
     print("── THREAD5.1 FLASH preflight (лёгкий)")
     check_files()
-    for path in sorted((ROOT / "batches").glob("T5-*.md")):
+    batch_paths = sorted((ROOT / "batches").glob("T5-*.md")) + sorted((ROOT / "batches").glob("FLASH-*.md"))
+    for path in batch_paths:
         check_batch(path)
     if os.environ.get("T5_UI_SMOCK") == "1" or os.environ.get("T5_UI_SMOKE") == "1":
         smoke()

@@ -81,7 +81,7 @@ function parseHash(): HashState {
   if (raw.startsWith('SO-') && SLUG_HASH_RE.test(raw)) {
     return { tab: 'special', view: { kind: 'special', slug: raw }, doc: DEFAULT_DOC };
   }
-  if (raw.startsWith('T5-') && SLUG_HASH_RE.test(raw)) {
+  if ((raw.startsWith('T5-') || raw.startsWith('FLASH-')) && SLUG_HASH_RE.test(raw)) {
     return { tab: 'batches', view: { kind: 'batch', slug: raw }, doc: DEFAULT_DOC };
   }
   return { tab: 'batches', view: { kind: 'list' }, doc: DEFAULT_DOC };
