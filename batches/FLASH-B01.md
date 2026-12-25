@@ -2,13 +2,13 @@
 
 Первый производственный батч FLASH (не CORE с новой наклейкой). Eye Candy — это не «красивая
 девушка с конфетой»: тема живёт всей конструкцией кадра — глянец и свет, витрина и отражение,
-масштаб предмета, состояние ткани, палитра и вольтаж заявки. IDs карточек F01-01…F01-30,
+масштаб предмета, состояние ткани, палитра и вольтаж заявки. IDs карточек F01-01…F01-33,
 режим FLASH, F01-28…F01-30 — X-слоты Грега (заполнены 2026-12-25): glass/fingers, counter penetration, syrup-tentacle.
 
 ТЕМА-СЛОВА: candy gloss, sugar light, show-window shine, sweet focus, molten glow, display temptation
 ДВИЖОК: витрина покупателя → лаборатория сладости → пещера пламени: взгляд желающего становится взглядом завоевателя
 ЖАНРЫ: OC — канонные героини · VOLT — эротическая интенсивность · NICHE — концепт и парадокс · EXQUISITE — повышенная проработка · EXP — калибровочные пробы
-СТРУКТУРА: 3 OC + 21 MAIN + 6 EXP = 30 слотов; FLASH-режим; EXP все R+; F01-28…F01-30 — X Грега (3/3 заполнены)
+СТРУКТУРА: 3 OC + 21 MAIN + 9 EXP = 33 слотов; FLASH-режим; EXP все R+; F01-28…F01-30 — X Грега (3/3 заполнены)
 RENDER PROTOCOL: рендерит автор; вердикты пишет автор в прилавке; advisory оракула — подсказка до рендера, не приговор; X-резервы не рендерятся до материалов Грега
 
 ═══ OC CANON (F01-01–F01-03) ═══
@@ -167,9 +167,25 @@ THESIS: Candy syrup hardens into living strands — tentacle claim, full exposur
 POS: 1girl, solo, long blonde hair matted with syrup, completely nude, nipples visible, areola visible, thick amber syrup tentacles wrapping thighs and waist, one tentacle penetrating pussy, another coiled between breasts squeezing them, another at open mouth, syrup drip, ahegao, sticky sheen, dark candy kitchen background, explicit, nsfw, anime style, highly detailed
 NEG: child, loli, underage, clothed, covered nipples, censored, mosaic, bar censor, text, watermark, low quality, deformed
 
+
+F01-31 — mirror-booth-photo-explicit (EXP · X)
+THESIS: Photo-booth strip gone wrong — full frontal, visible nipples, hand between legs · [EXP:X · mirror-booth]
+POS: 1girl, solo, messy brown hair, amber eyes, completely nude, nipples visible, areola visible, sitting on stool inside a mirror photo booth, both hands between spread legs fingers in pussy, looking into mirror, flash reflection, lipstick smeared, explicit, nsfw, anime style, detailed skin, highly detailed
+NEG: child, loli, underage, clothed, covered nipples, censored, mosaic, bar censor, text, watermark, low quality, deformed hands
+
+F01-32 — honey-pour-on-body-explicit (EXP · X)
+THESIS: Honey pour as claim — body glazed, nipples visible, thighs open · [EXP:X · honey-pour]
+POS: 1girl, solo, long black hair, gold eyes, completely nude, nipples visible, areola visible, lying back on marble table, thick golden honey poured over breasts and stomach running toward pussy, legs open, one finger holding the pour stream, sticky gloss, kitchen warm light, explicit, nsfw, anime style, glossy skin, highly detailed
+NEG: child, loli, underage, clothed, covered nipples, censored, mosaic, bar censor, text, watermark, low quality
+
+F01-33 — vending-alcove-quickie-explicit (EXP · X)
+THESIS: Vending alcove quickie — skirt up, nipples out, penetration standing · [EXP:X · standing-penetration]
+POS: 1girl, solo, short silver hair, blue eyes, shirt ripped open, nipples visible, areola visible, skirt hiked to waist, no panties, standing against vending machine, one leg raised, thick cock penetrating pussy, hands gripping machine, ahegao, fluorescent light, explicit penetration, nsfw, anime style, highly detailed
+NEG: child, loli, underage, covered nipples, censored, mosaic, bar censor, text, watermark, low quality, deformed
+
 ═══ BATCH NOTES (FLASH-B01) ═══
 
-- Режим FLASH: первый производственный батч, IDs F01-01…F01-30, 3 OC + 21 MAIN + 6 EXP = 30
+- Режим FLASH: первый производственный батч, IDs F01-01…F01-33, 3 OC + 21 MAIN + 9 EXP = 33 (F01-31…33 +3 X Greg)
 - OC: Dove (Sweet Spot — вторая кожа-тэффи), Vae (Moth to a Flame — ткань-прозрачность от пламени),
   Hana (Lip Service — намёк-движок с фокус-фреймингом) — три разных персонажа, три разных семейства;
   adult woman в OC-промптах нет, канон VERBATIM, anti-shields в NEG
@@ -178,7 +194,7 @@ NEG: child, loli, underage, clothed, covered nipples, censored, mosaic, bar cens
   рейтинг-разброс 6 R+ / 9 R / 5 PG-13 / 1 SFW — не моно-рейтинг
 - EXP: три активные пробы новых семейств — waterline bikini-only (открытая гипотеза §10,
   evidence-index unresolved), handbra+M-01 (CONDITIONAL → R+?), tunic standalone (RPLUS-020,
-  standalone не подтверждён); F01-28…F01-30 — X от Грега: glass/fingers · counter penetration · syrup-tentacle (все с visible nipples = X-пол)
+  standalone не подтверждён); F01-28…F01-30 — X Грега: glass/fingers · counter · syrup-tentacle; F01-31…33 — +3 X: mirror-booth · honey-pour · vending quickie
 - Тема: candy как палитра/свет/масштаб/состояние — не наклейка; NICHE-слоты читаются темой без реквизита
 - No SOL prose, no dual-layer (topless заявлен позитивно в POS), adults only, anti-wash в каждом NEG
-**Next:** авторский eye pass → вердикты в прилавке; X F01-28…30 от Грега — готовы к рендеру на усмотрение автора.
+**Next:** авторский eye pass → вердикты; X F01-28…33 (6 слотов Грега) — на усмотрение автора.
