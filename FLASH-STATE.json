@@ -44,7 +44,7 @@
    "ui_pack": "batches/T5-60.md (POS/NEG вербатим; мета нормализована под парсер)"
   }
  },
- "counter_batches": ["FLASH-B01", "T5-59", "T5-60"],
+ "counter_batches": ["FLASH-B01", "FLASH-B02", "T5-59", "T5-60"],
  "flash_production_batches": {
   "FLASH-B01": {
    "name": "EYE CANDY",
@@ -56,6 +56,17 @@
    "provenance": "batches/FLASH-B01-PROVENANCE.md",
    "born": "2026-12-25",
    "note": "первый производственный батч FLASH; F01-28…F01-33 — X-блок Грега (b8879e9 fill 28-30, 4e97a9c append 31-33, 2026-12-25), автор принял все шесть; T5-59/T5-60 — форматные примеры Грега, маркировка не менялась"
+  },
+  "FLASH-B02": {
+   "name": "ROUGH TRADE",
+   "mode": "FLASH",
+   "card_prefix": "F02-",
+   "slots": 33,
+   "grammar": "3 OC + 21 MAIN + 9 EXP",
+   "greg_x_block": ["F02-28", "F02-29", "F02-30", "F02-31", "F02-32", "F02-33"],
+   "provenance": "batches/FLASH-B02-PROVENANCE.md",
+   "born": "2026-12-26",
+   "note": "второй производственный батч FLASH; F02-28…F02-33 — X-блок Грега (фрагмент inbox/FLASH-B02-GREG-X.md, коммит 717140b, 2026-12-26, включён verbatim); OC-тройка Rue/Zia/Noxx (вне тройки B01, Sue не тронут); ракурсы VOLT/EXQ расширены задними/боковыми/низкими по фидбеку автора к EYE CANDY; parser.test.ts обобщён: prefix FNN выводится из имени файла FLASH-BNN"
   }
  },
  "preflight": "tools/preflight.py (лёгкие проверки: структура батча, слоты, POS/NEG, уникальность id, ссылки на канон, файлы, опц. UI smoke)",
