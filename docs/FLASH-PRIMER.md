@@ -125,6 +125,68 @@ plannable = 69). Это творческий фонд MAIN/EXP: раса — о�
 BAN-квота, карантин R30) и видовые токены батчей проверяет `tools/preflight.py`;
 модуль-источник — `tools/species.py`.
 
+## 3.6 FaceLock — контроль анимешной стилизации лица (ADDENDUM 2026-12-27)
+
+Реестр `data/facelock.json` — управляемый слой художественного языка ЛИЦА:
+Species отвечает за то, КТО перед нами (анатомия), FaceLock — за то, КАК
+нарисовано его лицо. Слои не смешиваются и не отменяют друг друга.
+
+Три уровня:
+
+1. **Core** (FACE:core) — базовая защита анимешной стилизации: POS-юниты
+   `stylized 2D anime face` (+ кандидат `anime coloring` — решает контрольная
+   серия) в identity-зону; NEG-гарды `3d face, realistic facial structure`
+   (стиль-пара NEG-2, приказ автора) сразу после вечных флооров. Форму лица
+   Core не навязывает — формы-фиксаторы (small nose/small mouth) в Core
+   запрещены (анти-клон закон).
+2. **Face Profile** — отдельный профиль эстетики, выбор слота, ни для одного
+   персонажа не обязателен: `soft` (Soft/Moe) · `elegant` (Bishoujo) ·
+   `sharp` (Tsurime) · `mature` (Mature Anime) · `dreamy` (Shoujo/Dreamy).
+   Современная аниме-иллюстрация — единственное направление: decade/retro-теги
+   (2000s/1990s/1980s/1970s (style), retro/old/vintage anime, retro artstyle,
+   faux retro artstyle) не используются как базовые/дополнительные/автоматические
+   FaceLock-теги (ADDENDUM 2 §1); ретро-концепт слота легален и не подключает
+   face-слой (прецедент T5-60 P16, [INTENTIONAL RETRO]).
+3. **Feature Accents** — добавки после «+», максимум 2 на слот; несовместимые
+   пары (tsurime×tareme, tsurime×jitome, sparkling×narrowed/jitome) запрещены —
+   не собирать пак ради количества тегов.
+
+Как подключить face-слот:
+
+1. Каталог: `python3 tools/lookup.py facelock list` (Core + профили + акценты),
+   карточка `facelock sharp` / `facelock tsurime`, поиск `search facelock tareme`;
+   Memory-таб «FACE · FACELOCK» (verbatim-реестр). Состав профилей и все эффекты
+   — гипотезы до контрольной серии рендеров (docs/FACELOCK-CONTROL.md); статус
+   каждого тега в реестре: lineage (наследие старого ядра) / hypothesis / proven.
+2. Пометить слот мета-токеном: `P04 — slug (VOLT · R · FACE:soft)` или
+   `P07 — slug (NICHE · R · FACE:core+sanpaku)`. Токен проверяется preflight
+   (неизвестный профиль/акцент, несовместимая пара, >2 акцентов — fail).
+3. Юниты пакета → identity-зона POS-порядка §2 (рядом с каноном/идентичностью,
+   НЕ в хвост — старый FACE-ран T5-38 жил последней строкой, хвост слабый по
+   рендер-закону порядка; новое размещение проверяет контрольная серия).
+   NEG-гарды → NEG сразу после вечных флооров. Preflight сверяет доставку:
+   токен обещает юниты — POS/NEG обязаны их нести (fail до рендера).
+4. Отключение для эксперимента: `FACE:off` (контрольная серия V0).
+5. Границы: видовые признаки (ears/horns/tails/gills/tendrils) не трогаются;
+   звериная морда FaceLock не добавляется никогда (animal head — только когда
+   предусмотрен видом и концепцией, источник — Species-данные); у видов с
+   clarifier «human face» полный профиль, без clarifier (R19 Cecaelia upper) —
+   advisory. Канон лица OC приоритетен: OC-слот без токена профиля не получает;
+   токен на OC-слоте — подчинённый слой (warn), утверждённые черты не
+   переписываются, конфликт виден — решение за автором.
+6. Годовые теги (year 20XX / recent / newest) в базовый POS не включаются
+   (ADDENDUM 2 §2): годовой маркер в POS face-слота — информационный warn;
+   подключение только после подтверждения рендерами (матрица B контрольной
+   серии).
+7. Сводка по батчу (информационная, не гейт): `python3 tools/lookup.py
+   facelock-summary batches/FLASH-BXX.md`; preflight печатает её для каждого
+   батча (сколько слотов с FACE / профили / off / без face-слоя).
+
+Проверка: Memory-таб «FACE · FACELOCK» + «FACELOCK-CONTROL» (протокол
+контрольной серии); `/api/t5/specs?name=facelock`. Модуль-источник —
+`tools/facelock.py`; инварианты реестра (без decade/retro в юнитах, без
+звериной морды, анти-клон Core) и FACE-токены батчей — `tools/preflight.py`.
+
 ## 4. Чего НЕ делает FLASH
 
 - Не строит контракты/receipts/traceability; не гоняет LAW-гейты;
@@ -145,6 +207,7 @@ BAN-квота, карантин R30) и видовые токены батче�
 | Жанры/композиция/тема | docs/CREATIVE-PLAYBOOK.md |
 | Персонажи | docs/OC-CANON.md + specs/oc-canon.json (32 OC) |
 | Виды/кины (Species) — реестр, план проводки, канон расы OC | `python3 tools/lookup.py species/oc/species-summary` + docs/FLASH-PRIMER §3.5 + Memory-таб «ВИДЫ · SPECIES» (data/species.json — 74 записи) |
+| FaceLock — контроль анимешного лица (Core/профили/акценты, year-аудит) | `python3 tools/lookup.py facelock/facelock-summary` + docs/FLASH-PRIMER §3.6 + docs/FACELOCK-CONTROL.md (контрольная серия) + Memory-таб «FACE · FACELOCK» (data/facelock.json) |
 | Негативы | docs/NEG-BASE.md |
 | Лаборатория калибровки | docs/CALIBRATION-LAB.md + rplus-calibration/ (229 техник, 292 пары, 24 источника, канон A1–A34 — полный каталог в UI «R+ ЛАБ») |
 | Форматные примеры Грега | reference/ + docs/REFERENCE-FORMAT.md |

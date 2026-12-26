@@ -130,6 +130,14 @@ function SlotCard({ slot, loop }: { slot: T5Slot; loop?: LoopSlotInfo | null }) 
               {slot.species}
             </span>
           )}
+          {slot.face && (
+            <span
+              title="FaceLock: мета-токен лица — Core/профиль/акценты, реестр data/facelock.json, план проводки в Memory-табе FACELOCK"
+              className="t5-badge t5-badge--cyan"
+            >
+              {slot.face}
+            </span>
+          )}
           <RatingBadge rating={slot.rating} />
           {slot.yCard && (
             <span
@@ -305,6 +313,14 @@ function CopyRow({ slot, marks, onMark }: { slot: T5Slot; marks: SlotMarks; onMa
           className="shrink-0 font-mono text-[10px] tabular-nums text-t5-violet-bright"
         >
           {slot.species}
+        </span>
+      )}
+      {slot.face && (
+        <span
+          title="FaceLock: мета-токен лица"
+          className="shrink-0 font-mono text-[10px] tabular-nums text-[#8ee3f1]"
+        >
+          {slot.face}
         </span>
       )}
       <span className="min-w-0 flex-1 truncate font-mono text-xs text-zinc-500" title={slot.slug}>
@@ -988,6 +1004,19 @@ export function BatchView({ slug, onBack, source = 'batches' }: { slug: string; 
     return `Species ${withSpecies.length}/${distinct.size} · human ${batch.slots.length - withSpecies.length}`;
   }, [batch]);
 
+  // FaceLock ADDENDUM: информационная сводка face-слоя (не гейт): сколько
+  // слотов несут FACE-токен, профили, off-тесты. Проверка реестра —
+  // tools/preflight.py (facelock). Видна только при токенах — батчи без
+  // FaceLock выглядят как раньше (прецедент speciesSummary).
+  const faceSummary = useMemo(() => {
+    if (!batch) return null;
+    const withFace = batch.slots.filter((s) => s.face);
+    if (withFace.length === 0) return null;
+    const profs = new Set(withFace.map((s) => s.face));
+    const off = withFace.filter((s) => s.face === 'FACE:off').length;
+    return `FaceLock ${withFace.length}/${profs.size} · off ${off} · без-face ${batch.slots.length - withFace.length}`;
+  }, [batch]);
+
   if (loading) {
     return (
       <div className="space-y-6" aria-busy="true">
@@ -1066,6 +1095,7 @@ export function BatchView({ slug, onBack, source = 'batches' }: { slug: string; 
           {batch.slots.some((s) => s.genre === 'EXP') && <Chip>EXP {batch.slots.filter((s) => s.genre === 'EXP').length}</Chip>}
           <Chip>вердиктов: {verdictSlots}</Chip>
           {speciesSummary && <Chip title="Species: слоты с видом / разных видов; human/plain — штатный случай (информационно, не гейт)">{speciesSummary}</Chip>}
+          {faceSummary && <Chip title="FaceLock: слоты с FACE-токеном / разных токенов; без face-слоя — штатный случай (информационно, не гейт)">{faceSummary}</Chip>}
         </div>
         {source === 'batches' && <OracleStrip slug={slug} />}
         {/* второстепенные технические блоки — сворачиваемые (post-flight T5-43

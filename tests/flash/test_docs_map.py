@@ -25,6 +25,7 @@ DOC_WHITELIST = [
     "FLASH-NIGHTLY-CRONS", "FLASH-REFINE-REPORT",
     "PALETTES", "POSES", "CARRIERS", "RATING-TECHNIQUES",
     "SPECIES",
+    "FACELOCK", "FACELOCK-CONTROL",
 ]
 
 GREG_SHAS = {
@@ -55,7 +56,7 @@ class TestDocsMap(unittest.TestCase):
             "GOLDEN-CORPUS": "specs/golden-corpus.json", "SPECIAL-ROSTER": "specs/special-roster.json",
             "PALETTES": "specs/palettes.json", "POSES": "specs/poses.json",
             "CARRIERS": "specs/carriers.json", "RATING-TECHNIQUES": "specs/rating-techniques.json",
-            "SPECIES": "data/species.json",
+            "SPECIES": "data/species.json", "FACELOCK": "data/facelock.json",
         }
         for name in DOC_WHITELIST:
             ok = (DOCS / f"{name}.md").is_file() or (ROOT / f"{name}.md").is_file() \

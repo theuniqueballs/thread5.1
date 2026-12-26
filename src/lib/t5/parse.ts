@@ -14,6 +14,7 @@ export interface T5Slot {
   experimental: boolean; // ⚗ в шапке
   character: string | null; // имя OC / раса / "Guest: Имя" (гость мейн-слота)
   species: string | null; // "R17 Jellyfish-kin" — мета-токен вида (планирование Species)
+  face: string | null; // "FACE:soft+tareme" — мета-токен лица (FaceLock, ADDENDUM 2026-12-27)
   guest: string | null; // "Nicole Demara" — гость из «Guest: Имя» (Guest System, 2026-12-03)
   rating: string | null; // "PG-13" | "R" | "R+" | "X"
   pose: string | null; // "PL163"
@@ -112,6 +113,7 @@ interface SlotHeader {
   yCard: string | null;
   palette: string | null;
   species: string | null;
+  face: string | null;
 }
 
 /** Guest System (заказ AFTER HOURS 2026-12-03): «Guest: Имя» в именной
@@ -124,6 +126,15 @@ const GUEST_DECL_RE = /^Guest:\s*(.+?)\s*$/iu;
  * Проверка токена против реестра — tools/preflight.py (species), не здесь. */
 const SPECIES_RE = /^(?:R\d{1,3}|BAN-\d{2})(?:\s+\S.*)?$/u;
 
+/** FaceLock (ADDENDUM «ANIME FACE CONSISTENCY / FACELOCK» + ADDENDUM 2,
+ * 2026-12-27): мета-токен лица слота — FACE:core | FACE:soft | FACE:elegant |
+ * FACE:sharp | FACE:mature | FACE:dreamy | FACE:off; акценты после «+» (≤2):
+ * FACE:soft+tareme, FACE:core+sanpaku+long-eyelashes. Распознаётся ПОСЛЕ
+ * жанра/рейтинга/позы/Y-карты/палитры/вида — префикс FACE: ни с чем не
+ * пересекается. Проверка токена против реестра data/facelock.json —
+ * tools/preflight.py (facelock), не здесь. */
+const FACELOCK_RE = /^FACE:(off|[a-z-]+(?:\+[a-z-]+){0,2})$/u;
+
 export function parseSlotHeader(rawMeta: string): SlotHeader {
   const parts = rawMeta.split('·').map((p) => p.trim()).filter(Boolean);
   const experimental = parts.some((p) => p.includes('⚗'));
@@ -134,6 +145,7 @@ export function parseSlotHeader(rawMeta: string): SlotHeader {
   let yCard: string | null = null;
   let palette: string | null = null;
   let species: string | null = null;
+  let face: string | null = null;
 
   for (const part of parts) {
     const clean = part.replace(/⚗/gu, '').trim();
@@ -165,6 +177,10 @@ export function parseSlotHeader(rawMeta: string): SlotHeader {
       species = clean;
       continue;
     }
+    if (face === null && FACELOCK_RE.test(clean)) {
+      face = clean;
+      continue;
+    }
     if (character === null && clean.length > 0 && clean !== '—') character = clean;
   }
 
@@ -176,7 +192,7 @@ export function parseSlotHeader(rawMeta: string): SlotHeader {
     if (gm) guest = gm[1].trim();
   }
 
-  return { genre, experimental, character, guest, rating, pose, yCard, palette, species };
+  return { genre, experimental, character, guest, rating, pose, yCard, palette, species, face };
 }
 
 function extractExpMarker(thesis: string | null): { letter: string | null; half: string | null } {

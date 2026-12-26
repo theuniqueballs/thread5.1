@@ -214,3 +214,80 @@ NEG: low quality
     }
   });
 });
+
+describe('parser: FaceLock — мета-токен лица в шапке слота (ADDENDUM 2026-12-27)', () => {
+  // FACE-токен FACE:core|soft|elegant|sharp|mature|dreamy|off + акценты после
+  // «+» (≤2); распознаётся как face, не протекает в character/rating/species.
+  // Проверка реестра — preflight (python), здесь — грамматика парсера.
+  const FIXTURE = `# THREAD 5.1 FLASH — Batch FLASH-TEST: «FACELOCK DEMO» — БАТЧ (данбуру-формат · Flash UI pack · FLASH)
+
+P01 — soft-window-tea (VOLT · R · FACE:soft)
+THESIS: мягкая геометрия лица у окна
+POS: 1girl, solo, stylized 2D anime face, tareme, small nose, small mouth, café window, anime style, detailed
+NEG: low quality, 3d face, realistic facial structure, tsurime
+
+P02 — sharp-alley-glance (NICHE · R · FACE:sharp)
+THESIS: острая геометрия лица в переулке
+POS: 1girl, solo, stylized 2D anime face, tsurime, narrowed eyes, sharp jawline, night alley, anime style, detailed
+NEG: low quality, 3d face, realistic facial structure, tareme
+
+P03 — core-baseline (VOLT · R · FACE:core+sanpaku)
+THESIS: базовый Core с одним акцентом
+POS: 1girl, solo, stylized 2D anime face, sanpaku, rooftop, anime style, detailed
+NEG: low quality, 3d face, realistic facial structure
+
+P04 — oc-canon-face (OC · Hana · R+)
+THESIS: канон OC без face-токена — лицо несёт канон VERBATIM
+POS: 1girl, solo, long wavy pale ash-blonde hair, wine-red eyes, candy shop, anime style, detailed
+NEG: low quality
+
+P05 — off-experiment (EXP · R · FACE:off)
+THESIS: слой отключён для контрольного теста
+POS: 1girl, solo, studio backdrop, anime style, detailed
+NEG: low quality
+`;
+
+  const b = parseBatch(FIXTURE);
+
+  test('токен «FACE:soft» → face, жанр/рейтинг/character не съедены', () => {
+    const s = b.slots[0];
+    expect(s.face).toBe('FACE:soft');
+    expect(s.genre).toBe('VOLT');
+    expect(s.rating).toBe('R');
+    expect(s.character).toBeNull();
+    expect(s.species).toBeNull();
+  });
+
+  test('FACE:sharp тоже распознаётся (токен целиком, с акцентами)', () => {
+    expect(b.slots[1].face).toBe('FACE:sharp');
+    expect(b.slots[1].genre).toBe('NICHE');
+  });
+
+  test('акценты в токене сохраняются дословно (FACE:core+sanpaku)', () => {
+    expect(b.slots[2].face).toBe('FACE:core+sanpaku');
+    expect(b.slots[2].rating).toBe('R');
+  });
+
+  test('OC-слот без токена: face null, имя персонажа на месте', () => {
+    const s = b.slots[3];
+    expect(s.face).toBeNull();
+    expect(s.character).toBe('Hana');
+    expect(s.genre).toBe('OC');
+    expect(s.rating).toBe('R+');
+  });
+
+  test('FACE:off — тоже face-токен (экспериментальное отключение)', () => {
+    expect(b.slots[4].face).toBe('FACE:off');
+    expect(b.slots[4].genre).toBe('EXP');
+  });
+
+  test('FACE-токен и видовой токен живут в одной шапке; реальные полки не несут FACE', () => {
+    const mixed = parseBatch(FIXTURE.replace('P01 — soft-window-tea (VOLT · R · FACE:soft)', 'P01 — soft-window-tea (VOLT · R · R17 Jellyfish-kin · FACE:soft)'));
+    expect(mixed.slots[0].species).toBe('R17 Jellyfish-kin');
+    expect(mixed.slots[0].face).toBe('FACE:soft');
+    for (const f of [...files, ...flashFiles]) {
+      const batch = parseBatch(readFileSync(join(BATCHES_DIR, f), 'utf8'));
+      for (const s of batch.slots) expect(s.face).toBeNull();
+    }
+  });
+});

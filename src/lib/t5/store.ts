@@ -347,6 +347,8 @@ const DOC_WHITELIST = [
   'PALETTES', 'POSES', 'CARRIERS', 'RATING-TECHNIQUES',
   // ── SPECIES RESTORATION (2026-12-27): виды (кины) в планировании — реестр data/ ──
   'SPECIES',
+  // ── FACELOCK ADDENDUM (2026-12-27): контроль анимешного лица + контрольная серия ──
+  'FACELOCK', 'FACELOCK-CONTROL',
 ] as const;
 export type DocName = (typeof DOC_WHITELIST)[number];
 
@@ -363,6 +365,8 @@ const SPEC_DOCS: Partial<Record<DocName, string>> = {
   'RATING-TECHNIQUES': 'specs/rating-techniques.json',
   // Species: реестр живёт в data/ (канон рас V1-snapshot) — verbatim-дамп Memory
   'SPECIES': 'data/species.json',
+  // FaceLock: реестр живёт в data/ (Core/профили/акценты + археология старого слоя) — verbatim-дамп Memory
+  'FACELOCK': 'data/facelock.json',
 };
 
 /** имя дока → файл внутри thread5/ по подпути (планеты АРС; во FLASH пусто —
@@ -376,8 +380,9 @@ export function isDocName(name: string): name is DocName {
 /* ── спеки (specs/*.json) с mtime-кэшем: Y-чип и будущие потребители ──── */
 
 // Species RESTORATION: реестр видов живёт в data/ — SPEC_RE открывает ровно
-// data/species.json, остальной data/ остаётся закрытым (ALLOWED — главный гейт)
-const SPEC_RE = /^(?:specs\/[a-z0-9][a-z0-9.-]*|data\/species)\.json$/iu;
+// data/species.json; FaceLock ADDENDUM: + data/facelock.json (реестр лица),
+// остальной data/ остаётся закрытым (ALLOWED — главный гейт)
+const SPEC_RE = /^(?:specs\/[a-z0-9][a-z0-9.-]*|data\/species|data\/facelock)\.json$/iu;
 const specCache = new Map<string, CacheEntry<unknown>>();
 
 /** JSON-спека из контент-корпуса с mtime-кэшем (camera.json — 521+ карт). */

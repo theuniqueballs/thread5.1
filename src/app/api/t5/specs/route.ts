@@ -24,6 +24,8 @@ const ALLOWED: Record<string, { rel: string; listKey: string | null; label: stri
   'delivery-index': { rel: 'specs/delivery-index.json', listKey: 'batches', label: 'индекс сдачи' },
   // SPECIES RESTORATION (2026-12-27): виды (кины) — реестр планирования
   species: { rel: 'data/species.json', listKey: 'races', label: 'виды (кины)' },
+  // FACELOCK ADDENDUM (2026-12-27): контроль анимешного лица — Core/профили/акценты
+  facelock: { rel: 'data/facelock.json', listKey: 'profiles', label: 'FaceLock (лицо)' },
 };
 
 export async function GET(req: Request) {
@@ -71,7 +73,13 @@ export async function GET(req: Request) {
     const found = list?.find(
       (c) =>
         c && typeof c === 'object' &&
-        String((c as Record<string, unknown>).id ?? '').toLowerCase() === needle,
+        // id-фильтр по полю id записи; FaceLock ADDENDUM: профили несут код
+        // в поле code (FACE:<code>) — фильтр понимает оба
+        String(
+          (c as Record<string, unknown>).id ??
+            (c as Record<string, unknown>).code ??
+            '',
+        ).toLowerCase() === needle,
     );
     if (found === undefined) {
       return NextResponse.json(

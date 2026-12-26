@@ -12,8 +12,14 @@ T5-59/T5-60. Принципы: NEG — теги данбоору; NEG несёт
   bar censor`
 - Качество: `low quality, worst quality, blurry` (плюс `deformed` для
   контакт-механик: `deformed hands, extra fingers`)
-- Лицо-гард (только для реалистичных стилей, не для anime style): в anime
-  достаточно `realistic face, 3d` при необходимости
+- Лицо-гард: в anime-слотах с FACE-токеном FaceLock несёт стиль-пару
+  `3d face, realistic facial structure` (ядро NEG-2, приказ автора
+  2026-12-12; photorealistic из пары убран и не возвращается) — сразу после
+  вечных флооров, до anti_shield канона. Слоты без FACE-токена: гарда
+  `realistic face, 3d` при необходимости (решение автора); видовые
+  анти-морда гарды (animal muzzle / furry face / animal snout) — слой
+  Species, не FaceLock. Правило доставки: токен обещает гарды — NEG обязан
+  их нести (preflight, fail до рендера).
 
 Историческая заметка: `genital_lock` (exposed genitals, vulva) ИЗЪЯТ из
 вечных флооров приказом автора (закон №25, 2026-10-12): X-блок в NEG не

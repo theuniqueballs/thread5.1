@@ -26,6 +26,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import species as species_registry  # noqa: E402  (соседний модуль реестра видов)
+import facelock as facelock_registry  # noqa: E402  (FaceLock ADDENDUM 2026-12-27)
 
 FAILS: list[str] = []
 WARNS: list[str] = []
@@ -101,6 +102,16 @@ def check_files() -> None:
         a = species_registry.audit()
         ok(f"species.json: {a['fund_total']} записей "
            f"({a['statuses']}), plannable {a['plannable']}, инварианты OK")
+    # FaceLock ADDENDUM: инварианты реестра лица (без decade/retro — ADDENDUM 2,
+    # без звериной морды — граница Species, анти-клон закон Core)
+    fl_problems = facelock_registry.validate()
+    if fl_problems:
+        for pr in fl_problems:
+            fail(f"facelock.json: {pr}")
+    else:
+        fa = facelock_registry.audit()
+        ok(f"facelock.json: Core POS {len(fa['core_pos'])}+{len(fa['core_pos_optional'])}? / NEG {len(fa['core_neg'])}, "
+           f"профили {len(fa['profiles'])}, акценты {fa['accents']} (кап {fa['accent_cap']}), инварианты OK")
     for slug, rel in REF_FILES.items():
         p = ROOT / rel
         if not p.is_file():
@@ -264,6 +275,47 @@ def check_batch(path: Path) -> None:
     # ---- информационная сводка Species по батчу (не гейт) ----
     summary = species_registry.batch_summary_line(text)
     ok(f"{slug}: {summary}")
+
+    # ---- FaceLock ADDENDUM: мета-токен лица (FACE:…) ----
+    for h in heads:
+        pid, meta = h[0], h[2]
+        face_token = facelock_registry.resolve_token(meta)
+        if not face_token:
+            continue
+        is_oc = band(pid) == "OC" and any(
+            p not in RATINGS and p.upper() not in GENRES and p != "—"
+            and not species_registry.SPECIES_META_RE.match(p)
+            and not facelock_registry.FACE_META_RE.match(p)
+            for p in [q.strip() for q in meta.split(META_SPLIT)]
+        )
+        # вид слота: clarifier «human face» → полный профиль; без clarifier → advisory
+        sp_hf = None
+        sp_tok = species_registry.extract_species_token(meta)
+        if sp_tok:
+            rid = species_registry.token_race_id(sp_tok)
+            rec = species_registry.get(rid) if rid else None
+            if rec is not None:
+                sp_hf = any("human face" in (c or "").lower()
+                            for c in (rec.get("clarifiers") or []))
+        decision = facelock_registry.plan_face(
+            slot_id=f"{slug} {pid}", token=face_token, is_oc_slot=is_oc,
+            species_has_human_face=sp_hf,
+            pos_text=pos.get(pid, ""), neg_text=neg.get(pid, ""))
+        for i in decision["issues"]:
+            fail(f"{slug} {pid}: FaceLock: {i}")
+        for n in decision["notes"]:
+            if "year-маркер" in n:
+                warn(f"{slug} {pid}: FaceLock: {n}")
+            elif "advisory" in n:
+                warn(f"{slug} {pid}: FaceLock: {n}")
+            elif "подчинён" in n:
+                warn(f"{slug} {pid}: FaceLock: {n}")
+            else:
+                ok(f"{slug} {pid}: FaceLock: {n}")
+
+    # ---- информационная сводка FaceLock по батчу (не гейт) ----
+    fl_summary = facelock_registry.batch_summary_line(text)
+    ok(f"{slug}: {fl_summary}")
 
 
 def smoke() -> None:

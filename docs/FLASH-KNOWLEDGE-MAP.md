@@ -132,6 +132,20 @@ NEG — `docs/NEG-BASE.md` (рабочая форма): вечные флоор�
 FLASH-PRIMER §1 (33 слота, THESIS/POS/NEG), парсер `src/lib/t5/parse.ts`
 (единственный источник правды формата; POS/NEG одно-строчные после нормализации).
 
+**FaceLock (ADDENDUM 2026-12-27)** — управляемый слой анимешного лица:
+`data/facelock.json` (Core + 5 современных профилей + 15 акцентов, кап 2;
+статусы lineage/hypothesis/proven; археология старого FaceLock — T4-реисепты,
+FACE-ран T5-38/39, гейт-фантом v1.34.0, причина потери слоя в FLASH-эре).
+Читают: `tools/facelock.py` (пакет слота, доставка POS/NEG, несовместимые
+пары, ретро/годовые сканы), `tools/lookup.py facelock/facelock-summary`,
+Memory-таб «FACELOCK» (verbatim) + «FACELOCK-CONTROL» (протокол серии),
+`/api/t5/specs?name=facelock`, preflight (FACE-токены батчей). Путь в промпт:
+FACE-токен слота → юниты в identity-зону POS (§2 п.4), NEG-парa `3d face,
+realistic facial structure` после флооров; видовые признаки не трогаются
+(Species-граница), канон OC приоритетен, decade/retro и year-теги в базу
+не входят (ADDENDUM 2). Связано: species.json (граница «human face»),
+NEG-BASE §1, FACELOCK-CONTROL.md (доказательная серия).
+
 ## 8. Интерфейс и точки доступа (полка 2.8)
 
 | Точка | Что читает/пишет | Проверено |
@@ -139,12 +153,12 @@ FLASH-PRIMER §1 (33 слота, THESIS/POS/NEG), парсер `src/lib/t5/parse
 | Таб «Батчи» + карточки | `batches/*.md` ← parse.ts/store; POS/NEG копирование — клиентские кнопки | Stage 4 smoke |
 | Таб «Special» | `special/SO-*.md` (26) | Stage 4 smoke |
 | Таб «Инбокс» | `inbox/` (uploads/meta; triage/analyze — VLM) | Stage 4 smoke |
-| Таб «Memory» | `docs/<name>.md` (в белом списке — весь Knowledge Pack + REFINE-доки) + SPEC_DOCS дампы (oc-canon, palettes, poses, carriers, rating-techniques, **species** ← data/) | Stage 4 smoke |
+| Таб «Memory» | `docs/<name>.md` (в белом списке — весь Knowledge Pack + REFINE-доки) + SPEC_DOCS дампы (oc-canon, palettes, poses, carriers, rating-techniques, **species** ← data/, **facelock** ← data/) | Stage 4 smoke |
 | Таб «Оракул» | инлайн-движок (rateTextLite/ratingScore — словари из rating-recipes, инлайн) + camera.json (draw/heat) + delivery-index | Stage 4 smoke |
 | Таб «FORGE» | `bot-forge/bots/*` + `specs/forge-bridge.json` | Stage 4 smoke |
 | Таб «Квиз»/«СОК» | `quiz/author-quiz.json` (+answers), `sok/SOK-NN.md` | Stage 4 smoke |
 | Таб «R+ ЛАБ» | rplus-calibration 5 JSON + сессия `rplus-calibration-session.json` (POST, атомарная запись) | Stage 4 smoke |
-| API `/api/t5/specs` | REFINE: **11 реестров** (с Species RESTORATION 2026-12-27 — species ← data/species.json), `?id=` фильтр | Stage 4 smoke |
+| API `/api/t5/specs` | REFINE: **12 реестров** (Species RESTORATION 2026-12-27 — species ← data/species.json; FaceLock ADDENDUM 2026-12-27 — facelock ← data/facelock.json), `?id=` фильтр | Stage 4 smoke |
 | Вердикты | `verdicts/` (POST прилавком; старт пуст — инжест по появлению) | Stage 4 smoke |
 
 ## 9. Calibration Lab v0.2 → FLASH destinations (полное покрытие)
@@ -191,6 +205,10 @@ FLASH-PRIMER §1 (33 слота, THESIS/POS/NEG), парсер `src/lib/t5/parse
 3. Вид слота (опционально): `lookup.py species list` → карточка `species R17` →
    мета-токен слота; анатомия ≤4 тегов в identity/body, clarifier → identity,
    NEG-гарды при границе «human face»; канон OC первичен (FLASH-PRIMER §3.5).
+3.1. Face-слой (опционально): `lookup.py facelock list` → карточка профиля/
+   акцента → FACE-токен слота; юниты в identity-зону POS, NEG-пара после
+   флооров; видовые признаки не трогаются, канон OC приоритетен, ретро/годовые
+   теги не входят (FLASH-PRIMER §3.6, ADDENDUM 2).
 4. Поза+камера: `python3 tools/lookup.py pose PLxxx` → preferred_cams /
    Y-карта; Lab §8 для пар. Камера = заявке.
 5. Материал/носитель: `lookup.py carrier CR-xxx` — POS-юнит заявки; ≥2
@@ -207,9 +225,10 @@ FLASH-PRIMER §1 (33 слота, THESIS/POS/NEG), парсер `src/lib/t5/parse
 
 - Пересчёт чисел: `python3 tools/lookup.py search palettes …` (поиск с
   количеством), `python3 tools/species.py` (фонд/статусы/kin_race-покрытие),
+  `python3 tools/facelock.py` (Core/профили/акценты/инварианты),
   инвентарный скрипт вне репо; аудиты: `tools/oc_audit.py`
   (32/32), `tools/build_calibration_crosswalk.py` (310/310 с верификацией
-  ссылок), `tools/preflight.py` (структура батчей + видовые токены).
+  ссылок), `tools/preflight.py` (структура батчей + видовые/face-токены).
 - Правило карты: каждая строка проверяется по фактическому файлу; при
   изменении данных обновлять строку и число той же правкой.
 - Документы-зеркала не создаются: эта карта — единственная навигация;

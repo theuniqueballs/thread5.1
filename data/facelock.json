@@ -1,0 +1,187 @@
+{
+ "version": "1.0.0",
+ "born": "2026-12-27, THREAD5.1 ADDENDUM «ANIME FACE CONSISTENCY / FACELOCK» + ADDENDUM 2 «MODERN ANIME ONLY / YEAR TAG AUDIT»",
+ "law": "FaceLock — художественный язык ЛИЦА, отдельный визуальный слой, не смешивается с Species (раса задаёт анатомию, FaceLock — рисовку лица). Управляемая система из трёх уровней: (A) Core — базовая защита анимешной стилизации, не навязывает форму лица; (B) Face Profile — отдельный профиль эстетики, выбор слота, не обязательный ни для одного персонажа; (C) Feature Accents — ограниченные добавки (≤2 на слот, несовместимые пары запрещены). Современная аниме-иллюстрация — единственное направление: decade/retro-теги (2000s/1990s/1980s/1970s (style), retro artstyle, faux retro artstyle) не используются как базовые, дополнительные или автоматические FaceLock-теги (ADDENDUM 2 §1). Годовые теги (year 20XX / recent / newest) в базовый POS не включаются до подтверждения рендерами (ADDENDUM 2 §2). Канон существующих OC приоритетен над профилем; видовые признаки (уши/рога/хвосты/жабры/щупальца) не трогаются, звериная морда не добавляется никогда. Ни один вывод не объявляется доказанным до контрольных рендеров (docs/FACELOCK-CONTROL.md) — статусы: lineage (старое ядро, реисепты эпохи T4/T5-38), hypothesis (гипотеза до рендера), proven (подтверждено контрольной серией/вердиктом автора).",
+ "model": {
+  "engine": "Tsubaki.2 Pro (PixAI) + Prompt Helper / Yodayo",
+  "family": "danbooru-обученное семейство аниме-диффузии: канонические теги данбоору весят надежнее прозы-описаний; ранние токены полнее читаются моделью (рендер-закон порядка тегов, T4-03 + авторская таблица блока 10 — независимые подтверждения)",
+  "notes": [
+   "PH НЕ санирует по формату — пересобирает прозаику в свою форму; тег-ран в целевой форме проходит verbatim (RENDERER_FACTS C-N30)",
+   "Tsubaki.3 отброшен на N30 (RENDERER_FACTS) — всё под текущую модель",
+   "age-теги mature female/adult woman перекашивают батч в MILF (C-N30) — в FaceLock-юнитах не используются; adult woman остаётся конвенцией MAIN-слотов вне этого слоя"
+  ]
+ },
+ "old_facelock": {
+  "summary": "Старый FaceLock = (1) протестированная форма ядра эпохи T4 + (2) FACE-ран слотов T5-38/39 + (3) ОБЪЯВЛЕННЫЙ, но никогда не существовавший гейт-фантом. Эффективность не подтверждена ни одним изолированным A/B — совпадает с формулировкой аддендума.",
+  "composition": {
+   "t4_core": {
+    "era": "T4, N30/N31 (RENDERER_FACTS, receipts C/C-N31)",
+    "pos": ["opener tier-laddered: anime style, ecchi anime style, hentai anime style (по тиру)", "anime eyes — plain (форма: «large expressive» упрощена)", "без flat cel-shaded («relatively better», N31)"],
+    "neg": ["photorealistic", "3d face", "realistic facial structure (NEG-база always; NEG-2 ядро сохранило пару приказом автора 2026-12-12, photorealistic из пары убран)"],
+    "required_optional": "обязательное — стиль-пара NEG + anime eyes plain; опциональное — tier-лестница opener, flat cel-shaded (отброшено)"
+   },
+   "t538_face_line": {
+    "era": "T5-38 (34/34) и T5-39 (33/33) слота",
+    "pos_tail_line": "stylized 2D anime face, <цвет> anime eyes <настроение>, small nose, small mouth, <один face-акцент>",
+    "placement": "ПОСЛЕДНЯЯ строка POS-рана (хвост — слабая позиция по рендер-закону порядка)",
+    "batch_header_claim": "«фейс-лок ядро 34/34», гейты «1.34.0 faceLock/nlQuota/registers»"
+   }
+  },
+  "phantom_gate": {
+   "fact": "гейт faceLock в коде НЕ СУЩЕСТВОВАЛ — честность-заметка changelog gates v1.34.0 (2026-12-01): «faceLock/nlQuota/registers из шапки T5-38 в коде не существовали, PASS 0F/112W был без квитанции»; реальный прогон v1.33.0 — FAIL 8 / WARN 99 (квитанция specs/gate-receipts/2026-12-01-T5-38-v1.json); delivery-index T5-38 исправлен (фантом снят)",
+   "lesson": "восстанавливать реализацию вслепую нельзя: реализация отсутствовала, существовали только POS-теги и декларация"
+  },
+  "afterlife": [
+   "boilerplateStrip (анти-копипаст V1): «stylized 2D anime face», «anime eyes», «small nose», «small mouth», «anime style» — легальные батч-константы (v1.35.0, прецедент D15)",
+   "styleDrift gate (2026-12-03, T5-40 P25/P26 «80s bounce»): десятилетние дескрипторы в POS = источник ретро-дрейфа лица — прямой прецедент ADDENDUM 2 §1",
+   "FLASH-эра (T5-59/60, FLASH-B01/B02): face-ран исчез полностью; в NEG слотов face-гардов тоже нет (NEG-BASE.md §1 держит «realistic face, 3d» только «при необходимости» — в фактических батчах не встречается): защитный слой потерян при переносе"
+  ],
+  "effectiveness_evidence": [
+   {"item": "гейт faceLock", "verdict": "фантом — никогда не запускался, статистики нет"},
+   {"item": "face-core vs без (изолированный A/B)", "verdict": "не проводился"},
+   {"item": "T4-31 opener bundle + форма anime eyes", "verdict": "слабый реисепт «relatively better», сплит не подтверждён (OPEN QUESTION RENDERER_FACTS)"},
+   {"item": "beautiful detailed eyes (H-26, T5-39 P32)", "verdict": "0 видимого эффекта, рейтинг -1"},
+   {"item": "sharp focus без цели (T5-39 P31)", "verdict": "эффекта нет; ретест требует цели в POS"},
+   {"item": "вердикт T5-38 «стилевая рамка подтверждена»", "verdict": "подтверждает партию в целом (Prose PLUS/палитры), НЕ изолированное действие face-core"}
+  ]
+ },
+ "core": {
+  "code": "core",
+  "name": "FaceLock Core",
+  "purpose": "базовая защита анимешной стилизации: иллюстративное 2D-лицо и анимешная логика раскраски; форму лица не навязывает (не клонирует каст)",
+  "pos_units": [
+   {"tag": "stylized 2D anime face", "status": "lineage", "note": "якорь прозы старого ядра (T5-38/39 34/34+33/33, стилевая рамка партии принята автором); не данбоору-тег — работает как мягкий стиль-дескриптор"}
+  ],
+  "pos_units_optional": [
+   {"tag": "anime coloring", "status": "hypothesis", "note": "канонический данбоору-тег техники раскраски (жёсткие края свет/тень против мягкого рендера) — кандидат во второй якорь Core; подтверждается контрольной серией"}
+  ],
+  "neg_units": [
+   {"tag": "3d face", "status": "lineage", "note": "стиль-пара NEG-2, сохранена приказом автора 2026-12-12 (для аниме-стилистики)"},
+   {"tag": "realistic facial structure", "status": "lineage", "note": "вторая половина пары; в FLASH-батчах гарда отсутствовала — восстанавливается этим Core"}
+  ],
+  "neg_excluded": [
+   {"tag": "photorealistic", "note": "убран из пары приказом автора (NEG-2 2026-12-12) — НЕ возвращать"}
+  ],
+  "anti_clone_law": "в Core не входят small nose/small mouth и любые формы-фиксаторы: они в профилях/акцентах по выбору слота"
+ },
+ "profiles": [
+  {
+   "code": "soft",
+   "name": "Soft / Moe",
+   "direction": "округлая мягкая геометрия, выразительные глаза, деликатные черты",
+   "pos_units": ["tareme", "small nose", "small mouth"],
+   "neg_units": ["tsurime"],
+   "unit_status": ["hypothesis", "lineage", "lineage"],
+   "compatible_accents": ["sanpaku", "half-closed-eyes", "small-nose", "small-mouth"],
+   "status": "hypothesis"
+  },
+  {
+   "code": "elegant",
+   "name": "Elegant / Bishoujo",
+   "direction": "утончённые пропорции, аккуратный подбородок, сбалансированные глаза и черты",
+   "pos_units": ["long eyelashes", "pointy chin", "small nose"],
+   "neg_units": [],
+   "unit_status": ["hypothesis", "lineage", "lineage"],
+   "compatible_accents": ["sanpaku", "half-closed-eyes", "lipstick"],
+   "status": "hypothesis"
+  },
+  {
+   "code": "sharp",
+   "name": "Sharp / Tsurime",
+   "direction": "острые углы глаз, выразительные веки, собранная геометрия лица",
+   "pos_units": ["tsurime", "narrowed eyes", "sharp jawline"],
+   "neg_units": ["tareme"],
+   "unit_status": ["hypothesis", "hypothesis", "hypothesis"],
+   "compatible_accents": ["sanpaku", "jitome", "lipstick"],
+   "status": "hypothesis"
+  },
+  {
+   "code": "mature",
+   "name": "Mature Anime",
+   "direction": "зрелые пропорции, определённые нос и челюсть при сохранённой анимешной стилизации",
+   "pos_units": ["half-closed eyes", "lipstick", "defined jawline"],
+   "neg_units": [],
+   "unit_status": ["hypothesis", "hypothesis", "hypothesis"],
+   "compatible_accents": ["sanpaku", "lipstick", "narrowed-eyes"],
+   "forbidden_tags": ["mature female"],
+   "forbidden_reason": "mature female/adult woman в POS перекашивают батч в MILF (receipt C-N30) — зрелость задаётся геометрией лица, не возраст-тегом",
+   "status": "hypothesis"
+  },
+  {
+   "code": "dreamy",
+   "name": "Shoujo / Dreamy",
+   "direction": "мягкая декоративная эстетика с характерной проработкой глаз",
+   "pos_units": ["sparkling eyes", "long eyelashes", "large soft gaze"],
+   "neg_units": [],
+   "unit_status": ["hypothesis", "hypothesis", "hypothesis"],
+   "compatible_accents": ["tareme", "half-closed-eyes", "small-mouth"],
+   "status": "hypothesis"
+  }
+ ],
+ "profile_note": "шесть направлений аддендума исследованы; ретро-направление исключено ADDENDUM 2 §1. Пять профилей — направления для контрольной проверки: «сначала проверить, какие действительно удаётся различить в нашей модели» — профили, не различимые рендерами, отзываются вердиктом автора.",
+ "feature_accents": [
+  {"id": "tsurime", "canonical": "tsurime", "group": "глаза/форма разреза", "effect": "внешний угол глаза поднят, острый внешний «point» (wiki: eyes with an upward outer point)", "aliases": [], "aliases_note": "данбоору-алиасы в этой сессии не зафиксированы", "expected": "тег известен danbooru-семейству модели", "status": "hypothesis"},
+  {"id": "tareme", "canonical": "tareme", "group": "глаза/форма разреза", "effect": "верхнее веко наклонено наружу, внешний угол заметно ниже внутреннего; округлые опущенные глаза (wiki tareme)", "aliases": [], "expected": "известен модели", "status": "hypothesis"},
+  {"id": "jitome", "canonical": "jitome", "group": "глаза/верхнее веко", "effect": "верх века плоской линией: список, апатия, скука, smug (wiki jitome)", "aliases": [], "expected": "известен модели", "status": "hypothesis"},
+  {"id": "sanpaku", "canonical": "sanpaku", "group": "глаза/белок", "effect": "белки заметно видны вокруг радужки в покое; напряжение/усталость/опасность (wiki sanpaku)", "aliases": [], "expected": "известен модели", "status": "hypothesis"},
+  {"id": "half-closed-eyes", "canonical": "half-closed eyes", "group": "глаза/степень открытия", "effect": "веки прикрыты наполовину: сонность, smug, seductive (wiki half-closed eyes)", "aliases": [], "expected": "известен модели", "status": "hypothesis"},
+  {"id": "narrowed-eyes", "canonical": "narrowed eyes", "group": "глаза/ширина", "effect": "узкие глаза — природно узкие или прикрытые наполовину (wiki narrowed eyes: «doing jitome, or are naturally narrow»)", "aliases": [], "expected": "известен модели", "status": "hypothesis"},
+  {"id": "sparkling-eyes", "canonical": "sparkling eyes", "group": "глаза/декор", "effect": "блики-звёзды в радужке, shoujo-декоративность (группа tag_group:eyes_tags)", "aliases": [], "expected": "известен модели", "status": "hypothesis"},
+  {"id": "long-eyelashes", "canonical": "long eyelashes", "group": "глаза/ресницы", "effect": "выраженные ресницы, утончение/женственность разреза", "aliases": [], "expected": "общеупотребительный канонический тег", "status": "hypothesis"},
+  {"id": "lipstick", "canonical": "lipstick", "group": "рот/губы", "effect": "видимая помада — зрелость подачи без возраст-тегов", "aliases": [], "expected": "общеупотребительный канонический тег", "status": "hypothesis"},
+  {"id": "small-nose", "canonical": "small nose", "group": "нос/степень условности", "effect": "малый условный нос — старая форма ядра", "aliases": [], "expected": "проза старого ядра (не данбоору-тег, батч-константа boilerplateStrip)", "status": "lineage"},
+  {"id": "small-mouth", "canonical": "small mouth", "group": "рот/размер", "effect": "малый рот — старая форма ядра", "aliases": [], "expected": "проза старого ядра", "status": "lineage"},
+  {"id": "pointy-chin", "canonical": "pointy chin", "group": "подбородок", "effect": "аккуратный острый подбородок (прецедент T5-38: «elegant proportions, pointy chin»)", "aliases": [], "expected": "проза-линия старой эпохи", "status": "lineage"},
+  {"id": "sharp-jawline", "canonical": "sharp jawline", "group": "челюсть", "effect": "собранная геометрия нижней трети лица", "aliases": [], "expected": "проза-дескриптор, гипотеза", "status": "hypothesis"},
+  {"id": "defined-jawline", "canonical": "defined jawline", "group": "челюсть", "effect": "определённая челюсть при сохранённой аниме-стилизации (Mature Anime)", "aliases": [], "expected": "проза-дескриптор, гипотеза", "status": "hypothesis"},
+  {"id": "large-soft-gaze", "canonical": "large soft gaze", "group": "глаза/характер взгляда", "effect": "мягкий большой взгляд shoujo-подачи", "aliases": [], "expected": "проза-дескриптор, гипотеза", "status": "hypothesis"}
+ ],
+ "accent_cap": 2,
+ "incompatible_pairs": [
+  ["tsurime", "tareme"],
+  ["tsurime", "jitome"],
+  ["sparkling-eyes", "narrowed-eyes"],
+  ["sparkling-eyes", "jitome"]
+ ],
+ "incompatible_law": "несовместимые пары запрещены (противоположные разрезы глаза / декор против собранной геометрии); не собирать пак ради количества тегов",
+ "placement": {
+  "pos_zone": "identity-зона POS-порядка FLASH (FLASH-PRIMER §2 п.4 — рядом с каноном/идентичностью: волосы/глаза/кожа); FaceLock-юниты не собираются «в случайную строку стиля» и не живут хвостом",
+  "pos_zone_note": "старый FACE-ран жил последней строкой POS (T5-38) — хвостовая позиция слабая по рендер-закону порядка; новое размещение — дизайн-фикс, проверяется контрольной серией (экспериментально)",
+  "neg_zone": "NEG сразу после вечных флооров (возраст/утечки/качество), до anti-shield канона и видовых гардов Species",
+  "quality_tail": "хвост «anime style, detailed …, highly detailed» — существующая конвенция FLASH-батчей, FaceLock её не переписывает"
+ },
+ "compatibility": {
+  "species": "Species отвечает за КТО перед нами (анатомия), FaceLock — за КАК НАРИСОВАНО лицо. Видовые признаки (ears/horns/tails/gills/tendrils) не трогаются; звериная морда (animal muzzle/snout, furry face, animal head) не добавляется никогда — animal head только если предусмотрен видом и концепцией (источник — Species-данные, не FaceLock). Виды с clarifier «human face» (68 из 70 plannable) — полный профиль; виды без clarifier (R19 Cecaelia upper) — advisory: face-геометрия профиля по решению автора. Граница «human face» и анти-морда гарды остаются СЛОЕМ SPECIES (species.neg_guards), FaceLock их не дублирует и не подменяет",
+  "oc": "канон лица OC приоритетен: OC-слот без FACE-токена не получает профиль автоматически (канон VERBATIM уже в POS); FACE-токен на OC-слоте — подчинённый слой (информационный warn): профиль как художественный язык, утверждённые черты лица OC не переписываются; конфликт — виден, решение за автором",
+  "off": "FACE:off — отключение слоя для специального экспериментального теста (контрольная серия V0)"
+ },
+ "retro_blocklist": {
+  "law": "ADDENDUM 2 §1: современная аниме-иллюстрация — единственное направление; разнообразие лиц достигается глазами/пропорциями/носом/губами/подбородком/мимикой/степенью стилизации, не переключением на старые десятилетия; не путать современную вариативность с ретро-стилизацией",
+  "patterns": ["60s", "70s", "80s", "90s", "1950s", "1960s", "1970s", "1980s", "1990s", "2000s (style)", "1990s (style)", "1980s (style)", "1970s (style)", "2010s (style)", "retro anime", "old anime", "vintage anime", "retro artstyle", "faux retro artstyle", "faux retro"],
+  "intentional_escape": "[INTENTIONAL RETRO] в слоте — концепт действительно ретро (прецедент styleDrift V1 и слота T5-60 P16 «wrong-timeline-selfie-80s-outfit»: ретро-костюм легален, FaceLock-слой в такой слот не подключается)"
+ },
+ "excluded_tags": [
+  {"tag": "anime", "why": "устаревший универсальный тег — не несёт управляемого сигнала стиля (аддендум §2; Danbooru wiki описывает тег как бесполезный универсальный)", "instead": "anime coloring / конкретные дескрипторы"},
+  {"tag": "anime screenshot", "why": "обозначает кадр ИЗ аниме (исходный формат поста), не стиль и не face-quality тег", "instead": "—"},
+  {"tag": "official art", "why": "происхождение арта (официальный источник франшизы), не ручка стиля", "instead": "—"},
+  {"tag": "official style", "why": "визуальный стиль официального арта КОНКРЕТНОЙ франшизы — чужой художественный язык, не наш OC-язык; не путать с official art (разные понятия)", "instead": "—"},
+  {"tag": "2000s (style) / decade-семейство", "why": "ретро-эстетика — исключена ADDENDUM 2 §1 полностью", "instead": "современные профили формы"},
+  {"tag": "mature female", "why": "MILF-перекос батча (receipt C-N30 RENDERER_FACTS)", "instead": "геометрия лица профиля mature"},
+  {"tag": "flat cel-shaded", "why": "N31: лучше без него («relatively better»)", "instead": "—"},
+  {"tag": "beautiful detailed eyes", "why": "H-26 T5-39 P32: изменений глаз не видно, рейтинг -1", "instead": "—"},
+  {"tag": "sharp focus (без цели)", "why": "T5-39 P31: непонятно, на что должен приходиться фокус; ретест только с целью", "instead": "—"},
+  {"tag": "large expressive (eyes)", "why": "старая форма упрощена: plain anime eyes (C-N31)", "instead": "—"},
+  {"tag": "flat color / muted colors", "why": "конфликт с anti-wash NEG (плоские/глушёные цвета — то, что NEG глушит)", "instead": "—"}
+ ],
+ "year_audit": {
+  "author_observation": "добавление годового тега в позитивный промпт может откатывать рендер к нежелательной старой визуальной манере (ADDENDUM 2 §2) — наблюдение не игнорируется, тег не считается автоматически полезным",
+  "repo_scan": "скан batches/*.md на HEAD (2026-12-27): годовых тегов year 20XX / newest / recent в POS нет (0 вхождений) — в текущую prompt-конвенцию FLASH слой не входит",
+  "family_conventions": "в danbooru-семействе годовые/временные дескрипторы существуют как конвенции карточек моделей (Animagine XL 4.0: year 2025 + safe/sensitive; семейства NoobAI/Illustrious несут newest/recent) — поведение Tsubaki.2 Pro этими конвенциями НЕ подтверждено",
+  "semantics_warning": "не переносить Danbooru-семантику года (год на изображении/отсылка к нему) в модельные дескрипторы эстетики автоматически — разные вещи",
+  "matrix_b_arms": ["без годового тега (контроль)", "year 2025", "year 2026", "recent", "newest"],
+  "rule": "до подтверждения рендерами в базовый POS не включать; ухудшает современность лица — убрать; конкретное значение помогает — оставить только подтверждённым и точечным",
+  "preflight": "year-маркеры в POS слота с FACE-токеном — информационный warn (не гейт)"
+ },
+ "tag_research_note": "источники §2: Danbooru wiki — вычитаны через зеркала/поисковые снипеты этой сессии (anime coloring, tsurime/tareme/jitome/sanpaku/half-closed eyes/narrowed eyes/sparkling eyes, tag_group:eyes_tags, official style частично); прямые запросы danbooru.donmai.us/safebooru.donmai.us блокированы Cloudflare (Client-IP header mismatch) — точные тексты wiki для long eyelashes/lipstick/anime (полный текст) в сессии не вычитаны и помечены честно. Danbooru используется как словарь/классификация; корректное имя тега не считается автоматическим сильным сигналом генерации — эффект проверяет контрольная серия.",
+ "control_series": "docs/FACELOCK-CONTROL.md — протокол контролируемых рендеров: матрица A (face-слой: V0 без FaceLock / V1 старое ядро / V2 новый Core / V3–V4 профили × 3 типа лица) и матрица B (year-аудит: 5 рук). Условия одинаковы: модель/персонаж/композиция/камера/свет/seed — меняется только исследуемый слой. Вердикт автора — единственный источник истины."
+}
