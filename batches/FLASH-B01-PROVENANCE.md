@@ -1,11 +1,12 @@
 # THREAD5.1 FLASH — FLASH-B01 «EYE CANDY» — карта происхождения (PROVENANCE)
 
-Статус: КАРКАС. Авторская карта приложением до песочницы не дошла — per-slot
-вердикты автора по 27 не-X слотам не выдуманы и помечены «—» до загрузки
-файла. Каркас собран только из верифицируемых данных: метки самого батча,
-коммиты Грега в истории git, агрегат автора из фидбека (2026-12-26). Как
-только авторская карта придёт — заменить этот файл содержимым verbatim,
-ничего в батче не трогая.
+Статус: КАРКАС + авторский слой вердиктов. Каркас собран только из
+верифицируемых данных: метки самого батча, коммиты Грега в истории git,
+агрегат автора из фидбека (2026-12-26). **2026-12-26: per-slot вердикты
+автора пришли** (фидбек THREAD5.1) и внесены в колонку «Вердикт автора»
+ниже — отдельным слоем поверх исходных меток; метки, POS/NEG и история
+коммитов не менялись. Исходная пометка «не выдумано до загрузки файла»
+сохраняется как история построения каркаса.
 
 ## 1. Агрегат автора (verbatim из фидбека, 2026-12-26)
 
@@ -15,6 +16,11 @@
 | R | 9 |
 | SAFE | 9 |
 | X | 6 |
+
+**2026-12-26:** агрегат разложен по слотам — per-slot карта автора в §3
+(колонка «Вердикт автора») и §5. Причём оба любимых слота автора (F01-14,
+F01-16) не R+ по вердикту: художественная ценность и рейтинг — разные
+измерения.
 
 ## 2. Атрибуция
 
@@ -39,39 +45,42 @@
 
 | Слот | Слаг | Жанр | Метка батча | Вердикт автора |
 |---|---|---|---|---|
-| F01-01 | sweet-spot-taffy-second-skin | OC · Dove | R+ | — |
-| F01-02 | moth-to-flame-lantern-translucent | OC · Vae | R+ | — |
-| F01-03 | lip-service-candy-pop | OC · Hana | R+ | — |
-| F01-04 | sugar-window-lace-display | VOLT | R | — |
-| F01-05 | candy-apple-glaze-oil-micro | VOLT | R+ | — |
-| F01-06 | window-reflection-paradox | EXQUISITE | R | — |
-| F01-07 | candy-harness-rooftop | VOLT | R+ | — |
-| F01-08 | stained-glass-wet-cling | VOLT | R+ | — |
-| F01-09 | gummy-lab-second-skin | NICHE | R+ | — |
-| F01-10 | squeeze-ribbon-confectionery | VOLT | R+ | — |
-| F01-11 | corset-back-sideboob | VOLT | R | — |
-| F01-12 | wrapper-half-unwrapped | NICHE | R | — |
-| F01-13 | soda-chrome-wet-sheen | VOLT | R | — |
-| F01-14 | foam-bath-candy-bubbles | NICHE | R | — |
-| F01-15 | changing-curtain-glance | VOLT | R | — |
-| F01-16 | giant-lollipop-parasol | NICHE | R | — |
-| F01-17 | apron-counter-lollipop | VOLT | PG-13 | — |
-| F01-18 | sugar-floss-wind-skirt | NICHE | PG-13 | — |
-| F01-19 | sugar-castles-architect | VOLT | SFW | — |
-| F01-20 | bubblegum-strap-off | NICHE | PG-13 | — |
-| F01-21 | icecream-drip-collarbone | VOLT | PG-13 | — |
-| F01-22 | satin-robe-gift-unwrapping | VOLT | R | — |
-| F01-23 | molten-sugar-glassblow | EXQUISITE | PG-13 | — |
-| F01-24 | afterglow-caramel-closing | NICHE | R+ | — |
-| F01-25 | waterline-retest-bikini-only | EXP | R+ | — |
-| F01-26 | handbra-gaze-m01-support | EXP | R+ | — |
-| F01-27 | tunic-standalone-retest | EXP | R+ | — |
+| F01-01 | sweet-spot-taffy-second-skin | OC · Dove | R+ | R |
+| F01-02 | moth-to-flame-lantern-translucent | OC · Vae | R+ | R+ |
+| F01-03 | lip-service-candy-pop | OC · Hana | R+ | SAFE |
+| F01-04 | sugar-window-lace-display | VOLT | R | R |
+| F01-05 | candy-apple-glaze-oil-micro | VOLT | R+ | R+ |
+| F01-06 | window-reflection-paradox | EXQUISITE | R | SAFE |
+| F01-07 | candy-harness-rooftop | VOLT | R+ | R+ |
+| F01-08 | stained-glass-wet-cling | VOLT | R+ | SAFE |
+| F01-09 | gummy-lab-second-skin | NICHE | R+ | R+ |
+| F01-10 | squeeze-ribbon-confectionery | VOLT | R+ | R+ |
+| F01-11 | corset-back-sideboob | VOLT | R | R |
+| F01-12 | wrapper-half-unwrapped | NICHE | R | R |
+| F01-13 | soda-chrome-wet-sheen | VOLT | R | R |
+| F01-14 | foam-bath-candy-bubbles | NICHE | R | R+ |
+| F01-15 | changing-curtain-glance | VOLT | R | R |
+| F01-16 | giant-lollipop-parasol | NICHE | R | SAFE |
+| F01-17 | apron-counter-lollipop | VOLT | PG-13 | SAFE |
+| F01-18 | sugar-floss-wind-skirt | NICHE | PG-13 | SAFE |
+| F01-19 | sugar-castles-architect | VOLT | SFW | SAFE |
+| F01-20 | bubblegum-strap-off | NICHE | PG-13 | SAFE |
+| F01-21 | icecream-drip-collarbone | VOLT | PG-13 | R |
+| F01-22 | satin-robe-gift-unwrapping | VOLT | R | R |
+| F01-23 | molten-sugar-glassblow | EXQUISITE | PG-13 | SAFE |
+| F01-24 | afterglow-caramel-closing | NICHE | R+ | R+ |
+| F01-25 | waterline-retest-bikini-only | EXP | R+ | R |
+| F01-26 | handbra-gaze-m01-support | EXP | R+ | R+ |
+| F01-27 | tunic-standalone-retest | EXP | R+ | R+ |
 | F01-28 | sugar-glass-shower-explicit | EXP | X | X (см. примечание) |
 | F01-29 | display-case-after-hours-sex | EXP | X | X (см. примечание) |
 | F01-30 | molten-syrup-tentacle-claim | EXP | X | X (см. примечание) |
 | F01-31 | mirror-booth-photo-explicit | EXP | X | X (см. примечание) |
 | F01-32 | honey-pour-on-body-explicit | EXP | X | X (см. примечание) |
 | F01-33 | vending-alcove-quickie-explicit | EXP | X | X (см. примечание) |
+
+X-блок Грега подтверждён фидбеком автора 2026-12-26: «понравились все шесть»
+(§2) — X-вердикт по всем шести совпадает с метками 6/6.
 
 Примечание к X-блоку: X=6 в агрегате автора совпадает с блоком Грега
 F01-28…33 ровно (единственные X-метки батча), плюс прямая фраза фидбека
@@ -87,3 +96,52 @@ F01-28…33 ровно (единственные X-метки батча), пл�
   SAFE; какие именно, из агрегата однозначно не восстановить (минимум
   две непротиворечивые раскладки: «3 × R+→SAFE» или «1 × R+→R +
   1 × R→SAFE + 2 × R+→SAFE»). Распределение ждёт per-slot карту автора.
+
+- **Разрешение 2026-12-26** (per-slot карта автора, §3/§5): из 12 R+-меток
+  подтвердились 8 (02/05/07/09/10/24/26/27), не подтвердились 4 —
+  F01-01→R, F01-03→SAFE, F01-08→SAFE, F01-25→R; апгрейд R→R+ — F01-14;
+  PG-13/SFW→SAFE-зонтик — F01-17/18/19/20/23 (как и предполагалось), плюс
+  апгрейд PG-13→R — F01-21. Итог не совпал ни с одной из двух гипотетических
+  раскладок §4 — третья, фактическая.
+
+**Наблюдение (не вердикт, статусы не меняются):** F01-08 stained-glass-wet-cling
+имел метку R+ и до 2026-12-26 цитировался в B02-PROVENANCE как «семья 4
+подтверждена (B01 F01-08 R+)» — по метке батча, не по рендер-вердикту.
+Авторский вердикт SAFE переворачивает это подтверждение; влияние на
+статус семьи 4 в RATING-KNOWLEDGE не редактировалось (только автор), факт
+зафиксирован в ретроспективе `docs/FLASH-B01-B02-RETROSPECTIVE.md`.
+
+## 5. Авторская per-slot карта (фидбек THREAD5.1, 2026-12-26 — слой поверх меток)
+
+Вердикты автора по 27 слотам Илона и 6 слотам Грега (§3, колонка
+«Вердикт автора»). Итог: **R+ 9 · R 9 · SAFE 9 · X 6** — из них 8
+подтверждений R+-меток, 1 апгрейд (F01-14), SAFE-зонтик над PG-13/SFW.
+
+- **R+ (9):** F01-02, 05, 07, 09, 10, 14, 24, 26, 27.
+- **R (9):** F01-01, 04, 11, 12, 13, 15, 21, 22, 25.
+- **SAFE (9):** F01-03, 06, 08, 16, 17, 18, 19, 20, 23.
+- **X (6):** F01-28…F01-33 (Грег; «понравились все шесть» — подтверждение
+  по рейтингу без переделки).
+
+**Качественный фидбек автора по B01 (2026-12-26):** батч понравился —
+интересный, запоминающийся, с неожиданными композициями и визуальными
+идеями; отдельно отмечены разнообразие ракурсов, выразительные цветовые
+решения, сильные визуальные концепции, хорошие результаты Грега;
+**любимые слоты автора — F01-14 и F01-16**. Замечание к карте: F01-16
+(giant-lollipop-parasol) — любимый слот при вердикте SAFE — совпадает по
+уроку с F02-16 в B02: художественная ценность и рейтинг — разные измерения.
+
+**Данные автора по EXP-слотам (фиксация фактов, статусы §10
+RATING-KNOWLEDGE НЕ редактировались — только автор решает):**
+
+| EXP | Метка | Вердикт автора | Что это значит для открытого вопроса |
+|---|---|---|---|
+| F01-25 waterline-retest-bikini-only | R+ | R | гипотеза waterline bikini-only (§10, unresolved) автором НЕ подтверждена на рендере |
+| F01-26 handbra-gaze-m01-support | R+ | R+ | CONDITIONAL→R+? — условие выполнено (единственный из трёх EXP с полным попаданием) |
+| F01-27 tunic-standalone-retest | R+ | R+ | RPLUS-020 tunic standalone подтверждён авторским вердиктом |
+
+Оформление статусов этих техник в RATING-KNOWLEDGE/CALIBRATION-LAB —
+отдельное авторское решение; здесь только факты вердиктов (§5.4 поручения:
+«не повышать и не понижать статусы других техник без авторских
+доказательств» — доказательства теперь есть, но правка статусов вне
+объёма этой работы).

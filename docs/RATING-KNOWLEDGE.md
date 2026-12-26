@@ -281,12 +281,19 @@ morning-after shirt (как scene-preset — R).
 
 ### Семейство 8. Нижняя зона
 **Суть:** эротическая подача низа при любом верхе. **Формы:** cameltoe
-в фокусе (закон №2; T5-59 P14 R+ — верх одет), visible pantyline (HARD R+
-— рельеф белья через ткань низа, поза не важна; v1.2.0), whale tail
+в фокусе (закон №2; T5-59 P14 R+ — верх одет), visible pantyline
+(ИСТОРИЧЕСКАЯ запись V1.2.0 «HARD R+» — рельеф белья через ткань низа,
+поза не важна; **не является активным R+ механизмом**: V2
+RATING-CALIBRATION §4 исключил pantyline полностью — не сигнал, не триггер,
+не named evidence; актуальная позиция — docs/CALIBRATION-LAB.md; в новые
+партии как механика не переносится — прецедент промаха B02: F02-05 SAFE,
+F02-27 R), whale tail
 (стринги над поясом, T126), side-tie panties, micro shorts riding high
-(A16: micro shorts + juicy cameltoe), upskirt partial, between-knees.
+(A16: micro shorts + juicy cameltoe), upskirt partial, between-knees
+(формы перечислены без render receipt — не гаранты).
 **Грабли:** «край белья без cameltoe» = R (no_list); pantyline ≠ panty
-edge. Cameltoe-тег вхолостую — рендер-мёрт; только фрейминг.
+edge (различие историческое, по V1-аудиту). Cameltoe-тег вхолостую —
+рендер-мёрт; только фрейминг.
 
 ### Семейство 9. Намёк-движки (импликация акта без акта)
 **Суть:** кадр сконструирован так, что читается эротическое событие,

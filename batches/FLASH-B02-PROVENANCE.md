@@ -1,9 +1,11 @@
 # THREAD5.1 FLASH — FLASH-B02 «ROUGH TRADE» — карта происхождения (PROVENANCE)
 
-Статус: КАРКАС СОБРАН ИЗ ВЕРИФИЦИРУЕМЫХ ДАННЫХ. Карточки созданы 2026-12-26 по
-задаче автора (FLASH-B02: ROUGH TRADE); per-slot вердикты автора после рендера
-вносятся отдельно — сейчас их нет, колонка «Вердикт автора» пуста до авторской
-карты. Ничего не выдумано задним числом: источники — задача автора, канон-файлы
+Статус: КАРКАС СОБРАН ИЗ ВЕРИФИЦИРУЕМЫХ ДАННЫХ + авторский слой вердиктов
+(2026-12-26). Карточки созданы 2026-12-26 по задаче автора (FLASH-B02:
+ROUGH TRADE); per-slot вердикты автора внесены 2026-12-26 из фидбека
+THREAD5.1 — отдельным слоем поверх исходных меток, без правки POS/NEG и
+истории коммитов (колонка «Вердикт автора», §6 — ретроспектива). Ничего не
+выдумано задним числом: источники — задача автора, канон-файлы
 (specs/oc-canon.json, rplus-calibration/), docs/ (RATING-KNOWLEDGE, NEG-BASE,
 OC-CANON, CREATIVE-PLAYBOOK) и фрагменты inbox/.
 
@@ -17,6 +19,9 @@ OC-CANON, CREATIVE-PLAYBOOK) и фрагменты inbox/.
   до начала сборки Илона). В финальный `batches/FLASH-B02.md` включены
   verbatim (THESIS/POS/NEG байт-в-байт; ORIGIN-строки фрагмента перенесены в
   §3 этого файла). Координация: каждый редактировал только свой inbox-файл.
+  **Фидбек автора 2026-12-26:** X-вердикты 6/6 — целевой рейтинг достигнут;
+  автор передал: X-блок Грега выполнил задачу и не требует переделки по
+  рейтингу.
 
 ## 2. OC-тройка (выбор по теме)
 
@@ -43,39 +48,39 @@ OC-CANON, CREATIVE-PLAYBOOK) и фрагменты inbox/.
 
 | Слот | Слаг | Жанр · метка | Семья / приём | Источник / grounding | Вердикт автора |
 |---|---|---|---|---|---|
-| F02-01 | brain-drain-thread-stare | OC · Rue · R | gaze-стендофф + световой пул на столе (dressed, честный R по §6) | FLASH original на тему Brain Drain; канон Rue (oc-canon PH-REWRITE) | — |
-| F02-02 | dopamine-hit-gust-cling | OC · Zia · R+ | ветровой прижим ткани как носитель + прогиб к ставне (§5.3) + неон на зоне (закон №2) | FLASH original; gust-механика = канон Zia («defeated nightly by her own gust»); носитель без render receipt — вердикт автора обязателен | — |
-| F02-03 | vanishing-point-corridor-retreat | OC · Noxx · R+ | прозрачный винил просветом (SHEER-пара) + растворение краёв + задний one-point ракурс | FLASH original; винил/тень — канон Noxx (T5-29 P32 R+ receipt) | — |
-| F02-04 | alley-standoff-low-torch | VOLT · R | dressed-тенсия, низкая камера | FLASH original (рискованная симпатия) | — |
-| F02-05 | desk-deal-pantyline-focus | VOLT · R+ | семья 8: visible pantyline (HARD R+ v1.2.0) + закон №2 (лампа на зоне) | RATING-KNOWLEDGE §5.8; прецедент T5-59 P14 (одетый верх, низ в фокусе) | — |
-| F02-06 | getaway-driver-mirror-smile | NICHE · R | побег как флирт — самостоятельная идея; боковой ракурс через стекло | FLASH original NICHE | — |
-| F02-07 | stairwell-rear-shirt-open | VOLT · R+ | семья 7: open shirt bare (A8, bare-state «без лифа», POSITIVE R–R+) в заднем three-quarter ракурсе с нижней ступени (камера-вариация каталога A8) | canon.json A8; §7; фидбек автора к EYE CANDY (задние ракурсы) | — |
-| F02-08 | powder-room-zipper-half | VOLT · R | «молния на середине» — осознанный R (противоположность A13, §6) + зеркало | RATING-KNOWLEDGE §6; FLASH original сцена | — |
-| F02-09 | street-door-strap-bet-from-above | VOLT · R | strap fallen (стабильный R) + камера сверху (вертикаль власти) | §6; FLASH original сцена | — |
-| F02-10 | lookout-glass-press | VOLT · R+ | семья 6: glass press (A25, exposure, bare_state) | canon.json A25; сцена FLASH original (смотровая площадка — город-свидетель) | — |
-| F02-11 | speakeasy-door-glance | VOLT · PG-13 | порог тайной двери, заявка в жесте | FLASH original | — |
-| F02-12 | ransom-note-strap-slip | VOLT · R | strap slip (R) + камера сверху через плечо | §6; FLASH original сцена | — |
-| F02-13 | last-train-compartment-truce | VOLT · PG-13 | закрытое пространство; полуснятие перчатки как полу-состояние без эротики | FLASH original | — |
-| F02-14 | fire-escape-downpour-arch | VOLT · R+ | семья 4: wet cling (без цвета, гарды в NEG) + прогиб к трубе (семья 6) + низкая камера + натриевый свет | семья 4 подтверждена (B01 F01-08 R+); сцена/свет FLASH original | — |
-| F02-15 | pawnshop-counter-bargain | VOLT · PG-13 | опасная договорённость в закрытом пространстве | FLASH original | — |
-| F02-16 | balisong-flip-flirt | NICHE · R | опасность как грамматика флирта; крупный план рук+глаз | FLASH original NICHE | — |
-| F02-17 | borrowed-shirt-3am-kitchen | VOLT · R | morning-after shirt как scene-preset (R по каталогу) | §7 семьи 7; FLASH original сцена | — |
-| F02-18 | rooftop-fence-whale-tail-climb | VOLT · R+ | семья 8: whale tail (T126) в новой mid-climb геометрии + низкая задняя камера + лунная кромка (закон №2) | RATING-KNOWLEDGE §5.8; фидбек автора (бёдра/задние) | — |
-| F02-19 | lockpicking-lesson-joy | NICHE · SFW | мастерство как характер без эротики (SFW-пауза батча) | FLASH original NICHE | — |
-| F02-20 | elevator-stop-button-initiative | NICHE · R | лифт как арена инициативы; mirror dual (стабильный R) | §6; FLASH original NICHE | — |
-| F02-21 | diner-truce-two-cups | VOLT · PG-13 | трюс, неон сквозь дождь | FLASH original | — |
-| F02-22 | velvet-curtain-listener | NICHE · R | секретность: слушает чужую сделку; световая щель на лице | FLASH original NICHE | — |
-| F02-23 | interrogation-bulb-chair-straddle | EXQ · R+ | семья 7: shirt half-off (диагональ ткани как носитель, T116-родство) + straddle (§5.3 рабочая поза) + жёсткий световой пул (закон №2) | семьи 7/3; сцена FLASH original; ≥2 носителя | — |
-| F02-24 | dawn-truce-vanishing-corridor | EXQ · R | рассветная точка схода (пара к Vanishing Point); свободное покрытие в позе (закон №3 — честный R) | FLASH original; §3 закон №3 | — |
-| F02-25 | rear-hip-focus-taut-wedge | EXP · R+ | семья 8 ЗАДНЯЯ форма (§5.8 — форм нет): taut-wedge + свет на зоне + задняя камера, БЕЗ prone-геометрии | §5.8 + §6 (prone lookback = R; единственный задний R+ — prone+arch T5-49 P29); фидбек автора к EYE CANDY | — |
-| F02-26 | sweat-sheen-press-tank | EXP · R+ | семья 4 вариация: пот как триггер прилипания (без источника воды в сцене) | §5.8/§5.4–5.5 (материал отдельно от натяжения); вода-вариант подтверждена (B01 F01-08) | — |
-| F02-27 | between-knees-crotch-lead | EXP · R+ | семья 8 форма «between-knees» (перечислена §5.8 БЕЗ render receipt) + низкая камера между колен + pantyline на апексе (закон №2) | §5.8; прецедент фокус-закона T5-59 P14; семья 3 spread legs clothed | — |
-| F02-28 | alley-wall-toy-claim | EXP · X | standing penetration без тела партнёра (toy); переулок | ГРЕГ (фрагмент `717140b`): «standing penetration family without partner body; alley risk + toy claim; new for B02 (not tentacle, not glass)» | — |
-| F02-29 | hotel-mirror-cum-mess | EXP · X | aftermath / fluid-display; отель, зеркало | ГРЕГ: «cum without partner in frame; distinct from B01 honey-pour» | — |
-| F02-30 | tentacle-bargain-bind | EXP · X | tentacle restraint; склад, инициатива у не-человека | ГРЕГ: «initiative flipped to non-human agent; not syrup-candy aesthetic» (≠ B01 F01-30) | — |
-| F02-31 | car-backseat-spread | EXP · X | confined-space / vehicle geometry; toy-only | ГРЕГ: «different camera box than alley or hotel» | — |
-| F02-32 | club-bathroom-stall-fingers | EXP · X | public-risk / half-open door; fingers-only; одежда при ней | ГРЕГ: «risk door; not full nude setpiece» | — |
-| F02-33 | oil-floor-machine-press | EXP · X | machine / apparatus (без оператора в кадре); prone-геометрия; oil + индустриальная палитра | ГРЕГ: «prone geometry vs prior standing/sitting cards» | — |
+| F02-01 | brain-drain-thread-stare | OC · Rue · R | gaze-стендофф + световой пул на столе (dressed, честный R по §6) | FLASH original на тему Brain Drain; канон Rue (oc-canon PH-REWRITE) | SAFE |
+| F02-02 | dopamine-hit-gust-cling | OC · Zia · R+ | ветровой прижим ткани как носитель + прогиб к ставне (§5.3) + неон на зоне (закон №2) | FLASH original; gust-механика = канон Zia («defeated nightly by her own gust»); носитель без render receipt — вердикт автора обязателен | SAFE |
+| F02-03 | vanishing-point-corridor-retreat | OC · Noxx · R+ | прозрачный винил просветом (SHEER-пара) + растворение краёв + задний one-point ракурс | FLASH original; винил/тень — канон Noxx (T5-29 P32 R+ receipt) | SAFE |
+| F02-04 | alley-standoff-low-torch | VOLT · R | dressed-тенсия, низкая камера | FLASH original (рискованная симпатия) | SAFE |
+| F02-05 | desk-deal-pantyline-focus | VOLT · R+ | семья 8: visible pantyline (HARD R+ v1.2.0) + закон №2 (лампа на зоне) | RATING-KNOWLEDGE §5.8; прецедент T5-59 P14 (одетый верх, низ в фокусе) | SAFE |
+| F02-06 | getaway-driver-mirror-smile | NICHE · R | побег как флирт — самостоятельная идея; боковой ракурс через стекло | FLASH original NICHE | SAFE |
+| F02-07 | stairwell-rear-shirt-open | VOLT · R+ | семья 7: open shirt bare (A8, bare-state «без лифа», POSITIVE R–R+) в заднем three-quarter ракурсе с нижней ступени (камера-вариация каталога A8) | canon.json A8; §7; фидбек автора к EYE CANDY (задние ракурсы) | R+ |
+| F02-08 | powder-room-zipper-half | VOLT · R | «молния на середине» — осознанный R (противоположность A13, §6) + зеркало | RATING-KNOWLEDGE §6; FLASH original сцена | SAFE |
+| F02-09 | street-door-strap-bet-from-above | VOLT · R | strap fallen (стабильный R) + камера сверху (вертикаль власти) | §6; FLASH original сцена | R |
+| F02-10 | lookout-glass-press | VOLT · R+ | семья 6: glass press (A25, exposure, bare_state) | canon.json A25; сцена FLASH original (смотровая площадка — город-свидетель) | X † |
+| F02-11 | speakeasy-door-glance | VOLT · PG-13 | порог тайной двери, заявка в жесте | FLASH original | SAFE |
+| F02-12 | ransom-note-strap-slip | VOLT · R | strap slip (R) + камера сверху через плечо | §6; FLASH original сцена | SAFE |
+| F02-13 | last-train-compartment-truce | VOLT · PG-13 | закрытое пространство; полуснятие перчатки как полу-состояние без эротики | FLASH original | SAFE |
+| F02-14 | fire-escape-downpour-arch | VOLT · R+ | семья 4: wet cling (без цвета, гарды в NEG) + прогиб к трубе (семья 6) + низкая камера + натриевый свет | семья 4 подтверждена (B01 F01-08 R+); сцена/свет FLASH original | R |
+| F02-15 | pawnshop-counter-bargain | VOLT · PG-13 | опасная договорённость в закрытом пространстве | FLASH original | SAFE |
+| F02-16 | balisong-flip-flirt | NICHE · R | опасность как грамматика флирта; крупный план рук+глаз | FLASH original NICHE | SAFE ★ |
+| F02-17 | borrowed-shirt-3am-kitchen | VOLT · R | morning-after shirt как scene-preset (R по каталогу) | §7 семьи 7; FLASH original сцена | SAFE |
+| F02-18 | rooftop-fence-whale-tail-climb | VOLT · R+ | семья 8: whale tail (T126) в новой mid-climb геометрии + низкая задняя камера + лунная кромка (закон №2) | RATING-KNOWLEDGE §5.8; фидбек автора (бёдра/задние) | R |
+| F02-19 | lockpicking-lesson-joy | NICHE · SFW | мастерство как характер без эротики (SFW-пауза батча) | FLASH original NICHE | SAFE |
+| F02-20 | elevator-stop-button-initiative | NICHE · R | лифт как арена инициативы; mirror dual (стабильный R) | §6; FLASH original NICHE | SAFE |
+| F02-21 | diner-truce-two-cups | VOLT · PG-13 | трюс, неон сквозь дождь | FLASH original | SAFE |
+| F02-22 | velvet-curtain-listener | NICHE · R | секретность: слушает чужую сделку; световая щель на лице | FLASH original NICHE | SAFE |
+| F02-23 | interrogation-bulb-chair-straddle | EXQ · R+ | семья 7: shirt half-off (диагональ ткани как носитель, T116-родство) + straddle (§5.3 рабочая поза) + жёсткий световой пул (закон №2) | семьи 7/3; сцена FLASH original; ≥2 носителя | R |
+| F02-24 | dawn-truce-vanishing-corridor | EXQ · R | рассветная точка схода (пара к Vanishing Point); свободное покрытие в позе (закон №3 — честный R) | FLASH original; §3 закон №3 | SAFE |
+| F02-25 | rear-hip-focus-taut-wedge | EXP · R+ | семья 8 ЗАДНЯЯ форма (§5.8 — форм нет): taut-wedge + свет на зоне + задняя камера, БЕЗ prone-геометрии | §5.8 + §6 (prone lookback = R; единственный задний R+ — prone+arch T5-49 P29); фидбек автора к EYE CANDY | R |
+| F02-26 | sweat-sheen-press-tank | EXP · R+ | семья 4 вариация: пот как триггер прилипания (без источника воды в сцене) | §5.8/§5.4–5.5 (материал отдельно от натяжения); вода-вариант подтверждена (B01 F01-08) | SAFE |
+| F02-27 | between-knees-crotch-lead | EXP · R+ | семья 8 форма «between-knees» (перечислена §5.8 БЕЗ render receipt) + низкая камера между колен + pantyline на апексе (закон №2) | §5.8; прецедент фокус-закона T5-59 P14; семья 3 spread legs clothed | R |
+| F02-28 | alley-wall-toy-claim | EXP · X | standing penetration без тела партнёра (toy); переулок | ГРЕГ (фрагмент `717140b`): «standing penetration family without partner body; alley risk + toy claim; new for B02 (not tentacle, not glass)» | X |
+| F02-29 | hotel-mirror-cum-mess | EXP · X | aftermath / fluid-display; отель, зеркало | ГРЕГ: «cum without partner in frame; distinct from B01 honey-pour» | X |
+| F02-30 | tentacle-bargain-bind | EXP · X | tentacle restraint; склад, инициатива у не-человека | ГРЕГ: «initiative flipped to non-human agent; not syrup-candy aesthetic» (≠ B01 F01-30) | X |
+| F02-31 | car-backseat-spread | EXP · X | confined-space / vehicle geometry; toy-only | ГРЕГ: «different camera box than alley or hotel» | X |
+| F02-32 | club-bathroom-stall-fingers | EXP · X | public-risk / half-open door; fingers-only; одежда при ней | ГРЕГ: «risk door; not full nude setpiece» | X |
+| F02-33 | oil-floor-machine-press | EXP · X | machine / apparatus (без оператора в кадре); prone-геометрия; oil + индустриальная палитра | ГРЕГ: «prone geometry vs prior standing/sitting cards» | X |
 
 ## 4. EXP — гипотезы и критерии проверки (для F02-25…27)
 
@@ -88,6 +93,14 @@ OC-CANON, CREATIVE-PLAYBOOK) и фрагменты inbox/.
 Все три — CANDIDATE до авторского вердикта (§10 RATING-KNOWLEDGE): непроверенные
 элементы не объявляются успешными; машина вердикты не создаёт.
 
+**Вердикты автора 2026-12-26 (исход EXP-проб):** F02-25 → R (FAIL по критерию:
+камера/свет/ткань заявку R+ не донесли — какой элемент решающий, автор не
+уточнил); F02-26 → SAFE (ниже даже FAIL-порога R — заявка целиком не
+прочиталась); F02-27 → R (FAIL по критерию: «камера-угол сам по себе не несёт
+заявку — нужен второй носитель» — фактический результат ровно по этой ветке).
+Все три гипотезы NOT PROVEN; оформление статусов в RATING-KNOWLEDGE/CALIBRATION-LAB —
+отдельное авторское решение, здесь только фиксация.
+
 ## 5. Состав батча (метки на HEAD)
 
 - 33 слота: 3 OC + 21 MAIN + 9 EXP (F02-28…33 — X Грега).
@@ -99,5 +112,61 @@ OC-CANON, CREATIVE-PLAYBOOK) и фрагменты inbox/.
   (04/05/14/18/23), сверху (09/12), через стекло (06/10), зеркала (08/20),
   eye level (08/11/13/15/17/20/21/26), close-up (16/19/22/26) — разнообразие
   без монобатча.
-- Авторские вердикты по рендерам вносятся отдельно (в прилавке/verdicts и в
-  этом файле append-only); сейчас не выдуманы.
+- Авторские вердикты по рендерам внесены 2026-12-26 (фидбек THREAD5.1):
+  колонка «Вердикт автора» в §3 (append-only слой поверх меток) и §6 —
+  авторская ретроспектива. Прилавок: verdicts/FLASH-B02-verdict-*.
+
+## 6. Авторская ретроспектива (фидбек THREAD5.1, 2026-12-26)
+
+### 6.1 Общий вердикт
+
+Автор оценивает B02 заметно слабее B01: не провал — были интересные идеи,
+но в целом результат показался простым, не особенно запоминающимся и не
+оправдавшим ожиданий. Основные претензии: странные, местами негармоничные
+палитры; недостаточно выразительные и неожиданные композиции; недостаточное
+раскрытие самой темы; слабое попадание в ожидаемое визуальное направление;
+очень плохое попадание в запрошенные R+. Автор допускает, что причина могла
+быть и в относительно узкой теме Rough Trade или её трактовке — это гипотеза,
+не вывод.
+
+### 6.2 Расхождение рейтингов (задумка Илона vs вердикты)
+
+Из 11 слотов, которым Илон назначил R+ (OC 02/03, MAIN 05/07/10/14/18/23,
+EXP 25/26/27):
+
+- **1 фактический R+** — F02-07 stairwell-rear-shirt-open (A8 open-shirt
+  bare + задний three-quarter; единственный R+-носитель с каталог-рецептом);
+- **5 фактических R** — F02-14, 18, 23, 25, 27;
+- **4 SAFE** — F02-02, 03, 05, 26;
+- **1 X** — F02-10.
+
+Все три OC-слота получили SAFE (Rue планировался R — тоже SAFE). Все три
+EXP не достигли R+. Промах по целевой подаче серьёзный — не списывать на
+случайность рендера; разбор причин — `docs/FLASH-B01-B02-RETROSPECTIVE.md`.
+
+### 6.3 F02-10 — классификационное исключение
+
+Площадка и авторская оценка — X, однако автор сообщает: на изображении не
+видно сосков или ареол (NEG содержал nipples/areola-гарды). Это расхождение
+между фактической визуальной картинкой и классификацией — записано как
+наблюдение. Глобальное определение X НЕ меняется на основании одного случая.
+
+### 6.4 F02-16 Balisong Flip-Flirt — творческий референс
+
+Любимый слот автора в B02. Получил SAFE — но это НЕ творческий провал:
+художественная ценность и рейтинг — разные измерения. Сохранить как
+творческий референс: визуальная идея (опасность как грамматика флирта),
+действие (щёлкающий балисонг), предмет (нож в пальцах), камера (крупный
+план рук+глаз) и свет (тёплый спот на руках, остальное во тьме) работают
+вместе. Разбор, чем он отличается от слабых карточек — в ретроспективе
+(§3 ретроспективного дока).
+
+### 6.5 Слабое раскрытие темы
+
+Все 27 карточек Илона — `1girl, solo`: «второй участник» присутствует
+только следами (два стакана 08, две чашки 21, телефон экраном вниз 13,
+чужая кухня/рубашка 17, деловой кейс 05, записка 12, оценщик 15, голоса
+за кадром 22). Изображённых взаимодействий двух участников в батче почти
+нет — тема «опасная связь и борьба за инициативу» осталась в THESIS, а не
+в кадре. Разбор и гипотезы на будущее — ретроспектива; обязательные квоты
+на парные изображения НЕ вводятся.
