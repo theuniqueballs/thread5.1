@@ -22,6 +22,8 @@ const ALLOWED: Record<string, { rel: string; listKey: string | null; label: stri
   'rating-techniques': { rel: 'specs/rating-techniques.json', listKey: null, label: 'тег-карты V1' },
   'rating-recipes': { rel: 'specs/rating-recipes.json', listKey: null, label: 'рецептура V1' },
   'delivery-index': { rel: 'specs/delivery-index.json', listKey: 'batches', label: 'индекс сдачи' },
+  // SPECIES RESTORATION (2026-12-27): виды (кины) — реестр планирования
+  species: { rel: 'data/species.json', listKey: 'races', label: 'виды (кины)' },
 };
 
 export async function GET(req: Request) {

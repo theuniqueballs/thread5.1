@@ -122,6 +122,14 @@ function SlotCard({ slot, loop }: { slot: T5Slot; loop?: LoopSlotInfo | null }) 
           />
           <GenreBadge genre={slot.genre} />
           {slot.character && <Chip>{slot.character}</Chip>}
+          {slot.species && (
+            <span
+              title="Вид (Species): мета-токен планирования — реестр data/species.json, план проводки в Memory-табе SPECIES"
+              className="t5-badge t5-badge--violet"
+            >
+              {slot.species}
+            </span>
+          )}
           <RatingBadge rating={slot.rating} />
           {slot.yCard && (
             <span
@@ -291,6 +299,14 @@ function CopyRow({ slot, marks, onMark }: { slot: T5Slot; marks: SlotMarks; onMa
       </LongPressable>
       <GenreBadge genre={slot.genre} />
       <RatingBadge rating={slot.rating} />
+      {slot.species && (
+        <span
+          title="Вид (Species): мета-токен планирования"
+          className="shrink-0 font-mono text-[10px] tabular-nums text-t5-violet-bright"
+        >
+          {slot.species}
+        </span>
+      )}
       <span className="min-w-0 flex-1 truncate font-mono text-xs text-zinc-500" title={slot.slug}>
         {slot.slug}
       </span>
@@ -960,6 +976,18 @@ export function BatchView({ slug, onBack, source = 'batches' }: { slug: string; 
     }
   }, [rawText, source, slug]);
 
+  // Species RESTORATION: информационная сводка по батчу (не гейт): сколько
+  // слотов несут вид, сколько разных видов, сколько остаются human/plain.
+  // Считается из мета-токенов слотов; проверка реестра — tools/preflight.py.
+  // Хук до ранних return-ов (правило хуков); batch может быть null.
+  const speciesSummary = useMemo(() => {
+    if (!batch) return null;
+    const withSpecies = batch.slots.filter((s) => s.species);
+    if (withSpecies.length === 0) return null;
+    const distinct = new Set(withSpecies.map((s) => s.species));
+    return `Species ${withSpecies.length}/${distinct.size} · human ${batch.slots.length - withSpecies.length}`;
+  }, [batch]);
+
   if (loading) {
     return (
       <div className="space-y-6" aria-busy="true">
@@ -1037,6 +1065,7 @@ export function BatchView({ slug, onBack, source = 'batches' }: { slug: string; 
           {batch.slots.some((s) => s.genre === 'OC') && <Chip>OC {batch.slots.filter((s) => s.genre === 'OC').length}</Chip>}
           {batch.slots.some((s) => s.genre === 'EXP') && <Chip>EXP {batch.slots.filter((s) => s.genre === 'EXP').length}</Chip>}
           <Chip>вердиктов: {verdictSlots}</Chip>
+          {speciesSummary && <Chip title="Species: слоты с видом / разных видов; human/plain — штатный случай (информационно, не гейт)">{speciesSummary}</Chip>}
         </div>
         {source === 'batches' && <OracleStrip slug={slug} />}
         {/* второстепенные технические блоки — сворачиваемые (post-flight T5-43

@@ -13,6 +13,7 @@ export interface T5Slot {
   genre: string | null; // "OC" | "NICHE" | "VOLT" | "EXQUISITE" | "EXP"
   experimental: boolean; // ⚗ в шапке
   character: string | null; // имя OC / раса / "Guest: Имя" (гость мейн-слота)
+  species: string | null; // "R17 Jellyfish-kin" — мета-токен вида (планирование Species)
   guest: string | null; // "Nicole Demara" — гость из «Guest: Имя» (Guest System, 2026-12-03)
   rating: string | null; // "PG-13" | "R" | "R+" | "X"
   pose: string | null; // "PL163"
@@ -110,12 +111,18 @@ interface SlotHeader {
   pose: string | null;
   yCard: string | null;
   palette: string | null;
+  species: string | null;
 }
 
 /** Guest System (заказ AFTER HOURS 2026-12-03): «Guest: Имя» в именной
  * позиции слота — отдельный тип происхождения персонажа мейн-слота.
  * character остаётся полной строкой (для отображения), guest — чистое имя. */
 const GUEST_DECL_RE = /^Guest:\s*(.+?)\s*$/iu;
+/** Species (кины) в планировании: мета-токен вида «R17 Jellyfish-kin» или
+ * короткий «R17». Распознаётся ПОСЛЕ жанра/рейтинга/позы/Y-карты/палитры —
+ * «R»-рейтинг и «PL/Y/P…» не пересекаются: у вида сразу R-код с цифрой.
+ * Проверка токена против реестра — tools/preflight.py (species), не здесь. */
+const SPECIES_RE = /^(?:R\d{1,3}|BAN-\d{2})(?:\s+\S.*)?$/u;
 
 export function parseSlotHeader(rawMeta: string): SlotHeader {
   const parts = rawMeta.split('·').map((p) => p.trim()).filter(Boolean);
@@ -126,6 +133,7 @@ export function parseSlotHeader(rawMeta: string): SlotHeader {
   let pose: string | null = null;
   let yCard: string | null = null;
   let palette: string | null = null;
+  let species: string | null = null;
 
   for (const part of parts) {
     const clean = part.replace(/⚗/gu, '').trim();
@@ -153,6 +161,10 @@ export function parseSlotHeader(rawMeta: string): SlotHeader {
       palette = clean;
       continue;
     }
+    if (species === null && SPECIES_RE.test(clean)) {
+      species = clean;
+      continue;
+    }
     if (character === null && clean.length > 0 && clean !== '—') character = clean;
   }
 
@@ -164,7 +176,7 @@ export function parseSlotHeader(rawMeta: string): SlotHeader {
     if (gm) guest = gm[1].trim();
   }
 
-  return { genre, experimental, character, guest, rating, pose, yCard, palette };
+  return { genre, experimental, character, guest, rating, pose, yCard, palette, species };
 }
 
 function extractExpMarker(thesis: string | null): { letter: string | null; half: string | null } {

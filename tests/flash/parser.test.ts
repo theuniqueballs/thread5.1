@@ -144,3 +144,73 @@ describe('parser: FLASH-грамматика 3 OC + 21 MAIN + 9 EXP = 33', () =>
     });
   }
 });
+
+describe('parser: Species (кины) — мета-токен вида в шапке слота', () => {
+  // Species RESTORATION (2026-12-27): вид — возможный параметр концепции
+  // слота; токен «R17 Jellyfish-kin»/«R17» в мете распознаётся как species,
+  // не протекает в character/rating. Проверка реестра — preflight (python).
+  const FIXTURE = `# THREAD 5.1 FLASH — Batch FLASH-TEST: «SPECIES DEMO» — БАТЧ (данбуру-формат · Flash UI pack · FLASH)
+
+P01 — jelly-cove-drift (VOLT · R · R17 Jellyfish-kin)
+THESIS: медуза-кин в бухте: капюшон несёт палитру сквозь себя
+POS: 1girl, solo, translucent bell-hood at the crown, tide pool, anime style, detailed
+NEG: low quality
+
+P02 — dullahan-shelf-read (NICHE · R · R43)
+THESIS: дуллахан ставит голову на полку ради угла обзора
+POS: 1girl, solo, headless body walking, library shelf, anime style, detailed
+NEG: low quality
+
+P03 — oc-canon-shadow (OC · Noxx · R+)
+THESIS: канон OC без плановой расы — токена нет
+POS: 1girl, solo, pale glowing face, corridor, anime style, detailed
+NEG: low quality
+
+P04 — plain-human (VOLT · PG-13)
+THESIS: human/plain — штатный случай без вида
+POS: 1girl, solo, rooftop, anime style, detailed
+NEG: low quality
+`;
+
+  const b = parseBatch(FIXTURE);
+
+  test('токен «R17 Jellyfish-kin» → species, жанр/рейтинг не съедены, character чист', () => {
+    const s = b.slots[0];
+    expect(s.species).toBe('R17 Jellyfish-kin');
+    expect(s.genre).toBe('VOLT');
+    expect(s.rating).toBe('R');
+    expect(s.character).toBeNull();
+  });
+
+  test('короткий токен «R43» тоже распознаётся', () => {
+    expect(b.slots[1].species).toBe('R43');
+    expect(b.slots[1].genre).toBe('NICHE');
+    expect(b.slots[1].character).toBeNull();
+  });
+
+  test('OC-слот без токена: species null, имя персонажа на месте', () => {
+    const s = b.slots[2];
+    expect(s.species).toBeNull();
+    expect(s.character).toBe('Noxx');
+    expect(s.genre).toBe('OC');
+    expect(s.rating).toBe('R+');
+  });
+
+  test('human/plain-слот: species null (вид не обязателен)', () => {
+    expect(b.slots[3].species).toBeNull();
+    expect(b.slots[3].genre).toBe('VOLT');
+    expect(b.slots[3].rating).toBe('PG-13');
+  });
+
+  test('BAN-код — тоже видовой токен (ловится UI, запрещается preflight)', () => {
+    const banned = parseBatch(FIXTURE.replace('R17 Jellyfish-kin', 'BAN-01 Dwarves'));
+    expect(banned.slots[0].species).toBe('BAN-01 Dwarves');
+  });
+
+  test('реальная полка: ни один существующий слот не несёт видового токена', () => {
+    for (const f of [...files, ...flashFiles]) {
+      const batch = parseBatch(readFileSync(join(BATCHES_DIR, f), 'utf8'));
+      for (const s of batch.slots) expect(s.species).toBeNull();
+    }
+  });
+});

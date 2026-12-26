@@ -21,10 +21,10 @@ self-review → (авторский рендер) → вердикт автор�
 | Класс | Канонический источник | Записей (подсчёт) | Достоверность | Читают сейчас | Путь в промпт | Связано с | Отсутствует/не подключено |
 |---|---|---|---|---|---|---|---|
 | OC-канон (авторитет карточек) | `specs/oc-canon.json` | **32 OC** (ключи `ocs`; 30 активных + Ama/Ila резерв; `inactive_reserve.Rae` — только био) | авторский канон V1, сверен с V2 | Memory-таб (`OC-CANON` → дамп), store.readDoc; префлайт (имена OC в батчах) | POS-скелет OC-слота: `<волосы>, <глаза>, <кожа>, <тело>, <метки>` VERBATIM; NEG ← anti_shield | characters.json, appearance-locks | имена OC **не пишутся** в POS (изъяты Грегом 28899c1); `adult woman` запрещён в новых OC POS |
-| Полные карточки V2 | `data/characters.json` | **113** (`characters`) | канон V2 | — (только чтение человеком; код не читает) | расширенный источник внешности при ручной сверке; kin_race для рас | species.json | не подключён к UI/CLI — справочный (мастер-источник канона) |
+| Полные карточки V2 | `data/characters.json` | **113** (`characters`) | канон V2 | раса планирования Species: `tools/species.py` читает `appearance.kin_race` (62 непустые строки, 60 решаются в R-код, 2 human-нотации — dove и cand-t5-34-p27) + `lookup.py oc <имя>` | расширенный источник внешности при ручной сверке; kin_race — источник истины расы OC слота | species.json | полная карточка — по-прежнему только чтение человеком (справочная); раса подключена, остальная внешность — нет |
 | Карты кастинга | `data/cast/character-cards.json` | **113** (`characters`) | производная V2 | — | дублирует characters.json в упаковке карт | characters.json | справочный |
 | Локи внешности | `data/appearance-locks.json` | **20** персонажей (`characters`; см. OC-AUDIT-32) | производная (локи из канонов) | — | identity_units — готовые POS-юниты для OC-слота | oc-canon | 12 OC без локов — канон остаётся источником; заполнять без автора не нужно |
-| Расы/кины | `data/species.json` | **74** (`races`) | канон рас V1-snapshot | — | расовые clarifiers в POS для kin-OC (R03 fox-kin у Sol/Qwen…) | characters.json (kin_race) | не подключён к UI; R-коды проверяются аудитом `oc_audit.py` |
+| Расы/кины | `data/species.json` | **74** (`races`): 67 active + 2 gold + 4 banned + 1 карантин; plannable 69 | канон рас V1-snapshot (байт-в-байт v2.7.0; R53–R61 — v2.5.0 T5-18, R62–R70 — v2.6.0; source_note дополнен метаданными 2026-12-27) | **`tools/species.py`** (resolve kin_race → id, plan_race canon-first, пакет слота ≤4 анатомических тегов, batch-сводка); **`tools/lookup.py species/oc/species-summary`**; Memory-таб «SPECIES» (verbatim); `/api/t5/specs?name=species[&id=R…]`; preflight (инварианты + видовые токены батчей) | раса — параметр концепции MAIN/EXP слота (мета-токен «R17 Jellyfish-kin»): анатомия → identity/body-зона POS, clarifier → identity, NEG-гарды границы «human face» из clarifier (§3.5 FLASH-PRIMER) | characters.json (kin_race), cast-policy.json (расы — часть визуального фонда MAIN) | — (больше не «справочник без подключения»; R-коды канона проверяет `oc_audit.py`, токены батчей — preflight) |
 | Политика кастинга | `data/cast-policy.json` | 1 документ (`main/oc_canon/exp` правила) | авторская V2 | — | грамматика заполнения OC/MAIN/EXP-слотов | FLASH-PRIMER §1 | справочный |
 | Аудит канона | `docs/OC-AUDIT-32.md` | 32/32 строк | машинный отчёт 2026-12-25 | — (документ) | доказательство целостности канона | tests/flash | — |
 
@@ -139,12 +139,12 @@ FLASH-PRIMER §1 (33 слота, THESIS/POS/NEG), парсер `src/lib/t5/parse
 | Таб «Батчи» + карточки | `batches/*.md` ← parse.ts/store; POS/NEG копирование — клиентские кнопки | Stage 4 smoke |
 | Таб «Special» | `special/SO-*.md` (26) | Stage 4 smoke |
 | Таб «Инбокс» | `inbox/` (uploads/meta; triage/analyze — VLM) | Stage 4 smoke |
-| Таб «Memory» | `docs/<name>.md` (в белом списке — весь Knowledge Pack + REFINE-доки) + SPEC_DOCS дампы (oc-canon, palettes, poses, carriers, rating-techniques…) | Stage 4 smoke |
+| Таб «Memory» | `docs/<name>.md` (в белом списке — весь Knowledge Pack + REFINE-доки) + SPEC_DOCS дампы (oc-canon, palettes, poses, carriers, rating-techniques, **species** ← data/) | Stage 4 smoke |
 | Таб «Оракул» | инлайн-движок (rateTextLite/ratingScore — словари из rating-recipes, инлайн) + camera.json (draw/heat) + delivery-index | Stage 4 smoke |
 | Таб «FORGE» | `bot-forge/bots/*` + `specs/forge-bridge.json` | Stage 4 smoke |
 | Таб «Квиз»/«СОК» | `quiz/author-quiz.json` (+answers), `sok/SOK-NN.md` | Stage 4 smoke |
 | Таб «R+ ЛАБ» | rplus-calibration 5 JSON + сессия `rplus-calibration-session.json` (POST, атомарная запись) | Stage 4 smoke |
-| API `/api/t5/specs` | **новый** (REFINE): 10 реестров, `?id=` фильтр | Stage 4 smoke |
+| API `/api/t5/specs` | REFINE: **11 реестров** (с Species RESTORATION 2026-12-27 — species ← data/species.json), `?id=` фильтр | Stage 4 smoke |
 | Вердикты | `verdicts/` (POST прилавком; старт пуст — инжест по появлению) | Stage 4 smoke |
 
 ## 9. Calibration Lab v0.2 → FLASH destinations (полное покрытие)
@@ -171,8 +171,10 @@ FLASH-PRIMER §1 (33 слота, THESIS/POS/NEG), парсер `src/lib/t5/parse
 
 Справочные (документационные) данные — кодом не читаются, читаются человеком
 через Memory-таб/docs/CLI; это осознанное решение FLASH (лёгкость), не дефект:
-`data/characters.json`, `data/cast/*`, `data/appearance-locks.json`,
-`data/species.json`, `data/cast-policy.json`, `data/calibration.json`,
+`data/characters.json` (частично: kin_race читает Species-планирование —
+`tools/species.py`; полная карточка остаётся справочной), `data/cast/*`,
+`data/appearance-locks.json`,
+`data/cast-policy.json`, `data/calibration.json`,
 `data/signals.json`, `data/negative-base.json`, `data/rplus-pos-templates.json`,
 `data/technique-inventory.json`, весь `data/visual-foundation/`,
 `rplus-calibration/{combos,oracle-seeds,fet-directions}.json`,
@@ -186,24 +188,28 @@ FLASH-PRIMER §1 (33 слота, THESIS/POS/NEG), парсер `src/lib/t5/parse
 
 1. Тема/жанр: CREATIVE-PLAYBOOK; NICHE-проверка «убери эротику — концепт жив?».
 2. OC: oc-canon.json карточка (VERBATIM) + anti_shield в NEG; взрослые только.
-3. Поза+камера: `python3 tools/lookup.py pose PLxxx` → preferred_cams /
+3. Вид слота (опционально): `lookup.py species list` → карточка `species R17` →
+   мета-токен слота; анатомия ≤4 тегов в identity/body, clarifier → identity,
+   NEG-гарды при границе «human face»; канон OC первичен (FLASH-PRIMER §3.5).
+4. Поза+камера: `python3 tools/lookup.py pose PLxxx` → preferred_cams /
    Y-карта; Lab §8 для пар. Камера = заявке.
-4. Материал/носитель: `lookup.py carrier CR-xxx` — POS-юнит заявки; ≥2
+5. Материал/носитель: `lookup.py carrier CR-xxx` — POS-юнит заявки; ≥2
    носителя в первых строках; подслой позитивно (`topless/nothing underneath`).
-5. Палитра+свет: `lookup.py palette Pxxx` → `sd_fragment` в POS;
+6. Палитра+свет: `lookup.py palette Pxxx` → `sd_fragment` в POS;
    `forbidden` → NEG.
-6. POS по порядку FLASH-PRIMER §2; NEG из NEG-BASE + грды механик + канон.
-7. Self-review: docs/RATING-RUBRIC.md §4 (7 вопросов) — до рендера.
-8. Preflight: `python3 tools/preflight.py` (структура); UI — полка/копирование.
-9. После рендера: вердикт автора — прилавок → `verdicts/`; статус техники —
+7. POS по порядку FLASH-PRIMER §2; NEG из NEG-BASE + грды механик + канон.
+8. Self-review: docs/RATING-RUBRIC.md §4 (7 вопросов) — до рендера.
+9. Preflight: `python3 tools/preflight.py` (структура); UI — полка/копирование.
+10. После рендера: вердикт автора — прилавок → `verdicts/`; статус техники —
    CALIBRATION-LAB журнал; advisory ≠ вердикт всегда.
 
 ## 12. Подсчёт и поддержание карты
 
 - Пересчёт чисел: `python3 tools/lookup.py search palettes …` (поиск с
-  количеством), инвентарный скрипт вне репо; аудиты: `tools/oc_audit.py`
+  количеством), `python3 tools/species.py` (фонд/статусы/kin_race-покрытие),
+  инвентарный скрипт вне репо; аудиты: `tools/oc_audit.py`
   (32/32), `tools/build_calibration_crosswalk.py` (310/310 с верификацией
-  ссылок), `tools/preflight.py` (структура батчей).
+  ссылок), `tools/preflight.py` (структура батчей + видовые токены).
 - Правило карты: каждая строка проверяется по фактическому файлу; при
   изменении данных обновлять строку и число той же правкой.
 - Документы-зеркала не создаются: эта карта — единственная навигация;

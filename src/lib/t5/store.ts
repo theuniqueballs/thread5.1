@@ -345,6 +345,8 @@ const DOC_WHITELIST = [
   'RATING-RUBRIC', 'FLASH-KNOWLEDGE-MAP', 'OC-AUDIT-32',
   'FLASH-NIGHTLY-CRONS', 'FLASH-REFINE-REPORT',
   'PALETTES', 'POSES', 'CARRIERS', 'RATING-TECHNIQUES',
+  // ── SPECIES RESTORATION (2026-12-27): виды (кины) в планировании — реестр data/ ──
+  'SPECIES',
 ] as const;
 export type DocName = (typeof DOC_WHITELIST)[number];
 
@@ -359,6 +361,8 @@ const SPEC_DOCS: Partial<Record<DocName, string>> = {
   'POSES': 'specs/poses.json',
   'CARRIERS': 'specs/carriers.json',
   'RATING-TECHNIQUES': 'specs/rating-techniques.json',
+  // Species: реестр живёт в data/ (канон рас V1-snapshot) — verbatim-дамп Memory
+  'SPECIES': 'data/species.json',
 };
 
 /** имя дока → файл внутри thread5/ по подпути (планеты АРС; во FLASH пусто —
@@ -371,7 +375,9 @@ export function isDocName(name: string): name is DocName {
 
 /* ── спеки (specs/*.json) с mtime-кэшем: Y-чип и будущие потребители ──── */
 
-const SPEC_RE = /^specs\/[a-z0-9][a-z0-9.-]*\.json$/iu;
+// Species RESTORATION: реестр видов живёт в data/ — SPEC_RE открывает ровно
+// data/species.json, остальной data/ остаётся закрытым (ALLOWED — главный гейт)
+const SPEC_RE = /^(?:specs\/[a-z0-9][a-z0-9.-]*|data\/species)\.json$/iu;
 const specCache = new Map<string, CacheEntry<unknown>>();
 
 /** JSON-спека из контент-корпуса с mtime-кэшем (camera.json — 521+ карт). */

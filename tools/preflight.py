@@ -24,6 +24,9 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+import species as species_registry  # noqa: E402  (соседний модуль реестра видов)
+
 FAILS: list[str] = []
 WARNS: list[str] = []
 OKS: list[str] = []
@@ -88,6 +91,16 @@ def check_files() -> None:
             ok(f"файл: {rel}")
         else:
             fail(f"нет файла {rel}")
+    # Species RESTORATION: инварианты реестра видов (уникальность id,
+    # словарь статусов, BAN-квота 4, карантин R30 — законы фонда V1)
+    sp_problems = species_registry.validate()
+    if sp_problems:
+        for pr in sp_problems:
+            fail(f"species.json: {pr}")
+    else:
+        a = species_registry.audit()
+        ok(f"species.json: {a['fund_total']} записей "
+           f"({a['statuses']}), plannable {a['plannable']}, инварианты OK")
     for slug, rel in REF_FILES.items():
         p = ROOT / rel
         if not p.is_file():
@@ -185,6 +198,16 @@ def check_batch(path: Path) -> None:
         ok(f"{slug}: POS/NEG у всех слотов ({len(ids)})")
 
     # жанры/рейтинги/OC-канон по мете-строке
+    oc_names_to_ids: dict[str, str] = {}
+    chars_path = ROOT / "data" / "characters.json"
+    if chars_path.is_file():
+        try:
+            oc_names_to_ids = {
+                c.get("name", "").strip().lower(): c["id"]
+                for c in json.loads(chars_path.read_text(encoding="utf-8"))["characters"]
+            }
+        except Exception as exc:  # noqa: BLE001
+            warn(f"characters.json не распознан: {exc}")
     for h in heads:
         pid = h[0]
         parts = [p.strip() for p in h[2].split(META_SPLIT) if p.strip()]
@@ -195,9 +218,52 @@ def check_batch(path: Path) -> None:
         if not ratings:
             warn(f"{slug} {pid}: рейтинг не распознан в «({h[2]})»")
         if band(pid) == "OC" and oc_names:
-            named = [p for p in parts if p not in RATINGS and p.upper() not in GENRES and p != "—"]
+            named = [p for p in parts if p not in RATINGS and p.upper() not in GENRES and p != "—"
+                     and not species_registry.SPECIES_META_RE.match(p)]
             if named and named[0] not in oc_names:
                 fail(f"{slug} {pid}: OC «{named[0]}» отсутствует в specs/oc-canon.json")
+
+        # ---- Species RESTORATION: мета-токен вида ----
+        tokens = [p for p in parts if species_registry.SPECIES_META_RE.match(p)]
+        if len(tokens) > 1:
+            warn(f"{slug} {pid}: больше одного видового токена {tokens} — берётся первый")
+        named_oc = None
+        if band(pid) == "OC":
+            cand = [p for p in parts if p not in RATINGS and p.upper() not in GENRES
+                    and p != "—" and not species_registry.SPECIES_META_RE.match(p)]
+            if cand:
+                named_oc = cand[0]
+        if tokens:
+            token = tokens[0]
+            race_id = species_registry.token_race_id(token)
+            rec = species_registry.get(race_id) if race_id else None
+            if rec is None:
+                fail(f"{slug} {pid}: видовой токен «{token}» — код отсутствует в реестре species.json (74)")
+            else:
+                if named_oc:
+                    cid = oc_names_to_ids.get(named_oc.lower())
+                    if cid is not None:
+                        decision = species_registry.plan_race(
+                            character_id=cid, species_id=race_id, slot_id=f"{slug} {pid}")
+                        if decision["decision"] == "blocked":
+                            fail(f"{slug} {pid}: {decision['reason']}")
+                if rec["status"] not in species_registry.PLANNABLE_STATUSES:
+                    fail(f"{slug} {pid}: {race_id} {rec['name']} — статус {rec['status']}, назначение запрещено (BAN-01..04 / карантин R30)")
+                else:
+                    name_part = token.split(None, 1)[1].strip() if len(token.split(None, 1)) > 1 else ""
+                    if name_part and name_part.lower() != rec["name"].strip().lower():
+                        warn(f"{slug} {pid}: имя в токене «{name_part}» ≠ реестр «{rec['name']}» ({race_id})")
+        elif band(pid) == "OC" and named_oc:
+            # OC без видового токена: канон расы всё равно не должен быть запрещённым
+            cid = oc_names_to_ids.get(named_oc.lower())
+            cs = species_registry.character_species(cid) if cid else None
+            if cs is not None and cs["race"]["status"] not in species_registry.PLANNABLE_STATUSES:
+                fail(f"{slug} {pid}: канон OC {named_oc} несёт {cs['id']} "
+                     f"со статусом {cs['race']['status']} — запрещено (BAN-01..04 / карантин R30)")
+
+    # ---- информационная сводка Species по батчу (не гейт) ----
+    summary = species_registry.batch_summary_line(text)
+    ok(f"{slug}: {summary}")
 
 
 def smoke() -> None:

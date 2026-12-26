@@ -11,6 +11,13 @@
   python3 tools/lookup.py pose PL248
   python3 tools/lookup.py camera Y14
   python3 tools/lookup.py carrier CR-W02
+  python3 tools/lookup.py species R17               # карточка вида по коду
+  python3 tools/lookup.py species jellyfish          # …или по имени
+  python3 tools/lookup.py species list               # 69 доступных (active+gold)
+  python3 tools/lookup.py species list all           # весь фонд со статусами
+  python3 tools/lookup.py search species fox         # поиск по реестру видов
+  python3 tools/lookup.py oc noxx                    # канон расы персонажа
+  python3 tools/lookup.py species-summary batches/FLASH-B02.md
   python3 tools/lookup.py search palettes noire      # поиск по id/имени/настроению
   python3 tools/lookup.py search poses arch
   python3 tools/lookup.py random palette             # случайная (без повтора)
@@ -24,6 +31,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+import species as sp  # noqa: E402  (соседний модуль реестра видов)
 
 
 def load(rel):
@@ -98,6 +107,91 @@ def show_carrier(cls, c):
         print(f"  deg: {c.get('deg')} · sheer_family: {c.get('sheer_family')}")
 
 
+STATUS_MARK = {"active": "", "gold": " ★gold", "banned": " ✕BAN (никогда)",
+               "quarantine": " ⌛карантин (только приказ автора)"}
+
+
+def show_species(r):
+    """Карточка вида + план проводки в POS (анатомия/clarifier/гарды/хуки)."""
+    mark = STATUS_MARK.get(r.get("status"), "")
+    print(f"◆ Вид {r['id']} — {r.get('name')}{mark}")
+    feats = r.get("features") or []
+    if feats:
+        print(f"  признаки : {'; '.join(feats)}")
+    if r.get("skin_type"):
+        print(f"  skin     : {r['skin_type']}")
+    if r.get("gimmick"):
+        print(f"  gimmick  : {r['gimmick']}")
+    if r.get("note"):
+        print(f"  note     : {r['note']}")
+    b = sp.slot_species_bundle(r["id"])
+    if b is None:
+        print("  проводка : ЗАПРЕЩЕНА (banned/quarantine — пакет не выдаётся)")
+        return
+    print("  ── план проводки в слот (§3.5 FLASH-PRIMER) ──")
+    print("  анатомия (≤4, identity/body-зона, не wardrobe):")
+    for t in b["tags"]:
+        print(f"    + {t}")
+    if b["clarifier"]:
+        print(f"  clarifier (identity-зона): {b['clarifier']}")
+    if b["neg_guards"]:
+        print(f"  NEG-гарды (граница «human face» из clarifier): {', '.join(b['neg_guards'])}")
+    if b["wardrobe_hook"]:
+        print(f"  wardrobe_hook (подсказка композиции одежды, не тег): {b['wardrobe_hook']}")
+    if b["light_hook"]:
+        print(f"  light_hook (свет/атмосфера): {b['light_hook']}")
+
+
+def show_oc(cid):
+    c = sp._chars().get(cid)
+    if not c:
+        hits = [x for x in sp._chars().values()
+                if x.get("name", "").strip().lower() == cid.strip().lower()]
+        if not hits:
+            print(f"нет персонажа «{cid}» в data/characters.json (113)")
+            return 1
+        c = hits[0]
+    cs = sp.character_species(c["id"])
+    print(f"◆ Персонаж {c['id']} — {c.get('name')} ({c.get('kind')}, {c.get('status')})")
+    if cs is None:
+        raw = (c.get("appearance") or {}).get("kin_race")
+        if raw:
+            print(f"  kin_race : «{raw[:100]}» → human/без вида (штатно, канон не трогается)")
+        else:
+            print("  kin_race : null → human/без вида (штатный случай)")
+    else:
+        print(f"  вид      : {cs['id']} {cs['race']['name']} [{cs['race']['status']}]")
+        print(f"  канон    : {cs['raw']}")
+        print("  правило  : канон OC — источник истины; плановая раса слота канон не подменяет (конфликт → решение автора)")
+    return 0
+
+
+def species_summary(path_arg):
+    p = Path(path_arg)
+    if not p.is_absolute():
+        p = ROOT / p
+    if not p.is_file():
+        print(f"нет файла {path_arg}")
+        return 1
+    text = p.read_text(encoding="utf-8")
+    s = sp.batch_scan(text)
+    print(f"◆ Сводка Species — {p.name} (информационная, не гейт)")
+    print(f"  слотов с видом : {s['slots_with_species']} из {s['total_slots']}")
+    print(f"  разных видов   : {s['distinct_species']}")
+    print(f"  human/plain    : {s['human_or_plain_slots']}")
+    for rid, n in s["species_counts"].items():
+        r = sp.get(rid)
+        print(f"    {rid} {r['name'] if r else '?'} × {n}")
+    for sinfo in s["slots"]:
+        if sinfo["token"]:
+            print(f"    {sinfo['id']}: {sinfo['token']}")
+    if s["issues"]:
+        print("  вопросы:")
+        for i in s["issues"]:
+            print(f"    ! {i}")
+    return 0
+
+
 def main(argv):
     if len(argv) < 2:
         print(__doc__)
@@ -124,11 +218,41 @@ def main(argv):
         if not hit:
             return print(f"нет носителя «{arg}»") or 1
         show_carrier(*hit)
+    elif cmd in ("species", "вид"):
+        if not arg:
+            return print(__doc__) or 2
+        if arg.lower() == "list":
+            scope = (argv[2] if len(argv) > 2 else "").lower()
+            pool = sp.races() if scope == "all" else sp.plannable()
+            label = "весь фонд" if scope == "all" else "доступные планированию (active+gold)"
+            print(f"виды ({len(pool)} {label}; полный фонд — species list all):")
+            for r in pool:
+                mark = STATUS_MARK.get(r.get("status"), "")
+                print(f"  {r['id']:<7} {r.get('name')}{mark}")
+            return 0
+        r = next((x for x in sp.races() if x["id"].lower() == arg.lower()), None) or sp.by_name(arg)
+        if not r:
+            return print(f"нет вида «{arg}» (74 записи; поиск: search species …, список: species list)") or 1
+        show_species(r)
+    elif cmd == "oc":
+        if not arg:
+            return print("oc <id|имя> — канон расы персонажа (data/characters.json)") or 2
+        return show_oc(arg)
+    elif cmd == "species-summary":
+        if not arg:
+            return print("species-summary <batches/FLASH-BXX.md> — сводка видов по батчу (информационная)") or 2
+        return species_summary(arg)
     elif cmd == "search":
         if len(argv) < 3:
-            return print("search <где: palettes|poses|carriers|camera> <подстрока>") or 1
+            return print("search <где: palettes|poses|carriers|camera|species> <подстрока>") or 1
         where, q = argv[1].lower(), argv[2].lower()
-        if where.startswith("pal"):
+        if where == "species":
+            hits = [r for r in sp.races() if q in json.dumps(r, ensure_ascii=False).lower()][:20]
+            print(f"виды (74): {len(hits)} совпадений")
+            for r in hits:
+                mark = STATUS_MARK.get(r.get("status"), "")
+                print(f"  {r['id']:<7} {r.get('name')}{mark} — {(r.get('gimmick') or '')[:70]}")
+        elif where.startswith("pal"):
             hits = [p for p in PALETTES if q in json.dumps(p, ensure_ascii=False).lower()][:20]
             print(f"палитры ({len(PALETTES)}): {len(hits)} совпадений")
             for p in hits:
@@ -180,4 +304,8 @@ def main(argv):
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1:]))
+    try:
+        sys.exit(main(sys.argv[1:]))
+    except BrokenPipeError:
+        # вывод в закрытый пайп (… | head) — не ошибка поиска
+        sys.exit(0)

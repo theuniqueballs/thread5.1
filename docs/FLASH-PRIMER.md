@@ -74,6 +74,57 @@ THESIS, POS, NEG (см. src/lib/t5/parse.ts; проверка — tools/prefligh
    читается без подписи?» (для MAIN).
 9. Прилавок: `bash tools/run_ui.sh` → полка/карточки/копирование POS-NEG.
 
+## 3.5 Species (кины) в планировании — директива ILON, восстановление 2026-12-27
+
+Реестр `data/species.json` — 74 записи (67 active + 2 gold + 4 banned + 1 карантин;
+plannable = 69). Это творческий фонд MAIN/EXP: раса — осмысленный параметр концепции
+отдельного слота, не обязательная метка и не квота.
+
+Законы фонда (несгибаемые):
+
+- `active`/`gold` — доступны планированию; `BAN-01…04` (dwarves/goblins/trolls/orcs)
+  не назначаются никогда; `R30 Frog-kin` — карантин (только прямой приказ автора);
+- канон OC первичен: раса персонажа приходит из `data/characters.json →
+  appearance.kin_race` (Sol — R03, Noxx — R45, Hana — R37, Ruuj — R67…). Плановая
+  раса канон не подменяет: конфликт → показать, сохранить канон, решение за автором
+  (`tools/species.py → plan_race`). У OC human/no race нечеловеческая раса сама
+  не назначается;
+- human/plain — штатный вариант слота, не дефект; раса не навязывается каждому
+  слоту; обязательных квот нет; не бери из раза в раз один популярный набор
+  (kitsune/cat/wolf) — весь реестр открыт, включая менее очевидных (R43
+  Dullahan-kin, R17 Jellyfish-kin, R57 Incense-wisp-kin).
+
+Как спланировать вид слота:
+
+1. Выбор: `python3 tools/lookup.py species list` (69 доступных), `search species
+   <слово>`, карточка `species R17` (или по имени: `species jellyfish`) — карточка
+   печатает признаки, анатомию-план, clarifier, NEG-гарды, wardrobe_hook/light_hook.
+2. Пометить слот мета-токеном в шапке: `P04 — slug (VOLT · R · R17 Jellyfish-kin)`.
+   Токен — `R-код` + имя из реестра; парсер прилавка и preflight его распознают
+   и проверят против реестра (неизвестный код / запрещённый статус / чужое имя —
+   fail до рендера).
+3. Анатомия → в identity/body-зону POS-порядка §2 (после канона/идентичности,
+   рядом с телом), **не** в wardrobe-зону: раса — не одежда и не аксессуар.
+   Ориентир старого рабочего модуля — **до 4 анатомических тегов** (`pos_tags`
+   реестра, без метафор «like a» и wardrobe-дрейфа).
+4. Clarifier вида («kitsune, fox ears, fox tail, human face») — в identity-зону.
+5. Граница «human face»: у видов, где clarifier объявляет человеческое лицо,
+   телесный fur-тег НЕ идёт в POS (fur остаётся на видовых ушах/хвосте), а NEG
+   получает анти-морда гарды `animal muzzle, furry face, animal snout` — видовые
+   уши/хвосты не превращаются в звериную морду (постмортем T5-55 §3.3, класс P16).
+6. `wardrobe_hook` и `light_hook` — визуальные подсказки композиции и света
+   («garments are floats and rings suspended in the gel»; «caustics pass through
+   her»), в POS отдельными тегами не копируются — они формируют сцену/свет слота.
+7. Канон расы OC-слота не требует токена — VERBATIM-скелет канона уже в POS.
+8. Сводка по батчу (информационная, не гейт): `python3 tools/lookup.py
+   species-summary batches/FLASH-BXX.md`; префлайт печатает её для каждого батча
+   (сколько слотов с видом / сколько разных видов / сколько human/plain).
+
+Проверка/каталог: Memory-таб прилавка → «ВИДЫ · SPECIES» (verbatim-реестр);
+`/api/t5/specs?name=species[&id=R17]`. Инварианты реестра (уникальность id,
+BAN-квота, карантин R30) и видовые токены батчей проверяет `tools/preflight.py`;
+модуль-источник — `tools/species.py`.
+
 ## 4. Чего НЕ делает FLASH
 
 - Не строит контракты/receipts/traceability; не гоняет LAW-гейты;
@@ -90,9 +141,10 @@ THESIS, POS, NEG (см. src/lib/t5/parse.ts; проверка — tools/prefligh
 | Рейтинги и R+-механики (главный документ) | docs/RATING-KNOWLEDGE.md |
 | Рубрика self-review R/R+ | docs/RATING-RUBRIC.md |
 | Карта знаний (где что лежит и как доходит до промпта) | docs/FLASH-KNOWLEDGE-MAP.md |
-| Выбор позы/камеры/палитры/носителя для POS | `python3 tools/lookup.py` (palette/pose/camera/carrier · search · random · compatible) |
+| Выбор позы/камеры/палитры/носителя для POS | `python3 tools/lookup.py` (palette/pose/camera/carrier · species · oc · species-summary · search · random · compatible) |
 | Жанры/композиция/тема | docs/CREATIVE-PLAYBOOK.md |
 | Персонажи | docs/OC-CANON.md + specs/oc-canon.json (32 OC) |
+| Виды/кины (Species) — реестр, план проводки, канон расы OC | `python3 tools/lookup.py species/oc/species-summary` + docs/FLASH-PRIMER §3.5 + Memory-таб «ВИДЫ · SPECIES» (data/species.json — 74 записи) |
 | Негативы | docs/NEG-BASE.md |
 | Лаборатория калибровки | docs/CALIBRATION-LAB.md + rplus-calibration/ (229 техник, 292 пары, 24 источника, канон A1–A34 — полный каталог в UI «R+ ЛАБ») |
 | Форматные примеры Грега | reference/ + docs/REFERENCE-FORMAT.md |

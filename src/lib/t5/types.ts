@@ -117,4 +117,5 @@ export const T5_DOCS: T5DocMeta[] = [
   { name: 'POSES', title: 'ПОЗЫ', hint: '586 PL-карт: sd, категория, risk, preferred_cams, коридор', group: 'memory' },
   { name: 'CARRIERS', title: 'НОСИТЕЛИ', hint: '462 носителя 14 классов: carrier-фразы для POS', group: 'memory' },
   { name: 'RATING-TECHNIQUES', title: 'R+ ТЕХНИКИ V1', hint: '166 тег-карт V1 (история) + законы автора', group: 'memory' },
+  { name: 'SPECIES', title: 'ВИДЫ · SPECIES', hint: '74 вида (кины): R-код, статус, анатомия pos_tags, clarifiers, хуки гардероба и света', group: 'memory' },
 ];

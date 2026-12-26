@@ -111,9 +111,12 @@ export function RatingBadge({ rating }: { rating: string | null }) {
   );
 }
 
-export function Chip({ children }: { children: React.ReactNode }) {
+export function Chip({ children, title }: { children: React.ReactNode; title?: string }) {
   return (
-    <span className="t5-badge t5-badge--neutral !text-[11px] font-medium normal-case tracking-normal">
+    <span
+      title={title}
+      className="t5-badge t5-badge--neutral !text-[11px] font-medium normal-case tracking-normal"
+    >
       {children}
     </span>
   );

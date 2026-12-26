@@ -24,6 +24,7 @@ DOC_WHITELIST = [
     "ORACLE", "RATING-RUBRIC", "FLASH-KNOWLEDGE-MAP", "OC-AUDIT-32",
     "FLASH-NIGHTLY-CRONS", "FLASH-REFINE-REPORT",
     "PALETTES", "POSES", "CARRIERS", "RATING-TECHNIQUES",
+    "SPECIES",
 ]
 
 GREG_SHAS = {
@@ -47,15 +48,18 @@ REFINE_DOCS = [
 class TestDocsMap(unittest.TestCase):
     def test_docs_whitelist_files_exist(self):
         """каждое имя whitelist резолвится в docs/<name>.md, specs-док или README"""
+        # spec-доки (verbatim-дампы): путь относительно ROOT; SPECIES — единственный
+        # из data/ (реестр видов, канон рас V1-snapshot), остальные из specs/
         spec_names = {
-            "OC-CANON": "oc-canon.json", "OC-BODY-ARCHIVE": "oc-body-archive.json",
-            "GOLDEN-CORPUS": "golden-corpus.json", "SPECIAL-ROSTER": "special-roster.json",
-            "PALETTES": "palettes.json", "POSES": "poses.json",
-            "CARRIERS": "carriers.json", "RATING-TECHNIQUES": "rating-techniques.json",
+            "OC-CANON": "specs/oc-canon.json", "OC-BODY-ARCHIVE": "specs/oc-body-archive.json",
+            "GOLDEN-CORPUS": "specs/golden-corpus.json", "SPECIAL-ROSTER": "specs/special-roster.json",
+            "PALETTES": "specs/palettes.json", "POSES": "specs/poses.json",
+            "CARRIERS": "specs/carriers.json", "RATING-TECHNIQUES": "specs/rating-techniques.json",
+            "SPECIES": "data/species.json",
         }
         for name in DOC_WHITELIST:
             ok = (DOCS / f"{name}.md").is_file() or (ROOT / f"{name}.md").is_file() \
-                or (name in spec_names and (ROOT / "specs" / spec_names[name]).is_file())
+                or (name in spec_names and (ROOT / spec_names[name]).is_file())
             self.assertTrue(ok, f"whitelist-док не существует: {name}")
 
     def test_refine_artifacts_exist(self):
