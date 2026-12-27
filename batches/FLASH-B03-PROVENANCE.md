@@ -14,11 +14,15 @@ CREATIVE-PLAYBOOK, FLASH-B01-B02-RETROSPECTIVE) и каталоги
 
 - **F03-01…F03-30 — Илон.** 30 слотов по задаче автора: 3 OC-темы (Quickie ·
   Cyberpsychosis · Forbidden Fruit), 21 MAIN на тему Wetware, 6 EXP R+
-  (F03-25…30, каждый — отдельный визуальный механизм). Этот коммит.
-- **F03-31…F03-33 — резерв Грега (Cole/Agent).** Три зарезервированных EXP/X
-  слота. Материалов на remote нет — слоты НЕ заполняются (формат резерва —
-  прецедент `9fcbbdb` B01 pre-fill). Не занимать, не рендерить, не создавать
-  дублирующий набор.
+  (F03-25…30, каждый — отдельный визуальный механизм). Коммит с батчем.
+- **F03-31…F03-33 — Грег (Cole/Agent).** Три X-слота, фрагмент
+  `inbox/FLASH-B03-GREG-X.md`, коммит `f12c115` (push на remote 2026-12-27,
+  до включения). В финальный `batches/FLASH-B03.md` включены verbatim
+  (THESIS/POS/NEG байт-в-байт; прилавок-сборка — Илон, правок фрагмента нет;
+  ORIGIN-поля фрагмента отражены в §3 и BATCH NOTES). Три разных семейства:
+  neural-exhaust (fluid-aftermath + skull jack) · ghost-hands (спектральная
+  мульти-рука) · biogel-overflow (слизь/биогель + танк); закон фрагмента:
+  adults only, no male bodies, no penises, no coercion/non-consent.
 
 ## 2. OC-тройка (тема → персонаж — явное назначение по задаче автора)
 
@@ -90,9 +94,9 @@ CREATIVE-PLAYBOOK, FLASH-B01-B02-RETROSPECTIVE) и каталоги
 | F03-28 | dive-glow-map-private-face | EXP · R+ | семья 10 (усилитель) + M-07; FACE:off контрольная переменная | P55_SYMBIOTE_BIOLUMINESCENT | §5.10 честная пометка: 0.5x — standalone не гарант | FACE:off | R+ (гипотеза, может упасть в R/X) |
 | F03-29 | mirror-reach-strap-fallen | EXP · R+ | семья 9: mirror dual + автономия отражения; gaze × coverage | P13_ASH_VIOLET | компаунд T5-49 R+; расхождение рук — новая переменная | FACE:core | R+ (гипотеза) |
 | F03-30 | seatbelt-strap-m01-botbay | EXP · R+ | семья 6: диагональ ремня CR-M01/M02 + M-01 gaze down | P06_OBSIDIAN_GOLD | §5.6 физика ремня на апексе; M-01 §5.10 | FACE:core | R+ (гипотеза) |
-| F03-31 | x-order-reserve-one | EXP · X | РЕЗЕРВ ГРЕГА — не заполнять | — | прецедент 9fcbbdb (B01 pre-fill) | — | — |
-| F03-32 | x-order-reserve-two | EXP · X | РЕЗЕРВ ГРЕГА — не заполнять | — | прецедент 9fcbbdb | — | — |
-| F03-33 | x-order-reserve-three | EXP · X | РЕЗЕРВ ГРЕГА — не заполнять | — | прецедент 9fcbbdb | — | — |
+| F03-31 | neural-exhaust-bukkake | EXP · X | fluid-aftermath (bukkake-class) + skull jack как wetware-интерфейс | — | ГРЕГ (фрагмент `f12c115`): «cum read as neural exhaust / dumped payload»; no male bodies | — |
+| F03-32 | ghost-protocol-hands | EXP · X | спектральная мульти-рука: контакт-геометрия как заявка | — | ГРЕГ: «hands as leftover process / ghost threads still touching the body» | — |
+| F03-33 | biogel-tank-overflow | EXP · X | слизь/биогель + ростовой танк, импланты светят под гелем | — | ГРЕГ: «biogel = living medium for wetware culture» | — |
 
 ## 4. EXP F03-25…30 — пять частей каждой пробы (задача автора)
 

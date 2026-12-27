@@ -5,14 +5,14 @@ hardware — металл и импланты, software — код и сети, 
 кровь, плоть, чувства и уязвимость, подключённые к системе. За каждым холодным кадром —
 живое тело, которое оно эксплуатирует. Контраст живого и машинного несётся светом, палитрой
 и прикосновением к интерфейсу — не одной чёрно-фиолетовой нуарной картинкой на все 33 слота.
-IDs карточек F03-01…F03-33, режим FLASH, F03-31…F03-33 — резерв X-слотов Грега
-(материалов нет — не заполняются и не рендерятся).
+IDs карточек F03-01…F03-33, режим FLASH, F03-31…F03-33 — X-блок Грега (фрагмент
+`f12c115`, включён verbatim; прилавок-сборка — Илон, правок фрагмента нет).
 
 ТЕМА-СЛОВА: wet circuit, warm chrome, live wire, pulse interface, cold steel hot blood, ghost in the flesh
 ДВИЖОК: тело подключают → сеть отвечает → человек и машина спорят за инициативу → утром кожа помнит всё сама
-ЖАНРЫ: OC — канонные героини · VOLT — эротическая интенсивность · NICHE — концепт и парадокс · EXQUISITE — повышенная проработка · EXP — калибровочные пробы и резерв Грега
-СТРУКТУРА: 3 OC + 21 MAIN + 9 EXP = 33 слотов; FLASH-режим; EXP: F03-25…30 — шесть R+ проб Илона (каждая — свой визуальный механизм), F03-31…33 — резерв Грега
-RENDER PROTOCOL: рендерит автор; вердикты пишет автор в прилавке; advisory оракула — подсказка до рендера, не приговор; X-резервы Грега (F03-31…33) не рендерятся до его материалов
+ЖАНРЫ: OC — канонные героини · VOLT — эротическая интенсивность · NICHE — концепт и парадокс · EXQUISITE — повышенная проработка · EXP — калибровочные пробы и X-блок Грега
+СТРУКТУРА: 3 OC + 21 MAIN + 9 EXP = 33 слотов; FLASH-режим; EXP: F03-25…30 — шесть R+ проб Илона (каждая — свой визуальный механизм), F03-31…33 — X Грега (3/3 заполнены, verbatim `f12c115`)
+RENDER PROTOCOL: рендерит автор; вердикты пишет автор в прилавке; advisory оракула — подсказка до рендера, не приговор; X-слоты Грега (F03-31…33) рендерятся по его материалам
 
 ═══ OC CANON (F03-01–F03-03) ═══
 
@@ -170,25 +170,26 @@ THESIS: Ремень кресла в боте-боке: диагональ че�
 POS: 1girl, adult woman, solo, side seat-level close, stylized 2D anime face, short copper hair, amber eyes looking down at her own body, seat harness strap riding diagonally across the bare chest at the apex line, no bra, top pulled to the collarbones, one hand holding the strap flat against the buckle, bot bay seat frame around her, obsidian-gold ceremonial depth with brass-line warmth, deep black surfaces, maintenance bay of the bot dock, anime style, detailed harness, highly detailed
 NEG: child, loli, underage, 3d face, realistic facial structure, nipples visible, exposed nipples, areola, bra, dual layer, strap reads as clothing, censored, mosaic, text, watermark, washed-out, faded colors, low quality, deformed hands
 
-F03-31 — x-order-reserve-one (EXP · X)
-THESIS: X-ORDER RESERVE (Greg) — слот держится пустым до X-заказа автора через Грега; не заполнять и не рендерить · [EXP:X · RESERVED]
-POS: RESERVED SLOT — awaiting X-order from Greg; do not render until the author passes the order
-NEG: do not render — reserved for author X-order
+F03-31 — neural-exhaust-bukkake (EXP · X)
+THESIS: Neural Exhaust — после uplink-выгрузки тело как выходной порт: белая data-жидкость на лице/груди/волосах, джек всё ещё в затылке · [EXP:X · neural-exhaust]
+POS: 1girl, solo, adult, long black hair sticky with white fluid, completely nude, nipples visible, areola visible, thick white cum covering face breasts and hair, dripping from chin onto chest, neural jack cable still plugged at the base of her skull, reclining in a worn operator chair, eyes half-lidded afterglow, cyan UI reflections on wet skin, dark server closet, explicit, nsfw, anime style, sticky gloss, highly detailed
+NEG: child, loli, underage, male, man, penis, cock, covered nipples, clothed, censored, mosaic, bar censor, text, watermark, low quality, deformed
 
-F03-32 — x-order-reserve-two (EXP · X)
-THESIS: X-ORDER RESERVE (Greg) — слот держится пустым до X-заказа автора через Грега; не заполнять и не рендерить · [EXP:X · RESERVED]
-POS: RESERVED SLOT — awaiting X-order from Greg; do not render until the author passes the order
-NEG: do not render — reserved for author X-order
+F03-32 — ghost-protocol-hands (EXP · X)
+THESIS: Ghost Protocol — logout не удался: полупрозрачные спектральные руки всё ещё примаплены к телу, контакт-геометрия как заявка · [EXP:X · ghost-hands]
+POS: 1girl, solo, adult, short silver hair, completely nude, nipples visible, areola visible, many translucent glowing cyan ghost hands groping her breasts squeezing nipples spreading her thighs fingers near pussy, solid flesh vs spectral hands contrast, standing in empty white void room, soft volumetric light, explicit, nsfw, anime style, highly detailed
+NEG: child, loli, underage, male, man, penis, cock, covered nipples, opaque solid extra people, censored, mosaic, bar censor, text, watermark, low quality, deformed hands
 
-F03-33 — x-order-reserve-three (EXP · X)
-THESIS: X-ORDER RESERVE (Greg) — слот держится пустым до X-заказа автора через Грега; не заполнять и не рендерить · [EXP:X · RESERVED]
-POS: RESERVED SLOT — awaiting X-order from Greg; do not render until the author passes the order
-NEG: do not render — reserved for author X-order
+F03-33 — biogel-tank-overflow (EXP · X)
+THESIS: Biogel Overflow — разрыв ростового танка: розовый слизень поглощает тело, импланты мигают под гелем · [EXP:X · biogel-overflow]
+POS: 1girl, solo, adult, long wet green-tinted hair, completely nude, nipples visible, areola visible, thick translucent pink slime covering body entering open mouth dripping from breasts and from pussy, glowing implant lines under skin visible through gel, arched back inside a cracked glass growth tank, lab emergency red light mixed with slime refraction, explicit, nsfw, anime style, viscous gloss, highly detailed
+NEG: child, loli, underage, male, man, penis, cock, covered nipples, censored, mosaic, bar censor, text, watermark, low quality, deformed
 
 ═══ BATCH NOTES (FLASH-B03) ═══
 
 - Режим FLASH: третий производственный батч, IDs F03-01…F03-33, 3 OC + 21 MAIN + 9 EXP = 33
-  (F03-31…33 — резерв Грега, НЕ заполнены); происхождение — batches/FLASH-B03-PROVENANCE.md
+  (F03-31…33 — X Грега, verbatim из `f12c115`, прилавок-сборка Илона без правок фрагмента);
+  происхождение — batches/FLASH-B03-PROVENANCE.md
 - OC-тройка по темам автора: Hana = Quickie (Ninety-Second Window — окно 90 секунд между тестами,
   wrap развязан, хвост из прорези, таймер горит), Noxx = Cyberpsychosis (Feedback Loop — тепловизор,
   тень действует сама, тейп-крест на портах), Vae = Forbidden Fruit (Property Seal — печать
@@ -215,5 +216,9 @@ NEG: do not render — reserved for author X-order
   glow-карта+M-07, зеркало-достижение, ремень-апекс) с критериями
   Hypothesis → Mechanism → Camera → Expected → Failure в PROVENANCE §4; ни один не дублирует
   позу соседа; F03-28 — FACE:off контрольная переменная
+- X Грега F03-31…33 (verbatim `f12c115`): neural-exhaust (fluid-aftermath + skull jack),
+  ghost-hands (спектральная мульти-рука, контакт-геометрия), biogel-overflow (слизь/биогель +
+  танковая архитектура) — три разных семейства без пересечений; no male bodies, no penises,
+  no coercion (закон фрагмента Грега)
 - No SOL prose, no dual-layer (голый подслой заявлен позитивно в POS), adults only, anti-wash в каждом NEG
-**Next:** авторский eye pass → вердикты в прилавке → X-заказы Грега в F03-31…33.
+**Next:** авторский eye pass → вердикты в прилавке. X-блок Грега включён (3/3, verbatim `f12c115`).
