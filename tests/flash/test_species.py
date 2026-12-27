@@ -271,11 +271,21 @@ NEG: low quality
 class TestNoRegressions(unittest.TestCase):
     """§6: отсутствие регрессий существующего FLASH."""
 
-    def test_real_batches_have_zero_planned_species_and_zero_issues(self):
-        """B01/B02 и полка T5: токенов вида нет (канон-слоты), реестр молчит."""
+    def test_real_batches_species_expectations_and_zero_issues(self):
+        """Полка FLASH: B01/B02 — канон-слоты без видовых токенов (0);
+        B03 (WETWARE, задача автора 2026-12-27) — 3 слота с видом
+        (R17/R43/R67). Реестр молчит (issues 0) на всей полке."""
+        EXPECTED_SPECIES_SLOTS = {
+            "FLASH-B01.md": 0,
+            "FLASH-B02.md": 0,
+            "FLASH-B03.md": 3,
+        }
         for path in REAL_BATCHES:
             s = sp.batch_scan(path.read_text(encoding="utf-8"))
-            self.assertEqual(s["slots_with_species"], 0, f"{path.name}: неожиданные видовые токены")
+            expected = EXPECTED_SPECIES_SLOTS.get(path.name, 0)
+            self.assertEqual(
+                s["slots_with_species"], expected,
+                f"{path.name}: видовых слотов {s['slots_with_species']}, ожидалось {expected}")
             self.assertEqual(s["issues"], [], f"{path.name}: вопросы реестра")
 
     def test_preflight_green_with_species_checks(self):

@@ -26,6 +26,8 @@ DOC_WHITELIST = [
     "PALETTES", "POSES", "CARRIERS", "RATING-TECHNIQUES",
     "SPECIES",
     "FACELOCK", "FACELOCK-CONTROL",
+    # ef6766f: авторская ретроспектива B01/B02 (подключена к Memory PHASE A 2026-12-27)
+    "FLASH-B01-B02-RETROSPECTIVE",
 ]
 
 GREG_SHAS = {

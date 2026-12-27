@@ -306,6 +306,8 @@ def check_batch(path: Path) -> None:
         for n in decision["notes"]:
             if "year-маркер" in n:
                 warn(f"{slug} {pid}: FaceLock: {n}")
+            elif "дубль юнита" in n:
+                warn(f"{slug} {pid}: FaceLock: {n}")
             elif "advisory" in n:
                 warn(f"{slug} {pid}: FaceLock: {n}")
             elif "подчинён" in n:

@@ -319,6 +319,28 @@ class TestDelivery(unittest.TestCase):
         self.assertEqual(p["decision"], "blocked")
         self.assertTrue(any("NEG не несёт" in i for i in p["issues"]))
 
+    def test_redundant_accent_note_not_block(self):
+        """PHASE A 2026-12-27: акцент, уже несущийся профилем (soft+tareme),
+        — сигнал выбора (note/warn), а не структурный блок. Легальный токен
+        при полной доставке не должен блокироваться внутренним дублем."""
+        p = fl.plan_face(
+            "P01", "FACE:soft+tareme",
+            pos_text="1girl, adult woman, solo, stylized 2D anime face, "
+                     "tareme, small nose, small mouth, café window",
+            neg_text="child, loli, 3d face, realistic facial structure, tsurime")
+        self.assertEqual(p["decision"], "ok")
+        self.assertEqual(p["issues"], [])
+        self.assertTrue(any("дубль юнита" in n for n in p["notes"]))
+
+    def test_incompatible_pair_still_blocked(self):
+        p = fl.plan_face(
+            "P01", "FACE:sharp+tareme",
+            pos_text="stylized 2D anime face, tsurime, narrowed eyes, "
+                     "sharp jawline, tareme, rooftop",
+            neg_text="child, loli, 3d face, realistic facial structure")
+        self.assertEqual(p["decision"], "blocked")
+        self.assertTrue(any("несовместимая пара" in i for i in p["issues"]))
+
 
 class TestOcPriority(unittest.TestCase):
     def test_oc_without_token_no_profile(self):
@@ -436,12 +458,22 @@ NEG: low quality
         self.assertIn("2 слот(ов) с FACE", line)
         self.assertIn("информационно, не гейт", line)
 
-    def test_existing_shelves_clean(self):
+    def test_existing_shelves_face_expectations(self):
+        """Полка FLASH: B01/B02 и T5-59/60 — без FACE-токенов; B03 (WETWARE,
+        задача автора 2026-12-27) — 20 слотов с FACE (core×12, soft×3,
+        elegant×2, dreamy×1, mature×1, sharp×1) + 1 FACE:off. Issues 0 везде."""
+        EXPECTED_FACE_SLOTS = {
+            "FLASH-B01.md": 0,
+            "FLASH-B02.md": 0,
+            "FLASH-B03.md": 20,
+        }
         for f in list((ROOT / "batches").glob("T5-*.md")) + \
                  [p for p in (ROOT / "batches").glob("FLASH-*.md")
                   if "PROVENANCE" not in p.name]:
             s = fl.batch_scan(f.read_text(encoding="utf-8"))
-            self.assertEqual(s["slots_with_face"], 0, f.name)
+            expected = EXPECTED_FACE_SLOTS.get(f.name, 0)
+            self.assertEqual(s["slots_with_face"], expected,
+                             f"{f.name}: FACE-слотов {s['slots_with_face']}, ожидалось {expected}")
             self.assertEqual(s["issues"], [], f.name)
 
 

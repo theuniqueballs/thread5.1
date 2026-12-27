@@ -78,13 +78,21 @@ describe('parser: нормализация POS/NEG', () => {
  * IDs <PREFIX>-01…<PREFIX>-33 — PREFIX выводится из имени файла
  * (FLASH-B01→F01, FLASH-B02→F02, … FLASH-BNN→FNN), F01-грамматика не сломана.
  * OC-промпты без общего тега adult woman; темы OC — per-batch реестр OC_THEMES.
- * EXP: NN-25…27 — активные пробы R+; NN-28…33 — X-блок Грега (6 слотов,
- * метка [EXP:X · …] в тезисе), происхождение — batches/FLASH-BNN-PROVENANCE.md.
+ * EXP: активные R+ пробы + X-блок Грега с меткой [EXP:X · …] в тезисе;
+ * граница X-блока — per-batch GREG_START (B01/B02: 28…33 — 6 слотов; B03:
+ * 31…33 — 3 резерва, активных EXP 25…30 — шесть, задача автора 2026-12-27).
  */
 describe('parser: FLASH-грамматика 3 OC + 21 MAIN + 9 EXP = 33', () => {
   const OC_THEMES: Record<string, string[]> = {
     'FLASH-B01.md': ['Sweet Spot', 'Moth to a Flame', 'Lip Service'],
     'FLASH-B02.md': ['Brain Drain', 'Dopamine Hit', 'Vanishing Point'],
+    'FLASH-B03.md': ['Ninety-Second Window', 'Feedback Loop', 'Property Seal'],
+  };
+  // первый слот X-блока Грега в батче (позиция 25+NN)
+  const GREG_START: Record<string, number> = {
+    'FLASH-B01.md': 28,
+    'FLASH-B02.md': 28,
+    'FLASH-B03.md': 31,
   };
   const flashBatchFiles = flashFiles.filter((f) => /^FLASH-B\d+\.md$/.test(f));
 
@@ -131,11 +139,12 @@ describe('parser: FLASH-грамматика 3 OC + 21 MAIN + 9 EXP = 33', () =>
         expect(s.pos.length).toBeGreaterThan(20);
         expect(s.neg.length).toBeGreaterThan(10);
       }
-      // EXP: NN-25…27 — активные пробы R+; NN-28…33 — X-блок Грега
-      const gregBlock = exp.filter((s) => s.position >= 28);
-      const activeExp = exp.filter((s) => s.position <= 27);
-      expect(activeExp.length).toBe(3);
-      expect(gregBlock.length).toBe(6);
+      // EXP: активные R+ пробы; хвост позиций — X-блок/резерв Грега
+      const gregStart = GREG_START[f] ?? 28;
+      const gregBlock = exp.filter((s) => s.position >= gregStart);
+      const activeExp = exp.filter((s) => s.position < gregStart);
+      expect(activeExp.length).toBe(gregStart - 25);
+      expect(gregBlock.length).toBe(34 - gregStart);
       for (const s of activeExp) expect(s.rating).toBe('R+');
       for (const s of gregBlock) {
         expect(s.rating).toBe('X');
@@ -207,10 +216,16 @@ NEG: low quality
     expect(banned.slots[0].species).toBe('BAN-01 Dwarves');
   });
 
-  test('реальная полка: ни один существующий слот не несёт видового токена', () => {
+  test('реальная полка: B01/B02/T5 без видовых токенов, B03 несёт ровно 3', () => {
+    // Species RESTORATION (2026-12-27): вид — легальный параметр концепции;
+    // B03 WETWARE использует R17/R43/R67, исторические полки остаются чистыми
+    const SPECIES_SLOTS: Record<string, number> = { 'FLASH-B03.md': 3 };
     for (const f of [...files, ...flashFiles]) {
       const batch = parseBatch(readFileSync(join(BATCHES_DIR, f), 'utf8'));
-      for (const s of batch.slots) expect(s.species).toBeNull();
+      const expected = SPECIES_SLOTS[f] ?? 0;
+      const withSpecies = batch.slots.filter((s) => s.species !== null);
+      expect(withSpecies.length).toBe(expected);
+      for (const s of withSpecies) expect(s.species).toMatch(/^R\d{2} \S/);
     }
   });
 });
@@ -281,13 +296,20 @@ NEG: low quality
     expect(b.slots[4].genre).toBe('EXP');
   });
 
-  test('FACE-токен и видовой токен живут в одной шапке; реальные полки не несут FACE', () => {
+  test('FACE-токен и видовой токен живут в одной шапке; B01/B02/T5 без FACE, B03 несёт 21 (вкл. off)', () => {
     const mixed = parseBatch(FIXTURE.replace('P01 — soft-window-tea (VOLT · R · FACE:soft)', 'P01 — soft-window-tea (VOLT · R · R17 Jellyfish-kin · FACE:soft)'));
     expect(mixed.slots[0].species).toBe('R17 Jellyfish-kin');
     expect(mixed.slots[0].face).toBe('FACE:soft');
+    // FaceLock ADDENDUM: слоты без токена — штатно; B03 — первый батч с face-слоем.
+    // Парсер видит 21 (20 активных FACE + FACE:off — тоже face-токен);
+    // python-side facelock.batch_scan считает активные отдельно (20+off 1).
+    const FACE_SLOTS: Record<string, number> = { 'FLASH-B03.md': 21 };
     for (const f of [...files, ...flashFiles]) {
       const batch = parseBatch(readFileSync(join(BATCHES_DIR, f), 'utf8'));
-      for (const s of batch.slots) expect(s.face).toBeNull();
+      const expected = FACE_SLOTS[f] ?? 0;
+      const withFace = batch.slots.filter((s) => s.face !== null);
+      expect(withFace.length).toBe(expected);
+      for (const s of withFace) expect(s.face).toMatch(/^FACE:(off|[a-z-]+(?:\+[a-z-]+){0,2})$/);
     }
   });
 });

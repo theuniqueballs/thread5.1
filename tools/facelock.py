@@ -241,9 +241,16 @@ def plan_face(slot_id: str | None = None,
         out["decision"] = "blocked"
         out["issues"].append(f"токен «{token}» не распознан")
         return out
+    # дубль юнита (акцент уже несётся профилем/ядром) — сигнал выбора, не
+    # структурная ошибка: блокировать его = запрещать легальный токен
+    # FACE:soft+tareme при полной доставке (находка PHASE A 2026-12-27).
+    # Комментарий slot_face_bundle: «шум, не ошибка» — routed в notes.
     for i in bundle.get("issues") or []:
-        out["issues"].append(i)
-    if bundle.get("issues"):
+        if i.startswith("дубль юнита"):
+            out["notes"].append(i + " — акцент избыточен, POS не дублируется")
+        else:
+            out["issues"].append(i)
+    if out["issues"]:
         # структурные ошибки пакета (неизвестный профиль/акцент/пара) —
         # блок до рендера, доставка не проверяется
         out["decision"] = "blocked"

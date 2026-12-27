@@ -349,6 +349,9 @@ const DOC_WHITELIST = [
   'SPECIES',
   // ── FACELOCK ADDENDUM (2026-12-27): контроль анимешного лица + контрольная серия ──
   'FACELOCK', 'FACELOCK-CONTROL',
+  // ── ef6766f (2026-12-26): авторская ретроспектива B01/B02 — в whitelist
+  // не попала (файл на диске, API 404; находка PHASE A 2026-12-27) ──
+  'FLASH-B01-B02-RETROSPECTIVE',
 ] as const;
 export type DocName = (typeof DOC_WHITELIST)[number];
 

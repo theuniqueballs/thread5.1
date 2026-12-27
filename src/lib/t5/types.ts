@@ -118,4 +118,10 @@ export const T5_DOCS: T5DocMeta[] = [
   { name: 'CARRIERS', title: 'НОСИТЕЛИ', hint: '462 носителя 14 классов: carrier-фразы для POS', group: 'memory' },
   { name: 'RATING-TECHNIQUES', title: 'R+ ТЕХНИКИ V1', hint: '166 тег-карт V1 (история) + законы автора', group: 'memory' },
   { name: 'SPECIES', title: 'ВИДЫ · SPECIES', hint: '74 вида (кины): R-код, статус, анатомия pos_tags, clarifiers, хуки гардероба и света', group: 'memory' },
+  // ── FACELOCK ADDENDUM (2026-12-27): навигация Memory — реестр и контрольная серия ──
+  // (whitelist/SPEC_DOCS были, кнопок сайдбара не было — находка PHASE A)
+  { name: 'FACELOCK', title: 'FACELOCK', hint: 'реестр лица: Core, 5 современных профилей, 15 акцентов, археология старого слоя', group: 'memory' },
+  { name: 'FACELOCK-CONTROL', title: 'FACELOCK-КОНТРОЛЬ', hint: 'матрицы A/B контрольной серии: copy-ready POS/NEG, лист оценки, журнал рендеров', group: 'memory' },
+  // ── ef6766f (2026-12-26): авторская ретроспектива B01/B02 — файл был, навигации не было ──
+  { name: 'FLASH-B01-B02-RETROSPECTIVE', title: 'РЕТРОСПЕКТИВА B01/B02', hint: 'авторские вердикты, сравнение батчей, разбор 11 R+, уроки для следующего батча', group: 'memory' },
 ];
