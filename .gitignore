@@ -46,3 +46,4 @@ __pycache__/
 /test
 /prompt
 local-*
+.zcode-site/
