@@ -47,9 +47,12 @@ REGISTRY = json.loads((ROOT / "data" / "facelock.json").read_text(encoding="utf-
 
 class TestRegistryIntegrity(unittest.TestCase):
     def test_version_and_law(self):
-        self.assertEqual(REGISTRY["version"], "1.0.0")
+        self.assertEqual(REGISTRY["version"], "1.1.0")
         self.assertIn("ANIME FACE CONSISTENCY", REGISTRY["born"])
         self.assertIn("ADDENDUM 2", REGISTRY["born"])
+        # v1.1.0: вариативность структуры лица (задача автора FLASH-B04 PART 1)
+        self.assertIn("вариативность структуры лица", REGISTRY["born"])
+        self.assertIn("FLASH-B04 PART 1", REGISTRY["variation_addendum_2026_12_28"])
 
     def test_core_units(self):
         self.assertEqual(fl.core_pos_units(), ["stylized 2D anime face"])
@@ -65,17 +68,42 @@ class TestRegistryIntegrity(unittest.TestCase):
                          {"lineage": 0, "hypothesis": 5, "proven": 0})
 
     def test_accents_count_and_cap(self):
-        self.assertEqual(len(fl.accents()), 15)
+        # v1.1.0: 15 глазных/лицевых акцентов аддендума + 10 структурных
+        # контрастов (форма лица/щёки/брови/нос/губы/челюсть/подбородок)
+        self.assertEqual(len(fl.accents()), 25)
         self.assertEqual(REGISTRY["accent_cap"], 2)
         ids = {a["id"] for a in fl.accents()}
         for aid in ("tsurime", "tareme", "jitome", "sanpaku",
-                    "half-closed-eyes", "narrowed-eyes", "sparkling-eyes"):
+                    "half-closed-eyes", "narrowed-eyes", "sparkling-eyes",
+                    "round-face", "slender-face", "full-cheeks", "hollow-cheeks",
+                    "thick-eyebrows", "thin-eyebrows", "defined-nose",
+                    "full-lips", "soft-jawline", "soft-chin"):
             self.assertIn(aid, ids)
+
+    def test_face_structure_dimension_coverage(self):
+        """Задача автора №1 (форма·размер·посадка·детализация) — каждое
+        измерение структуры лица имеет ≥2 различающихся опции среди акцентов:
+        без контраста «сочетания» собрать нечем (находка v1.1.0)."""
+        by_group: dict[str, set[str]] = {}
+        for a in fl.accents():
+            by_group.setdefault(a["group"], set()).add(a["canonical"])
+        for group, min_opts in (("форма лица", 2), ("щёки", 2), ("брови", 2),
+                                ("нос/степень условности", 2),
+                                ("рот/губы", 2), ("челюсть", 3),
+                                ("подбородок", 2)):
+            self.assertGreaterEqual(len(by_group.get(group, set())), min_opts,
+                                    f"{group}: <{min_opts} опций")
+        # глазные группы не урезаны (вариативность глаз сохранена)
+        self.assertGreaterEqual(len(by_group.get("глаза/форма разреза", set())), 2)
 
     def test_incompatible_pairs(self):
         pairs = {frozenset(p) for p in REGISTRY["incompatible_pairs"]}
         self.assertIn(frozenset(("tsurime", "tareme")), pairs)
         self.assertIn(frozenset(("tsurime", "jitome")), pairs)
+        # v1.1.0: противоположности структуры лица не собираются в один слот
+        self.assertIn(frozenset(("round-face", "slender-face")), pairs)
+        self.assertIn(frozenset(("full-cheeks", "hollow-cheeks")), pairs)
+        self.assertIn(frozenset(("thick-eyebrows", "thin-eyebrows")), pairs)
 
     def test_archaeology_record_present(self):
         old = REGISTRY["old_facelock"]
@@ -466,6 +494,7 @@ NEG: low quality
             "FLASH-B01.md": 0,
             "FLASH-B02.md": 0,
             "FLASH-B03.md": 20,
+            "FLASH-B04.md": 22,
         }
         for f in list((ROOT / "batches").glob("T5-*.md")) + \
                  [p for p in (ROOT / "batches").glob("FLASH-*.md")
@@ -475,6 +504,74 @@ NEG: low quality
             self.assertEqual(s["slots_with_face"], expected,
                              f"{f.name}: FACE-слотов {s['slots_with_face']}, ожидалось {expected}")
             self.assertEqual(s["issues"], [], f.name)
+
+
+class TestFaceStructureVariability(unittest.TestCase):
+    """v1.1.0 (FLASH-B04 PART 1): структурная вариативность лица.
+
+    - Матрица C в docs/FACELOCK-CONTROL.md: arms D0–D6, условия одинаковые,
+      меняется только face-слой; доставка каждого arm зелёная до рендера;
+    - противоположности структуры лица блокируются несовместимой парой;
+    - производственная проводка: B04 несёт структурные акценты в слотах.
+    """
+
+    DOC = (ROOT / "docs" / "FACELOCK-CONTROL.md").read_text(encoding="utf-8")
+
+    def _matrix_c_arms(self) -> dict[str, tuple[str, str, str]]:
+        sec = self.DOC.split("## Матрица C", 1)[1].split("## Оценка", 1)[0]
+        arms: dict[str, tuple[str, str, str]] = {}
+        for block in re.split(r"^### ", sec, flags=re.M)[1:]:
+            head = block.splitlines()[0]
+            token_m = re.search(r"FACE:[a-z+-]+", head)
+            texts = re.findall(r"```text\n(.*?)```", block, flags=re.S)
+            self.assertTrue(token_m, f"в arm нет токена: {head}")
+            self.assertEqual(len(texts), 2, f"arm без POS/NEG-пар: {head}")
+            arms[head.split(" —")[0].strip()] = (token_m.group(0), texts[0], texts[1])
+        return arms
+
+    def test_matrix_c_doc_arms(self):
+        self.assertIn("Матрица C", self.DOC)
+        arms = self._matrix_c_arms()
+        self.assertEqual(set(arms), {"D0", "D1", "D2", "D3", "D4", "D5", "D6"})
+        # каждый arm: доставка зелёная (юниты токена в POS, гарды в NEG)
+        for name, (token, pos, neg) in arms.items():
+            p = fl.plan_face(f"Матрица C {name}", token,
+                             pos_text=pos, neg_text=neg)
+            self.assertEqual(p["decision"], "ok",
+                             f"{name}: {p['issues']}")
+
+    def test_opposite_structure_pair_blocked(self):
+        b = fl.slot_face_bundle("FACE:core+round-face+slender-face")
+        self.assertTrue(any("несовместимая пара" in i for i in b["issues"]))
+        p = fl.plan_face("P01", "FACE:core+round-face+slender-face",
+                         pos_text="stylized 2D anime face, round face, slender face",
+                         neg_text="3d face, realistic facial structure")
+        self.assertEqual(p["decision"], "blocked")
+
+    def test_new_structure_units_valid(self):
+        # новые юниты: без ретро/морды/исключённых тегов — validate() уже
+        # проверяет весь реестр; здесь проверяем статусы и группы
+        new_ids = {"round-face", "slender-face", "full-cheeks", "hollow-cheeks",
+                   "thick-eyebrows", "thin-eyebrows", "defined-nose",
+                   "full-lips", "soft-jawline", "soft-chin"}
+        by_id = {a["id"]: a for a in fl.accents()}
+        for aid in new_ids:
+            self.assertEqual(by_id[aid]["status"], "hypothesis", aid)
+        self.assertEqual(fl.validate(), [])
+
+    def test_b04_wires_structure_accents(self):
+        text = (ROOT / "batches" / "FLASH-B04.md").read_text(encoding="utf-8")
+        s = fl.batch_scan(text)
+        self.assertEqual(s["issues"], [])
+        used_accents = [a for _, a in s["accent_counts"].items() if _]
+        self.assertGreaterEqual(sum(s["accent_counts"].values()), 12,
+                                "B04 должен нести структурные акценты в слотах")
+        structure_used = {"round-face", "slender-face", "full-cheeks",
+                          "hollow-cheeks", "thick-eyebrows", "thin-eyebrows",
+                          "defined-nose", "full-lips", "soft-jawline"} & \
+                         set(s["accent_counts"])
+        self.assertGreaterEqual(len(structure_used), 6,
+                                f"структурные акценты в проводке B04: {structure_used}")
 
 
 class TestControlSeries(unittest.TestCase):

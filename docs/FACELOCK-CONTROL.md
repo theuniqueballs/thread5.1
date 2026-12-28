@@ -352,6 +352,120 @@ child, loli, underage, exposed nipples, nude, explicit, censored, mosaic, text, 
 Ухудшает — годовой тег в базовый POS НЕ включается; помогает — только
 конкретное значение и только после подтверждения этой серией.
 
+## Матрица C — структурная вариативность лица (задача автора 2026-12-28, FLASH-B04 PART 1)
+
+Вопрос серии: дают ли новые акценты структуры лица (форма лица, щёки, брови,
+нос, губы, челюсть, подбородок — facelock.json v1.1.0) **действительно
+различающиеся лица** при одинаковых условиях — и не схлопывается ли
+разнообразие в сборке. Условия те же: база C1-V2 (кафе-девушка), меняется
+только face-слой в identity-зоне; seed/свет/композиция фиксированы на строку.
+Контраст-пары противоположностей (round↔slender, full↔hollow cheeks,
+thick↔thin brows) в один слот не собираются — это несовместимые пары реестра.
+
+### D0 — контроль: FACE:core (только стилизация, ноль структурных юнитов)
+
+**POS:**
+
+```text
+1girl, adult woman, solo, upper body three-quarter, long wavy chestnut hair, green eyes, champagne-cream skin, soft feminine build, stylized 2D anime face, sitting at a café table, holding a cup of cocoa with both hands, steam rising, warm afternoon light through the window glass, cozy café interior, bokeh city background, anime style, detailed skin, highly detailed
+```
+
+**NEG:**
+
+```text
+child, loli, underage, exposed nipples, nude, explicit, censored, mosaic, text, watermark, low quality, blurry, 3d face, realistic facial structure
+```
+
+### D1 — округлое лицо: FACE:core+round-face+full-cheeks
+
+**POS:**
+
+```text
+1girl, adult woman, solo, upper body three-quarter, long wavy chestnut hair, green eyes, champagne-cream skin, soft feminine build, stylized 2D anime face, round face, full cheeks, sitting at a café table, holding a cup of cocoa with both hands, steam rising, warm afternoon light through the window glass, cozy café interior, bokeh city background, anime style, detailed skin, highly detailed
+```
+
+**NEG:**
+
+```text
+child, loli, underage, exposed nipples, nude, explicit, censored, mosaic, text, watermark, low quality, blurry, 3d face, realistic facial structure
+```
+
+### D2 — вытянутое лицо: FACE:core+slender-face+hollow-cheeks
+
+**POS:**
+
+```text
+1girl, adult woman, solo, upper body three-quarter, long wavy chestnut hair, green eyes, champagne-cream skin, soft feminine build, stylized 2D anime face, slender face, hollow cheeks, sitting at a café table, holding a cup of cocoa with both hands, steam rising, warm afternoon light through the window glass, cozy café interior, bokeh city background, anime style, detailed skin, highly detailed
+```
+
+**NEG:**
+
+```text
+child, loli, underage, exposed nipples, nude, explicit, censored, mosaic, text, watermark, low quality, blurry, 3d face, realistic facial structure
+```
+
+### D3 — тяжёлые брови и определённый нос: FACE:core+thick-eyebrows+defined-nose
+
+**POS:**
+
+```text
+1girl, adult woman, solo, upper body three-quarter, long wavy chestnut hair, green eyes, champagne-cream skin, soft feminine build, stylized 2D anime face, thick eyebrows, defined nose, sitting at a café table, holding a cup of cocoa with both hands, steam rising, warm afternoon light through the window glass, cozy café interior, bokeh city background, anime style, detailed skin, highly detailed
+```
+
+**NEG:**
+
+```text
+child, loli, underage, exposed nipples, nude, explicit, censored, mosaic, text, watermark, low quality, blurry, 3d face, realistic facial structure
+```
+
+### D4 — тонкие брови и полные губы: FACE:core+thin-eyebrows+full-lips
+
+**POS:**
+
+```text
+1girl, adult woman, solo, upper body three-quarter, long wavy chestnut hair, green eyes, champagne-cream skin, soft feminine build, stylized 2D anime face, thin eyebrows, full lips, sitting at a café table, holding a cup of cocoa with both hands, steam rising, warm afternoon light through the window glass, cozy café interior, bokeh city background, anime style, detailed skin, highly detailed
+```
+
+**NEG:**
+
+```text
+child, loli, underage, exposed nipples, nude, explicit, censored, mosaic, text, watermark, low quality, blurry, 3d face, realistic facial structure
+```
+
+### D5 — мягкая нижняя треть: FACE:core+soft-jawline+soft-chin
+
+**POS:**
+
+```text
+1girl, adult woman, solo, upper body three-quarter, long wavy chestnut hair, green eyes, champagne-cream skin, soft feminine build, stylized 2D anime face, soft jawline, soft chin, sitting at a café table, holding a cup of cocoa with both hands, steam rising, warm afternoon light through the window glass, cozy café interior, bokeh city background, anime style, detailed skin, highly detailed
+```
+
+**NEG:**
+
+```text
+child, loli, underage, exposed nipples, nude, explicit, censored, mosaic, text, watermark, low quality, blurry, 3d face, realistic facial structure
+```
+
+### D6 — профильный контраст: FACE:sharp (tsurime + острая нижняя треть)
+
+**POS:**
+
+```text
+1girl, adult woman, solo, upper body three-quarter, long wavy chestnut hair, green eyes, champagne-cream skin, soft feminine build, stylized 2D anime face, tsurime, narrowed eyes, sharp jawline, sitting at a café table, holding a cup of cocoa with both hands, steam rising, warm afternoon light through the window glass, cozy café interior, bokeh city background, anime style, detailed skin, highly detailed
+```
+
+**NEG:**
+
+```text
+child, loli, underage, exposed nipples, nude, explicit, censored, mosaic, text, watermark, low quality, blurry, 3d face, realistic facial structure, tareme
+```
+
+Критерий C: лица D1–D6 попарно визуально различимы между собой и от D0
+(минимум по одному структурному измерению на пару); сборка не перетирает
+юниты (preflight-доставка зелёная до рендера); Species/OC-границы целы.
+Не различимые пары — акценты отзываются вердиктом автора (статусы не
+повышаются без этой серии). До прогона — все статусы hypothesis.
+
 ## Оценка (вердикт автора — единственный источник истины)
 
 Критерии из ADDENDUM §6:

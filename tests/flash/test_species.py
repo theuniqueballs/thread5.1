@@ -274,11 +274,14 @@ class TestNoRegressions(unittest.TestCase):
     def test_real_batches_species_expectations_and_zero_issues(self):
         """Полка FLASH: B01/B02 — канон-слоты без видовых токенов (0);
         B03 (WETWARE, задача автора 2026-12-27) — 3 слота с видом
-        (R17/R43/R67). Реестр молчит (issues 0) на всей полке."""
+        (R17/R43/R67); B04 (ENDLESS VOID, задача автора 2026-12-28) —
+        3 слота с видом (R46/R15/R44). Реестр молчит (issues 0) на всей
+        полке."""
         EXPECTED_SPECIES_SLOTS = {
             "FLASH-B01.md": 0,
             "FLASH-B02.md": 0,
             "FLASH-B03.md": 3,
+            "FLASH-B04.md": 3,
         }
         for path in REAL_BATCHES:
             s = sp.batch_scan(path.read_text(encoding="utf-8"))

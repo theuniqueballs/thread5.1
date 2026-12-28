@@ -1,6 +1,7 @@
 {
- "version": "1.0.0",
- "born": "2026-12-27, THREAD5.1 ADDENDUM «ANIME FACE CONSISTENCY / FACELOCK» + ADDENDUM 2 «MODERN ANIME ONLY / YEAR TAG AUDIT»",
+ "version": "1.1.0",
+ "born": "2026-12-27, THREAD5.1 ADDENDUM «ANIME FACE CONSISTENCY / FACELOCK» + ADDENDUM 2 «MODERN ANIME ONLY / YEAR TAG AUDIT» + вариативность структуры лица (задача автора FLASH-B04 PART 1, 2026-12-28)",
+ "variation_addendum_2026_12_28": "Задача автора (FLASH-B04 PART 1): «лица слишком часто похожи — почему вариативность недостаточно заметна». Находки: (1) Core по анти-клон закону несёт НОЛЬ структурных юнитов — на core-слотах (12/33 в B03) форма лица целиком отдана свободной прозе, которую PH пересобирает (C-N30) — разнообразие схлопывается в приор модели; (2) в реестре нет НИ ОДНОГО юнита формы лица, щёк и бровей, а нос/губы/челюсть/подбородок имели только ОДИН вариант без контраста — «сочетания из задачи №1» собрать было нечем; (3) глазные акценты (вариативность из аддендума) живы и не тронуты, но в B03 не использованы ни разу (0/15) — проводка, а не реестр. Минимальное изменение: +10 контрастных акцентов структуры лица (все hypothesis, без ретро/морды), +3 несовместимые пары противоположностей, профили и Core НЕ тронуты. Доказательство — контрольная серия: Матрица C в docs/FACELOCK-CONTROL.md; B04 (FACE:profile+акценты в 24 слотах) — производственная проводка. Ни один вывод не объявляется доказанным до рендеров и вердикта автора.",
  "law": "FaceLock — художественный язык ЛИЦА, отдельный визуальный слой, не смешивается с Species (раса задаёт анатомию, FaceLock — рисовку лица). Управляемая система из трёх уровней: (A) Core — базовая защита анимешной стилизации, не навязывает форму лица; (B) Face Profile — отдельный профиль эстетики, выбор слота, не обязательный ни для одного персонажа; (C) Feature Accents — ограниченные добавки (≤2 на слот, несовместимые пары запрещены). Современная аниме-иллюстрация — единственное направление: decade/retro-теги (2000s/1990s/1980s/1970s (style), retro artstyle, faux retro artstyle) не используются как базовые, дополнительные или автоматические FaceLock-теги (ADDENDUM 2 §1). Годовые теги (year 20XX / recent / newest) в базовый POS не включаются до подтверждения рендерами (ADDENDUM 2 §2). Канон существующих OC приоритетен над профилем; видовые признаки (уши/рога/хвосты/жабры/щупальца) не трогаются, звериная морда не добавляется никогда. Ни один вывод не объявляется доказанным до контрольных рендеров (docs/FACELOCK-CONTROL.md) — статусы: lineage (старое ядро, реисепты эпохи T4/T5-38), hypothesis (гипотеза до рендера), proven (подтверждено контрольной серией/вердиктом автора).",
  "model": {
   "engine": "Tsubaki.2 Pro (PixAI) + Prompt Helper / Yodayo",
@@ -134,14 +135,27 @@
   {"id": "pointy-chin", "canonical": "pointy chin", "group": "подбородок", "effect": "аккуратный острый подбородок (прецедент T5-38: «elegant proportions, pointy chin»)", "aliases": [], "expected": "проза-линия старой эпохи", "status": "lineage"},
   {"id": "sharp-jawline", "canonical": "sharp jawline", "group": "челюсть", "effect": "собранная геометрия нижней трети лица", "aliases": [], "expected": "проза-дескриптор, гипотеза", "status": "hypothesis"},
   {"id": "defined-jawline", "canonical": "defined jawline", "group": "челюсть", "effect": "определённая челюсть при сохранённой аниме-стилизации (Mature Anime)", "aliases": [], "expected": "проза-дескриптор, гипотеза", "status": "hypothesis"},
-  {"id": "large-soft-gaze", "canonical": "large soft gaze", "group": "глаза/характер взгляда", "effect": "мягкий большой взгляд shoujo-подачи", "aliases": [], "expected": "проза-дескриптор, гипотеза", "status": "hypothesis"}
+  {"id": "large-soft-gaze", "canonical": "large soft gaze", "group": "глаза/характер взгляда", "effect": "мягкий большой взгляд shoujo-подачи", "aliases": [], "expected": "проза-дескриптор, гипотеза", "status": "hypothesis"},
+  {"id": "round-face", "canonical": "round face", "group": "форма лица", "effect": "округлый лицевой силуэт — мягкая юность геометрии без возраст-тегов", "aliases": [], "expected": "проза-дескриптор, гипотеза", "status": "hypothesis"},
+  {"id": "slender-face", "canonical": "slender face", "group": "форма лица", "effect": "узкий вытянутый лицевой силуэт — взрослая вытянутость без возраст-тегов", "aliases": [], "expected": "проза-дескриптор, гипотеза", "status": "hypothesis"},
+  {"id": "full-cheeks", "canonical": "full cheeks", "group": "щёки", "effect": "наполненные мягкие щёки — детская округлость средней зоны", "aliases": [], "expected": "проза-дескриптор, гипотеза", "status": "hypothesis"},
+  {"id": "hollow-cheeks", "canonical": "hollow cheeks", "group": "щёки", "effect": "подскуловые впадины щёк — резкая средняя зона, взрослость/усталость", "aliases": [], "expected": "проза-дескриптор, гипотеза", "status": "hypothesis"},
+  {"id": "thick-eyebrows", "canonical": "thick eyebrows", "group": "брови", "effect": "густые прямые брови — данбоору-тег, сильный характер лица", "aliases": [], "expected": "известный канонический тег данбоору-семейства", "status": "hypothesis"},
+  {"id": "thin-eyebrows", "canonical": "thin eyebrows", "group": "брови", "effect": "тонкие брови — деликатная верхняя зона (контраст к thick)", "aliases": [], "expected": "известный канонический тег данбоору-семейства", "status": "hypothesis"},
+  {"id": "defined-nose", "canonical": "defined nose", "group": "нос/степень условности", "effect": "определённый нос с намеченной переносицей — контраст к small nose при сохранённой стилизации", "aliases": [], "expected": "проза-дескриптор, гипотеза", "status": "hypothesis"},
+  {"id": "full-lips", "canonical": "full lips", "group": "рот/губы", "effect": "полные губы — форма рта, независимая от помады (lipstick — подача, full lips — геометрия)", "aliases": [], "expected": "проза-дескриптор, гипотеза", "status": "hypothesis"},
+  {"id": "soft-jawline", "canonical": "soft jawline", "group": "челюсть", "effect": "мягкая линия челюсти — контраст к sharp/defined jawline, третья опция челюсти", "aliases": [], "expected": "проза-дескриптор, гипотеза", "status": "hypothesis"},
+  {"id": "soft-chin", "canonical": "soft chin", "group": "подбородок", "effect": "мягкий округлый подбородок — контраст к pointy chin", "aliases": [], "expected": "проза-дескриптор, гипотеза", "status": "hypothesis"}
  ],
  "accent_cap": 2,
  "incompatible_pairs": [
   ["tsurime", "tareme"],
   ["tsurime", "jitome"],
   ["sparkling-eyes", "narrowed-eyes"],
-  ["sparkling-eyes", "jitome"]
+  ["sparkling-eyes", "jitome"],
+  ["round-face", "slender-face"],
+  ["full-cheeks", "hollow-cheeks"],
+  ["thick-eyebrows", "thin-eyebrows"]
  ],
  "incompatible_law": "несовместимые пары запрещены (противоположные разрезы глаза / декор против собранной геометрии); не собирать пак ради количества тегов",
  "placement": {

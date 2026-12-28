@@ -87,12 +87,14 @@ describe('parser: FLASH-грамматика 3 OC + 21 MAIN + 9 EXP = 33', () =>
     'FLASH-B01.md': ['Sweet Spot', 'Moth to a Flame', 'Lip Service'],
     'FLASH-B02.md': ['Brain Drain', 'Dopamine Hit', 'Vanishing Point'],
     'FLASH-B03.md': ['Ninety-Second Window', 'Feedback Loop', 'Property Seal'],
+    'FLASH-B04.md': ['Cyberpsychosis', 'Angel in Chains', 'Dirty Bitch'],
   };
   // первый слот X-блока Грега в батче (позиция 25+NN)
   const GREG_START: Record<string, number> = {
     'FLASH-B01.md': 28,
     'FLASH-B02.md': 28,
     'FLASH-B03.md': 31,
+    'FLASH-B04.md': 31,
   };
   const flashBatchFiles = flashFiles.filter((f) => /^FLASH-B\d+\.md$/.test(f));
 
@@ -216,10 +218,11 @@ NEG: low quality
     expect(banned.slots[0].species).toBe('BAN-01 Dwarves');
   });
 
-  test('реальная полка: B01/B02/T5 без видовых токенов, B03 несёт ровно 3', () => {
+  test('реальная полка: B01/B02/T5 без видовых токенов, B03 несёт ровно 3, B04 несёт ровно 3', () => {
     // Species RESTORATION (2026-12-27): вид — легальный параметр концепции;
-    // B03 WETWARE использует R17/R43/R67, исторические полки остаются чистыми
-    const SPECIES_SLOTS: Record<string, number> = { 'FLASH-B03.md': 3 };
+    // B03 WETWARE использует R17/R43/R67; B04 ENDLESS VOID — R46/R15/R44;
+    // исторические полки остаются чистыми
+    const SPECIES_SLOTS: Record<string, number> = { 'FLASH-B03.md': 3, 'FLASH-B04.md': 3 };
     for (const f of [...files, ...flashFiles]) {
       const batch = parseBatch(readFileSync(join(BATCHES_DIR, f), 'utf8'));
       const expected = SPECIES_SLOTS[f] ?? 0;
@@ -303,7 +306,8 @@ NEG: low quality
     // FaceLock ADDENDUM: слоты без токена — штатно; B03 — первый батч с face-слоем.
     // Парсер видит 21 (20 активных FACE + FACE:off — тоже face-токен);
     // python-side facelock.batch_scan считает активные отдельно (20+off 1).
-    const FACE_SLOTS: Record<string, number> = { 'FLASH-B03.md': 21 };
+    // B04 ENDLESS VOID: 22 активных + 1 off = 23 (v1.1.0 структурные акценты).
+    const FACE_SLOTS: Record<string, number> = { 'FLASH-B03.md': 21, 'FLASH-B04.md': 23 };
     for (const f of [...files, ...flashFiles]) {
       const batch = parseBatch(readFileSync(join(BATCHES_DIR, f), 'utf8'));
       const expected = FACE_SLOTS[f] ?? 0;
