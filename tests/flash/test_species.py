@@ -285,6 +285,9 @@ class TestNoRegressions(unittest.TestCase):
             # ремонтный пакет автора 2026-12-29: пара фарфоровых кинцуги
             # распущена — осталась одна видовая карта F05-04 (R15)
             "FLASH-B05.md": 1,
+            # B06 DEUS EX MACHINA (2026-12-30): R57 Incense-wisp-kin (F06-07)
+            # + R17 Jellyfish-kin (F06-10), оба human face — lite совместимы
+            "FLASH-B06.md": 2,
         }
         for path in REAL_BATCHES:
             s = sp.batch_scan(path.read_text(encoding="utf-8"))

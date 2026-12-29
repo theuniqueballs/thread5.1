@@ -501,6 +501,10 @@ NEG: low quality
             # ремонтный пакет автора 2026-12-29: off-пара F05-18/19 распущена
             # (F05-19 → elegant+sanpaku), F05-18 остался единственным off
             "FLASH-B05.md": 23,
+            # B06 DEUS EX MACHINA (2026-12-30): явный FACE:lite во всех 30
+            # MAIN/EXP слотах (акценты: jitome F06-16, sanpaku F06-27),
+            # OC-тройка без токена — канон VERBATIM
+            "FLASH-B06.md": 30,
         }
         for f in list((ROOT / "batches").glob("T5-*.md")) + \
                  [p for p in (ROOT / "batches").glob("FLASH-*.md")

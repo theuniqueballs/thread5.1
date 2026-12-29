@@ -89,6 +89,8 @@ describe('parser: FLASH-грамматика 3 OC + 21 MAIN + 9 EXP = 33', () =>
     'FLASH-B03.md': ['Ninety-Second Window', 'Feedback Loop', 'Property Seal'],
     'FLASH-B04.md': ['Cyberpsychosis', 'Angel in Chains', 'Dirty Bitch'],
     'FLASH-B05.md': ['BROKEN HALO', 'MAINTENANCE', 'PRETTY UGLY'],
+    // B06 DEUS EX MACHINA: темы автора для OC-тройки Sue/Sol/Nix
+    'FLASH-B06.md': ['Baka! Hentai!', 'Wonders of Her', 'Alt-Girl Dirty Bitch'],
   };
   // первый слот X-блока Грега в батче (позиция 25+NN)
   const GREG_START: Record<string, number> = {
@@ -98,6 +100,10 @@ describe('parser: FLASH-грамматика 3 OC + 21 MAIN + 9 EXP = 33', () =>
     'FLASH-B04.md': 31,
     'FLASH-B05.md': 31,
   };
+  // Батчи без блока Грега: весь EXP — активные слоты Илона (B06 — бриф
+  // автора: «Грег не участвует в этом батче»); рейтинги EXP варьируются,
+  // у каждого EXP-слота — экспериментальная метка [EXP:…]
+  const NO_GREG = new Set(['FLASH-B06.md']);
   const flashBatchFiles = flashFiles.filter((f) => /^FLASH-B\d+\.md$/.test(f));
 
   test('FLASH-полка: каждый FLASH-файл — батч вида FLASH-BNN (prefix извлекаем)', () => {
@@ -145,6 +151,13 @@ describe('parser: FLASH-грамматика 3 OC + 21 MAIN + 9 EXP = 33', () =>
       }
       // EXP: активные R+ пробы; хвост позиций — X-блок/резерв Грега
       const gregStart = GREG_START[f] ?? 28;
+      if (NO_GREG.has(f)) {
+        // без Грега: все 9 EXP — слоты Илона с экспериментальными метками,
+        // рейтинги дышат (R+/R/PG-13/SFW — B06: 25…27 дерзкие эччи,
+        // 28…33 quality-tag исследование)
+        expect(exp.length).toBe(9);
+        for (const s of exp) expect(s.thesis ?? '').toContain('[EXP:');
+      } else {
       const gregBlock = exp.filter((s) => s.position >= gregStart);
       const activeExp = exp.filter((s) => s.position < gregStart);
       expect(activeExp.length).toBe(gregStart - 25);
@@ -159,6 +172,7 @@ describe('parser: FLASH-грамматика 3 OC + 21 MAIN + 9 EXP = 33', () =>
           expect(s.rating).toBe('R+');
           expect(s.thesis ?? '').toContain('[EXP:R+');
         }
+      }
       }
     });
   }
@@ -232,7 +246,7 @@ NEG: low quality
     // B05: ремонтный пакет автора 2026-12-29 распустил пару фарфоровых
     // кинцуги — осталась одна видовая карта F05-04 (R15 Porcelain-doll),
     // F05-05 стала независимой human-картой; исторические полки чисты
-    const SPECIES_SLOTS: Record<string, number> = { 'FLASH-B03.md': 3, 'FLASH-B04.md': 3, 'FLASH-B05.md': 1 };
+    const SPECIES_SLOTS: Record<string, number> = { 'FLASH-B03.md': 3, 'FLASH-B04.md': 3, 'FLASH-B05.md': 1, 'FLASH-B06.md': 2 };
     for (const f of [...files, ...flashFiles]) {
       const batch = parseBatch(readFileSync(join(BATCHES_DIR, f), 'utf8'));
       const expected = SPECIES_SLOTS[f] ?? 0;
@@ -317,7 +331,7 @@ NEG: low quality
     // Парсер видит 21 (20 активных FACE + FACE:off — тоже face-токен);
     // python-side facelock.batch_scan считает активные отдельно (20+off 1).
     // B04 ENDLESS VOID: 22 активных + 1 off = 23 (v1.1.0 структурные акценты).
-    const FACE_SLOTS: Record<string, number> = { 'FLASH-B03.md': 21, 'FLASH-B04.md': 23, 'FLASH-B05.md': 24 };
+    const FACE_SLOTS: Record<string, number> = { 'FLASH-B03.md': 21, 'FLASH-B04.md': 23, 'FLASH-B05.md': 24, 'FLASH-B06.md': 30 };
     for (const f of [...files, ...flashFiles]) {
       const batch = parseBatch(readFileSync(join(BATCHES_DIR, f), 'utf8'));
       const expected = FACE_SLOTS[f] ?? 0;

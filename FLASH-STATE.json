@@ -15,8 +15,27 @@
  },
  "knowledge_pack": {
   "home": "docs/",
-  "files": ["FLASH-PRIMER", "CREATIVE-PLAYBOOK", "OC-CANON", "NEG-BASE", "RATING-KNOWLEDGE", "CALIBRATION-LAB", "REFERENCE-FORMAT", "LAWS"],
-  "carried_from_v1": ["TASTE", "NICHE", "ARS-NOVEAU", "RENDERER_FACTS", "RENDER-TROUBLES", "LIVING-NOTES", "COMPOSITION-MANUAL", "JUICE-MANUAL", "ORACLE"]
+  "files": [
+   "FLASH-PRIMER",
+   "CREATIVE-PLAYBOOK",
+   "OC-CANON",
+   "NEG-BASE",
+   "RATING-KNOWLEDGE",
+   "CALIBRATION-LAB",
+   "REFERENCE-FORMAT",
+   "LAWS"
+  ],
+  "carried_from_v1": [
+   "TASTE",
+   "NICHE",
+   "ARS-NOVEAU",
+   "RENDERER_FACTS",
+   "RENDER-TROUBLES",
+   "LIVING-NOTES",
+   "COMPOSITION-MANUAL",
+   "JUICE-MANUAL",
+   "ORACLE"
+  ]
  },
  "rplus_lab": {
   "data": "rplus-calibration/",
@@ -44,7 +63,16 @@
    "ui_pack": "batches/T5-60.md (POS/NEG вербатим; мета нормализована под парсер)"
   }
  },
- "counter_batches": ["FLASH-B01", "FLASH-B02", "FLASH-B03", "FLASH-B04", "FLASH-B05", "T5-59", "T5-60"],
+ "counter_batches": [
+  "FLASH-B01",
+  "FLASH-B02",
+  "FLASH-B03",
+  "FLASH-B04",
+  "FLASH-B05",
+  "T5-59",
+  "T5-60",
+  "FLASH-B06"
+ ],
  "flash_production_batches": {
   "FLASH-B01": {
    "name": "EYE CANDY",
@@ -52,7 +80,14 @@
    "card_prefix": "F01-",
    "slots": 33,
    "grammar": "3 OC + 21 MAIN + 9 EXP",
-   "greg_x_block": ["F01-28", "F01-29", "F01-30", "F01-31", "F01-32", "F01-33"],
+   "greg_x_block": [
+    "F01-28",
+    "F01-29",
+    "F01-30",
+    "F01-31",
+    "F01-32",
+    "F01-33"
+   ],
    "provenance": "batches/FLASH-B01-PROVENANCE.md",
    "born": "2026-12-25",
    "note": "первый производственный батч FLASH; F01-28…F01-33 — X-блок Грега (b8879e9 fill 28-30, 4e97a9c append 31-33, 2026-12-25), автор принял все шесть; T5-59/T5-60 — форматные примеры Грега, маркировка не менялась"
@@ -63,7 +98,14 @@
    "card_prefix": "F02-",
    "slots": 33,
    "grammar": "3 OC + 21 MAIN + 9 EXP",
-   "greg_x_block": ["F02-28", "F02-29", "F02-30", "F02-31", "F02-32", "F02-33"],
+   "greg_x_block": [
+    "F02-28",
+    "F02-29",
+    "F02-30",
+    "F02-31",
+    "F02-32",
+    "F02-33"
+   ],
    "provenance": "batches/FLASH-B02-PROVENANCE.md",
    "born": "2026-12-26",
    "note": "второй производственный батч FLASH; F02-28…F02-33 — X-блок Грега (фрагмент inbox/FLASH-B02-GREG-X.md, коммит 717140b, 2026-12-26, включён verbatim); OC-тройка Rue/Zia/Noxx (вне тройки B01, Sue не тронут); ракурсы VOLT/EXQ расширены задними/боковыми/низкими по фидбеку автора к EYE CANDY; parser.test.ts обобщён: prefix FNN выводится из имени файла FLASH-BNN"
@@ -97,6 +139,16 @@
    "provenance": "batches/FLASH-B05-PROVENANCE.md",
    "born": "2026-12-29",
    "note": "пятый производственный батч FLASH (запись добавлена при NOAH-аудите 2026-12-29); применён ремонтный пакет автора (inbox/FLASH-B05-REPAIR.md, 2026-12-29): A/B-пары и NEG-пробы распущены, F05-02 и F05-05/07/09/11/13/15/17/19 заменены независимыми сценами; 23 FACE-слота + FACE:off F05-18; вердикты — PROVENANCE §7 после рендеров"
+  },
+  "FLASH-B06": {
+   "name": "DEUS EX MACHINA",
+   "mode": "FLASH",
+   "card_prefix": "F06-",
+   "slots": 33,
+   "grammar": "3 OC + 21 MAIN + 9 EXP",
+   "provenance": "batches/FLASH-B06-PROVENANCE.md",
+   "born": "2026-12-30",
+   "note": "шестой производственный батч FLASH (бриф ILON DEBUG/RECOVERY & PRODUCTION, 2026-12-30); Грег не участвует — 33 слота Илона; OC-тройка Sue/Sol/Nix (первое появление в FLASH, ротация чистая); общий quality-tag stack score_x/masterpiece/best quality/ultra-detailed/overly detailed в 33/33 POS; EXP-28…33 — исследование detail-тегов (по одному кандидату на слот, exploratory); FACE:lite явный в 30 MAIN/EXP слотах; PHASE 1: default_mode зафиксирован как рекомендация (не автоприменение), rating_check отремонтирован по полям рецептов, авторская приёмка B05 внесена в PROVENANCE §7; вердикты — PROVENANCE §7 после рендеров"
   }
  },
  "preflight": "tools/preflight.py (лёгкие проверки: структура батча, слоты, POS/NEG, уникальность id, ссылки на канон, файлы, опц. UI smoke)",

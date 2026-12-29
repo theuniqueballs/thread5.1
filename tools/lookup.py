@@ -203,7 +203,7 @@ def show_facelock(code):
     """Карточка FaceLock: Core / профиль / акцент + план проводки."""
     if code == fl.LITE_CODE:
         lt = fl.lite()
-        print(f"◆ FaceLock Lite — режим по умолчанию (FACE:{fl.LITE_CODE})  [default_mode={fl.default_mode()}]")
+        print(f"◆ FaceLock Lite — режим по умолчанию (FACE:{fl.LITE_CODE})  [default_mode={fl.default_mode()} — рекомендация планированию, НЕ автоприменение: слой включается только явным FACE-токеном]")
         print(f"  шаблон  : {lt.get('template')}")
         print("  POS-юниты (identity-зона): " + ", ".join(fl.lite_pos_units()))
         print("  NEG-гарды (после вечных флооров): " + ", ".join(fl.lite_neg_units()))
