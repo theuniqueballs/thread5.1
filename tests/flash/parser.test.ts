@@ -229,8 +229,10 @@ NEG: low quality
   test('реальная полка: B01/B02/T5 без видовых токенов, B03 несёт ровно 3, B04 несёт ровно 3', () => {
     // Species RESTORATION (2026-12-27): вид — легальный параметр концепции;
     // B03 WETWARE использует R17/R43/R67; B04 ENDLESS VOID — R46/R15/R44;
-    // исторические полки остаются чистыми
-    const SPECIES_SLOTS: Record<string, number> = { 'FLASH-B03.md': 3, 'FLASH-B04.md': 3, 'FLASH-B05.md': 2 };
+    // B05: ремонтный пакет автора 2026-12-29 распустил пару фарфоровых
+    // кинцуги — осталась одна видовая карта F05-04 (R15 Porcelain-doll),
+    // F05-05 стала независимой human-картой; исторические полки чисты
+    const SPECIES_SLOTS: Record<string, number> = { 'FLASH-B03.md': 3, 'FLASH-B04.md': 3, 'FLASH-B05.md': 1 };
     for (const f of [...files, ...flashFiles]) {
       const batch = parseBatch(readFileSync(join(BATCHES_DIR, f), 'utf8'));
       const expected = SPECIES_SLOTS[f] ?? 0;

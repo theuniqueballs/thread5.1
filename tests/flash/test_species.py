@@ -282,7 +282,9 @@ class TestNoRegressions(unittest.TestCase):
             "FLASH-B02.md": 0,
             "FLASH-B03.md": 3,
             "FLASH-B04.md": 3,
-            "FLASH-B05.md": 2,
+            # ремонтный пакет автора 2026-12-29: пара фарфоровых кинцуги
+            # распущена — осталась одна видовая карта F05-04 (R15)
+            "FLASH-B05.md": 1,
         }
         for path in REAL_BATCHES:
             s = sp.batch_scan(path.read_text(encoding="utf-8"))

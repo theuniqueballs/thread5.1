@@ -10,6 +10,12 @@ NEG-BASE, OC-CANON, FACELOCK-CONTROL, FACELOCK-VARIABILITY-REPORT, B01–B04
 (inbox/FLASH-B05-GREG.md). Ничего не выдумано задним числом; вердикты автора —
 в §7 после рендеров.
 
+ПРИМЕНЁН РЕМОНТНЫЙ ПАКЕТ АВТОРА (2026-12-29, inbox/FLASH-B05-REPAIR.md):
+F05-02 и F05-05/07/09/11/13/15/17/19 заменены независимыми production-картами,
+A/B-эксперимент отменён (§5), проводка обновлена (§6). POS/NEG пакета —
+verbatim; недостающие юниты FaceLock-доставки дозаполнены в identity-зону
+(список вставок — §6), сценический текст не менялся.
+
 ## 1. Атрибуция и FaceLock аудит (задача автора §6)
 
 - **F05-01…03 (OC), F05-04…21 (MAIN), F05-25…30 (EXP) — Илон (27 слотов).**
@@ -71,7 +77,7 @@ NEG-BASE, OC-CANON, FACELOCK-CONTROL, FACELOCK-VARIABILITY-REPORT, B01–B04
 | Тема автора | Персонаж | Обоснование канона | Что НЕ повторено |
 |---|---|---|---|
 | F05-01 BROKEN HALO (R+) | Nun Harrow | единственный «сакральный» OC ростера: монашеская рама лица, полумесяц, псалтырь — нимб собран из треснувших витражных сегментов на смещённой проволоке (сломанный предмет в её родном регистре часовни); R+ по канонной форме В44 — облачение распахнуто у груди, собрано брошью | нимб не «золотой обруч с трещиной»-клише; очки/полумесяц/псалтырь не сняты (анти_shield); witch-kin огонь — один сигнальный, не декоративный файер-шоу |
-| F05-02 MAINTENANCE (R+) | Nier | сервисный док вокруг неё: девять хвостов продеты через латунный веерный rig (раскладка-ширма = канонный закон вида), открытый wrap, широкий сервисный слинг под грудью, umbilicals к rig, панели и крепления рядом | «груда деталей» исключена: тело цело и читаемо (задача автора), меха-импланты в тело не добавлены (канон не расширялся); хвосты не limp/tangled (NEG) |
+| F05-02 MAINTENANCE (R+) | Nier | РЕМОНТНЫЙ ПАКЕТ 2026-12-29: AU-мехамусуме «Open Chassis» — почти полная разборка на сервисном столе (снятая броня, раскрытый торсовый каркас, открытая механическая спина, жгуты проводов, часть девяти хвостов открыта по сегментным рамам); тихое лисье лицо читаемо. Разборка объявлена alternate-universe interpretation — канон органической fox-kin не переписывается | девять хвостов доставлены («nine massive fox tails», NEG: single/two/three/extra tails); лисья идентичность (fox ears, lacquer-red eyes) — verbatim пакета; счётчик species-токенов информационно видит 1 слот с видом: литеральный токен «nine tails» не подстрока нового POS, гейты не затронуты |
 | F05-03 PRETTY UGLY (R+) | Ruuj | некрасивое держит красивое: осушенный фонтан, ил и нефтяная плёнка против перламутра кожи; жабры-пёрышки розовеют под весом воды — расовый закон «flush with load» как эмоция кадра | «грязная девушка»-клише обойдено: грязь — среда, струи смыва прочерчивают кожу; CL-DR-08 чёрное платье с разрезом — канон |
 
 Канон VERBATIM в identity-зоне POS (сигнатурные токены первых ~10 тегов);
@@ -80,23 +86,33 @@ anti_shield + neg_additions VERBATIM в NEG; adult woman в OC-промптах 
 (usage_policy oc-canon.json). Интерпретация MAINTENANCE на organic fox-kin: вся
 «разобранная конструкция» вынесена в док-оборудование (rig/панели/крепления/
 кабели), тело не разбирается — иначе нарушался бы канон вида; решение отмечено
-автору на вето в §7.
+автору на вето в §7. РЕШЕНИЕ АВТОРА (2026-12-29): вето реализовано заменой —
+F05-02 переписан ремонтным пакетом в AU-мехамусуме «Open Chassis»
+(alternate-universe interpretation); пункт §7 «принять/вето» закрыт заменой промпта.
 
 ## 3. Палитры (каталог, один доминант + один акцент на кадр; ни одной из B01–B04)
 
 | Слот | Палитра | Настроение |
 |---|---|---|
 | F05-01 | P51_RAIN_STAINED_GLASS | cathedral_rain_sacred |
-| F05-02 | P217_URUSHI_LACQUER | уруш: красно-чёрный лак держит один влажный блик на изгибе; свет — res |
+| F05-02 | P217_URUSHI_LACQUER | палитра сохранена (пакет её не менял): pearl-белый стол/титан/керамика, один лак-красный диагностический глоу |
 | F05-03 | P158_INSECT_SHELL_IRIDESCENT | the_shed_skin_world |
 | F05-04 | P187_BONE_PORCELAIN | relic-case calm — bone-pale fields, warm porcelain skin-light, one thi |
+| F05-05 | P185_SALT_GLASS | salt-glass pale light over oxblood velvet — минерализовавшаяся роскошь купальни (пакет) |
 | F05-06 | P107_LAST_WALTZ_AMBER | one-more-song-then-the-door |
+| F05-07 | P110_RIPOSTE_SILVER | cold silver reflections, deep navy shadows, one pale champagne highlight (пакет) |
 | F05-08 | P60_FIRE_ASH | fire_ash_aftermath |
+| F05-09 | P78_RUST_LULL | rust-orange and old-brass, patina-green shadows, one narrow warm shaft (пакет) |
 | F05-10 | P72_OPIUM_PLUM | drugged_decadent_lull |
+| F05-11 | P163_VERDIGRIS_PATINA | muted copper and patina-green with a single oxblood rose (пакет) |
 | F05-12 | P95_SPELLBOUND_LINEN | linen_that_remembers_the_spell |
+| F05-13 | P196_INK_LETHE | ink-black bleeding into paper-ivory fields, one vermilion route line (пакет) |
 | F05-14 | P183_VAULT_INK | vault-dark — ink-black air, brass dials striking thin lines, ivory pap |
+| F05-15 | P192_BRONZE_COIL | aged bronze and umber, one vivid red ribbon (пакет) |
 | F05-16 | P167_MOSS_GOLD | moss-gold wash — deep moss green under warm gold light, bark-brown str |
+| F05-17 | P174_ROSE_WINDOW | rose-window pink and plaster ivory with muted gold pigment (пакет) |
 | F05-18 | P162_GASLIGHT_BRASS | warm brass-gaslight wash — lamplit amber and burnished brass, soot in  |
+| F05-19 | P168_INK_SILVER | monochrome ink-blue and silver, one darkroom-red point (пакет) |
 | F05-20 | P53_OPULENT_DECADENCE | opulent_decadence_ripe |
 | F05-21 | P106_VELVET_ALIBI | the-dress-answers-later |
 | F05-25 | P254_SHOUSUGIBAN_CHAR | обжиг-хранитель: уголь ест блики, живая доска — единственный тёплый ак |
@@ -118,57 +134,45 @@ anti_shield + neg_additions VERBATIM в NEG; adult woman в OC-промптах 
 | F05-29 | принт-краситель в форме одежды держит R+ (CONDITIONAL семья body paint) | stain-print bralette-силуэт + открытый халат-рамка | three-quarter medium у кухонного стола | форма бралетта симметрична, кромки мокрые; читается вещью | принт плывёт в грязь / читается как настоящая одежда → не носитель |
 | F05-30 | разошедшаяся вышивка поверх банде: бахрома — фактура, носитель остаётся (A18-родич) | банде (носитель 1) + half-removed корсет (носитель 2) + нити как декоративный слой | close three-quarter вдоль линии корсета | нити падают редким приграничным слоем, банде читается | нити уплотняются в занавес и топят носитель / рисуют соски поверх ткани → X-риск |
 
-## 5. Danbooru tag experiment — лог (задача автора §5)
+## 5. Danbooru tag experiment — ОТМЕНЁН (ремонтный пакет автора, 2026-12-29)
 
-Формат: пары «контроль / вариант» с идентичными промптами и настройками,
-отличие — ровно один тег. Базовый POS/NEG батча не менялся. Столбцы «результат»
-и «оценка автора» заполняются ПОСЛЕ рендеров; до вердиктов победителей нет.
+A/B-дубли и NEG-пробы вытесняли production-карты: 8 из 18 MAIN-слотов были
+вариантами пар, ещё 2 — NEG-пробами. Пакет (inbox/FLASH-B05-REPAIR.md) отменил
+механику полностью:
 
-| Пара | Тег | Ожидаемый эффект | Фактический результат (рендер) | Оценка автора |
-|---|---|---|---|---|
-| F05-04 / F05-05 | anime coloring | чёткие кромки свет/тень на фарфоре и золоте; смягчения раскраски не будет | — | — |
-| F05-06 / F05-07 | absurdres | плотность и мелкая детализация рассыпанных жемчужин возрастает; при фиксированном размере рендера эффект может быть нулевым — фиксируется честно | — | — |
-| F05-08 / F05-09 | anime screencap | плоский «кадр из аниме»: цветовая контрастность и упрощение фонов; риск потери живописности дыма — фиксируется | — | — |
-| F05-10 / F05-11 | highly detailed (АБЛЯЦИЯ — удаление) | АБЛЯЦИЯ: тег уже в базовой конвенции батча — вариант проверяет его вклад удалением; ожидание: детализация меха падает незаметно, тег избыточен / или падает ощутимо | — | — |
-| F05-12 / F05-13 | modern anime | современная аниме-стилизация заявлена тегом; риск: тег-универсал без сигнала — ожидание минимального видимого эффекта | — | — |
-| F05-14 / F05-15 | score_9 | score_9 — тег семейства Pony: на Tsubaki.2 Pro ожидание нулевого/случайного эффекта; фиксируется честно | — | — |
-| F05-16 / F05-17 | overly detailed | самая чувствительная сцена к переполнению: ботанический хаос × «overly detailed»; риск — визуальный шум против читаемого силуэта | — | — |
-| F05-18 / F05-19 | score_8_up | нейтральная сцена для score_8_up в POS: ожидание нулевого эффекта на не-Pony модели | — | — |
+- контрольные слоты F05-04/06/08/10/12/14/16/18 остались самостоятельными
+  картами (промпты не тронуты; историческое слово «КОНТРОЛЬ пары» в тезисах
+  сохранено verbatim — очистка возможна отдельной правкой по слову автора);
+- вариантные слоты F05-05/07/09/11/13/15/17/19 заменены восемью независимыми
+  сценами (POS/NEG пакета verbatim);
+- F05-20/21 очищены от «score_9»/«score_8_up» в NEG и от NEG-экспериментного
+  слова в тезисах; концепты остались самостоятельными картами.
 
-NEG-эксперименты (точной пары нет — ограничение эксперимента, сравнение с базовым
-NEG остальных слотов):
-
-| Слот | Изменение NEG | Ожидание | Факт (рендер) | Оценка автора |
-|---|---|---|---|---|
-| F05-20 | «score_9» добавлен в NEG | score_9 в NEG: гипотеза — на не-Pony модели NEG-тег качества либо ничего, либо гасит соседние сигналы (закон №14); не считать заранее полезным | — | — |
-| F05-21 | «score_8_up» добавлен в NEG | score_8_up в NEG: та же гипотеза семейства Pony-тегов в негативе; сравнение с F05-20 при рендере | — | — |
-
-Ограничения, зафиксированные честно: (1) «highly detailed» уже в базовой конвенции
-хвоста — проверяется абляцией (удалением в варианте), не добавлением; (2) NEG-пробы
-одиночные (бюджет MAIN не позволил NEG-пары); (3) score_9/score_8_up — теги семейства
-Pony, поведение Tsubaki.2 Pro (не Pony) не подтверждено — нулевой эффект не считается
-провалом гипотезы.
+Победителей тегов НЕ объявлено, ни один тег не валидирован (рендеры пар не
+проводились). Будущие тег-эксперименты — отдельный небольшой непроизводственный
+микротест, не за счёт production-слотов (кандидат формы — контрольная серия
+T1–T3, docs/FACELOCK-B04-RENDER-ANALYSIS.md §6).
 
 ## 6. FaceLock проводка (v1.1.0 продолжение — без рефакторинга)
 
 | Слот | Токен | Зачем |
 |---|---|---|
 | F05-04 | FACE:soft+full-cheeks | мягкая округлая геометрия; акценты: full cheeks |
-| F05-05 | FACE:soft+full-cheeks | мягкая округлая геометрия; акценты: full cheeks |
+| F05-05 | FACE:sharp+sanpaku | собранная острая геометрия; акценты: sanpaku |
 | F05-06 | FACE:elegant+full-lips | утончённые пропорции; акценты: full lips |
-| F05-07 | FACE:elegant+full-lips | утончённые пропорции; акценты: full lips |
+| F05-07 | FACE:soft+jitome | мягкая округлая геометрия; акценты: jitome |
 | F05-08 | FACE:elegant+thin-eyebrows | утончённые пропорции; акценты: thin eyebrows |
-| F05-09 | FACE:elegant+thin-eyebrows | утончённые пропорции; акценты: thin eyebrows |
+| F05-09 | FACE:core+defined-nose+sanpaku | чистый Core + акценты без профильной геометрии; акценты: defined nose, sanpaku |
 | F05-10 | FACE:mature+hollow-cheeks | зрелые пропорции лица; акценты: hollow cheeks |
-| F05-11 | FACE:mature+hollow-cheeks | зрелые пропорции лица; акценты: hollow cheeks |
+| F05-11 | FACE:elegant+thick-eyebrows | утончённые пропорции; акценты: thick eyebrows |
 | F05-12 | FACE:core+defined-nose+full-lips | чистый Core + акценты без профильной геометрии; акценты: defined nose, full lips |
-| F05-13 | FACE:core+defined-nose+full-lips | чистый Core + акценты без профильной геометрии; акценты: defined nose, full lips |
+| F05-13 | FACE:mature+defined-nose | зрелые пропорции лица; акценты: defined nose |
 | F05-14 | FACE:sharp+thick-eyebrows | собранная острая геометрия; акценты: thick eyebrows |
-| F05-15 | FACE:sharp+thick-eyebrows | собранная острая геометрия; акценты: thick eyebrows |
+| F05-15 | FACE:dreamy+full-cheeks | shoujo-декоративная эстетика; акценты: full cheeks |
 | F05-16 | FACE:dreamy+round-face | shoujo-декоративная эстетика; акценты: round face |
-| F05-17 | FACE:dreamy+round-face | shoujo-декоративная эстетика; акценты: round face |
-| F05-18 | FACE:off | контроль off-пара |
-| F05-19 | FACE:off | контроль off-пара |
+| F05-17 | FACE:core+full-lips | чистый Core + акценты без профильной геометрии; акценты: full lips |
+| F05-18 | FACE:off | единственный off-слот (контроль без face-слоя) |
+| F05-19 | FACE:elegant+sanpaku | утончённые пропорции; акценты: sanpaku |
 | F05-20 | FACE:core+defined-nose+sanpaku | чистый Core + акценты без профильной геометрии; акценты: defined nose, sanpaku |
 | F05-21 | FACE:elegant+sanpaku | утончённые пропорции; акценты: sanpaku |
 | F05-25 | FACE:mature+defined-nose | зрелые пропорции лица; акценты: defined nose |
@@ -178,15 +182,23 @@ Pony, поведение Tsubaki.2 Pro (не Pony) не подтверждено
 | F05-29 | FACE:dreamy+full-cheeks | shoujo-декоративная эстетика; акценты: full cheeks |
 | F05-30 | FACE:sharp+sanpaku | собранная острая геометрия; акценты: sanpaku |
 
-Распределение: 22 FACE-слота (elegant×6, core×4, soft×3, mature×3, sharp×3,
-dreamy×3) + FACE:off пара F05-18/19; CAP 2 соблюдён; несовместимые пары не
-собирались (валидатор); delivery каждого токена проверяется preflight (fail до
-рендера при потере юнита).
+Распределение (после ремонтного пакета): 23 FACE-слота (elegant×6, core×5,
+soft×3, mature×3, sharp×3, dreamy×3) + FACE:off F05-18 (единственный off);
+CAP 2 соблюдён; несовместимые пары не собраны (валидатор); delivery каждого
+токена проверяется preflight (fail до рендера при потере юнита).
+Дозаправка доставки (пакет задал POS прозой без полных юнитов профилей;
+сценический текст не тронут): F05-05 POS += tsurime, narrowed eyes / NEG +=
+tareme; F05-07 POS += tareme, small nose, small mouth / NEG += tsurime;
+F05-11 и F05-19 POS += long eyelashes, pointy chin, small nose; F05-13 POS +=
+half-closed eyes, lipstick, defined jawline; F05-15 POS += sparkling eyes,
+long eyelashes, large soft gaze. F05-09/F05-17 (core-токены) доставлялись
+пакетом как есть.
 
 ## 7. Вердикты автора — рендер-приёмка (заполняется после рендеров)
 
-- Пары A/B: какой тег дал видимый эффект — в прилавок/verdicts.
-- NEG-пробы: score_9/score_8_up в NEG — оставить/убрать.
-- FaceLock: различимость структурных акцентов на B05-полке (eye pass).
-- OC-тройка: попадание в тему (BROKEN HALO / MAINTENANCE / PRETTY UGLY).
-- Решение по интерпретации MAINTENANCE (§2, строка Nier) — принять/вето.
+- Пары A/B — ОТМЕНЕНЫ ремонтным пакетом 2026-12-29 (§5); вердикт по тегам не требуется.
+- NEG-пробы score_9/score_8_up — сняты ремонтным пакетом (F05-20/21 очищены).
+- FaceLock: различимость структурных акцентов на B05-полке (eye pass) — в силе.
+- OC-тройка: попадание в тему (BROKEN HALO / MAINTENANCE / PRETTY UGLY) — в силе.
+- Решение по интерпретации MAINTENANCE — РЕШЕНО автором заменой: F05-02 → AU-мехамусуме «Open Chassis» (§2).
+- Перерендер: только F05-02 и F05-05/07/09/11/13/15/17/19; остальные промпты и уже сделанные рендеры не менялись.

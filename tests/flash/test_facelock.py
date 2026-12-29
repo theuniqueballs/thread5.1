@@ -495,7 +495,9 @@ NEG: low quality
             "FLASH-B02.md": 0,
             "FLASH-B03.md": 20,
             "FLASH-B04.md": 22,
-            "FLASH-B05.md": 22,
+            # ремонтный пакет автора 2026-12-29: off-пара F05-18/19 распущена
+            # (F05-19 → elegant+sanpaku), F05-18 остался единственным off
+            "FLASH-B05.md": 23,
         }
         for f in list((ROOT / "batches").glob("T5-*.md")) + \
                  [p for p in (ROOT / "batches").glob("FLASH-*.md")
