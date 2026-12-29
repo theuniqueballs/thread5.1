@@ -14,7 +14,8 @@
     "flash:doctor": "python3 tools/flash_doctor.py",
     "flash:checksums": "python3 tools/reference_checksums.py --check",
     "flash:crosswalk": "python3 tools/build_calibration_crosswalk.py",
-    "flash:oc-audit": "python3 tools/oc_audit.py"
+    "flash:oc-audit": "python3 tools/oc_audit.py",
+    "flash:rating-check": "python3 tools/rating_check.py"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.3.2",

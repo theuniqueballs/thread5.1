@@ -28,6 +28,8 @@ DOC_WHITELIST = [
     "FACELOCK", "FACELOCK-CONTROL",
     # ef6766f: авторская ретроспектива B01/B02 (подключена к Memory PHASE A 2026-12-27)
     "FLASH-B01-B02-RETROSPECTIVE",
+    # NOAH FLASH RECOVERY (2026-12-29): сводка аудита, постмортем B05, аудит рейтингов
+    "FLASH-NOAH-AUDIT", "FLASH-B05-POSTMORTEM", "FLASH-RATING-AUDIT",
 ]
 
 GREG_SHAS = {

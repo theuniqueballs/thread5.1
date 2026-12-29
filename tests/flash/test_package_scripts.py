@@ -22,6 +22,7 @@ FILE_TARGETS = {
     "flash:checksums": "tools/reference_checksums.py",
     "flash:crosswalk": "tools/build_calibration_crosswalk.py",
     "flash:oc-audit": "tools/oc_audit.py",
+    "flash:rating-check": "tools/rating_check.py",
     "flash:doctor": "tools/flash_doctor.py",
 }
 TOOLING = {"dev", "build", "start", "lint", "typecheck", "flash:test"}

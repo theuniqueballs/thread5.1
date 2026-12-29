@@ -218,9 +218,10 @@ NEG: child, loli, underage, nipples visible, exposed nipples, male, penis, fully
   реестровый пакет, human-геометрия лица через FACE:soft); видовых клише
   kitsune/cat/wolf нет; кукольная природа фарфоровой кина — species-слой, а не
   вопрос FaceLock
-- FaceLock v1.1.0: 22 слота с FACE (elegant×6, core×4, soft×3, mature×3, sharp×3,
-  dreamy×3) + FACE:off контрольная пара F05-18/19 (SFW-пара как продолжение
-  off-практики B04) + F05-01…03 OC и блок Грега без токена (канон/фрагмент);
+- FaceLock v1.1.0: 23 слота с FACE (elegant×6, core×5, soft×3, mature×3, sharp×3,
+  dreamy×3) + FACE:off F05-18 (единственный off; F05-19 — FACE:elegant+sanpaku
+  ремонтным пакетом, прежняя off-пара распущена) + F05-01…03 OC и блок Грега
+  без токена (канон/фрагмент);
   структурные акценты v1.1.0 в 9 слотах: full-lips×3, defined-nose×3, full-cheeks×2,
   thin-eyebrows, thick-eyebrows×2, hollow-cheeks, round-face; глазные: sanpaku×3,
   jitome, sparkling/long/large-грdreamy-пакета, half-closed/lipstick/defined-jawline
@@ -231,11 +232,10 @@ NEG: child, loli, underage, nipples visible, exposed nipples, male, penis, fully
 - Палитры: 19 каталог-ID, ни одна не повторяет B01–B04 (сводка в PROVENANCE §3);
   один доминант + один акцент на кадр, без двух-источниковых миксов;
   P217_URUSHI_LACQUER — канонная палитра Nier
-- TAG EXPERIMENT: 8 пар A/B + 2 NEG-пробы; точная парность (идентичный промпт ± 1
-  тег); «highly detailed» проверяется абляцией — тег принадлежит базовой конвенции
-  хвоста, добавлять его дважды бессмысленно; базовый POS/NEG остальных слотов
-  без изменений; рендер-результаты и авторские оценки — PROVENANCE §5, до вердиктов
-  ни один тег не считается победителем
+- TAG EXPERIMENT: ОТМЕНЁН ремонтным пакетом автора (FLASH-B05-REPAIR, 2026-12-29) —
+  8 A/B-дублей и 2 NEG-пробы распущены, слоты заменены независимыми production-сценами;
+  score_9/score_8_up выведены из NEG; победителей тегов НЕ объявлено, ни один тег не
+  валидирован; рендеры и авторские оценки — PROVENANCE §5/§7
 - EXP F05-25…30 — шесть независимых R+ механизмов повреждения (оседающий пепел +
   лента, воск-камеи, сырая бумага-оттиск, сетка нитей-наследия, ягодный принт-
   бралетт, разошедшаяся вышивка поверх банде) с критериями Hypothesis → Mechanism →
@@ -246,5 +246,5 @@ NEG: child, loli, underage, nipples visible, exposed nipples, male, penis, fully
   no male bodies, no penises (закон фрагмента Грега)
 - No SOL prose, no dual-layer (голый подслой заявлен позитивно в POS: nothing
   underneath/no bra), adults only, anti-wash в каждом NEG; F03-20 не цитируется
-**Next:** авторский рендер-прогон (пары A/B renders + eye pass по FaceLock) →
+**Next:** авторский рендер-прогон (рендеры самостоятельных карт + eye pass по FaceLock) →
 вердикты в прилавке → PROVENANCE §5/§7 заполняются фактом.

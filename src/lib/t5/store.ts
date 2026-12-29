@@ -352,6 +352,8 @@ const DOC_WHITELIST = [
   // ── ef6766f (2026-12-26): авторская ретроспектива B01/B02 — в whitelist
   // не попала (файл на диске, API 404; находка PHASE A 2026-12-27) ──
   'FLASH-B01-B02-RETROSPECTIVE',
+  // ── NOAH FLASH RECOVERY (2026-12-29): сводка, постмортем B05, аудит рейтингов ──
+  'FLASH-NOAH-AUDIT', 'FLASH-B05-POSTMORTEM', 'FLASH-RATING-AUDIT',
 ] as const;
 export type DocName = (typeof DOC_WHITELIST)[number];
 

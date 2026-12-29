@@ -101,7 +101,7 @@ event, never silently.
 - **Правила платформы**: Yodayo/PixAI сами метят и фильтруют по
   рейтингу — разъяснения площадки проверять.
 
-Full map: `specs/rating-techniques.json` (104 приёма, блоки 1–10,
+Full map: `specs/rating-techniques.json` (166 тег-карт, блоки 1–10,
 efficacy ●/○ по тирам) — конституция §4-поправка.
 
 ## RENDER LAW v1.3.0 (вердикт T4-05, 2026-09-23)

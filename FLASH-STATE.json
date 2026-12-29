@@ -44,7 +44,7 @@
    "ui_pack": "batches/T5-60.md (POS/NEG вербатим; мета нормализована под парсер)"
   }
  },
- "counter_batches": ["FLASH-B01", "FLASH-B02", "T5-59", "T5-60"],
+ "counter_batches": ["FLASH-B01", "FLASH-B02", "FLASH-B03", "FLASH-B04", "FLASH-B05", "T5-59", "T5-60"],
  "flash_production_batches": {
   "FLASH-B01": {
    "name": "EYE CANDY",
@@ -67,6 +67,36 @@
    "provenance": "batches/FLASH-B02-PROVENANCE.md",
    "born": "2026-12-26",
    "note": "второй производственный батч FLASH; F02-28…F02-33 — X-блок Грега (фрагмент inbox/FLASH-B02-GREG-X.md, коммит 717140b, 2026-12-26, включён verbatim); OC-тройка Rue/Zia/Noxx (вне тройки B01, Sue не тронут); ракурсы VOLT/EXQ расширены задними/боковыми/низкими по фидбеку автора к EYE CANDY; parser.test.ts обобщён: prefix FNN выводится из имени файла FLASH-BNN"
+  },
+  "FLASH-B03": {
+   "name": "WETWARE",
+   "mode": "FLASH",
+   "card_prefix": "F03-",
+   "slots": 33,
+   "grammar": "3 OC + 21 MAIN + 9 EXP",
+   "provenance": "batches/FLASH-B03-PROVENANCE.md",
+   "born": "2026-12-27",
+   "note": "третий производственный батч FLASH (запись добавлена в маркер при NOAH-аудите 2026-12-29): первая проводка FACE-токенов (20 слотов + FACE:off) после ADDENDUM 2026-12-27; маркер ранее не отражал B03–B05 — исправлено"
+  },
+  "FLASH-B04": {
+   "name": "ENDLESS VOID",
+   "mode": "FLASH",
+   "card_prefix": "F04-",
+   "slots": 33,
+   "grammar": "3 OC + 21 MAIN + 9 EXP",
+   "provenance": "batches/FLASH-B04-PROVENANCE.md",
+   "born": "2026-12-28",
+   "note": "четвёртый производственный батч FLASH (запись добавлена при NOAH-аудите 2026-12-29): проводка структурных акцентов v1.1.0 (Матрица C, задача автора FLASH-B04 PART 1), 22 FACE-слота + FACE:off; вербальная приёмка автора — docs/FACELOCK-B04-RENDER-ANALYSIS.md, тарифных вердиктов в прилавке нет"
+  },
+  "FLASH-B05": {
+   "name": "BEAUTIFUL DAMAGE",
+   "mode": "FLASH",
+   "card_prefix": "F05-",
+   "slots": 33,
+   "grammar": "3 OC + 21 MAIN + 9 EXP",
+   "provenance": "batches/FLASH-B05-PROVENANCE.md",
+   "born": "2026-12-29",
+   "note": "пятый производственный батч FLASH (запись добавлена при NOAH-аудите 2026-12-29); применён ремонтный пакет автора (inbox/FLASH-B05-REPAIR.md, 2026-12-29): A/B-пары и NEG-пробы распущены, F05-02 и F05-05/07/09/11/13/15/17/19 заменены независимыми сценами; 23 FACE-слота + FACE:off F05-18; вердикты — PROVENANCE §7 после рендеров"
   }
  },
  "preflight": "tools/preflight.py (лёгкие проверки: структура батча, слоты, POS/NEG, уникальность id, ссылки на канон, файлы, опц. UI smoke)",

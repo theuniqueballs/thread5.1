@@ -120,8 +120,12 @@ export const T5_DOCS: T5DocMeta[] = [
   { name: 'SPECIES', title: 'ВИДЫ · SPECIES', hint: '74 вида (кины): R-код, статус, анатомия pos_tags, clarifiers, хуки гардероба и света', group: 'memory' },
   // ── FACELOCK ADDENDUM (2026-12-27): навигация Memory — реестр и контрольная серия ──
   // (whitelist/SPEC_DOCS были, кнопок сайдбара не было — находка PHASE A)
-  { name: 'FACELOCK', title: 'FACELOCK', hint: 'реестр лица: Core, 5 современных профилей, 15 акцентов, археология старого слоя', group: 'memory' },
+  { name: 'FACELOCK', title: 'FACELOCK', hint: 'реестр лица: lite-строка по умолчанию, полный реестр (Core, 5 современных профилей, 25 акцентов), археология старого слоя', group: 'memory' },
   { name: 'FACELOCK-CONTROL', title: 'FACELOCK-КОНТРОЛЬ', hint: 'матрицы A/B контрольной серии: copy-ready POS/NEG, лист оценки, журнал рендеров', group: 'memory' },
   // ── ef6766f (2026-12-26): авторская ретроспектива B01/B02 — файл был, навигации не было ──
   { name: 'FLASH-B01-B02-RETROSPECTIVE', title: 'РЕТРОСПЕКТИВА B01/B02', hint: 'авторские вердикты, сравнение батчей, разбор 11 R+, уроки для следующего батча', group: 'memory' },
+  // ── NOAH FLASH RECOVERY (2026-12-29): сводка внедрения + два снимка замера ──
+  { name: 'FLASH-NOAH-AUDIT', title: 'NOAH-АУДИТ', hint: 'сводка восстановления: FaceLock Lite v1.2.0, рейтинги, MAIN/EXP, что внедрено и что нет', group: 'memory' },
+  { name: 'FLASH-B05-POSTMORTEM', title: 'ПОСТМОРТЕМ B05', hint: 'почему MAIN однороден, а EXP сработал: замеры, двигатели, что чинить в планировании', group: 'memory' },
+  { name: 'FLASH-RATING-AUDIT', title: 'АУДИТ РЕЙТИНГОВ', hint: 'карта рейтингового знания: механики R+, статусы доказательности, устаревшее, разрывы', group: 'memory' },
 ];

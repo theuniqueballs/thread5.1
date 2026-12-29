@@ -80,6 +80,80 @@ def core() -> dict:
     return _load()["core"]
 
 
+# ------------------------------------------- FaceLock Lite (NOAH §II, 2026-12-29)
+
+# Токен lite: FACE:lite | FACE:lite+<один простой акцент>. Профили и акценты
+# 1.1.0 в lite автоматически НЕ подключаются — материал 5.2.
+LITE_CODE = "lite"
+
+
+def default_mode() -> str:
+    """Режим слоя по умолчанию: lite (простая старая фейс-линия) | full (1.1.0)."""
+    return _load().get("default_mode") or "full"
+
+
+def lite() -> dict:
+    """Блок lite: шаблон старой фейс-строки T5-38/39, скелет POS, стиль-пара NEG."""
+    return _load().get("lite") or {}
+
+
+def lite_pos_units() -> list[str]:
+    """Обязательный скелет POS lite-строки (цвет/выражение — слоты шаблона)."""
+    return list(lite().get("pos_skeleton") or [])
+
+
+def lite_neg_units() -> list[str]:
+    return list(lite().get("neg_units") or [])
+
+
+def lite_accent_cap() -> int:
+    return int(lite().get("accent_cap") or 1)
+
+
+# «<цвет> anime eyes <выражение>» — доставка lite-строки в фактический POS
+LITE_EYES_RE = re.compile(
+    r"\b([a-z][a-z0-9-]*) anime eyes\b(\s+[a-z][a-z0-9-]+)?", re.I)
+
+
+def _lite_delivery_issues(pos_text: str) -> list[str]:
+    """Аудит фактического POS (не только реестра): якорь стиля, цвет и
+    выражение при «anime eyes», малые нос и рот — скелет lite."""
+    m = LITE_EYES_RE.search(pos_text or "")
+    if not m:
+        return ["доставка lite: POS не несёт «<цвет> anime eyes <выражение>» "
+                "(шаблон lite: " + str(lite().get("template") or "") + ")"]
+    if not m.group(2):
+        return ["доставка lite: у «anime eyes» нет слова выражения "
+                "(шаблон lite требует <цвет> anime eyes <выражение>)"]
+    return []
+
+
+def _lite_leak_notes(pos_text: str, declared_accents: list[str] | None = None) -> list[str]:
+    """NOAH §II: профили и акценты 1.1.0 не должны «прилипать» к стандартному
+    FLASH-промпту. Пакет lite их не отдаёт — эта проверка смотрит ФАКТИЧЕСКИЙ
+    POS lite-слота и говорит, если там оказался юнит профиля/акцента, не
+    объявленный токеном (advisory, не гейт: рендер-доказательства нет)."""
+    low = (pos_text or "").lower()
+    if not low:
+        return []
+    skeleton = {u.lower() for u in lite_pos_units()}
+    allowed = {accent_tag(a).lower() for a in (declared_accents or [])}
+    leaks: list[str] = []
+    for p in profiles():
+        for u in profile_units(p):
+            ul = u.lower()
+            if ul in skeleton or ul in allowed:
+                continue
+            if ul in low:
+                leaks.append(f"«{u}» ({p['code']})")
+    if not leaks:
+        return []
+    return ["advisory: lite-слот несёт юниты полного реестра 1.1.0 — "
+            + ", ".join(dict.fromkeys(leaks))
+            + " — профиль/акцент прилип к стандартному промпту (NOAH §II: "
+              "материал 5.2 подключается только явным FACE-токеном)"]
+
+
 def profiles() -> list[dict]:
     return _load()["profiles"]
 
@@ -142,12 +216,13 @@ def parse_token(token: str) -> dict:
         return {"off": True, "profile": None, "accents": []}
     parts = body.split("+")
     prof = parts[0]
-    known_profiles = {"core"} | {p["code"] for p in profiles()}
+    known_profiles = {"core", LITE_CODE} | {p["code"] for p in profiles()}
     known_accents = {a["id"] for a in accents()}
+    cap = lite_accent_cap() if prof == LITE_CODE else (_load().get("accent_cap") or 2)
     return {"off": False, "profile": prof,
             "accents": parts[1:],
             "invalid": prof not in known_profiles
-            or len(parts) - 1 > (_load().get("accent_cap") or 2)
+            or len(parts) - 1 > cap
             or any(a not in known_accents for a in parts[1:])}
 
 
@@ -179,13 +254,21 @@ def slot_face_bundle(token: str | None) -> dict | None:
         return {"off": True, "pos_units": [], "neg_units": [],
                 "accents": [], "issues": []}
     issues: list[str] = []
+    is_lite = t["profile"] == LITE_CODE
     prof = get_profile(t["profile"])
-    pos_units = list(core_pos_units())
-    if prof is not None:
-        pos_units += list(profile_units(prof))
-    neg_units = list(core_neg_units())
-    if prof is not None:
-        neg_units += list(profile_neg_units(prof))
+    if is_lite:
+        # lite: ТОЛЬКО простая строка старой школы — ни профилей, ни Core-опций
+        pos_units = lite_pos_units()
+        neg_units = lite_neg_units()
+        if not pos_units or not neg_units:
+            return {"issues": [f"токен «{token}» — блок lite отсутствует в реестре"]}
+    else:
+        pos_units = list(core_pos_units())
+        if prof is not None:
+            pos_units += list(profile_units(prof))
+        neg_units = list(core_neg_units())
+        if prof is not None:
+            neg_units += list(profile_neg_units(prof))
     for aid in t["accents"]:
         pos_units.append(accent_tag(aid))
     # дубли: акцент уже несётся профилем/ядром — шум, не ошибка
@@ -205,8 +288,10 @@ def slot_face_bundle(token: str | None) -> dict | None:
                 f"несовместимая пара «{t1}» + «{t2}» — противоположные "
                 "характеристики не собираются ради количества тегов")
     return {"off": False, "profile": t["profile"],
-            "profile_name": prof["name"] if prof else (
-                core().get("name") if t["profile"] == "core" else None),
+            "mode": LITE_CODE if is_lite else "full",
+            "profile_name": (lite().get("name") if is_lite else
+                             (prof["name"] if prof else (
+                                 core().get("name") if t["profile"] == "core" else None))),
             "accents": t["accents"],
             "pos_units": pos_units, "neg_units": neg_units,
             "issues": issues}
@@ -258,6 +343,11 @@ def plan_face(slot_id: str | None = None,
     if bundle.get("off"):
         out["notes"].append("FACE:off — слой отключён для эксперимента")
         return out
+    if bundle.get("mode") == LITE_CODE:
+        out["notes"].append(
+            "FaceLock Lite: простая фейс-строка старой школы; профили и "
+            "акценты 1.1.0 автоматически НЕ подключаются (материал 5.2) — "
+            "только явный FACE-токен")
     if is_oc_slot:
         out["notes"].append(
             "OC-слот: профиль подчинён канону — утверждённые черты лица "
@@ -281,6 +371,12 @@ def plan_face(slot_id: str | None = None,
         out["issues"].append(
             "доставка: NEG не несёт гарды токена " + token + ": "
             + ", ".join(missing_neg))
+    # lite-доставка (NOAH §II): шаблон требует <цвет> anime eyes <выражение>
+    if bundle.get("mode") == LITE_CODE:
+        for i in _lite_delivery_issues(pos_text):
+            out["decision"] = "blocked"
+            out["issues"].append(i)
+        out["notes"].extend(_lite_leak_notes(pos_text, bundle.get("accents")))
     # ретро-маркеры в POS face-слота (ADDENDUM 2 §1)
     if RETRO_POS_RE.search(pos_text or "") and INTENTIONAL_RETRO not in (pos_text or ""):
         out["decision"] = "blocked"
@@ -404,6 +500,10 @@ def validate() -> list[str]:
             all_units.append((p["code"] + "-neg", u))
     for a in accents():
         all_units.append(("accent:" + a["id"], a["canonical"]))
+    for u in lite().get("pos_skeleton") or []:
+        all_units.append(("lite", u))
+    for u in lite().get("neg_units") or []:
+        all_units.append(("lite-neg", u))
     for src, u in all_units:
         low = u.lower()
         if RETRO_POS_RE.search(low):
@@ -424,6 +524,29 @@ def validate() -> list[str]:
     for fixator in ("small nose", "small mouth"):
         if fixator in core_low:
             problems.append(f"core: форма-фиксатор «{fixator}» в Core (анти-клон закон)")
+    # lite (v1.2.0, NOAH §II): возвращённая старая фейс-строка — скелет POS,
+    # стиль-пара NEG без photorealistic, кап акцентов 1; профили/акценты
+    # 1.1.0 не удалены (материал 5.2) и в lite автоматически не подключаются.
+    lt = lite()
+    if not lt:
+        problems.append("lite: блок отсутствует в реестре (v1.2.0)")
+    else:
+        skel = [u.lower() for u in lt.get("pos_skeleton") or []]
+        for need in ("stylized 2d anime face", "anime eyes",
+                     "small nose", "small mouth"):
+            if need not in skel:
+                problems.append(f"lite: в скелете POS нет «{need}»")
+        lneg = [u.lower() for u in lt.get("neg_units") or []]
+        for need in ("3d face", "realistic facial structure"):
+            if need not in lneg:
+                problems.append(f"lite: в NEG нет стиль-пары «{need}»")
+        if any("photorealistic" in u for u in lneg):
+            problems.append(
+                "lite: «photorealistic» в NEG (приказ автора 2026-12-12 — "
+                "не возвращать)")
+        if int(lt.get("accent_cap") or 0) != 1:
+            problems.append(
+                f"lite: кап акцентов {lt.get('accent_cap')} (должен быть 1)")
     incompat = _load().get("incompatible_pairs") or []
     for a1, a2 in incompat:
         for x in (a1, a2):
@@ -440,6 +563,13 @@ def audit() -> dict:
         st[p.get("status", "?")] = st.get(p.get("status", "?"), 0) + 1
     return {
         "version": d.get("version"),
+        "default_mode": d.get("default_mode"),
+        "lite": {
+            "template": lite().get("template"),
+            "pos_skeleton": lite_pos_units(),
+            "neg_units": lite_neg_units(),
+            "accent_cap": lite_accent_cap(),
+        },
         "core_pos": core_pos_units(),
         "core_pos_optional": [u["tag"] for u in core().get("pos_units_optional") or []],
         "core_neg": core_neg_units(),
@@ -458,6 +588,8 @@ if __name__ == "__main__":
     import sys
     a = audit()
     print(f"FaceLock {a['version']} · Core POS {a['core_pos']} / NEG {a['core_neg']}")
+    print(f"режим по умолчанию: {a['default_mode']} · lite POS {a['lite']['pos_skeleton']} "
+          f"/ NEG {a['lite']['neg_units']} (кап {a['lite']['accent_cap']})")
     print(f"профили: {a['profiles']} · статусы: {a['profile_statuses']}")
     print(f"акценты: {a['accents']} (кап {a['accent_cap']}) · "
           f"несовместимые пары: {a['incompatible_pairs']}")

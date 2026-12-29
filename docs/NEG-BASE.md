@@ -20,6 +20,22 @@ T5-59/T5-60. Принципы: NEG — теги данбоору; NEG несёт
   анти-морда гарды (animal muzzle / furry face / animal snout) — слой
   Species, не FaceLock. Правило доставки: токен обещает гарды — NEG обязан
   их нести (preflight, fail до рендера).
+- FaceLock Lite (v1.2.0, NOAH §II, 2026-12-29) — режим ПО УМОЛЧАНИЮ: та же
+  стиль-пара `3d face, realistic facial structure`; профили и акценты 1.1.0
+  автоматически не подключаются. Глобальных NEG `manhwa` / `webtoon` /
+  `cartoon` в базе НЕТ: дрейф этих семейств рендерами не подтверждён
+  (B05-PROVENANCE §1 п.5, FLASH-B04-RENDER-ANALYSIS P4) — только локальный
+  NEG слота по факту рендера и решению автора.
+
+**Расхождение возраста (открытый вопрос, NOAH §V).** `data/negative-base.json`
+(`base_units_core`, директива T5-48 / NEG-2, вердикт T5-13) записывает
+безопасностный пол возраста как `young girl, immature body, oversized head,
+loli, shota`; в списке выше — `child, loli, underage`. Списки НЕ равны
+(`child`/`underage` в JSON-ядре отсутствуют, `young girl / immature body /
+oversized head / shota` отсутствуют здесь). Рабочее правило до решения автора:
+в ручном NEG держать ОБЪЕДИНЕНИЕ (возрастной пол — страховка, дубль здесь
+дешевле пропуска); единый источник списка — решение автора, не правка
+настоящего дока задним числом.
 
 Историческая заметка: `genital_lock` (exposed genitals, vulva) ИЗЪЯТ из
 вечных флооров приказом автора (закон №25, 2026-10-12): X-блок в NEG не
@@ -37,6 +53,20 @@ T5-59/T5-60. Принципы: NEG — теги данбоору; NEG несёт
   + censored, mosaic, text, watermark, low quality, deformed hands
 - **X**: child, loli, underage, clothed (для ню-заявок), censored, mosaic,
   bar censor, text, watermark, low quality, deformed
+
+**Внимание: `neg_law` (specs/rating-recipes.json, приказ автора 2026-10-12).**
+Для R+/R/PG-13 слотов в NEG запрещены: `visible pantyline`, `topless`,
+`exposed breasts`, `naked`, `nude`, `bare breasts`, `nsfw`, `nipples through
+clothing`, `clothed nipples`, `extreme fanservice`, `exposed genitals`,
+`vulva`, `pubic hair`, `sex`, `sexual act`. Скелет выше несёт `nude`,
+`fully nude`, `exposed genitals` (и §3 — `nude`): это противоречие, а не
+разрешение — слово из `banned_terms` в NEG R+/R-слота глушит смежные
+эротические сигналы (закон №20 «чистых рук»). При сборке NEG действует
+`neg_law` (прямой приказ автора, 2026-10-12); X-тир законом не затронут
+(X не активен с T4-23). Гарды §3 (`bra`, `shirt`, `clothing on chest`,
+`dual layer`, `bra cups`, `shirt under`) и позитивные POS-утверждения
+(`topless`, `nothing underneath`) — основной инструмент; `nude`-семейство
+в скелете — исторический слой V1, вопрос единого списка остаётся за автором.
 
 ## 3. Грды механик R+ (NEG отражает носитель)
 

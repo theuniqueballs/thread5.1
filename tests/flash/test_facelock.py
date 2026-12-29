@@ -47,7 +47,10 @@ REGISTRY = json.loads((ROOT / "data" / "facelock.json").read_text(encoding="utf-
 
 class TestRegistryIntegrity(unittest.TestCase):
     def test_version_and_law(self):
-        self.assertEqual(REGISTRY["version"], "1.1.0")
+        # v1.2.0: FaceLock Lite — возврат простой фейс-строки старой школы
+        # (NOAH §II, 2026-12-29); профили/акценты 1.1.0 сохранены как 5.2.
+        self.assertEqual(REGISTRY["version"], "1.2.0")
+        self.assertEqual(REGISTRY["default_mode"], "lite")
         self.assertIn("ANIME FACE CONSISTENCY", REGISTRY["born"])
         self.assertIn("ADDENDUM 2", REGISTRY["born"])
         # v1.1.0: вариативность структуры лица (задача автора FLASH-B04 PART 1)
@@ -627,8 +630,9 @@ class TestControlSeries(unittest.TestCase):
 class TestPreflightGreen(unittest.TestCase):
     def test_preflight_exit_zero(self):
         import subprocess
+        import sys
         r = subprocess.run(
-            ["python3", str(ROOT / "tools" / "preflight.py")],
+            [sys.executable, str(ROOT / "tools" / "preflight.py")],
             capture_output=True, text=True, timeout=120)
         self.assertEqual(r.returncode, 0, r.stdout[-2000:] + r.stderr[-500:])
         self.assertIn("facelock.json: Core POS", r.stdout)
@@ -640,6 +644,143 @@ class TestRegistryWeight(unittest.TestCase):
     def test_registry_compact(self):
         size = (ROOT / "data" / "facelock.json").stat().st_size
         self.assertLess(size, 64 * 1024, f"реестр разросся: {size} B")
+
+
+class TestFaceLockLite(unittest.TestCase):
+    """v1.2.0 (NOAH §II, 2026-12-29): возврат к простой фейс-строке старой школы.
+
+    Lite — дефолтный режим: одна строка POS в identity-зоне по шаблону T5-38/39,
+    стиль-пара NEG без photorealistic, кап простых акцентов 1. Профили и
+    Feature Accents 1.1.0 сохранены в реестре (материал 5.2) и в lite-слотах
+    автоматически НЕ подключаются — только явным FACE-токеном.
+    """
+
+    def test_lite_mode_is_default(self):
+        self.assertEqual(REGISTRY["default_mode"], "lite")
+        self.assertEqual(fl.default_mode(), "lite")
+
+    def test_lite_block_shape(self):
+        lt = REGISTRY["lite"]
+        self.assertEqual(lt["template"],
+                         "stylized 2D anime face, <цвет> anime eyes <выражение>, "
+                         "small nose, small mouth, <необязательный простой акцент>")
+        self.assertEqual(lt["pos_skeleton"],
+                         ["stylized 2D anime face", "anime eyes",
+                          "small nose", "small mouth"])
+        self.assertEqual(lt["neg_units"], ["3d face", "realistic facial structure"])
+        self.assertEqual(lt["accent_cap"], 1)
+        # в NEG-юнитах lite нет photorealistic (убран приказом 2026-12-12)
+        self.assertNotIn("photorealistic", " ".join(lt["neg_units"]).lower())
+
+    def test_lite_token_parse(self):
+        t = fl.parse_token("FACE:lite")
+        self.assertEqual(t, {"off": False, "profile": "lite",
+                             "accents": [], "invalid": False})
+        t2 = fl.parse_token("FACE:lite+jitome")
+        self.assertFalse(t2["invalid"])
+        self.assertEqual(t2["accents"], ["jitome"])
+        # кап lite — 1: два акцента уже невалидны (даже если regex их пропускает)
+        self.assertTrue(fl.parse_token("FACE:lite+jitome+sanpaku")["invalid"])
+
+    def test_lite_bundle_no_profiles_or_accents_attached(self):
+        b = fl.slot_face_bundle("FACE:lite")
+        self.assertEqual(b["mode"], "lite")
+        self.assertEqual(b["pos_units"],
+                         ["stylized 2D anime face", "anime eyes",
+                          "small nose", "small mouth"])
+        self.assertEqual(b["neg_units"], ["3d face", "realistic facial structure"])
+        self.assertEqual(b["issues"], [])
+        # ни один профиль/структурный акцент в пакет не просочился
+        for leak in ("tareme", "tsurime", "sparkling eyes", "sharp jawline",
+                     "round face", "anime coloring"):
+            self.assertNotIn(leak, " ".join(b["pos_units"]).lower(), leak)
+
+    def test_lite_plus_single_accent(self):
+        b = fl.slot_face_bundle("FACE:lite+jitome")
+        self.assertEqual(b["pos_units"][-1], "jitome")
+        self.assertEqual(b["issues"], [])
+
+    def test_lite_delivery_ok(self):
+        p = fl.plan_face(
+            "P01", "FACE:lite",
+            pos_text="1girl, adult woman, solo, stylized 2D anime face, "
+                     "amber anime eyes calm, small nose, small mouth, rooftop",
+            neg_text="child, loli, 3d face, realistic facial structure")
+        self.assertEqual(p["decision"], "ok", p["issues"])
+        self.assertTrue(any("FaceLock Lite" in n for n in p["notes"]))
+
+    def test_lite_delivery_requires_colored_eyes(self):
+        p = fl.plan_face(
+            "P01", "FACE:lite",
+            pos_text="1girl, solo, stylized 2D anime face, anime eyes calm, "
+                     "small nose, small mouth, rooftop",
+            neg_text="3d face, realistic facial structure")
+        self.assertEqual(p["decision"], "blocked")
+        self.assertTrue(any("anime eyes" in i for i in p["issues"]))
+
+    def test_lite_delivery_requires_expression(self):
+        p = fl.plan_face(
+            "P01", "FACE:lite",
+            pos_text="1girl, solo, stylized 2D anime face, amber anime eyes, "
+                     "small nose, small mouth, rooftop",
+            neg_text="3d face, realistic facial structure")
+        self.assertEqual(p["decision"], "blocked")
+        self.assertTrue(any("выражения" in i for i in p["issues"]))
+
+    def test_lite_validate_catches_photorealistic_neg(self):
+        orig = fl._CACHE
+        try:
+            mutated = json.loads(json.dumps(REGISTRY))
+            mutated["lite"]["neg_units"].append("photorealistic")
+            fl._CACHE = mutated
+            problems = fl.validate()
+            self.assertTrue(any("photorealistic" in p for p in problems))
+        finally:
+            fl._CACHE = orig
+
+    def test_lite_leak_note_when_profile_unit_in_pos(self):
+        # NOAH §II: профиль 1.1.0 не должен прилипать к стандартному промпту
+        p = fl.plan_face(
+            "P01", "FACE:lite",
+            pos_text="1girl, adult woman, solo, stylized 2D anime face, "
+                     "tsurime, amber anime eyes calm, small nose, small mouth, rooftop",
+            neg_text="child, loli, 3d face, realistic facial structure")
+        self.assertEqual(p["decision"], "ok", p["issues"])
+        leaks = [n for n in p["notes"] if "advisory" in n and "lite-слот" in n]
+        self.assertTrue(leaks, p["notes"])
+        self.assertIn("tsurime", leaks[0])
+        self.assertIn("sharp", leaks[0])
+
+    def test_lite_no_leak_note_for_clean_slot(self):
+        p = fl.plan_face(
+            "P01", "FACE:lite",
+            pos_text="1girl, adult woman, solo, stylized 2D anime face, "
+                     "amber anime eyes calm, small nose, small mouth, rooftop",
+            neg_text="child, loli, 3d face, realistic facial structure")
+        self.assertFalse(any("lite-слот" in n for n in p["notes"]), p["notes"])
+
+    def test_lite_declared_accent_is_not_a_leak(self):
+        # акцент, объявленный токеном, — легальная часть lite-строки, не лик
+        p = fl.plan_face(
+            "P01", "FACE:lite+jitome",
+            pos_text="1girl, adult woman, solo, stylized 2D anime face, "
+                     "jitome, amber anime eyes calm, small nose, small mouth, rooftop",
+            neg_text="child, loli, 3d face, realistic facial structure")
+        self.assertEqual(p["decision"], "ok", p["issues"])
+        self.assertFalse(any("lite-слот" in n for n in p["notes"]), p["notes"])
+
+    def test_audit_reports_lite(self):
+        a = fl.audit()
+        self.assertEqual(a["default_mode"], "lite")
+        self.assertEqual(a["lite"]["pos_skeleton"],
+                         ["stylized 2D anime face", "anime eyes",
+                          "small nose", "small mouth"])
+        self.assertEqual(a["lite"]["accent_cap"], 1)
+
+    def test_full_mode_registry_intact(self):
+        # материал 5.2: 5 профилей и 25 акцентов не удалены
+        self.assertEqual(len(fl.profiles()), 5)
+        self.assertEqual(len(fl.accents()), 25)
 
 
 if __name__ == "__main__":

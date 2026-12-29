@@ -128,7 +128,8 @@ const SPECIES_RE = /^(?:R\d{1,3}|BAN-\d{2})(?:\s+\S.*)?$/u;
 
 /** FaceLock (ADDENDUM «ANIME FACE CONSISTENCY / FACELOCK» + ADDENDUM 2,
  * 2026-12-27): мета-токен лица слота — FACE:core | FACE:soft | FACE:elegant |
- * FACE:sharp | FACE:mature | FACE:dreamy | FACE:off; акценты после «+» (≤2):
+ * FACE:sharp | FACE:mature | FACE:dreamy | FACE:lite | FACE:off; акценты после
+ * «+» (≤2, в lite-режиме ≤1 — проверяет tools/facelock.py):
  * FACE:soft+tareme, FACE:core+sanpaku+long-eyelashes. Распознаётся ПОСЛЕ
  * жанра/рейтинга/позы/Y-карты/палитры/вида — префикс FACE: ни с чем не
  * пересекается. Проверка токена против реестра data/facelock.json —

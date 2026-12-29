@@ -201,6 +201,18 @@ def species_summary(path_arg):
 
 def show_facelock(code):
     """Карточка FaceLock: Core / профиль / акцент + план проводки."""
+    if code == fl.LITE_CODE:
+        lt = fl.lite()
+        print(f"◆ FaceLock Lite — режим по умолчанию (FACE:{fl.LITE_CODE})  [default_mode={fl.default_mode()}]")
+        print(f"  шаблон  : {lt.get('template')}")
+        print("  POS-юниты (identity-зона): " + ", ".join(fl.lite_pos_units()))
+        print("  NEG-гарды (после вечных флооров): " + ", ".join(fl.lite_neg_units()))
+        print(f"  акценты : кап {fl.lite_accent_cap()} (полный реестр профилей/акцентов — только по явному FACE:core/profil)")
+        print("  почему  : " + (lt.get("why_back") or "")[:200])
+        print("  закон   : " + (lt.get("law") or "")[:200])
+        print("  NEG-примечание: " + (lt.get("neg_note") or "")[:200])
+        print("  статус  : " + str(lt.get("status")))
+        return
     d = fl._load()
     if code == "core":
         c = fl.core()
@@ -324,6 +336,9 @@ def main(argv):
             return print(__doc__) or 2
         if arg.lower() == "list":
             d = fl._load()
+            print(f"FaceLock Lite (FACE:{fl.LITE_CODE}) — РЕЖИМ ПО УМОЛЧАНИЮ для стандартных FLASH-промптов")
+            print("  POS: " + ", ".join(fl.lite_pos_units()) + " | NEG: " + ", ".join(fl.lite_neg_units()))
+            print(f"  кап акцентов: {fl.lite_accent_cap()} → FACE:lite, FACE:lite+jitome")
             print("FaceLock Core (FACE:core) — базовая защита анимешного лица, форму не навязывает")
             print("  POS: " + ", ".join(fl.core_pos_units()) + " | NEG: " + ", ".join(fl.core_neg_units()))
             print("профили (FACE:<code>):")
