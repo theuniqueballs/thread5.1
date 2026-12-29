@@ -495,6 +495,7 @@ NEG: low quality
             "FLASH-B02.md": 0,
             "FLASH-B03.md": 20,
             "FLASH-B04.md": 22,
+            "FLASH-B05.md": 22,
         }
         for f in list((ROOT / "batches").glob("T5-*.md")) + \
                  [p for p in (ROOT / "batches").glob("FLASH-*.md")

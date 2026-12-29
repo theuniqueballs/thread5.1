@@ -282,6 +282,7 @@ class TestNoRegressions(unittest.TestCase):
             "FLASH-B02.md": 0,
             "FLASH-B03.md": 3,
             "FLASH-B04.md": 3,
+            "FLASH-B05.md": 2,
         }
         for path in REAL_BATCHES:
             s = sp.batch_scan(path.read_text(encoding="utf-8"))
