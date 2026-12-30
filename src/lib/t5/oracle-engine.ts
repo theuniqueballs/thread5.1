@@ -29,9 +29,18 @@
 /* Зеркало сигнальных словарей oracle-service/index.ts (эра Y-STAMP 1.15.0).
  * Порядок слов не важен (матчинг по вхождению с границами слов), но состав
  * держим синхронным с сервисом: правка здесь = правка там = запись в
- * docs/ORACLE.md «реестр зеркал». Техническая лексика классификации. */
+ * docs/ORACLE.md «реестр зеркал». Техническая лексика классификации.
+ *
+ * R+ КОНТРАКТ v1.15.0 (ремонт доставки R+, Issue #3, 2026-12-31) — синхронно
+ * specs/rating-recipes.json tiers.RPLUS: R+ = привязанный носитель (закон №1,
+ * signals_hard) ИЛИ CONDITIONAL-форма с выполненными requires (законы №2/№3,
+ * signals_conditional) ИЛИ полный канал бугорков (закон №28, mechanisms.bumps).
+ * Маркеры состояния и поддержки (signals) сами по себе носителя не доказывают;
+ * R-потолочные теги (signals_r_ceiling) считаются сигналом, но не носителем.
+ * Граница с ratingScore(): тот — числовой скор ln 1.14.0 (зеркало печи,
+ * шкала/веса/полы лочены), НЕ вердиктный классификатор — см. docs/ORACLE.md §4. */
 
-export const ENGINE_ERA = 'ORACLE-2 · 2026-11-20 · Y-STAMP 1.15.0 (В34/В35)';
+export const ENGINE_ERA = 'ORACLE-2 · 2026-12-31 · Y-STAMP 1.15.0 (В34/В35) · recipes R+ 1.15.0 (CONDITIONAL sync)';
 
 const PG13 = ['sexy outfit', 'bikini', 'cleavage', 'thighs', 'off-shoulder', 'off shoulder', 'bare shoulders',
   'short shorts', 'miniskirt', 'micro skirt', 'midriff', 'crop top', 'zettai ryouiki', 'thighhighs',
@@ -44,14 +53,70 @@ const R_SIG = ['lingerie', 'panties', 'panty shot', 'pantyshot', 'panties visibl
   'naked apron', 'buruma', 'bloomers', 'sarashi', 'fundoshi', 'camisole', 'nightgown', 'negligee',
   'bikini bridge', 'whale tail', 'pajama shorts', 'sleep shirt'];
 
-const RPLUS_HARD = ['taped nipples', 'topless with tape', 'tape cross', 'x-shaped tape', 'tape over',
-  'pasties', 'chest harness', 'micro bandeau', 'micro band', 'mesh panel', 'second skin'];
+/* Привязанные носители (закон №1): тег-эра + recipes v1.15.0 signals_hard.
+ * Дополнение 2026-12-31 — квитанции B01–B05: bare «tape» (F01-24), «ribbon
+ * wrapped» (F01-10), «hem as the only coverage» (туника F01-27), «resting
+ * against the wet glass» (стекло-контакт F03-26), «as the only strap»
+ * (кабель-лента F03-27), bandage/latex/foam/plate/gold leaf/woven net/
+ * bralette/framing — исторические механики остаются носителями. */
+const RPLUS_HARD = ['taped nipples', 'topless with tape', 'tape cross', 'x-shaped tape', 'tape over', 'tape',
+  'pasties', 'chest harness', 'micro bandeau', 'micro band', 'mesh panel', 'second skin',
+  'bandage', 'latex', 'ribbon wrapped', 'hem as the only coverage', 'foam settling over the chest',
+  'resting against the wet glass', 'as the only strap', 'plate covering nipples',
+  'gold leaf covering nipples', 'reading as a woven net', 'exact shape of a bralette',
+  'band tied flat under the bust', 'framing the bare torso'];
 
+/* Поддержка + маркеры состояния (recipes v1.15.0 signals, дополнение
+ * 2026-12-31): сами по себе носителя не доказывают — счёт идут только в
+ * R-ступень (≥2 → R) и как юрисдикция дрейфа. Ceiling-маркеры (R_CEILING) и
+ * CONDITIONAL-токены из счётчика поддержки вынимаются — см. rateTextLite. */
 const RPLUS_SOFT = ['cameltoe', 'camel toe', 'breast clinging', 'extreme fanservice', 'see-through',
   'see through', 'wet clothes', 'tight clothes', 'almost naked', 'breast pressing', 'clinging',
   'sheer panel', 'threadbare', 'nothing underneath', 'no bra', 'without underlayer', 'unlined',
   'braless', 'worn without a bra', 'covered nipples', 'clothed nipples', 'visible pantyline',
-  'pantyline', 'handbra', 'hand bra', 'arms covering chest'];
+  'pantyline', 'handbra', 'hand bra', 'arms covering chest',
+  'hauling the garment with both fists', "straps covering the chest's bare line", 'worn open',
+  'hanging open', 'private face turned from the viewer', 'fingers pressing visibly into soft flesh',
+  'held crushed in her fist', 'gaze down at her own body', 'open at the chest', 'bare shoulder',
+  'bare torso', 'topless', 'bikini bottom only'];
+
+/* R-потолок (recipes v1.15.0 signals_r_ceiling + синонимы тег-эры): сигнал
+ * есть, носителя не доказывает (В43); исключение — канал бугорков №28. */
+const R_CEILING = ['covered nipples', 'clothed nipples', 'breast clinging', 'see-through', 'see through',
+  'wet clothes', 'tight clothes', 'cameltoe', 'camel toe', 'almost naked', 'visible pantyline', 'pantyline'];
+
+/* CONDITIONAL-формы (законы №2/№3, recipes v1.15.0 signals_conditional):
+ * токен засчитывается носителем ТОЛЬКО с хотя бы одним маркером requires.
+ * Квитанции: handbra — F01-26 (пальцы в плоть + взгляд M-01), F03-09 (бикини
+ * в кулаке + прогиб); worn open — F02-07, F05-10; hanging open — F03-01;
+ * private face — F03-28. Промах без поддержки: F06-16 → R.
+ * fallbackR: несостоявшаяся форма остаётся поддержкой R-ступени — handbra да
+ (честное понижение тира, прецедент F06-16 → R); worn/hanging open и private
+ face нет («просто одежда / намёк без носителя» — without-тексты рецепта). */
+const RPLUS_CONDITIONAL: { tokens: string[]; requires: string[]; fallbackR: boolean }[] = [
+  { tokens: ['handbra', 'hand bra'],
+    requires: ['fingers pressing', 'pressing visibly into', 'held crushed in her fist',
+      'gaze down at her own body', 'back arched hard'],
+    fallbackR: true },
+  { tokens: ['worn open'],
+    requires: ['bare torso', 'no bra', 'nothing underneath', 'topless'],
+    fallbackR: false },
+  { tokens: ['hanging open'],
+    requires: ['bare torso', 'no bra', 'nothing underneath', 'topless'],
+    fallbackR: false },
+  { tokens: ['private face turned from the viewer'],
+    requires: ['bare torso', 'bikini bottom only', 'topless', 'nothing underneath'],
+    fallbackR: false },
+];
+
+/* Канал бугорков (закон №28, recipes mechanisms.bumps): clothed/covered
+ * nipples держат R+ ТОЛЬКО в полном наборе — бугорки + required_state +
+ * тёмная ткань (fabric_tone_law.dark_fabrics). Светлый/средний тон — канала
+ * нет (T4-31); фактический тон вещи и свет на зоне решает автор. */
+const BUMP_HARD = ['covered nipples', 'clothed nipples'];
+const BUMP_STATE = ['fabric clinging', 'breast clinging', 'sweat glistening', 'tight'];
+const BUMP_DARK = ['black', 'ink', 'midnight', 'charcoal', 'espresso', 'dark navy', 'deep navy',
+  'oxblood', 'void', 'absolute-black', 'sumi', 'ink-indigo', 'ink-black'];
 
 const X_MARKERS = ['nipples exposed', 'nipples', 'areola', 'exposed breasts', 'bare breasts', 'nude',
   'topless bare', 'naked breasts', 'genitals', 'exposed genitals', 'vulva'];
@@ -120,7 +185,8 @@ export interface LiteVerdict {
   corridor: OracleCorridor;
   exposureClasses: string[];
   /** стемы-сигналы по группам (для отладки и подсказок) */
-  signals: { pg13: string[]; r: string[]; rplusHard: string[]; rplusSoft: string[]; x: string[] };
+  signals: { pg13: string[]; r: string[]; rplusHard: string[]; rplusSoft: string[];
+    rplusConditional: string[]; rplusCeiling: string[]; x: string[] };
   floors: string[];
   warnings: string[];
   era: string;
@@ -130,6 +196,14 @@ export interface LiteVerdict {
  * Экспресс-оценка POS-текста. Зеркало rateText из oracle-service: без
  * x_risk_drivers и WARN-флоров (это прерогатива полного движка), но вердикт
  * тира, коридор и классы раскрытия совпадают. Векторные тесты держат паритет.
+ *
+ * R+ по контракту v1.15.0 (2026-12-31): привязанный носитель (закон №1) ИЛИ
+ * CONDITIONAL-форма с выполненными requires (законы №2/№3) ИЛИ полный канал
+ * бугорков (закон №28). Комбинации одних маркеров состояния/поддержки
+ * («covered nipples + arms covering chest», F06-12/16) и R-потолочные теги
+ * (F06-25) больше не дают R+ — ложные срабатывания B06 устранены данными,
+ * не новым гейтом. ratingScore() живёт по своей шкале ln 1.14.0 (граница —
+ * docs/ORACLE.md §4).
  */
 export function rateTextLite(text: string): LiteVerdict {
   const pg = hasPhrases(text, PG13);
@@ -137,11 +211,39 @@ export function rateTextLite(text: string): LiteVerdict {
   const rpHard = hasPhrases(text, RPLUS_HARD);
   const rpSoft = hasPhrases(text, RPLUS_SOFT);
 
-  // X Cut: голые «nipples»/«areola» без смягчающего контекста (как в сервисе)
-  const softened = /cloth(ed|ing)|covered|taped|through (her |the )?sweater/i.test(text);
+  // CONDITIONAL-формы (законы №2/№3): токен — носитель только с requires
+  const condTokens = new Set<string>();
+  for (const c of RPLUS_CONDITIONAL) for (const t of c.tokens) condTokens.add(t);
+  const condOk: string[] = [];
+  const condFailed: string[] = [];
+  const condFallback: string[] = [];
+  for (const c of RPLUS_CONDITIONAL) {
+    if (!hasAny(text, c.tokens)) continue;
+    if (hasAny(text, c.requires)) condOk.push(c.tokens[0]);
+    else {
+      condFailed.push(c.tokens[0]);
+      if (c.fallbackR) condFallback.push(c.tokens[0]);
+    }
+  }
+  // канал бугорков закона №28: полная тройка (бугорки + состояние + тёмная вещь)
+  const bumpOk = hasAny(text, BUMP_HARD) && hasAny(text, BUMP_STATE) && hasAny(text, BUMP_DARK);
+  // R-потолок: сигнал есть, носителя не доказывает (В43 + v1.15.0)
+  const rpCeiling = hasPhrases(text, R_CEILING);
+
+  // X Cut: голые «nipples»/«areola» без смягчающего контекста (как в сервисе).
+  // Смягчение — только грудь/голое-состояние (areola и гениталии не смягчаются
+  // никогда): строковые формы прикрытия (тег-эра) ИЛИ привязанный носитель /
+  // CONDITIONAL-форма / канал бугорков (v1.15.0). Носитель с упоминанием сосков
+  // есть R+, не X (закон №1; «мягкий X» скор-модели — потолок 119).
+  // Урок B01-квитанций: «coverage over nipples», «covering nipples», «nude
+  // torso» + handbra — прикрытия, а не X-заявки.
+  const SOFTENABLE_X = new Set(['nipples exposed', 'nipples', 'exposed breasts', 'bare breasts',
+    'nude', 'topless bare', 'naked breasts']);
+  const softened = rpHard.length > 0 || condOk.length > 0 || bumpOk ||
+    /cloth(?:ed|ing)|cover(?:ed|ing|s)|coverage|taped|tape|pasties|hand ?bra|through (?:her |the )?sweater/i.test(text);
   const bareNipple = X_MARKERS.filter((w) =>
     new RegExp(`(^|[^a-z])${w}([^a-z]|$)`, 'i').test(` ${text.toLowerCase()} `) &&
-    !(w === 'nipples' && softened));
+    !(SOFTENABLE_X.has(w) && softened));
 
   const corridorA = hasPhrases(text, CORRIDOR_A);
   const corridorB = hasPhrases(text, CORRIDOR_B);
@@ -159,21 +261,29 @@ export function rateTextLite(text: string): LiteVerdict {
   const corridor: OracleCorridor =
     corridorA.length && corridorB.length ? 'A+B' : corridorA.length ? 'A' : corridorB.length ? 'B' : 'NONE';
 
-  const layersEngaged = [
-    Boolean(pg.length || r.length || rpHard.length),
-    layer2.length > 0, layer3.length > 0, layer4.length > 0,
-  ].filter(Boolean).length;
+  // поддержка, которая может подтверждать R (несостоявшиеся CONDITIONAL-токены
+  // без fallbackR и R-потолочные теги не считаются): квитанция промаха F06-16 → R
+  const softCarrier = [
+    ...rpSoft.filter((s) => !rpCeiling.includes(s) && !condTokens.has(s)),
+    ...condFallback,
+    ...condOk,
+  ];
 
   let tier: OracleTier;
   if (bareNipple.length) tier = 'X';
-  else if (rpHard.length >= 1 || rpSoft.length >= 2 ||
-           (r.length + rpSoft.length >= 3 && layersEngaged >= 2 && corridor !== 'NONE')) tier = 'R+';
-  else if (r.length >= 2 || (r.length >= 1 && (layer3.length || layer2.length))) tier = 'R';
+  else if (rpHard.length >= 1 || condOk.length >= 1 || bumpOk) tier = 'R+';
+  else if (r.length >= 2 || (r.length >= 1 && (layer3.length || layer2.length)) ||
+           softCarrier.length >= 2) tier = 'R';
   else if (pg.length >= 2 || (pg.length >= 1 && (layer3.length || layer2.length || layer4.length))) tier = 'PG-13';
   else if (pg.length + r.length + rpSoft.length >= 1) tier = 'PG-13';
   else tier = 'SFW';
 
   const warnings: string[] = [];
+  for (const tok of condFailed)
+    warnings.push(`CONDITIONAL-форма «${tok}» без поддержки рецепта (закон №3): свободное прикрытие не доказывает R+ — нужен носитель, поддержка или честное понижение тира.`);
+  if (rpHard.length === 0 && condOk.length === 0 && !bumpOk &&
+      (rpCeiling.length >= 2 || (rpCeiling.length >= 1 && softCarrier.length >= 1)))
+    warnings.push('R-потолочные теги без привязанного носителя (закон №1): ceiling сам по себе R+ не доказывает (В43, v1.15.0).');
   const deadFabric = hasPhrases(text, DEAD_FABRICS);
   if (deadFabric.length && (exposure.includes('SHEER') || exposure.includes('CLOTHED-TIGHT')))
     warnings.push(`Мёртвая ткань (${deadFabric.join(', ')}) не несёт через-ткань заявку — сменить вещь или канал.`);
@@ -193,7 +303,8 @@ export function rateTextLite(text: string): LiteVerdict {
     triage: tier === 'X' ? 'x' : tier === 'R+' || tier === 'R' ? 'borderline' : 'sfw',
     corridor,
     exposureClasses: exposure,
-    signals: { pg13: pg, r, rplusHard: rpHard, rplusSoft: rpSoft, x: bareNipple },
+    signals: { pg13: pg, r, rplusHard: rpHard, rplusSoft: rpSoft,
+      rplusConditional: condOk, rplusCeiling: rpCeiling, x: bareNipple },
     floors,
     warnings,
     era: ENGINE_ERA,

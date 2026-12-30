@@ -291,6 +291,8 @@ function RateConsole() {
       </h2>
       <p className="mt-2 font-mono text-[10px] leading-relaxed text-zinc-600">
         Любой текст через движок: тир (SFW/PG-13/R/R+/X), коридор, классы раскрытия, флоры. Локально — мгновенно; живой сервис добавляет полный вердикт.
+        R+ по контракту рецептов 1.15.0: привязанный носитель, CONDITIONAL-форма с поддержкой или канал бугорков — маркеры состояния сами по себе R+ не дают.
+        Это вердиктный классификатор; числовой скор СОКа (шкала 0–120, ln 1.14.0) — другой инструмент со своей шкалой.
       </p>
       <div className="mt-3.5">
         <textarea
@@ -348,6 +350,14 @@ function RateConsole() {
           {lite.signals.r.length > 0 && <p className="font-mono text-[10px] text-zinc-600">R: {lite.signals.r.slice(0, 6).join(', ')}</p>}
           {(lite.signals.rplusHard.length > 0 || lite.signals.rplusSoft.length > 0) && (
             <p className="font-mono text-[10px] text-zinc-600">R+: {[...lite.signals.rplusHard, ...lite.signals.rplusSoft].slice(0, 6).join(', ')}</p>
+          )}
+          {/* R+ контракт v1.15.0: носитель = hard | CONDITIONAL с requires | канал бугорков;
+              ceiling-теги — сигналы, не носители (Issue #3) */}
+          {lite.signals.rplusConditional.length > 0 && (
+            <p className="font-mono text-[10px] text-t5-mint-bright">носитель CONDITIONAL (requires выполнены): {lite.signals.rplusConditional.join(', ')}</p>
+          )}
+          {lite.signals.rplusCeiling.length > 0 && (
+            <p className="font-mono text-[10px] text-zinc-500">R-потолок (сами по себе R+ не доказывают): {lite.signals.rplusCeiling.slice(0, 6).join(', ')}</p>
           )}
           {lite.floors.map((f) => (
             <p key={f} className="rounded-lg bg-t5-red/10 px-2.5 py-1.5 font-mono text-[10px] leading-snug text-t5-red">{f}</p>
