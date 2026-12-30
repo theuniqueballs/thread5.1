@@ -162,7 +162,11 @@ def slot_species_bundle(race_id: str, max_tags: int = 4) -> dict | None:
     границе «human face» в clarifier телесный fur-тег снимается (fur
     остаётся на видовых ушах/хвосте — границу описывает сам clarifier).
     clarifier: уточнение вида → identity-зона POS-порядка FLASH.
-    neg_guards: анти-морда гарды → NEG (данные clarifier, не выдумка).
+    anchor: якорь-существительное вида из clarifier («jellyfish girl»,
+    «incense wisp spirit») — обязателен в identity-зоне POS, в лимит ≤4
+    анатомии НЕ входит (ремонт B06: слово вида должно доходить до промпта,
+    иначе гештальт читается аксессуаром/причёской — Issue #3 C.4).
+    neg_guards: анти-морда гарды + видовые neg_additions реестра → NEG.
     banned/quarantine пакета не имеют — никогда."""
     r = get(race_id)
     if not r or r.get("status") not in PLANNABLE_STATUSES:
@@ -177,12 +181,15 @@ def slot_species_bundle(race_id: str, max_tags: int = 4) -> dict | None:
             return "ear" in low or "tail" in low or "fur" not in low
         tags = [t for t in tags if _keeps_anatomy_boundary(t)]
         neg_guards = list(HUMAN_FACE_NEG_GUARDS)
+    neg_guards += [g for g in (r.get("neg_additions") or [])
+                   if g not in neg_guards]
     return {
         "race": r["id"],
         "race_name": r["name"],
+        "anchor": r.get("anchor"),          # якорь-существительное → identity-зона
         "tags": tags[:max_tags],          # анатомия → identity/body-зона
         "clarifier": cl,                  # уточнение вида → identity-зона
-        "neg_guards": neg_guards,         # анти-морда → NEG
+        "neg_guards": neg_guards,         # анти-морда + видовые → NEG
         "wardrobe_hook": r.get("wardrobe_hook"),
         "light_hook": r.get("light_hook"),
     }

@@ -406,24 +406,31 @@
       "id": "R17",
       "name": "Jellyfish-kin",
       "features": [
-        "bell-hood translucent at the crown",
-        "tendril-strands at the nape"
+        "rounded translucent bell dome at the crown, clearly defined rim",
+        "radial canal lines visible through the dome",
+        "tendril strands drifting from the nape and trailing the collar line"
       ],
       "status": "gold",
-      "note": "AUTHOR-CONFIRMED GOLD for Thread 4. skin: glass-clear at the edges, milk at the core; wardrobe: hood-aware necklines; the tendrils choose the collar; light: the hood carries the room's whole palette through itself",
+      "note": "AUTHOR-CONFIRMED GOLD for Thread 4. skin: glass-clear at the edges, milk at the core; wardrobe: hood-aware necklines; the tendrils choose the collar; light: the dome carries the room's whole palette through itself. 2026-12-31 (ремонт B06, Issue #3 D.5): геометрия закреплена — округлый выпуклый купол с чётким краем и радиальными каналами вместо «bell-hood» (в аниме-словаре hood = предмет одежды: рендер F06-10 читал вуалью); NEG-гарды против тканевой вуали/капюшона; якорь «jellyfish girl» обязателен в identity-зоне.",
       "pos_tags": [
-        "translucent bell-hood at the crown",
-        "tendril strands at the nape",
-        "glass-clear skin edges over a milk core",
-        "the room's palette drifting through the hood"
+        "rounded translucent bell dome at the crown, defined rim",
+        "radial canal lines through the dome",
+        "tendril strands drifting at the nape",
+        "glass-clear skin edges over a milk core"
       ],
       "skin_type": "gel",
       "clarifiers": [
-        "jellyfish girl, translucent bell hood, drifting tentacle hair, gel body, human face silhouette"
+        "jellyfish girl, translucent rounded bell dome with a clear rim, radial canals, drifting tentacle hair, gel body, human face silhouette"
       ],
       "gimmick": "her hair-tentacles drift a half-second behind the current — indoor weather",
       "wardrobe_hook": "nothing woven — garments are floats and rings suspended in the gel",
-      "light_hook": "caustics pass through her — color lands behind, the glow stays"
+      "light_hook": "caustics pass through her — color lands behind, the glow stays",
+      "anchor": "jellyfish girl",
+      "neg_additions": [
+        "cloth hood over the head",
+        "fabric veil over the head",
+        "hanging hood"
+      ]
     },
     {
       "id": "R18",
@@ -1430,25 +1437,26 @@
       "name": "Incense-wisp-kin",
       "status": "active",
       "features": [
+        "smoke-grey translucent body, ember core glowing at the sternum",
         "hair rising and thinning into pale incense smoke at the tips",
         "ember glow at the fingertips",
-        "faint drifting scent drawn as curls in the air",
-        "warm dusk skin"
+        "faint drifting scent drawn as curls in the air"
       ],
       "pos_tags": [
+        "smoke-grey translucent body, ember core glowing at the sternum",
         "hair tips dissolving into pale incense smoke",
         "ember glow at the fingertips",
-        "drifting scent drawn as visible curls",
-        "warm dusk skin"
+        "drifting scent drawn as visible curls"
       ],
-      "note": "T5-18 notre-dame #2: волосы-дым (урок В14: дым — существительное с позицией); ember на пальцах — не светильник: она сама тёплая точка, закон света v2 совместим",
+      "note": "T5-18 notre-dame #2: волосы-дым (урок В14: дым — существительное с позицией); ember на пальцах — не светильник: она сама тёплая точка, закон света v2 совместим. 2026-12-31 (ремонт B06, Issue #3 D.5): дымная идентичность закреплена — дымное полупрозрачное тело и тлеющее ядро грудины подняты из clarifier в pos_tags (F06-07 читался «девушкой с необычной причёской»: тело оставалось обычным); якорь «incense wisp spirit» обязателен в identity-зоне.",
       "skin_type": "smoke",
       "clarifiers": [
-        "incense wisp girl, smoke-grey translucent body, ember core at the sternum, faint human face"
+        "incense wisp spirit, smoke-grey translucent body, ember core at the sternum, faint human face"
       ],
       "gimmick": "she curls into the room's air currents — the room breathes her scent",
       "wardrobe_hook": "ribbons and hanging threads — smoke holds nothing flat",
-      "light_hook": "the ember core is the only true light she needs"
+      "light_hook": "the ember core is the only true light she needs",
+      "anchor": "incense wisp spirit"
     },
     {
       "id": "R58",
