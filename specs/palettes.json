@@ -1,5 +1,5 @@
 {
- "version": "1.22.0",
+ "version": "1.23.0",
  "born": "2026-11-18: волна 10 «способы раскраски» P234–P242 (T5-25)",
  "source": "3.2 PALETTE_LIBRARY v1.0.0 (P21-P105, 6-slot) + ONTOLOGY P01-P20 (legacy 3-slot) + PALETTE_EXTENSION_v5 (P106-P120, 15 новых: окно EXP-бюджета 9 слотов не голодает даже при нулевом перекрытии окна из 3 батчей) + NIGHT-CITY_EXTENSION_v6 (2026-10-26, батч T5-04 EDGERUNNERS) + QUEENSGAMBIT_EXTENSION_v7 (2026-10-28, батч T5-05 Queen's Gambit: P132-P150) | 2026-11-26: волны T5-26/27/29 (27 палитр) приняты автором в canon — «Да забери ты уже эти палитры ебаные»; поле trial снято, правило промоции волн №16 закрыто для этих волн. 2026-11-26 (1.20.0): волны T5-30 (P270–P279) и T5-31 (P279–P288) — canon: вердикты T5-30/T5-31 записаны, порог №16 (2 партии) пройден, прецедент стоящего распоряжения «Да забери ты уже эти палитры ебаные». Волна T5-32 (P288–P296) — trial до порога (после вердикта T5-32 сдана только T5-33).",
  "palettes": [
@@ -17,7 +17,7 @@
    "accent1": [
     "crimson-red"
    ],
-   "accent2": null,
+   "accent2": [],
    "shadow": "warm-brown",
    "forbidden": [
     "neon",
@@ -45,7 +45,7 @@
    "accent1": [
     "cool-blue"
    ],
-   "accent2": null,
+   "accent2": [],
    "shadow": "cool-blue",
    "forbidden": [
     "neon",
@@ -74,7 +74,7 @@
    "accent1": [
     "warm-amber"
    ],
-   "accent2": null,
+   "accent2": [],
    "shadow": "near-black-cyan-tint",
    "forbidden": [
     "candlelight",
@@ -104,7 +104,7 @@
     "ivory",
     "pale-gold"
    ],
-   "accent2": null,
+   "accent2": [],
    "shadow": "pure-black",
    "forbidden": [
     "neon",
@@ -133,7 +133,7 @@
    "accent1": [
     "gold-leaf"
    ],
-   "accent2": null,
+   "accent2": [],
    "shadow": "deep-emerald",
    "forbidden": [
     "neon",
@@ -162,7 +162,7 @@
    "accent1": [
     "ivory"
    ],
-   "accent2": null,
+   "accent2": [],
    "shadow": "pure-black",
    "forbidden": [
     "neon",
@@ -191,7 +191,7 @@
    "accent1": [
     "pale-rose"
    ],
-   "accent2": null,
+   "accent2": [],
    "shadow": "deep-violet",
    "forbidden": [
     "warm-candlelight",
@@ -220,7 +220,7 @@
    "accent1": [
     "warm-amber"
    ],
-   "accent2": null,
+   "accent2": [],
    "shadow": "near-black-indigo",
    "forbidden": [
     "neon",
@@ -249,7 +249,7 @@
    "accent1": [
     "ivory-skin"
    ],
-   "accent2": null,
+   "accent2": [],
    "shadow": "deep-brown-near-black-warm",
    "forbidden": [
     "neon",
@@ -280,7 +280,7 @@
     "amber",
     "rose"
    ],
-   "accent2": null,
+   "accent2": [],
    "shadow": "blue-violet",
    "forbidden": [
     "neon",
@@ -309,7 +309,7 @@
    "accent1": [
     "gold-sand"
    ],
-   "accent2": null,
+   "accent2": [],
    "shadow": "abyssal-black-blue",
    "forbidden": [
     "neon",
@@ -340,7 +340,7 @@
     "pale-gold",
     "ivory"
    ],
-   "accent2": null,
+   "accent2": [],
    "shadow": "deep-brown-dark-green",
    "forbidden": [
     "neon",
@@ -370,7 +370,7 @@
     "pale-silver",
     "white"
    ],
-   "accent2": null,
+   "accent2": [],
    "shadow": "near-black-violet",
    "forbidden": [
     "neon",
@@ -399,7 +399,7 @@
    "accent1": [
     "deep-burgundy"
    ],
-   "accent2": null,
+   "accent2": [],
    "shadow": "warm-burgundy",
    "forbidden": [
     "neon",
@@ -428,7 +428,7 @@
    "accent1": [
     "electric-blue"
    ],
-   "accent2": null,
+   "accent2": [],
    "shadow": "black_cold",
    "forbidden": [
     "pastel",
@@ -458,7 +458,7 @@
     "pale-lavender",
     "white"
    ],
-   "accent2": null,
+   "accent2": [],
    "shadow": "pure-black",
    "forbidden": [
     "neon",
@@ -487,7 +487,7 @@
    "accent1": [
     "blue-sky"
    ],
-   "accent2": null,
+   "accent2": [],
    "shadow": "warm-shadow-short-hard",
    "forbidden": [
     "neon",
@@ -518,7 +518,7 @@
     "ivory",
     "pale-gold"
    ],
-   "accent2": null,
+   "accent2": [],
    "shadow": "deep-umber",
    "forbidden": [
     "neon",
@@ -547,7 +547,7 @@
    "accent1": [
     "dawn-pink"
    ],
-   "accent2": null,
+   "accent2": [],
    "shadow": "deep-charcoal",
    "forbidden": [
     "neon",
@@ -574,7 +574,7 @@
    "accent1": [
     "single-rainbow-edge"
    ],
-   "accent2": null,
+   "accent2": [],
    "shadow": "absolute-black",
    "forbidden": [
     "neon-flat",
@@ -4325,7 +4325,9 @@
    "accent1": [
     "felt-red-move-sheet"
    ],
-   "accent2": "brass-hip",
+   "accent2": [
+    "brass-hip"
+   ],
    "shadow": "walnut-black",
    "forbidden": [
     "neon",
@@ -4351,7 +4353,9 @@
    "accent1": [
     "flag-crimson-snap"
    ],
-   "accent2": "steel-silver",
+   "accent2": [
+    "steel-silver"
+   ],
    "shadow": "clock-black",
    "forbidden": [
     "neon",
@@ -4376,14 +4380,16 @@
    "accent1": [
     "ghost-square-glow"
    ],
-   "accent2": "beam-black",
+   "accent2": [
+    "beam-black"
+   ],
    "shadow": [
     "neon",
     "saturated-green"
    ],
    "forbidden": "single-projector-beam",
    "light_type": "hall-plum-dark projection-pale wing-membrane-red with ghost-square-glow accent, beam-black shadow",
-   "sd_fragment": "the-position-on-her-skin",
+   "sd_fragment": "hall plum dark with projection-pale light, ghost-square glow accent, beam-black shadow",
    "family": "gambit_wave",
    "source": "QUEENSGAMBIT_EXTENSION_v7 (2026-10-28, батч T5-05)"
   },
@@ -4400,7 +4406,9 @@
    "accent1": [
     "wisp-gold-bright"
    ],
-   "accent2": "pipe-smoke-grey",
+   "accent2": [
+    "pipe-smoke-grey"
+   ],
    "shadow": "fire-shadow-black",
    "forbidden": [
     "neon",
@@ -4426,7 +4434,9 @@
    "accent1": [
     "lane-rope-bright"
    ],
-   "accent2": "deck-shadow-ink",
+   "accent2": [
+    "deck-shadow-ink"
+   ],
    "shadow": [
     "neon",
     "hot-pink",
@@ -4434,7 +4444,7 @@
    ],
    "forbidden": "floodlight-from-above",
    "light_type": "pool-night-blue tile-black-bottom water-caustic-white with lane-rope-bright accent, deck-shadow-ink shadow",
-   "sd_fragment": "the-concession-underwater",
+   "sd_fragment": "pool night blue, tile black bottom with lane-rope bright accent, deck-shadow ink",
    "family": "gambit_wave",
    "source": "QUEENSGAMBIT_EXTENSION_v7 (2026-10-28, батч T5-05)"
   },
@@ -4451,14 +4461,16 @@
    "accent1": [
     "reading-light-amber"
    ],
-   "accent2": "couloir-blue",
+   "accent2": [
+    "couloir-blue"
+   ],
    "shadow": [
     "neon",
     "pure-white"
    ],
    "forbidden": "single-berth-lamp-low",
    "light_type": "sleeper-navy-deep window-night-black berth-linen-cream with reading-light-amber accent, couloir-blue edge",
-   "sd_fragment": "the-long-way-to-moscow",
+   "sd_fragment": "sleeper navy deep, window night black with reading-light amber accent, couloir blue edge",
    "family": "gambit_wave",
    "source": "QUEENSGAMBIT_EXTENSION_v7 (2026-10-28, батч T5-05)"
   },
@@ -4475,14 +4487,16 @@
    "accent1": [
     "felt-green-square"
    ],
-   "accent2": "shelf-shadow-black",
+   "accent2": [
+    "shelf-shadow-black"
+   ],
    "shadow": [
     "neon",
     "hot-pink"
    ],
    "forbidden": "one-shaded-bulb-low",
    "light_type": "side-room-umber captured-ivory bowl-brass-deep with felt-green-square accent, shelf-shadow-black edge",
-   "sd_fragment": "the-taken-counted",
+   "sd_fragment": "side-room umber, captured ivory with felt green accent, shelf-shadow black",
    "family": "gambit_wave",
    "source": "QUEENSGAMBIT_EXTENSION_v7 (2026-10-28, батч T5-05)"
   },
@@ -4499,14 +4513,16 @@
    "accent1": [
     "panic-blush-warm"
    ],
-   "accent2": "flag-shadow-black",
+   "accent2": [
+    "flag-shadow-black"
+   ],
    "shadow": [
     "neon",
     "pure-white"
    ],
    "forbidden": "hall-top-light-hard",
    "light_type": "hall-ink-deep clock-face-bone flag-crimson-deep with panic-blush-warm accent, flag-shadow-black shadow",
-   "sd_fragment": "the-second-that-ran-out",
+   "sd_fragment": "hall ink deep, clock-face bone with flag-crimson accent, panic-blush warm",
    "family": "gambit_wave",
    "source": "QUEENSGAMBIT_EXTENSION_v7 (2026-10-28, батч T5-05)"
   },
@@ -4523,7 +4539,9 @@
    "accent1": [
     "simul-number-red"
    ],
-   "accent2": "coat-hook-shadow",
+   "accent2": [
+    "coat-hook-shadow"
+   ],
    "shadow": [
     "neon",
     "pure-white"
@@ -4547,14 +4565,16 @@
    "accent1": [
     "phase-edge-pale"
    ],
-   "accent2": "room-shadow-ink",
+   "accent2": [
+    "room-shadow-ink"
+   ],
    "shadow": [
     "neon",
     "hot-pink"
    ],
    "forbidden": "cold-window-backlight",
    "light_type": "partition-glass-grey ghost-cold-blue dust-sheet-ivory with phase-edge-pale accent, room-shadow-ink shadow",
-   "sd_fragment": "the-world-with-a-hole-in-it",
+   "sd_fragment": "partition glass grey, ghost cold blue with phase-edge pale accent, room-shadow ink",
    "family": "gambit_wave",
    "source": "QUEENSGAMBIT_EXTENSION_v7 (2026-10-28, батч T5-05)"
   },
@@ -4571,14 +4591,16 @@
    "accent1": [
     "diamond-crimson-accents"
    ],
-   "accent2": "skirting-shadow",
+   "accent2": [
+    "skirting-shadow"
+   ],
    "shadow": [
     "neon",
     "pure-white"
    ],
    "forbidden": "cold-hall-daylight",
    "light_type": "floor-slate-black floor-bone-white oni-skin-jade with diamond-crimson-accents accent, skirting-shadow edge",
-   "sd_fragment": "the-square-she-stands-on",
+   "sd_fragment": "floor slate black, floor bone white with diamond crimson accent, oni-skin jade",
    "family": "gambit_wave",
    "source": "QUEENSGAMBIT_EXTENSION_v7 (2026-10-28, батч T5-05)"
   },
@@ -4595,14 +4617,16 @@
    "accent1": [
     "tell-eye-gold"
    ],
-   "accent2": "coil-shadow-green",
+   "accent2": [
+    "coil-shadow-green"
+   ],
    "shadow": [
     "neon",
     "hot-pink"
    ],
    "forbidden": "skylight-soft",
    "light_type": "board-hall-verdigris bronze-deep skin-human-warm with tell-eye-gold accent, coil-shadow-green edge",
-   "sd_fragment": "the-tell-she-doesnt-know",
+   "sd_fragment": "board-hall verdigris, bronze deep with tell-eye gold accent, coil-shadow green",
    "family": "gambit_wave",
    "source": "QUEENSGAMBIT_EXTENSION_v7 (2026-10-28, батч T5-05)"
   },
@@ -4618,7 +4642,9 @@
    "accent1": [
     "spot-edge-bone"
    ],
-   "accent2": "spot-shadow-deep",
+   "accent2": [
+    "spot-shadow-deep"
+   ],
    "shadow": [
     "neon",
     "pure-white",
@@ -4626,7 +4652,7 @@
    ],
    "forbidden": "single-follow-spot",
    "light_type": "stage-black-absolute crest-ember-low with spot-edge-bone accent, spot-shadow-deep shadow",
-   "sd_fragment": "the-square-light-cannot-take",
+   "sd_fragment": "stage black absolute with spot-edge bone accent, crest ember low, spot-shadow deep",
    "family": "gambit_wave",
    "source": "QUEENSGAMBIT_EXTENSION_v7 (2026-10-28, батч T5-05)"
   },
@@ -4642,14 +4668,16 @@
    "accent1": [
     "piece-ivory-bright"
    ],
-   "accent2": "hanger-shadow-black",
+   "accent2": [
+    "hanger-shadow-black"
+   ],
    "shadow": [
     "neon",
     "pure-white"
    ],
    "forbidden": "coat-room-bulb-dim",
    "light_type": "robe-silk-ink-deep coat-room-warm-dark with piece-ivory-bright accent, hanger-shadow-black edge",
-   "sd_fragment": "the-ritual-after-the-game",
+   "sd_fragment": "robe silk ink deep with piece ivory bright accent, hanger-shadow black",
    "family": "gambit_wave",
    "source": "QUEENSGAMBIT_EXTENSION_v7 (2026-10-28, батч T5-05)"
   },
@@ -4665,14 +4693,16 @@
    "accent1": [
     "grid-gold-stripe"
    ],
-   "accent2": "room-shadow-ink",
+   "accent2": [
+    "room-shadow-ink"
+   ],
    "shadow": [
     "neon",
     "pure-white"
    ],
    "forbidden": "blinds-slat-sun",
    "light_type": "office-umber-deep slat-shadow-black with grid-gold-stripe accent, room-shadow-ink shadow",
-   "sd_fragment": "the-board-without-a-board",
+   "sd_fragment": "office umber deep with grid gold stripe accent, slat-shadow black",
    "family": "gambit_wave",
    "source": "QUEENSGAMBIT_EXTENSION_v7 (2026-10-28, батч T5-05)"
   },
@@ -4688,14 +4718,16 @@
    "accent1": [
     "doorway-gold-thin"
    ],
-   "accent2": "coat-shadow-black",
+   "accent2": [
+    "coat-shadow-black"
+   ],
    "shadow": [
     "neon",
     "pure-white"
    ],
    "forbidden": "doorway-behind-camera",
    "light_type": "oxblood-knit-deep backroom-mirror-silver with doorway-gold-thin accent, coat-shadow-black edge",
-   "sd_fragment": "the-last-check-before-stage",
+   "sd_fragment": "oxblood knit deep with doorway gold thin accent, backroom mirror silver",
    "family": "gambit_wave",
    "source": "QUEENSGAMBIT_EXTENSION_v7 (2026-10-28, батч T5-05)"
   },
@@ -4711,7 +4743,9 @@
    "accent1": [
     "ink-flourish-blue"
    ],
-   "accent2": "table-shadow-black",
+   "accent2": [
+    "table-shadow-black"
+   ],
    "shadow": [
     "neon",
     "pure-white",
@@ -4719,7 +4753,7 @@
    ],
    "forbidden": "hall-spot-on-sheet",
    "light_type": "clock-hall-brass-deep scoresheet-ivory with ink-flourish-blue accent, table-shadow-black edge",
-   "sd_fragment": "the-signature-before-the-move",
+   "sd_fragment": "clock-hall brass deep, scoresheet ivory with ink flourish blue accent, table-shadow black",
    "family": "gambit_wave",
    "source": "QUEENSGAMBIT_EXTENSION_v7 (2026-10-28, батч T5-05)"
   },
@@ -4736,7 +4770,9 @@
    "accent1": [
     "verdict-ruby-thin"
    ],
-   "accent2": "grid-window-shadow",
+   "accent2": [
+    "grid-window-shadow"
+   ],
    "shadow": [
     "neon",
     "hot-pink",
@@ -4744,7 +4780,7 @@
    ],
    "forbidden": "grid-window-platinum",
    "light_type": "weighing-brass-deep faille-platinum-pale memory-box-ivory with verdict-ruby-thin accent, grid-window-shadow edge",
-   "sd_fragment": "the-verdict-one-degree-from-smiling",
+   "sd_fragment": "weighing brass deep, faille platinum pale with verdict ruby accent, memory-box ivory",
    "family": "gambit_wave",
    "source": "QUEENSGAMBIT_EXTENSION_v7 (2026-10-28, батч T5-05)"
   },
@@ -4760,14 +4796,16 @@
    "accent1": [
     "bisque-warm-glow"
    ],
-   "accent2": "wings-shadow-black",
+   "accent2": [
+    "wings-shadow-black"
+   ],
    "shadow": [
     "neon",
     "pure-white"
    ],
    "forbidden": "footlight-warm-low",
    "light_type": "stage-curtain-crimson-deep tin-foil-river-silver with bisque-warm-glow accent, wings-shadow-black shadow",
-   "sd_fragment": "the-doll-who-pulls-her-own-strings",
+   "sd_fragment": "stage curtain crimson deep, tin foil river silver with bisque warm glow accent, wings-shadow black",
    "family": "gambit_wave",
    "source": "QUEENSGAMBIT_EXTENSION_v7 (2026-10-28, батч T5-05)"
   },
@@ -5151,11 +5189,11 @@
     "soot-brown"
    ],
    "accent1": [
-    [
-     "milk-glass-pale"
-    ]
+    "milk-glass-pale"
    ],
-   "accent2": "ember-red",
+   "accent2": [
+    "ember-red"
+   ],
    "shadow": "brass-shadow-never-grey",
    "forbidden": [
     "grey shadow",
@@ -5166,7 +5204,7 @@
     "muddy-brown"
    ],
    "light_type": "warm brass-gaslight wash — lamplit amber and burnished brass, soot in the corners, shadows fall warm brown, never grey or cold",
-   "sd_fragment": "warm-brass-gaslight",
+   "sd_fragment": "gaslight amber warm, brass glow with soot shadow brown, milk-glass pale accent",
    "mood": "",
    "family": "exp_color_wave_2",
    "legacy_3slot": false,
@@ -5183,11 +5221,11 @@
     "aged-bronze"
    ],
    "accent1": [
-    [
-     "chalk-white-accnt"
-    ]
+    "chalk-white-accnt"
    ],
-   "accent2": "copper-rust",
+   "accent2": [
+    "copper-rust"
+   ],
    "shadow": "patina-shadow-never-grey",
    "forbidden": [
     "grey shadow",
@@ -5197,7 +5235,7 @@
     "pastel-dominant"
    ],
    "light_type": "copper patina wash — oxidized green-bronze surfaces, aged bronze trim, rust accents, shadows fall deep green-bronze, never grey",
-   "sd_fragment": "verdigris-patina",
+   "sd_fragment": "oxidized copper green, verdigris patina with chalk-white accent, copper-rust shadow",
    "mood": "",
    "family": "exp_color_wave_2",
    "legacy_3slot": false,
@@ -5214,11 +5252,11 @@
     "gold-leaf-warm"
    ],
    "accent1": [
-    [
-     "porcelain-white"
-    ]
+    "porcelain-white"
    ],
-   "accent2": "oxblood-dark",
+   "accent2": [
+    "oxblood-dark"
+   ],
    "shadow": "lacquer-shadow-never-grey",
    "forbidden": [
     "grey shadow",
@@ -5228,7 +5266,7 @@
     "washed-out"
    ],
    "light_type": "crimson lacquer wash — deep garnet red like polished lacquer, gold-leaf trim, porcelain accents, shadows fall oxblood, never grey",
-   "sd_fragment": "crimson-lacquer",
+   "sd_fragment": "crimson lacquer deep with porcelain white accent, lacquer shadow black",
    "mood": "",
    "family": "exp_color_wave_2",
    "legacy_3slot": false,
@@ -5245,11 +5283,11 @@
     "iron-grey-warm"
    ],
    "accent1": [
-    [
-     "spark-gold"
-    ]
+    "spark-gold"
    ],
-   "accent2": "ash-dark",
+   "accent2": [
+    "ash-dark"
+   ],
    "shadow": "ember-shadow-never-grey",
    "forbidden": [
     "grey shadow",
@@ -5259,7 +5297,7 @@
     "cold-blue"
    ],
    "light_type": "coal-ember wash — coal-dark base with live ember-orange glow lines, spark-gold accents, shadows fall warm ash, never grey or cold",
-   "sd_fragment": "coal-ember",
+   "sd_fragment": "coal black matte with spark gold ember accent, ash grey soft edge",
    "mood": "",
    "family": "exp_color_wave_2",
    "legacy_3slot": false,
@@ -5276,11 +5314,11 @@
     "frost-white"
    ],
    "accent1": [
-    [
-     "ink-navy-sharp"
-    ]
+    "ink-navy-sharp"
    ],
-   "accent2": "ice-shadow-blue",
+   "accent2": [
+    "ice-shadow-blue"
+   ],
    "shadow": "steel-shadow-never-grey",
    "forbidden": [
     "grey shadow",
@@ -5290,7 +5328,7 @@
     "pastel-dominant"
    ],
    "light_type": "glacier-steel wash — pale cyan ice and deep steel blue, frost-white highlights, ink-navy accents, shadows fall blue-ice, never flat grey",
-   "sd_fragment": "glacier-steel",
+   "sd_fragment": "pale glacier cyan, deep steel blue with frost-white highlight, ink-navy accent",
    "mood": "",
    "family": "exp_color_wave_2",
    "legacy_3slot": false,
@@ -5307,11 +5345,11 @@
     "bark-brown"
    ],
    "accent1": [
-    [
-     "pistil-yellow"
-    ]
+    "pistil-yellow"
    ],
-   "accent2": "humus-dark",
+   "accent2": [
+    "humus-dark"
+   ],
    "shadow": "moss-shadow-never-grey",
    "forbidden": [
     "grey shadow",
@@ -5321,7 +5359,7 @@
     "washed-out"
    ],
    "light_type": "moss-gold wash — deep moss green under warm gold light, bark-brown structure, pistil-yellow accents, shadows fall humus-dark green, never grey",
-   "sd_fragment": "moss-gold",
+   "sd_fragment": "moss green deep with pistil yellow accent, bark brown shadow",
    "mood": "",
    "family": "exp_color_wave_2",
    "legacy_3slot": false,
@@ -5338,11 +5376,11 @@
     "paper-white"
    ],
    "accent1": [
-    [
-     "one-crimson-thread"
-    ]
+    "one-crimson-thread"
    ],
-   "accent2": "ink-shadow-black",
+   "accent2": [
+    "ink-shadow-black"
+   ],
    "shadow": "mono-shadow-never-grey",
    "forbidden": [
     "color-wash-dominant",
@@ -5352,7 +5390,7 @@
     "brown-mud"
    ],
    "light_type": "ink-and-silver monochrome-plus-one — deep ink black and metallic silver, paper-white accents, a single crimson thread as the only color; shadows fall true black, never grey",
-   "sd_fragment": "ink-silver-mono",
+   "sd_fragment": "ink black deep with silver thread accent, one crimson thread strike",
    "mood": "",
    "family": "exp_color_wave_2",
    "legacy_3slot": false,
@@ -5369,11 +5407,11 @@
     "cream-tan"
    ],
    "accent1": [
-    [
-     "tabaco-leaf-green"
-    ]
+    "tabaco-leaf-green"
    ],
-   "accent2": "molasses-dark",
+   "accent2": [
+    "molasses-dark"
+   ],
    "shadow": "honey-shadow-never-grey",
    "forbidden": [
     "grey shadow",
@@ -5383,7 +5421,7 @@
     "pastel-dominant"
    ],
    "light_type": "honey-cognac wash — warm honey gold over cognac brown, cream highlights, one tobacco-leaf green accent, shadows fall molasses-dark, never grey",
-   "sd_fragment": "honey-cognac",
+   "sd_fragment": "honey amber warm, cognac brown deep with tabaco leaf green accent",
    "mood": "",
    "family": "exp_color_wave_2",
    "legacy_3slot": false,
@@ -5400,11 +5438,11 @@
     "kelp-green-deep"
    ],
    "accent1": [
-    [
-     "coral-pink-dim"
-    ]
+    "coral-pink-dim"
    ],
-   "accent2": "water-shadow-green",
+   "accent2": [
+    "water-shadow-green"
+   ],
    "shadow": "seafoam-shadow-never-grey",
    "forbidden": [
     "grey shadow",
@@ -5414,7 +5452,7 @@
     "washed-out"
    ],
    "light_type": "seafoam-glass wash — pale seafoam and glassy white, kelp-green depth, one dim coral accent, shadows fall green-water, never grey",
-   "sd_fragment": "seafoam-glass",
+   "sd_fragment": "pale seafoam, glass white with dim coral-pink accent, water-shadow green",
    "mood": "",
    "family": "exp_color_wave_2",
    "legacy_3slot": false,
@@ -5447,7 +5485,7 @@
     "muddy-brown"
    ],
    "light_type": "sugar-shop bright — candy pink floods the light, one poppy-red strike like a shot through the sweetness; shadows stay rose and never grey",
-   "sd_fragment": "candy-pistol-bright",
+   "sd_fragment": "candy pink bright, sugar white hot with cherry bow red accent, bubblegum rose deep",
    "mood": "",
    "family": "exp_color_wave_3",
    "legacy_3slot": false,
@@ -5479,7 +5517,7 @@
     "muddy-brown"
    ],
    "light_type": "cold nettle green with bramble shade; the sting is one bright berry-red strike through the dark leaves",
-   "sd_fragment": "nettle-bramble-cold",
+   "sd_fragment": "nettle silver green, bramble brown dark with sting rose bright accent, bark umber deep",
    "mood": "",
    "family": "exp_color_wave_3",
    "legacy_3slot": false,
@@ -5639,7 +5677,7 @@
     "muddy-brown"
    ],
    "light_type": "discount glam: champagne gold poured over nicotine amber, one hard red lacquer strike, shadows the color of brick dust",
-   "sd_fragment": "gutter-champagne",
+   "sd_fragment": "cheap champagne gold, nicotine amber with red lacquer accent, alley brick dark",
    "mood": "",
    "family": "exp_color_wave_3",
    "legacy_3slot": false,
@@ -5671,7 +5709,7 @@
     "muddy-brown"
    ],
    "light_type": "black oil under a hard chrome sheen; acid-green flashes ride the surface like leaks of color",
-   "sd_fragment": "oilslick-chrome",
+   "sd_fragment": "oil black iridescent, chrome silver hard with spark arc white accent, garage iron dark",
    "mood": "",
    "family": "exp_color_wave_3",
    "legacy_3slot": false,
@@ -5703,7 +5741,7 @@
     "muddy-brown"
    ],
    "light_type": "warm mud ground spotted with leopard amber and jet rosettes; the print works as a light-map, shadows stay moss-green",
-   "sd_fragment": "mud-leopard-print",
+   "sd_fragment": "mud brown warm, leopard amber spots with jet rosette black accent, swamp moss dark",
    "mood": "",
    "family": "exp_color_wave_3",
    "legacy_3slot": false,
@@ -5722,7 +5760,7 @@
    "accent1": [
     "oxid-green-flash"
    ],
-   "accent2": null,
+   "accent2": [],
    "shadow": "copper-shadow-ember",
    "forbidden": [
     "grey shadow",
@@ -5750,7 +5788,7 @@
    "accent1": [
     "black-leaf-line"
    ],
-   "accent2": null,
+   "accent2": [],
    "shadow": "mint-shadow-cool",
    "forbidden": [
     "grey shadow",
@@ -5778,7 +5816,7 @@
    "accent1": [
     "cream-flesh-pale"
    ],
-   "accent2": null,
+   "accent2": [],
    "shadow": "lacquer-shadow-brown",
    "forbidden": [
     "grey shadow",
@@ -5787,7 +5825,7 @@
     "muddy-brown"
    ],
    "light_type": "lacquer-box deep — cherry red poured over green stems, cream strikes where skin opens; shadows lacquer-dark",
-   "sd_fragment": "cherry-lacquer-deep",
+   "sd_fragment": "cherry lacquer deep, stem green with cream flesh pale accent, lacquer shadow dark",
    "mood": "",
    "family": "exp_color_wave_4",
    "legacy_3slot": false,
@@ -5806,7 +5844,7 @@
    "accent1": [
     "seal-wax-red"
    ],
-   "accent2": null,
+   "accent2": [],
    "shadow": "vault-shadow-iron",
    "forbidden": [
     "grey shadow",
@@ -5834,7 +5872,7 @@
    "accent1": [
     "bruise-plum-soft"
    ],
-   "accent2": null,
+   "accent2": [],
    "shadow": "peach-shadow-fuzz",
    "forbidden": [
     "grey shadow",
@@ -5862,7 +5900,7 @@
    "accent1": [
     "brine-dark"
    ],
-   "accent2": null,
+   "accent2": [],
    "shadow": "salt-shadow-cold",
    "forbidden": [
     "grey shadow",
@@ -5871,7 +5909,7 @@
     "muddy-brown"
    ],
    "light_type": "salt-pan bright — glass-blue light, white salt strikes drying at the edges, one teal waterline; shadows cold and clean",
-   "sd_fragment": "salt-glass-pale",
+   "sd_fragment": "glass pale blue, salt white shine with brine dark accent, teal waterline",
    "mood": "",
    "family": "exp_color_wave_4",
    "legacy_3slot": false,
@@ -5890,7 +5928,7 @@
    "accent1": [
     "feather-green-dark"
    ],
-   "accent2": null,
+   "accent2": [],
    "shadow": "emerald-shadow-moss",
    "forbidden": [
     "grey shadow",
@@ -5899,7 +5937,7 @@
     "muddy-brown"
    ],
    "light_type": "toll-booth dark — emerald depth, gold coin-strikes at the gate's slot, warm wood at the frame; shadows moss-green",
-   "sd_fragment": "emerald-toll-deep",
+   "sd_fragment": "emerald deep, toll gold with feather green dark accent, moss shadow",
    "mood": "",
    "family": "exp_color_wave_4",
    "legacy_3slot": false,
@@ -5918,7 +5956,7 @@
    "accent1": [
     "crack-gold-thin"
    ],
-   "accent2": null,
+   "accent2": [],
    "shadow": "porcelain-shadow-grey-warm",
    "forbidden": [
     "grey shadow",
@@ -5946,7 +5984,7 @@
    "accent1": [
     "smoke-thread-pale"
    ],
-   "accent2": null,
+   "accent2": [],
    "shadow": "ash-shadow-warm",
    "forbidden": [
     "grey shadow",
@@ -5969,7 +6007,7 @@
    ],
    "secondary": [],
    "accent1": [],
-   "accent2": null,
+   "accent2": [],
    "shadow": null,
    "forbidden": [
     "washed-out",
@@ -5990,7 +6028,7 @@
    ],
    "secondary": [],
    "accent1": [],
-   "accent2": null,
+   "accent2": [],
    "shadow": null,
    "forbidden": [
     "washed-out",
@@ -6011,7 +6049,7 @@
    ],
    "secondary": [],
    "accent1": [],
-   "accent2": null,
+   "accent2": [],
    "shadow": null,
    "forbidden": [
     "washed-out",
@@ -6032,7 +6070,7 @@
    ],
    "secondary": [],
    "accent1": [],
-   "accent2": null,
+   "accent2": [],
    "shadow": null,
    "forbidden": [
     "washed-out",
@@ -6053,7 +6091,7 @@
    ],
    "secondary": [],
    "accent1": [],
-   "accent2": null,
+   "accent2": [],
    "shadow": null,
    "forbidden": [
     "washed-out",
@@ -6074,7 +6112,7 @@
    ],
    "secondary": [],
    "accent1": [],
-   "accent2": null,
+   "accent2": [],
    "shadow": null,
    "forbidden": [
     "washed-out",
@@ -6095,7 +6133,7 @@
    ],
    "secondary": [],
    "accent1": [],
-   "accent2": null,
+   "accent2": [],
    "shadow": null,
    "forbidden": [
     "washed-out",
@@ -6116,7 +6154,7 @@
    ],
    "secondary": [],
    "accent1": [],
-   "accent2": null,
+   "accent2": [],
    "shadow": null,
    "forbidden": [
     "washed-out",
@@ -6137,7 +6175,7 @@
    ],
    "secondary": [],
    "accent1": [],
-   "accent2": null,
+   "accent2": [],
    "shadow": null,
    "forbidden": [
     "washed-out",
@@ -7758,7 +7796,9 @@
    "accent1": [
     "one-vein flash running the ceiling"
    ],
-   "accent2": "girl-silhouette-grey",
+   "accent2": [
+    "girl-silhouette-grey"
+   ],
    "shadow": "current-shadow-green",
    "forbidden": [
     "neon",
@@ -7784,7 +7824,9 @@
    "accent1": [
     "dew-silver"
    ],
-   "accent2": "stone-cold-grey",
+   "accent2": [
+    "stone-cold-grey"
+   ],
    "shadow": "moss-shadow-green",
    "forbidden": [
     "neon",
@@ -7809,7 +7851,9 @@
    "accent1": [
     "verdict-wine"
    ],
-   "accent2": "candlewax-pale",
+   "accent2": [
+    "candlewax-pale"
+   ],
    "shadow": "shelf-shadow-umber",
    "forbidden": [
     "neon",
@@ -7834,7 +7878,9 @@
    "accent1": [
     "cap-rust"
    ],
-   "accent2": "mycelium-thread-gold",
+   "accent2": [
+    "mycelium-thread-gold"
+   ],
    "shadow": "under-cap-shadow",
    "forbidden": [
     "neon",
@@ -7859,7 +7905,9 @@
    "accent1": [
     "knot-copper"
    ],
-   "accent2": "chitin-blue-black",
+   "accent2": [
+    "chitin-blue-black"
+   ],
    "shadow": "yarn-shadow-brown",
    "forbidden": [
     "neon",
@@ -7884,7 +7932,9 @@
    "accent1": [
     "drop-silver"
    ],
-   "accent2": "gel-core-mint",
+   "accent2": [
+    "gel-core-mint"
+   ],
    "shadow": "undertow-shadow",
    "forbidden": [
     "neon",
@@ -7909,7 +7959,9 @@
    "accent1": [
     "rune-glow-amber"
    ],
-   "accent2": "clay-warm",
+   "accent2": [
+    "clay-warm"
+   ],
    "shadow": "stack-shadow-brown",
    "forbidden": [
     "neon",
@@ -7934,7 +7986,9 @@
    "accent1": [
     "star-fleck-pale"
    ],
-   "accent2": "smoke-depth-black",
+   "accent2": [
+    "smoke-depth-black"
+   ],
    "shadow": "threshold-shadow",
    "forbidden": [
     "hard noon",
@@ -7959,7 +8013,9 @@
    "accent1": [
     "pulse-gold"
    ],
-   "accent2": "tail-rim-gold",
+   "accent2": [
+    "tail-rim-gold"
+   ],
    "shadow": "depth-shadow-indigo",
    "forbidden": [
     "neon",
@@ -7984,7 +8040,9 @@
    "accent1": [
     "one copper flake at the rim"
    ],
-   "accent2": "ice-shadow-teal",
+   "accent2": [
+    "ice-shadow-teal"
+   ],
    "shadow": "freezer-shadow-green",
    "forbidden": [
     "neon",
@@ -8010,7 +8068,9 @@
    "accent1": [
     "a single unbroken seal"
    ],
-   "accent2": "thread-twined-red",
+   "accent2": [
+    "thread-twined-red"
+   ],
    "shadow": "ink-pool-brown",
    "forbidden": [
     "neon",
@@ -8036,7 +8096,9 @@
    "accent1": [
     "one scan-line of gold"
    ],
-   "accent2": "hush-violet",
+   "accent2": [
+    "hush-violet"
+   ],
    "shadow": "off-shadow-plum",
    "forbidden": [
     "pure-white",
@@ -8062,7 +8124,9 @@
    "accent1": [
     "one hard crease of light"
    ],
-   "accent2": "string-shadow-blue",
+   "accent2": [
+    "string-shadow-blue"
+   ],
    "shadow": "under-table-shadow",
    "forbidden": [
     "neon",
@@ -8088,7 +8152,9 @@
    "accent1": [
     "one sky-drop caught mid-drip"
    ],
-   "accent2": "shell-nacre-edge",
+   "accent2": [
+    "shell-nacre-edge"
+   ],
    "shadow": "undertow-shadow-blue",
    "forbidden": [
     "neon",
@@ -8114,7 +8180,9 @@
    "accent1": [
     "edge-glow where the light passes"
    ],
-   "accent2": "stem-etched-white",
+   "accent2": [
+    "stem-etched-white"
+   ],
    "shadow": "cupboard-shadow-umber",
    "forbidden": [
     "neon",
@@ -8140,7 +8208,9 @@
    "accent1": [
     "one ticket-stub red"
    ],
-   "accent2": "seam-gold-thread",
+   "accent2": [
+    "seam-gold-thread"
+   ],
    "shadow": "pocket-lining-shadow",
    "forbidden": [
     "neon",
@@ -8166,7 +8236,9 @@
    "accent1": [
     "one drip caught mid-fall"
    ],
-   "accent2": "paper-straw-red",
+   "accent2": [
+    "paper-straw-red"
+   ],
    "shadow": "melon-shadow-orange",
    "forbidden": [
     "neon",
@@ -8192,7 +8264,9 @@
    "accent1": [
     "one column summed in red"
    ],
-   "accent2": "fountain-pen-navy",
+   "accent2": [
+    "fountain-pen-navy"
+   ],
    "shadow": "drawer-shadow-brown",
    "forbidden": [
     "neon",
@@ -8218,7 +8292,9 @@
    "accent1": [
     "one cherry-gum bead"
    ],
-   "accent2": "petal-shadow-pink",
+   "accent2": [
+    "petal-shadow-pink"
+   ],
    "shadow": "morning-shade-sage",
    "forbidden": [
     "neon",
@@ -8246,7 +8322,9 @@
    "accent1": [
     "one blue-sulphur spark"
    ],
-   "accent2": "matchbox-stripe-red",
+   "accent2": [
+    "matchbox-stripe-red"
+   ],
    "shadow": "charred-brown",
    "forbidden": [
     "neon-pink",
@@ -8273,7 +8351,9 @@
    "accent1": [
     "one cranberry strand"
    ],
-   "accent2": "tin-shadow-slate",
+   "accent2": [
+    "tin-shadow-slate"
+   ],
    "shadow": "cellar-blue-dark",
    "forbidden": [
     "warm-gold",
@@ -8300,7 +8380,9 @@
    "accent1": [
     "one gilt-edged brushstroke"
    ],
-   "accent2": "vellum-shadow-taupe",
+   "accent2": [
+    "vellum-shadow-taupe"
+   ],
    "shadow": "sepia-drawer-brown",
    "forbidden": [
     "neon",
@@ -8327,7 +8409,9 @@
    "accent1": [
     "one strawberry-sign pink"
    ],
-   "accent2": "asphalt-wet-black",
+   "accent2": [
+    "asphalt-wet-black"
+   ],
    "shadow": "curb-shadow-ink",
    "forbidden": [
     "daylight-white",
@@ -8354,7 +8438,9 @@
    "accent1": [
     "one drip of jam-red"
    ],
-   "accent2": "crumb-shadow-brown",
+   "accent2": [
+    "crumb-shadow-brown"
+   ],
    "shadow": "oven-warm-dark",
    "forbidden": [
     "neon",
@@ -8381,7 +8467,9 @@
    "accent1": [
     "one orchid-magenta bloom"
    ],
-   "accent2": "soil-shadow-brown",
+   "accent2": [
+    "soil-shadow-brown"
+   ],
    "shadow": "panes-shade-moss",
    "forbidden": [
     "neon-lime",
@@ -8408,7 +8496,9 @@
    "accent1": [
     "one rust-lichen spot"
    ],
-   "accent2": "chalk-dust-shadow",
+   "accent2": [
+    "chalk-dust-shadow"
+   ],
    "shadow": "cliff-shade-limestone",
    "forbidden": [
     "neon",
@@ -8435,7 +8525,9 @@
    "accent1": [
     "one cool-mint shadow"
    ],
-   "accent2": "asphalt-warm-dark",
+   "accent2": [
+    "asphalt-warm-dark"
+   ],
    "shadow": "street-shade-brown",
    "forbidden": [
     "cold-blue-flood",
@@ -8462,7 +8554,9 @@
    "accent1": [
     "one plankton-cyan spark"
    ],
-   "accent2": "bone-pale drift",
+   "accent2": [
+    "bone-pale drift"
+   ],
    "shadow": "abyss-shadow-green-black",
    "forbidden": [
     "warm-amber-flood",
@@ -8488,7 +8582,9 @@
    "accent1": [
     "one coal-black seam"
    ],
-   "accent2": "quartz-pale vein",
+   "accent2": [
+    "quartz-pale vein"
+   ],
    "shadow": "ore-shadow-umber",
    "forbidden": [
     "cold-blue-flood",
@@ -8514,7 +8610,9 @@
    "accent1": [
     "one seam-graphite stroke"
    ],
-   "accent2": "ash-grey edge",
+   "accent2": [
+    "ash-grey edge"
+   ],
    "shadow": "light-eating-black",
    "forbidden": [
     "bright-saturation",
@@ -8540,7 +8638,9 @@
    "accent1": [
     "one rust-drip streak"
    ],
-   "accent2": "underpass-damp",
+   "accent2": [
+    "underpass-damp"
+   ],
    "shadow": "tile-shadow-red-brown",
    "forbidden": [
     "daylight-white",
@@ -8566,7 +8666,9 @@
    "accent1": [
     "one dew-silver spot"
    ],
-   "accent2": "crypt-cold shadow",
+   "accent2": [
+    "crypt-cold shadow"
+   ],
    "shadow": "catacomb-grey-green",
    "forbidden": [
     "warm-gold",
@@ -8592,7 +8694,9 @@
    "accent1": [
     "one sky-coin reflection"
    ],
-   "accent2": "damp-moss dark",
+   "accent2": [
+    "damp-moss dark"
+   ],
    "shadow": "water-shadow-teal-black",
    "forbidden": [
     "open-sky-blue",
@@ -8618,7 +8722,9 @@
    "accent1": [
     "one lip-red thread"
    ],
-   "accent2": "velvet-fold dark",
+   "accent2": [
+    "velvet-fold dark"
+   ],
    "shadow": "curtain-shadow-ink",
    "forbidden": [
     "room-lamp-warm",
@@ -8644,7 +8750,9 @@
    "accent1": [
     "one root-brown line"
    ],
-   "accent2": "deep-earth black",
+   "accent2": [
+    "deep-earth black"
+   ],
    "shadow": "cave-shadow-blue-black",
    "forbidden": [
     "torch-amber",
@@ -8670,7 +8778,9 @@
    "accent1": [
     "one cold-cyan glint"
    ],
-   "accent2": "bitumen-brown deep",
+   "accent2": [
+    "bitumen-brown deep"
+   ],
    "shadow": "viscous-shadow-black",
    "forbidden": [
     "warm-honey",
@@ -8695,7 +8805,7 @@
    "accent1": [
     "caustic-silver"
    ],
-   "accent2": null,
+   "accent2": [],
    "shadow": "water-shadow-teal",
    "forbidden": [
     "neon",
@@ -8719,7 +8829,7 @@
    "accent1": [
     "ember-orange"
    ],
-   "accent2": null,
+   "accent2": [],
    "shadow": "festival-dark",
    "forbidden": [
     "neon",
@@ -8742,7 +8852,7 @@
    "accent1": [
     "steam-silver"
    ],
-   "accent2": null,
+   "accent2": [],
    "shadow": "cold-hour violet",
    "forbidden": [
     "neon",
@@ -8765,7 +8875,7 @@
    "accent1": [
     "dawn-amber"
    ],
-   "accent2": null,
+   "accent2": [],
    "shadow": "cold-workshop grey",
    "forbidden": [
     "neon",
@@ -8788,7 +8898,7 @@
    "accent1": [
     "vine-green"
    ],
-   "accent2": null,
+   "accent2": [],
    "shadow": "greenhouse morning",
    "forbidden": [
     "neon",
@@ -8836,7 +8946,7 @@
    "accent1": [
     "glacier-blue"
    ],
-   "accent2": null,
+   "accent2": [],
    "shadow": "post-rain mountain",
    "forbidden": [
     "neon",
@@ -8859,7 +8969,7 @@
    "accent1": [
     "relief-light"
    ],
-   "accent2": null,
+   "accent2": [],
    "shadow": "midnight shop",
    "forbidden": [
     "neon",
@@ -8882,7 +8992,7 @@
    "accent1": [
     "dusk-blue"
    ],
-   "accent2": null,
+   "accent2": [],
    "shadow": "sickroom moon",
    "forbidden": [
     "neon",
@@ -8905,7 +9015,7 @@
    "accent1": [
     "pale-cyan-flicker"
    ],
-   "accent2": null,
+   "accent2": [],
    "shadow": "rack-room dark",
    "forbidden": [
     "muddy colors",
@@ -8928,7 +9038,7 @@
    "accent1": [
     "acid-dye-green"
    ],
-   "accent2": null,
+   "accent2": [],
    "shadow": "vat-room violet",
    "forbidden": [
     "muddy colors",
@@ -8951,7 +9061,7 @@
    "accent1": [
     "pink-gasoline"
    ],
-   "accent2": null,
+   "accent2": [],
    "shadow": "engine-grey",
    "forbidden": [
     "muddy colors",
@@ -8974,7 +9084,7 @@
    "accent1": [
     "frost-white"
    ],
-   "accent2": null,
+   "accent2": [],
    "shadow": "glass-green",
    "forbidden": [
     "muddy colors",
@@ -8997,7 +9107,7 @@
    "accent1": [
     "spore-glow"
    ],
-   "accent2": null,
+   "accent2": [],
    "shadow": "draft-grey",
    "forbidden": [
     "muddy colors",
@@ -9006,7 +9116,7 @@
    "light_type": "сквозняк несёт споры: сирень плывёт полосами, и в полосах дышит чертополох",
    "family": "lsd_wave_18",
    "born": "2026-11-27, T5-34 «L$D» — волна 18 «кислота» (30 палитр: 21 мейн + 3 ОС-темы + 6 EXP-граней-X), рождены без метал-слов (В24) и без приборных слов (закон света v2); кислотный свет — поведение: он течёт, дышит и спорит о цвете",
-   "sd_fragment": "spore-draft-lilac palette, spore-lilac, spore-glow accent, сквозняк несёт споры"
+   "sd_fragment": "spore lilac with spore glow accent, thistle violet breath, pale draft haze"
   },
   {
    "id": "P311_PRISM_LANDING_DUSK",
@@ -9020,7 +9130,7 @@
    "accent1": [
     "stair-dust-violet"
    ],
-   "accent2": null,
+   "accent2": [],
    "shadow": "landing shade",
    "forbidden": [
     "muddy colors",
@@ -9043,7 +9153,7 @@
    "accent1": [
     "dust-mote-white"
    ],
-   "accent2": null,
+   "accent2": [],
    "shadow": "hall-depth navy",
    "forbidden": [
     "muddy colors",
@@ -9066,7 +9176,7 @@
    "accent1": [
     "thread-rose"
    ],
-   "accent2": null,
+   "accent2": [],
    "shadow": "floor-checker grey",
    "forbidden": [
     "muddy colors",
@@ -9089,7 +9199,7 @@
    "accent1": [
     "streak-magenta"
    ],
-   "accent2": null,
+   "accent2": [],
    "shadow": "under-floor dark",
    "forbidden": [
     "muddy colors",
@@ -9112,7 +9222,7 @@
    "accent1": [
     "prickle-pink"
    ],
-   "accent2": null,
+   "accent2": [],
    "shadow": "porcelain shade",
    "forbidden": [
     "muddy colors",
@@ -9135,7 +9245,7 @@
    "accent1": [
     "frame-brown"
    ],
-   "accent2": null,
+   "accent2": [],
    "shadow": "threshold grey",
    "forbidden": [
     "muddy colors",
@@ -9158,7 +9268,7 @@
    "accent1": [
     "breathe-violet"
    ],
-   "accent2": null,
+   "accent2": [],
    "shadow": "sky-bend grey",
    "forbidden": [
     "muddy colors",
@@ -9167,7 +9277,7 @@
    "light_type": "небо спорит с воротом: голубой льётся неохотно, сирень собирается в складки",
    "family": "lsd_wave_18",
    "born": "2026-11-27, T5-34 «L$D» — волна 18 «кислота» (30 палитр: 21 мейн + 3 ОС-темы + 6 EXP-граней-X), рождены без метал-слов (В24) и без приборных слов (закон света v2); кислотный свет — поведение: он течёт, дышит и спорит о цвете",
-   "sd_fragment": "collar-argue-sky palette, argue-blue, breathe-violet accent, небо спорит с воротом"
+   "sd_fragment": "argue blue sky with breathe violet accent, collar pale light, linen shadow"
   },
   {
    "id": "P318_BLACKLIGHT_FINGERPRINT",
@@ -9181,7 +9291,7 @@
    "accent1": [
     "glove-black"
    ],
-   "accent2": null,
+   "accent2": [],
    "shadow": "print-dark",
    "forbidden": [
     "muddy colors",
@@ -9204,7 +9314,7 @@
    "accent1": [
     "knee-glint-white"
    ],
-   "accent2": null,
+   "accent2": [],
    "shadow": "corridor navy",
    "forbidden": [
     "muddy colors",
@@ -9227,7 +9337,7 @@
    "accent1": [
     "rose-petal"
    ],
-   "accent2": null,
+   "accent2": [],
    "shadow": "museum-dark",
    "forbidden": [
     "muddy colors",
@@ -9250,7 +9360,7 @@
    "accent1": [
     "breath-pink"
    ],
-   "accent2": null,
+   "accent2": [],
    "shadow": "undershirt dark",
    "forbidden": [
     "muddy colors",
@@ -9273,7 +9383,7 @@
    "accent1": [
     "palm-line-white"
    ],
-   "accent2": null,
+   "accent2": [],
    "shadow": "pattern-dusk",
    "forbidden": [
     "muddy colors",
@@ -9296,7 +9406,7 @@
    "accent1": [
     "answer-pink"
    ],
-   "accent2": null,
+   "accent2": [],
    "shadow": "asphalt dark",
    "forbidden": [
     "muddy colors",
@@ -9319,7 +9429,7 @@
    "accent1": [
     "shoulder-rose"
    ],
-   "accent2": null,
+   "accent2": [],
    "shadow": "tile-steam grey",
    "forbidden": [
     "muddy colors",
@@ -9342,7 +9452,7 @@
    "accent1": [
     "clasp-rose"
    ],
-   "accent2": null,
+   "accent2": [],
    "shadow": "pooled dark",
    "forbidden": [
     "muddy colors",
@@ -9365,7 +9475,7 @@
    "accent1": [
     "seam-white"
    ],
-   "accent2": null,
+   "accent2": [],
    "shadow": "two-tone shade",
    "forbidden": [
     "muddy colors",
@@ -9388,7 +9498,7 @@
    "accent1": [
     "drip-white"
    ],
-   "accent2": null,
+   "accent2": [],
    "shadow": "melting-room dark",
    "forbidden": [
     "muddy colors",
@@ -9411,7 +9521,7 @@
    "accent1": [
     "navel-pink"
    ],
-   "accent2": null,
+   "accent2": [],
    "shadow": "countdown shade",
    "forbidden": [
     "muddy colors",
@@ -9434,7 +9544,7 @@
    "accent1": [
     "streak-mint"
    ],
-   "accent2": null,
+   "accent2": [],
    "shadow": "stairwell warm",
    "forbidden": [
     "muddy colors",
@@ -9457,7 +9567,7 @@
    "accent1": [
     "knee-light-white"
    ],
-   "accent2": null,
+   "accent2": [],
    "shadow": "garage-floor dark",
    "forbidden": [
     "muddy colors",
@@ -9480,7 +9590,7 @@
    "accent1": [
     "tuft-white"
    ],
-   "accent2": null,
+   "accent2": [],
    "shadow": "street-level dark",
    "forbidden": [
     "muddy colors",
@@ -9503,7 +9613,7 @@
    "accent1": [
     "inverted-rose"
    ],
-   "accent2": null,
+   "accent2": [],
    "shadow": "circus-dusk violet",
    "forbidden": [
     "muddy colors",
@@ -9526,7 +9636,7 @@
    "accent1": [
     "joint-white"
    ],
-   "accent2": null,
+   "accent2": [],
    "shadow": "fly-floor dark",
    "forbidden": [
     "muddy colors",
@@ -9549,7 +9659,7 @@
    "accent1": [
     "mist-white"
    ],
-   "accent2": null,
+   "accent2": [],
    "shadow": "pole-room dark",
    "forbidden": [
     "muddy colors",
@@ -9572,7 +9682,7 @@
    "accent1": [
     "floor-oak-brown"
    ],
-   "accent2": null,
+   "accent2": [],
    "shadow": "mirror-back dark",
    "forbidden": [
     "muddy colors",
@@ -9879,6 +9989,11 @@
    "version": "1.21.1",
    "date": "2026-11-28",
    "note": "тикет #3 — решение автора 2026-11-27: «неон не виноват — тему хуёво раскрыл писец» (не устный вердикт по волне, а приговор способу лечения): самозапрет 'neon' снят у всех 30 палитр lsd_wave_18 (P306–P335) — палитра не запрещает то, чем она является; 'muddy colors'/'photo color' остаются (защита палитры, не бан темы); enforcement темы — THEME-SPEC/themeEcho (В54), не баны слов; класс «тематическая волна не наследует forbidden из словаря мёртвой темы» закрыт тестом test_palette_selfban"
+  },
+  {
+   "born": "2026-12-31 (REPAIR PASS, Issue #3 D.4/D.7)",
+   "change": "нормализованы accent1/accent2 (вложенные списки P162–P170 — причина TypeError lookup.py; 64 accent2-строки → списки); точечно переписан 33 sd_fragment (поэтические фразы P134–P150/P317 и эхо-имена без цвета P162–P172/P177–P186/P310 → 2–4 конкретных цвета из собственных dominant/accent); добавлена pos_convention (роли цветов: кожа/окружение/свет; холодный противовес тёплым — по необходимости); ID, доминанты, mood и mood-фразы не тронуты"
   }
- ]
+ ],
+ "pos_convention": "Конвенция строки палитры в POS (2026-12-31, ремонт Issue #3 D.4): (1) sd_fragment — 2–4 конкретных цветовых существительных (доминанта + один акцент), рисуемых дословно; поэтические фразы и эхо-имени в sd_fragment не живут — настроение остаётся в mood/light_type; (2) роли цветов назначаются при сборке слота: тон кожи и локальные цвета персонажа / цвета окружения / локальный свет и цветовые акценты — отдельными словами POS, не одним слитым неологизмом; (3) тёплая палитра получает холодный противовес ТОЛЬКО когда нужен читаемый баланс (не механическая пара «тёплый+холодный»); (4) light_type — дескриптор каталога (в т.ч. русский), в POS идёт не он, а композиция из dominant/accent; (5) global NEG от каста не лечится — цвет правится в POS-строке слота."
 }

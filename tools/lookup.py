@@ -59,15 +59,33 @@ CAM_TO_A = {
 }
 
 
+def _flat(v) -> list[str]:
+    """Список строк из любого представления (строка / список / вложенный
+    список): защита от рукотворных записей каталога (P166 TypeError, ремонт
+    Issue #3 D.7)."""
+    if v is None:
+        return []
+    if isinstance(v, str):
+        return [v]
+    out: list[str] = []
+    for x in v:
+        if isinstance(x, (list, tuple)):
+            out.extend(str(i) for i in x)
+        elif x:
+            out.append(str(x))
+    return out
+
+
 def show_palette(p):
     print(f"◆ Палитра {p['id']} — {p.get('name')}")
-    print(f"  dominant : {', '.join(p.get('dominant') or [])}")
+    print(f"  dominant : {', '.join(_flat(p.get('dominant')))}")
     if p.get("secondary"):
-        print(f"  secondary: {', '.join(p['secondary'])}")
-    print(f"  accent   : {', '.join(a for a in (p.get('accent1') or []) if a)}{'+ ' + ', '.join(a for a in (p.get('accent2') or []) if a) if p.get('accent2') else ''}")
+        print(f"  secondary: {', '.join(_flat(p['secondary']))}")
+    print(f"  accent   : {', '.join(_flat(p.get('accent1')))}"
+          f"{'+ ' + ', '.join(_flat(p.get('accent2'))) if p.get('accent2') else ''}")
     print(f"  shadow   : {p.get('shadow')} · свет: {p.get('light_type')}")
     if p.get("forbidden"):
-        print(f"  forbidden: {', '.join(p['forbidden'])}  (→ NEG anti-wash)")
+        print(f"  forbidden: {', '.join(_flat(p['forbidden']))}  (→ NEG anti-wash)")
     print(f"  mood     : {p.get('mood')}")
     print(f"  В POS (sd_fragment): {p.get('sd_fragment')}")
     print(f"  источник: {p.get('source')}")
@@ -136,6 +154,8 @@ def show_species(r):
         print("  проводка : ЗАПРЕЩЕНА (banned/quarantine — пакет не выдаётся)")
         return
     print("  ── план проводки в слот (§3.5 FLASH-PRIMER) ──")
+    if b.get("anchor"):
+        print(f"  якорь вида (identity-зона, обязателен, в лимит ≤4 анатомии не входит): {b['anchor']}")
     print("  анатомия (≤4, identity/body-зона, не wardrobe):")
     for t in b["tags"]:
         print(f"    + {t}")
