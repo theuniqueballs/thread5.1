@@ -356,6 +356,11 @@ function RateConsole() {
           {lite.signals.rplusConditional.length > 0 && (
             <p className="font-mono text-[10px] text-t5-mint-bright">носитель CONDITIONAL (requires выполнены): {lite.signals.rplusConditional.join(', ')}</p>
           )}
+          {/* v1.16.0 (FOLLOW-UP 2): неоднозначный материал без конструкции прикрытия —
+              не носитель; показываем отдельно, чтобы «R+: tape» не читалось как подтверждение */}
+          {lite.signals.rplusAmbiguous.length > 0 && (
+            <p className="font-mono text-[10px] text-t5-orange">неоднозначный материал без конструкции прикрытия (не носитель, R+ не доказывает): {lite.signals.rplusAmbiguous.join(', ')}</p>
+          )}
           {lite.signals.rplusCeiling.length > 0 && (
             <p className="font-mono text-[10px] text-zinc-500">R-потолок (сами по себе R+ не доказывают): {lite.signals.rplusCeiling.slice(0, 6).join(', ')}</p>
           )}

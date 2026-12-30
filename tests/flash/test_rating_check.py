@@ -127,6 +127,51 @@ class TestRatingCheck(unittest.TestCase):
         self.assertIn("signals_hard) 0 из 1", joined, res)
         self.assertIn("R-потолочные", joined, res)
 
+    # ------------------------------------------------ v1.16.0: неоднозначные
+    # материалы (FOLLOW-UP 2) — носитель только с конструкцией прикрытия
+
+    def test_hard_contextual_material_requires_covering_construction(self):
+        # v1.16.0 (FOLLOW-UP 2): материал сам по себе не доказывает R+ (RUBRIC §2).
+        # Негативы: обычный latex catsuit, повязка на руке — не носители;
+        # позитив: тейп с конструкцией covering nipples жив (F01-24).
+        latex_slot = {"id": "F99-22", "meta": "VOLT · R+", "rating": "R+",
+                      "pos": "1girl, adult woman, solo, glossy black latex catsuit, "
+                             "high collar, zipper up, night street, neon, close three-quarter",
+                      "neg": CLEAN_RPLUS_NEG}
+        res = rc.check_slot(latex_slot, self.terms)
+        joined = " | ".join(res["issues"])
+        self.assertIn("«latex» без конструкции прикрытия", joined, res)
+        self.assertIn("signals_hard) 0 из 1", joined, res)
+        bandage_slot = {"id": "F99-23", "meta": "VOLT · R+", "rating": "R+",
+                        "pos": "1girl, adult woman, solo, white bandage wrapped around "
+                               "her forearm, bandage roll in her bag, clinic corridor, close-up",
+                        "neg": CLEAN_RPLUS_NEG}
+        res = rc.check_slot(bandage_slot, self.terms)
+        joined = " | ".join(res["issues"])
+        self.assertIn("«bandage» без конструкции прикрытия", joined, res)
+        tape_ok = {"id": "F99-24", "meta": "VOLT · R+", "rating": "R+",
+                   "pos": "1girl, adult woman, solo, close three-quarter, bare torso, "
+                          "topless, no bra, thin beige tape still covering nipples, "
+                          "nothing underneath, stage light",
+                   "neg": CLEAN_RPLUS_NEG}
+        res = rc.check_slot(tape_ok, self.terms)
+        self.assertEqual([i for i in res["issues"] if "носител" in i or "конструкци" in i],
+                         [], res)
+        self.assertTrue(any("по конструкции прикрытия" in n for n in res["notes"]), res)
+
+    def test_hard_contextual_read_from_recipes_not_invented(self):
+        # словарь читается из specs/rating-recipes.json v1.16.0, не выдуман в коде
+        self.assertTrue(self.terms["rplus"]["signals_hard_contextual"],
+                        "нет signals_hard_contextual в рецептах")
+        tokens = {c["token"] for c in self.terms["rplus"]["signals_hard_contextual"]}
+        self.assertEqual(tokens, {"tape", "bandage", "latex"}, tokens)
+        # голые материалы больше НЕ безусловные носители signals_hard
+        self.assertNotIn("tape", self.terms["rplus"]["signals_hard"])
+        self.assertNotIn("latex", self.terms["rplus"]["signals_hard"])
+        self.assertNotIn("bandage", self.terms["rplus"]["signals_hard"])
+        # конкретные формы остаются безусловными
+        self.assertIn("taped nipples", self.terms["rplus"]["signals_hard"])
+
     def test_towel_displacement_claim_is_flagged(self):
         # стирающая форма прикрытия (закон №3): полотенце/собранная ткань без
         # привязанного носителя — прецеденты промахов F06-01/02/13 → R/SAFE

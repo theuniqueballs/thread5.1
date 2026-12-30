@@ -172,6 +172,16 @@ def tier_terms(recipes: dict) -> dict:
          "receipts": str(c.get("receipts") or "")}
         for c in (rp.get("signals_conditional") or [])
     ]
+    # v1.16.0 (FOLLOW-UP 2): неоднозначные материалы tape/bandage/latex —
+    # носители ТОЛЬКО с конструкцией прикрытия; материал сам по себе не
+    # доказывает R+ (RUBRIC §2)
+    out["rplus"]["signals_hard_contextual"] = [
+        {"token": str(c.get("token", "")).lower(),
+         "requires": [str(x).lower() for x in (c.get("requires") or [])],
+         "without": str(c.get("without") or ""),
+         "receipts": str(c.get("receipts") or "")}
+        for c in (rp.get("signals_hard_contextual") or [])
+    ]
     bumps = (rp.get("mechanisms") or {}).get("bumps") or {}
     tone = bumps.get("fabric_tone_law") or {}
     out["rplus"]["bump_hard"] = [str(v).lower() for v in (bumps.get("hard") or [])]
@@ -345,7 +355,22 @@ def check_slot(slot: dict, terms: dict) -> dict:
             notes.append("канал через-ткань закона №28 соблюдён текстово (DRY тёмная "
                          "вещь + бугорки без цвета + required_state) — фактический тон "
                          "ткани и свет на зоне решает автор")
-        hard_total = len(hard) + len(cond_ok) + (1 if bump else 0)
+        # v1.16.0 (FOLLOW-UP 2): неоднозначные материалы — носитель только с
+        # конструкцией прикрытия (закон №1, RUBRIC §2: материал сам по себе
+        # не доказывает R+); квитанции F01-24/F03-02/F03-08/F04-16/F03-13
+        ctx_ok: list[str] = []
+        for cond in c.get("signals_hard_contextual", []):
+            if not _signal_hits(pos_l, [cond["token"]]):
+                continue
+            if _signal_hits(pos_l, cond["requires"]):
+                ctx_ok.append(cond["token"])
+                notes.append("неоднозначный материал «" + cond["token"] + "» засчитан "
+                             "носителем по конструкции прикрытия (" + cond["receipts"]
+                             + ") — видимость носителя в кадре решает автор")
+            else:
+                issues.append("R+ «" + cond["token"] + "» без конструкции прикрытия: "
+                              + cond["without"])
+        hard_total = len(hard) + len(cond_ok) + len(ctx_ok) + (1 if bump else 0)
         if hard_total < c["hard_min"]:
             msg = (f"R+: привязанных носителей (signals_hard) {hard_total} из "
                    f"{c['hard_min']} — заявка не подкреплена носителем закона №1")
@@ -354,15 +379,15 @@ def check_slot(slot: dict, terms: dict) -> dict:
                 msg += ("; найдены только R-потолочные теги (" + ", ".join(ceiling_hits)
                         + " — сами по себе R+ не доказывают)")
             issues.append(msg)
-            if len(hard) + len(soft) + len(cond_ok) < c["signal_min"]:
-                issues.append(f"R+: всего tier-сигналов {len(hard) + len(soft) + len(cond_ok)} из "
+            if len(hard) + len(soft) + len(cond_ok) + len(ctx_ok) < c["signal_min"]:
+                issues.append(f"R+: всего tier-сигналов {len(hard) + len(soft) + len(cond_ok) + len(ctx_ok)} из "
                               f"{c['signal_min']} (signal_min) — заявка не подкреплена "
                               "носителями рецепта")
         else:
             # носитель есть: недобор signal_min — вторая половина сочетания
             # (подача/камера/состояние) — то, что инструмент честно не видит
-            if len(hard) + len(soft) < c["signal_min"]:
-                notes.append(f"R+: всего сигналов {len(hard) + len(soft)} из "
+            if len(hard) + len(soft) + len(ctx_ok) < c["signal_min"]:
+                notes.append(f"R+: всего сигналов {len(hard) + len(soft) + len(ctx_ok)} из "
                              f"{c['signal_min']} (signal_min) — второй независимый "
                              "носитель (подача/камера/состояние) машиной не проверяется, "
                              "смотрит автор")

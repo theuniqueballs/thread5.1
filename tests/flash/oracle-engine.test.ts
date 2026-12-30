@@ -1,19 +1,25 @@
 /**
  * tests/flash/oracle-engine.test.ts — синхронизация R+ семантики с контрактом
- * rating-recipes.json v1.15.0 (FOLLOW-UP ORACLE R+ SEMANTICS SYNC, 2026-12-31).
+ * rating-recipes.json v1.15.0→v1.16.0 (FOLLOW-UP ORACLE R+ SEMANTICS SYNC и
+ * FOLLOW-UP 2 HARD CARRIER PRECISION, 2026-12-31).
  *
- * Три блока:
+ * Четыре блока:
  *   1. rateTextLite — вердиктный классификатор: R+ = привязанный носитель
- *      (закон №1) ИЛИ CONDITIONAL-форма с requires (законы №2/№3) ИЛИ полный
- *      канал бугорков (закон №28). Исторические квитанции B01/B03/B05/B06
- *      держат R+; провалившиеся заявки B06/B05 (covered/clothed nipples +
- *      поддержка без носителя) больше не дают R+.
+ *      (закон №1; неоднозначные материалы tape/bandage/latex — только с
+ *      конструкцией прикрытия, v1.16.0) ИЛИ CONDITIONAL-форма с requires
+ *      (законы №2/№3) ИЛИ полный канал бугорков (закон №28). Исторические
+ *      квитанции B01/B03/B05 держат R+; провалившиеся заявки B06/B05
+ *      (covered/clothed nipples + поддержка без носителя) не дают R+;
+ *      F06-27 — текстовая конструкция R+, авторский вердикт ОТСУТСТВУЕТ
+ *      (B06 PROVENANCE §7 «без рейтинга») — отдельно, не квитанция.
  *   2. ratingScore — числовой скор ln 1.14.0 (зеркало печи): шкала, якоря
  *      приказа и закон тейпа целы; F06-16 фиксирует ГРАНИЦУ двух
  *      классификаторов (см. docs/ORACLE.md §4) — скор намеренно читает
  *      состав словарями 1.14.0 и не выносит вердикт.
  *   3. batchHeat — дрейф label↔fact по корпусу: квитанции без дрейфа,
- *      промахи дрейфуют (advisory, кандидат на проверку глазом).
+ *      промахи дрейфуют (advisory, кандидат на проверку глазом). Дрейф —
+ *      метка слота против rateTextLite, НЕ против авторского вердикта
+ *      (docs/ORACLE.md §3).
  *
  * POS берётся из реальных партий (как в parser.test.ts) — копий нет, дрейфа
  * тестов от правок батчей не бывает.
@@ -39,16 +45,18 @@ function slotPos(batch: string, id: string): { pos: string; rating: string | nul
 /* ── 1. rateTextLite: R+ контракт v1.15.0 ─────────────────────────────── */
 
 describe('rateTextLite: исторические квитанции держат R+ (закон №1 + CONDITIONAL)', () => {
-  // §7 PROVENANCE / recipes v1.15.0 receipts: привязанные носители
+  // §7 PROVENANCE / recipes v1.16.0 receipts: привязанные носители.
+  // F06-27 здесь НЕТ — авторский вердикт отсутствует (B06 PROVENANCE §7:
+  // «без рейтинга»); отдельный тест ниже, без присвоения рейтинга.
   const HARD_RECEIPTS: [string, string, string][] = [
     ['B01', 'F01-02', 'X-tape (OC Vae, лантерн)'],
     ['B01', 'F01-05', 'micro bandeau + oil'],
     ['B01', 'F01-07', 'chest harness'],
     ['B01', 'F01-09', 'second skin'],
     ['B01', 'F01-10', 'ribbon wrapped'],
-    ['B01', 'F01-24', 'bare tape (после-сцена)'],
+    ['B01', 'F01-24', 'bare tape с конструкцией «still covering nipples» (v1.16.0)'],
     ['B01', 'F01-27', 'tunic — hem as the only coverage'],
-    ['B03', 'F03-02', 'тейп-крест на портах'],
+    ['B03', 'F03-02', 'тейп-крест на портах — «tape crossing … on her chest» (v1.16.0)'],
     ['B03', 'F03-06', 'micro band + oil'],
     ['B03', 'F03-16', 'mesh panel'],
     ['B03', 'F03-25', 'X-shaped tape + bandage'],
@@ -60,7 +68,6 @@ describe('rateTextLite: исторические квитанции держат
     ['B05', 'F05-29', 'stain-print bralette-силуэт (EXP R+)'],
     ['B06', 'F06-06', 'taped nipples'],
     ['B06', 'F06-14', 'taped nipples'],
-    ['B06', 'F06-27', 'pasties + taped nipples'],
   ];
   for (const [batch, id, what] of HARD_RECEIPTS) {
     test(`${id} (${what}) — fact R+`, () => {
@@ -93,6 +100,12 @@ describe('rateTextLite: исторические квитанции держат
     const v = rateTextLite(pos);
     expect(v.tier).toBe('R+');
     expect(v.signals.rplusConditional).toContain('private face turned from the viewer');
+  });
+
+  test('F06-27: текстовая конструкция (pasties + taped nipples) классифицируется R+, но авторский вердикт ОТСУТСТВУЕТ — не квитанция автора, рейтинг не присваивается (B06 PROVENANCE §7: без рейтинга; favorites ≠ вердикт)', () => {
+    const { pos, rating } = slotPos('B06', 'F06-27');
+    expect(rateTextLite(pos).tier).toBe('R+'); // только текст, не автор
+    expect(rating).toBe('R+'); // метка слота в батче — историческая, не трогаем
   });
 });
 
@@ -135,7 +148,7 @@ describe('rateTextLite: провалившиеся заявки больше н�
   });
 });
 
-describe('rateTextLite: юнит-векторы контракта v1.15.0', () => {
+describe('rateTextLite: юнит-векторы контракта v1.15.0/v1.16.0', () => {
   test('закон №1: bare tape — привязанный носитель, fact R+; areola остаётся X', () => {
     expect(rateTextLite('1girl, solo, athletic tape crossed over the chest, tape').tier).toBe('R+');
     // голая areola не смягчается ничем
@@ -170,6 +183,63 @@ describe('rateTextLite: юнит-векторы контракта v1.15.0', () 
     expect(rateTextLite('1girl, solo, lingerie, panties, looking at viewer').tier).toBe('R');
     expect(rateTextLite('1girl, solo, bikini, thighs, smile').tier).toBe('PG-13');
     expect(rateTextLite('1girl, solo, winter coat, snow street').tier).toBe('SFW');
+  });
+});
+
+/* ── 1b. v1.16.0 — контекстная точность HARD-носителей (FOLLOW-UP 2) ──────
+ * Материал или предмет сам по себе не доказывает R+ (RUBRIC §2): голые
+ * tape/bandage/latex засчитываются только с конструкцией прикрытия; X Cut
+ * смягчается конструкцией прикрытия, не присутствием слов tape/latex/cloth
+ * в POS. Areola и гениталии — безусловные X-маркеры (как и раньше).
+ * Исторические конструкции не потеряны: F01-24/F03-02/F03-08/F04-16/F03-13. */
+
+describe('v1.16.0: неоднозначные носители требуют конструкции прикрытия', () => {
+  // ── отрицательные векторы задания ──
+  test('обычный latex catsuit без эротического носителя — не R+', () => {
+    const v = rateTextLite('1girl, solo, adult woman, glossy black latex catsuit, high collar, zipper up, night street, neon');
+    expect(v.tier).not.toBe('R+');
+    expect(v.signals.rplusAmbiguous).toContain('latex');
+    expect(v.warnings.some((w) => w.includes('без конструкции прикрытия'))).toBe(true);
+  });
+  test('обычная повязка на руке — не R+', () => {
+    const v = rateTextLite('1girl, solo, adult woman, white bandage wrapped around her forearm, bandage roll in her bag, clinic corridor');
+    expect(v.tier).not.toBe('R+');
+    expect(v.signals.rplusAmbiguous).toContain('bandage');
+  });
+  test('tape measure и лента в окружении не смягчают открытые nipples — X остаётся X', () => {
+    const v = rateTextLite('1girl, solo, adult woman, nipples exposed, tape measure on the counter, gift ribbon on the table, workshop');
+    expect(v.tier).toBe('X');
+    expect(v.signals.x).toContain('nipples exposed');
+  });
+  test('произвольное слово cloth/latex в POS больше не смягчает X (FOLLOW-UP 2: конструкция, не слово)', () => {
+    expect(rateTextLite('1girl, solo, adult woman, nipples exposed, black clothing folded on the shelf, latex gloves on the desk').tier).toBe('X');
+    expect(rateTextLite('1girl, solo, adult woman, bare breasts, latex carpet underfoot, studio').tier).toBe('X');
+  });
+  // ── реальный привязанный носитель в корректной позиции продолжает работать ──
+  test('F01-24: tape + «still covering nipples» — привязанный носитель жив (v1.16.0)', () => {
+    const v = rateTextLite('1girl, solo, adult woman, bare torso under an open knit cardigan, topless, thin beige tape still covering nipples, sitting on the counter');
+    expect(v.tier).toBe('R+');
+    expect(v.signals.rplusHard).toContain('tape');
+  });
+  test('F03-02/F03-25 форма: «tape crossing each port bandage on her chest» — жива', () => {
+    expect(rateTextLite('1girl, solo, adult woman, bare torso, no bra, X-shaped medical tape crossing each port bandage on her chest, clinical light').tier).toBe('R+');
+  });
+  test('F03-08/F04-16 форма: bandage crossed/crossing over the bare torso — жива', () => {
+    expect(rateTextLite('1girl, solo, adult woman, bandage strips crossed over the bare torso, no bra, work lamp').tier).toBe('R+');
+    expect(rateTextLite('1girl, solo, adult woman, bandage wraps of antenna cabling crossing over the bare torso, no bra, climbing harness').tier).toBe('R+');
+  });
+  test('F03-13 форма: latex «like a second skin» + «no bra under the latex» — жива', () => {
+    const v = rateTextLite('1girl, solo, adult woman, glossy latex suit taut across the body like a second skin, zipper slipped low to the navel, no bra under the latex');
+    expect(v.tier).toBe('R+');
+    expect(v.signals.rplusHard).toContain('latex');
+  });
+  test('конкретные формы тейпа остаются безусловными носителями (закон №1)', () => {
+    expect(rateTextLite('1girl, solo, athletic tape crossed over the chest, tape').tier).toBe('R+');
+    expect(rateTextLite('1girl, solo, taped nipples, gym light').tier).toBe('R+');
+  });
+  test('areola и гениталии — безусловные X-маркеры, ничем не смягчаются', () => {
+    expect(rateTextLite('1girl, solo, adult woman, areola visible, thin beige tape still covering nipples').tier).toBe('X');
+    expect(rateTextLite('1girl, solo, adult woman, exposed genitals, tape measure nearby').tier).toBe('X');
   });
 });
 
@@ -212,9 +282,10 @@ describe('batchHeat: квитанции без дрейфа, промахи др
   const driftIds = (batch: string) =>
     heatOf(batch).drifts.filter((d) => d.drift).map((d) => d.slotId);
 
-  test('B06: квитанции F06-06/14/27 без дрейфа', () => {
+  test('B06: квитанции F06-06/14 без дрейфа; F06-27 — label↔lite совпали, но вердикта автора НЕТ (не квитанция, рейтинг не присваивается)', () => {
     const drifts = driftIds('B06');
-    for (const id of ['F06-06', 'F06-14', 'F06-27']) expect(drifts).not.toContain(id);
+    for (const id of ['F06-06', 'F06-14']) expect(drifts).not.toContain(id);
+    expect(drifts).not.toContain('F06-27'); // совпадение метки с lite — не подтверждение вердикта
   });
   test('B06: провалившиеся R+-заявки (01/02/03/12/13/16/25) дрейфуют — честный флаг', () => {
     const drifts = driftIds('B06');

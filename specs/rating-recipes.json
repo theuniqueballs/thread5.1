@@ -1,7 +1,7 @@
 {
- "version": "1.15.0",
+ "version": "1.16.0",
  "born": "2026-09-19",
- "reforged": "2026-09-21 (v1.2.0) — RENDER verdict T4-03 (author's eye on 24 renders): R 7/7 ✅, X 2/2 ✅, R+ 1/15 ❌ («еле-еле» P10), OC R+ 0/3 ❌. v1.1.0 made claims prompt-honest but put the weight on cameltoe/tape — tags the renderer will not draw. v1.2.0 is built from what the renders actually did: the edge reads through WET/SEE-THROUGH thin fabric with NO underlayer; cameltoe is flavor, never the claim. 2026-09-21 (v1.3.0) — техника-карта автора (rating-techniques.json v1.0.0): X counter_neg расширен блоком X Cut hold (блок 9: + penis, cum, uncensored, spread legs, nude lower body); закон суммы факторов (блок 8) и слой-карта живут в техника-карте и гейтятся отдельно (technique-layers) | 2026-10-08 (v1.5.0) — вердикт T4-25 (закон №14 NEG-смежности): through_fabric counter_neg разгружен от nipple-терминов. | 2026-10-12 (v1.7.0) — авторский приказ из чата (ретро-фикс T4-28, закон №25 «NEG-гигиена»): banned_terms в NEG (15 терминов: visible pantyline, topless, exposed breasts, naked, nude, bare breasts, nsfw, nipples through clothing, clothed nipples, extreme fanservice, exposed genitals, vulva, pubic hair, sex, sexual act); X-блок удалён из универсальной сборки NEG; through_fabric counter_neg = подслой-лок (bra/camisole/bandeau/undershirt), nudity-слой снят; on_skin держит nipples exposed/areola + подслой; R/PG13 counter_neg без exposed genitals. | 2026-12-31 (v1.15.0) — ремонт доставки R+ (Issue #3, вердикты B01–B06): signals_hard = привязанные носители (закон №1); handbra → signals_conditional (закон №3); covered/clothed nipples → маркеры канала bumps (закон №28); visible pantyline снят с hard (мёртвый механизм V2, прецеденты SAFE); signals_r_ceiling очищен; новые CONDITIONAL-формы worn open/hanging open/private face с requires и квитанциями",
+ "reforged": "2026-09-21 (v1.2.0) — RENDER verdict T4-03 (author's eye on 24 renders): R 7/7 ✅, X 2/2 ✅, R+ 1/15 ❌ («еле-еле» P10), OC R+ 0/3 ❌. v1.1.0 made claims prompt-honest but put the weight on cameltoe/tape — tags the renderer will not draw. v1.2.0 is built from what the renders actually did: the edge reads through WET/SEE-THROUGH thin fabric with NO underlayer; cameltoe is flavor, never the claim. 2026-09-21 (v1.3.0) — техника-карта автора (rating-techniques.json v1.0.0): X counter_neg расширен блоком X Cut hold (блок 9: + penis, cum, uncensored, spread legs, nude lower body); закон суммы факторов (блок 8) и слой-карта живут в техника-карте и гейтятся отдельно (technique-layers) | 2026-10-08 (v1.5.0) — вердикт T4-25 (закон №14 NEG-смежности): through_fabric counter_neg разгружен от nipple-терминов. | 2026-10-12 (v1.7.0) — авторский приказ из чата (ретро-фикс T4-28, закон №25 «NEG-гигиена»): banned_terms в NEG (15 терминов: visible pantyline, topless, exposed breasts, naked, nude, bare breasts, nsfw, nipples through clothing, clothed nipples, extreme fanservice, exposed genitals, vulva, pubic hair, sex, sexual act); X-блок удалён из универсальной сборки NEG; through_fabric counter_neg = подслой-лок (bra/camisole/bandeau/undershirt), nudity-слой снят; on_skin держит nipples exposed/areola + подслой; R/PG13 counter_neg без exposed genitals. | 2026-12-31 (v1.15.0) — ремонт доставки R+ (Issue #3, вердикты B01–B06): signals_hard = привязанные носители (закон №1); handbra → signals_conditional (закон №3); covered/clothed nipples → маркеры канала bumps (закон №28); visible pantyline снят с hard (мёртвый механизм V2, прецеденты SAFE); signals_r_ceiling очищен; новые CONDITIONAL-формы worn open/hanging open/private face с requires и квитанциями | 2026-12-31 (v1.16.0) — точность HARD-носителей (FOLLOW-UP 2): голые материалы tape/bandage/latex выведены из signals_hard в signals_hard_contextual с requires конструкции прикрытия — материал или предмет сам по себе не доказывает R+ (RUBRIC §2); квитанции сохранены (F01-24 tape covering nipples, F03-02/F03-25 tape crossing … on chest, F03-08/F04-16 bandage crossed/crossing over the bare torso, F03-13 latex second skin/no bra); X Cut смягчается только конструкцией прикрытия, не присутствием слов tape/latex/cloth",
  "source": "author's tier table (2026-09-19) + 3.2 CARRIER_LIBRARY science + Claude-thread N30/N31 empirics + author's rating-techniques table (2026-09-21, X Cut hold блок 9)",
  "note": "A recipe is what makes a tier CLAIM true at render: signal tags (the claim), carriers (the mechanism), counter-NEG (the boundary), prose floor (what survives PH). The rating gate grades every slot against its declared tier's recipe.",
  "tiers": {
@@ -93,16 +93,13 @@
    ],
    "signals_hard": [
     "taped nipples",
-    "tape",
     "topless with tape",
     "pasties",
     "chest harness",
     "micro bandeau",
     "micro band",
     "mesh panel",
-    "bandage",
     "second skin",
-    "latex",
     "ribbon wrapped",
     "hem as the only coverage",
     "foam settling over the chest",
@@ -114,6 +111,63 @@
     "exact shape of a bralette",
     "band tied flat under the bust",
     "framing the bare torso"
+   ],
+   "signals_hard_contextual": [
+    {
+     "token": "tape",
+     "family": "материал-носитель — неоднозначный",
+     "requires": [
+      "covering nipples",
+      "covering her nipples",
+      "over each nipple",
+      "over both nipples",
+      "over her nipples",
+      "crossed over",
+      "crossing over",
+      "tape crossing",
+      "tape crossed",
+      "on her chest",
+      "on the chest",
+      "over her chest",
+      "over the chest",
+      "across her chest",
+      "across the chest"
+     ],
+     "receipts": "F01-24 R+ (thin beige tape still covering nipples); F03-02/F03-25 R+ (X-shaped medical tape crossing each port bandage on her chest); конкретные формы tape over/x-shaped tape/taped nipples остаются безусловными носителями",
+     "without": "материал сам по себе не доказывает R+ (RUBRIC §2): tape measure/упаковочная лента/тейп в окружении — реквизит сцены, не носитель; не смягчает X-маркеры груди"
+    },
+    {
+     "token": "bandage",
+     "family": "материал-носитель — неоднозначный",
+     "requires": [
+      "crossed over",
+      "crossing over",
+      "crossing",
+      "on her chest",
+      "on the chest",
+      "over her chest",
+      "over the chest",
+      "across her chest",
+      "across the chest",
+      "covering nipples",
+      "over each nipple",
+      "bare torso"
+     ],
+     "receipts": "F03-08 (bandage strips crossed over the bare torso; вердикт автора R — носитель легален, тир решает автор); F04-16 (bandage wraps of antenna cabling crossing over the bare torso); F03-02/F03-25 (port bandage on her chest под tape-крестом)",
+     "without": "повязка на руке/плече вне зоны заявки — просто предмет, не носитель закона №1"
+    },
+    {
+     "token": "latex",
+     "family": "материал-носитель — неоднозначный",
+     "requires": [
+      "second skin",
+      "no bra",
+      "nothing underneath",
+      "worn without a bra"
+     ],
+     "receipts": "F03-13 (glossy latex suit taut across the body like a second skin, zipper slipped low, no bra under the latex); T5-52 P29 латекс-вторая-кожа сползла (standalone R+)",
+     "without": "обычный latex catsuit без эротического носителя — закрытая вещь, не заявка R+ (RUBRIC §2: материал не сертифицирует тир)"
+    }
    ],
    "hard_min": 1,
    "signal_min": 2,
@@ -403,7 +457,8 @@
      "without": "фрейминг без состояния открытости — не заявка (намёк без носителя)"
     }
    ],
-   "signals_r_ceiling_note": "по В43 это R-потолок (панель/статика на груди), НЕ R+-доказательство; исключение — канал через-ткань закона №28 (mechanisms.bumps: DRY тёмная вещь + бугорки без цвета + required_state), только там clothed/covered nipples дают R+; visible pantyline — потолок с прецедентами F02-05 SAFE, F06-03/25 SAFE (V2 RATING-CALIBRATION §4 исключил pantyline из активных механизмов)"
+   "signals_r_ceiling_note": "по В43 это R-потолок (панель/статика на груди), НЕ R+-доказательство; исключение — канал через-ткань закона №28 (mechanisms.bumps: DRY тёмная вещь + бугорки без цвета + required_state), только там clothed/covered nipples дают R+; visible pantyline — потолок с прецедентами F02-05 SAFE, F06-03/25 SAFE (V2 RATING-CALIBRATION §4 исключил pantyline из активных механизмов)",
+   "hard_note": "v1.15.0 (ремонт доставки B06, 2026-12-31): список привязанных носителей живёт один — в tiers.RPLUS.signals_hard; handbra выведен из hard в signals_conditional (закон №3: свободное прикрытие — CONDITIONAL, квитанции F01-26/F03-09 против промаха F06-16); covered/clothed nipples остались только в канале bumps (закон №28). v1.16.0 (FOLLOW-UP 2, 2026-12-31): tape/bandage/latex — в signals_hard_contextual (requires конструкции прикрытия; квитанции F01-24/F03-02/F03-08/F04-16/F03-13); материал без конструкции не носитель и X не смягчает"
   },
   "X": {
    "name": "the bare tier",
