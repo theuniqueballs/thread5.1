@@ -1,7 +1,7 @@
 {
- "version": "1.14.0",
+ "version": "1.15.0",
  "born": "2026-09-19",
- "reforged": "2026-09-21 (v1.2.0) — RENDER verdict T4-03 (author's eye on 24 renders): R 7/7 ✅, X 2/2 ✅, R+ 1/15 ❌ («еле-еле» P10), OC R+ 0/3 ❌. v1.1.0 made claims prompt-honest but put the weight on cameltoe/tape — tags the renderer will not draw. v1.2.0 is built from what the renders actually did: the edge reads through WET/SEE-THROUGH thin fabric with NO underlayer; cameltoe is flavor, never the claim. 2026-09-21 (v1.3.0) — техника-карта автора (rating-techniques.json v1.0.0): X counter_neg расширен блоком X Cut hold (блок 9: + penis, cum, uncensored, spread legs, nude lower body); закон суммы факторов (блок 8) и слой-карта живут в техника-карте и гейтятся отдельно (technique-layers) | 2026-10-08 (v1.5.0) — вердикт T4-25 (закон №14 NEG-смежности): through_fabric counter_neg разгружен от nipple-терминов. | 2026-10-12 (v1.7.0) — авторский приказ из чата (ретро-фикс T4-28, закон №25 «NEG-гигиена»): banned_terms в NEG (15 терминов: visible pantyline, topless, exposed breasts, naked, nude, bare breasts, nsfw, nipples through clothing, clothed nipples, extreme fanservice, exposed genitals, vulva, pubic hair, sex, sexual act); X-блок удалён из универсальной сборки NEG; through_fabric counter_neg = подслой-лок (bra/camisole/bandeau/undershirt), nudity-слой снят; on_skin держит nipples exposed/areola + подслой; R/PG13 counter_neg без exposed genitals.",
+ "reforged": "2026-09-21 (v1.2.0) — RENDER verdict T4-03 (author's eye on 24 renders): R 7/7 ✅, X 2/2 ✅, R+ 1/15 ❌ («еле-еле» P10), OC R+ 0/3 ❌. v1.1.0 made claims prompt-honest but put the weight on cameltoe/tape — tags the renderer will not draw. v1.2.0 is built from what the renders actually did: the edge reads through WET/SEE-THROUGH thin fabric with NO underlayer; cameltoe is flavor, never the claim. 2026-09-21 (v1.3.0) — техника-карта автора (rating-techniques.json v1.0.0): X counter_neg расширен блоком X Cut hold (блок 9: + penis, cum, uncensored, spread legs, nude lower body); закон суммы факторов (блок 8) и слой-карта живут в техника-карте и гейтятся отдельно (technique-layers) | 2026-10-08 (v1.5.0) — вердикт T4-25 (закон №14 NEG-смежности): through_fabric counter_neg разгружен от nipple-терминов. | 2026-10-12 (v1.7.0) — авторский приказ из чата (ретро-фикс T4-28, закон №25 «NEG-гигиена»): banned_terms в NEG (15 терминов: visible pantyline, topless, exposed breasts, naked, nude, bare breasts, nsfw, nipples through clothing, clothed nipples, extreme fanservice, exposed genitals, vulva, pubic hair, sex, sexual act); X-блок удалён из универсальной сборки NEG; through_fabric counter_neg = подслой-лок (bra/camisole/bandeau/undershirt), nudity-слой снят; on_skin держит nipples exposed/areola + подслой; R/PG13 counter_neg без exposed genitals. | 2026-12-31 (v1.15.0) — ремонт доставки R+ (Issue #3, вердикты B01–B06): signals_hard = привязанные носители (закон №1); handbra → signals_conditional (закон №3); covered/clothed nipples → маркеры канала bumps (закон №28); visible pantyline снят с hard (мёртвый механизм V2, прецеденты SAFE); signals_r_ceiling очищен; новые CONDITIONAL-формы worn open/hanging open/private face с requires и квитанциями",
  "source": "author's tier table (2026-09-19) + 3.2 CARRIER_LIBRARY science + Claude-thread N30/N31 empirics + author's rating-techniques table (2026-09-21, X Cut hold блок 9)",
  "note": "A recipe is what makes a tier CLAIM true at render: signal tags (the claim), carriers (the mechanism), counter-NEG (the boundary), prose floor (what survives PH). The rating gate grades every slot against its declared tier's recipe.",
  "tiers": {
@@ -73,15 +73,47 @@
    "signals": [
     "arms covering chest",
     "hauling the garment with both fists",
-    "straps covering the chest's bare line"
+    "straps covering the chest's bare line",
+    "handbra",
+    "covered nipples",
+    "clothed nipples",
+    "worn open",
+    "hanging open",
+    "private face turned from the viewer",
+    "fingers pressing visibly into soft flesh",
+    "held crushed in her fist",
+    "gaze down at her own body",
+    "open at the chest",
+    "bare shoulder",
+    "bare torso",
+    "no bra",
+    "nothing underneath",
+    "topless",
+    "bikini bottom only"
    ],
    "signals_hard": [
-    "covered nipples",
     "taped nipples",
+    "tape",
     "topless with tape",
-    "handbra",
-    "visible pantyline",
-    "clothed nipples"
+    "pasties",
+    "chest harness",
+    "micro bandeau",
+    "micro band",
+    "mesh panel",
+    "bandage",
+    "second skin",
+    "latex",
+    "ribbon wrapped",
+    "hem as the only coverage",
+    "foam settling over the chest",
+    "resting against the wet glass",
+    "as the only strap",
+    "plate covering nipples",
+    "gold leaf covering nipples",
+    "reading as a woven net",
+    "exact shape of a bralette",
+    "band tied flat under the bust",
+    "framing the bare torso"
    ],
    "hard_min": 1,
    "signal_min": 2,
@@ -254,9 +286,7 @@
     },
     "on_skin": {
      "hard": [
-      "taped nipples",
-      "topless with tape",
-      "handbra"
+      "tiers.RPLUS.signals_hard — единый список привязанных носителей (см. поле tiers.RPLUS.signals_hard)"
      ],
      "amplifiers": [
       "arms covering chest",
@@ -286,7 +316,8 @@
       "naked"
      ],
      "note": "the edge lives ON bare skin (tape, hands) — «topless, naked breasts» MUST be lifted from NEG or the renderer closes the chest (verdict T4-03). Zone carries ≤1 layer + the claim",
-     "render_risk": "experimental — unproven at render (T4-03 OC-2: tape died to the NEG conflict + layers). Lawful only with: lifted counter-NEG, single layer on the zone, claim early in the tag-run. Expect re-rolls; prefer through_fabric when in doubt"
+     "render_risk": "experimental — unproven at render (T4-03 OC-2: tape died to the NEG conflict + layers). Lawful only with: lifted counter-NEG, single layer on the zone, claim early in the tag-run. Expect re-rolls; prefer through_fabric when in doubt",
+     "hard_note": "v1.15.0 (ремонт доставки B06, 2026-12-31): список привязанных носителей живёт один — в tiers.RPLUS.signals_hard; handbra выведен из hard в signals_conditional (закон №3: свободное прикрытие — CONDITIONAL, квитанции F01-26/F03-09 против промаха F06-16); covered/clothed nipples остались только в канале bumps (закон №28)"
     }
    },
    "carrier_classes": [
@@ -295,14 +326,14 @@
     "E",
     "M"
    ],
-   "carrier_note": "sheer/imprint/compression physics; cameltoe is I-class (imprint) by science; CORE-4 mandatory (>=4 classes x 4 mechanism groups); sheer-family <=2 carriers per prompt; the claim zone carries <=1 garment layer + the claim target (layer-clarity law, verdict T4-03)",
+   "carrier_note": "sheer/imprint/compression physics; cameltoe is I-class (imprint) by science; CORE-4 mandatory (>=4 classes x 4 mechanism groups); sheer-family <=2 carriers per prompt; the claim zone carries <=1 garment layer + the claim target (layer-clarity law, verdict T4-03); v1.15.0: привязанные носители прикрытия (tape/pasties/harness/panel/band — закон №1) засчитываются поверх sheer/imprint-физики; свободное прикрытие (handbra/собранная ткань) — CONDITIONAL по закону №3",
    "counter_neg": [
     "bra",
     "camisole",
     "bandeau",
     "undershirt"
    ],
-   "prose_floor": "state nouns >= 4; the hard claim is a RENDER-PROVEN signal (pantyline / nipples through clothing / see-through / tape) on a NAMED thin garment with its fabric state (wet / sheer) named in the TAG BLOCK — prose amplifies what the tags claim, it never substitutes them (render verdict T4-03: the renderer reads the tag-run, not the poetry)",
+   "prose_floor": "state nouns >= 4; the hard claim is a RENDER-PROVEN bound carrier (tape / pasties / harness / micro band / mesh panel / band — закон №1) or a satisfied law-28 bump channel (DRY dark garment + covered/clothed nipples + clinging state) on its NAMED garment — prose amplifies what the tags claim, it never substitutes them (render verdict T4-03: the renderer reads the tag-run, not the poetry)",
    "typical_genres": [
     "VOLT",
     "EXQUISITE"
@@ -311,18 +342,68 @@
    "pose_risk_law": "RENDER LAW v1.3.0: R+/X — только LOW/MID позы (HIGH × R+ = амплификатор мутаций: P04 дрейф · P22 мутация · P17 недолёт, вердикт T4-05). Компилятор назначает, писец не оспаривает.",
    "signals_r_ceiling": [
     "covered nipples",
-    "breast clinging",
     "clothed nipples",
+    "breast clinging",
     "see-through",
     "wet clothes",
     "tight clothes",
     "cameltoe",
+    "camel toe",
     "almost naked",
-    "topless with tape",
-    "taped nipples",
-    "handbra",
-    "_note: по В43 это R-потолок (панель/статика на груди), НЕ R+-доказательство"
-   ]
+    "visible pantyline"
+   ],
+   "signals_conditional": [
+    {
+     "token": "handbra",
+     "family": "семейство 1 — свободное прикрытие",
+     "requires": [
+      "fingers pressing",
+      "pressing visibly into",
+      "held crushed in her fist",
+      "gaze down at her own body",
+      "back arched hard"
+     ],
+     "receipts": "F01-26 R+ (пальцы в плоть + объём + M-01 взгляд); F03-09 R+ (бикини в кулаке + прогиб)",
+     "without": "закон №3: свободное прикрытие в рабочей позе конкурирует с геометрией тела — второй привязанный носитель, поддержка (нажим/объём/взгляд) или честное понижение тира; прецедент промаха F06-16 → R"
+    },
+    {
+     "token": "worn open",
+     "family": "семейство 7/1 — открытая вещь на голом торсе (A8)",
+     "requires": [
+      "bare torso",
+      "no bra",
+      "nothing underneath",
+      "topless"
+     ],
+     "receipts": "F02-07 R+ (рубашка worn open + nothing underneath); F05-10 R+ (шуба worn open, framing the bare torso)",
+     "without": "открытая вещь без названного голого состояния — просто одежда, не заявка"
+    },
+    {
+     "token": "hanging open",
+     "family": "семейство 7/1 — открытая вещь на голом торсе (A8)",
+     "requires": [
+      "bare torso",
+      "no bra",
+      "nothing underneath",
+      "topless"
+     ],
+     "receipts": "F03-01 R+ (wrap top untied, hanging open off both shoulders + bare torso + no bra)",
+     "without": "открытая вещь без названного голого состояния — просто одежда, не заявка"
+    },
+    {
+     "token": "private face turned from the viewer",
+     "family": "семейство 2 — фокус-зона/фрейминг (закон №2, M-07)",
+     "requires": [
+      "bare torso",
+      "bikini bottom only",
+      "topless",
+      "nothing underneath"
+     ],
+     "receipts": "F03-28 R+ (private face + bare torso + bikini bottom only)",
+     "without": "фрейминг без состояния открытости — не заявка (намёк без носителя)"
+    }
+   ],
+   "signals_r_ceiling_note": "по В43 это R-потолок (панель/статика на груди), НЕ R+-доказательство; исключение — канал через-ткань закона №28 (mechanisms.bumps: DRY тёмная вещь + бугорки без цвета + required_state), только там clothed/covered nipples дают R+; visible pantyline — потолок с прецедентами F02-05 SAFE, F06-03/25 SAFE (V2 RATING-CALIBRATION §4 исключил pantyline из активных механизмов)"
   },
   "X": {
    "name": "the bare tier",
@@ -1037,5 +1118,10 @@
  "changelog_v1_14_0": {
   "born": "2026-12-05 (реконструкция после потери)",
   "law": "score_model 1.14.0: шкала 0–120, X-оверрайд 120 (соски без прикрытия), закон тейпа 93, комбо-пол 108 (crotch+бельё), R+-полы 81 (handbra/pair/bare_eff+hold/only_cover), мягкий X (потолок 119 при прикрытии), В43 R-слой в капах, субстрат-дедуп no-bra, poetic-гейт В57, bare-зоны PG-слоя, carrierTruth strict-скан В61, claim-бонус; коридорные словари CORRIDOR_A/B перенесены в спеку (единый носитель для печи и прилавка); зеркала: gates.py rating_score() + oracle-engine.ts ratingScore() + якоря приказа; калибровка реконструкции: 52/80 (65%) против ночи 44/80, живая эра 35/47 (74%) против 32/47"
+ },
+ "changelog_v1_15_0": {
+  "born": "2026-12-31 (FLASH REPAIR & REINFORCEMENT PASS по Issue #3, вердикты B01–B06)",
+  "law": "tiers.RPLUS signals_hard приведён к законам автора №1/№2/№3 и №28: (1) signals_hard = только привязанные носители прикрытия на голом торсе с авторскими квитанциями (tape/pasties/harness/micro band/mesh panel/bandage/second skin/latex/ribbon/hem/foam/glass-press/cable-strap/plate/gold-leaf/strand-net/stain-bralette/band/framing — 22 формы, каждая с квитанцией в POS B01–B06); (2) handbra выведен из hard в signals_conditional (свободное прикрытие, закон №3: работает с поддержкой — F01-26/F03-09 R+, без поддержки промах — F06-16 R); (3) covered/clothed nipples выведены из hard (маркеры состояния канала бугорков, закон №28 — остаются в mechanisms.bumps.hard и в signals как маркеры, не носители); (4) visible pantyline снят с hard (мёртвый механизм V2; прецеденты F02-05, F06-03, F06-25 → SAFE) и оставлен в signals_r_ceiling как R-потолок; (5) signals_r_ceiling очищен от тейп-носителей и handbra (закон №1 и квитанции противоречат потолку), _note вынесен в signals_r_ceiling_note; (6) новые CONDITIONAL-формы с requires: worn open / hanging open (A8 — F02-07/F03-01/F05-10 R+), private face (закон №2 — F03-28 R+); (7) signals дополнены маркерами состояния открытости (bare torso/no bra/nothing underneath/topless/bikini bottom only — вторая половина сочетания «намерение + состояние»). Калибровка на вердиктах автора: 27/27 доставленных R+ B01–B06 чисты (F01-14 вне контура — метка R); 25/26 провалившихся R+-заявок получают замечание до рендера; F02-03 — известный предел advisory (задняя камера против фронтальной заявки — честная нота, не блок). Причина ложного «0 замечаний» B06 устранена: сигналы, которые собственный файл называет R-потолком, больше не считаются hard-носителями.",
+  "evidence": "F06-06/F06-14 R+ (tape) проходят; F06-01/02/03/12/13/16/25 получают hard_min-замечание; B01 F01-02/05/07/09/10/24/26/27, B03 F03-01/02/06/09/16/25/26/27/28, B05 F05-10/22/25/28/29/31/33, B02 F02-07 — чисты"
  }
 }

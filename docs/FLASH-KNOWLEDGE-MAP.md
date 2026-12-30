@@ -57,10 +57,15 @@ characters.json/cast-cards — V2-полные карточки (справоч�
 рейтинг слота / текстовый advisory / фактический вердикт автора по рендеру.
 Машина выдаёт advisory и никогда — вердикт (LAWS §4).
 
-**Известный межэпохальный конфликт:** «visible pantyline — HARD R+»
-(RATING-KNOWLEDGE §5.8, эпоха v1.2.0) ↔ V2 RATING-CALIBRATION §4 «pantyline
-исключён полностью». Активный канон — V2: pantyline не механизм, строка в
-аудите — история. Не переносить в новые партии.
+**Известный межэпохальный конфликт (закрыт 2026-12-31, v1.15.0):** «visible
+pantyline — HARD R+» (RATING-KNOWLEDGE §5.8, эпоха v1.2.0) ↔ V2
+RATING-CALIBRATION §4 «pantyline исключён полностью». Активный канон — V2:
+pantyline не механизм, строка в аудите — история. Не переносить в новые
+партии. Машина приведена к канону: pantyline снят с `signals_hard`
+(прецеденты F02-05, F06-03/25 → SAFE) и оставлен в `signals_r_ceiling`
+(R-потолок); handbra переведён в CONDITIONAL (закон №3), привязанные
+носители — в signals_hard (specs/rating-recipes.json v1.15.0, ремонт
+Issue #3 D.1).
 
 ## 3. Камеры, кадрирование, позы, геометрия (полка 2.3)
 

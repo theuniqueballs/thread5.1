@@ -44,14 +44,14 @@ const R_SIG = ['lingerie', 'panties', 'panty shot', 'pantyshot', 'panties visibl
   'naked apron', 'buruma', 'bloomers', 'sarashi', 'fundoshi', 'camisole', 'nightgown', 'negligee',
   'bikini bridge', 'whale tail', 'pajama shorts', 'sleep shirt'];
 
-const RPLUS_HARD = ['visible pantyline', 'pantyline', 'clothed nipples', 'covered nipples', 'taped nipples',
-  'topless with tape', 'handbra', 'hand bra', 'hands covering chest', 'arms covering chest',
-  'hands covering', 'arm bra', 'covering breasts with hands'];
+const RPLUS_HARD = ['taped nipples', 'topless with tape', 'tape cross', 'x-shaped tape', 'tape over',
+  'pasties', 'chest harness', 'micro bandeau', 'micro band', 'mesh panel', 'second skin'];
 
 const RPLUS_SOFT = ['cameltoe', 'camel toe', 'breast clinging', 'extreme fanservice', 'see-through',
   'see through', 'wet clothes', 'tight clothes', 'almost naked', 'breast pressing', 'clinging',
   'sheer panel', 'threadbare', 'nothing underneath', 'no bra', 'without underlayer', 'unlined',
-  'braless', 'worn without a bra'];
+  'braless', 'worn without a bra', 'covered nipples', 'clothed nipples', 'visible pantyline',
+  'pantyline', 'handbra', 'hand bra', 'arms covering chest'];
 
 const X_MARKERS = ['nipples exposed', 'nipples', 'areola', 'exposed breasts', 'bare breasts', 'nude',
   'topless bare', 'naked breasts', 'genitals', 'exposed genitals', 'vulva'];
@@ -215,20 +215,54 @@ const SCORE_X_SIG = [
   "bare breasts",
   "nsfw",
 ];
-// tiers.RPLUS.signals_hard
+// tiers.RPLUS.signals_hard (v1.15.0: привязанные носители — закон №1;
+// pantyline/covered/clothed/handbra выведены — закон №3/№28 и потолок R)
 const SCORE_RPLUS_HARD = [
-  "covered nipples",
   "taped nipples",
+  "tape",
   "topless with tape",
-  "handbra",
-  "visible pantyline",
-  "clothed nipples",
+  "pasties",
+  "chest harness",
+  "micro bandeau",
+  "micro band",
+  "mesh panel",
+  "bandage",
+  "second skin",
+  "latex",
+  "ribbon wrapped",
+  "hem as the only coverage",
+  "foam settling over the chest",
+  "resting against the wet glass",
+  "as the only strap",
+  "plate covering nipples",
+  "gold leaf covering nipples",
+  "reading as a woven net",
+  "exact shape of a bralette",
+  "band tied flat under the bust",
+  "framing the bare torso",
 ];
-// tiers.RPLUS.signals
+// tiers.RPLUS.signals (v1.15.0: поддержка + маркеры состояния; CONDITIONAL-формы
+// handbra/worn open/hanging open/private face живут в tiers.RPLUS.signals_conditional)
 const SCORE_RPLUS_SOFT = [
   "arms covering chest",
   "hauling the garment with both fists",
   "straps covering the chest's bare line",
+  "handbra",
+  "covered nipples",
+  "clothed nipples",
+  "worn open",
+  "hanging open",
+  "private face turned from the viewer",
+  "fingers pressing visibly into soft flesh",
+  "held crushed in her fist",
+  "gaze down at her own body",
+  "open at the chest",
+  "bare shoulder",
+  "bare torso",
+  "no bra",
+  "nothing underneath",
+  "topless",
+  "bikini bottom only",
 ];
 // tiers.R.signals
 const SCORE_R_SIG = [

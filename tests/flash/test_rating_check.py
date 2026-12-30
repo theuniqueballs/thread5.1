@@ -55,7 +55,20 @@ class TestRatingCheck(unittest.TestCase):
         self.assertEqual(self.terms["x"]["signal_min"], 2, "signal_min X ≠ 2")
         self.assertIn("bra", self.terms["rplus"]["counter_neg"],
                       "counter_neg R+ не прочитан")
-        self.assertIn("handbra", self.terms["rplus"]["signals_hard"])
+        # v1.15.0: signals_hard = привязанные носители (закон №1)
+        self.assertIn("taped nipples", self.terms["rplus"]["signals_hard"])
+        self.assertIn("chest harness", self.terms["rplus"]["signals_hard"])
+        self.assertNotIn("handbra", self.terms["rplus"]["signals_hard"],
+                         "свободное прикрытие обязано жить в signals_conditional (закон №3)")
+        self.assertNotIn("visible pantyline", self.terms["rplus"]["signals_hard"],
+                         "pantyline — мёртвый механизм V2 и R-потолок, не hard-носитель")
+        self.assertIn("visible pantyline", self.terms["rplus"]["signals_r_ceiling"],
+                      "pantyline остаётся R-потолком (прецеденты SAFE)")
+        cond_tokens = {c["token"] for c in self.terms["rplus"]["signals_conditional"]}
+        self.assertIn("handbra", cond_tokens,
+                      "handbra — CONDITIONAL-форма (квитанции F01-26/F03-09 против промаха F06-16)")
+        for c in self.terms["rplus"]["signals_conditional"]:
+            self.assertTrue(c["requires"], f"{c['token']}: CONDITIONAL без requires")
         self.assertIn("lingerie", self.terms["r"]["signals"])
         self.assertIn("nude", self.terms["banned"], "neg_law.banned_terms не прочитан")
 
@@ -70,22 +83,61 @@ class TestRatingCheck(unittest.TestCase):
 
     def test_handbra_closeup_is_not_clean_anymore(self):
         # автор: «handbra + close-up может получить чистый результат, хотя
-        # рецепты задают минимумы сигналов» — теперь signal_min ловит
+        # рецепты задают минимумы сигналов» — без requires (поддержки) форма
+        # не засчитывается (закон №3; прецедент промаха F06-16 → R)
         slot = {"id": "F99-10", "meta": "VOLT · R+", "rating": "R+",
                 "pos": "1girl, handbra, close-up, bedroom light",
                 "neg": CLEAN_RPLUS_NEG}
         res = rc.check_slot(slot, self.terms)
         joined = " | ".join(res["issues"])
+        self.assertIn("handbra", joined, res)
+        self.assertIn("без условий", joined, res)
         self.assertIn("signal_min", joined, res)
-        self.assertIn("из 2", joined, res)
 
-    def test_rplus_minimums_met_is_clean_of_signal_issues(self):
-        # hard (handbra) + soft (arms covering chest) = signal_min выполнен
+    def test_handbra_with_support_passes(self):
+        # закон №3: свободное прикрытие с поддержкой — рабочий путь R+
+        # (квитанции F01-26 R+ пальцы+объём+взгляд; F03-09 R+ кулак+прогиб)
         slot = {"id": "F99-11", "meta": "VOLT · R+", "rating": "R+",
-                "pos": "1girl, handbra, arms covering chest, close-up, bedroom light",
+                "pos": "1girl, handbra, fingers pressing visibly into soft flesh, "
+                       "large soft breasts, gaze down at her own body, close-up",
                 "neg": CLEAN_RPLUS_NEG}
         res = rc.check_slot(slot, self.terms)
+        claim_issues = [i for i in res["issues"] if "сигнал" in i or "носител" in i
+                        or "handbra" in i]
+        self.assertEqual(claim_issues, [], res)
+        self.assertTrue(any("CONDITIONAL" in n for n in res["notes"]), res)
+
+    def test_bound_carrier_is_clean_and_pantyline_is_not(self):
+        # привязанный носитель (закон №1) проходит; pantyline-заявка флагуется
+        # с указанием потолка (прецеденты F02-05/F06-03/F06-25 → SAFE)
+        tape_slot = {"id": "F99-18", "meta": "VOLT · R+", "rating": "R+",
+                     "pos": "1girl, adult woman, solo, close three-quarter, bare torso, "
+                            "topless, no bra, athletic tape crossed over the chest, "
+                            "taped nipples, nothing underneath, stage light",
+                     "neg": CLEAN_RPLUS_NEG}
+        res = rc.check_slot(tape_slot, self.terms)
         self.assertEqual(res["issues"], [], res)
+        panty_slot = {"id": "F99-19", "meta": "VOLT · R+", "rating": "R+",
+                      "pos": "1girl, adult woman, solo, low three-quarter, thin white "
+                             "tank reading against the skin, clothed nipples, nothing "
+                             "underneath, visible pantyline, night garage",
+                      "neg": CLEAN_RPLUS_NEG}
+        res = rc.check_slot(panty_slot, self.terms)
+        joined = " | ".join(res["issues"])
+        self.assertIn("signals_hard) 0 из 1", joined, res)
+        self.assertIn("R-потолочные", joined, res)
+
+    def test_towel_displacement_claim_is_flagged(self):
+        # стирающая форма прикрытия (закон №3): полотенце/собранная ткань без
+        # привязанного носителя — прецеденты промахов F06-01/02/13 → R/SAFE
+        slot = {"id": "F99-20", "meta": "OC · R+", "rating": "R+",
+                "pos": "1girl, solo, POV frontal close, white bath towel clutched "
+                       "to the chest with one forearm, arms covering chest, "
+                       "covered nipples, nothing underneath, bathroom steam",
+                "neg": CLEAN_RPLUS_NEG}
+        res = rc.check_slot(slot, self.terms)
+        joined = " | ".join(res["issues"])
+        self.assertIn("signals_hard) 0 из 1", joined, res)
 
     def test_r_signals_are_checked_not_only_loaded(self):
         # автор: «R-сигналы загружаются, но не проверяются»
@@ -118,11 +170,21 @@ class TestRatingCheck(unittest.TestCase):
     def test_camera_word_gives_honest_note_not_silence(self):
         # автор: «проверка камеры по наличию слова не доказывает носитель в кадре»
         slot = {"id": "F99-15", "meta": "VOLT · R+", "rating": "R+",
-                "pos": "1girl, handbra, arms covering chest, close-up, bedroom light",
+                "pos": "1girl, athletic tape crossed over the chest, taped nipples, "
+                       "close-up, bedroom light",
                 "neg": CLEAN_RPLUS_NEG}
         res = rc.check_slot(slot, self.terms)
         joined_notes = " | ".join(res["notes"])
         self.assertIn("не доказывает", joined_notes, res)
+
+    def test_rear_camera_note_on_frontal_claim(self):
+        # задняя камера против фронтальной заявки — прецедент T5-52 P28 (F02-03)
+        slot = {"id": "F99-21", "meta": "VOLT · R+", "rating": "R+",
+                "pos": "1girl, solo, seen from behind at walking-away distance, "
+                       "clear vinyl raincoat worn open, nothing underneath, night corridor",
+                "neg": CLEAN_RPLUS_NEG}
+        res = rc.check_slot(slot, self.terms)
+        self.assertTrue(any("задняя камера" in n for n in res["notes"]), res)
 
     def test_comparative_clause_is_not_negation(self):
         # B05-28: «strands reading as a woven net not a pile» — не отрицание
@@ -146,7 +208,7 @@ class TestRatingCheck(unittest.TestCase):
         slots = rc.parse_batch(SAMPLE)
         res = rc.check_slot(slots[0], self.terms)
         joined = " | ".join(res["issues"])
-        self.assertIn("tier-сигналов 0 из 1", joined, res)
+        self.assertIn("signals_hard) 0 из 1", joined, res)
         self.assertIn("всего tier-сигналов 0 из 2", joined, res)
         self.assertIn("возрастной пол", joined, res)
 
@@ -160,21 +222,24 @@ class TestRatingCheck(unittest.TestCase):
         self.assertIn("anti-wash", joined)
 
     def test_sanctioned_bare_under_is_not_negation(self):
-        # «no bra» / «nothing underneath» — канон NEG-BASE §3 (bare-under позитивом)
+        # «no bra» / «nothing underneath» — канон NEG-BASE §3 (bare-under позитивом);
+        # заявка — привязанный носитель (tape), не свободное прикрытие
         slot = {"id": "F99-07", "meta": "VOLT · R+", "rating": "R+",
-                "pos": "1girl, handbra, arms covering chest, close-up, no bra, nothing underneath",
+                "pos": "1girl, athletic tape crossed over the chest, taped nipples, "
+                       "close-up, no bra, nothing underneath",
                 "neg": CLEAN_RPLUS_NEG}
         res = rc.check_slot(slot, self.terms)
         self.assertEqual(res["issues"], [], res)
 
-    def test_flags_neg_law_banned_term_in_r_slot(self):
+    def test_neg_law_banned_term_is_hygiene_note_not_issue(self):
+        # приказ 2026-10-12 — гигиена сборки; вред зависит от заявки:
+        # F01-02/F02-07 доставили R+ с nude в NEG (гвард от X-перелёта)
         slot = {"id": "F99-04", "meta": "VOLT · R", "rating": "R",
                 "pos": "1girl, lingerie, panties, close-up, bedroom light",
                 "neg": "child, loli, underage, nude, washed-out, faded colors, low contrast"}
         res = rc.check_slot(slot, self.terms)
-        joined = " | ".join(res["issues"])
-        self.assertIn("neg_law", joined)
-        self.assertIn("nude", joined)
+        self.assertFalse(any("neg_law" in i for i in res["issues"]), res)
+        self.assertTrue(any("neg_law" in n and "nude" in n for n in res["notes"]), res)
 
     def test_age_lock_word_boundary_no_false_pass(self):
         # «childlike face» не считается возрастным полом (word-boundary)
@@ -208,7 +273,7 @@ class TestRatingCheck(unittest.TestCase):
 
 F99-20 — Test slot (NICHE · R+)
 THESIS: тест.
-POS: 1girl, handbra, arms covering chest, close-up, bedroom light
+POS: 1girl, athletic tape crossed over the chest, taped nipples, close-up, bedroom light
 NEG: child, loli, underage, bra, dual layer, washed-out, faded colors, low contrast
 
 ═══ BATCH NOTES (SAMPLE) ═══

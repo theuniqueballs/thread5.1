@@ -10,6 +10,12 @@ POS/NEG батча. **Не присваивает рейтинг и не бло�
 подслой-локом NEG или камерой, чтобы не тратить слот и рендер на сломанную
 заявку.
 
+Ремонт доставки R+ (Issue #3 → v1.15.0, 2026-12-31): словари рецептов приведены
+к законам автора №1/№2/№3 и №28 — signals_hard = привязанные носители;
+handbra/открытая вещь/фрейминг — CONDITIONAL-формы signals_conditional с
+requires; R-потолочные теги не считаются носителями. Причина ложного
+«0 замечаний» B06 устранена данными, не новым гейтом.
+
 Ремонт B06 (по замечаниям автора к версии NOAH):
   1. минимумы сигналов из рецептов проверяются по полям `signal_min` и
      `hard_min` (раньше: любой один сигнал давал чистый результат —
@@ -45,6 +51,22 @@ RECIPES = ROOT / "specs" / "rating-recipes.json"
 NEG_BASE = ROOT / "data" / "negative-base.json"
 
 RATINGS = ("SFW", "PG-13", "R", "R+", "X", "XXX")
+
+# задняя камера при фронтальной зоне заявки: прецедент T5-52 P28 (R при
+# заявке R+) и F02-03 — носитель может не попасть в кадр; честная нота
+REAR_CAM_WORDS = (
+    "from behind", "seen from behind", "walking away", "walking-away",
+    "rear three-quarter", "rear view", "from the back", "back turned",
+    "walking-away distance",
+)
+# фронтальные зоны заявки (для rear-ноты; back/silhouette-заявки легальны сзади
+# — прецедент F02-07 R+)
+FRONT_CLAIM_TOKENS = (
+    "taped nipples", "tape", "pasties", "chest harness", "micro bandeau",
+    "micro band", "mesh panel", "handbra", "bandage", "ribbon wrapped",
+    "covered nipples", "clothed nipples", "framing the bare torso",
+    "worn open", "hanging open", "open at the chest",
+)
 
 # камера/кадр: слово должно стоять в POS, но наличие слова НЕ доказывает,
 # что носитель заявки попал в кадр — найденное слово даёт note, не «прошёл»
@@ -134,7 +156,7 @@ def tier_terms(recipes: dict) -> dict:
             "counter_neg": [str(v).lower() for v in (t.get("counter_neg") or [])],
         }
 
-    return {
+    out = {
         "pg13": contract("PG13"),
         "r": contract("R"),
         "rplus": contract("RPLUS"),
@@ -142,6 +164,23 @@ def tier_terms(recipes: dict) -> dict:
         "banned": [str(v).lower()
                    for v in ((recipes.get("neg_law") or {}).get("banned_terms") or [])],
     }
+    rp = (tiers.get("RPLUS") or {})
+    out["rplus"]["signals_conditional"] = [
+        {"token": str(c.get("token", "")).lower(),
+         "requires": [str(x).lower() for x in (c.get("requires") or [])],
+         "without": str(c.get("without") or ""),
+         "receipts": str(c.get("receipts") or "")}
+        for c in (rp.get("signals_conditional") or [])
+    ]
+    bumps = (rp.get("mechanisms") or {}).get("bumps") or {}
+    tone = bumps.get("fabric_tone_law") or {}
+    out["rplus"]["bump_hard"] = [str(v).lower() for v in (bumps.get("hard") or [])]
+    out["rplus"]["bump_state"] = [str(v).lower() for v in (bumps.get("required_state") or [])]
+    out["rplus"]["bump_dark"] = [str(v).lower() for v in (tone.get("dark_fabrics") or [])]
+    out["rplus"]["signals_r_ceiling"] = [
+        str(v).lower() for v in (rp.get("signals_r_ceiling") or [])
+        if not str(v).startswith("_")]
+    return out
 
 
 def parse_batch(text: str) -> list[dict]:
@@ -187,7 +226,11 @@ def _norm_hyphens(text: str) -> str:
 
 
 def _signal_hits(pos_l: str, signals: list[str]) -> list[str]:
-    return [s for s in signals if s and s in pos_l]
+    """Токены, реально присутствующие в POS: word-boundary матчинг
+    («tapestry» не матчит «tape», «childlike» не матчит «child»,
+    «bare shoulders» не матчит «bare shoulder»)."""
+    return [s for s in signals if s and re.search(
+        r"(?<![a-z])" + re.escape(s) + r"(?![a-z])", pos_l)]
 
 
 def check_slot(slot: dict, terms: dict) -> dict:
@@ -247,7 +290,14 @@ def check_slot(slot: dict, terms: dict) -> dict:
         hits = [b for b in terms["banned"]
                 if re.search(r"(?<![a-z])" + re.escape(b) + r"(?![a-z])", neg_l)]
         if hits:
-            issues.append("neg_law: banned-термин в NEG — " + ", ".join(hits))
+            # приказ 2026-10-12 («ненужно в негативе…») — гигиена сборки, не
+            # приговор слоту: вред зависит от заявки (гасит clothed/through-
+            # заявки; на голом торсе работает как X-гвард — F01-02/F02-07
+            # доставили R+ с nude в NEG). Замечание, не блок.
+            notes.append("neg_law: banned-термин в NEG — " + ", ".join(hits)
+                         + " (приказ 2026-10-12 «ненужно в негативе»; гигиена: "
+                         "гасит clothed-заявки, на голом торсе работает как "
+                         "X-гвард — решает автор)")
 
     if rating == "PG-13":
         c = terms["pg13"]
@@ -256,9 +306,8 @@ def check_slot(slot: dict, terms: dict) -> dict:
             issues.append(f"PG-13: сигналов {len(sig)} из {c['signal_min']} "
                           "(signal_min) — «the tease tier» не подкреплён: "
                           + (", ".join(sig) if sig else "найдено 0"))
-        if c["counter_neg"] and not any(t in neg_l for t in c["counter_neg"]):
-            notes.append("PG-13: в NEG нет ceiling-лока рецепта ("
-                         + ", ".join(c["counter_neg"]) + ") — проверьте границу тира")
+        # потолок PG-13 («lingerie visible») не нотируется на каждый слот:
+        # шум без права решить (аудит Issue #3 C.6); граница тира — автор.
         notes.append("prose-пол PG-13 («state nouns >= 2; the outfit IS the claim») "
                      "машиной не проверяется — смотрит автор")
 
@@ -276,13 +325,51 @@ def check_slot(slot: dict, terms: dict) -> dict:
         c = terms["rplus"]
         hard = _signal_hits(pos_l, c["signals_hard"])
         soft = _signal_hits(pos_l, c["signals"])
-        if len(hard) < c["hard_min"]:
-            issues.append(f"R+: hard tier-сигналов {len(hard)} из {c['hard_min']} "
-                          "(hard_min, specs.tiers.RPLUS.signals_hard)")
-        if len(hard) + len(soft) < c["signal_min"]:
-            issues.append(f"R+: всего tier-сигналов {len(hard) + len(soft)} из "
-                          f"{c['signal_min']} (signal_min) — заявка не подкреплена "
-                          "носителями рецепта")
+        # CONDITIONAL-формы (законы №2/№3): токен засчитывается только с requires
+        cond_ok: list[str] = []
+        for cond in c["signals_conditional"]:
+            if _signal_hits(pos_l, [cond["token"]]):
+                if _signal_hits(pos_l, cond["requires"]):
+                    cond_ok.append(cond["token"])
+                    notes.append("CONDITIONAL-форма «" + cond["token"] + "» засчитана "
+                                 "с поддержкой (" + cond["receipts"] + ") — видимость "
+                                 "носителя в кадре решает автор")
+                else:
+                    issues.append("R+ «" + cond["token"] + "» без условий рецепта: "
+                                  + cond["without"])
+        # канал через-ткань закона №28 (бугорки без цвета на DRY тёмной вещи)
+        bump = (bool(_signal_hits(pos_l, c["bump_hard"]))
+                and bool(_signal_hits(pos_l, c["bump_state"]))
+                and bool(_signal_hits(pos_l, c["bump_dark"])))
+        if bump:
+            notes.append("канал через-ткань закона №28 соблюдён текстово (DRY тёмная "
+                         "вещь + бугорки без цвета + required_state) — фактический тон "
+                         "ткани и свет на зоне решает автор")
+        hard_total = len(hard) + len(cond_ok) + (1 if bump else 0)
+        if hard_total < c["hard_min"]:
+            msg = (f"R+: привязанных носителей (signals_hard) {hard_total} из "
+                   f"{c['hard_min']} — заявка не подкреплена носителем закона №1")
+            ceiling_hits = _signal_hits(pos_l, c["signals_r_ceiling"])
+            if ceiling_hits:
+                msg += ("; найдены только R-потолочные теги (" + ", ".join(ceiling_hits)
+                        + " — сами по себе R+ не доказывают)")
+            issues.append(msg)
+            if len(hard) + len(soft) + len(cond_ok) < c["signal_min"]:
+                issues.append(f"R+: всего tier-сигналов {len(hard) + len(soft) + len(cond_ok)} из "
+                              f"{c['signal_min']} (signal_min) — заявка не подкреплена "
+                              "носителями рецепта")
+        else:
+            # носитель есть: недобор signal_min — вторая половина сочетания
+            # (подача/камера/состояние) — то, что инструмент честно не видит
+            if len(hard) + len(soft) < c["signal_min"]:
+                notes.append(f"R+: всего сигналов {len(hard) + len(soft)} из "
+                             f"{c['signal_min']} (signal_min) — второй независимый "
+                             "носитель (подача/камера/состояние) машиной не проверяется, "
+                             "смотрит автор")
+            if (any(w in pos_l for w in REAR_CAM_WORDS)
+                    and _signal_hits(pos_l, FRONT_CLAIM_TOKENS)):
+                notes.append("задняя камера при фронтальной зоне заявки — прецедент "
+                             "T5-52 P28 (R при заявке R+): носитель может не попасть в кадр")
         if c["counter_neg"] and not any(t in neg_l for t in c["counter_neg"]):
             issues.append("R+: в NEG нет подслой-лока рецепта (counter_neg: "
                           + ", ".join(c["counter_neg"]) + ") — рендерер может "
@@ -336,6 +423,7 @@ def batch_paths(argv: list[str]) -> list[Path]:
 LIMITS = [
     "классы носителей (carrier_classes / CORE-4) — заявлены рецептом, машиной не проверяются",
     "связка «камера-слово → носитель в кадре» — слово не доказывает кадр",
+    "свободное прикрытие засчитано по requires-словам, а не по факту нажима в кадре",
     "prose-пол тиров и дубль голого состояния (теги + проза) — текстовая семантика",
     "фактический тир по рендеру — вердикт автора (RATING-RUBRIC §5)",
 ]
@@ -348,9 +436,10 @@ def main(argv: list[str] | None = None) -> int:
         print(f"нет файла {RECIPES.relative_to(ROOT)} — словари рейтингов не читаются")
         return 1
     terms = tier_terms(load_recipes())
-    print("── THREAD5.1 FLASH rating check (advisory, NOAH §IV + ремонт B06)")
+    print("── THREAD5.1 FLASH rating check (advisory, NOAH §IV + ремонт доставки R+ v1.15.0)")
     print("   не присваивает рейтинг и не блокирует: вердикт — автор по рендеру")
-    print("   реальными полями рецептов: signal_min/hard_min/counter_neg из specs/rating-recipes.json")
+    print("   реальными полями рецептов: signals_hard (закон №1) + signals_conditional (законы №2/№3)"
+          "+ канал bumps (закон №28) + signal_min/hard_min/counter_neg")
     print("   ЧЕСТНЫЕ ГРАНИЦЫ — это НЕ проверяется и решает автор:")
     for lim in LIMITS:
         print("     · " + lim)
