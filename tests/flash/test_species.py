@@ -288,6 +288,10 @@ class TestNoRegressions(unittest.TestCase):
             # B06 DEUS EX MACHINA (2026-12-30): R57 Incense-wisp-kin (F06-07)
             # + R17 Jellyfish-kin (F06-10), оба human face — lite совместимы
             "FLASH-B06.md": 2,
+            # B07 GOBLIN'S FEAST (2026-12-31): R17 Jellyfish-kin (F07-25) и
+            # R57 Incense-wisp-kin (F07-26) с ремонтными якорями 2026-12-31;
+            # sidecar FLASH-B07-TSUBAKI35-22.md — вне реестра (0 видов)
+            "FLASH-B07.md": 2,
         }
         for path in REAL_BATCHES:
             s = sp.batch_scan(path.read_text(encoding="utf-8"))

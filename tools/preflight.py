@@ -130,6 +130,85 @@ def check_files() -> None:
         warn("docs/REFERENCE-FORMAT.md отсутствует (Stage B не завершён)")
 
 
+def collect_fields(text: str) -> tuple[dict[str, str], dict[str, str]]:
+    """POS/NEG по слотам: общий извлекатель для check_batch и check_sidecar
+    (та же логика, что была инлайн в check_batch)."""
+    pos: dict[str, str] = {}
+    neg: dict[str, str] = {}
+    cur: str | None = None
+    field: str | None = None
+    slot_head_re = re.compile(r"^(P\d{1,3}|F\d{2}-\d{2})\s*[—–-]\s*\S")
+    for line in text.splitlines():
+        t = line.strip()
+        m = slot_head_re.match(t)
+        if m:
+            cur = m.group(1)
+            field = None
+            continue
+        fm = re.match(r"^(POS|NEG):\s*(.*)$", t)
+        if fm and cur:
+            field = fm.group(1).lower()
+            val = {cur: fm.group(2).strip()}
+            if field == "pos":
+                pos.update(val)
+            else:
+                neg.update(val)
+            continue
+        if field and t:
+            if field == "pos":
+                pos[cur] = (pos.get(cur, "") + " " + t).strip()
+            else:
+                neg[cur] = (neg.get(cur, "") + " " + t).strip()
+    return pos, neg
+
+
+def check_sidecar(path: Path) -> None:
+    """Sidecar-эксперимент (бриф FLASH-B07 §7, TSUBAKI 3.5 BENCH): 22
+    копируемые генерации P01–P22, все EXP·SFW, вне грамматики 3/21/9.
+    Узкое исключение по ТОЧНОМУ имени файла — без новых гейтов и без правок
+    parser/store/UI. Проверяем то, что обещает бриф: id идут подряд с P01,
+    мета каждого слота EXP · SFW, POS непустой, NEG — служебная строка."""
+    slug = path.name[:-3]
+    text = path.read_text(encoding="utf-8")
+    heads = SLOT_RE.findall(text)
+    if not heads:
+        fail(f"{slug}: слоты не распознаны")
+        return
+    ids = [h[0] for h in heads]
+    dupes = {i for i in ids if ids.count(i) > 1}
+    if dupes:
+        fail(f"{slug}: неуникальные id: {sorted(dupes)}")
+    else:
+        ok(f"{slug}: {len(ids)} слотов, id уникальны")
+    expected = [f"P{n:02d}" for n in range(1, len(ids) + 1)]
+    if ids != expected:
+        fail(f"{slug}: id не идут подряд с P01 (найдено: {', '.join(ids[:6])}…)")
+    else:
+        ok(f"{slug}: id идут подряд P01…P{len(ids):02d}")
+    bad_meta = []
+    for h in heads:
+        parts = [p.strip() for p in h[2].split(META_SPLIT) if p.strip()]
+        genres = [p for p in parts if p.upper() in GENRES]
+        ratings = [p for p in parts if p in RATINGS]
+        if genres != ["EXP"] or ratings != ["SFW"]:
+            bad_meta.append(f"{h[0]} (жанры={genres}, рейтинги={ratings})")
+    if bad_meta:
+        fail(f"{slug}: мета не EXP · SFW у: {'; '.join(bad_meta)}")
+    else:
+        ok(f"{slug}: все слоты EXP · SFW")
+    pos, neg = collect_fields(text)
+    missing_pos = [i for i in ids if not pos.get(i)]
+    missing_neg = [i for i in ids if not neg.get(i)]
+    if missing_pos:
+        fail(f"{slug}: POS пуст у {missing_pos[:5]}")
+    else:
+        ok(f"{slug}: POS у всех слотов ({len(ids)})")
+    if missing_neg:
+        fail(f"{slug}: NEG пуст у {missing_neg[:5]}")
+    else:
+        ok(f"{slug}: NEG (служебная строка empty-by-protocol) у всех слотов ({len(ids)})")
+
+
 def check_batch(path: Path) -> None:
     slug = path.name[:-3]
     text = path.read_text(encoding="utf-8")
@@ -147,6 +226,7 @@ def check_batch(path: Path) -> None:
         fail(f"{slug}: неуникальные id: {sorted(dupes)}")
     else:
         ok(f"{slug}: {len(ids)} слотов, id уникальны")
+    pos, neg = collect_fields(text)
 
     # грамматика: 3 OC + 21 MAIN + 9 EXP = 33 (T5-батчи и FLASH-B01: расширение
     # 2026-12-25 X-блоком Грега F01-28…F01-33 — EXP теперь 9, из них 6 X)
@@ -172,34 +252,7 @@ def check_batch(path: Path) -> None:
         except Exception as exc:  # noqa: BLE001
             warn(f"oc-canon.json не распознан: {exc}")
 
-    # POS/NEG по слотам
-    body = text.splitlines()
-    cur: str | None = None
-    pos: dict[str, str] = {}
-    neg: dict[str, str] = {}
-    field: str | None = None
-    slot_head_re = re.compile(r"^(P\d{1,3}|F\d{2}-\d{2})\s*[—–-]\s*\S")
-    for line in body:
-        t = line.strip()
-        m = slot_head_re.match(t)
-        if m:
-            cur = m.group(1)
-            field = None
-            continue
-        fm = re.match(r"^(POS|NEG):\s*(.*)$", t)
-        if fm and cur:
-            field = fm.group(1).lower()
-            val = {cur: fm.group(2).strip()}
-            if field == "pos":
-                pos.update(val)
-            else:
-                neg.update(val)
-            continue
-        if field and t:
-            if field == "pos":
-                pos[cur] = (pos.get(cur, "") + " " + t).strip()
-            else:
-                neg[cur] = (neg.get(cur, "") + " " + t).strip()
+    # POS/NEG по слотам (общая выдача с sidecar — collect_fields)
     for i in ids:
         if not pos.get(i):
             fail(f"{slug} {i}: POS пуст")
@@ -351,8 +404,15 @@ def main() -> int:
     batch_paths = sorted((ROOT / "batches").glob("T5-*.md")) + sorted(
         p for p in (ROOT / "batches").glob("FLASH-*.md") if "PROVENANCE" not in p.name
     )
+    # Sidecar-эксперимент (бриф FLASH-B07 §7, TSUBAKI 3.5 BENCH): узкое
+    # исключение по ТОЧНОМУ имени файла — 22 генерации EXP·SFW, вне
+    # грамматики 3/21/9; parser/store/UI не трогаются
+    SIDECAR_NAME = "FLASH-B07-TSUBAKI35-22.md"
     for path in batch_paths:
-        check_batch(path)
+        if path.name == SIDECAR_NAME:
+            check_sidecar(path)
+        else:
+            check_batch(path)
     if os.environ.get("T5_UI_SMOCK") == "1" or os.environ.get("T5_UI_SMOKE") == "1":
         smoke()
     print()

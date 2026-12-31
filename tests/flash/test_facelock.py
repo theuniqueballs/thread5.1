@@ -505,6 +505,11 @@ NEG: low quality
             # MAIN/EXP слотах (акценты: jitome F06-16, sanpaku F06-27),
             # OC-тройка без токена — канон VERBATIM
             "FLASH-B06.md": 30,
+            # B07 GOBLIN'S FEAST (2026-12-31): FACE:lite во всех 30 MAIN/EXP
+            # слотах (акценты: jitome F07-10, sanpaku F07-23, long-eyelashes
+            # F07-31 — кап 1), OC-тройка без токена — канон VERBATIM;
+            # sidecar FLASH-B07-TSUBAKI35-22.md — вне реестра (0 FACE)
+            "FLASH-B07.md": 30,
         }
         for f in list((ROOT / "batches").glob("T5-*.md")) + \
                  [p for p in (ROOT / "batches").glob("FLASH-*.md")

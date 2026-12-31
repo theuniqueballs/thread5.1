@@ -17,7 +17,10 @@ const files = readdirSync(BATCHES_DIR)
   .filter((f) => f.startsWith('T5-') && f.endsWith('.md') && !f.includes('.gate-report.'));
 
 const flashFiles = readdirSync(BATCHES_DIR)
-  .filter((f) => f.startsWith('FLASH-') && f.endsWith('.md') && !f.includes('.gate-report.') && !f.includes('PROVENANCE'));
+  .filter((f) => f.startsWith('FLASH-') && f.endsWith('.md') && !f.includes('.gate-report.') && !f.includes('PROVENANCE')
+    // sidecar-эксперимент (бриф FLASH-B07 §7): вне FLASH-BNN-грамматики,
+    // проверяется отдельным describe ниже — узкое исключение по точному имени
+    && f !== 'FLASH-B07-TSUBAKI35-22.md');
 
 describe('parser: грамматика 3 OC + 21 MAIN + 9 EXP', () => {
   for (const f of files) {
@@ -91,6 +94,9 @@ describe('parser: FLASH-грамматика 3 OC + 21 MAIN + 9 EXP = 33', () =>
     'FLASH-B05.md': ['BROKEN HALO', 'MAINTENANCE', 'PRETTY UGLY'],
     // B06 DEUS EX MACHINA: темы автора для OC-тройки Sue/Sol/Nix
     'FLASH-B06.md': ['Baka! Hentai!', 'Wonders of Her', 'Alt-Girl Dirty Bitch'],
+    // B07 GOBLIN'S FEAST: темы брифа для предложенной тройки Zia/Doe/Una
+    // (кастинг — до одобрения автора; темы обязаны читаться в THESIS)
+    'FLASH-B07.md': ['Cyberpsychosis', 'Caught / Tentacles', 'Wrong Moment'],
   };
   // первый слот X-блока Грега в батче (позиция 25+NN)
   const GREG_START: Record<string, number> = {
@@ -101,9 +107,9 @@ describe('parser: FLASH-грамматика 3 OC + 21 MAIN + 9 EXP = 33', () =>
     'FLASH-B05.md': 31,
   };
   // Батчи без блока Грега: весь EXP — активные слоты Илона (B06 — бриф
-  // автора: «Грег не участвует в этом батче»); рейтинги EXP варьируются,
-  // у каждого EXP-слота — экспериментальная метка [EXP:…]
-  const NO_GREG = new Set(['FLASH-B06.md']);
+  // автора: «Грег не участвует в этом батче»; B07 — бриф FLASH-B07, тот же
+  // режим); рейтинги EXP варьируются, у каждого EXP-слота — метка [EXP:…]
+  const NO_GREG = new Set(['FLASH-B06.md', 'FLASH-B07.md']);
   const flashBatchFiles = flashFiles.filter((f) => /^FLASH-B\d+\.md$/.test(f));
 
   test('FLASH-полка: каждый FLASH-файл — батч вида FLASH-BNN (prefix извлекаем)', () => {
@@ -178,6 +184,39 @@ describe('parser: FLASH-грамматика 3 OC + 21 MAIN + 9 EXP = 33', () =>
   }
 });
 
+describe('parser: FLASH-B07 sidecar TSUBAKI 3.5 BENCH — 22 генерации вне грамматики 33', () => {
+  // бриф FLASH-B07 §7: sidecar — самостоятельная копируемая очередь P01–P22,
+  // все EXP·SFW; store.ts подбирает файл префиксом FLASH-, парсер понимает
+  // P-идентификаторы; узкое исключение по точному имени в flashFiles выше
+  const SIDECAR = 'FLASH-B07-TSUBAKI35-22.md';
+
+  test(`${SIDECAR}: существует на полке, 22 слота P01…P22, все EXP · SFW`, () => {
+    const raw = readFileSync(join(BATCHES_DIR, SIDECAR), 'utf8');
+    const b = parseBatch(raw);
+    expect(b.slug).toBe('FLASH-B07-TSUBAKI35-22');
+    expect(b.slots.length).toBe(22);
+    expect(b.slots.map((s) => s.id)).toEqual(
+      Array.from({ length: 22 }, (_, i) => `P${String(i + 1).padStart(2, '0')}`)
+    );
+    expect(b.slots.map((s) => s.position)).toEqual(Array.from({ length: 22 }, (_, i) => i + 1));
+    for (const s of b.slots) {
+      expect(s.genre).toBe('EXP');
+      expect(s.rating).toBe('SFW');
+      expect(s.thesis && s.thesis.length > 0).toBe(true);
+      // POS — естественный язык, не пустой; NEG — служебная empty-by-protocol строка
+      expect(s.pos.length).toBeGreaterThan(20);
+      expect(s.neg).toContain('Negative Prompt');
+      expect(s.face).toBeNull();
+      expect(s.species).toBeNull();
+    }
+    // копирование POS корректно: чистый однострочный текст без переносов и двойных пробелов
+    for (const s of b.slots) {
+      expect(s.pos.includes('\n')).toBe(false);
+      expect(/\s\s/.test(s.pos)).toBe(false);
+    }
+  });
+});
+
 describe('parser: Species (кины) — мета-токен вида в шапке слота', () => {
   // Species RESTORATION (2026-12-27): вид — возможный параметр концепции
   // слота; токен «R17 Jellyfish-kin»/«R17» в мете распознаётся как species,
@@ -246,7 +285,7 @@ NEG: low quality
     // B05: ремонтный пакет автора 2026-12-29 распустил пару фарфоровых
     // кинцуги — осталась одна видовая карта F05-04 (R15 Porcelain-doll),
     // F05-05 стала независимой human-картой; исторические полки чисты
-    const SPECIES_SLOTS: Record<string, number> = { 'FLASH-B03.md': 3, 'FLASH-B04.md': 3, 'FLASH-B05.md': 1, 'FLASH-B06.md': 2 };
+    const SPECIES_SLOTS: Record<string, number> = { 'FLASH-B03.md': 3, 'FLASH-B04.md': 3, 'FLASH-B05.md': 1, 'FLASH-B06.md': 2, 'FLASH-B07.md': 2 };
     for (const f of [...files, ...flashFiles]) {
       const batch = parseBatch(readFileSync(join(BATCHES_DIR, f), 'utf8'));
       const expected = SPECIES_SLOTS[f] ?? 0;
@@ -331,7 +370,7 @@ NEG: low quality
     // Парсер видит 21 (20 активных FACE + FACE:off — тоже face-токен);
     // python-side facelock.batch_scan считает активные отдельно (20+off 1).
     // B04 ENDLESS VOID: 22 активных + 1 off = 23 (v1.1.0 структурные акценты).
-    const FACE_SLOTS: Record<string, number> = { 'FLASH-B03.md': 21, 'FLASH-B04.md': 23, 'FLASH-B05.md': 24, 'FLASH-B06.md': 30 };
+    const FACE_SLOTS: Record<string, number> = { 'FLASH-B03.md': 21, 'FLASH-B04.md': 23, 'FLASH-B05.md': 24, 'FLASH-B06.md': 30, 'FLASH-B07.md': 30 };
     for (const f of [...files, ...flashFiles]) {
       const batch = parseBatch(readFileSync(join(BATCHES_DIR, f), 'utf8'));
       const expected = FACE_SLOTS[f] ?? 0;
