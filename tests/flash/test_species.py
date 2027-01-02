@@ -292,6 +292,11 @@ class TestNoRegressions(unittest.TestCase):
             # R57 Incense-wisp-kin (F07-26) с ремонтными якорями 2026-12-31;
             # sidecar FLASH-B07-TSUBAKI35-22.md — вне реестра (0 видов)
             "FLASH-B07.md": 2,
+            # B08 ROOT ACCESS (2027-01-02): видовых токенов нет (human/plain
+            # штатно); канон расы Meine (R44 Marionette-kin, active) живёт в
+            # VERBATIM-локе OC-слота без видового токена; пересобранный
+            # sidecar — вне реестра (0 видов)
+            "FLASH-B08.md": 0,
         }
         for path in REAL_BATCHES:
             s = sp.batch_scan(path.read_text(encoding="utf-8"))

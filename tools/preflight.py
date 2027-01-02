@@ -163,11 +163,13 @@ def collect_fields(text: str) -> tuple[dict[str, str], dict[str, str]]:
 
 
 def check_sidecar(path: Path) -> None:
-    """Sidecar-эксперимент (бриф FLASH-B07 §7, TSUBAKI 3.5 BENCH): 22
-    копируемые генерации P01–P22, все EXP·SFW, вне грамматики 3/21/9.
-    Узкое исключение по ТОЧНОМУ имени файла — без новых гейтов и без правок
-    parser/store/UI. Проверяем то, что обещает бриф: id идут подряд с P01,
-    мета каждого слота EXP · SFW, POS непустой, NEG — служебная строка."""
+    """Sidecar TSUBAKI 3.5 (пересборка по прямому указанию автора, 2027-01-02):
+    22 НЕЗАВИСИМЫЕ копируемые генерации P01–P22, вне грамматики 3/21/9.
+    Формат: один слот = одна тема = один законченный промпт; никаких
+    A/B-пар, Focus-троек и Recipe-пар; слоты НЕ маркируются жанровыми и
+    рейтинговыми токенами (sidecar — не production-слоты EXP·SFW).
+    Проверяем: ровно 22 слота, id уникальны и идут подряд с P01, в мете НЕТ
+    жанровых/рейтинговых токенов, POS непустой, NEG — служебная строка."""
     slug = path.name[:-3]
     text = path.read_text(encoding="utf-8")
     heads = SLOT_RE.findall(text)
@@ -180,22 +182,25 @@ def check_sidecar(path: Path) -> None:
         fail(f"{slug}: неуникальные id: {sorted(dupes)}")
     else:
         ok(f"{slug}: {len(ids)} слотов, id уникальны")
+    if len(ids) != 22:
+        fail(f"{slug}: слотов {len(ids)}, а требуется ровно 22 независимые генерации")
+    else:
+        ok(f"{slug}: ровно 22 независимые генерации")
     expected = [f"P{n:02d}" for n in range(1, len(ids) + 1)]
     if ids != expected:
         fail(f"{slug}: id не идут подряд с P01 (найдено: {', '.join(ids[:6])}…)")
     else:
         ok(f"{slug}: id идут подряд P01…P{len(ids):02d}")
-    bad_meta = []
+    marked = []
     for h in heads:
         parts = [p.strip() for p in h[2].split(META_SPLIT) if p.strip()]
-        genres = [p for p in parts if p.upper() in GENRES]
-        ratings = [p for p in parts if p in RATINGS]
-        if genres != ["EXP"] or ratings != ["SFW"]:
-            bad_meta.append(f"{h[0]} (жанры={genres}, рейтинги={ratings})")
-    if bad_meta:
-        fail(f"{slug}: мета не EXP · SFW у: {'; '.join(bad_meta)}")
+        bad = [p for p in parts if p.upper() in GENRES or p in RATINGS]
+        if bad:
+            marked.append(f"{h[0]} ({', '.join(bad)})")
+    if marked:
+        fail(f"{slug}: sidecar-слоты не маркируются как production (жанры/рейтинги в мете): {'; '.join(marked[:5])}")
     else:
-        ok(f"{slug}: все слоты EXP · SFW")
+        ok(f"{slug}: мета без жанровых/рейтинговых меток (sidecar не production-слоты)")
     pos, neg = collect_fields(text)
     missing_pos = [i for i in ids if not pos.get(i)]
     missing_neg = [i for i in ids if not neg.get(i)]
@@ -242,6 +247,47 @@ def check_batch(path: Path) -> None:
         ok(f"{slug}: грамматика {expected['OC']} OC + {expected['MAIN']} MAIN + {expected['EXP']} EXP")
     else:
         fail(f"{slug}: грамматика сломана — {counts} (ожидалось {expected['OC']}/{expected['MAIN']}/{expected['EXP']})")
+
+    # ---- грамматика-2 (глава 1 аудита, FLASH-B08+): тематическая гигиена ----
+    # OC 01-03: жанр OC + рейтинг R+; MAIN 04-24: жанр VOLT или NICHE у каждого
+    # слота и не более двух одинаковых жанров подряд; EXP 25-33: жанр EXP.
+    # Художественную самостоятельность тем примитивным поиском ключевых слов
+    # НЕ проверяем (решение автора). Гейт по номеру батча: исторические полки
+    # B01-B07 не ретроактивны.
+    m_bnum = re.match(r"FLASH-B(\d+)", slug)
+    bnum = int(m_bnum.group(1)) if m_bnum else 0
+    if bnum >= 8:
+        bad_layout: list[str] = []
+        main_genres: list[str] = []
+        for h in heads:
+            pid, meta = h[0], h[2]
+            parts = [p.strip() for p in meta.split(META_SPLIT) if p.strip()]
+            genres = [p for p in parts if p.upper() in GENRES]
+            ratings = [p for p in parts if p in RATINGS]
+            b = band(pid)
+            if b == "OC" and (not genres or genres[0] != "OC" or "R+" not in ratings):
+                bad_layout.append(f"{pid}: OC-слот без жанра OC/R+ (жанры={genres}, рейтинги={ratings})")
+            if b == "MAIN":
+                if not genres or genres[0] not in ("VOLT", "NICHE"):
+                    bad_layout.append(f"{pid}: MAIN-слот без VOLT/NICHE (жанры={genres})")
+                else:
+                    main_genres.append(genres[0])
+            if b == "EXP" and (not genres or genres[0] != "EXP"):
+                bad_layout.append(f"{pid}: EXP-слот без жанра EXP (жанры={genres})")
+        if bad_layout:
+            fail(f"{slug}: раскладка B08+ нарушена: " + "; ".join(bad_layout[:5]))
+        else:
+            ok(f"{slug}: раскладка B08+ (OC 01-03 R+ · MAIN VOLT/NICHE · EXP 25-33)")
+        run, prev, run3 = 0, None, None
+        for g in main_genres:
+            run = run + 1 if g == prev else 1
+            if run >= 3 and run3 is None:
+                run3 = g
+            prev = g
+        if run3:
+            fail(f"{slug}: жанры MAIN — три и более одинаковых подряд ({run3})")
+        else:
+            ok(f"{slug}: жанры MAIN перемешаны (серий ≥3 нет)")
 
     # канон OC-имён
     oc_names: set[str] = set()

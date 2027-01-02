@@ -97,6 +97,10 @@ describe('parser: FLASH-грамматика 3 OC + 21 MAIN + 9 EXP = 33', () =>
     // B07 GOBLIN'S FEAST: темы брифа для предложенной тройки Zia/Doe/Una
     // (кастинг — до одобрения автора; темы обязаны читаться в THESIS)
     'FLASH-B07.md': ['Cyberpsychosis', 'Caught / Tentacles', 'Wrong Moment'],
+    // B08 ROOT ACCESS: отдельные темы автора для OC-троики (предложение Илона,
+    // состав ждёт утверждения автора; темы обязаны читаться в THESIS;
+    // ROOT ACCESS на OC-слоты не наследуется — глава 1 аудита)
+    'FLASH-B08.md': ['Wild Card', 'Glass Cannon', 'Backseat Driver'],
   };
   // первый слот X-блока Грега в батче (позиция 25+NN)
   const GREG_START: Record<string, number> = {
@@ -109,7 +113,7 @@ describe('parser: FLASH-грамматика 3 OC + 21 MAIN + 9 EXP = 33', () =>
   // Батчи без блока Грега: весь EXP — активные слоты Илона (B06 — бриф
   // автора: «Грег не участвует в этом батче»; B07 — бриф FLASH-B07, тот же
   // режим); рейтинги EXP варьируются, у каждого EXP-слота — метка [EXP:…]
-  const NO_GREG = new Set(['FLASH-B06.md', 'FLASH-B07.md']);
+  const NO_GREG = new Set(['FLASH-B06.md', 'FLASH-B07.md', 'FLASH-B08.md']);
   const flashBatchFiles = flashFiles.filter((f) => /^FLASH-B\d+\.md$/.test(f));
 
   test('FLASH-полка: каждый FLASH-файл — батч вида FLASH-BNN (prefix извлекаем)', () => {
@@ -184,13 +188,15 @@ describe('parser: FLASH-грамматика 3 OC + 21 MAIN + 9 EXP = 33', () =>
   }
 });
 
-describe('parser: FLASH-B07 sidecar TSUBAKI 3.5 BENCH — 22 генерации вне грамматики 33', () => {
-  // бриф FLASH-B07 §7: sidecar — самостоятельная копируемая очередь P01–P22,
-  // все EXP·SFW; store.ts подбирает файл префиксом FLASH-, парсер понимает
-  // P-идентификаторы; узкое исключение по точному имени в flashFiles выше
+describe('parser: FLASH-B07 sidecar TSUBAKI 3.5 BENCH — 22 независимые генерации вне грамматики 33', () => {
+  // пересборка sidecar (указание автора 2027-01-02): 22 независимые темы,
+  // один слот = один законченный промпт; НИКАКИХ жанровых/рейтинговых меток
+  // (sidecar не маркируется как production EXP·SFW); store.ts подбирает файл
+  // префиксом FLASH-, парсер понимает P-идентификаторы; узкое исключение по
+  // точному имени в flashFiles выше
   const SIDECAR = 'FLASH-B07-TSUBAKI35-22.md';
 
-  test(`${SIDECAR}: существует на полке, 22 слота P01…P22, все EXP · SFW`, () => {
+  test(`${SIDECAR}: существует на полке, ровно 22 слота P01…P22, без жанров/рейтингов`, () => {
     const raw = readFileSync(join(BATCHES_DIR, SIDECAR), 'utf8');
     const b = parseBatch(raw);
     expect(b.slug).toBe('FLASH-B07-TSUBAKI35-22');
@@ -199,16 +205,25 @@ describe('parser: FLASH-B07 sidecar TSUBAKI 3.5 BENCH — 22 генерации 
       Array.from({ length: 22 }, (_, i) => `P${String(i + 1).padStart(2, '0')}`)
     );
     expect(b.slots.map((s) => s.position)).toEqual(Array.from({ length: 22 }, (_, i) => i + 1));
+    const ids = new Set(b.slots.map((s) => s.id));
+    expect(ids.size).toBe(22);
     for (const s of b.slots) {
-      expect(s.genre).toBe('EXP');
-      expect(s.rating).toBe('SFW');
+      // sidecar — не production-слоты: жанровых и рейтинговых меток НЕТ
+      expect(GENRES).not.toContain(s.genre);
+      expect(RATINGS).not.toContain(s.rating!);
       expect(s.thesis && s.thesis.length > 0).toBe(true);
       // POS — естественный язык, не пустой; NEG — служебная empty-by-protocol строка
       expect(s.pos.length).toBeGreaterThan(20);
       expect(s.neg).toContain('Negative Prompt');
       expect(s.face).toBeNull();
       expect(s.species).toBeNull();
+      // мета-токен «sidecar» парсер читает в character — это и есть маркер
+      // «не production-слот» на полке (жанр/рейтинг при этом пусты)
+      expect(s.character).toBe('sidecar');
     }
+    // уникальность тем: ни один slug не повторяется
+    const slugs = b.slots.map((s) => s.slug);
+    expect(new Set(slugs).size).toBe(22);
     // копирование POS корректно: чистый однострочный текст без переносов и двойных пробелов
     for (const s of b.slots) {
       expect(s.pos.includes('\n')).toBe(false);
@@ -370,7 +385,7 @@ NEG: low quality
     // Парсер видит 21 (20 активных FACE + FACE:off — тоже face-токен);
     // python-side facelock.batch_scan считает активные отдельно (20+off 1).
     // B04 ENDLESS VOID: 22 активных + 1 off = 23 (v1.1.0 структурные акценты).
-    const FACE_SLOTS: Record<string, number> = { 'FLASH-B03.md': 21, 'FLASH-B04.md': 23, 'FLASH-B05.md': 24, 'FLASH-B06.md': 30, 'FLASH-B07.md': 30 };
+    const FACE_SLOTS: Record<string, number> = { 'FLASH-B03.md': 21, 'FLASH-B04.md': 23, 'FLASH-B05.md': 24, 'FLASH-B06.md': 30, 'FLASH-B07.md': 30, 'FLASH-B08.md': 30 };
     for (const f of [...files, ...flashFiles]) {
       const batch = parseBatch(readFileSync(join(BATCHES_DIR, f), 'utf8'));
       const expected = FACE_SLOTS[f] ?? 0;

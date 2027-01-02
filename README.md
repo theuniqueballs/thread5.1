@@ -21,12 +21,15 @@
 - Выбор данных для POS: `python3 tools/lookup.py` (palette/pose/camera/
   carrier, search, random, compatible) · Отчёт рефайна:
   `docs/FLASH-REFINE-REPORT.md`
-- Полка: `batches/` (**FLASH-B02 «ROUGH TRADE» — второй производственный FLASH-батч,
-  33 слота: 3 OC + 21 MAIN + 9 EXP, IDs F02-01…F02-33; F02-28…F02-33 —
-  X-блок Грега, происхождение в `batches/FLASH-B02-PROVENANCE.md`;
-  FLASH-B01 «EYE CANDY» — первый производственный FLASH-батч,
-  33 слота: 3 OC + 21 MAIN + 9 EXP, IDs F01-01…F01-33; F01-28…F01-33 —
-  X-блок Грега, происхождение в `batches/FLASH-B01-PROVENANCE.md`**;
+- Полка: `batches/` (**FLASH-B01…FLASH-B08 — восемь производственных FLASH-батчей,
+  по 33 слота каждый: 3 OC + 21 MAIN + 9 EXP, IDs F01-…F08-; происхождение,
+  касты и гипотезы — `batches/FLASH-BNN-PROVENANCE.md`; B01/B02 несли X-блок
+  Грега F01/02-28…33, с B03 X-блоков нет (B06–B08 — 33 слота Илона); B08
+  «ROOT ACCESS» — 2027-01-02: OC-тройка Wild Card/Glass Cannon/Backseat Driver
+  (предложение, ждёт утверждения автора), MAIN 14 VOLT + 7 NICHE строго по теме,
+  EXP — девять R+ × NICHE гибридов; `FLASH-B07-TSUBAKI35-22.md` — sidecar
+  Tsubaki 3.5 (22 независимые генерации, пересобран 2027-01-02 по указанию
+  автора, вне грамматики 33 слотов)**;
   T5-59, T5-60 — форматные примеры Грега, не эталоны) ·
   `special/` (SO-полка) · `verdicts/` (вердикты автора, записываются
   прилавком)

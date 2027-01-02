@@ -510,6 +510,11 @@ NEG: low quality
             # F07-31 — кап 1), OC-тройка без токена — канон VERBATIM;
             # sidecar FLASH-B07-TSUBAKI35-22.md — вне реестра (0 FACE)
             "FLASH-B07.md": 30,
+            # B08 ROOT ACCESS (2027-01-02): FACE:lite во всех 30 MAIN/EXP
+            # слотах (акценты: narrowed-eyes F08-05, sparkling-eyes F08-15,
+            # half-closed-eyes F08-24 — кап 1), OC-тройка без токена — канон
+            # VERBATIM; пересобранный sidecar — вне реестра (0 FACE)
+            "FLASH-B08.md": 30,
         }
         for f in list((ROOT / "batches").glob("T5-*.md")) + \
                  [p for p in (ROOT / "batches").glob("FLASH-*.md")

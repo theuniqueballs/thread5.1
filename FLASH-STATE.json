@@ -72,7 +72,8 @@
   "T5-59",
   "T5-60",
   "FLASH-B06",
-  "FLASH-B07"
+  "FLASH-B07",
+  "FLASH-B08"
  ],
  "flash_production_batches": {
   "FLASH-B01": {
@@ -160,6 +161,16 @@
    "provenance": "batches/FLASH-B07-PROVENANCE.md",
    "born": "2026-12-31",
    "note": "седьмой производственный батч FLASH (бриф ILON FLASH-B07 «GOBLIN'S FEAST» + TSUBAKI 3.5 BENCH, 2026-12-31); гоблинов в батче нет — название-метафора праздничного пира гильдии в сокровищнице; Грег не участвует — 33 слота Илона; OC-тройка Zia/Doe/Una — предложена брифом и ОДОБРЕНА автором («одобряю», 2026-12-31 MSK; Zia — повтор B02 через 5 батчей, rotation policy — author's call); quality-стек B06 как доказанный стандарт НЕ переносится (production-конвенция без стартового набора); FACE:lite явный в 30 MAIN/EXP слотах, акценты jitome/sanpaku/long-eyelashes по капу 1; R+-заявки по recipes v1.16.0 (привязанные носители + CONDITIONAL-формы, канал №28 на F07-11); EXP 25…33 — девять самостоятельных экспериментов (R17/R57 с ремонтными якорями, масштаб, группа, физика фейерверка, тёплый-на-холодном, lite-крупность, материалы, динамическая камера); sidecar batches/FLASH-B07-TSUBAKI35-22.md — 22 генерации Tsubaki 3.5 (EXP·SFW, вне грамматики 33, узкое исключение в preflight); вердикты — PROVENANCE §7 после рендеров"
+  },
+  "FLASH-B08": {
+   "name": "ROOT ACCESS",
+   "mode": "FLASH",
+   "card_prefix": "F08-",
+   "slots": 33,
+   "grammar": "3 OC + 21 MAIN + 9 EXP",
+   "provenance": "batches/FLASH-B08-PROVENANCE.md",
+   "born": "2027-01-02",
+   "note": "восьмой производственный батч FLASH (бриф ILON TASK — FLASH-B08 «ROOT ACCESS», 2027-01-02: глава 1 аудита + батч + пересборка Tsubaki sidecar); киберпанк о власти над системой, не «21 вариация на фоне неона» — у каждого MAIN-слота своя сцена/событие/локус/камера; Грег не участвует — 33 слота Илона; OC-тройка Wild Card/Glass Cannon/Backseat Driver — ПРЕДЛОЖЕНИЕ ИЛОНА (Rin/Mab/Meine), ждёт явного утверждения автора (прецедент B07: «одобряю» до рендеров), темы OC ROOT ACCESS не наследуют; MAIN 14 VOLT + 7 NICHE строго по теме, жанры перемешаны — паттерн (V V N)×7 единственный допустимый при сериях ≤2 (новое preflight-правило грамматики-2 B08+); R+ 20 из 33 (OC×3 + MAIN×8 + EXP×9) по рабочим носителям recipes v1.16.0, advisory 0 замечаний; канал №28 не задействован (F07-11 ждёт рендера); FACE:lite в 30 MAIN/EXP слотах, акценты narrowed-eyes/sparkling-eyes/half-closed-eyes по капу 1; видовых токенов нет (human/plain штатно; канон R44 Meine в VERBATIM-локе без токена); EXP — девять независимых R+ × NICHE гибридов вне темы; sidecar batches/FLASH-B07-TSUBAKI35-22.md ПЕРЕСОБРАН по прямому указанию автора (22 независимые генерации без матриц/A-B/привязок/рейтингов, мета (sidecar)); preflight-проверка sidecar адаптирована; README-строка полки обновлена B01…B08; вердикты — PROVENANCE §7 после рендеров"
   }
  },
  "preflight": "tools/preflight.py (лёгкие проверки: структура батча, слоты, POS/NEG, уникальность id, ссылки на канон, файлы, опц. UI smoke)",
